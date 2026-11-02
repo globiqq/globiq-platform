@@ -1,22 +1,32 @@
-# Source register — intake stage
+# Globiq source register — intake status (2026-11-02)
 
-**Status:** provisional inventory as of 2026-11-02. Source content has not yet been imported into this Git repository. Exact archive member names, approved distributability, canonical SHA-256 hashes and source-of-truth files must be verified during migration.
+**Scope for documentation migration:** Product Discovery, Business Analysis, and System Design **only**. The founder has explicitly deferred migration of the unfinished standalone AI Architecture until the AI engineer finalizes its documentation.
 
-| Source group | Known scope | Source status / caution | Git migration |
+| Source | Source version and authority | SHA-256 outer ZIP | Git source-file migration |
 | --- | --- | --- | --- |
-| Globiq Product Discovery | Discovery evidence, decision status and RJ-01/RJ-02 journey framing | Provisional/conditional; external validation outstanding | **Pending** |
-| Globiq Business Analysis | BA-00 to BA-09 history, conditional baselines and candidate requirements | Preserve source-specific versions/status; do not infer build approval | **Pending** |
-| Globiq System Design | SD-00 to SD-09 exploration and readiness gates | Research-ready / not build-ready; corrected revisions must be identified | **Pending** |
-| Globiq AI Architecture Foundation v0.1 | AI boundaries, experimental/open questions and foundation closure | Foundation complete as documented design input; not production signoff | **Pending** |
-| Founder direction, 2026-11-01/02 | End-to-end processing scope for guide-listed document types; limited search slice | Later scope direction; per-type rules and pilot gate unresolved | **Record as change with impact**, not overwrite |
-| Trade-document operational guide | Candidate document types/fields/checks and proposed automations | Guide proposals are not automatically binding regulatory rules or authorized integrations | **Review rights and applicability** |
+| Globiq Discovery | v0.1.1-RC; provisional desk discovery, DQ-012 conditional BA handoff; formal signoff pending | `4ca686fd6c57af4a379faabd483325db7bf077ac5ea312f17ac4588d6e173acb` | **Prepared locally, not yet pushed** |
+| Globiq Business Analysis | BA00 Draft, BA01–08 conditional; BA09 conditional analytical handoff | `87c37c1e7d540abc3fb63869068f6230e75e18f5106776340959ba03ba33a6ef` | **Prepared locally, not yet pushed** |
+| Globiq System Design | SD00–SD09 exploratory design, SD06 v0.1.1 patch; not build-ready | `71832fad0f12f96b7b29bbd17332022cf35b34066fc37720e3bf75b07b9df47d` | **Prepared locally, not yet pushed** |
+| Globiq AI Architecture | Unfinished standalone phase | N/A | **Deferred by founder — do not import** |
 
-## Migration procedure (per source)
-1. Confirm the authoritative source document and version from the uploaded ZIP/archive; inventory members and duplicates.
-2. Record date, owner, original filename, source path, source status, SHA-256, any corrections/supersession and downstream references.
-3. Check customer confidentiality, commercial sensitivity, licenses, personally identifying content and permission to share in a private team repository.
-4. Preserve source bytes or link to a controlled system; write a small status/index page. Avoid duplicated blobs and unreviewed archive uploads.
-5. Link evidence → requirement → design/ADR → contract → executable test/observed result.
-6. Changes in a newer founder direction require explicit impact analysis and do not rewrite historical decisions.
+## Duplicates and source fidelity
 
-**Do not infer approval or independently verified data from an archive title.**
+- `Globiq_Discovery(1).zip` and `Globiq_Discovery.zip` have the same SHA-256.
+- System Design includes an embedded BA ZIP with the exact same SHA-256 as canonical `Globiq_Business_Analysis.zip`; its duplicate is not a second source of truth.
+- Original source manifests: Discovery 15/15, BA 64/64, SD 11/11 SHA-256 checks passed.
+- The prepared local payload preserves original member bytes and includes a complete per-file SHA-256 inventory.
+- Source member copies and index files **are not represented as already present on GitHub** until their import commits are actually pushed and verified.
+
+See [Intake Audit](source-intake-audit-2026-11-02.md), [Discovery migration status](../01-product-discovery/MIGRATION_STATUS.md), [BA migration status](../02-business-analysis/MIGRATION_STATUS.md) and [SD migration status](../03-system-design/MIGRATION_STATUS.md).
+
+## Change/authority policy
+
+Preserve historical original baselines with their exact version and status. November 1–2 founder scope direction broadens planned document-processing scope and includes a limited search slice; it does **not** retroactively rewrite October BA/SD baselines.
+
+No imported document, integrity check or commit automatically grants customer-data rights, external-provider access, build authorization or production release.
+
+## Publication and release gates
+
+Review confidentiality, copyright/license, metadata, duplicate source copies and private repository membership before pushing any original binary/text records. Original restricted evidence binaries referenced but not bundled in Discovery remain outside Git. Record omitted artifacts and reasons explicitly.
+
+After uploading each phase in a separate commit, verify file navigation and hashes against the local inventory. Require explicit founder/team approval before merging the existing draft foundation PR.
