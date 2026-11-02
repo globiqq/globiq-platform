@@ -1,2 +1,70 @@
-# globiq-platform
-AI-Powered Global Trade Platform
+# Globiq
+**AI-Powered Global Trade Platform**
+
+> Connecting Global Trade. Empowering Smarter Decisions.
+
+Globiq is a proposed B2B global-trade platform designed to help exporters, importers, and authorized trade stakeholders discover opportunities, organize trade cases, review trade documents, and make better-informed decisions. AI assists with interpreting information and identifying possible inconsistencies; authorized humans retain responsibility for consequential commercial, banking, customs, and regulatory decisions.
+
+## Project status
+
+**Engineering foundation / architecture exploration — not production-ready.** The repository is being established in stages. The architecture and development conventions below are proposals to be reviewed against the Product Discovery, Business Analysis, System Design, and AI Architecture baselines. No accuracy, customer-validation, deployment, or integration claims are implied by this README.
+
+## Current first-delivery direction
+
+1. **Document intelligence and trade-case workflows (priority):** target an end-to-end, human-reviewed workflow for the document families specified in the founder's trade-document guide, including commercial/financial documents (PO, pro forma and commercial invoices, letters of credit and collection documents), transport documents (B/L, AWB, packing lists), and origin, inspection, health/agricultural, and applicable customs documents. Per-type rules, interfaces, permissions, test oracles, and readiness remain to be defined and validated.
+2. **Intelligent supplier/product search (limited slice):** support a narrow, explicitly bounded search capability. Its exact scope, permitted data sources, ranking behavior, and pilot inclusion remain open.
+
+The sourcing journey and trade-execution journey are separate business capabilities. Any handoff must be explicit and appropriately authorized; trade-document review must not require prior use of sourcing.
+
+## Proposed engineering direction
+
+- **Repository:** one private monorepo, with clear ownership and reviewed changes.
+- **Backend:** domain-oriented modular core; logical modules are not automatically independently deployed microservices.
+- **AI processing:** replaceable OCR/NLP/extraction adapters, deterministic checks where suitable, source-linked findings, explicit unknown/ambiguous states, and human review.
+- **Deployment:** start from the simplest viable topology and evaluate background workers or separate AI processing only when operational evidence justifies them.
+- **Controls:** organization/tenant isolation, least-privilege authorization, auditability, data minimization, versioned rules and evidence, and security checks independent of model output.
+
+Technology choices and precise service boundaries are **not yet finalized**.
+
+## Proposed repository layout
+
+The folders below describe the **target scaffold**; they are introduced incrementally and may not exist on the default branch yet.
+
+```text
+globiq-platform/
+├── apps/            # User-facing applications and core backend
+├── services/        # Separately executable workers if justified
+├── packages/        # Shared contracts and carefully scoped reusable code
+├── infra/           # Local development and deployment configuration
+├── tests/           # Integration, E2E, architecture, security, AI evaluation
+├── experiments/     # Research code; not production behavior
+├── docs/            # Source registers, analysis, decisions, design, runbooks
+├── scripts/         # Engineering automation
+└── .github/         # Pull request conventions and CI workflows
+```
+
+## Documentation governance
+
+Source documents have distinct statuses: **Draft**, **Conditional Baseline**, **Founder Direction**, **Proposed Design**, and **Validated/Approved**. A conditional business-analysis baseline or a design diagram is not automatic permission to implement a policy or launch a pilot. Historical decisions are preserved; subsequent changes use traceable decision records and impact analysis.
+
+The later founder direction (November 1–2, 2026) broadens first-delivery document coverage and includes a small search slice. This does not retroactively rewrite the earlier bounded-pilot baselines.
+
+## Engineering workflow
+
+1. Create a short-lived branch from `main` (for example `feat/document-review`, `fix/authorization-check`, or `docs/architecture-decision`).
+2. Keep changes focused; include tests and updated documentation as appropriate.
+3. Open a pull request. Review domain boundaries, data rights, authorization, and failure behavior.
+4. Merge only after required review and available checks; do not interpret an unimplemented or skipped check as passing.
+5. Keep secrets, personal information, real customer documents, large model artifacts, and unapproved/licensed datasets out of Git history.
+
+## Safety and scope
+
+AI-produced fields, recommendations, and confidence scores are **candidate information**, not evidence of legal compliance, certificate authenticity, physical inspection, bank acceptance, or customs clearance. Any sensitive action or data transfer must follow an independently enforced authorization path. Synthetic/demo data must be labeled as such.
+
+## Collaboration
+
+This is currently a **private project repository**. Team access, code ownership, branch protections, CI capabilities, and release gates will be configured after review of organization permissions and available GitHub plan features.
+
+---
+
+**Repository state:** foundation in progress. Documentation migration, executable application code, and CI/CD are tracked as separate work; their presence is not assumed.
