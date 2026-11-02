@@ -1,0 +1,65 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+**/secrets/
+
+# Data, sensitive evidence and experiment outputs: never commit by default
+data/
+datasets/
+**/fixtures/private/
+**/fixtures/customer/
+**/customer-documents/
+**/raw-documents/
+**/private-evidence/
+artifacts/
+models/
+checkpoints/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.ipynb_checkpoints/
+
+# JavaScript / frontend
+node_modules/
+.next/
+.nuxt/
+out/
+coverage/
+*.tsbuildinfo
+
+# Environment / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.sqlite
+*.sqlite3
+
+# Local/infrastructure state
+.terraform/
+*.tfstate
+*.tfstate.*
