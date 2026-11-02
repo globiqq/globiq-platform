@@ -1,0 +1,5 @@
+# Globiq initial review routing.
+# Proposed administrative fallback ONLY. Replace with agreed domain teams after
+# accounts/teams are invited and source ownership is approved.
+# CODEOWNERS does not enforce approvals without compatible branch rules.
+* @mohamedayman12oo54-cmd

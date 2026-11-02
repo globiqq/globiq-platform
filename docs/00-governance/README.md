@@ -1,7 +1,15 @@
 # Governance and source precedence
 
-Track source identity/version, evidence type, actual approval state, owner, date and downstream decisions. Use explicit change/impact records for later founder direction.
+Globiq records the source, exact version, evidence/decision status, accountable reviewer, change history and downstream technical impact. **Draft or conditional analytical baselines are not automatic implementation authorization.**
 
-Known timeline to reconcile: conditional discovery/BA/SD baselines (through 2026-10-25) and AI foundation/expanded first-delivery direction (2026-11-01 and 2026-11-02). Earlier bounded pilot decisions remain historical evidence; later direction does not retroactively change them.
+## Starting points
+- [Source register](source-register.md) — initial source inventory; archive contents and hashes still require migration verification.
+- [Decision status policy](decision-status.md) — proposed vocabulary and approval rules.
+- [Architecture decisions](adr/README.md) — ADR index, template, and proposed monorepo decision.
+- [Traceability](traceability/README.md) — source → requirement → architecture → tests, preserving unknowns.
+- [Ownership model](ownership-model.md) — proposed roles and provisional GitHub admin fallback.
 
-Do not include customer names, secrets or confidential evidence without explicit permission. Source register and ADR templates are scheduled for the governance phase.
+## Timeline and source precedence
+The discovery/BA/SD package history includes conditional baselines through 2026-10-25. The AI foundation records later founder direction (2026-11-01 and 2026-11-02) to expand first-delivery document coverage and include a small search slice. Later scope direction must be documented with impact, **not silently substituted into old baselines**.
+
+No customer names, access credentials, raw customer documents or externally restricted evidence should be imported without documented rights. Approval and build/release gates are separate decisions.

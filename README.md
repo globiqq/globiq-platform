@@ -65,6 +65,8 @@ AI-produced fields, recommendations, and confidence scores are **candidate infor
 
 This is currently a **private project repository**. Team access, code ownership, branch protections, CI capabilities, and release gates will be configured after review of organization permissions and available GitHub plan features.
 
+For how to propose changes, see [CONTRIBUTING.md](CONTRIBUTING.md). For vulnerability disclosure, see [SECURITY.md](SECURITY.md). For architecture decisions and source provenance, start at the [Governance hub](docs/00-governance/README.md).
+
 ---
 
 **Repository state:** foundation in progress. Documentation migration, executable application code, and CI/CD are tracked as separate work; their presence is not assumed.
