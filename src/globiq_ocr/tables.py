@@ -114,10 +114,37 @@ def _header_cells_from_words(words: list[Word]) -> list[Cell]:
     return cells
 
 
+def _edit1(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) <= 1
+    if abs(len(a) - len(b)) == 1:
+        s, l = (a, b) if len(a) < len(b) else (b, a)
+        return any(l[:i] + l[i + 1:] == s for i in range(len(l)))
+    return False
+
+
+def _fuzzy_column(text: str, used: set[str]) -> str | None:
+    t = _norm(text)
+    for syn, col in _SYN:
+        if col not in used and len(syn) >= 3 and _edit1(t, syn):
+            return col
+    return None
+
+
 def _find_header(rows: list[list[Line]]) -> tuple[int, list[Cell]] | None:
     for i, r in enumerate(rows):
         cells = _header_cells_from_words([w for l in r for w in l.words])
         if sum(not c.column.startswith("col:") for c in cells) >= MIN_HEADER_COLUMNS:
+            # the row is a header: a misread cell (e.g. "Oty") may match a synonym within one character
+            used = {c.column for c in cells}
+            for k, c in enumerate(cells):
+                if c.column.startswith("col:"):
+                    col = _fuzzy_column(c.raw_text, used)
+                    if col:
+                        used.add(col)
+                        cells[k] = Cell(col, c.raw_text, c.words, c.box)
             return i, cells
     return None
 
@@ -143,9 +170,19 @@ def _assign(words: list[Word], header: list[Cell], intervals: list[tuple[float, 
         return min(cands, key=lambda h: 0 if h.box.x0 <= x <= h.box.x1 else min(abs(x - h.box.x0), abs(x - h.box.x1)))
 
     owners: list[list[Cell]] = []
-    for a, b in intervals:
+    labelled = [any(overlap(a, b, h.box.x0, h.box.x1) > 0 for h in header) for a, b in intervals]
+    for i, (a, b) in enumerate(intervals):
         over = [h for h in header if overlap(a, b, h.box.x0, h.box.x1) > 0]
-        owners.append(over or [nearest((a + b) / 2, header)])
+        if not over:
+            near = nearest((a + b) / 2, header)
+            # if the nearest header already sits over another body column, this one has no readable header
+            owns_other = any(labelled[j] and overlap(intervals[j][0], intervals[j][1], near.box.x0, near.box.x1) > 0
+                             for j in range(len(intervals)) if j != i)
+            if owns_other:
+                over = [Cell(f"col:unlabelled_{i + 1}", "", [], Box(a, near.box.y0, b, near.box.y1))]
+            else:
+                over = [near]
+        owners.append(over)
     out: dict[str, list[Word]] = {}
     for w in words:
         cx = w.box.center[0]

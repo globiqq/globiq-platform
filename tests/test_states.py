@@ -132,3 +132,27 @@ def test_primary_pass_preference_per_page():
     cov = [PageCoverage(0, True, True, primary_pass="B")]
     r = decide_state(FIELDS["invoice_number"], "commercial_invoice", [a, b], cov, TH)
     assert r.chosen.pass_id == "B"
+
+
+def test_value_cut_by_neighbouring_stamp():
+    cov = [PageCoverage(0, True, False, occlusions=[Box(640, 60, 1000, 300)])]  # starts just right of the value (ends at x=600)
+    r = d("package_type", [cand("package_type", "Palle", box=Box(500, 100, 800, 140))], doctype="packing_list", cov=cov)
+    assert r.state == "ambiguous" and "next_to_stamp" in r.reasons
+
+
+def test_value_touching_page_edge():
+    cov = [PageCoverage(0, True, False, page_box=Box(0, 0, 2125, 3508))]  # value ends at x=2115
+    r = d("port_of_discharge", [cand("port_of_discharge", "Rotterdam, Netherland", box=Box(1700, 100, 2179, 140))],
+          doctype="bill_of_lading", cov=cov)
+    assert r.state == "ambiguous" and "touches_page_edge" in r.reasons
+
+
+def test_number_that_does_not_parse():
+    r = d("cbm", [cand("cbm", "15:79")], doctype="packing_list")
+    assert r.state == "ambiguous" and "format_check_failed" in r.reasons
+
+
+def test_code_with_unexpected_symbol():
+    r = d("seal_number", [cand("seal_number", "$L235143")], doctype="bill_of_lading")
+    assert r.state == "ambiguous" and "unexpected_character" in r.reasons
+    assert any(a.raw_text == "SL235143" for a in r.alternatives)

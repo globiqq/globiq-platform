@@ -129,3 +129,17 @@ def test_right_aligned_numbers_assigned_by_gutters():
     rows_ = detect_tables([page_lines(hdr + body)])[0].rows
     assert rows_[0].cells["amount"].raw_text == "12,450.00"
     assert "amount" not in rows_[0].cells["quantity"].raw_text
+
+
+def test_misread_header_in_confirmed_row_is_fuzzy_matched():
+    hdr = row(200, [(100, "Description"), (1100, "Oty"), (1350, "Unit"), (1600, "Net Weight"), (2000, "Amount")])
+    t = detect_tables([page_lines(hdr + ITEMS[0])])
+    assert [c.column for c in t[0].header][:2] == ["item_description", "quantity"]
+
+
+def test_unlabelled_column_kept_separate():
+    # the "Qty" header was not read at all (blurred page)
+    hdr = row(200, [(100, "Description"), (1350, "Unit"), (1600, "Net Weight"), (2000, "Amount")])
+    cells = detect_tables([page_lines(hdr + ITEMS[0])])[0].rows[0].cells
+    assert cells["uom"].raw_text == "CTN"
+    assert "100" not in cells["uom"].raw_text

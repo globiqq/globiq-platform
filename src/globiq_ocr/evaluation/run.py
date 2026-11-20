@@ -78,6 +78,12 @@ def _sample(base_pdf: Path, truth: dict, condition: str, out_dir: Path, seed: in
             img2, fields, dpi = degrade(img, condition, seed * 100 + i, fields, 300, page=i)
             out_imgs.append(img2)
         path = _save_images(out_imgs, dpi, out_dir / sid, jpeg=condition == "noise_jpeg")
+        if path.suffix == ".pdf" and dpi != 300:
+            # a PDF page keeps its physical size, so the pipeline renders it back at 300 DPI
+            k = 300 / dpi
+            for f in fields.values():
+                if f.get("box_px"):
+                    f["box_px"] = [round(v * k, 1) for v in f["box_px"]]
         t = copy.deepcopy(truth)
         t["fields"] = fields
     t["condition"] = condition

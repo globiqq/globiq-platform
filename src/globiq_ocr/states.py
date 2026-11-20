@@ -23,6 +23,7 @@ class PageCoverage:
     label_hits: dict[str, Box] = field(default_factory=dict)
     label_value_ink: dict[str, bool] = field(default_factory=dict)
     primary_pass: str = "A"  # pass whose reading is preferred on this page
+    page_box: Box | None = None  # page outline in the frame of the candidates' boxes
 
 
 @dataclass
@@ -176,6 +177,16 @@ def decide_state(fd: FieldDef, doctype: str | None, cands: list[Candidate], cove
         alternatives += list(distinct.values())
     if chosen.link == "between":
         flag("ambiguous", "between_labels")
+    if not _occluded(chosen.box, chosen.page, coverage):
+        b, h = chosen.box, max(chosen.box.height, 1.0)
+        reach = Box(b.x0 - 1.5 * h, b.y0, b.x1 + 1.5 * h, b.y1)  # the value may continue under a stamp
+        if any(reach.intersection(o) > 0 for c in coverage if c.page == chosen.page for o in c.occlusions):
+            flag("ambiguous", "next_to_stamp")
+    page_box = next((c.page_box for c in coverage if c.page == chosen.page), None)
+    if page_box is not None:
+        margin = 0.01 * page_box.width
+        if chosen.box.x1 >= page_box.x1 - margin or chosen.box.x0 <= page_box.x0 + margin:
+            flag("ambiguous", "touches_page_edge")
 
     if conf_words and min(w.conf for w in conf_words) < th.accept_word_conf:
         if any(w.conf >= th.accept_word_conf for w in conf_words):
@@ -193,6 +204,13 @@ def decide_state(fd: FieldDef, doctype: str | None, cands: list[Candidate], cove
     normalized, refusal = normalize_for(fd.kind, chosen.raw_text)
     if refusal in _AMBIGUOUS_REFUSALS:
         flag("ambiguous", refusal)
+    elif refusal in ("not_a_number", "not_a_weight") and fd.kind in ("number", "amount", "weight"):
+        flag("ambiguous", "format_check_failed")
+    if fd.kind in ("code", "container", "swift", "iban") and re.search(r"[^A-Za-z0-9\-/._ ]", chosen.raw_text):
+        flag("ambiguous", "unexpected_character")
+        fixed = chosen.raw_text.replace("$", "S").replace("§", "S")
+        if fixed != chosen.raw_text:
+            alternatives.append(_with_text(chosen, fixed))
     if fd.kind == "container" and not check_container(chosen.raw_text):
         flag("ambiguous", "format_check_failed")
     if fd.kind == "iban" and not check_iban(chosen.raw_text):

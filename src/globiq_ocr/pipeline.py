@@ -301,8 +301,9 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
     for w in work:
         full = w.status == "processed" and not (set(w.issues) & COVERAGE_BLOCKING)
         occl = [w.transform.to_prepared(b) for b in w.quality.occlusions] if w.quality else []
+        H, W = w.image.rgb.shape[:2]
         cov = PageCoverage(w.index, w.status == "processed", full, occl, hits_by_page.get(w.index, {}),
-                           primary_pass=w.primary)
+                           primary_pass=w.primary, page_box=w.transform.to_prepared(Box(0, 0, W, H)))
         coverage.append(cov)
 
     decisions: list[tuple[FieldDef, FieldDecision, str, int | None]] = []
