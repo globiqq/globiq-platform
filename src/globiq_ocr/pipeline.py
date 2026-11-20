@@ -244,7 +244,11 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
     _TRANSFORMS.clear()
     for im in images:
         t0 = time.monotonic()
-        w = _read_page(im, engine, limits, th.accept_word_conf)
+        try:
+            w = _read_page(im, engine, limits, th.accept_word_conf)
+        except Exception as e:  # a failure on one page must not discard the others (spec section 9)
+            w = PageWork(im, route="none", status="not_processed", reason="processing_error")
+            log.warning("page_failed page=%s error=%s", im.index, Code(type(e).__name__))
         work.append(w)
         _TRANSFORMS[im.index] = w.transform
         log.info("page_done page=%s route=%s status=%s seconds=%s", im.index, Code(w.route), Code(w.status),

@@ -36,7 +36,7 @@ def test_temp_dirs_removed_on_success_and_error(tmp_path, monkeypatch):
 
     def boom(*a, **k):
         raise RuntimeError("forced")
-    monkeypatch.setattr(pipeline, "assess_page", boom)
+    monkeypatch.setattr(pipeline, "load_pages", boom)
     with pytest.raises(RuntimeError):
         process_file(p)
     assert _globiq_tmp() == before

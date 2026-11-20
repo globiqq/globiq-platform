@@ -182,3 +182,23 @@ def test_same_input_same_output(invoice_png):
     for d in (a, b):
         d.pop("run")
     assert a == b
+
+
+def test_one_failing_page_does_not_lose_the_others(tmp_path, monkeypatch):
+    from globiq_ocr import pipeline
+    real = pipeline.assess_page
+    calls = {"n": 0}
+
+    def flaky(rgb, dpi):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise ValueError("decoder failure on page 2")
+        return real(rgb, dpi)
+    monkeypatch.setattr(pipeline, "assess_page", flaky)
+    p2 = text_image([(150, 300, "Second page text")])
+    r = process_file(image_pdf(tmp_path / "two.pdf", [text_image(INVOICE), p2]))
+    assert r.status == "partial"
+    assert r.pages[0].status == "processed" and r.pages[1].status == "not_processed"
+    assert r.pages[1].reason == "processing_error"
+    assert _fields(r, "invoice_number")[0].state == "extracted"
+    assert _fields(r, "po_number")[0].state in ("extracted",)
