@@ -161,6 +161,37 @@ def _intervals(words: list[Word], med_h: float) -> list[tuple[float, float]]:
     return [(a, b) for a, b in out]
 
 
+def _split_at_gutters(header: list[Cell], intervals: list[tuple[float, float]]) -> list[Cell]:
+    """A header cell whose words straddle a body gutter is two headers printed close together."""
+    gutters = [(intervals[i][1], intervals[i + 1][0]) for i in range(len(intervals) - 1)]
+    out: list[Cell] = []
+    for c in header:
+        parts, cur = [], [c.words[0]] if c.words else []
+        for a, b in zip(c.words, c.words[1:]):
+            g0, g1 = a.box.x1, b.box.x0
+            if any(min(g1, q1) > max(g0, q0) for q0, q1 in gutters):
+                parts.append(cur)
+                cur = [b]
+            else:
+                cur.append(b)
+        if cur:
+            parts.append(cur)
+        if len(parts) <= 1:
+            out.append(c)
+            continue
+        for ws in parts:
+            text = " ".join(w.text for w in ws)
+            out.append(Cell(_column_for(text) or "col:" + _norm(text).replace(" ", "_"), text, ws,
+                            Box.union_of([w.box for w in ws])))
+    # keep column names unique: a later duplicate becomes a named-by-text column
+    seen: set[str] = set()
+    for k, c in enumerate(out):
+        if c.column in seen:
+            out[k] = Cell("col:" + _norm(c.raw_text).replace(" ", "_"), c.raw_text, c.words, c.box)
+        seen.add(out[k].column)
+    return out
+
+
 def _assign(words: list[Word], header: list[Cell], intervals: list[tuple[float, float]]) -> dict[str, list[Word]]:
     """Assign each word to a column: by the gutter-delimited interval it sits in, then the header over it."""
     def overlap(a0, a1, b0, b1):
@@ -262,6 +293,9 @@ def detect_tables(lines_per_page: list[list[Line]]) -> list[Table]:
             body.append(([w for l in r for w in l.words], role))
             last_y = rbox.y1
         intervals = _intervals([w for ws, _ in body for w in ws], med_h)
+        header = _split_at_gutters(header, intervals)
+        if table.pages == [page]:
+            table.header = header
         start_index = len(table.rows)
         for words, role in body:
             cells = _make_cells(_assign(words, header, intervals))

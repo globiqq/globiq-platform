@@ -54,7 +54,7 @@ _DIGIT_TO_LETTER = {"0": "O", "1": "I", "5": "S", "8": "B", "2": "Z"}
 def _lookalike_alternatives(kind: str, text: str) -> list[str]:
     """Plausible alternative readings when look-alike characters sit where they don't belong."""
     alts: list[str] = []
-    if kind in ("number", "amount", "weight"):
+    if kind in ("number", "amount", "weight", "hs"):
         # inside numeric tokens, letters are look-alikes of digits
         def fix(tok: str) -> str:
             if re.search(r"\d", tok) and re.fullmatch(r"[\dOoDIlSBZ.,]+", tok):
@@ -211,6 +211,8 @@ def decide_state(fd: FieldDef, doctype: str | None, cands: list[Candidate], cove
         fixed = chosen.raw_text.replace("$", "S").replace("§", "S")
         if fixed != chosen.raw_text:
             alternatives.append(_with_text(chosen, fixed))
+    if fd.kind == "hs" and not re.fullmatch(r"\d{4}(\.?\d{2}){0,3}", chosen.raw_text.strip()):
+        flag("ambiguous", "format_check_failed")
     if fd.kind == "container" and not check_container(chosen.raw_text):
         flag("ambiguous", "format_check_failed")
     if fd.kind == "iban" and not check_iban(chosen.raw_text):

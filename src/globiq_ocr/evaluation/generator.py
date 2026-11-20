@@ -30,6 +30,8 @@ FONTS = {  # family -> (regular, bold)
     4: ("Inter", "/usr/share/fonts/opentype/inter/Inter-Regular.otf", "/usr/share/fonts/opentype/inter/Inter-Bold.otf"),
     5: ("LiberationMono", f"{FONT_DIR}/liberation/LiberationMono-Regular.ttf",
         f"{FONT_DIR}/liberation/LiberationMono-Bold.ttf"),
+    # family 6 is the fresh held-out layout: added after tuning, never used to tune anything
+    6: ("Caladea", f"{FONT_DIR}/crosextra/Caladea-Regular.ttf", f"{FONT_DIR}/crosextra/Caladea-Bold.ttf"),
 }
 _REGISTERED: set[str] = set()
 
@@ -52,6 +54,7 @@ STYLE = {
     3: dict(columns=2, link="same_line", ruled=True, upper=True, size=10.0, party="same_line", boxed=True),
     4: dict(columns=2, link="same_line", ruled=False, upper=False, size=10.0, party="same_line"),
     5: dict(columns=1, link="below", ruled=True, upper=True, size=9.5, party="below"),
+    6: dict(columns=2, link="below", ruled=False, upper=False, size=10.0, party="below", num_align="right"),
 }
 
 LABELS = {  # field -> label per family (all must exist in the dictionary)
@@ -85,6 +88,17 @@ LABELS = {  # field -> label per family (all must exist in the dictionary)
     "destination": ["Final Destination", "Destination", "FINAL DESTINATION", "Place of Delivery", "Destination"],
 }
 ROLE_LABELS = {"shipper": "Shipper", "notify_party": "Notify Party"}
+FAMILY6_LABELS = {
+    "supplier_name": "Vendor", "buyer_name": "Customer", "invoice_number": "Invoice Ref", "po_number": "Order Number",
+    "incoterms": "Incoterm", "currency": "Currency", "payment_terms": "Payment Terms",
+    "supplier_tax_id": "Supplier Tax ID", "iban": "IBAN", "swift": "SWIFT Code", "total_value": "Invoice Total",
+    "net_weight": "Net Weight", "gross_weight": "Gross Weight", "package_count": "Total Cartons",
+    "package_type": "Kind of Packages", "cbm": "Total Volume", "bl_number": "B/L Number", "carrier": "Shipping Line",
+    "vessel": "Vessel Name", "port_of_loading": "Port of Loading", "port_of_discharge": "Port of Discharge",
+    "shipped_on_board_date": "Shipped on Board Date", "container_number": "Container Number",
+    "seal_number": "Seal Number", "consignee": "Consignee", "destination": "Final Destination"}
+for _k, _v in FAMILY6_LABELS.items():
+    LABELS[_k].append(_v)
 
 COLS = {  # column key -> header text per family
     "item_code": ["Item Code", "Code", "ITEM CODE", "SKU", "Code"],
@@ -99,6 +113,12 @@ COLS = {  # column key -> header text per family
     "gross_weight": ["Gross Weight (kg)", "G.W. (kg)", "GROSS WEIGHT (KG)", "Gross Weight (kg)", "G.W. (kg)"],
     "cbm": ["CBM", "Volume", "CBM", "Measurement", "CBM"],
 }
+FAMILY6_COLS = {"item_code": "Part No", "item_description": "Goods", "hs_code": "HTS", "quantity": "Quantity",
+                "uom": "UOM", "unit_price": "Rate", "amount": "Line Total", "package_count": "Pkgs",
+                "net_weight": "Net Wt", "gross_weight": "Gross Wt", "cbm": "M3"}
+for _k, _v in FAMILY6_COLS.items():
+    COLS[_k].append(_v)
+NUMERIC_COLS = {"quantity", "unit_price", "amount", "package_count", "net_weight", "gross_weight", "cbm"}
 TABLE_LAYOUT = {
     "commercial_invoice": ["item_description", "quantity", "uom", "unit_price", "amount"],
     "packing_list": ["item_description", "quantity", "uom", "package_count", "net_weight", "gross_weight", "cbm"],
@@ -416,6 +436,7 @@ def generate_document(doc_type: str, family: int, seed: int, out_dir: Path, spec
     extra = max(0.0, avail - sum(widths))
     if "item_description" in cols:  # spare width goes to the description column
         widths[cols.index("item_description")] += min(extra, 90)
+    right_num = st.get("num_align") == "right"
     xs, x = [], 50
     for wdt in widths:
         xs.append(x)
@@ -425,9 +446,10 @@ def generate_document(doc_type: str, family: int, seed: int, out_dir: Path, spec
 
     def draw_header(yh: float) -> float:
         texts = []
-        for c, cx in zip(cols, xs):
+        for c, cx, wdt in zip(cols, xs, widths):
             t = COLS[c][family - 1]
-            d.text(cx + 2, yh, t, bold=True, record=False, size=tsize)
+            tx = cx + wdt - 8 - d.width(t, True, tsize) if right_num and c in NUMERIC_COLS else cx + 2
+            d.text(tx, yh, t, bold=True, record=False, size=tsize)
             texts.append(t)
         truth.page_lines[d.page].append(" ".join(texts))
         if st["ruled"]:
@@ -442,13 +464,14 @@ def generate_document(doc_type: str, family: int, seed: int, out_dir: Path, spec
             d.new_page()
             y = draw_header(70)
         texts = []
-        for c, cx in zip(cols, xs):
+        for c, cx, wdt in zip(cols, xs, widths):
             val = it[c]
-            d.text(cx + 2, y, val, record=False, size=tsize)
+            vx = cx + wdt - 8 - d.width(val, size=tsize) if right_num and c in NUMERIC_COLS else cx + 2
+            d.text(vx, y, val, record=False, size=tsize)
             texts.append(val)
             key = f"{c}#{i}"
             truth.fields[key] = {"state": "extracted", "raw_text": val, "page": d.page,
-                                 "box_px": d.box_px(cx + 2, y, val, size=tsize), "acceptable_states": ["extracted"]}
+                                 "box_px": d.box_px(vx, y, val, size=tsize), "acceptable_states": ["extracted"]}
         truth.page_lines[d.page].append(" ".join(texts))
         truth.table_rows.append({"page": d.page, "index": i, "role": "item",
                                  "cells": {c: it[c] for c in cols}})

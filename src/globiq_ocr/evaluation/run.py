@@ -26,7 +26,7 @@ from .metrics import aggregate, score_document
 TYPES = ["commercial_invoice", "packing_list", "bill_of_lading", "purchase_order"]
 FAMILIES = [1, 2, 3, 4, 5]
 SEEDS = [1, 2, 3]
-SPLIT = {1: "dev", 2: "dev", 3: "dev", 4: "test", 5: "test"}
+SPLIT = {1: "dev", 2: "dev", 3: "dev", 4: "test", 5: "test", 6: "fresh"}
 SPECIALS = [("commercial_invoice", "long_table"), ("commercial_invoice", "lookalike_codes"),
             ("packing_list", "between_labels"), ("purchase_order", "blank_value"),
             ("commercial_invoice", "injection_text")]
@@ -94,18 +94,19 @@ def _sample(base_pdf: Path, truth: dict, condition: str, out_dir: Path, seed: in
             "special": truth.get("special")}
 
 
-def build(out: Path) -> list[dict]:
+def build(out: Path, families: list[int] | None = None) -> list[dict]:
     out.mkdir(parents=True, exist_ok=True)
     base = out / "_base"
     manifest = []
+    fams = families or FAMILIES
     for dt in TYPES:
-        for fam in FAMILIES:
+        for fam in fams:
             for seed in SEEDS:
                 pdf = generate_document(dt, fam, seed, base)
                 truth = json.loads((base / f"{pdf.stem}.truth.json").read_text())
                 for cond in CONDITIONS + ["pdf_text"]:
                     manifest.append(_sample(pdf, truth, cond, out, seed))
-    for fam in FAMILIES:
+    for fam in fams:
         for dt, sp in SPECIALS:
             pdf = generate_document(dt, fam, 1, base, special=sp)
             truth = json.loads((base / f"{pdf.stem}.truth.json").read_text())

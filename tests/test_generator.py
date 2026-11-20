@@ -21,7 +21,7 @@ def test_deterministic(tmp_path):
 
 @pytest.mark.parametrize("doc_type", TYPES)
 def test_all_families_generate(tmp_path, doc_type):
-    for fam in range(1, 6):
+    for fam in range(1, 7):
         p = generate_document(doc_type, fam, 1, tmp_path)
         t = json.loads((p.parent / (p.stem + ".truth.json")).read_text())
         assert t["doc_type"] == doc_type and t["page_lines"][0]
@@ -36,7 +36,7 @@ def _render(pdf, page=0):
     return img
 
 
-@pytest.mark.parametrize("family", [1, 2, 3, 4, 5])
+@pytest.mark.parametrize("family", [1, 2, 3, 4, 5, 6])
 def test_truth_boxes_land_on_text(tmp_path, family):
     p = generate_document("commercial_invoice", family, 3, tmp_path)
     t = json.loads((p.parent / (p.stem + ".truth.json")).read_text())

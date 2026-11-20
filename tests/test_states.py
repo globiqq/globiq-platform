@@ -156,3 +156,9 @@ def test_code_with_unexpected_symbol():
     r = d("seal_number", [cand("seal_number", "$L235143")], doctype="bill_of_lading")
     assert r.state == "ambiguous" and "unexpected_character" in r.reasons
     assert any(a.raw_text == "SL235143" for a in r.alternatives)
+
+
+def test_hs_code_format_checked():
+    assert d("hs_code", [cand("hs_code", "8911.46.92")], doctype="purchase_order").state == "extracted"
+    r = d("hs_code", [cand("hs_code", "8911 46")], doctype="purchase_order")
+    assert r.state == "ambiguous" and "format_check_failed" in r.reasons

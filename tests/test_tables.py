@@ -143,3 +143,14 @@ def test_unlabelled_column_kept_separate():
     cells = detect_tables([page_lines(hdr + ITEMS[0])])[0].rows[0].cells
     assert cells["uom"].raw_text == "CTN"
     assert "100" not in cells["uom"].raw_text
+
+
+def test_header_words_split_at_body_gutter():
+    # "Unit" (uom) and "Price" (unit price) printed close together read as one "Unit Price" header
+    hdr = row(200, [(100, "Description"), (1100, "Qty"), (1350, "Unit"), (1460, "Price"), (1800, "Amount")])
+    body = row(300, [(100, "Steel Bolts"), (1100, "40"), (1350, "PCS"), (1460, "35.82"), (1800, "1,432.80")])
+    body += row(370, [(100, "Copper Wire"), (1100, "12"), (1350, "M"), (1460, "79.10"), (1800, "949.20")])
+    t = detect_tables([page_lines(hdr + body)])[0]
+    cols = [c.column for c in t.header]
+    assert "uom" in cols and "unit_price" in cols
+    assert t.rows[0].cells["uom"].raw_text == "PCS" and t.rows[0].cells["unit_price"].raw_text == "35.82"
