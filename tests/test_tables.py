@@ -154,3 +154,27 @@ def test_header_words_split_at_body_gutter():
     cols = [c.column for c in t.header]
     assert "uom" in cols and "unit_price" in cols
     assert t.rows[0].cells["uom"].raw_text == "PCS" and t.rows[0].cells["unit_price"].raw_text == "35.82"
+
+
+def test_header_not_split_when_parts_duplicate_existing_columns():
+    hdr = row(200, [(100, "Description"), (900, "Qty"), (1050, "UOM"), (1200, "UNIT PRICE"), (1650, "Amount")])
+    body = row(300, [(100, "Steel Bolts"), (900, "40"), (1050, "PCS"), (1200, "35.82"), (1650, "1,432.80")])
+    t = detect_tables([page_lines(hdr + body)])[0]
+    assert [c.column for c in t.header] == ["item_description", "quantity", "uom", "unit_price", "amount"]
+    assert t.rows[0].cells["unit_price"].raw_text == "35.82"
+
+
+def test_footer_total_without_numeric_cell_ends_table():
+    words = header(200) + ITEMS[0] + row(400, [(100, "TOTAL DUE AED 1,027,263.55")])
+    t = detect_tables([page_lines(words)])
+    assert [r.role for r in t[0].rows] == ["item"]
+
+
+def test_narrow_gap_inside_cell_is_not_a_column():
+    # a monospaced HS code read as two words with a gap of ~0.9 word heights
+    hdr = row(200, [(100, "Description"), (700, "HS Code"), (1100, "Qty"), (1350, "Unit")])
+    body = [Word("Bolts", Box(100, 300, 210, 340), 95.0), Word("3096.22.", Box(700, 300, 880, 340), 95.0),
+            Word("64", Box(916, 300, 960, 340), 95.0), Word("40", Box(1100, 300, 1150, 340), 95.0),
+            Word("PCS", Box(1350, 300, 1430, 340), 95.0)]
+    cells = detect_tables([page_lines(hdr + body)])[0].rows[0].cells
+    assert cells["hs_code"].raw_text == "3096.22. 64"

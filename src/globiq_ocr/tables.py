@@ -11,6 +11,7 @@ from .types import Box, Line, Word
 
 MIN_HEADER_COLUMNS = 3
 ROW_GAP_STOP = 3.0  # x median row pitch: a larger vertical gap ends the table
+_NUMERIC_COLS = {"quantity", "unit_price", "amount", "net_weight", "gross_weight", "package_count", "cbm"}
 _TOTAL = re.compile(r"^(sub\s*-?total|grand\s+total|total)\b", re.I)
 
 
@@ -154,7 +155,7 @@ def _intervals(words: list[Word], med_h: float) -> list[tuple[float, float]]:
     iv = sorted((w.box.x0, w.box.x1) for w in words)
     out: list[list[float]] = []
     for a, b in iv:
-        if out and a - out[-1][1] < 0.8 * med_h:
+        if out and a - out[-1][1] < 1.1 * med_h:  # narrower gaps sit inside a cell (e.g. around a dot)
             out[-1][1] = max(out[-1][1], b)
         else:
             out.append([a, b])
@@ -179,10 +180,18 @@ def _split_at_gutters(header: list[Cell], intervals: list[tuple[float, float]]) 
         if len(parts) <= 1:
             out.append(c)
             continue
+        # split only if every part names a column that no other header cell already names
+        others = {h.column for h in header if h is not c}
+        cols = []
         for ws in parts:
             text = " ".join(w.text for w in ws)
-            out.append(Cell(_column_for(text) or "col:" + _norm(text).replace(" ", "_"), text, ws,
-                            Box.union_of([w.box for w in ws])))
+            cols.append(_column_for(text) or _fuzzy_column(text, others))
+        if any(col is None or col in others for col in cols) or len(set(cols)) != len(cols):
+            out.append(c)
+            continue
+        for ws, col in zip(parts, cols):
+            text = " ".join(w.text for w in ws)
+            out.append(Cell(col, text, ws, Box.union_of([w.box for w in ws])))
     # keep column names unique: a later duplicate becomes a named-by-text column
     seen: set[str] = set()
     for k, c in enumerate(out):
@@ -287,6 +296,13 @@ def detect_tables(lines_per_page: list[list[Line]]) -> list[Table]:
                 break
             m = _TOTAL.match(r[0].text)
             role = ("subtotal" if m and m.group(1).lower().startswith("sub") else "total") if m else "item"
+            if role != "item":
+                # a table total has a figure under a numeric column; otherwise it is a footer line
+                numeric_x = [(h.box.x0, h.box.x1) for h in header if h.column in _NUMERIC_COLS]
+                words_r = [w for l in r for w in l.words]
+                if not any(any(a - med_h <= w.box.center[0] <= b + 2 * med_h for a, b in numeric_x)
+                           and re.search(r"\d", w.text) for w in words_r[1:]):
+                    break
             if role == "item" and seen_total:
                 break
             seen_total = seen_total or role != "item"
