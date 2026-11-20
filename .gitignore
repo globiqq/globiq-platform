@@ -1,0 +1,6 @@
+.superpowers/
+__pycache__/
+*.pyc
+eval/
+reports/raw/
+.pytest_cache/
