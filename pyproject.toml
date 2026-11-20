@@ -7,4 +7,4 @@ dependencies = ["opencv-python", "numpy", "pillow", "pytesseract", "pypdfium2", 
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "tests"]
