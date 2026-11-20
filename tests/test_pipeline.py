@@ -174,3 +174,11 @@ def test_text_layer_check_ignores_label_punctuation(tmp_path):
     for name in ("package_count", "package_type", "gross_weight"):
         f = _fields(r, name)[0]
         assert "text_layer_mismatch" not in f.reasons, (name, f.alternatives)
+
+
+def test_same_input_same_output(invoice_png):
+    a = json.loads(process_file(invoice_png).model_dump_json())
+    b = json.loads(process_file(invoice_png).model_dump_json())
+    for d in (a, b):
+        d.pop("run")
+    assert a == b

@@ -70,3 +70,11 @@ def test_generic_tax_id_attributed_to_party_block():
     lines = lines_of([(100, 100, "Seller:"), (100, 160, "ACME Trading LLC"), (100, 220, "Tax ID: 123-456-789")])
     f = by_field(extract_header_fields({"A": lines}, 0)[0])
     assert f["supplier_tax_id"][0].raw_text == "123-456-789"
+
+
+def test_date_values_shaped():
+    for text, want in [("Shipped on Board: 16 Feb 2026", "16 Feb 2026"),
+                       ("Shipped on Board: Feb 16 2026", "Feb 16 2026"),
+                       ("Shipped on Board: 2026-02-16 at Alexandria", "2026-02-16")]:
+        f = by_field(extract_header_fields({"A": lines_of([(100, 100, text)])}, 0)[0])
+        assert f["shipped_on_board_date"][0].raw_text == want, text

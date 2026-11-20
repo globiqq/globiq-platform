@@ -144,8 +144,11 @@ def _shape(kind: str, words: list[Word]) -> list[Word]:
             return words[:2] if not re.fullmatch(r"[A-Z]{4}\d{7}", words[0].text) else words[:1]
         return words[:1] if joined else []
     if kind == "date":
-        return words[:3] if len(words) >= 3 and words[1].text.isalpha() else words[:1] \
-            if not (len(words) >= 3 and words[0].text.isalpha()) else words[:3]
+        from .normalize import normalize_date
+        for n in (3, 2, 1):  # longest leading run of words that reads as a date
+            if len(words) >= n and normalize_date(" ".join(w.text for w in words[:n]))[1] not in ("not_a_date",):
+                return words[:n]
+        return words[:1]
     return words
 
 
