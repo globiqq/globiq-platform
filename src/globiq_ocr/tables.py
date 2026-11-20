@@ -122,20 +122,37 @@ def _find_header(rows: list[list[Line]]) -> tuple[int, list[Cell]] | None:
     return None
 
 
-def _assign(words: list[Word], header: list[Cell]) -> dict[str, list[Word]]:
-    centers = [(h.box.x0 + h.box.x1) / 2 for h in header]
-    bounds = [(centers[i] + centers[i + 1]) / 2 for i in range(len(centers) - 1)]
-    # column i spans from the previous boundary to the next; first/last are open-ended
+def _intervals(words: list[Word], med_h: float) -> list[tuple[float, float]]:
+    """Occupied x-ranges of the table body; whitespace gutters separate columns."""
+    iv = sorted((w.box.x0, w.box.x1) for w in words)
+    out: list[list[float]] = []
+    for a, b in iv:
+        if out and a - out[-1][1] < 0.8 * med_h:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return [(a, b) for a, b in out]
+
+
+def _assign(words: list[Word], header: list[Cell], intervals: list[tuple[float, float]]) -> dict[str, list[Word]]:
+    """Assign each word to a column: by the gutter-delimited interval it sits in, then the header over it."""
+    def overlap(a0, a1, b0, b1):
+        return max(0.0, min(a1, b1) - max(a0, b0))
+
+    def nearest(x: float, cands: list[Cell]) -> Cell:
+        return min(cands, key=lambda h: 0 if h.box.x0 <= x <= h.box.x1 else min(abs(x - h.box.x0), abs(x - h.box.x1)))
+
+    owners: list[list[Cell]] = []
+    for a, b in intervals:
+        over = [h for h in header if overlap(a, b, h.box.x0, h.box.x1) > 0]
+        owners.append(over or [nearest((a + b) / 2, header)])
     out: dict[str, list[Word]] = {}
     for w in words:
-        cx = w.box.x0 if w.box.width > 0 else w.box.center[0]
-        # left edge for left-aligned columns, but a word starting before the header's left edge of the next
-        # column still belongs to the current one
-        idx = 0
-        for i, h in enumerate(header):
-            if w.box.center[0] >= h.box.x0 - 0.5 * h.box.height or (i and w.box.x0 >= bounds[i - 1]):
-                idx = i
-        out.setdefault(header[idx].column, []).append(w)
+        cx = w.box.center[0]
+        idx = next((i for i, (a, b) in enumerate(intervals) if a - 1 <= cx <= b + 1), None)
+        cands = owners[idx] if idx is not None else header
+        h = cands[0] if len(cands) == 1 else min(cands, key=lambda c: abs(c.box.center[0] - cx))
+        out.setdefault(h.column, []).append(w)
     return out
 
 
@@ -186,10 +203,11 @@ def detect_tables(lines_per_page: list[list[Line]]) -> list[Table]:
         x_min = min(c.box.x0 for c in header) - 2 * header[0].box.height
         x_max = max(c.box.x1 for c in header) + 4 * header[0].box.height
         heights = [l.box.height for l in rows[h]]
-        pitch = statistics.median(heights) * 1.8
+        med_h = statistics.median(heights)
+        pitch = med_h * 1.8
         last_y = rows[h][0].box.y1
+        body: list[tuple[list[Word], str]] = []
         seen_total = False
-        start_index = len(table.rows)
         for r in rows[h + 1:]:
             rbox = Box.union_of([l.box for l in r])
             if rbox.y0 - last_y > ROW_GAP_STOP * pitch:
@@ -199,15 +217,17 @@ def detect_tables(lines_per_page: list[list[Line]]) -> list[Table]:
             if any(any(w.text.endswith(":") for w in l.words) for l in r) and \
                     any(rbox.intersection(b) > 0 for b in label_boxes):
                 break
-            words = [w for l in r for w in l.words]
-            cells = _make_cells(_assign(words, header))
-            first = min(cells.values(), key=lambda c: c.box.x0).raw_text
-            m = _TOTAL.match(first)
+            m = _TOTAL.match(r[0].text)
             role = ("subtotal" if m and m.group(1).lower().startswith("sub") else "total") if m else "item"
             if role == "item" and seen_total:
                 break
-            if role != "item":
-                seen_total = True
+            seen_total = seen_total or role != "item"
+            body.append(([w for l in r for w in l.words], role))
+            last_y = rbox.y1
+        intervals = _intervals([w for ws, _ in body for w in ws], med_h)
+        start_index = len(table.rows)
+        for words, role in body:
+            cells = _make_cells(_assign(words, header, intervals))
             only_desc = set(cells) <= {"item_description", "item_code"} and "item_description" in cells
             if role == "item" and only_desc and len(table.rows) > start_index:
                 prev = table.rows[-1].cells
@@ -218,7 +238,6 @@ def detect_tables(lines_per_page: list[list[Line]]) -> list[Table]:
             else:
                 n_items = sum(1 for x in table.rows if x.role == "item")
                 table.rows.append(Row(n_items if role == "item" else -1, role, cells, page))
-            last_y = rbox.y1
         page_rows = [x for x in table.rows if x.page == page]
         table.regions[page] = Box.union_of([c.box for c in header] + [x.box for x in page_rows])
         current = table

@@ -63,16 +63,18 @@ class PageWork:
     def index(self) -> int:
         return self.image.index
 
+    primary: str = "A"        # A, B or T: the reading preferred for layout, tables and values
+
     @property
-    def primary(self) -> str:
-        return "T" if self.route == "text_layer" else "A"
+    def secondary(self) -> str | None:
+        return {"A": "B", "B": "A"}.get(self.primary) if self.route == "ocr" else None
 
 
 def _fd(name: str) -> FieldDef:
     return FIELDS.get(name) or EXTRA_LINE_FIELDS[name]
 
 
-def _read_page(img: PageImage, engine: OcrEngine, limits: Limits) -> PageWork:
+def _read_page(img: PageImage, engine: OcrEngine, limits: Limits, accept_conf: float = 80.0) -> PageWork:
     w = PageWork(img)
     w.quality = assess_page(img.rgb, img.dpi)
     w.issues = list(w.quality.issues)
@@ -80,6 +82,7 @@ def _read_page(img: PageImage, engine: OcrEngine, limits: Limits) -> PageWork:
         w.route = "text_layer"
         w.lines["T"] = build_lines(img.text_words, img.index)
         w.gray = cv2.cvtColor(img.rgb, cv2.COLOR_RGB2GRAY)
+        w.primary = "T"
         return w
     if w.quality.blank:
         w.route = "none"
@@ -98,6 +101,13 @@ def _read_page(img: PageImage, engine: OcrEngine, limits: Limits) -> PageWork:
             w.lines[pass_id] = build_lines(engine.recognize(image, timeout_s=remaining), img.index)
     except OcrTimeout:
         w.status, w.reason, w.lines = "not_processed", "time_limit", {}
+        return w
+    # prefer the pass with more confidently read text (e.g. the cleaned pass on shadowed pages)
+    def strength(pid: str) -> float:
+        return sum(len(x.text) for l in w.lines.get(pid, []) for x in l.words
+                   if x.conf is not None and x.conf >= accept_conf)
+    if strength("B") > 1.1 * strength("A"):
+        w.primary = "B"
     return w
 
 
@@ -151,19 +161,22 @@ def _text_layer_check(dec: FieldDecision, pages: dict[int, PageImage], engine: O
     y0, y1 = int(max(0, b.y0 - pad)), int(min(rgb.shape[0], b.y1 + pad))
     x0, x1 = int(max(0, b.x0 - pad)), int(min(rgb.shape[1], b.x1 + pad))
     crop = cv2.cvtColor(rgb[y0:y1, x0:x1], cv2.COLOR_RGB2GRAY)
+    crop = cv2.resize(crop, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
     crop = cv2.copyMakeBorder(crop, 30, 30, 30, 30, cv2.BORDER_CONSTANT, value=255)
+    checker = TesseractEngine(lang=engine.lang, psm=7) if isinstance(engine, TesseractEngine) else engine
     try:
-        words = engine.recognize(crop, timeout_s=10)
+        words = checker.recognize(crop, timeout_s=10)
     except OcrTimeout:
         return
+    words = [Word(w.text, Box(w.box.x0 / 2, w.box.y0 / 2, w.box.x1 / 2, w.box.y1 / 2), w.conf) for w in words]
     seen = " ".join(w.text for w in sorted(words, key=lambda w: w.box.x0))
     if re.sub(r"\s", "", seen) != re.sub(r"\s", "", c.raw_text):
         if dec.state == "extracted":
             dec.state = "ambiguous"
         dec.reasons.append("text_layer_mismatch")
         dec.normalized = None
-        alt_words = [Word(w.text, Box(w.box.x0 - 30 + x0, w.box.y0 - 30 + y0, w.box.x1 - 30 + x0,
-                                      w.box.y1 - 30 + y0), w.conf) for w in words] or c.words
+        alt_words = [Word(w.text, Box(w.box.x0 - 15 + x0, w.box.y0 - 15 + y0, w.box.x1 - 15 + x0,
+                                      w.box.y1 - 15 + y0), w.conf) for w in words] or c.words
         dec.alternatives.append(Candidate(c.field, seen, c.label_text, alt_words, c.page, c.link, "OCR",
                                           c.row_ref))
 
@@ -243,7 +256,7 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
     _TRANSFORMS.clear()
     for im in images:
         t0 = time.monotonic()
-        w = _read_page(im, engine, limits)
+        w = _read_page(im, engine, limits, th.accept_word_conf)
         work.append(w)
         _TRANSFORMS[im.index] = w.transform
         log.info("page_done page=%s route=%s status=%s seconds=%s", im.index, Code(w.route), Code(w.status),
@@ -251,7 +264,7 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
 
     # tables: primary pass (T or A per page) and secondary pass B
     primary_lines = [w.lines.get(w.primary, []) for w in work]
-    secondary_lines = [w.lines.get("B", []) for w in work]
+    secondary_lines = [w.lines.get(w.secondary, []) if w.secondary else [] for w in work]
     tables = detect_tables(primary_lines)
     tables_b = detect_tables(secondary_lines)
     regions: dict[int, list[Box]] = {}
@@ -271,18 +284,18 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
         cands, seen = extract_header_fields(w.lines, w.index)
         header += [c for c in cands if not in_table(c)]
         merged: dict[str, Box] = {}
-        for pid in ("T", "A", "B"):
+        for pid in [w.primary] + [p for p in ("T", "A", "B") if p != w.primary]:
             for f, b in seen.get(pid, {}).items():
                 if not any(b.coverage_by(r) > 0.5 for r in regions.get(w.index, [])):
                     merged.setdefault(f, b)
         hits_by_page[w.index] = merged
     # totals rows of tables
-    for tbl, pid_default in ((tables, None), (tables_b, "B")):
+    for tbl, secondary in ((tables, False), (tables_b, True)):
         for t in tbl:
             for r in t.rows:
                 if r.role != "total":
                     continue
-                pid = pid_default or work[r.page].primary
+                pid = (work[r.page].secondary if secondary else work[r.page].primary) or "B"
                 for col, fname in (("amount", "total_value"), ("net_weight", "net_weight"),
                                    ("gross_weight", "gross_weight"), ("package_count", "package_count"),
                                    ("cbm", "cbm")):
@@ -300,7 +313,8 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
     for w in work:
         full = w.status == "processed" and not (set(w.issues) & COVERAGE_BLOCKING)
         occl = [w.transform.to_prepared(b) for b in w.quality.occlusions] if w.quality else []
-        cov = PageCoverage(w.index, w.status == "processed", full, occl, hits_by_page.get(w.index, {}))
+        cov = PageCoverage(w.index, w.status == "processed", full, occl, hits_by_page.get(w.index, {}),
+                           primary_pass=w.primary)
         coverage.append(cov)
 
     decisions: list[tuple[FieldDef, FieldDecision, str, int | None]] = []
@@ -323,6 +337,8 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
     for c in prim_cands:
         c.pass_id = work[c.page].primary
     sec_cands = line_item_candidates(tables_b, "B")
+    for c in sec_cands:
+        c.pass_id = work[c.page].secondary or "B"
     for c in prim_cands:
         group = [c] + [s for s in sec_cands if s.field == c.field and s.page == c.page and s.box.iou(c.box) > 0.2]
         fd = _fd(c.field)
@@ -340,7 +356,7 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
 
     parties = []
     for c in header:
-        if c.field.startswith("role:") and c.pass_id in ("A", "T"):
+        if c.field.startswith("role:") and c.pass_id == work[c.page].primary:
             parties.append(PartyOut(role=c.field[5:], raw_text=c.raw_text, label_text=c.label_text,
                                     evidence=[_evidence(c, pages)]))
 

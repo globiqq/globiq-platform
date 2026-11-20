@@ -124,3 +124,11 @@ def test_text_layer_candidate_without_conf():
     for w in c.words:
         w.conf = None
     assert d("invoice_number", [c]).state == "extracted"
+
+
+def test_primary_pass_preference_per_page():
+    a = cand("invoice_number", "lNV-1", pass_id="A")
+    b = cand("invoice_number", "INV-1", pass_id="B")
+    cov = [PageCoverage(0, True, True, primary_pass="B")]
+    r = decide_state(FIELDS["invoice_number"], "commercial_invoice", [a, b], cov, TH)
+    assert r.chosen.pass_id == "B"

@@ -22,6 +22,7 @@ class PageCoverage:
     occlusions: list[Box] = field(default_factory=list)
     label_hits: dict[str, Box] = field(default_factory=dict)
     label_value_ink: dict[str, bool] = field(default_factory=dict)
+    primary_pass: str = "A"  # pass whose reading is preferred on this page
 
 
 @dataclass
@@ -136,8 +137,9 @@ def decide_state(fd: FieldDef, doctype: str | None, cands: list[Candidate], cove
         return FieldDecision("not_present", ["not_found_on_clear_pages"])
 
     # prefer pass A / text layer as the primary reading; B confirms or contradicts
-    order = {"T": 0, "A": 1, "B": 2}
-    ranked = sorted(cands, key=lambda c: (order.get(c.pass_id, 3), c.page, c.box.y0))
+    primary = {c.page: c.primary_pass for c in coverage}
+    ranked = sorted(cands, key=lambda c: (0 if c.pass_id in ("T", primary.get(c.page, "A")) else 1,
+                                          c.page, c.box.y0))
     chosen = ranked[0]
     others = ranked[1:]
     same_place = [c for c in others if _same_place(c, chosen)]
