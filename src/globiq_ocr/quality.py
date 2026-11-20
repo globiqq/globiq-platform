@@ -31,8 +31,15 @@ class PageQuality:
     issues: list[str] = field(default_factory=list)
 
 
+def flatten(gray: np.ndarray) -> np.ndarray:
+    """Divide out the page background so shadows and tints don't read as ink."""
+    k = max(15, (min(gray.shape) // 40) | 1)
+    background = cv2.medianBlur(cv2.dilate(gray, np.ones((7, 7), np.uint8)), k)
+    return cv2.divide(gray, np.maximum(background, 1), scale=255)
+
+
 def _ink_mask(gray: np.ndarray) -> np.ndarray:
-    return gray < 128
+    return flatten(gray) < 128
 
 
 def _sharpness(gray: np.ndarray, ink: np.ndarray) -> float:
@@ -48,7 +55,7 @@ def _sharpness(gray: np.ndarray, ink: np.ndarray) -> float:
 def estimate_skew(gray: np.ndarray) -> float:
     """Projection-profile skew estimate in degrees (positive = counter-clockwise text)."""
     scale = 1000.0 / max(gray.shape)
-    small = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+    small = cv2.resize(flatten(gray), None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
     ink = (small < 160).astype(np.float32)
     if ink.sum() < 50:
         return 0.0

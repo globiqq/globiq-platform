@@ -22,7 +22,7 @@ from .engines import OcrEngine, OcrTimeout, TesseractEngine
 from .extract import Candidate, extract_header_fields, match_labels
 from .intake import IntakeRejected, validate_file
 from .layout import build_lines, reading_order
-from .preprocess import prepare
+from .preprocess import Transform, prepare
 from .quality import PageQuality, assess_page
 from .render import PageImage, load_pages
 from .safety import Code, install_redacting_logger, private_workdir
@@ -55,7 +55,9 @@ class PageWork:
     issues: list[str] = field(default_factory=list)
     rotation: int = 0
     deskew: float = 0.0
-    lines: dict[str, list[Line]] = field(default_factory=dict)  # pass id -> lines (original frame)
+    lines: dict[str, list[Line]] = field(default_factory=dict)  # pass id -> lines (upright, prepared frame)
+    transform: Transform = field(default_factory=Transform)   # uploaded page -> prepared frame
+    gray: np.ndarray | None = None                               # prepared grayscale page
 
     @property
     def index(self) -> int:
@@ -77,6 +79,7 @@ def _read_page(img: PageImage, engine: OcrEngine, limits: Limits) -> PageWork:
     if img.text_words is not None:
         w.route = "text_layer"
         w.lines["T"] = build_lines(img.text_words, img.index)
+        w.gray = cv2.cvtColor(img.rgb, cv2.COLOR_RGB2GRAY)
         return w
     if w.quality.blank:
         w.route = "none"
@@ -84,15 +87,15 @@ def _read_page(img: PageImage, engine: OcrEngine, limits: Limits) -> PageWork:
     prep = prepare(img.rgb, w.quality, img.dpi)
     w.issues += prep.issues
     w.rotation, w.deskew = prep.rotation_deg, prep.deskew_deg
+    w.transform, w.gray = prep.transform, prep.gray_oriented
     deadline = time.monotonic() + limits.page_timeout_s
     try:
         for pass_id, image in (("A", prep.gray_oriented), ("B", prep.cleaned)):
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise OcrTimeout()
-            words = engine.recognize(image, timeout_s=remaining)
-            mapped = [Word(x.text, prep.transform.to_original(x.box), x.conf) for x in words]
-            w.lines[pass_id] = build_lines(mapped, img.index)
+            # layout runs in the upright frame; boxes are mapped back to the upload only for output
+            w.lines[pass_id] = build_lines(engine.recognize(image, timeout_s=remaining), img.index)
     except OcrTimeout:
         w.status, w.reason, w.lines = "not_processed", "time_limit", {}
     return w
@@ -120,7 +123,14 @@ def _unread_ink(gray: np.ndarray, label: Box, words: list[Word]) -> bool:
     return False
 
 
-def _box_out(b: Box, page: PageImage) -> BoxOut:
+_TRANSFORMS: dict[int, Transform] = {}
+
+
+def _box_out(b: Box, page: PageImage, prepared_frame: bool = True) -> BoxOut:
+    """Box in the uploaded page's pixel frame. Boxes from layout are in the prepared frame and are mapped back."""
+    t = _TRANSFORMS.get(page.index)
+    if prepared_frame and t is not None:
+        b = t.to_original(b)
     H, W = page.rgb.shape[:2]
     px = [round(b.x0, 1), round(b.y0, 1), round(b.x1, 1), round(b.y1, 1)]
     return BoxOut(px=px, rel=[round(px[0] / W, 5), round(px[1] / H, 5), round(px[2] / W, 5), round(px[3] / H, 5)])
@@ -230,10 +240,12 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
     images = load_pages(path, intake, limits)
     pages = {im.index: im for im in images}
     work: list[PageWork] = []
+    _TRANSFORMS.clear()
     for im in images:
         t0 = time.monotonic()
         w = _read_page(im, engine, limits)
         work.append(w)
+        _TRANSFORMS[im.index] = w.transform
         log.info("page_done page=%s route=%s status=%s seconds=%s", im.index, Code(w.route), Code(w.status),
                  round(time.monotonic() - t0, 2))
 
@@ -287,13 +299,12 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
     coverage: list[PageCoverage] = []
     for w in work:
         full = w.status == "processed" and not (set(w.issues) & COVERAGE_BLOCKING)
-        cov = PageCoverage(w.index, w.status == "processed", full,
-                           list(w.quality.occlusions) if w.quality else [], hits_by_page.get(w.index, {}))
+        occl = [w.transform.to_prepared(b) for b in w.quality.occlusions] if w.quality else []
+        cov = PageCoverage(w.index, w.status == "processed", full, occl, hits_by_page.get(w.index, {}))
         coverage.append(cov)
 
     decisions: list[tuple[FieldDef, FieldDecision, str, int | None]] = []
     found = {c.field for c in header}
-    gray_cache: dict[int, np.ndarray] = {}
     for fd in FIELDS.values():
         if fd.level == "line" and fd.name in LINE_ONLY:
             continue
@@ -301,8 +312,8 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
         if not cands:
             for cov in coverage:
                 lb = cov.label_hits.get(fd.name)
-                if lb is not None and work[cov.page].lines:
-                    g = gray_cache.setdefault(cov.page, cv2.cvtColor(pages[cov.page].rgb, cv2.COLOR_RGB2GRAY))
+                if lb is not None and work[cov.page].lines and work[cov.page].gray is not None:
+                    g = work[cov.page].gray
                     words = [x for l in work[cov.page].lines.get(work[cov.page].primary, []) for x in l.words]
                     cov.label_value_ink[fd.name] = _unread_ink(g, lb, words)
         decisions.append((fd, decide_state(fd, dtype.type, cands, coverage, th), fd.level, None))
@@ -352,7 +363,8 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
             reason=w.reason, issues=w.issues, lines=line_out,
             quality=QualityOut(sharpness=round(q.sharpness, 3), contrast=round(q.contrast, 1),
                                effective_dpi=q.effective_dpi, skew_deg=q.skew_deg, edge_cut=q.edge_cut,
-                               blank=q.blank, occlusions=[_box_out(b, im) for b in q.occlusions]) if q else None))
+                               blank=q.blank, occlusions=[_box_out(b, im, prepared_frame=False)
+                                                          for b in q.occlusions]) if q else None))
 
     tables_out = []
     for t in tables:

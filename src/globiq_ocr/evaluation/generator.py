@@ -403,22 +403,36 @@ def generate_document(doc_type: str, family: int, seed: int, out_dir: Path, spec
 
     # item table
     cols = TABLE_LAYOUT[doc_type]
+    def col_w(c: str, size: float) -> float:
+        head = d.width(COLS[c][family - 1], bold=True, size=size)
+        cell = max(d.width(it[c], size=size) for it in v["_items"])
+        return max(head, cell) + 12
+    tsize = d.size
+    widths = [col_w(c, tsize) for c in cols]
+    avail = PAGE_W - 50 - 40
+    if sum(widths) > avail:  # shrink the table font so every column fits (as real documents do)
+        tsize = max(7.0, tsize * avail / sum(widths))
+        widths = [col_w(c, tsize) for c in cols]
+    extra = max(0.0, avail - sum(widths))
+    if "item_description" in cols:  # spare width goes to the description column
+        widths[cols.index("item_description")] += min(extra, 90)
     xs, x = [], 50
-    for c in cols:
+    for wdt in widths:
         xs.append(x)
-        x += COL_WIDTH[c] + (25 if c == "item_description" and doc_type != "purchase_order" else 0)
+        x += wdt
     right_edge = x
+
 
     def draw_header(yh: float) -> float:
         texts = []
         for c, cx in zip(cols, xs):
             t = COLS[c][family - 1]
-            d.text(cx + 2, yh, t, bold=True, record=False)
+            d.text(cx + 2, yh, t, bold=True, record=False, size=tsize)
             texts.append(t)
         truth.page_lines[d.page].append(" ".join(texts))
         if st["ruled"]:
             d.c.line(46, PAGE_H - yh - 6, right_edge, PAGE_H - yh - 6)
-            d.c.line(46, PAGE_H - yh + d.size + 2, right_edge, PAGE_H - yh + d.size + 2)
+            d.c.line(46, PAGE_H - yh + tsize + 2, right_edge, PAGE_H - yh + tsize + 2)
         return yh + lh * 1.3
 
     y = draw_header(y)
@@ -430,11 +444,11 @@ def generate_document(doc_type: str, family: int, seed: int, out_dir: Path, spec
         texts = []
         for c, cx in zip(cols, xs):
             val = it[c]
-            d.text(cx + 2, y, val, record=False)
+            d.text(cx + 2, y, val, record=False, size=tsize)
             texts.append(val)
             key = f"{c}#{i}"
             truth.fields[key] = {"state": "extracted", "raw_text": val, "page": d.page,
-                                 "box_px": d.box_px(cx + 2, y, val), "acceptable_states": ["extracted"]}
+                                 "box_px": d.box_px(cx + 2, y, val, size=tsize), "acceptable_states": ["extracted"]}
         truth.page_lines[d.page].append(" ".join(texts))
         truth.table_rows.append({"page": d.page, "index": i, "role": "item",
                                  "cells": {c: it[c] for c in cols}})

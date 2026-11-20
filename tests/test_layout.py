@@ -67,3 +67,12 @@ def test_blank_value_takes_nothing_from_next_label():
     label_line = [l for l in lines if l.text.startswith("PO")][0]
     inco = Box(100, 160, 320, 200)
     assert find_value_for_label(label_line.box, label_line, lines, label_boxes=[label_line.box, inco]) == []
+
+
+def test_reading_order_no_duplicates_with_overlapping_regions():
+    lines = build_lines([W("Description", 100, 900), W("Qty", 1000, 900), W("Apples", 100, 980), W("5", 1000, 980),
+                         W("Seller:", 100, 100)], 0)
+    r1, r2 = Box(90, 890, 1100, 1030), Box(95, 895, 1110, 1035)
+    order = reading_order(lines, [r1, r2])
+    assert len(order) == len(lines)
+    assert [l.text for l in order][0] == "Seller:"

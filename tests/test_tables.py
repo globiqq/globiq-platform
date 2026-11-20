@@ -95,3 +95,12 @@ def test_header_cells_close_together_are_split_by_synonym():
                                                  "net_weight"]
     cells = t[0].rows[0].cells
     assert cells["uom"].raw_text == "CTN" and cells["package_count"].raw_text == "211"
+
+
+def test_cell_word_order_with_uneven_word_tops():
+    words = header(200) + [Word("Steel", Box(100, 300, 210, 340), 95.0), Word("Bolts", Box(230, 312, 340, 340), 95.0),
+                           Word("M12", Box(360, 296, 440, 340), 95.0), Word("x", Box(460, 318, 480, 340), 95.0),
+                           Word("80", Box(500, 300, 540, 340), 95.0), Word("100", Box(1100, 300, 1170, 340), 95.0),
+                           Word("PCS", Box(1350, 300, 1430, 340), 95.0)]
+    t = detect_tables([page_lines(words)])
+    assert t[0].rows[0].cells["item_description"].raw_text == "Steel Bolts M12 x 80"

@@ -139,10 +139,24 @@ def _assign(words: list[Word], header: list[Cell]) -> dict[str, list[Word]]:
     return out
 
 
+def _reading_sorted(ws: list[Word]) -> list[Word]:
+    """Words grouped into visual lines by vertical overlap, then left to right."""
+    rows: list[list[Word]] = []
+    for w in sorted(ws, key=lambda w: w.box.center[1]):
+        if rows:
+            ref = Box.union_of([x.box for x in rows[-1]])
+            inter = min(ref.y1, w.box.y1) - max(ref.y0, w.box.y0)
+            if inter >= 0.4 * min(ref.height, w.box.height):
+                rows[-1].append(w)
+                continue
+        rows.append([w])
+    return [w for r in rows for w in sorted(r, key=lambda w: w.box.x0)]
+
+
 def _make_cells(words_by_col: dict[str, list[Word]]) -> dict[str, Cell]:
     cells = {}
     for col, ws in words_by_col.items():
-        ws = sorted(ws, key=lambda w: (round(w.box.y0 / max(w.box.height, 1)), w.box.x0))
+        ws = _reading_sorted(ws)
         cells[col] = Cell(col, " ".join(w.text for w in ws), ws, Box.union_of([w.box for w in ws]))
     return cells
 
@@ -198,7 +212,7 @@ def detect_tables(lines_per_page: list[list[Line]]) -> list[Table]:
             if role == "item" and only_desc and len(table.rows) > start_index:
                 prev = table.rows[-1].cells
                 d = prev.get("item_description")
-                ws = (d.words if d else []) + cells["item_description"].words
+                ws = (d.words if d else []) + _reading_sorted(cells["item_description"].words)
                 prev["item_description"] = Cell("item_description", " ".join(w.text for w in ws), ws,
                                                 Box.union_of([w.box for w in ws]))
             else:

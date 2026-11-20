@@ -94,8 +94,10 @@ def reading_order(lines: list[Line], atomic_regions: list[Box] | None = None) ->
     regions = atomic_regions or []
     free = [l for l in lines if not any(l.box.coverage_by(r) > 0.5 for r in regions)]
     blocks: list[tuple[float, list[Line]]] = []
+    taken: set[int] = set()
     for r in regions:
-        inside = [l for l in lines if l.box.coverage_by(r) > 0.5]
+        inside = [l for l in lines if l.box.coverage_by(r) > 0.5 and id(l) not in taken]
+        taken.update(id(l) for l in inside)
         if inside:
             blocks.append((r.y0, sorted(inside, key=lambda l: (round(l.box.center[1] / med_h), l.box.x0))))
     ordered_free = _order(free, med_h)

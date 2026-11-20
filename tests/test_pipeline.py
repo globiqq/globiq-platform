@@ -145,3 +145,21 @@ def test_cli_extract(tmp_path, invoice_png):
     bad.write_bytes(b"zzz")
     assert main(["extract", str(bad), "-o", str(out)]) == 2
     assert json.loads(out.read_text())["status"] == "rejected"
+
+
+def test_rotated_page_reads_and_boxes_follow_upload_frame(tmp_path):
+    up = text_image(INVOICE)
+    rot = np.ascontiguousarray(np.rot90(up, 3))  # turned 90 degrees clockwise
+    r = process_file(save_png(rot, tmp_path / "rot.png"))
+    f = _fields(r, "invoice_number")[0]
+    assert f.state == "extracted" and f.raw_text == "INV-2024-0876"
+    from PIL import ImageFont
+    from globiq_ocr.types import Box
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 42)
+    x = 1400 + font.getlength("Invoice No: ")
+    l, t, rr, b = font.getbbox("INV-2024-0876")
+    X0, Y0, X1, Y1 = x + l, 350 + t, x + rr, 350 + b
+    H = up.shape[0]
+    # np.rot90 k=3 (clockwise): new_x = H-1-y, new_y = x
+    truth = Box(H - 1 - Y1, X0, H - 1 - Y0, X1)
+    assert Box(*f.evidence[0].box.px).iou(truth) >= 0.5

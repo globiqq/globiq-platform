@@ -48,3 +48,11 @@ def test_skew_detected():
     img = cv2.warpAffine(img, m, (2480, 3508), borderValue=(255, 255, 255))
     q = assess_page(img, 300)
     assert "skewed" in q.issues and abs(abs(q.skew_deg) - 4) < 0.8
+
+
+def test_shadow_does_not_fake_skew():
+    img = text_image(LINES).astype(np.float32)
+    grad = np.linspace(0.62, 1.0, img.shape[1], dtype=np.float32)[None, :, None]
+    img = np.clip((90 + img * 0.6) * grad, 0, 255).astype(np.uint8)
+    q = assess_page(img, 300)
+    assert abs(q.skew_deg) < 0.6 and not q.blank
