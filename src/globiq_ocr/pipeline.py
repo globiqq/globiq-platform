@@ -43,6 +43,8 @@ EXTRA_LINE_FIELDS = {
                                                         "bill_of_lading": "N", "purchase_order": "A"}),
 }
 LINE_ONLY = ["item_description", "quantity", "uom", "unit_price", "hs_code"]
+# Minimum engine score for a crop reading to contradict a PDF text layer (set on the dev split).
+TEXT_LAYER_CHECK_CONF = 50.0
 
 
 @dataclass
@@ -67,7 +69,17 @@ class PageWork:
 
     @property
     def secondary(self) -> str | None:
+        if self.route == "text_layer":
+            return "A"
         return {"A": "B", "B": "A"}.get(self.primary) if self.route == "ocr" else None
+
+
+def _usable(c: Candidate, w: "PageWork") -> bool:
+    """On text-layer pages an OCR reading may only contradict the text layer when it is confident."""
+    if w.route != "text_layer" or c.pass_id == "T":
+        return True
+    mc = c.min_conf
+    return mc is not None and mc >= TEXT_LAYER_CHECK_CONF
 
 
 def _fd(name: str) -> FieldDef:
@@ -83,6 +95,11 @@ def _read_page(img: PageImage, engine: OcrEngine, limits: Limits, accept_conf: f
         w.lines["T"] = build_lines(img.text_words, img.index)
         w.gray = cv2.cvtColor(img.rgb, cv2.COLOR_RGB2GRAY)
         w.primary = "T"
+        # OCR of the rendered page: the visible text, used to check the text layer
+        try:
+            w.lines["A"] = build_lines(engine.recognize(w.gray, timeout_s=limits.page_timeout_s), img.index)
+        except OcrTimeout:
+            w.issues.append("text_layer_unverified")
         return w
     if w.quality.blank:
         w.route = "none"
@@ -151,36 +168,6 @@ def _evidence(c: Candidate, pages: dict[int, PageImage]) -> Evidence:
     return Evidence(page=c.page, box=_box_out(c.box, pages[c.page]), source=src, pass_id=c.pass_id)
 
 
-def _text_layer_check(dec: FieldDecision, pages: dict[int, PageImage], engine: OcrEngine) -> None:
-    c = dec.chosen
-    if c is None or not c.pass_id.startswith("T") or dec.state not in ("extracted", "ambiguous"):
-        return
-    rgb = pages[c.page].rgb
-    b = c.box
-    pad = max(6, int(b.height * 0.4))
-    y0, y1 = int(max(0, b.y0 - pad)), int(min(rgb.shape[0], b.y1 + pad))
-    x0, x1 = int(max(0, b.x0 - pad)), int(min(rgb.shape[1], b.x1 + pad))
-    crop = cv2.cvtColor(rgb[y0:y1, x0:x1], cv2.COLOR_RGB2GRAY)
-    crop = cv2.resize(crop, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
-    crop = cv2.copyMakeBorder(crop, 30, 30, 30, 30, cv2.BORDER_CONSTANT, value=255)
-    checker = TesseractEngine(lang=engine.lang, psm=7) if isinstance(engine, TesseractEngine) else engine
-    try:
-        words = checker.recognize(crop, timeout_s=10)
-    except OcrTimeout:
-        return
-    words = [Word(w.text, Box(w.box.x0 / 2, w.box.y0 / 2, w.box.x1 / 2, w.box.y1 / 2), w.conf) for w in words]
-    seen = " ".join(w.text for w in sorted(words, key=lambda w: w.box.x0))
-    if re.sub(r"\s", "", seen) != re.sub(r"\s", "", c.raw_text):
-        if dec.state == "extracted":
-            dec.state = "ambiguous"
-        dec.reasons.append("text_layer_mismatch")
-        dec.normalized = None
-        alt_words = [Word(w.text, Box(w.box.x0 - 15 + x0, w.box.y0 - 15 + y0, w.box.x1 - 15 + x0,
-                                      w.box.y1 - 15 + y0), w.conf) for w in words] or c.words
-        dec.alternatives.append(Candidate(c.field, seen, c.label_text, alt_words, c.page, c.link, "OCR",
-                                          c.row_ref))
-
-
 def _field_out(fd: FieldDef, dec: FieldDecision, pages: dict[int, PageImage], level: str,
                row_ref: int | None, engine_name: str) -> FieldOut:
     c = dec.chosen
@@ -200,7 +187,8 @@ def _field_out(fd: FieldDef, dec: FieldDecision, pages: dict[int, PageImage], le
             continue
         seen.add(a.raw_text)
         reason = ("lookalike" if a.pass_id.endswith(":lookalike") else
-                  "text_layer_ocr" if a.pass_id == "OCR" else "other_pass_or_location")
+                  "visible_text_ocr" if c is not None and c.pass_id == "T" and a.pass_id == "A"
+                  else "other_pass_or_location")
         out.alternatives.append(Alternative(raw_text=a.raw_text, reason=reason, evidence=[_evidence(a, pages)]))
     return out
 
@@ -282,7 +270,7 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
         if not w.lines:
             continue
         cands, seen = extract_header_fields(w.lines, w.index)
-        header += [c for c in cands if not in_table(c)]
+        header += [c for c in cands if not in_table(c) and _usable(c, w)]
         merged: dict[str, Box] = {}
         for pid in [w.primary] + [p for p in ("T", "A", "B") if p != w.primary]:
             for f, b in seen.get(pid, {}).items():
@@ -339,6 +327,7 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
     sec_cands = line_item_candidates(tables_b, "B")
     for c in sec_cands:
         c.pass_id = work[c.page].secondary or "B"
+    sec_cands = [c for c in sec_cands if _usable(c, work[c.page])]
     for c in prim_cands:
         group = [c] + [s for s in sec_cands if s.field == c.field and s.page == c.page and s.box.iou(c.box) > 0.2]
         fd = _fd(c.field)
@@ -350,7 +339,8 @@ def _process(path, intake, given, limits, th, engine, cfg, started) -> DocumentR
             decisions.append((fd, decide_state(fd, dtype.type, [], coverage, th), "line", None))
 
     for fd, dec, _, _ in decisions:
-        _text_layer_check(dec, pages, engine)
+        if dec.chosen is not None and dec.chosen.pass_id == "T" and "passes_disagree" in dec.reasons:
+            dec.reasons = ["text_layer_mismatch" if r == "passes_disagree" else r for r in dec.reasons]
 
     fields_out = [_field_out(fd, dec, pages, level, row, engine.name) for fd, dec, level, row in decisions]
 

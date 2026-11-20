@@ -161,3 +161,73 @@ def run_cli(args) -> int:
     print(json.dumps({k: o[k] for k in ("field_accuracy", "precision", "recall", "silent_error_rate",
                                          "state_accuracy", "abstention_rate")}, indent=1))
     return 0
+
+
+def _pct(v) -> str:
+    return "—" if v is None else f"{100 * v:.1f}%"
+
+
+def write_markdown(agg: dict, sweep_rows: list[dict] | None, path: Path, title: str) -> None:
+    o = agg["overall"]
+    L = [f"# {title}", "",
+         "**Data:** synthetic documents generated for this evaluation (truth exact by construction, not manually "
+         "verified real-world truth). Results describe behaviour under controlled damage, not performance on real "
+         "scans.", "",
+         f"Documents: {agg['n_documents']} · pages: {agg['n_pages']} · fields scored: {o['n_fields']} "
+         f"(readable values: {o['n_readable']}) · engine: Tesseract 5.3.4 `eng` (fast model), psm "
+         f"{agg['config']['psm']}, acceptance threshold {agg['config']['accept_word_conf']}", "",
+         "## Overall", "",
+         "| Metric | Value |", "|---|---|",
+         f"| Field accuracy (raw text exact) | {_pct(o['field_accuracy'])} |",
+         f"| Precision of extracted values | {_pct(o['precision'])} |",
+         f"| Recall | {_pct(o['recall'])} |", f"| F1 | {_pct(o['f1'])} |",
+         f"| **Silent errors** (wrong value reported as extracted) | {o['silent_errors']} of {o['n_extracted']} "
+         f"({_pct(o['silent_error_rate'])}) |",
+         f"| Field-state accuracy | {_pct(o['state_accuracy'])} |",
+         f"| Abstention (readable value held back as ambiguous/unreadable) | {_pct(o['abstention_rate'])} "
+         f"(justified {o['abstain_justified']}, unnecessary {o['abstain_unnecessary']}) |",
+         f"| Missed readable values | {o['missed']} |",
+         f"| Evidence box IoU ≥ 0.5 (correct values) | {_pct(o['evidence_iou50'])} |",
+         f"| Page CER / WER (reading order) | {_pct(agg['cer'])} / {_pct(agg['wer'])} |",
+         f"| Table item rows (truth / predicted) | {agg['table_rows']['truth']} / {agg['table_rows']['pred']} |"]
+    if agg.get("seconds_per_page"):
+        L.append(f"| Seconds per page (median / p95), 2 CPU cores | {agg['seconds_per_page']['median']} / "
+                 f"{agg['seconds_per_page']['p95']} |")
+    L.append(f"| Peak memory per worker | {agg.get('peak_rss_mb')} MB |")
+    L += ["", "## By condition", "", "| Condition | Field acc. | Silent errors | State acc. | Abstention | CER |",
+          "|---|---|---|---|---|---|"]
+    for c, v in agg["by_condition"].items():
+        L.append(f"| {c} | {_pct(v['field_accuracy'])} | {v['silent_errors']} / {v['n_extracted']} | "
+                 f"{_pct(v['state_accuracy'])} | {_pct(v['abstention_rate'])} | {_pct(agg['cer_by_condition'][c]['cer'])} |")
+    L += ["", "## By document type", "", "| Type | Field acc. | Silent errors | State acc. | Abstention |",
+          "|---|---|---|---|---|"]
+    for c, v in agg["by_doc_type"].items():
+        L.append(f"| {c} | {_pct(v['field_accuracy'])} | {v['silent_errors']} / {v['n_extracted']} | "
+                 f"{_pct(v['state_accuracy'])} | {_pct(v['abstention_rate'])} |")
+    L += ["", "## By field", "", "| Field | Scored | Field acc. | Precision | Recall | Silent errors | State acc. |",
+          "|---|---|---|---|---|---|---|"]
+    for c, v in agg["by_field"].items():
+        L.append(f"| {c} | {v['n_fields']} | {_pct(v['field_accuracy'])} | {_pct(v['precision'])} | "
+                 f"{_pct(v['recall'])} | {v['silent_errors']} | {_pct(v['state_accuracy'])} |")
+    states = list(agg["state_confusion"])
+    L += ["", "## Field-state confusion (rows: truth, columns: reported)", "",
+          "| truth \\ reported | " + " | ".join(states) + " |", "|---" * (len(states) + 1) + "|"]
+    for t in states:
+        if sum(agg["state_confusion"][t].values()):
+            L.append(f"| {t} | " + " | ".join(str(agg["state_confusion"][t][p]) for p in states) + " |")
+    L += ["", "Truth `extracted` includes values deliberately damaged (stamp, crop) whose acceptable states are "
+          "`unreadable`/`ambiguous`; state accuracy counts those as correct.", "",
+          "## What the engine score meant", "", "| Score band | Values | Value correct |", "|---|---|---|"]
+    for b, v in agg["score_bands"].items():
+        L.append(f"| {b} | {v['n']} | {_pct(v['value_correct'])} |")
+    if sweep_rows:
+        L += ["", "## Threshold trade-off (replayed)", "", "| Threshold | Extracted | Silent errors | Silent-error rate "
+              "| Held back | Recall |", "|---|---|---|---|---|---|"]
+        for r in sweep_rows:
+            L.append(f"| {r['threshold']} | {r['extracted']} | {r['silent_errors']} | {_pct(r['silent_error_rate'])} | "
+                     f"{r['abstained']} | {_pct(r['recall'])} |")
+    if agg.get("specials"):
+        L += ["", "## Seeded special cases (non-correct outcomes only)", ""]
+        for k, v in agg["specials"].items():
+            L.append(f"- `{k}`: " + (", ".join(f"{f}={o}" for f, o in v.items()) if v else "all correct"))
+    path.write_text("\n".join(L) + "\n", encoding="utf-8")

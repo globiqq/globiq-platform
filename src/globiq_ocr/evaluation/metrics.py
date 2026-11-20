@@ -210,3 +210,35 @@ def aggregate(scores: list[dict]) -> dict:
         q = sorted(secs)
         out["seconds_per_page"] = {"median": round(_st.median(q), 2), "p95": round(q[int(0.95 * (len(q) - 1))], 2)}
     return out
+
+
+def sweep(scores: list[dict], thresholds: list[float]) -> list[dict]:
+    """Replay the confidence rule at other thresholds from stored scores and reasons (no OCR re-run).
+
+    A value is extracted at threshold t when its only obstacle was confidence and its score >= t; values held
+    back for any other reason stay held back. Text-layer values (no score) are unchanged.
+    """
+    rows = []
+    items = [f for s in scores for f in s["fields"].values()
+             if f["pred_raw"] is not None and f["pred_state"] in ("extracted", "ambiguous", "unreadable")]
+    readable = [f for s in scores for f in s["fields"].values()
+                if f["truth_state"] == "extracted" and f["truth_raw"] is not None and f["acceptable"] == ["extracted"]]
+    for t in thresholds:
+        correct = wrong = abstained = 0
+        for f in items:
+            other = [r for r in f["reasons"] if r != "low_confidence"]
+            if f["score"] is None:
+                extracted = f["pred_state"] == "extracted"
+            else:
+                extracted = not other and f["score"] >= t
+            if not extracted:
+                abstained += 1
+                continue
+            ok = f["truth_raw"] is not None and _ws(f["pred_raw"]) == _ws(f["truth_raw"]) and \
+                "extracted" in (f["acceptable"] or [])
+            correct += ok
+            wrong += not ok
+        rows.append({"threshold": t, "extracted": correct + wrong, "silent_errors": wrong,
+                     "silent_error_rate": _rate(wrong, correct + wrong), "abstained": abstained,
+                     "recall": _rate(correct, len(readable))})
+    return rows

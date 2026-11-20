@@ -163,3 +163,14 @@ def test_rotated_page_reads_and_boxes_follow_upload_frame(tmp_path):
     # np.rot90 k=3 (clockwise): new_x = H-1-y, new_y = x
     truth = Box(H - 1 - Y1, X0, H - 1 - Y0, X1)
     assert Box(*f.evidence[0].box.px).iou(truth) >= 0.5
+
+
+def test_text_layer_check_ignores_label_punctuation(tmp_path):
+    # value right after "Packages:" and boxed lines nearby must not raise a mismatch
+    p = text_pdf(tmp_path / "pl.pdf", [[(72, 80, "PACKING LIST"), (72, 120, "Total Packages: 751"),
+                                        (72, 140, "Package Type: Cartons"), (72, 160, "Seller: Alpha Trading Ltd"),
+                                        (72, 180, "Total Gross Weight: 16,696.92 kg")]])
+    r = process_file(p)
+    for name in ("package_count", "package_type", "gross_weight"):
+        f = _fields(r, name)[0]
+        assert "text_layer_mismatch" not in f.reasons, (name, f.alternatives)

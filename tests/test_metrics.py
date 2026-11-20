@@ -48,3 +48,17 @@ def test_line_fields_matched_by_location_not_index():
     res = doc([F("quantity", "extracted", "60", row=0, box=(100, 200, 150, 240))])
     out = {k: v["outcome"] for k, v in score_document(res, truth, "clean")["fields"].items()}
     assert out == {"quantity#0": "missed", "quantity#1": "correct"}
+
+
+def test_threshold_sweep_replays_states():
+    from globiq_ocr.evaluation.metrics import sweep
+    rec = lambda raw, truth, score, state="extracted", reasons=(): {
+        "outcome": "", "truth_state": "extracted", "acceptable": ["extracted"], "pred_state": state,
+        "truth_raw": truth, "pred_raw": raw, "score": score, "reasons": list(reasons), "box_iou": None}
+    scores = [{"fields": {"a": rec("100", "100", 92), "b": rec("1O0", "100", 70, "ambiguous", ["low_confidence"]),
+                          "c": rec("INV-9", "INV-8", 85), "d": rec("X", "X", 60, "ambiguous", ["passes_disagree"])},
+               "spurious_line_values": 0}]
+    s = {row["threshold"]: row for row in sweep(scores, [60, 80, 90])}
+    assert s[60]["silent_errors"] == 2       # b (now extracted, wrong) and c
+    assert s[80]["silent_errors"] == 1       # c only
+    assert s[90]["silent_errors"] == 0 and s[90]["abstained"] == 3
