@@ -206,6 +206,9 @@ def decide_state(fd: FieldDef, doctype: str | None, cands: list[Candidate], cove
         flag("ambiguous", refusal)
     elif refusal in ("not_a_number", "not_a_weight") and fd.kind in ("number", "amount", "weight"):
         flag("ambiguous", "format_check_failed")
+    elif fd.kind in ("number", "amount", "weight") and \
+            sum(1 for t in chosen.raw_text.split() if re.search(r"\d", t)) > 1:
+        flag("ambiguous", "format_check_failed")  # one field, one number: "77 71" may be 77.71
     if fd.kind in ("code", "container", "swift", "iban") and re.search(r"[^A-Za-z0-9\-/._ ]", chosen.raw_text):
         flag("ambiguous", "unexpected_character")
         fixed = chosen.raw_text.replace("$", "S").replace("§", "S")

@@ -1,66 +1,66 @@
 [
  {
   "threshold": 50,
-  "extracted": 8915,
-  "silent_errors": 568,
-  "silent_error_rate": 0.0637,
-  "abstained": 527,
-  "recall": 0.8459
+  "extracted": 9098,
+  "silent_errors": 121,
+  "silent_error_rate": 0.0133,
+  "abstained": 665,
+  "recall": 0.9097
  },
  {
   "threshold": 60,
-  "extracted": 8876,
-  "silent_errors": 563,
-  "silent_error_rate": 0.0634,
-  "abstained": 566,
-  "recall": 0.8424
+  "extracted": 9053,
+  "silent_errors": 116,
+  "silent_error_rate": 0.0128,
+  "abstained": 710,
+  "recall": 0.9057
  },
  {
   "threshold": 70,
-  "extracted": 8797,
-  "silent_errors": 552,
-  "silent_error_rate": 0.0627,
-  "abstained": 645,
-  "recall": 0.8355
+  "extracted": 8975,
+  "silent_errors": 106,
+  "silent_error_rate": 0.0118,
+  "abstained": 788,
+  "recall": 0.8988
  },
  {
   "threshold": 75,
-  "extracted": 8763,
-  "silent_errors": 541,
-  "silent_error_rate": 0.0617,
-  "abstained": 679,
-  "recall": 0.8332
+  "extracted": 8943,
+  "silent_errors": 98,
+  "silent_error_rate": 0.011,
+  "abstained": 820,
+  "recall": 0.8963
  },
  {
   "threshold": 80,
-  "extracted": 8732,
-  "silent_errors": 537,
-  "silent_error_rate": 0.0615,
-  "abstained": 710,
-  "recall": 0.8305
+  "extracted": 8908,
+  "silent_errors": 95,
+  "silent_error_rate": 0.0107,
+  "abstained": 855,
+  "recall": 0.8931
  },
  {
   "threshold": 85,
-  "extracted": 8642,
-  "silent_errors": 533,
-  "silent_error_rate": 0.0617,
-  "abstained": 800,
-  "recall": 0.8217
+  "extracted": 8821,
+  "silent_errors": 94,
+  "silent_error_rate": 0.0107,
+  "abstained": 942,
+  "recall": 0.8844
  },
  {
   "threshold": 90,
-  "extracted": 8313,
-  "silent_errors": 496,
-  "silent_error_rate": 0.0597,
-  "abstained": 1129,
-  "recall": 0.7922
+  "extracted": 8496,
+  "silent_errors": 82,
+  "silent_error_rate": 0.0097,
+  "abstained": 1267,
+  "recall": 0.8527
  },
  {
   "threshold": 95,
-  "extracted": 6759,
-  "silent_errors": 361,
-  "silent_error_rate": 0.0534,
-  "abstained": 2683,
-  "recall": 0.6484
+  "extracted": 6952,
+  "silent_errors": 56,
+  "silent_error_rate": 0.0081,
+  "abstained": 2811,
+  "recall": 0.6988
  }
 ]

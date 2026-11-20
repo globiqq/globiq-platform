@@ -4,7 +4,7 @@
   "extracted": 14028,
   "silent_errors": 13,
   "silent_error_rate": 0.0009,
-  "abstained": 229,
+  "abstained": 231,
   "recall": 0.9835
  },
  {
@@ -12,7 +12,7 @@
   "extracted": 14017,
   "silent_errors": 12,
   "silent_error_rate": 0.0009,
-  "abstained": 240,
+  "abstained": 242,
   "recall": 0.9828
  },
  {
@@ -20,7 +20,7 @@
   "extracted": 13957,
   "silent_errors": 10,
   "silent_error_rate": 0.0007,
-  "abstained": 300,
+  "abstained": 302,
   "recall": 0.9787
  },
  {
@@ -28,7 +28,7 @@
   "extracted": 13900,
   "silent_errors": 8,
   "silent_error_rate": 0.0006,
-  "abstained": 357,
+  "abstained": 359,
   "recall": 0.9749
  },
  {
@@ -36,7 +36,7 @@
   "extracted": 13844,
   "silent_errors": 7,
   "silent_error_rate": 0.0005,
-  "abstained": 413,
+  "abstained": 415,
   "recall": 0.971
  },
  {
@@ -44,7 +44,7 @@
   "extracted": 13733,
   "silent_errors": 6,
   "silent_error_rate": 0.0004,
-  "abstained": 524,
+  "abstained": 526,
   "recall": 0.9633
  },
  {
@@ -52,7 +52,7 @@
   "extracted": 13447,
   "silent_errors": 6,
   "silent_error_rate": 0.0004,
-  "abstained": 810,
+  "abstained": 812,
   "recall": 0.9432
  },
  {
@@ -60,7 +60,7 @@
   "extracted": 10990,
   "silent_errors": 0,
   "silent_error_rate": 0.0,
-  "abstained": 3267,
+  "abstained": 3269,
   "recall": 0.7712
  }
 ]

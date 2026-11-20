@@ -11,7 +11,7 @@
   "f1": 0.985,
   "silent_errors": 7,
   "silent_error_rate": 0.0005,
-  "state_accuracy": 0.9763,
+  "state_accuracy": 0.9764,
   "abstention_rate": 0.0244,
   "abstain_justified": 97,
   "abstain_unnecessary": 251,
@@ -29,7 +29,7 @@
    "f1": 0.9836,
    "silent_errors": 1,
    "silent_error_rate": 0.0003,
-   "state_accuracy": 0.9773,
+   "state_accuracy": 0.9771,
    "abstention_rate": 0.0251,
    "abstain_justified": 25,
    "abstain_unnecessary": 51,
@@ -46,7 +46,7 @@
    "f1": 0.9779,
    "silent_errors": 6,
    "silent_error_rate": 0.0017,
-   "state_accuracy": 0.9722,
+   "state_accuracy": 0.9728,
    "abstention_rate": 0.0339,
    "abstain_justified": 58,
    "abstain_unnecessary": 64,
@@ -80,7 +80,7 @@
    "f1": 0.989,
    "silent_errors": 0,
    "silent_error_rate": 0.0,
-   "state_accuracy": 0.9773,
+   "state_accuracy": 0.9776,
    "abstention_rate": 0.0192,
    "abstain_justified": 3,
    "abstain_unnecessary": 72,
@@ -269,7 +269,7 @@
    "f1": 0.9813,
    "silent_errors": 1,
    "silent_error_rate": 0.0009,
-   "state_accuracy": 0.959,
+   "state_accuracy": 0.961,
    "abstention_rate": 0.0316,
    "abstain_justified": 6,
    "abstain_unnecessary": 32,
@@ -373,7 +373,7 @@
    "f1": 0.9925,
    "silent_errors": 1,
    "silent_error_rate": 0.0011,
-   "state_accuracy": 0.9574,
+   "state_accuracy": 0.9582,
    "abstention_rate": 0.0127,
    "abstain_justified": 3,
    "abstain_unnecessary": 9,
@@ -475,7 +475,7 @@
    "f1": 0.9949,
    "silent_errors": 0,
    "silent_error_rate": 0.0,
-   "state_accuracy": 0.9795,
+   "state_accuracy": 0.9803,
    "abstention_rate": 0.0102,
    "abstain_justified": 7,
    "abstain_unnecessary": 4,
@@ -509,7 +509,7 @@
    "f1": 0.6441,
    "silent_errors": 0,
    "silent_error_rate": 0.0,
-   "state_accuracy": 0.9444,
+   "state_accuracy": 0.947,
    "abstention_rate": 0.525,
    "abstain_justified": 18,
    "abstain_unnecessary": 3,
@@ -611,7 +611,7 @@
    "f1": 0.9845,
    "silent_errors": 0,
    "silent_error_rate": 0.0,
-   "state_accuracy": 0.973,
+   "state_accuracy": 0.9713,
    "abstention_rate": 0.0059,
    "abstain_justified": 1,
    "abstain_unnecessary": 5,
@@ -815,7 +815,7 @@
    "f1": 1.0,
    "silent_errors": 0,
    "silent_error_rate": 0.0,
-   "state_accuracy": 0.9773,
+   "state_accuracy": 0.9848,
    "abstention_rate": 0.0,
    "abstain_justified": 0,
    "abstain_unnecessary": 0,
@@ -925,11 +925,11 @@
  "state_confusion": {
   "extracted": {
    "extracted": 13844,
-   "ambiguous": 272,
-   "unreadable": 152,
+   "ambiguous": 273,
+   "unreadable": 155,
    "not_present": 0,
    "not_applicable": 0,
-   "not_processed": 36,
+   "not_processed": 32,
    "missing": 139
   },
   "ambiguous": {
@@ -1018,8 +1018,8 @@
   "pred": 1800
  },
  "seconds_per_page": {
-  "median": 2.83,
-  "p95": 3.33
+  "median": 2.84,
+  "p95": 3.32
  },
  "specials": {
   "commercial_invoice_f1_s1_long_table|clean": {
@@ -1118,8 +1118,8 @@
   "purchase_order_f3_s1_blank_value|clean": {},
   "commercial_invoice_f3_s1_injection_text|clean": {}
  },
- "wall_seconds": 634.8,
- "peak_rss_mb": 810.0,
+ "wall_seconds": 634.6,
+ "peak_rss_mb": 356.8,
  "config": {
   "split": "dev",
   "accept_word_conf": 80.0,

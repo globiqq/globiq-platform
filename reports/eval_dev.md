@@ -1,4 +1,4 @@
-# Development split (layout families 1-3)
+# Development split (layout families 1-3) — used for tuning
 
 **Data:** synthetic documents generated for this evaluation (truth exact by construction, not manually verified real-world truth). Results describe behaviour under controlled damage, not performance on real scans.
 
@@ -19,8 +19,8 @@ Documents: 396 · pages: 429 · fields scored: 22022 (readable values: 14250) ·
 | Evidence box IoU ≥ 0.5 (correct values) | 100.0% |
 | Page CER / WER (reading order) | 3.0% / 3.5% |
 | Table item rows (truth / predicted) | 1793 / 1800 |
-| Seconds per page (median / p95), 2 CPU cores | 2.83 / 3.33 |
-| Peak memory per worker | 810.0 MB |
+| Seconds per page (median / p95), 2 CPU cores | 2.84 / 3.32 |
+| Peak memory per worker | 356.8 MB |
 
 ## By condition
 
@@ -36,16 +36,16 @@ Documents: 396 · pages: 429 · fields scored: 22022 (readable values: 14250) ·
 | rot90 | 97.4% | 1 / 1280 | 98.4% | 2.4% | 2.3% |
 | shadow_low_contrast | 96.0% | 1 / 1262 | 97.5% | 3.7% | 2.6% |
 | skew | 97.0% | 0 / 1274 | 98.0% | 2.7% | 2.3% |
-| stamp | 96.4% | 1 / 1159 | 95.9% | 3.2% | 6.6% |
+| stamp | 96.4% | 1 / 1159 | 96.1% | 3.2% | 6.6% |
 
 ## By document type
 
 | Type | Field acc. | Silent errors | State acc. | Abstention |
 |---|---|---|---|---|
 | bill_of_lading | 96.8% | 1 / 2935 | 97.7% | 2.5% |
-| commercial_invoice | 95.8% | 6 / 3454 | 97.2% | 3.4% |
+| commercial_invoice | 95.8% | 6 / 3454 | 97.3% | 3.4% |
 | packing_list | 97.8% | 0 / 3632 | 97.8% | 2.0% |
-| purchase_order | 97.8% | 0 / 3823 | 97.7% | 1.9% |
+| purchase_order | 97.8% | 0 / 3823 | 97.8% | 1.9% |
 
 ## By field
 
@@ -56,7 +56,7 @@ Documents: 396 · pages: 429 · fields scored: 22022 (readable values: 14250) ·
 | buyer_name | 396 | 100.0% | 100.0% | 100.0% | 0 | 100.0% |
 | buyer_tax_id | 396 | — | — | — | 0 | 100.0% |
 | carrier | 396 | 100.0% | 100.0% | 100.0% | 0 | 100.0% |
-| cbm | 1221 | 98.6% | 99.9% | 98.6% | 1 | 95.7% |
+| cbm | 1221 | 98.6% | 99.9% | 98.6% | 1 | 95.8% |
 | consignee | 396 | 100.0% | 100.0% | 100.0% | 0 | 100.0% |
 | container_number | 396 | 96.0% | 100.0% | 96.0% | 0 | 99.0% |
 | currency | 396 | 100.0% | 100.0% | 100.0% | 0 | 100.0% |
@@ -64,13 +64,13 @@ Documents: 396 · pages: 429 · fields scored: 22022 (readable values: 14250) ·
 | discount | 396 | — | — | — | 0 | 100.0% |
 | gross_weight | 1221 | 99.0% | 100.0% | 99.0% | 0 | 98.0% |
 | hs_code | 737 | 99.8% | 100.0% | 99.8% | 0 | 99.9% |
-| iban | 396 | 47.5% | 100.0% | 47.5% | 0 | 94.4% |
+| iban | 396 | 47.5% | 100.0% | 47.5% | 0 | 94.7% |
 | incoterms | 396 | 99.6% | 100.0% | 99.6% | 0 | 99.8% |
 | invoice_number | 396 | 100.0% | 100.0% | 100.0% | 0 | 100.0% |
 | item_code | 440 | 98.0% | 100.0% | 98.0% | 0 | 98.0% |
 | item_description | 1793 | 91.2% | 100.0% | 91.2% | 0 | 91.1% |
 | net_weight | 803 | 100.0% | 100.0% | 100.0% | 0 | 99.8% |
-| package_count | 1221 | 96.9% | 100.0% | 96.9% | 0 | 97.3% |
+| package_count | 1221 | 96.9% | 100.0% | 96.9% | 0 | 97.1% |
 | package_type | 396 | 97.8% | 100.0% | 97.8% | 0 | 97.7% |
 | payment_terms | 396 | 100.0% | 100.0% | 100.0% | 0 | 100.0% |
 | po_number | 396 | 100.0% | 100.0% | 100.0% | 0 | 100.0% |
@@ -82,7 +82,7 @@ Documents: 396 · pages: 429 · fields scored: 22022 (readable values: 14250) ·
 | supplier_name | 396 | 100.0% | 100.0% | 100.0% | 0 | 100.0% |
 | supplier_tax_id | 396 | 100.0% | 100.0% | 100.0% | 0 | 100.0% |
 | swift | 396 | 98.0% | 100.0% | 98.0% | 0 | 99.8% |
-| total_value | 396 | 100.0% | 100.0% | 100.0% | 0 | 97.7% |
+| total_value | 396 | 100.0% | 100.0% | 100.0% | 0 | 98.5% |
 | unit_price | 1166 | 99.4% | 100.0% | 99.4% | 0 | 99.5% |
 | uom | 1474 | 94.7% | 100.0% | 94.7% | 0 | 95.0% |
 | vessel | 396 | 99.0% | 100.0% | 99.0% | 0 | 99.8% |
@@ -91,7 +91,7 @@ Documents: 396 · pages: 429 · fields scored: 22022 (readable values: 14250) ·
 
 | truth \ reported | extracted | ambiguous | unreadable | not_present | not_applicable | not_processed | missing |
 |---|---|---|---|---|---|---|---|
-| extracted | 13844 | 272 | 152 | 0 | 0 | 36 | 139 |
+| extracted | 13844 | 273 | 155 | 0 | 0 | 32 | 139 |
 | not_present | 0 | 0 | 0 | 3001 | 0 | 1212 | 0 |
 | not_applicable | 0 | 0 | 0 | 0 | 3366 | 0 | 0 |
 
@@ -112,14 +112,14 @@ Truth `extracted` includes values deliberately damaged (stamp, crop) whose accep
 
 | Threshold | Extracted | Silent errors | Silent-error rate | Held back | Recall |
 |---|---|---|---|---|---|
-| 50 | 14028 | 13 | 0.1% | 229 | 98.4% |
-| 60 | 14017 | 12 | 0.1% | 240 | 98.3% |
-| 70 | 13957 | 10 | 0.1% | 300 | 97.9% |
-| 75 | 13900 | 8 | 0.1% | 357 | 97.5% |
-| 80 | 13844 | 7 | 0.1% | 413 | 97.1% |
-| 85 | 13733 | 6 | 0.0% | 524 | 96.3% |
-| 90 | 13447 | 6 | 0.0% | 810 | 94.3% |
-| 95 | 10990 | 0 | 0.0% | 3267 | 77.1% |
+| 50 | 14028 | 13 | 0.1% | 231 | 98.4% |
+| 60 | 14017 | 12 | 0.1% | 242 | 98.3% |
+| 70 | 13957 | 10 | 0.1% | 302 | 97.9% |
+| 75 | 13900 | 8 | 0.1% | 359 | 97.5% |
+| 80 | 13844 | 7 | 0.1% | 415 | 97.1% |
+| 85 | 13733 | 6 | 0.0% | 526 | 96.3% |
+| 90 | 13447 | 6 | 0.0% | 812 | 94.3% |
+| 95 | 10990 | 0 | 0.0% | 3269 | 77.1% |
 
 ## Seeded special cases (non-correct outcomes only)
 

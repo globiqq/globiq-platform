@@ -162,3 +162,10 @@ def test_hs_code_format_checked():
     assert d("hs_code", [cand("hs_code", "8911.46.92")], doctype="purchase_order").state == "extracted"
     r = d("hs_code", [cand("hs_code", "8911 46")], doctype="purchase_order")
     assert r.state == "ambiguous" and "format_check_failed" in r.reasons
+
+
+def test_numeric_field_with_two_numbers_is_ambiguous():
+    r = d("unit_price", [cand("unit_price", "77 71")], doctype="purchase_order")
+    assert r.state == "ambiguous" and "format_check_failed" in r.reasons
+    assert d("total_value", [cand("total_value", "USD 12,450.00")]).state == "extracted"
+    assert d("gross_weight", [cand("gross_weight", "2,500.00 kg")], doctype="packing_list").state == "extracted"
