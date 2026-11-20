@@ -69,7 +69,7 @@ LABELS = {  # field -> label per family (all must exist in the dictionary)
     "net_weight": ["Total Net Weight", "Net Weight", "TOTAL NET WEIGHT", "Net Weight", "Total Net Weight"],
     "gross_weight": ["Total Gross Weight", "Gross Weight", "TOTAL GROSS WEIGHT", "Gross Weight", "Total Gross Weight"],
     "package_count": ["Total Packages", "Number of Packages", "TOTAL CARTONS", "No. of Packages", "Total Packages"],
-    "package_type": ["Package Type", "Packing", "PACKAGE TYPE", "Kind of Packages", "Package Type"],
+    "package_type": ["Package Type", "Type of Packing", "PACKAGE TYPE", "Kind of Packages", "Package Type"],
     "cbm": ["Total CBM", "Total Volume", "MEASUREMENT", "Total CBM", "Volume"],
     "bl_number": ["B/L No", "Bill of Lading No", "B/L NUMBER", "BL No", "B/L No"],
     "carrier": ["Carrier", "Shipping Line", "CARRIER", "Ocean Carrier", "Carrier"],

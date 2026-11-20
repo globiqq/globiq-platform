@@ -88,7 +88,7 @@ FIELDS: dict[str, FieldDef] = {f.name: f for f in [
     _f("hs_code", "line", "code", "O O O A", []),
     _f("package_count", "shipment", "number", "O A A N",
        ["total packages", "no. of packages", "number of packages", "total cartons", "packages"]),
-    _f("package_type", "shipment", "text", "O A A N", ["package type", "packing", "kind of packages"]),
+    _f("package_type", "shipment", "text", "O A A N", ["package type", "kind of packages", "type of packing"]),
     _f("cbm", "shipment", "number", "N A O N", ["total cbm", "measurement", "volume", "cbm", "total volume"]),
     _f("bl_number", "header", "code", "O O A N", ["b/l no", "b/l number", "bill of lading no", "bl no", "b/l #"]),
     _f("carrier", "header", "text", "N N A N", ["carrier", "shipping line", "ocean carrier"]),

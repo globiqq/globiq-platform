@@ -83,3 +83,15 @@ def test_line_item_candidates():
 
 def test_no_table_without_header():
     assert detect_tables([page_lines(sum(ITEMS, []))]) == []
+
+
+def test_header_cells_close_together_are_split_by_synonym():
+    # "Unit" and "Cartons" so close they form one segment; "Net Weight (kg)" has a unit suffix
+    words = row(200, [(100, "Description"), (1100, "Qty"), (1300, "Unit"), (1420, "Cartons"),
+                      (1650, "Net Weight (kg)")])
+    words += row(300, [(100, "Dried Dates"), (1100, "1,270"), (1300, "CTN"), (1420, "211"), (1650, "13,276.90")])
+    t = detect_tables([page_lines(words)])
+    assert [c.column for c in t[0].header] == ["item_description", "quantity", "uom", "package_count",
+                                                 "net_weight"]
+    cells = t[0].rows[0].cells
+    assert cells["uom"].raw_text == "CTN" and cells["package_count"].raw_text == "211"

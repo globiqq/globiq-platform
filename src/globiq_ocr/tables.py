@@ -72,22 +72,54 @@ def _rows_of(lines: list[Line]) -> list[list[Line]]:
     return [sorted(r, key=lambda l: l.box.x0) for r in rows]
 
 
-def _find_header(rows: list[list[Line]]) -> int | None:
-    for i, r in enumerate(rows):
-        if sum(_column_for(l.text) is not None for l in r) >= MIN_HEADER_COLUMNS:
-            return i
-    return None
+_MAX_SYN_WORDS = max(len(syn.split()) for syn, _ in _SYN)
 
 
-def _header_cells(row: list[Line]) -> list[Cell]:
-    cells, used = [], set()
-    for l in row:
-        col = _column_for(l.text)
-        if col is None or col in used:
-            col = "col:" + _norm(l.text).replace(" ", "_")
-        used.add(col)
-        cells.append(Cell(col, l.text, l.words, l.box))
+def _header_cells_from_words(words: list[Word]) -> list[Cell]:
+    """Split a header row into cells by matching column synonyms over consecutive words."""
+    words = sorted(words, key=lambda w: w.box.x0)
+    cells: list[Cell] = []
+    used: set[str] = set()
+    i = 0
+    med_h = statistics.median(w.box.height for w in words) if words else 1.0
+    while i < len(words):
+        match = None
+        for k in range(min(_MAX_SYN_WORDS + 1, len(words) - i), 0, -1):
+            seg = words[i:i + k]
+            if any(seg[j + 1].box.x0 - seg[j].box.x1 > 2.5 * med_h for j in range(k - 1)):
+                continue
+            col = _column_for(" ".join(w.text for w in seg))
+            if col is not None and col not in used:
+                match = (col, seg)
+                break
+        if match:
+            col, seg = match
+            # absorb a following unit suffix such as "(kg)"
+            j = i + len(seg)
+            if j < len(words) and re.fullmatch(r"\(.*\)", words[j].text):
+                seg = seg + [words[j]]
+            used.add(col)
+            cells.append(Cell(col, " ".join(w.text for w in seg), seg, Box.union_of([w.box for w in seg])))
+            i += len(seg)
+            continue
+        w = words[i]
+        if cells and cells[-1].column.startswith("col:") and w.box.x0 - cells[-1].box.x1 <= 2.5 * med_h:
+            prev = cells[-1]
+            ws = prev.words + [w]
+            text = prev.raw_text + " " + w.text
+            cells[-1] = Cell("col:" + _norm(text).replace(" ", "_"), text, ws, Box.union_of([x.box for x in ws]))
+        else:
+            cells.append(Cell("col:" + _norm(w.text).replace(" ", "_"), w.text, [w], w.box))
+        i += 1
     return cells
+
+
+def _find_header(rows: list[list[Line]]) -> tuple[int, list[Cell]] | None:
+    for i, r in enumerate(rows):
+        cells = _header_cells_from_words([w for l in r for w in l.words])
+        if sum(not c.column.startswith("col:") for c in cells) >= MIN_HEADER_COLUMNS:
+            return i, cells
+    return None
 
 
 def _assign(words: list[Word], header: list[Cell]) -> dict[str, list[Word]]:
@@ -124,11 +156,11 @@ def detect_tables(lines_per_page: list[list[Line]]) -> list[Table]:
     current: Table | None = None
     for page, lines in enumerate(lines_per_page):
         rows = _rows_of(lines)
-        h = _find_header(rows)
-        if h is None:
+        found = _find_header(rows)
+        if found is None:
             current = None
             continue
-        header = _header_cells(rows[h])
+        h, header = found
         if current is not None and _same_columns(current.header, header) and h <= 2:
             table = current
             table.pages.append(page)
