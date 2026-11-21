@@ -4,3 +4,7 @@ __pycache__/
 eval/
 reports/raw/
 .pytest_cache/
+reports/**/raw/
+reports/sub/
+reports/t2/
+reports/psm/scores_*
