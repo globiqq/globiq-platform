@@ -3,7 +3,6 @@
 Decisions taken during implementation where the plan or spec left a choice, with the cost if wrong. Extracted from the build ledger.
 
 - add field `exif_rotation:int=0` to PageImage — spec §8 requires boxes in uploaded frame — cost if wrong: one unused field.
-- TDD skill not loaded as separate file; TDD followed per plan steps — saves context — cost if wrong: none functional.
 - blur flag threshold 0.15 (sigma>=2 at 300dpi) — sigma 1.5 still reads well and a blur flag blocks not_present claims — cost if wrong: some blurred pages claim absence; measured in Task 14
 - box round-trip test checks centre+containment, not corners — axis-aligned boxes of rotated regions grow by design — cost if wrong: evidence boxes on skewed pages slightly larger than text
 - median filter instead of NL-means — 3.5s/page cost — cost if wrong: noisier pass B
@@ -20,7 +19,7 @@ Decisions taken during implementation where the plan or spec left a choice, with
 - score = min word conf of value (kind tesseract_word_conf_min) — spec says engine word score; multi-word values need one number — cost if wrong: naming
 - family 4 uses FreeSans (reportlab cannot embed Inter OTF) — fonts still differ across families — cost if wrong: less font variety
 - truth-box test allows CER<=0.15 on crop — it tests box placement, not OCR — cost if wrong: none
-- mixed_pdf built in dataset step from 2-page docs (page1 text layer + page2 raster); text_layer_mismatch covered by pipeline unit test only — keeps generator single-purpose — cost if wrong: mismatch rate not measured on dataset
+- mixed_pdf built in dataset step from 2-page docs (page1 text layer + page2 raster); tampered text layers covered by a unit test only (false-alarm rate on correct PDFs was measured: 7 of 1,915 values) — keeps generator single-purpose — cost if wrong: detection rate of real tampering not measured
 - line fields matched to truth by evidence-box IoU>=0.2, not row index — one missed row would otherwise shift every later row — cost if wrong: a value read from the wrong cell at the right place counts as matched (then scored by text)
 - under coverage-risk conditions (blur, stamp, crop, shadow, noise) absent fields may be not_present or not_processed — spec §7 coverage rule — cost if wrong: lenient for those states
 - page transforms held in a module-level map during one process_file call — simplest way to map every output box — cost if wrong: not safe for concurrent threads (processes fine)
