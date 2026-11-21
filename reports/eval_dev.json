@@ -1018,8 +1018,8 @@
   "pred": 1800
  },
  "seconds_per_page": {
-  "median": 2.84,
-  "p95": 3.32
+  "median": 2.77,
+  "p95": 3.2
  },
  "specials": {
   "commercial_invoice_f1_s1_long_table|clean": {
@@ -1118,8 +1118,8 @@
   "purchase_order_f3_s1_blank_value|clean": {},
   "commercial_invoice_f3_s1_injection_text|clean": {}
  },
- "wall_seconds": 634.6,
- "peak_rss_mb": 356.8,
+ "wall_seconds": 617.5,
+ "peak_rss_mb": 358.0,
  "config": {
   "split": "dev",
   "accept_word_conf": 80.0,

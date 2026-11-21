@@ -19,8 +19,8 @@ Documents: 132 · pages: 132 · fields scored: 6985 (readable values: 4432) · e
 | Evidence box IoU ≥ 0.5 (correct values) | 100.0% |
 | Page CER / WER (reading order) | 2.5% / 3.7% |
 | Table item rows (truth / predicted) | 528 / 531 |
-| Seconds per page (median / p95), 2 CPU cores | 2.75 / 3.17 |
-| Peak memory per worker | 351.1 MB |
+| Seconds per page (median / p95), 2 CPU cores | 2.73 / 3.13 |
+| Peak memory per worker | 378.8 MB |
 
 ## By condition
 

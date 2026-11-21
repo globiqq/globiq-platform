@@ -41,3 +41,18 @@ def test_doc_types_tiers():
 def test_table_columns():
     for c in ["item_description", "quantity", "uom", "unit_price", "amount", "net_weight", "gross_weight"]:
         assert TABLE_COLUMNS[c]
+
+
+def test_tier2_fields_from_guide():
+    tier2 = {"lc_number": "letter_of_credit", "expiry_date": "letter_of_credit", "presentation_days": "letter_of_credit",
+             "country_of_origin": "certificate_of_origin", "certificate_number": "certificate_of_origin",
+             "report_number": "inspection_certificate", "inspection_result": "inspection_certificate",
+             "acid_number": "customs_declaration", "credit_note_number": "credit_note",
+             "original_invoice_reference": "credit_note", "receipt_number": "receipt", "grn_number": "goods_received_note",
+             "awb_number": "air_waybill", "shipping_order_number": "shipping_order"}
+    for name, dtype in tier2.items():
+        f = FIELDS[name]
+        assert f.applicability[dtype] == "O"
+        assert f.applicability["commercial_invoice"] == "N"
+    # an ordinary invoice label must not be captured by a Tier 2 field
+    assert "invoice reference" not in FIELDS["original_invoice_reference"].labels
