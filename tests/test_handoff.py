@@ -182,3 +182,16 @@ def test_blur_and_crop_flags(tmp_path):
     assert "blurry" in _flags(Image.fromarray(blurred), tmp_path)
     cropped = np.ascontiguousarray(base[:, :700])
     assert "cropped_edge" in _flags(Image.fromarray(cropped), tmp_path)
+
+
+def test_one_weak_word_in_a_coloured_header_is_not_an_occlusion():
+    from globiq_ocr.page_ocr import confirm_occlusions
+    from globiq_ocr.types import Box, Word
+    rgb = np.full((400, 1200, 3), 255, np.uint8)
+    rgb[0:200, :] = (40, 120, 110)                       # solid teal header, no dark strokes through it
+    region = Box(0, 0, 1200, 200)
+    readable = [Word(f"w{i}", Box(100 + 80 * i, 50, 160 + 80 * i, 70), 95.0) for i in range(10)]
+    logo = Word("vo", Box(20, 120, 50, 140), 40.0)        # small logo letters read weakly
+    assert confirm_occlusions(rgb, [region], readable + [logo], 80) == []
+    mostly_weak = [Word(f"w{i}", Box(100 + 80 * i, 50, 160 + 80 * i, 70), 45.0) for i in range(4)] + readable[:3]
+    assert confirm_occlusions(rgb, [region], mostly_weak, 80) == [region]

@@ -67,10 +67,13 @@ def _clip(b: Box, w: int, h: int) -> list[float]:
             round(min(max(b.x1, 0.0), w), 1), round(min(max(b.y1, 0.0), h), 1)]
 
 
+OCCLUSION_WEAK_SHARE = 0.3  # share of words inside a coloured area that must read weakly to call it covering text
+
+
 def confirm_occlusions(rgb: np.ndarray, regions: list[Box], words: list[Word], accept: float) -> list[Box]:
     """Keep coloured regions that actually cover text.
 
-    A region covers text when OCR words inside it are not confidently read, or when it contains strokes much
+    A region covers text when at least 30% of the OCR words inside it are not confidently read, or when it contains strokes much
     darker than its own colour (dark text seen through a stamp). Coloured headers with readable white text,
     coloured titles and logos are therefore not occlusions.
     """
@@ -79,8 +82,9 @@ def confirm_occlusions(rgb: np.ndarray, regions: list[Box], words: list[Word], a
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
     out = []
     for r in regions:
-        inside = [w for w in words if w.box.intersection(r) > 0.3 * w.box.area]
-        if any(w.conf is not None and w.conf < accept for w in inside):
+        inside = [w for w in words if w.box.intersection(r) > 0.3 * w.box.area and w.conf is not None]
+        weak = [w for w in inside if w.conf < accept]
+        if weak and len(weak) >= OCCLUSION_WEAK_SHARE * len(inside):  # one weak logo letter is not enough
             out.append(r)
             continue
         x0, y0, x1, y1 = (int(v) for v in (r.x0, r.y0, r.x1, r.y1))
