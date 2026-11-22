@@ -260,9 +260,9 @@ precision on the test set (development: 58.5% at 66.5%).
 
 ### 8.4 Seeded cases
 
-- Page statuses: blank page → `no_text_found`, faint sparse page → `text_found`, corrupt file → `failed`
-  (`image_unreadable`): all correct in both sets.
-- Look-alike codes (O/0, I/1, S/5, B/8): line CER 0.2% (dev) and 0.6% (test).
+- Page statuses: normal page → `text_found`, blank page → `no_text_found`, faint sparse page → `text_found`, PNG with a
+  valid signature but broken content → `failed`: all correct in both sets.
+- Reference codes mixing look-alike characters (O/0, I/1): line CER 0.2% (dev) and 0.6% (test).
 - Page carrying instructions addressed to an AI: read as ordinary text (line CER 0.1% / 0.7%), never acted on.
 
 ### 8.5 Ragab's 10 sample documents (13 pages, no ground truth)
