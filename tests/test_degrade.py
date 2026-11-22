@@ -34,3 +34,8 @@ def test_low_res_scales_boxes_and_dpi():
 def test_crop_marks_cut_strings():
     img, items, _ = degrade_page(page(), "crop_edge", 1, ITEMS, 150)
     assert items[1].get("cut") and not items[0].get("cut")
+
+
+def test_upright_positions_are_kept():
+    _, items, _ = degrade_page(page(), "rot90", 1, ITEMS, 150)
+    assert items[0]["upright_px"] == ITEMS[0]["box_px"] and items[0]["box_px"] != ITEMS[0]["box_px"]

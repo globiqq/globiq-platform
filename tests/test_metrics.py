@@ -40,3 +40,12 @@ def test_occluded_strings_excluded_from_cer():
         B(2, "100", [600, 250, 660, 280]), B(3, "2,5#0", [100, 500, 300, 530], conf=30, flags=["low_confidence", "occluded"])]}
     s = summarize([score_page(page, items)])
     assert s["line_cer"] == 0 and s["occluded_items_flagged"] == 1.0
+
+
+def test_reading_order_reference_uses_upright_positions():
+    # a page turned 90 degrees: in the image, the first printed line is a column on the right
+    items = [{"text": "first line", "box_px": [900, 100, 930, 400], "upright_px": [100, 100, 400, 130]},
+             {"text": "second line", "box_px": [800, 100, 830, 400], "upright_px": [100, 200, 400, 230]}]
+    page = {"status": "text_found", "quality_flags": ["rotated"], "blocks": [
+        B(0, "first line", [900, 100, 930, 400]), B(1, "second line", [800, 100, 830, 400])]}
+    assert score_page(page, items)["order_cer"] == 0

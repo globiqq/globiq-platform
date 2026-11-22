@@ -56,20 +56,23 @@ def _contains(block, item) -> bool:
 
 
 def _row_order_text(items: list[dict]) -> str:
+    """Printed strings in visual row order of the upright page (the order a reader of the document follows)."""
+    def box(i):
+        return i.get("upright_px", i["box_px"])
     rows: list[list[dict]] = []
-    for it in sorted(items, key=lambda i: (i["box_px"][1] + i["box_px"][3]) / 2):
-        cy = (it["box_px"][1] + it["box_px"][3]) / 2
-        h = it["box_px"][3] - it["box_px"][1]
+    for it in sorted(items, key=lambda i: (box(i)[1] + box(i)[3]) / 2):
+        cy = (box(it)[1] + box(it)[3]) / 2
+        h = box(it)[3] - box(it)[1]
         for row in rows:
-            rcy = _st.median((r["box_px"][1] + r["box_px"][3]) / 2 for r in row)
-            rh = _st.median(r["box_px"][3] - r["box_px"][1] for r in row)
+            rcy = _st.median((box(r)[1] + box(r)[3]) / 2 for r in row)
+            rh = _st.median(box(r)[3] - box(r)[1] for r in row)
             if abs(cy - rcy) <= 0.5 * min(h, rh):
                 row.append(it)
                 break
         else:
             rows.append([it])
-    rows.sort(key=lambda r: _st.median((i["box_px"][1] + i["box_px"][3]) / 2 for i in r))
-    return " ".join(i["text"] for r in rows for i in sorted(r, key=lambda i: i["box_px"][0]))
+    rows.sort(key=lambda r: _st.median((box(i)[1] + box(i)[3]) / 2 for i in r))
+    return " ".join(i["text"] for r in rows for i in sorted(r, key=lambda i: box(i)[0]))
 
 
 def score_page(page: dict, items: list[dict]) -> dict:

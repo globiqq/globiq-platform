@@ -30,6 +30,9 @@ def _tmp_dirs():
 
 
 def test_temp_dirs_removed_on_success_and_error(tmp_path, monkeypatch):
+    own_tmp = tmp_path / "tmp"
+    own_tmp.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(own_tmp))  # isolate from other processes using /tmp
     req = make_request(tmp_path, [(1, page_image(DOC))])
     before = _tmp_dirs()
     process_request(req, tmp_path)

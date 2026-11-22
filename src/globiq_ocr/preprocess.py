@@ -13,7 +13,7 @@ from .types import Box
 
 @dataclass
 class Transform:
-    """3x3 affine matrix mapping original-page pixels to prepared-image pixels."""
+    """3x3 matrix (affine or projective) mapping original-page pixels to prepared-image pixels."""
     m: np.ndarray = field(default_factory=lambda: np.eye(3))
 
     def then(self, step: np.ndarray) -> "Transform":
@@ -23,6 +23,7 @@ class Transform:
     def _apply(m: np.ndarray, b: Box) -> Box:
         pts = np.array([[b.x0, b.y0, 1], [b.x1, b.y0, 1], [b.x0, b.y1, 1], [b.x1, b.y1, 1]]).T
         q = m @ pts
+        q = q[:2] / q[2]  # perspective steps make the matrix projective
         return Box(float(q[0].min()), float(q[1].min()), float(q[0].max()), float(q[1].max()))
 
     def to_prepared(self, b: Box) -> Box:
@@ -41,6 +42,7 @@ class Prepared:
     deskew_deg: float          # detected counter-clockwise skew that was removed
     upscale: float
     issues: list[str] = field(default_factory=list)
+    dewarped: bool = False     # a photographed page was found and straightened to a rectangle
 
 
 def _rot90_ccw_matrix(w: int, h: int) -> np.ndarray:
@@ -73,6 +75,93 @@ def _readable_chars(gray: np.ndarray) -> int:
     return sum(len(t.strip()) for t, c in zip(d["text"], d["conf"]) if float(c) >= 70 and len(t.strip()) > 1)
 
 
+def find_page_quad(gray: np.ndarray) -> np.ndarray | None:
+    """Corners (tl, tr, br, bl) of a sheet of paper photographed on a darker background, or None.
+
+    Only accepted when the sheet is clearly lighter than its surroundings and at least three of its edges lie
+    inside the image, so a scan whose dark header bar touches the border is never cropped."""
+    h, w = gray.shape
+    scale = 1000.0 / max(h, w)
+    small = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+    blur = cv2.GaussianBlur(small, (9, 9), 0)
+    sh, sw = small.shape
+    r = max(3, int(0.02 * max(sh, sw)))
+    ring = np.concatenate([blur[:r].ravel(), blur[-r:].ravel(), blur[:, :r].ravel(), blur[:, -r:].ravel()])
+    table, paper = float(np.median(ring)), float(np.percentile(blur, 90))
+    if paper - table < 40:
+        return None
+    # a low cut between table and paper keeps the darker, badly lit parts of the sheet
+    bright = ((blur > table + 0.3 * (paper - table)) * 255).astype(np.uint8)
+    bright = cv2.morphologyEx(bright, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+    contours, _ = cv2.findContours(bright, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not contours:
+        return None
+    c = max(contours, key=cv2.contourArea)
+    if not 0.30 * sh * sw < cv2.contourArea(c) < 0.97 * sh * sw:
+        return None
+    hull = cv2.convexHull(c)
+    quad = None
+    for eps in (0.02, 0.03, 0.04, 0.05):
+        q = cv2.approxPolyDP(hull, eps * cv2.arcLength(hull, True), True)
+        if len(q) == 4:
+            quad = q
+            break
+    if quad is None:
+        return None
+    pts = quad.reshape(4, 2).astype(np.float32)
+    margin = 0.01 * max(sh, sw)
+    edges_inside = 0
+    for a, b in zip(pts, np.roll(pts, -1, axis=0)):
+        mid = (a + b) / 2
+        if margin < mid[0] < sw - margin and margin < mid[1] < sh - margin:
+            edges_inside += 1
+    if edges_inside < 3:
+        return None
+    mask = np.zeros_like(small)
+    cv2.fillConvexPoly(mask, pts.astype(np.int32), 255)
+    inside, outside = blur[mask > 0], blur[mask == 0]
+    if outside.size < 0.02 * sh * sw or np.median(inside) - np.median(outside) < 40:
+        return None
+    # every corner must be visible, and nothing outside the sheet may look like print: otherwise part of the
+    # document (a dark sidebar, a corner running off the image) would be cut away
+    if not all(margin < x < sw - margin and margin < y < sh - margin for x, y in pts):
+        return None
+    away = cv2.dilate(mask, np.ones((31, 31), np.uint8)) == 0
+    detail = np.abs(cv2.Laplacian(small, cv2.CV_32F, ksize=3)) > 40
+    if detail[away].mean() > 0.003:
+        return None
+    s_ = pts.sum(axis=1)
+    d_ = np.diff(pts, axis=1).ravel()
+    ordered = np.array([pts[s_.argmin()], pts[d_.argmin()], pts[s_.argmax()], pts[d_.argmax()]], np.float32)
+    return ordered / scale
+
+
+def invert_dark_regions(gray: np.ndarray, valid: np.ndarray | None = None) -> np.ndarray:
+    """Large dark areas (coloured headers, table header bars) are inverted so light text on them becomes dark text
+    on light, like the rest of the page. `valid` marks real image pixels (not fill added by rotation)."""
+    h, w = gray.shape
+    dark = (gray < 120).astype(np.uint8)
+    k = max(9, int(min(h, w) * 0.012)) | 1
+    blocks = cv2.morphologyEx(dark, cv2.MORPH_OPEN, np.ones((k, k), np.uint8))  # text strokes vanish, blocks stay
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(blocks)
+    out = gray.copy()
+    for i in range(1, n):
+        x, y, bw, bh, area = stats[i]
+        if area < 0.004 * h * w:
+            continue
+        region = cv2.dilate((labels == i).astype(np.uint8), np.ones((k, k), np.uint8))
+        region = cv2.morphologyEx(region, cv2.MORPH_CLOSE, np.ones((3 * k, 3 * k), np.uint8)) > 0  # fill letter holes
+        # only areas that carry light print are flipped; a plain table or shadow around a photographed sheet is not
+        inner = cv2.erode(region.astype(np.uint8), np.ones((k, k), np.uint8)) > 0  # away from the area's border
+        light = (gray > 170) & inner
+        if valid is not None:
+            light &= valid > 0
+        if light.sum() < 0.003 * max(1, inner.sum()):
+            continue
+        out[region] = 255 - gray[region]
+    return out
+
+
 def _clean(gray: np.ndarray) -> np.ndarray:
     k = max(15, (min(gray.shape) // 40) | 1)
     background = cv2.medianBlur(cv2.dilate(gray, np.ones((7, 7), np.uint8)), k)
@@ -93,6 +182,18 @@ def prepare(rgb: np.ndarray, quality: PageQuality, dpi: int) -> Prepared:
     t = Transform()
     issues: list[str] = []
     rotation = 0
+    dewarped = False
+    valid = np.full_like(gray, 255)  # real image pixels, as opposed to fill added by straightening or deskew
+    quad = find_page_quad(gray)
+    if quad is not None:
+        tl, tr, br, bl = quad
+        nw = int(max(np.linalg.norm(tr - tl), np.linalg.norm(br - bl)))
+        nh = int(max(np.linalg.norm(bl - tl), np.linalg.norm(br - tr)))
+        m = cv2.getPerspectiveTransform(quad, np.float32([[0, 0], [nw - 1, 0], [nw - 1, nh - 1], [0, nh - 1]]))
+        gray = cv2.warpPerspective(gray, m, (nw, nh), flags=cv2.INTER_CUBIC, borderValue=255)
+        valid = cv2.warpPerspective(valid, m, (nw, nh), flags=cv2.INTER_NEAREST, borderValue=0)
+        t = t.then(m)
+        dewarped = True
     if True:  # orientation is checked even on pages that look nearly blank
         r = detect_rotation(gray)
         if r is None:
@@ -104,6 +205,7 @@ def prepare(rgb: np.ndarray, quality: PageQuality, dpi: int) -> Prepared:
         h, w = gray.shape
         t = t.then(_rot90_ccw_matrix(w, h))
         gray = np.ascontiguousarray(np.rot90(gray, 1))
+        valid = np.ascontiguousarray(np.rot90(valid, 1))
 
     skew = estimate_skew(gray)
     if abs(skew) > SKEW_MAX_DEG:
@@ -114,6 +216,7 @@ def prepare(rgb: np.ndarray, quality: PageQuality, dpi: int) -> Prepared:
         m[0, 2] += nw / 2 - w / 2
         m[1, 2] += nh / 2 - h / 2
         gray = cv2.warpAffine(gray, m, (nw, nh), flags=cv2.INTER_CUBIC, borderValue=255)
+        valid = cv2.warpAffine(valid, m, (nw, nh), flags=cv2.INTER_NEAREST, borderValue=0)
         t = t.then(np.vstack([m, [0, 0, 1]]))
     else:
         skew = 0.0
@@ -122,6 +225,7 @@ def prepare(rgb: np.ndarray, quality: PageQuality, dpi: int) -> Prepared:
     if dpi < 250:
         upscale = 2.0 if dpi <= 170 else round(300.0 / dpi, 3)
         gray = cv2.resize(gray, None, fx=upscale, fy=upscale, interpolation=cv2.INTER_CUBIC)
+        valid = cv2.resize(valid, (gray.shape[1], gray.shape[0]), interpolation=cv2.INTER_NEAREST)
         t = t.then(np.diag([upscale, upscale, 1.0]))
 
-    return Prepared(gray, _clean(gray), t, rotation, skew, upscale, issues)
+    return Prepared(gray, _clean(invert_dark_regions(gray, cv2.erode(valid, np.ones((5, 5), np.uint8)))), t, rotation, skew, upscale, issues, dewarped)

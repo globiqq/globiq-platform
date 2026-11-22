@@ -43,6 +43,8 @@ def degrade_page(rgb: np.ndarray, condition: str, seed: int, items: list[dict], 
     rng = np.random.default_rng(seed)
     img = rgb.copy()
     items = copy.deepcopy(items)
+    for it in items:  # where the string sits on the upright page, before any geometric change
+        it.setdefault("upright_px", list(it["box_px"]))
     h, w = img.shape[:2]
     if condition == "blur":
         img = cv2.GaussianBlur(img, (0, 0), 2.0)

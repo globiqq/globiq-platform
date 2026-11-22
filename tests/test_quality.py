@@ -13,7 +13,8 @@ def test_clean_page_no_issues():
 
 
 def test_blur_detected():
-    img = cv2.GaussianBlur(text_image(LINES), (0, 0), 3)
+    # sigma 4 at 300 DPI = sigma 2 at 150 DPI, the level where Tesseract stops reading small print
+    img = cv2.GaussianBlur(text_image(LINES), (0, 0), 4)
     assert "blurry" in assess_page(img, 300).issues
 
 
@@ -56,3 +57,30 @@ def test_shadow_does_not_fake_skew():
     img = np.clip((90 + img * 0.6) * grad, 0, 255).astype(np.uint8)
     q = assess_page(img, 300)
     assert abs(q.skew_deg) < 0.6 and not q.blank
+
+
+def _page150(font_px):
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new("RGB", (1240, 1754), "white")
+    d = ImageDraw.Draw(img)
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", font_px)
+    for i in range(30):
+        d.text((80, 100 + 50 * i), f"Line {i}: Pallets 12 x 40 kg, HS 8471.30, total 2,500.00", fill="black", font=f)
+    return np.array(img)
+
+
+def test_blur_flag_follows_edge_width_not_font_size():
+    import cv2
+    for font_px in (16, 24, 34):  # small and large print, blurred the same amount
+        page = _page150(font_px)
+        assert "blurry" not in assess_page(page, 150).issues
+        assert "blurry" in assess_page(cv2.GaussianBlur(page, (0, 0), 2.0), 150).issues
+
+
+def test_slight_softness_and_noise_are_not_blur():
+    import cv2
+    page = _page150(22)
+    soft = cv2.GaussianBlur(page, (0, 0), 0.7)
+    noisy = np.clip(page.astype(int) + np.random.default_rng(0).normal(0, 12, page.shape), 0, 255).astype(np.uint8)
+    for img in (soft, noisy):
+        assert "blurry" not in assess_page(img, 150).issues
