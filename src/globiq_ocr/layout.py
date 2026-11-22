@@ -22,13 +22,18 @@ def build_lines(words: list[Word], page: int) -> list[Line]:
     med_h = statistics.median(w.box.height for w in words) or 1.0
     rows: list[list[Word]] = []
     for w in sorted(words, key=lambda w: w.box.center[1]):
+        best, best_d = None, None
         for row in rows:
-            ref = Box.union_of([x.box for x in row])
-            if _v_overlap(ref, w.box) >= 0.5:
-                row.append(w)
-                break
-        else:
+            cy = statistics.median(x.box.center[1] for x in row)
+            rh = statistics.median(x.box.height for x in row)
+            d = abs(w.box.center[1] - cy)
+            # a row is defined by its typical words, so one tall word cannot pull two text rows together
+            if d <= 0.5 * min(w.box.height, rh) and (best_d is None or d < best_d):
+                best, best_d = row, d
+        if best is None:
             rows.append([w])
+        else:
+            best.append(w)
     lines: list[Line] = []
     for row in rows:
         row.sort(key=lambda w: w.box.x0)
@@ -112,6 +117,23 @@ def reading_order(lines: list[Line], atomic_regions: list[Box] | None = None) ->
     for _, b in blocks:
         out += b
     return out
+
+
+def row_order(lines: list[Line]) -> list[Line]:
+    """Reading order: visual rows top to bottom (lines overlapping vertically by half a line form a row),
+    left to right within a row. No columns, tables or fields are inferred."""
+    if not lines:
+        return []
+    rows = sorted(lines, key=lambda l: l.box.center[1])
+    out, cur = [], [rows[0]]
+    for l in rows[1:]:
+        ref = Box.union_of([c.box for c in cur])
+        if _v_overlap(ref, l.box) >= 0.5:
+            cur.append(l)
+        else:
+            out += sorted(cur, key=lambda l: l.box.x0)
+            cur = [l]
+    return out + sorted(cur, key=lambda l: l.box.x0)
 
 
 def same_row(line: Line, lines: list[Line]) -> list[Line]:

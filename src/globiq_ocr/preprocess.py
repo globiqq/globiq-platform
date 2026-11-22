@@ -80,7 +80,7 @@ def prepare(rgb: np.ndarray, quality: PageQuality, dpi: int) -> Prepared:
     t = Transform()
     issues: list[str] = []
     rotation = 0
-    if not quality.blank:
+    if True:  # orientation is checked even on pages that look nearly blank
         r = detect_rotation(gray)
         if r is None:
             issues.append("orientation_undetermined")
@@ -92,7 +92,7 @@ def prepare(rgb: np.ndarray, quality: PageQuality, dpi: int) -> Prepared:
         t = t.then(_rot90_ccw_matrix(w, h))
         gray = np.ascontiguousarray(np.rot90(gray, 1))
 
-    skew = estimate_skew(gray) if not quality.blank else 0.0
+    skew = estimate_skew(gray)
     if abs(skew) > SKEW_MAX_DEG:
         h, w = gray.shape
         m = cv2.getRotationMatrix2D((w / 2, h / 2), -skew, 1.0)

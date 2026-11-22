@@ -16,8 +16,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-from ..dictionary import FIELDS
-from ..normalize import check_iban
+from .trade_fields import FIELDS
 
 PT2PX = 300 / 72
 PAGE_W, PAGE_H = A4
@@ -191,6 +190,12 @@ def _container(rng: random.Random) -> str:
     s = owner + digits
     total = sum((vals[c] if c.isalpha() else int(c)) * (2 ** i) for i, c in enumerate(s))
     return s + str((total % 11) % 10)
+
+
+def check_iban(raw: str) -> bool:
+    s = raw.replace(" ", "").upper()
+    r = s[4:] + s[:4]
+    return int("".join(str(int(c, 36)) for c in r)) % 97 == 1
 
 
 def _iban(rng: random.Random) -> str:

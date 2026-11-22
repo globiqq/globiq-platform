@@ -1,39 +1,58 @@
-"""Command line: `extract` one file, or `evaluate` on a labelled dataset."""
+"""Command line.
+
+  run       answer every request in an outgoing/ folder into an incoming/ folder (handoff 0.1 transport)
+  ocr       answer one request.json
+  evaluate  build / run the synthetic OCR evaluation
+"""
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
-from .dictionary import DOC_TYPES
-from .pipeline import process_file
+from .config import Thresholds
+from .handoff import process_request, run_folder
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="globiq_ocr")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    ex = sub.add_parser("extract", help="read one PNG/JPEG/PDF and write JSON")
-    ex.add_argument("file", type=Path)
-    ex.add_argument("--type", choices=sorted(DOC_TYPES), help="document type, if known")
-    ex.add_argument("-o", "--output", type=Path, help="output JSON path (default: stdout)")
-    ev = sub.add_parser("evaluate", help="build / run the evaluation dataset")
-    ev.add_argument("--build", type=Path, help="generate the synthetic dataset into this directory")
-    ev.add_argument("--data", type=Path, help="dataset directory (generated or your own labelled files)")
+    rn = sub.add_parser("run", help="answer all requests in OUTGOING into INCOMING")
+    rn.add_argument("--outgoing", type=Path, required=True)
+    rn.add_argument("--incoming", type=Path, required=True)
+    rn.add_argument("--document", help="only this document_id")
+    oc = sub.add_parser("ocr", help="answer one request.json")
+    oc.add_argument("--request", type=Path, required=True)
+    oc.add_argument("--images-root", type=Path, required=True, help="folder the request's image_file paths start from")
+    oc.add_argument("-o", "--output", type=Path, help="response.json path (default: stdout)")
+    ev = sub.add_parser("evaluate", help="synthetic OCR evaluation")
+    ev.add_argument("--build", type=Path, help="generate the synthetic dataset into this folder")
+    ev.add_argument("--data", type=Path, help="dataset folder")
     ev.add_argument("--split", choices=["dev", "test", "all"], default="dev")
     ev.add_argument("--report", type=Path, default=Path("reports"))
     ev.add_argument("--accept-conf", type=float)
-    ev.add_argument("--psm", type=int)
-    ev.add_argument("--limit", type=int, help="process at most N documents")
+    ev.add_argument("--limit", type=int)
     args = ap.parse_args(argv)
 
-    if args.cmd == "extract":
-        res = process_file(args.file, doctype=args.type)
-        js = res.model_dump_json(indent=2)
+    if args.cmd == "run":
+        results = run_folder(args.outgoing, args.incoming, args.document)
+        for doc, status in results.items():
+            print(f"{doc}: {status}")
+        return 0 if results and all(v == "VALID" for v in results.values()) else 1
+    if args.cmd == "ocr":
+        request = json.loads(args.request.read_text(encoding="utf-8"))
+        try:
+            response = process_request(request, args.images_root)
+        except ValueError as e:
+            print(f"REJECTED: {e}", file=sys.stderr)
+            return 2
+        js = json.dumps(response, indent=1, ensure_ascii=False)
         if args.output:
             args.output.write_text(js, encoding="utf-8")
         else:
             sys.stdout.write(js + "\n")
-        return 0 if res.status != "rejected" else 2
+        return 0
     from .evaluation.run import run_cli
     return run_cli(args)
 

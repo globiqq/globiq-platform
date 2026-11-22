@@ -76,3 +76,12 @@ def test_reading_order_no_duplicates_with_overlapping_regions():
     order = reading_order(lines, [r1, r2])
     assert len(order) == len(lines)
     assert [l.text for l in order][0] == "Seller:"
+
+
+def test_tall_word_does_not_merge_neighbouring_rows():
+    words = [W("RECEIPT", 100, 455, h=80),
+             W("Rented", 1200, 460), W("on", 1360, 460), W("30", 1600, 460), W("Jul", 1660, 460),
+             W("Returned", 1200, 500), W("on", 1400, 500), W("8", 1600, 500), W("Aug", 1640, 500)]
+    texts = sorted(l.text for l in build_lines(words, 0))
+    assert "Rented on" in texts and "Returned on" in texts
+    assert not any("Rented" in t and "Returned" in t for t in texts)
