@@ -1,0 +1,1406 @@
+{
+ "schema_version": "ocr_response/0.1",
+ "document_id": "d_a5a0bc5aecb9",
+ "engine": {
+  "name": "tesseract",
+  "version": "5.3.4",
+  "confidence_semantics": "Tesseract 5.3.4 LSTM word confidence, 0-100 (higher = more certain; not a calibrated probability). A line's value is the lowest word confidence among its words.",
+  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place. Threshold chosen on synthetic development documents; not a universal threshold."
+ },
+ "pages": [
+  {
+   "page_number": 1,
+   "status": "text_found",
+   "failure": null,
+   "image": {
+    "width": 1241,
+    "height": 1754,
+    "coordinate_system": "image_pixels_top_left"
+   },
+   "quality_flags": [
+    "skewed"
+   ],
+   "blocks": [
+    {
+     "block_id": "p1-b0000",
+     "reading_order": 0,
+     "level": "line",
+     "text": "Shipping Order",
+     "bbox": [
+      708.5,
+      131.3,
+      1124.5,
+      186.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0001",
+     "reading_order": 1,
+     "level": "line",
+     "text": "Number",
+     "bbox": [
+      708.8,
+      201.1,
+      773.4,
+      214.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0002",
+     "reading_order": 2,
+     "level": "line",
+     "text": "SO-2023-17219",
+     "bbox": [
+      845.2,
+      198.1,
+      976.4,
+      213.7
+     ],
+     "confidence": 87.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0003",
+     "reading_order": 3,
+     "level": "line",
+     "text": "Summit Partners Ltd",
+     "bbox": [
+      64.4,
+      214.3,
+      264.1,
+      232.7
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0004",
+     "reading_order": 4,
+     "level": "line",
+     "text": "Elevating your shelves with quality supplies",
+     "bbox": [
+      64.7,
+      240.9,
+      419.4,
+      262.7
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0005",
+     "reading_order": 5,
+     "level": "line",
+     "text": "Date",
+     "bbox": [
+      709.2,
+      233.9,
+      746.3,
+      247.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0006",
+     "reading_order": 6,
+     "level": "line",
+     "text": "October 20, 2023",
+     "bbox": [
+      828.6,
+      230.1,
+      976.8,
+      249.4
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0007",
+     "reading_order": 7,
+     "level": "line",
+     "text": "158 High Street",
+     "bbox": [
+      65.6,
+      275.2,
+      193.8,
+      294.7
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0008",
+     "reading_order": 8,
+     "level": "line",
+     "text": "Pickup date October 20, 2023",
+     "bbox": [
+      709.5,
+      262.1,
+      977.2,
+      282.9
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0009",
+     "reading_order": 9,
+     "level": "line",
+     "text": "EC1A 1BB London",
+     "bbox": [
+      65.9,
+      300.4,
+      219.1,
+      316.7
+     ],
+     "confidence": 88.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0010",
+     "reading_order": 10,
+     "level": "line",
+     "text": "Deliver by",
+     "bbox": [
+      709.9,
+      297.4,
+      791.1,
+      315.4
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0011",
+     "reading_order": 11,
+     "level": "line",
+     "text": "October 15, 2023",
+     "bbox": [
+      829.4,
+      294.6,
+      977.1,
+      313.4
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0012",
+     "reading_order": 12,
+     "level": "line",
+     "text": "United Kingdom",
+     "bbox": [
+      66.3,
+      326.6,
+      196.5,
+      346.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0013",
+     "reading_order": 13,
+     "level": "line",
+     "text": "Order no.",
+     "bbox": [
+      709.8,
+      329.4,
+      786.0,
+      343.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0014",
+     "reading_order": 14,
+     "level": "line",
+     "text": "17219",
+     "bbox": [
+      927.3,
+      327.1,
+      977.5,
+      341.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0015",
+     "reading_order": 15,
+     "level": "line",
+     "text": "VAT GB885128445",
+     "bbox": [
+      65.6,
+      353.8,
+      222.7,
+      369.2
+     ],
+     "confidence": 90.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0016",
+     "reading_order": 16,
+     "level": "line",
+     "text": "CONSIGNEE",
+     "bbox": [
+      66.9,
+      418.6,
+      159.5,
+      430.2
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0017",
+     "reading_order": 17,
+     "level": "line",
+     "text": "CARRIER",
+     "bbox": [
+      618.8,
+      412.6,
+      688.0,
+      424.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0018",
+     "reading_order": 18,
+     "level": "line",
+     "text": "Cactus Comidas para llevar",
+     "bbox": [
+      66.7,
+      443.5,
+      334.4,
+      466.2
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0019",
+     "reading_order": 19,
+     "level": "line",
+     "text": "Speedy Express",
+     "bbox": [
+      619.2,
+      438.1,
+      775.9,
+      460.0
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0020",
+     "reading_order": 20,
+     "level": "line",
+     "text": "Cerrito 333",
+     "bbox": [
+      67.5,
+      472.6,
+      158.2,
+      488.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0021",
+     "reading_order": 21,
+     "level": "line",
+     "text": "1010 Buenos Aires",
+     "bbox": [
+      68.3,
+      496.3,
+      222.5,
+      512.7
+     ],
+     "confidence": 94.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0022",
+     "reading_order": 22,
+     "level": "line",
+     "text": "Argentina",
+     "bbox": [
+      67.1,
+      521.8,
+      147.4,
+      541.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0023",
+     "reading_order": 23,
+     "level": "line",
+     "text": "Item",
+     "bbox": [
+      80.6,
+      597.7,
+      113.7,
+      610.6
+     ],
+     "confidence": 89.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0024",
+     "reading_order": 24,
+     "level": "line",
+     "text": "Description",
+     "bbox": [
+      229.5,
+      594.6,
+      320.2,
+      612.3
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0025",
+     "reading_order": 25,
+     "level": "line",
+     "text": "Qty",
+     "bbox": [
+      922.5,
+      588.0,
+      950.2,
+      604.3
+     ],
+     "confidence": 93.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0026",
+     "reading_order": 26,
+     "level": "line",
+     "text": "Declared value",
+     "bbox": [
+      1003.5,
+      585.9,
+      1120.1,
+      600.3
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0027",
+     "reading_order": 27,
+     "level": "line",
+     "text": "002",
+     "bbox": [
+      80.6,
+      638.7,
+      110.7,
+      653.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0028",
+     "reading_order": 28,
+     "level": "line",
+     "text": "Chang",
+     "bbox": [
+      230.0,
+      636.6,
+      283.3,
+      655.3
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0029",
+     "reading_order": 29,
+     "level": "line",
+     "text": "38",
+     "bbox": [
+      930.5,
+      629.5,
+      950.2,
+      643.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0030",
+     "reading_order": 30,
+     "level": "line",
+     "text": "£570.38",
+     "bbox": [
+      1054.5,
+      627.4,
+      1120.7,
+      642.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0031",
+     "reading_order": 31,
+     "level": "line",
+     "text": "019",
+     "bbox": [
+      81.1,
+      683.7,
+      111.3,
+      697.6
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0032",
+     "reading_order": 32,
+     "level": "line",
+     "text": "Teatime Chocolate Biscuits",
+     "bbox": [
+      230.1,
+      679.0,
+      452.2,
+      696.3
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0033",
+     "reading_order": 33,
+     "level": "line",
+     "text": "£21.81",
+     "bbox": [
+      1065.0,
+      671.9,
+      1120.7,
+      686.6
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0034",
+     "reading_order": 34,
+     "level": "line",
+     "text": "021",
+     "bbox": [
+      81.6,
+      726.7,
+      111.8,
+      741.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0035",
+     "reading_order": 35,
+     "level": "line",
+     "text": "Sir Rodney's Scones",
+     "bbox": [
+      231.1,
+      723.2,
+      401.8,
+      743.2
+     ],
+     "confidence": 84.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0036",
+     "reading_order": 36,
+     "level": "line",
+     "text": "29",
+     "bbox": [
+      931.6,
+      717.4,
+      951.2,
+      731.7
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0037",
+     "reading_order": 37,
+     "level": "line",
+     "text": "£229.10",
+     "bbox": [
+      1055.6,
+      715.4,
+      1121.7,
+      730.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0038",
+     "reading_order": 38,
+     "level": "line",
+     "text": "024",
+     "bbox": [
+      82.2,
+      770.7,
+      112.3,
+      784.6
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0039",
+     "reading_order": 39,
+     "level": "line",
+     "text": "Guarana Fantastica",
+     "bbox": [
+      231.6,
+      766.3,
+      393.8,
+      783.2
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0040",
+     "reading_order": 40,
+     "level": "line",
+     "text": "42",
+     "bbox": [
+      931.6,
+      760.9,
+      951.8,
+      775.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0041",
+     "reading_order": 41,
+     "level": "line",
+     "text": "£149.52",
+     "bbox": [
+      1055.6,
+      758.9,
+      1121.8,
+      773.7
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0042",
+     "reading_order": 42,
+     "level": "line",
+     "text": "025",
+     "bbox": [
+      82.7,
+      814.2,
+      112.9,
+      828.6
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0043",
+     "reading_order": 43,
+     "level": "line",
+     "text": "NuNuCa Nufi-Nougat-Creme",
+     "bbox": [
+      232.2,
+      809.8,
+      470.4,
+      830.2
+     ],
+     "confidence": 65.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0044",
+     "reading_order": 44,
+     "level": "line",
+     "text": "47",
+     "bbox": [
+      932.1,
+      804.9,
+      952.3,
+      818.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0045",
+     "reading_order": 45,
+     "level": "line",
+     "text": "£519.82",
+     "bbox": [
+      1056.1,
+      802.4,
+      1122.3,
+      817.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0046",
+     "reading_order": 46,
+     "level": "line",
+     "text": "028",
+     "bbox": [
+      83.2,
+      857.7,
+      113.4,
+      872.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0047",
+     "reading_order": 47,
+     "level": "line",
+     "text": "Rôssle Sauerkraut",
+     "bbox": [
+      232.7,
+      853.9,
+      384.4,
+      870.2
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0048",
+     "reading_order": 48,
+     "level": "line",
+     "text": "41",
+     "bbox": [
+      932.7,
+      848.4,
+      952.8,
+      862.2
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0049",
+     "reading_order": 49,
+     "level": "line",
+     "text": "£1,476.82",
+     "bbox": [
+      1041.2,
+      845.9,
+      1122.9,
+      862.9
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0050",
+     "reading_order": 50,
+     "level": "line",
+     "text": "029",
+     "bbox": [
+      83.8,
+      902.2,
+      113.9,
+      916.6
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0051",
+     "reading_order": 51,
+     "level": "line",
+     "text": "Thüringer Rostbratwurst",
+     "bbox": [
+      232.8,
+      897.8,
+      431.5,
+      918.7
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0052",
+     "reading_order": 52,
+     "level": "line",
+     "text": "16",
+     "bbox": [
+      934.2,
+      892.4,
+      953.4,
+      906.7
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0053",
+     "reading_order": 53,
+     "level": "line",
+     "text": "£1,564.64",
+     "bbox": [
+      1041.7,
+      890.9,
+      1123.4,
+      907.4
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0054",
+     "reading_order": 54,
+     "level": "line",
+     "text": "042",
+     "bbox": [
+      83.8,
+      945.7,
+      114.0,
+      960.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0055",
+     "reading_order": 55,
+     "level": "line",
+     "text": "Singaporean Hokkien Fried Mee",
+     "bbox": [
+      233.8,
+      940.5,
+      499.0,
+      962.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0056",
+     "reading_order": 56,
+     "level": "line",
+     "text": "49",
+     "bbox": [
+      933.3,
+      936.4,
+      953.9,
+      950.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0057",
+     "reading_order": 57,
+     "level": "line",
+     "text": "£541.94",
+     "bbox": [
+      1057.7,
+      934.4,
+      1123.9,
+      949.2
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0058",
+     "reading_order": 58,
+     "level": "line",
+     "text": "044",
+     "bbox": [
+      84.8,
+      989.2,
+      115.0,
+      1003.6
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0059",
+     "reading_order": 59,
+     "level": "line",
+     "text": "Gula Malacca",
+     "bbox": [
+      233.8,
+      986.4,
+      347.0,
+      1001.7
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0060",
+     "reading_order": 60,
+     "level": "line",
+     "text": "16",
+     "bbox": [
+      935.3,
+      979.9,
+      954.4,
+      993.7
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0061",
+     "reading_order": 61,
+     "level": "line",
+     "text": "£245.92",
+     "bbox": [
+      1058.3,
+      977.9,
+      1124.4,
+      992.7
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0062",
+     "reading_order": 62,
+     "level": "line",
+     "text": "055",
+     "bbox": [
+      84.9,
+      1032.7,
+      115.5,
+      1047.1
+     ],
+     "confidence": 88.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0063",
+     "reading_order": 63,
+     "level": "line",
+     "text": "Pâté chinois",
+     "bbox": [
+      234.8,
+      1029.5,
+      334.5,
+      1045.2
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0064",
+     "reading_order": 64,
+     "level": "line",
+     "text": "30",
+     "bbox": [
+      934.8,
+      1023.4,
+      955.0,
+      1037.7
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0065",
+     "reading_order": 65,
+     "level": "line",
+     "text": "£568.80",
+     "bbox": [
+      1058.8,
+      1021.3,
+      1125.0,
+      1036.2
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0066",
+     "reading_order": 66,
+     "level": "line",
+     "text": "066",
+     "bbox": [
+      85.9,
+      1077.7,
+      116.1,
+      1091.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0067",
+     "reading_order": 67,
+     "level": "line",
+     "text": "Louisiana Hot Spiced Okra",
+     "bbox": [
+      235.4,
+      1073.0,
+      455.1,
+      1093.7
+     ],
+     "confidence": 90.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0068",
+     "reading_order": 68,
+     "level": "line",
+     "text": "37",
+     "bbox": [
+      935.9,
+      1067.9,
+      955.0,
+      1082.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0069",
+     "reading_order": 69,
+     "level": "line",
+     "text": "£496.91",
+     "bbox": [
+      1059.3,
+      1065.8,
+      1125.5,
+      1080.7
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0070",
+     "reading_order": 70,
+     "level": "line",
+     "text": "072",
+     "bbox": [
+      85.9,
+      1121.2,
+      116.1,
+      1135.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0071",
+     "reading_order": 71,
+     "level": "line",
+     "text": "Mozzarella di Giovanni",
+     "bbox": [
+      235.9,
+      1116.9,
+      422.1,
+      1133.7
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0072",
+     "reading_order": 72,
+     "level": "line",
+     "text": "42",
+     "bbox": [
+      935.4,
+      1111.4,
+      955.6,
+      1125.7
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0073",
+     "reading_order": 73,
+     "level": "line",
+     "text": "£1,154.58",
+     "bbox": [
+      1044.4,
+      1109.3,
+      1126.1,
+      1126.3
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0074",
+     "reading_order": 74,
+     "level": "line",
+     "text": "HANDLING INSTRUCTIONS",
+     "bbox": [
+      75.8,
+      1192.7,
+      279.0,
+      1205.7
+     ],
+     "confidence": 90.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0075",
+     "reading_order": 75,
+     "level": "line",
+     "text": "Packages",
+     "bbox": [
+      704.9,
+      1197.0,
+      785.1,
+      1216.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0076",
+     "reading_order": 76,
+     "level": "line",
+     "text": "9",
+     "bbox": [
+      1117.4,
+      1193.8,
+      1127.1,
+      1207.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0077",
+     "reading_order": 77,
+     "level": "line",
+     "text": "Handle with care. Keep dry. Do not stack more than 3 high.",
+     "bbox": [
+      76.1,
+      1213.3,
+      558.9,
+      1241.7
+     ],
+     "confidence": 93.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0078",
+     "reading_order": 78,
+     "level": "line",
+     "text": "Declared value",
+     "bbox": [
+      705.5,
+      1240.0,
+      827.6,
+      1256.0
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0079",
+     "reading_order": 79,
+     "level": "line",
+     "text": "£7,540.24",
+     "bbox": [
+      1045.9,
+      1236.8,
+      1127.6,
+      1253.8
+     ],
+     "confidence": 90.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0080",
+     "reading_order": 80,
+     "level": "line",
+     "text": "Freight terms",
+     "bbox": [
+      706.0,
+      1283.7,
+      814.2,
+      1303.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0081",
+     "reading_order": 81,
+     "level": "line",
+     "text": "Collect",
+     "bbox": [
+      1072.0,
+      1280.3,
+      1128.6,
+      1295.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0082",
+     "reading_order": 82,
+     "level": "line",
+     "text": "Freight",
+     "bbox": [
+      706.6,
+      1332.1,
+      777.8,
+      1353.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0083",
+     "reading_order": 83,
+     "level": "line",
+     "text": "£267.22",
+     "bbox": [
+      1051.6,
+      1328.3,
+      1128.2,
+      1344.8
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0084",
+     "reading_order": 84,
+     "level": "line",
+     "text": "Shipper signature",
+     "bbox": [
+      80.1,
+      1545.4,
+      223.9,
+      1564.7
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0085",
+     "reading_order": 85,
+     "level": "line",
+     "text": "Carrier signature",
+     "bbox": [
+      628.6,
+      1538.8,
+      765.3,
+      1557.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0086",
+     "reading_order": 86,
+     "level": "line",
+     "text": "Shipping Order SO-2023-17219",
+     "bbox": [
+      82.1,
+      1703.5,
+      298.2,
+      1720.1
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0087",
+     "reading_order": 87,
+     "level": "line",
+     "text": "Page 1/2",
+     "bbox": [
+      1075.5,
+      1694.2,
+      1144.2,
+      1708.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    }
+   ]
+  },
+  {
+   "page_number": 2,
+   "status": "text_found",
+   "failure": null,
+   "image": {
+    "width": 1241,
+    "height": 1754,
+    "coordinate_system": "image_pixels_top_left"
+   },
+   "quality_flags": [],
+   "blocks": [
+    {
+     "block_id": "p2-b0000",
+     "reading_order": 0,
+     "level": "line",
+     "text": "Thank you for your business.",
+     "bbox": [
+      494.0,
+      144.0,
+      696.0,
+      165.5
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0001",
+     "reading_order": 1,
+     "level": "line",
+     "text": "Summit Partners Lid 158 High Street EC1A 1BB London : United Kingdom",
+     "bbox": [
+      254.0,
+      160.0,
+      787.5,
+      189.5
+     ],
+     "confidence": 73.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0002",
+     "reading_order": 2,
+     "level": "line",
+     "text": "-",
+     "bbox": [
+      404.5,
+      179.0,
+      407.0,
+      181.0
+     ],
+     "confidence": 63.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0003",
+     "reading_order": 3,
+     "level": "line",
+     "text": "-",
+     "bbox": [
+      529.0,
+      176.0,
+      529.5,
+      179.0
+     ],
+     "confidence": 85.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0004",
+     "reading_order": 4,
+     "level": "line",
+     "text": "-",
+     "bbox": [
+      797.0,
+      171.0,
+      799.5,
+      173.0
+     ],
+     "confidence": 80.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0005",
+     "reading_order": 5,
+     "level": "line",
+     "text": "VAT",
+     "bbox": [
+      809.5,
+      164.0,
+      833.0,
+      176.5
+     ],
+     "confidence": 93.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0006",
+     "reading_order": 6,
+     "level": "line",
+     "text": "GB885128445",
+     "bbox": [
+      841.5,
+      160.0,
+      940.0,
+      189.5
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0007",
+     "reading_order": 7,
+     "level": "line",
+     "text": "Page 2/2",
+     "bbox": [
+      1085.0,
+      1678.5,
+      1154.5,
+      1704.0
+     ],
+     "confidence": 93.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0008",
+     "reading_order": 8,
+     "level": "line",
+     "text": "Shipping Order SO-2023-17219",
+     "bbox": [
+      99.0,
+      1702.5,
+      315.5,
+      1720.5
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    }
+   ]
+  }
+ ]
+}

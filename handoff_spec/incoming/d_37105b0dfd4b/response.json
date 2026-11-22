@@ -1,0 +1,599 @@
+{
+ "schema_version": "ocr_response/0.1",
+ "document_id": "d_37105b0dfd4b",
+ "engine": {
+  "name": "tesseract",
+  "version": "5.3.4",
+  "confidence_semantics": "Tesseract 5.3.4 LSTM word confidence, 0-100 (higher = more certain; not a calibrated probability). A line's value is the lowest word confidence among its words.",
+  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place. Threshold chosen on synthetic development documents; not a universal threshold."
+ },
+ "pages": [
+  {
+   "page_number": 1,
+   "status": "text_found",
+   "failure": null,
+   "image": {
+    "width": 1241,
+    "height": 1754,
+    "coordinate_system": "image_pixels_top_left"
+   },
+   "quality_flags": [
+    "skewed",
+    "blurry",
+    "occluded"
+   ],
+   "blocks": [
+    {
+     "block_id": "p1-b0000",
+     "reading_order": 0,
+     "level": "line",
+     "text": "ORDRE DE",
+     "bbox": [
+      461.4,
+      148.6,
+      759.1,
+      204.1
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0001",
+     "reading_order": 1,
+     "level": "line",
+     "text": "~~ a’",
+     "bbox": [
+      133.4,
+      194.5,
+      250.0,
+      207.1
+     ],
+     "confidence": 14.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0002",
+     "reading_order": 2,
+     "level": "line",
+     "text": "FABRICATION",
+     "bbox": [
+      458.6,
+      210.5,
+      851.2,
+      272.3
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0003",
+     "reading_order": 3,
+     "level": "line",
+     "text": "TES 227",
+     "bbox": [
+      454.2,
+      285.8,
+      515.7,
+      307.5
+     ],
+     "confidence": 37.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0004",
+     "reading_order": 4,
+     "level": "line",
+     "text": "VO-WO-71129",
+     "bbox": [
+      559.2,
+      292.2,
+      675.4,
+      313.7
+     ],
+     "confidence": 83.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0005",
+     "reading_order": 5,
+     "level": "line",
+     "text": "(ane",
+     "bbox": [
+      453.2,
+      317.3,
+      488.3,
+      330.9
+     ],
+     "confidence": 51.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0006",
+     "reading_order": 6,
+     "level": "line",
+     "text": "1905/2025",
+     "bbox": [
+      585.8,
+      323.4,
+      673.6,
+      343.7
+     ],
+     "confidence": 83.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0007",
+     "reading_order": 7,
+     "level": "line",
+     "text": "Écrésce",
+     "bbox": [
+      450.8,
+      346.7,
+      526.9,
+      364.3
+     ],
+     "confidence": 54.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0008",
+     "reading_order": 8,
+     "level": "line",
+     "text": "30/05/2025",
+     "bbox": [
+      583.4,
+      354.3,
+      671.7,
+      374.6
+     ],
+     "confidence": 62.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0009",
+     "reading_order": 9,
+     "level": "line",
+     "text": "Date Ge fer",
+     "bbox": [
+      448.7,
+      375.1,
+      533.2,
+      399.2
+     ],
+     "confidence": 67.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0010",
+     "reading_order": 10,
+     "level": "line",
+     "text": "31/08/2025",
+     "bbox": [
+      581.1,
+      383.7,
+      669.9,
+      404.1
+     ],
+     "confidence": 80.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0011",
+     "reading_order": 11,
+     "level": "line",
+     "text": "ner Peo",
+     "bbox": [
+      695.4,
+      470.3,
+      767.8,
+      483.7
+     ],
+     "confidence": 38.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0012",
+     "reading_order": 12,
+     "level": "line",
+     "text": "ae",
+     "bbox": [
+      1026.4,
+      490.1,
+      1052.8,
+      499.7
+     ],
+     "confidence": 64.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0013",
+     "reading_order": 13,
+     "level": "line",
+     "text": "Mountany 500 Sever 44 BK -M18S.44",
+     "bbox": [
+      457.3,
+      477.9,
+      795.9,
+      520.0
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0014",
+     "reading_order": 14,
+     "level": "line",
+     "text": "Qe",
+     "bbox": [
+      458.0,
+      526.0,
+      488.1,
+      537.2
+     ],
+     "confidence": 30.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0015",
+     "reading_order": 15,
+     "level": "line",
+     "text": "af",
+     "bbox": [
+      588.9,
+      533.0,
+      602.9,
+      542.3
+     ],
+     "confidence": 76.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0016",
+     "reading_order": 16,
+     "level": "line",
+     "text": "ANTITE RER",
+     "bbox": [
+      830.9,
+      547.8,
+      915.8,
+      561.9
+     ],
+     "confidence": 68.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0017",
+     "reading_order": 17,
+     "level": "line",
+     "text": "Op Emplacement Détut",
+     "bbox": [
+      441.5,
+      630.2,
+      661.8,
+      663.1
+     ],
+     "confidence": 10.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0018",
+     "reading_order": 18,
+     "level": "line",
+     "text": "Fin prévue Détst reef Pen réete Hewes",
+     "bbox": [
+      722.5,
+      646.9,
+      1107.5,
+      690.3
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0019",
+     "reading_order": 19,
+     "level": "line",
+     "text": "Cou",
+     "bbox": [
+      1149.0,
+      674.9,
+      1185.3,
+      690.1
+     ],
+     "confidence": 66.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0020",
+     "reading_order": 20,
+     "level": "line",
+     "text": "prev",
+     "bbox": [
+      614.0,
+      665.8,
+      657.8,
+      682.4
+     ],
+     "confidence": 60.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0021",
+     "reading_order": 21,
+     "level": "line",
+     "text": "prevu",
+     "bbox": [
+      1140.6,
+      697.5,
+      1184.4,
+      714.1
+     ],
+     "confidence": 51.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0022",
+     "reading_order": 22,
+     "level": "line",
+     "text": "—",
+     "bbox": [
+      1184.1,
+      722.6,
+      1211.4,
+      730.3
+     ],
+     "confidence": 52.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0023",
+     "reading_order": 23,
+     "level": "line",
+     "text": "1906/2025 3005/2025 1905/2025 2105/2025",
+     "bbox": [
+      613.6,
+      705.8,
+      1027.2,
+      745.0
+     ],
+     "confidence": 53.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0024",
+     "reading_order": 24,
+     "level": "line",
+     "text": "400 450€ «",
+     "bbox": [
+      1066.7,
+      733.0,
+      1210.4,
+      756.2
+     ],
+     "confidence": 79.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0025",
+     "reading_order": 25,
+     "level": "line",
+     "text": "Total heures",
+     "bbox": [
+      838.9,
+      823.3,
+      938.0,
+      850.3
+     ],
+     "confidence": 81.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0026",
+     "reading_order": 26,
+     "level": "line",
+     "text": "Coût prévu totai",
+     "bbox": [
+      835.4,
+      864.7,
+      964.4,
+      893.4
+     ],
+     "confidence": 38.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0027",
+     "reading_order": 27,
+     "level": "line",
+     "text": "4508 €",
+     "bbox": [
+      1052.3,
+      877.5,
+      1112.7,
+      904.5
+     ],
+     "confidence": 90.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0028",
+     "reading_order": 28,
+     "level": "line",
+     "text": "Cont réet totai",
+     "bbox": [
+      835.3,
+      905.3,
+      944.5,
+      934.8
+     ],
+     "confidence": 17.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0029",
+     "reading_order": 29,
+     "level": "line",
+     "text": "Loi Li",
+     "bbox": [
+      1047.9,
+      918.3,
+      1108.7,
+      944.8
+     ],
+     "confidence": 13.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0030",
+     "reading_order": 30,
+     "level": "line",
+     "text": "0,00 €",
+     "bbox": [
+      1048.9,
+      963.9,
+      1108.4,
+      993.9
+     ],
+     "confidence": 88.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0031",
+     "reading_order": 31,
+     "level": "line",
+     "text": "Aggro? put",
+     "bbox": [
+      404.2,
+      1124.8,
+      506.8,
+      1143.5
+     ],
+     "confidence": 31.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0032",
+     "reading_order": 32,
+     "level": "line",
+     "text": "SALLE DE UAE",
+     "bbox": [
+      785.8,
+      1145.7,
+      936.1,
+      1172.8
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0033",
+     "reading_order": 33,
+     "level": "line",
+     "text": "Mer Ge Sater re pe re À pe tee",
+     "bbox": [
+      397.2,
+      1236.1,
+      667.7,
+      1268.5
+     ],
+     "confidence": 12.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0034",
+     "reading_order": 34,
+     "level": "line",
+     "text": "(otre de \\etex mm VO a",
+     "bbox": [
+      374.0,
+      1615.4,
+      548.6,
+      1641.0
+     ],
+     "confidence": 17.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0035",
+     "reading_order": 35,
+     "level": "line",
+     "text": "a",
+     "bbox": [
+      588.0,
+      1630.4,
+      600.4,
+      1639.2
+     ],
+     "confidence": 66.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    }
+   ]
+  }
+ ]
+}

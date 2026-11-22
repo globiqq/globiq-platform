@@ -1,10 +1,10 @@
+# component
 opencv-python>=4.8
 numpy>=1.26
 pillow>=10
 pytesseract>=0.3.10
+# evaluation (test-document generation and rendering)
 pypdfium2>=4
-pdfplumber>=0.10
-pypdf>=4
-pydantic>=2
 reportlab>=4
+# development
 pytest>=8

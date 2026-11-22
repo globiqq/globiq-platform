@@ -1,0 +1,873 @@
+{
+ "schema_version": "ocr_response/0.1",
+ "document_id": "d_1d7f5d636834",
+ "engine": {
+  "name": "tesseract",
+  "version": "5.3.4",
+  "confidence_semantics": "Tesseract 5.3.4 LSTM word confidence, 0-100 (higher = more certain; not a calibrated probability). A line's value is the lowest word confidence among its words.",
+  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place. Threshold chosen on synthetic development documents; not a universal threshold."
+ },
+ "pages": [
+  {
+   "page_number": 1,
+   "status": "text_found",
+   "failure": null,
+   "image": {
+    "width": 875,
+    "height": 1241,
+    "coordinate_system": "image_pixels_top_left"
+   },
+   "quality_flags": [
+    "skewed",
+    "low_contrast"
+   ],
+   "blocks": [
+    {
+     "block_id": "p1-b0000",
+     "reading_order": 0,
+     "level": "line",
+     "text": "Boreal Films Inc.",
+     "bbox": [
+      298.0,
+      107.6,
+      556.1,
+      152.1
+     ],
+     "confidence": 94.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0001",
+     "reading_order": 1,
+     "level": "line",
+     "text": "Your Neighborhood Movie Night, Delivered",
+     "bbox": [
+      261.7,
+      154.5,
+      591.9,
+      175.2
+     ],
+     "confidence": 95.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0002",
+     "reading_order": 2,
+     "level": "line",
+     "text": "34 Market St Suite 393 78701 Austin, TX USA",
+     "bbox": [
+      240.2,
+      181.6,
+      620.8,
+      199.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0003",
+     "reading_order": 3,
+     "level": "line",
+     "text": "(285) 555-1314 - accounts@ borealfilms.com www.borealfilm s.com",
+     "bbox": [
+      165.0,
+      198.9,
+      693.3,
+      229.2
+     ],
+     "confidence": 80.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0004",
+     "reading_order": 4,
+     "level": "line",
+     "text": "Number",
+     "bbox": [
+      587.4,
+      291.2,
+      646.0,
+      303.1
+     ],
+     "confidence": 94.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0005",
+     "reading_order": 5,
+     "level": "line",
+     "text": "R-7861",
+     "bbox": [
+      748.8,
+      288.1,
+      809.5,
+      301.1
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0006",
+     "reading_order": 6,
+     "level": "line",
+     "text": "Date",
+     "bbox": [
+      588.3,
+      320.6,
+      622.5,
+      332.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0007",
+     "reading_order": 7,
+     "level": "line",
+     "text": "30 Jul 2024",
+     "bbox": [
+      712.8,
+      316.1,
+      810.0,
+      333.6
+     ],
+     "confidence": 87.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0008",
+     "reading_order": 8,
+     "level": "line",
+     "text": "Time",
+     "bbox": [
+      590.2,
+      348.0,
+      623.9,
+      359.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0009",
+     "reading_order": 9,
+     "level": "line",
+     "text": "04:58",
+     "bbox": [
+      761.7,
+      344.1,
+      810.4,
+      357.4
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0010",
+     "reading_order": 10,
+     "level": "line",
+     "text": "Transaction",
+     "bbox": [
+      590.2,
+      375.7,
+      675.5,
+      395.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0011",
+     "reading_order": 11,
+     "level": "line",
+     "text": "ROO9000",
+     "bbox": [
+      735.2,
+      373.1,
+      810.8,
+      386.3
+     ],
+     "confidence": 75.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0012",
+     "reading_order": 12,
+     "level": "line",
+     "text": "Store",
+     "bbox": [
+      589.2,
+      405.5,
+      627.8,
+      416.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0013",
+     "reading_order": 13,
+     "level": "line",
+     "text": "#2",
+     "bbox": [
+      788.6,
+      400.6,
+      810.8,
+      413.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0014",
+     "reading_order": 14,
+     "level": "line",
+     "text": "Served by",
+     "bbox": [
+      589.6,
+      432.4,
+      665.8,
+      447.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0015",
+     "reading_order": 15,
+     "level": "line",
+     "text": "Mike Hillyer",
+     "bbox": [
+      708.6,
+      429.1,
+      812.8,
+      446.2
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0016",
+     "reading_order": 16,
+     "level": "line",
+     "text": "RECEIPT",
+     "bbox": [
+      56.0,
+      460.0,
+      215.6,
+      532.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0017",
+     "reading_order": 17,
+     "level": "line",
+     "text": "Rented on",
+     "bbox": [
+      590.5,
+      459.9,
+      667.2,
+      472.6
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0018",
+     "reading_order": 18,
+     "level": "line",
+     "text": "Returned on 8 Aug 2024",
+     "bbox": [
+      590.9,
+      484.6,
+      812.7,
+      503.6
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0019",
+     "reading_order": 19,
+     "level": "line",
+     "text": "30 Jul 2024",
+     "bbox": [
+      715.0,
+      456.6,
+      812.3,
+      478.1
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0020",
+     "reading_order": 20,
+     "level": "line",
+     "text": "cu",
+     "bbox": [
+      75.3,
+      576.4,
+      91.4,
+      582.2
+     ],
+     "confidence": 87.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0021",
+     "reading_order": 21,
+     "level": "line",
+     "text": "-",
+     "bbox": [
+      103.2,
+      575.2,
+      107.3,
+      577.7
+     ],
+     "confidence": 46.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0022",
+     "reading_order": 22,
+     "level": "line",
+     "text": "Kristina Chambers",
+     "bbox": [
+      76.1,
+      594.9,
+      253.3,
+      612.2
+     ],
+     "confidence": 89.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0023",
+     "reading_order": 23,
+     "level": "line",
+     "text": "544 Tarsus Boulevard",
+     "bbox": [
+      76.5,
+      618.6,
+      242.1,
+      633.2
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0024",
+     "reading_order": 24,
+     "level": "line",
+     "text": "53145 Valle de la Pascua",
+     "bbox": [
+      76.8,
+      639.6,
+      269.6,
+      664.2
+     ],
+     "confidence": 89.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0025",
+     "reading_order": 25,
+     "level": "line",
+     "text": "Venezuela",
+     "bbox": [
+      76.1,
+      661.9,
+      155.3,
+      676.2
+     ],
+     "confidence": 72.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0026",
+     "reading_order": 26,
+     "level": "line",
+     "text": "Description",
+     "bbox": [
+      71.0,
+      746.4,
+      159.7,
+      761.3
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0027",
+     "reading_order": 27,
+     "level": "line",
+     "text": "Qty",
+     "bbox": [
+      611.4,
+      739.4,
+      637.6,
+      753.3
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0028",
+     "reading_order": 28,
+     "level": "line",
+     "text": "Amount",
+     "bbox": [
+      743.9,
+      736.7,
+      805.0,
+      748.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0029",
+     "reading_order": 29,
+     "level": "line",
+     "text": "South Wait",
+     "bbox": [
+      70.9,
+      777.5,
+      154.8,
+      803.3
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0030",
+     "reading_order": 30,
+     "level": "line",
+     "text": "$2.99",
+     "bbox": [
+      762.5,
+      774.7,
+      805.2,
+      788.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0031",
+     "reading_order": 31,
+     "level": "line",
+     "text": "Late return fee",
+     "bbox": [
+      72.0,
+      813.5,
+      187.4,
+      838.3
+     ],
+     "confidence": 93.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0032",
+     "reading_order": 32,
+     "level": "line",
+     "text": "$5.00",
+     "bbox": [
+      763.1,
+      814.2,
+      806.3,
+      827.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0033",
+     "reading_order": 33,
+     "level": "line",
+     "text": "Payment",
+     "bbox": [
+      62.2,
+      892.4,
+      126.5,
+      909.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0034",
+     "reading_order": 34,
+     "level": "line",
+     "text": "Card Visa se",
+     "bbox": [
+      238.7,
+      890.2,
+      364.9,
+      904.7
+     ],
+     "confidence": 2.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0035",
+     "reading_order": 35,
+     "level": "line",
+     "text": "Subtotal",
+     "bbox": [
+      412.7,
+      883.9,
+      478.6,
+      912.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0036",
+     "reading_order": 36,
+     "level": "line",
+     "text": "$7.99",
+     "bbox": [
+      764.3,
+      889.2,
+      807.5,
+      902.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0037",
+     "reading_order": 37,
+     "level": "line",
+     "text": "method",
+     "bbox": [
+      62.6,
+      916.0,
+      119.8,
+      927.9
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0038",
+     "reading_order": 38,
+     "level": "line",
+     "text": "4848",
+     "bbox": [
+      323.6,
+      911.2,
+      366.8,
+      926.3
+     ],
+     "confidence": 94.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0039",
+     "reading_order": 39,
+     "level": "line",
+     "text": "Amount paid",
+     "bbox": [
+      62.0,
+      937.9,
+      159.8,
+      958.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0040",
+     "reading_order": 40,
+     "level": "line",
+     "text": "$7.99",
+     "bbox": [
+      319.0,
+      940.1,
+      367.2,
+      954.9
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0041",
+     "reading_order": 41,
+     "level": "line",
+     "text": "Total",
+     "bbox": [
+      414.5,
+      937.1,
+      462.7,
+      952.4
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0042",
+     "reading_order": 42,
+     "level": "line",
+     "text": "$7.99",
+     "bbox": [
+      752.9,
+      932.2,
+      807.7,
+      949.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0043",
+     "reading_order": 43,
+     "level": "line",
+     "text": "Keep this receipt for your records.",
+     "bbox": [
+      63.7,
+      1015.3,
+      327.7,
+      1049.9
+     ],
+     "confidence": 66.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0044",
+     "reading_order": 44,
+     "level": "line",
+     "text": "Receipt R-786 1",
+     "bbox": [
+      66.6,
+      1172.1,
+      182.4,
+      1191.9
+     ],
+     "confidence": 71.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0045",
+     "reading_order": 45,
+     "level": "line",
+     "text": "Page 1/2",
+     "bbox": [
+      748.5,
+      1157.5,
+      822.3,
+      1176.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    }
+   ]
+  },
+  {
+   "page_number": 2,
+   "status": "text_found",
+   "failure": null,
+   "image": {
+    "width": 875,
+    "height": 1241,
+    "coordinate_system": "image_pixels_top_left"
+   },
+   "quality_flags": [
+    "skewed"
+   ],
+   "blocks": [
+    {
+     "block_id": "p2-b0000",
+     "reading_order": 0,
+     "level": "line",
+     "text": "Authorized signature",
+     "bbox": [
+      61.0,
+      125.0,
+      221.7,
+      143.5
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0001",
+     "reading_order": 1,
+     "level": "line",
+     "text": "Thank you for choosing Boreal",
+     "bbox": [
+      59.4,
+      227.0,
+      258.1,
+      244.1
+     ],
+     "confidence": 80.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0002",
+     "reading_order": 2,
+     "level": "line",
+     "text": "pane First Commerce Bank",
+     "bbox": [
+      320.4,
+      216.1,
+      500.8,
+      249.4
+     ],
+     "confidence": 32.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0003",
+     "reading_order": 3,
+     "level": "line",
+     "text": "Boreal Films Inc.",
+     "bbox": [
+      580.4,
+      234.7,
+      686.6,
+      247.9
+     ],
+     "confidence": 89.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0004",
+     "reading_order": 4,
+     "level": "line",
+     "text": "Films Inc.",
+     "bbox": [
+      60.2,
+      246.0,
+      119.8,
+      257.5
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0005",
+     "reading_order": 5,
+     "level": "line",
+     "text": "Account; 2211884582",
+     "bbox": [
+      319.6,
+      249.6,
+      463.3,
+      262.9
+     ],
+     "confidence": 85.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0006",
+     "reading_order": 6,
+     "level": "line",
+     "text": "EIN 42-3723575",
+     "bbox": [
+      580.5,
+      253.2,
+      690.8,
+      273.4
+     ],
+     "confidence": 57.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0007",
+     "reading_order": 7,
+     "level": "line",
+     "text": "Routing no.:",
+     "bbox": [
+      319.8,
+      267.1,
+      397.0,
+      281.8
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0008",
+     "reading_order": 8,
+     "level": "line",
+     "text": "oies",
+     "bbox": [
+      403.1,
+      267.9,
+      476.5,
+      295.1
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0009",
+     "reading_order": 9,
+     "level": "line",
+     "text": "Receipt R-7861",
+     "bbox": [
+      46.7,
+      1165.4,
+      160.4,
+      1182.2
+     ],
+     "confidence": 90.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0010",
+     "reading_order": 10,
+     "level": "line",
+     "text": "Page 2/2",
+     "bbox": [
+      715.0,
+      1173.4,
+      791.3,
+      1194.1
+     ],
+     "confidence": 94.0,
+     "quality_flags": []
+    }
+   ]
+  }
+ ]
+}
