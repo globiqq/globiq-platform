@@ -139,19 +139,10 @@ def build(root: Path, families: list[int] | None = None) -> list[dict]:
     return manifest
 
 
-def _run_one(args) -> dict:
-    root, item, th = args
-    from ..handoff import process_request
+def score_response(resp: dict, req: dict, truth: dict) -> tuple[dict, list[dict]]:
+    """Validator result and per-page scores for one response against the strings printed on its pages."""
     from ..vendor.ocr_handoff_validator import validate_response
-    req = json.loads((Path(root) / "outgoing" / item["document_id"] / "request.json").read_text())
-    t0 = time.monotonic()
-    resp = process_request(req, Path(root) / "outgoing", th=th)
-    secs = time.monotonic() - t0
-    rdir = Path(root) / "incoming" / item["document_id"]
-    rdir.mkdir(parents=True, exist_ok=True)
-    (rdir / "response.json").write_text(json.dumps(resp), encoding="utf-8")
     v = validate_response(resp, req)
-    truth = json.loads((Path(root) / "truth" / f"{item['document_id']}.json").read_text())
     pages = []
     for p in resp["pages"]:
         t = truth["pages"][str(p["page_number"])]
@@ -159,19 +150,43 @@ def _run_one(args) -> dict:
         rec["expected_status"] = t["expected_status"]
         rec["status"] = p["status"]
         pages.append(rec)
+    return v, pages
+
+
+def _run_one(args) -> dict:
+    root, item, th, previous = args
+    from ..handoff import process_request
+    req = json.loads((Path(root) / "outgoing" / item["document_id"] / "request.json").read_text())
+    rdir = Path(root) / "incoming" / item["document_id"]
+    if previous is not None:  # re-score a saved response; timing comes from the run that produced it
+        resp = json.loads((rdir / "response.json").read_text())
+        secs, rss = previous["seconds_per_page"] * max(1, len(resp["pages"])), previous["peak_rss_mb"]
+    else:
+        t0 = time.monotonic()
+        resp = process_request(req, Path(root) / "outgoing", th=th)
+        secs = time.monotonic() - t0
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+        rdir.mkdir(parents=True, exist_ok=True)
+        (rdir / "response.json").write_text(json.dumps(resp), encoding="utf-8")
+    truth = json.loads((Path(root) / "truth" / f"{item['document_id']}.json").read_text())
+    v, pages = score_response(resp, req, truth)
     return {**item, "valid": v["valid"], "warnings": [w["code"] for w in v["warnings"]], "pages": pages,
-            "seconds_per_page": secs / max(1, len(resp["pages"])),
-            "peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024}
+            "seconds_per_page": secs / max(1, len(resp["pages"])), "peak_rss_mb": rss}
 
 
 def evaluate(root: Path, split: str, report: Path, th: Thresholds = Thresholds(), limit: int | None = None,
-             workers: int = 2, tag: str = "") -> dict:
+             workers: int = 2, tag: str = "", rescore: bool = False) -> dict:
+    """Run OCR on the split and score it. With `rescore`, reuse the saved responses and timings of the last run."""
     manifest = json.loads((root / "manifest.json").read_text())
     items = [m for m in manifest if split == "all" or m["split"] == split][:limit]
+    prev: dict = {}
+    if rescore:
+        prev = {d["document_id"]: d for d in json.loads((report / f"ocr_scores_{split}{tag}.json").read_text())}
     os.environ.setdefault("OMP_THREAD_LIMIT", "1")
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        docs = list(ex.map(_run_one, [(str(root), m, th) for m in items]))
+        docs = list(ex.map(_run_one, [(str(root), m, th, prev.get(m["document_id"]) if rescore else None)
+                                       for m in items]))
     regular = [d for d in docs if not d["special"]]
     pages = lambda ds: [p for d in ds for p in d["pages"] if p.get("ref_chars")]
     agg = {"config": {"split": split, "accept_word_conf": th.accept_word_conf, "dpi": DPI, "documents": len(docs)},
@@ -264,7 +279,7 @@ def run_cli(args) -> int:
         print(f"built {len(build(args.build))} documents in {args.build}")
         return 0
     th = Thresholds(accept_word_conf=args.accept_conf) if args.accept_conf is not None else Thresholds()
-    agg = evaluate(args.data, args.split, args.report, th, args.limit)
+    agg = evaluate(args.data, args.split, args.report, th, args.limit, rescore=args.rescore)
     write_markdown(agg, args.report / f"ocr_eval_{args.split}.md", f"OCR evaluation — {args.split} split")
     o = agg["overall"]
     print(json.dumps({k: o[k] for k in ("line_cer", "order_cer", "text_coverage", "block_exact", "box_iou50")}, indent=1))

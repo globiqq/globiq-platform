@@ -49,3 +49,13 @@ def test_reading_order_reference_uses_upright_positions():
     page = {"status": "text_found", "quality_flags": ["rotated"], "blocks": [
         B(0, "first line", [900, 100, 930, 400]), B(1, "second line", [800, 100, 830, 400])]}
     assert score_page(page, items)["order_cer"] == 0
+
+
+def test_merged_line_on_upside_down_page_is_joined_in_upright_order():
+    # two strings on one printed line; the page was turned 180 degrees, so in the image the first is on the right
+    items = [{"text": "3421.85.72", "box_px": [700, 500, 900, 530], "upright_px": [300, 1200, 500, 1230]},
+             {"text": "687", "box_px": [600, 500, 660, 530], "upright_px": [540, 1200, 600, 1230]}]
+    page = {"status": "text_found", "quality_flags": ["rotated"],
+            "blocks": [B(0, "3421.85.72 687", [600, 500, 900, 530])]}
+    r = score_page(page, items)
+    assert r["errors"] == 0 and r["exact"] == 1

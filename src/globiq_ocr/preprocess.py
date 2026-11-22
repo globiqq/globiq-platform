@@ -50,6 +50,9 @@ def _rot90_ccw_matrix(w: int, h: int) -> np.ndarray:
     return np.array([[0, 1, 0], [-1, 0, w - 1], [0, 0, 1]], float)
 
 
+OSD_SURE_CONF = 1.0  # Tesseract OSD orientation confidence below which an "upright" answer is double-checked
+
+
 def detect_rotation(gray: np.ndarray) -> int | None:
     """Clockwise degrees needed to make the page upright, from Tesseract OSD; None if undetermined."""
     scale = min(1.0, 2000.0 / max(gray.shape))
@@ -61,7 +64,10 @@ def detect_rotation(gray: np.ndarray) -> int | None:
         return None
     r = int(osd.get("rotate", 0)) % 360
     if r == 0:
-        return 0
+        if float(osd.get("orientation_conf", 0.0)) >= OSD_SURE_CONF:
+            return 0
+        # an unsure "upright" answer: check the upside-down reading, the case OSD most often misses
+        return 180 if _readable_chars(_turn(small, 180)) > 2.0 * max(1, _readable_chars(small)) else 0
     # OSD can be wrong on low-resolution pages: keep the turn only if the page reads better that way
     return r if _readable_chars(_turn(small, r)) > 1.2 * _readable_chars(small) else 0
 

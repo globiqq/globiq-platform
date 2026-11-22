@@ -114,7 +114,7 @@ def score_page(page: dict, items: list[dict]) -> dict:
             rec["occluded_items_flagged"] += sum(1 for i in its if i.get("occluded"))
         if not nits:
             continue
-        ref = " ".join(i["text"] for i in sorted(nits, key=lambda i: i["box_px"][0]))
+        ref = " ".join(i["text"] for i in sorted(nits, key=lambda i: i.get("upright_px", i["box_px"])[0]))
         hyp = b["text"]
         errors += edit_distance(_ws(ref), _ws(hyp))
         ok = _ws(ref) == _ws(hyp)

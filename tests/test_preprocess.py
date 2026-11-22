@@ -159,3 +159,10 @@ def test_rotation_fill_does_not_count_as_light_print():
     rotated = cv2.warpAffine(gray, m, (w, h), borderValue=255)          # white wedges, as deskew adds
     valid = cv2.warpAffine(np.full_like(gray, 255), m, (w, h), flags=cv2.INTER_NEAREST, borderValue=0)
     assert np.array_equal(invert_dark_regions(rotated, valid), rotated)
+
+
+def test_upside_down_page_with_unsure_orientation_check_is_turned():
+    from PIL import Image
+    from globiq_ocr.preprocess import detect_rotation
+    g = np.array(Image.open("tests/fixtures/upside_down_low_osd_conf.png").convert("L"))
+    assert detect_rotation(g) == 180
