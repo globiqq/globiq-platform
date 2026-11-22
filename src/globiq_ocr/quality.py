@@ -9,12 +9,11 @@ import numpy as np
 from .types import Box
 
 # Thresholds set from the clean / damaged fixtures in tests/test_quality.py.
-SHARPNESS_MIN = 0.15        # share of text-edge pixels with strong gradient
+SHARPNESS_MIN = 0.22        # share of text-edge pixels with strong gradient
 CONTRAST_MIN = 90           # p95 - p5 of gray levels
 DPI_MIN = 200
 SKEW_MAX_DEG = 0.6
 EDGE_BAND = 0.01            # 1% of page size
-EDGE_SIDE_SHARE = 0.05
 BLANK_INK_SHARE = 0.0005
 OCCLUSION_MIN_AREA = 0.002  # of page area
 
@@ -43,13 +42,18 @@ def _ink_mask(gray: np.ndarray) -> np.ndarray:
 
 
 def _sharpness(gray: np.ndarray, ink: np.ndarray) -> float:
-    gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
-    gy = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+    """Share of text edges that are steep. A small median filter removes speckle and JPEG noise first, and
+    gradient levels scale with the page's contrast, so noise and low contrast are not mistaken for blur."""
+    g = cv2.medianBlur(gray, 3)
+    p1, p99 = np.percentile(g, [1, 99])
+    c = max(30.0, float(p99 - p1)) / 255.0
+    gx = cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3)
     mag = cv2.magnitude(gx, gy)
-    edges = mag > 40
+    edges = mag > 60 * c
     if edges.sum() == 0:
         return 0.0
-    return float((mag > 400).sum() / edges.sum())
+    return float((mag > 400 * c).sum() / edges.sum())
 
 
 def estimate_skew(gray: np.ndarray) -> float:
@@ -87,12 +91,29 @@ def _occlusions(rgb: np.ndarray) -> list[Box]:
     return out
 
 
-def _edge_cut(ink: np.ndarray) -> bool:
+def _runs(mask_1d: np.ndarray) -> list[int]:
+    runs, n = [], 0
+    for v in mask_1d:
+        if v:
+            n += 1
+        elif n:
+            runs.append(n)
+            n = 0
+    if n:
+        runs.append(n)
+    return runs
+
+
+def _edge_cut(ink: np.ndarray, dpi: int = 300) -> bool:
+    """Text cut by a page edge: at least two separate text-height ink runs touch the same edge.
+
+    A single long run (a border line along the edge) does not count.
+    """
     h, w = ink.shape
-    bh, bw = max(2, int(h * EDGE_BAND)), max(2, int(w * EDGE_BAND))
-    sides = [ink[:bh, :].any(axis=0), ink[-bh:, :].any(axis=0),
-             ink[:, :bw].any(axis=1), ink[:, -bw:].any(axis=1)]
-    return any(s.mean() > EDGE_SIDE_SHARE for s in sides)
+    band = max(2, int(min(h, w) * EDGE_BAND))
+    lo, hi = 0.04 * dpi, 0.6 * dpi  # about 1 mm to 5 mm: the height (or width) of cut text
+    sides = [ink[:, :band].any(axis=1), ink[:, -band:].any(axis=1), ink[:band, :].any(axis=0), ink[-band:, :].any(axis=0)]
+    return any(sum(1 for r in _runs(s) if lo <= r <= hi) >= 2 for s in sides)
 
 
 def assess_page(rgb: np.ndarray, dpi: int) -> PageQuality:
@@ -105,7 +126,7 @@ def assess_page(rgb: np.ndarray, dpi: int) -> PageQuality:
     contrast = float(p95 - p5)
     skew = estimate_skew(gray)
     occl = _occlusions(rgb)
-    cut = _edge_cut(ink)
+    cut = _edge_cut(ink, dpi)
     issues = []
     if sharp < SHARPNESS_MIN:
         issues.append("blurry")

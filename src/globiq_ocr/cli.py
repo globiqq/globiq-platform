@@ -33,6 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("--report", type=Path, default=Path("reports"))
     ev.add_argument("--accept-conf", type=float)
     ev.add_argument("--limit", type=int)
+    ev.add_argument("--psm", type=int, help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
 
     if args.cmd == "run":

@@ -159,3 +159,26 @@ def test_stamp_over_text_is_occluded(tmp_path):
     img = Image.blend(img, over, 0.55)
     p = process_request(make_request(tmp_path, [(1, img)]), tmp_path)["pages"][0]
     assert "occluded" in p["quality_flags"]
+
+
+def _flags(img, tmp_path, dpi=150):
+    req = make_request(tmp_path, [(1, img)])
+    req["pages"][0]["image"]["dpi"] = dpi
+    return process_request(req, tmp_path)["pages"][0]["quality_flags"]
+
+
+def test_skewed_page_has_no_false_unreadable_region(tmp_path):
+    img = Image.open("tests/fixtures/skew_upright_invoice.png").convert("RGB")
+    flags = _flags(img, tmp_path)
+    assert "skewed" in flags and "unreadable_region" not in flags
+
+
+def test_blur_and_crop_flags(tmp_path):
+    import cv2
+    base = np.array(page_image(INVOICE + [(80, 700 + 30 * i, "Long line of text that runs right across the page "
+                                                             f"number {i} to the far edge") for i in range(12)]))
+    assert "blurry" not in _flags(Image.fromarray(base), tmp_path)
+    blurred = cv2.GaussianBlur(base, (0, 0), 2.0)
+    assert "blurry" in _flags(Image.fromarray(blurred), tmp_path)
+    cropped = np.ascontiguousarray(base[:, :700])
+    assert "cropped_edge" in _flags(Image.fromarray(cropped), tmp_path)

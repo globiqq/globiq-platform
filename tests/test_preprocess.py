@@ -61,3 +61,11 @@ def test_cleaned_removes_ruling_lines():
     p = _prep(img)
     row = p.cleaned[1432:1443, 150:2300]
     assert (row < 128).mean() < 0.05
+
+
+def test_low_res_upright_page_is_not_turned_over():
+    # a 100 DPI upright page that Tesseract OSD alone reported as needing a 180 degree turn
+    from PIL import Image
+    img = np.array(Image.open("tests/fixtures/low_res_upright_invoice.png").convert("RGB"))
+    p = prepare(img, assess_page(img, 100), 100)
+    assert p.rotation_deg == 0

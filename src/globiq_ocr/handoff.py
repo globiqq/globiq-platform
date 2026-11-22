@@ -24,7 +24,7 @@ Image.MAX_IMAGE_PIXELS = None  # size is checked explicitly against Limits befor
 # request language hint (ISO 639-1) -> Tesseract model name
 LANG_MAP = {"en": "eng", "fr": "fra", "de": "deu", "es": "spa", "it": "ita", "nl": "nld", "pt": "por", "tr": "tur",
             "pl": "pol", "ru": "rus", "ar": "ara", "zh": "chi_sim", "ja": "jpn", "ko": "kor"}
-DEFAULT_LANGS = ["en"]
+DEFAULT_LANGS = ["en", "fr"]  # Ragab's samples may be English or French; measured: +0.03 pt CER on English
 
 
 def tesseract_lang(languages: list[str] | None, installed: set[str]) -> str:

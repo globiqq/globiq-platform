@@ -219,6 +219,7 @@ class Truth:
     fields: dict = field(default_factory=dict)       # key -> {state, raw_text, page, box_px, acceptable_states}
     page_lines: list = field(default_factory=list)   # per page: list of line strings in reading order
     table_rows: list = field(default_factory=list)   # [{page, index, role, cells{col: text}}]
+    items: list = field(default_factory=list)        # per page: every printed string {text, box_px} (300 DPI)
     parties: list = field(default_factory=list)
 
 
@@ -246,6 +247,9 @@ class _Drawer:
                 round((x + w) * PT2PX, 1), round((y_top + 0.22 * size) * PT2PX, 1)]
 
     def text(self, x: float, y_top: float, s: str, bold=False, size=None, record=True) -> None:
+        while len(self.truth.items) <= self.page:
+            self.truth.items.append([])
+        self.truth.items[self.page].append({"text": s, "box_px": self.box_px(x, y_top, s, bold, size)})
         self.c.setFont(self.bold if bold else self.font, size or self.size)
         self.c.drawString(x, PAGE_H - y_top, s)
         if record:

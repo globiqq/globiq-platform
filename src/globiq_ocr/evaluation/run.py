@@ -1,240 +1,271 @@
-"""Dataset build, evaluation run and report (spec section 11).
+"""Synthetic OCR evaluation in the handoff 0.1 format.
 
-Split by layout family: families 1-3 = dev (tuning), 4-5 = test (reported once).
+Documents are generated, rendered at 150 DPI (the renderer default in HANDOFF_SPEC.md), damaged, and packaged as
+outgoing/<document_id>/request.json + pNNNN.png. Truth lives in truth/<document_id>.json, outside the folder the OCR
+side reads. Split by layout family: 1-3 dev (tuning), 4-6 test (reported).
 """
 from __future__ import annotations
 
-import copy
+import hashlib
 import json
 import os
 import resource
-import shutil
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import pypdfium2 as pdfium
-from PIL import Image
-from pypdf import PdfReader, PdfWriter
+from PIL import Image, ImageDraw, ImageFont
 
-from ..config import Limits, Thresholds
-from .degrade import CONDITIONS, degrade
+from ..config import Thresholds
+from .degrade import CONDITIONS, EXPECTED_FLAG, degrade_page
 from .generator import generate_document
-from .metrics import aggregate, score_document
+from .metrics import score_page, summarize
 
 TYPES = ["commercial_invoice", "packing_list", "bill_of_lading", "purchase_order"]
-FAMILIES = [1, 2, 3, 4, 5]
+FAMILIES = [1, 2, 3, 4, 5, 6]
 SEEDS = [1, 2, 3]
-SPLIT = {1: "dev", 2: "dev", 3: "dev", 4: "test", 5: "test", 6: "fresh"}
-SPECIALS = [("commercial_invoice", "long_table"), ("commercial_invoice", "lookalike_codes"),
-            ("packing_list", "between_labels"), ("purchase_order", "blank_value"),
-            ("commercial_invoice", "injection_text")]
+SPLIT = {1: "dev", 2: "dev", 3: "dev", 4: "test", 5: "test", 6: "test"}
+DPI = 150
+GEN_SPECIALS = [("commercial_invoice", "lookalike_codes"), ("commercial_invoice", "injection_text"),
+                ("commercial_invoice", "long_table")]
+
+
+def _doc_id(*parts) -> str:
+    return "d_" + hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:12]
 
 
 def _render(pdf: Path) -> list[np.ndarray]:
     doc = pdfium.PdfDocument(str(pdf))
-    pages = [np.array(doc[i].render(scale=300 / 72).to_pil().convert("RGB")) for i in range(len(doc))]
+    pages = [np.array(doc[i].render(scale=DPI / 72).to_pil().convert("RGB")) for i in range(len(doc))]
     doc.close()
     return pages
 
 
-def _save_images(imgs: list[np.ndarray], dpi: int, out: Path, jpeg: bool) -> Path:
-    if len(imgs) == 1:
-        path = out.with_suffix(".jpg" if jpeg else ".png")
-        im = Image.fromarray(imgs[0])
-        im.save(path, quality=90, dpi=(dpi, dpi)) if jpeg else im.save(path, dpi=(dpi, dpi))
-        return path
-    path = out.with_suffix(".pdf")
-    ims = [Image.fromarray(a) for a in imgs]
-    ims[0].save(path, save_all=True, append_images=ims[1:], resolution=dpi)
-    return path
+def _scaled_items(truth: dict, page: int) -> list[dict]:
+    k = DPI / 300
+    return [{"text": it["text"], "box_px": [round(v * k, 1) for v in it["box_px"]]}
+            for it in (truth["items"][page] if page < len(truth["items"]) else [])]
 
 
-def _sample(base_pdf: Path, truth: dict, condition: str, out_dir: Path, seed: int) -> dict:
-    sid = f"{truth['doc_id']}__{condition}"
-    if condition == "pdf_text":
-        path = out_dir / f"{sid}.pdf"
-        shutil.copy(base_pdf, path)
-        t = copy.deepcopy(truth)
-    elif condition == "mixed_pdf":
-        pages = _render(base_pdf)
-        scan = out_dir / f"{sid}_p2.pdf"
-        Image.fromarray(pages[1]).save(scan, resolution=300)
-        w = PdfWriter()
-        w.add_page(PdfReader(base_pdf).pages[0])
-        for p in PdfReader(scan).pages:
-            w.add_page(p)
-        path = out_dir / f"{sid}.pdf"
-        with open(path, "wb") as fh:
-            w.write(fh)
-        scan.unlink()
-        t = copy.deepcopy(truth)
-    else:
-        pages = _render(base_pdf)
-        fields = copy.deepcopy(truth["fields"])
-        out_imgs, dpi = [], 300
-        for i, img in enumerate(pages):
-            img2, fields, dpi = degrade(img, condition, seed * 100 + i, fields, 300, page=i)
-            out_imgs.append(img2)
-        path = _save_images(out_imgs, dpi, out_dir / sid, jpeg=condition == "noise_jpeg")
-        if path.suffix == ".pdf" and dpi != 300:
-            # a PDF page keeps its physical size, so the pipeline renders it back at 300 DPI
-            k = 300 / dpi
-            for f in fields.values():
-                if f.get("box_px"):
-                    f["box_px"] = [round(v * k, 1) for v in f["box_px"]]
-        t = copy.deepcopy(truth)
-        t["fields"] = fields
-    t["condition"] = condition
-    tpath = out_dir / f"{sid}.truth.json"
-    tpath.write_text(json.dumps(t), encoding="utf-8")
-    return {"id": sid, "file": path.name, "truth": tpath.name, "condition": condition,
-            "doc_type": truth["doc_type"], "family": truth["family"], "split": SPLIT[truth["family"]],
-            "special": truth.get("special")}
+def _faint_page(seed: int) -> tuple[np.ndarray, list[dict]]:
+    img = Image.new("RGB", (1241, 1754), (243, 243, 243))
+    d = ImageDraw.Draw(img)
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
+    lines = [(60, 120, "Authorized signature"), (60, 230, "Thank you for your business"),
+             (640, 230, f"Account: {2211884582 + seed}"), (60, 1640, f"Receipt R-{7800 + seed}"), (1000, 1660, "Page 2 / 2")]
+    items = []
+    for x, y, t in lines:
+        d.text((x, y), t, fill=(115, 115, 115), font=f)
+        l, tp, r, b = d.textbbox((x, y), t, font=f)
+        items.append({"text": t, "box_px": [float(l), float(tp), float(r), float(b)]})
+    return np.array(img), items
 
 
-def build(out: Path, families: list[int] | None = None) -> list[dict]:
-    out.mkdir(parents=True, exist_ok=True)
-    base = out / "_base"
+def _write(out: Path, truth_dir: Path, doc_id: str, pages: list[tuple[int, np.ndarray | bytes, int]], meta: dict,
+           page_truth: dict) -> dict:
+    d = out / doc_id
+    d.mkdir(parents=True, exist_ok=True)
+    req = {"schema_version": "ocr_request/0.1", "document_id": doc_id, "pages": []}
+    for n, img, dpi in pages:
+        rel = f"{doc_id}/p{n:04d}.png"
+        if isinstance(img, bytes):
+            (out / rel).write_bytes(img)
+            w, h = 1241, 1754
+        else:
+            Image.fromarray(img).save(out / rel)
+            h, w = img.shape[:2]
+        req["pages"].append({"page_number": n, "image_file": rel,
+                             "image": {"format": "png", "width": w, "height": h, "dpi": dpi},
+                             "rotation_applied_deg": 0})
+    (d / "request.json").write_text(json.dumps(req, indent=1), encoding="utf-8")
+    (truth_dir / f"{doc_id}.json").write_text(json.dumps({**meta, "document_id": doc_id, "pages": page_truth}),
+                                              encoding="utf-8")
+    return {"document_id": doc_id, **meta}
+
+
+def build(root: Path, families: list[int] | None = None) -> list[dict]:
+    out, truth_dir, base = root / "outgoing", root / "truth", root / "_base"
+    for p in (out, truth_dir, base):
+        p.mkdir(parents=True, exist_ok=True)
     manifest = []
-    fams = families or FAMILIES
-    for dt in TYPES:
-        for fam in fams:
+    for fam in families or FAMILIES:
+        split = SPLIT[fam]
+        for dt in TYPES:
             for seed in SEEDS:
                 pdf = generate_document(dt, fam, seed, base)
                 truth = json.loads((base / f"{pdf.stem}.truth.json").read_text())
-                for cond in CONDITIONS + ["pdf_text"]:
-                    manifest.append(_sample(pdf, truth, cond, out, seed))
-    for fam in fams:
-        for dt, sp in SPECIALS:
+                rendered = _render(pdf)
+                for cond in CONDITIONS:
+                    doc_id = _doc_id(dt, fam, seed, cond)
+                    pages, ptruth = [], {}
+                    for i, img in enumerate(rendered):
+                        img2, items, dpi = degrade_page(img, cond, seed * 100 + i, _scaled_items(truth, i), DPI)
+                        pages.append((i + 1, img2, dpi))
+                        ptruth[i + 1] = {"items": items, "expected_status": "text_found"}
+                    manifest.append(_write(out, truth_dir, doc_id, pages, {"doc_type": dt, "family": fam, "seed": seed,
+                                           "condition": cond, "special": None, "split": split}, ptruth))
+        # seeded cases (clean rendering)
+        for dt, sp in GEN_SPECIALS:
             pdf = generate_document(dt, fam, 1, base, special=sp)
             truth = json.loads((base / f"{pdf.stem}.truth.json").read_text())
-            manifest.append(_sample(pdf, truth, "clean", out, 1))
-            if sp == "long_table":
-                manifest.append(_sample(pdf, truth, "mixed_pdf", out, 1))
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+            rendered = _render(pdf)
+            if sp == "long_table":  # only page 2 is sent: page numbers start above 1
+                pages = [(2, rendered[1], DPI)]
+                ptruth = {2: {"items": _scaled_items(truth, 1), "expected_status": "text_found"}}
+                sp = "skipped_page_1"
+            else:
+                pages = [(i + 1, im, DPI) for i, im in enumerate(rendered)]
+                ptruth = {i + 1: {"items": _scaled_items(truth, i), "expected_status": "text_found"}
+                          for i in range(len(rendered))}
+            manifest.append(_write(out, truth_dir, _doc_id(dt, fam, sp), pages, {"doc_type": dt, "family": fam, "seed": 1,
+                                   "condition": "clean", "special": sp, "split": split}, ptruth))
+        pdf = generate_document("packing_list", fam, 9, base)
+        first = _render(pdf)[0]
+        truth = json.loads((base / f"{pdf.stem}.truth.json").read_text())
+        blank = np.full_like(first, 255)
+        faint, faint_items = _faint_page(fam)
+        corrupt = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
+        manifest.append(_write(out, truth_dir, _doc_id("status", fam), [(1, first, DPI), (2, blank, DPI), (3, faint, DPI),
+                                                                          (4, corrupt, DPI)],
+                               {"doc_type": "packing_list", "family": fam, "seed": 9, "condition": "clean",
+                                "special": "page_statuses", "split": split},
+                               {1: {"items": _scaled_items(truth, 0), "expected_status": "text_found"},
+                                2: {"items": [], "expected_status": "no_text_found"},
+                                3: {"items": faint_items, "expected_status": "text_found"},
+                                4: {"items": [], "expected_status": "failed"}}))
+    (root / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     return manifest
 
 
 def _run_one(args) -> dict:
-    data_dir, item, raw_dir, th, psm = args
-    from ..engines import TesseractEngine
-    from ..pipeline import process_file
-    res = process_file(Path(data_dir) / item["file"], th=th, engine=TesseractEngine(psm=psm))
-    js = json.loads(res.model_dump_json())
-    (Path(raw_dir) / f"{item['id']}.json").write_text(json.dumps(js), encoding="utf-8")
-    truth = json.loads((Path(data_dir) / item["truth"]).read_text())
-    s = score_document(js, truth, item["condition"])
-    s["special"] = item.get("special")
-    s["peak_rss_mb"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
-    return s
+    root, item, th = args
+    from ..handoff import process_request
+    from ..vendor.ocr_handoff_validator import validate_response
+    req = json.loads((Path(root) / "outgoing" / item["document_id"] / "request.json").read_text())
+    t0 = time.monotonic()
+    resp = process_request(req, Path(root) / "outgoing", th=th)
+    secs = time.monotonic() - t0
+    rdir = Path(root) / "incoming" / item["document_id"]
+    rdir.mkdir(parents=True, exist_ok=True)
+    (rdir / "response.json").write_text(json.dumps(resp), encoding="utf-8")
+    v = validate_response(resp, req)
+    truth = json.loads((Path(root) / "truth" / f"{item['document_id']}.json").read_text())
+    pages = []
+    for p in resp["pages"]:
+        t = truth["pages"][str(p["page_number"])]
+        rec = score_page(p, t["items"]) if t["items"] else {"status": p["status"], "flags": p["quality_flags"]}
+        rec["expected_status"] = t["expected_status"]
+        rec["status"] = p["status"]
+        pages.append(rec)
+    return {**item, "valid": v["valid"], "warnings": [w["code"] for w in v["warnings"]], "pages": pages,
+            "seconds_per_page": secs / max(1, len(resp["pages"])),
+            "peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024}
 
 
-def evaluate(data: Path, split: str, report: Path, th: Thresholds, psm: int, limit: int | None,
+def evaluate(root: Path, split: str, report: Path, th: Thresholds = Thresholds(), limit: int | None = None,
              workers: int = 2, tag: str = "") -> dict:
-    manifest = json.loads((data / "manifest.json").read_text())
-    items = [m for m in manifest if split == "all" or m["split"] == split]
-    if limit:
-        items = items[:limit]
-    raw = report / "raw" / f"{split}{tag}"
-    raw.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads((root / "manifest.json").read_text())
+    items = [m for m in manifest if split == "all" or m["split"] == split][:limit]
     os.environ.setdefault("OMP_THREAD_LIMIT", "1")
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        scores = list(ex.map(_run_one, [(str(data), m, str(raw), th, psm) for m in items]))
-    agg = aggregate([s for s in scores if not s.get("special")])
-    agg["specials"] = {s["doc_id"] + "|" + s["condition"]: {
-        k: v["outcome"] for k, v in s["fields"].items() if v["outcome"] not in ("correct", "correct_state")}
-        for s in scores if s.get("special")}
+        docs = list(ex.map(_run_one, [(str(root), m, th) for m in items]))
+    regular = [d for d in docs if not d["special"]]
+    pages = lambda ds: [p for d in ds for p in d["pages"] if p.get("ref_chars")]
+    agg = {"config": {"split": split, "accept_word_conf": th.accept_word_conf, "dpi": DPI, "documents": len(docs)},
+           "all_responses_valid": all(d["valid"] for d in docs),
+           "validator_warnings": sorted({w for d in docs for w in d["warnings"]}),
+           "overall": summarize(pages(regular))}
+    agg["by_condition"] = {c: summarize(pages([d for d in regular if d["condition"] == c]))
+                           for c in CONDITIONS}
+    agg["by_family"] = {f: summarize(pages([d for d in regular if d["family"] == f]))
+                        for f in sorted({d["family"] for d in regular})}
+    flags = ["rotated", "skewed", "blurry", "low_contrast", "cropped_edge", "occluded", "unreadable_region"]
+    agg["flag_rates"] = {}
+    for c in CONDITIONS:
+        ps = [p for d in regular if d["condition"] == c for p in d["pages"]]
+        agg["flag_rates"][c] = {f: round(sum(f in p["flags"] for p in ps) / len(ps), 3) if ps else None for f in flags}
+    agg["expected_flag_detected"] = {c: agg["flag_rates"][c][f] for c, f in EXPECTED_FLAG.items()}
+    specials = [d for d in docs if d["special"]]
+    agg["page_status"] = {"pages": sum(len(d["pages"]) for d in docs),
+                          "correct": sum(p["status"] == p["expected_status"] for d in docs for p in d["pages"]),
+                          "cases": {f"{d['special']}/f{d['family']}/p{i}": (p["expected_status"], p["status"])
+                                    for d in specials if d["special"] == "page_statuses" for i, p in enumerate(d["pages"], 1)}}
+    agg["specials"] = {d["special"]: summarize(pages([x for x in specials if x["special"] == d["special"]]))
+                       for d in specials if d["special"] != "page_statuses"}
+    sp = sorted(d["seconds_per_page"] for d in regular)
+    agg["seconds_per_page"] = {"median": round(sp[len(sp) // 2], 2), "p95": round(sp[int(0.95 * (len(sp) - 1))], 2)} if sp else None
+    agg["peak_rss_mb"] = round(max(d["peak_rss_mb"] for d in docs), 1)
     agg["wall_seconds"] = round(time.time() - t0, 1)
-    agg["peak_rss_mb"] = round(max(s["peak_rss_mb"] for s in scores), 1)
-    agg["config"] = {"split": split, "accept_word_conf": th.accept_word_conf, "lookalike_conf": th.lookalike_conf,
-                     "psm": psm, "n_items": len(items)}
     report.mkdir(parents=True, exist_ok=True)
-    (report / f"eval_{split}{tag}.json").write_text(json.dumps(agg, indent=1), encoding="utf-8")
-    (report / f"scores_{split}{tag}.json").write_text(json.dumps(scores), encoding="utf-8")
+    (report / f"ocr_eval_{split}{tag}.json").write_text(json.dumps(agg, indent=1), encoding="utf-8")
+    (report / f"ocr_scores_{split}{tag}.json").write_text(json.dumps(docs), encoding="utf-8")
     return agg
-
-
-def run_cli(args) -> int:
-    if args.build:
-        m = build(args.build)
-        print(f"built {len(m)} samples in {args.build}")
-        return 0
-    th = Thresholds(accept_word_conf=args.accept_conf if args.accept_conf is not None else Thresholds().accept_word_conf)
-    agg = evaluate(args.data, args.split, args.report, th, args.psm or 11, args.limit)
-    o = agg["overall"]
-    print(json.dumps({k: o[k] for k in ("field_accuracy", "precision", "recall", "silent_error_rate",
-                                         "state_accuracy", "abstention_rate")}, indent=1))
-    return 0
 
 
 def _pct(v) -> str:
     return "—" if v is None else f"{100 * v:.1f}%"
 
 
-def write_markdown(agg: dict, sweep_rows: list[dict] | None, path: Path, title: str) -> None:
+def write_markdown(agg: dict, path: Path, title: str) -> None:
     o = agg["overall"]
+    lc = o.get("low_conf", {})
     L = [f"# {title}", "",
-         "**Data:** synthetic documents generated for this evaluation (truth exact by construction, not manually "
-         "verified real-world truth). Results describe behaviour under controlled damage, not performance on real "
-         "scans.", "",
-         f"Documents: {agg['n_documents']} · pages: {agg['n_pages']} · fields scored: {o['n_fields']} "
-         f"(readable values: {o['n_readable']}) · engine: Tesseract 5.3.4 `eng` (fast model), psm "
-         f"{agg['config']['psm']}, acceptance threshold {agg['config']['accept_word_conf']}", "",
-         "## Overall", "",
-         "| Metric | Value |", "|---|---|",
-         f"| Field accuracy (raw text exact) | {_pct(o['field_accuracy'])} |",
-         f"| Precision of extracted values | {_pct(o['precision'])} |",
-         f"| Recall | {_pct(o['recall'])} |", f"| F1 | {_pct(o['f1'])} |",
-         f"| **Silent errors** (wrong value reported as extracted) | {o['silent_errors']} of {o['n_extracted']} "
-         f"({_pct(o['silent_error_rate'])}) |",
-         f"| Field-state accuracy | {_pct(o['state_accuracy'])} |",
-         f"| Abstention (readable value held back as ambiguous/unreadable) | {_pct(o['abstention_rate'])} "
-         f"(justified {o['abstain_justified']}, unnecessary {o['abstain_unnecessary']}) |",
-         f"| Missed readable values | {o['missed']} |",
-         f"| Evidence box IoU ≥ 0.5 (correct values) | {_pct(o['evidence_iou50'])} |",
-         f"| Page CER / WER (reading order) | {_pct(agg['cer'])} / {_pct(agg['wer'])} |",
-         f"| Table item rows (truth / predicted) | {agg['table_rows']['truth']} / {agg['table_rows']['pred']} |"]
-    if agg.get("seconds_per_page"):
-        L.append(f"| Seconds per page (median / p95), 2 CPU cores | {agg['seconds_per_page']['median']} / "
-                 f"{agg['seconds_per_page']['p95']} |")
-    L.append(f"| Peak memory per worker | {agg.get('peak_rss_mb')} MB |")
-    L += ["", "## By condition", "", "| Condition | Field acc. | Silent errors | State acc. | Abstention | CER |",
-          "|---|---|---|---|---|---|"]
+         "Synthetic documents generated for this evaluation, rendered at 150 DPI and packaged as handoff 0.1 requests. "
+         "Truth is exact by construction, not manually verified real-world truth.", "",
+         f"Documents: {agg['config']['documents']} · text pages scored: {o['pages']} · all responses VALID with the "
+         f"project validator: **{agg['all_responses_valid']}** · validator warnings: {', '.join(agg['validator_warnings']) or 'none'}", "",
+         "## Overall", "", "| Metric | Value |", "|---|---|",
+         f"| Character error rate, line by line (order-independent) | {_pct(o['line_cer'])} |",
+         f"| Character / word error rate of the page in reading order | {_pct(o['order_cer'])} / {_pct(o['order_wer'])} |",
+         f"| Printed strings covered by a returned line | {_pct(o['text_coverage'])} |",
+         f"| Lines read exactly right | {_pct(o['block_exact'])} |",
+         f"| Line boxes overlapping the true position (IoU ≥ 0.5) | {_pct(o['box_iou50'])} |",
+         f"| Lines with no printed text under them | {o['spurious_blocks']} |",
+         f"| Lines flagged `low_confidence` | {_pct(lc.get('share_flagged'))} |",
+         f"| Wrong lines that carry the flag (errors caught) | {_pct(lc.get('errors_caught'))} ({lc.get('flagged_wrong')} of "
+         f"{(lc.get('flagged_wrong') or 0) + (lc.get('wrong_unflagged') or 0)}) |",
+         f"| Flagged lines that are actually wrong (flag precision) | {_pct(lc.get('flag_precision'))} |",
+         f"| Page status correct (all pages incl. seeded cases) | {agg['page_status']['correct']} of {agg['page_status']['pages']} |",
+         f"| Seconds per page, median / p95 (2 CPU cores) | {agg['seconds_per_page']['median']} / {agg['seconds_per_page']['p95']} |",
+         f"| Peak memory per worker | {agg['peak_rss_mb']} MB |", "",
+         "## By condition", "", "| Condition | Line CER | Order CER | Coverage | Exact lines | Errors caught by flag | Expected page flag set |",
+         "|---|---|---|---|---|---|---|"]
     for c, v in agg["by_condition"].items():
-        L.append(f"| {c} | {_pct(v['field_accuracy'])} | {v['silent_errors']} / {v['n_extracted']} | "
-                 f"{_pct(v['state_accuracy'])} | {_pct(v['abstention_rate'])} | {_pct(agg['cer_by_condition'][c]['cer'])} |")
-    L += ["", "## By document type", "", "| Type | Field acc. | Silent errors | State acc. | Abstention |",
-          "|---|---|---|---|---|"]
-    for c, v in agg["by_doc_type"].items():
-        L.append(f"| {c} | {_pct(v['field_accuracy'])} | {v['silent_errors']} / {v['n_extracted']} | "
-                 f"{_pct(v['state_accuracy'])} | {_pct(v['abstention_rate'])} |")
-    L += ["", "## By field", "", "| Field | Scored | Field acc. | Precision | Recall | Silent errors | State acc. |",
-          "|---|---|---|---|---|---|---|"]
-    for c, v in agg["by_field"].items():
-        L.append(f"| {c} | {v['n_fields']} | {_pct(v['field_accuracy'])} | {_pct(v['precision'])} | "
-                 f"{_pct(v['recall'])} | {v['silent_errors']} | {_pct(v['state_accuracy'])} |")
-    states = list(agg["state_confusion"])
-    L += ["", "## Field-state confusion (rows: truth, columns: reported)", "",
-          "| truth \\ reported | " + " | ".join(states) + " |", "|---" * (len(states) + 1) + "|"]
-    for t in states:
-        if sum(agg["state_confusion"][t].values()):
-            L.append(f"| {t} | " + " | ".join(str(agg["state_confusion"][t][p]) for p in states) + " |")
-    L += ["", "Truth `extracted` includes values deliberately damaged (stamp, crop) whose acceptable states are "
-          "`unreadable`/`ambiguous`; state accuracy counts those as correct.", "",
-          "## What the engine score meant", "", "| Score band | Values | Value correct |", "|---|---|---|"]
-    for b, v in agg["score_bands"].items():
-        L.append(f"| {b} | {v['n']} | {_pct(v['value_correct'])} |")
-    if sweep_rows:
-        L += ["", "## Threshold trade-off (replayed)", "", "| Threshold | Extracted | Silent errors | Silent-error rate "
-              "| Held back | Recall |", "|---|---|---|---|---|---|"]
-        for r in sweep_rows:
-            L.append(f"| {r['threshold']} | {r['extracted']} | {r['silent_errors']} | {_pct(r['silent_error_rate'])} | "
-                     f"{r['abstained']} | {_pct(r['recall'])} |")
-    if agg.get("specials"):
-        L += ["", "## Seeded special cases (non-correct outcomes only)", ""]
-        for k, v in agg["specials"].items():
-            L.append(f"- `{k}`: " + (", ".join(f"{f}={o}" for f, o in v.items()) if v else "all correct"))
+        exp = agg["expected_flag_detected"].get(c)
+        L.append(f"| {c} | {_pct(v['line_cer'])} | {_pct(v['order_cer'])} | {_pct(v['text_coverage'])} | "
+                 f"{_pct(v['block_exact'])} | {_pct((v.get('low_conf') or {}).get('errors_caught'))} | "
+                 f"{'—' if exp is None else _pct(exp)} |")
+    flags = list(next(iter(agg["flag_rates"].values())))
+    L += ["", "## Page flag rates (share of pages carrying each flag)", "",
+          "| Condition | " + " | ".join(flags) + " |", "|---" * (len(flags) + 1) + "|"]
+    for c, v in agg["flag_rates"].items():
+        L.append(f"| {c} | " + " | ".join(_pct(v[f]) for f in flags) + " |")
+    L += ["", "## By layout family", "", "| Family | Line CER | Coverage | Exact lines |", "|---|---|---|---|"]
+    for f, v in agg["by_family"].items():
+        L.append(f"| {f} | {_pct(v['line_cer'])} | {_pct(v['text_coverage'])} | {_pct(v['block_exact'])} |")
+    L += ["", "## What the line confidence meant", "", "| Confidence | Lines | Read exactly right |", "|---|---|---|"]
+    for k, v in o["confidence_bands"].items():
+        L.append(f"| {k} | {v['blocks']} | {_pct(v['exact'])} |")
+    L += ["", "## Seeded cases", ""]
+    for k, (exp, got) in agg["page_status"]["cases"].items():
+        L.append(f"- `{k}`: expected `{exp}`, got `{got}`")
+    for k, v in agg["specials"].items():
+        L.append(f"- `{k}`: line CER {_pct(v['line_cer'])}, coverage {_pct(v['text_coverage'])}, exact lines {_pct(v['block_exact'])}")
+    stamp = agg["by_condition"].get("stamp", {})
+    L.append(f"- strings under a stamp whose line carries the `occluded` flag: {_pct(stamp.get('occluded_items_flagged'))}")
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def run_cli(args) -> int:
+    if args.build:
+        print(f"built {len(build(args.build))} documents in {args.build}")
+        return 0
+    th = Thresholds(accept_word_conf=args.accept_conf) if args.accept_conf is not None else Thresholds()
+    agg = evaluate(args.data, args.split, args.report, th, args.limit)
+    write_markdown(agg, args.report / f"ocr_eval_{args.split}.md", f"OCR evaluation — {args.split} split")
+    o = agg["overall"]
+    print(json.dumps({k: o[k] for k in ("line_cer", "order_cer", "text_coverage", "block_exact", "box_iou50")}, indent=1))
+    return 0

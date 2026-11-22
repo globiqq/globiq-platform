@@ -57,7 +57,20 @@ def detect_rotation(gray: np.ndarray) -> int | None:
                                        output_type=pytesseract.Output.DICT)
     except pytesseract.TesseractError:
         return None
-    return int(osd.get("rotate", 0)) % 360
+    r = int(osd.get("rotate", 0)) % 360
+    if r == 0:
+        return 0
+    # OSD can be wrong on low-resolution pages: keep the turn only if the page reads better that way
+    return r if _readable_chars(_turn(small, r)) > 1.2 * _readable_chars(small) else 0
+
+
+def _turn(gray: np.ndarray, clockwise_deg: int) -> np.ndarray:
+    return np.ascontiguousarray(np.rot90(gray, -(clockwise_deg // 90)))
+
+
+def _readable_chars(gray: np.ndarray) -> int:
+    d = pytesseract.image_to_data(gray, config="--oem 1 --psm 11", output_type=pytesseract.Output.DICT)
+    return sum(len(t.strip()) for t, c in zip(d["text"], d["conf"]) if float(c) >= 70 and len(t.strip()) > 1)
 
 
 def _clean(gray: np.ndarray) -> np.ndarray:

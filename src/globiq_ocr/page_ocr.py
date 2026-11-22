@@ -94,31 +94,34 @@ def confirm_occlusions(rgb: np.ndarray, regions: list[Box], words: list[Word], a
     return out
 
 
-def unread_ink(rgb: np.ndarray, words: list[Word], occlusions: list[Box]) -> bool:
-    """True when text-sized dark ink is present that no OCR word accounts for."""
+def unread_ink(gray: np.ndarray, words: list[Word], occlusions: list[Box]) -> bool:
+    """True when text-sized dark ink is present that no OCR word accounts for.
+
+    Runs on the upright, deskewed page (prepared frame) so ruling lines stay straight and can be removed.
+    """
     if not words:
         return False
-    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
-    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
     h = statistics.median(w.box.height for w in words) or 10.0
-    ink = ((flatten(gray) < 110) & (hsv[..., 1] < 60)).astype(np.uint8) * 255
+    ink = (flatten(gray) < 110).astype(np.uint8) * 255
     H, W = ink.shape
     lines = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (max(25, W // 20), 1)))
     lines |= cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(25, H // 20))))
-    ink[lines > 0] = 0
+    ink[cv2.dilate(lines, np.ones((5, 5), np.uint8)) > 0] = 0
     for wd in words:
         b = wd.box
-        ink[int(max(0, b.y0 - 4)):int(b.y1 + 4), int(max(0, b.x0 - 4)):int(b.x1 + 4)] = 0
+        ink[int(max(0, b.y0 - 4)):int(max(0, b.y1 + 4)), int(max(0, b.x0 - 4)):int(max(0, b.x1 + 4))] = 0
     for o in occlusions:
-        ink[int(o.y0):int(o.y1), int(o.x0):int(o.x1)] = 0
+        ink[int(max(0, o.y0)):int(max(0, o.y1)), int(max(0, o.x0)):int(max(0, o.x1))] = 0
     k = max(3, int(h * 0.6))
     blobs = cv2.dilate(ink, np.ones((max(1, k // 3), k), np.uint8))
-    n, _, stats, _ = cv2.connectedComponentsWithStats(blobs)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(blobs)
     count = 0
     for i in range(1, n):
         x, y, bw, bh, area = stats[i]
         if 0.5 * h <= bh <= 3 * h and bw >= 2 * h:
-            count += 1
+            fill = (ink[y:y + bh, x:x + bw] > 0).mean()
+            if fill > 0.08:  # text is dense ink; thin leftovers of rules and borders are not
+                count += 1
     return count >= 2
 
 
@@ -176,7 +179,9 @@ def read_page(rgb: np.ndarray, dpi: float, engine: OcrEngine, limits: Limits, th
             bflags.append("occluded")
         blocks.append(Block(text, _clip(box, W, H), conf, bflags))
 
-    if unread_ink(rgb, all_words_orig, occlusions):
+    prep_words = [w for pid in ("A", "B") for l in lines[pid] for w in l.words]
+    prep_occl = [prep.transform.to_prepared(o) for o in occlusions]
+    if unread_ink(prep.gray_oriented, prep_words, prep_occl):
         flags.append("unreadable_region")
     status = "text_found" if blocks else "no_text_found"
     return PageOCR(status, None, W, H, flags, blocks)
