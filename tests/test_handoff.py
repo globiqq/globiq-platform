@@ -195,3 +195,10 @@ def test_one_weak_word_in_a_coloured_header_is_not_an_occlusion():
     assert confirm_occlusions(rgb, [region], readable + [logo], 80) == []
     mostly_weak = [Word(f"w{i}", Box(100 + 80 * i, 50, 160 + 80 * i, 70), 45.0) for i in range(4)] + readable[:3]
     assert confirm_occlusions(rgb, [region], mostly_weak, 80) == [region]
+
+
+def test_dark_header_fill_is_not_unread_text(tmp_path):
+    """Ragab's sample d_b5e781b16a85: the corners of a tilted teal header bar were reported as unread text."""
+    img = Image.open("handoff_spec/sample_inputs/d_b5e781b16a85/p0001.png").convert("RGB")
+    flags = _flags(img, tmp_path)
+    assert "skewed" in flags and "unreadable_region" not in flags

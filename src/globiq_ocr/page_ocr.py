@@ -108,6 +108,11 @@ def unread_ink(gray: np.ndarray, words: list[Word], occlusions: list[Box]) -> bo
     h = statistics.median(w.box.height for w in words) or 10.0
     ink = (flatten(gray) < 110).astype(np.uint8) * 255
     H, W = ink.shape
+    # solid dark areas (header bars, filled boxes) are not text: letter strokes vanish under this opening, fills stay
+    k_fill = max(9, int(min(H, W) * 0.012)) | 1
+    dark = (gray < 120).astype(np.uint8) * 255  # raw tones: flattening turns a fill light and leaves scraps at its border
+    fills = cv2.morphologyEx(dark, cv2.MORPH_OPEN, np.ones((k_fill, k_fill), np.uint8))
+    ink[cv2.dilate(fills, np.ones((k_fill, k_fill), np.uint8)) > 0] = 0
     lines = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (max(25, W // 20), 1)))
     lines |= cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(25, H // 20))))
     ink[cv2.dilate(lines, np.ones((5, 5), np.uint8)) > 0] = 0
