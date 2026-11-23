@@ -1,0 +1,7 @@
+digraph G {graph [rankdir=LR,bgcolor="white",pad="0.25"]; node [fontname="DejaVu Sans",style="rounded,filled",shape=box,color="#A5C4DA",fillcolor="#EFF6FA",fontcolor="#182B46"]; edge[color="#64748B"]; A[label="SL-01
+Context + Evidence
+Qualified Review Outcome"];B[label="SL-02
+Case + Authority
+Action / Exchange Evidence"];C[label="SL-03
+External Effect
+Business Outcome / Admin Closure"];A->B->C;C->A [constraint=false,style=dashed,label="new evidence"]; }

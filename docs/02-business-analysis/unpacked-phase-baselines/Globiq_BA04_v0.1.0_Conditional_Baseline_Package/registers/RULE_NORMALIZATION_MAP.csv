@@ -1,0 +1,36 @@
+﻿canonical_concept_key,candidate_rule_ids,candidate_count,treatment,editorial_rationale,owner_validation_needed
+action-authorization,BA04-RC-26,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+administrative-separation,BA04-RC-42,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+amendment-authority,BA04-RC-05,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+applicability,BA04-RC-09,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+approval-scope,BA04-RC-27,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+authority-unknown,BA04-RC-29,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+bounded-review,BA04-RC-21,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+case-link,BA04-RC-22,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+case-promotion,BA04-RC-20,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+comparison-purpose,BA04-RC-01,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+contextual-materiality,BA04-RC-15,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+decision-sufficiency,BA04-RC-07,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+derivative-rights,BA04-RC-33,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+direct-eligibility,BA04-RC-02,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+disclosure-right,BA04-RC-30,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+exchange-vs-effect,BA04-RC-35,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+external-effect,BA04-RC-37,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+historical-reassessment,BA04-RC-13;BA04-RC-24;BA04-RC-44,3,Link related candidate clauses; retain individual tests and lineage,"Preserve time-of-decision assessment and record current reassessment, not backdated edit.",Yes—client competent owner
+impact-vs-confidence,BA04-RC-16,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+metrics-integrity,BA04-RC-45,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+partial-disposition,BA04-RC-43,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+party-attribution,BA04-RC-12;BA04-RC-36;BA04-RC-39,3,Link related candidate clauses; retain individual tests and lineage,"Supplier claim, independent importer stance, and external authoritative effect distinct.",Yes—client competent owner
+policy-authority,BA04-RC-18,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+policy-conflict,BA04-RC-19,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+provenance-distinction,BA04-RC-08,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+recommend-vs-authorize,BA04-RC-25,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+reconciliation,BA04-RC-03,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+resolution-distinction,BA04-RC-23;BA04-RC-28;BA04-RC-41,3,Link related candidate clauses; retain individual tests and lineage,"Action, exchange, decision, business settlement and tracking closure remain distinct.",Yes—client competent owner
+resolution-evidence,BA04-RC-40,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+revocation-use,BA04-RC-34,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+rights-vs-action,BA04-RC-32,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+rights-vs-evidence,BA04-RC-14;BA04-RC-31,2,Link related candidate clauses; retain individual tests and lineage,Possession/authenticity/sufficiency and legal sharing rights are independent; BA-02 controls rights.,Yes—client competent owner
+scoped-outcome,BA04-RC-06;BA04-RC-10,2,Link related candidate clauses; retain individual tests and lineage,Scope fidelity applies to different decision contexts; not interchangeable with disclosure rights.,Yes—client competent owner
+silence-unknown,BA04-RC-38,1,Keep distinct,Keep business distinction; specialist owner may consolidate only after scope validation,Yes—client competent owner
+unknown-not-false,BA04-RC-04;BA04-RC-11;BA04-RC-17,3,Link related candidate clauses; retain individual tests and lineage,"Shared semantic invariant across comparison, evidence, and impact; retain distinct target decision.",Yes—client competent owner

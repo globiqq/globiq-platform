@@ -1,0 +1,7 @@
+digraph G {graph [rankdir=TB,bgcolor="white",pad="0.25"]; node [fontname="DejaVu Sans",style="rounded,filled",shape=box,color="#A5C4DA",fillcolor="#F4F8FB",fontcolor="#182B46"]; edge[color="#64748B"]; A[label="External Response
+source-bound claim"];B[label="Evidence Sufficiency
+scoped decision"];C[label="Competent Decision
+policy + authority"];D[label="Executed Action
+proved outcome"];E[label="Business Disposition
+resolution / dispute / unknown"];F[label="Administrative Lifecycle
+independent tracking"];A->B->C->D->E;F->E[style=dashed,dir=none,label="NOT equivalent"]; }

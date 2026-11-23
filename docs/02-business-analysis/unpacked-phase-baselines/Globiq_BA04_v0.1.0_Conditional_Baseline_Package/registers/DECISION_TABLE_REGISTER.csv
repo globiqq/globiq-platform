@@ -1,0 +1,33 @@
+﻿decision_id,row_id,condition_or_case,candidate_result,forbidden_inference,status
+DC-01,DC-01-T01,Scope and versions aligned; unit meaning same,Direct comparison eligible; proceed to DC-02,Does not mean values equal or breach exists,Analytical candidate; not executable
+DC-01,DC-01-T02,"PO full order, PL partial shipment with documented allocation",Qualified reconciliation may be eligible,Does not accept contract amendment,Analytical candidate; not executable
+DC-01,DC-01-T03,Gross vs net without recognized basis,Not directly comparable,Do not subtract raw numbers,Analytical candidate; not executable
+DC-01,DC-01-T04,Competing revisions; authority unverified,Undetermined; expert review,Do not select latest date,Analytical candidate; not executable
+DC-02,DC-02-T01,"Original evidence, correct lot, sufficient for specified check",Sufficient for named decision only,No proof of all conditions,Analytical candidate; not executable
+DC-02,DC-02-T02,Supplier claims importer agreed; no acceptance proof,Limited claim support; insufficient for acceptance,Do not bind importer,Analytical candidate; not executable
+DC-02,DC-02-T03,Pre-shipment inspection used for arrival condition,Inapplicable for post-arrival conclusion,No inferred cargo state,Analytical candidate; not executable
+DC-02,DC-02-T04,Unreadable OCR field and consequential target claim,Insufficient/undetermined; qualified review,High model confidence is irrelevant,Analytical candidate; not executable
+DC-03,DC-03-T01,Verified valid partial shipment; no remaining impact established,No issue within reviewed scope if policy permits,Not a blanket no-risk claim,Analytical candidate; not executable
+DC-03,DC-03-T02,"Credible serious potential consequence, weak evidence",Potential impact; competent materiality review,Not confirmed breach,Analytical candidate; not executable
+DC-03,DC-03-T03,"Mismatch known, materiality policy unknown",Undetermined / policy review,No global numeric threshold,Analytical candidate; not executable
+DC-03,DC-03-T04,"Actual loss supported, party liability contested",Actual consequence supported; cause/authority separate,No automatic blame,Analytical candidate; not executable
+DC-04,DC-04-T01,Bounded difference justified; no responsible follow-up,Close scoped review; record labor,Do not create mandatory case,Analytical candidate; not executable
+DC-04,DC-04-T02,Important evidence gap requiring supplier follow-up,Link/create qualified case per policy,Case != confirmed materiality,Analytical candidate; not executable
+DC-04,DC-04-T03,Duplicate signal on active case,Link to existing case if authorized,No double counting,Analytical candidate; not executable
+DC-04,DC-04-T04,Routine small clarification completed in review,Bounded review disposition,No unnecessary case,Analytical candidate; not executable
+DC-05,DC-05-T01,Internal low-impact review; valid actor grant,Routine authorized work,No authority to approve commercial change,Analytical candidate; not executable
+DC-05,DC-05-T02,"Commercial amendment requested, staff lacks delegation",Route to competent owner,No admin override,Analytical candidate; not executable
+DC-05,DC-05-T03,Action prohibited by valid applicable policy,Prohibited,No approval bypass,Analytical candidate; not executable
+DC-05,DC-05-T04,Grant expired after recommendation,Hold; renew/reassign/verify,Prepared != permitted,Analytical candidate; not executable
+DC-06,DC-06-T01,Company right verified + recipient/purpose scoped + valid delegate,Permitted within conditions,No case-wide grant,Analytical candidate; not executable
+DC-06,DC-06-T02,Uploader can view; company sharing right unknown,Hold proof of right,Uploader != rights holder,Analytical candidate; not executable
+DC-06,DC-06-T03,Full sensitive attachment includes unrelated prices,Revise/request scope review,Redaction does not automatically make lawful,Analytical candidate; not executable
+DC-06,DC-06-T04,Derived AI summary carries restricted confidential content,Reassess derivative rights,Generated text not public by default,Analytical candidate; not executable
+DC-07,DC-07-T01,Supplier gives explanation with identifiable provenance,Explanation received; commercial effect separate,No automatic acceptance,Analytical candidate; not executable
+DC-07,DC-07-T02,New amendment alleges authorized previous decision,Check mandate/version/contract and recipient position,Last updater not controlling,Analytical candidate; not executable
+DC-07,DC-07-T03,Broker reports official acceptance but no authority proof,Reported external status only,Not regulator-verified,Analytical candidate; not executable
+DC-07,DC-07-T04,No response to draft/undelivered request,Not yet valid counterparty nonresponse,No deemed silence,Analytical candidate; not executable
+DC-08,DC-08-T01,"Corrected evidence confirmed and competent decision, scoped issue complete",Business resolved within verified scope,Not whole PO or unrelated claims,Analytical candidate; not executable
+DC-08,DC-08-T02,Supplier says fixed but importer disputes,Disputed/Unresolved,Supplier cannot auto-close importer,Analytical candidate; not executable
+DC-08,DC-08-T03,Admin archive authorized while dispute continuing,Admin closed; business disputed,Exclude from confirmed resolutions,Analytical candidate; not executable
+DC-08,DC-08-T04,New material evidence after prior closure,Qualified reassessment; historical basis preserved,No silent rewrite,Analytical candidate; not executable

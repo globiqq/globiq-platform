@@ -1,0 +1,7 @@
+﻿Gate_ID,Name,Pass_Condition,Status,Effect
+G05-01,Source & Traceability Integrity,"Founder decisions, source claims and requirement IDs linked; nothing promoted beyond origin",DESK CONCEPTUAL PASS; artifact checks required at release,Never licenses live build/decision automation under this conditional baseline
+G05-02,Specification/Verification Quality,"Normalized candidate statements, AC/UP and test owners; incomplete oracles declared",PARTIAL — NOT CUSTOMER VERIFIED,Never licenses live build/decision automation under this conditional baseline
+G05-03,Customer Need Validation,"Representative field users verify need, pain, workload and counterevidence",OPEN,Never licenses live build/decision automation under this conditional baseline
+G05-04,Alternatives & Net Value,Comparative A/B/C/D cost/burden/benefit and economic-buyer evidence,NOT PASSED,Never licenses live build/decision automation under this conditional baseline
+G05-05,Build Readiness,"Selected scope, policy owner approvals, data rights, acceptance test sign-off",NOT AUTHORIZED,Never licenses live build/decision automation under this conditional baseline
+G-03,Inherited Process + Rules Gate,Observed customer AS-IS and binding competent rules,OPEN — INHERITED FROM BA-03,Never licenses live build/decision automation under this conditional baseline

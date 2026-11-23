@@ -1,0 +1,7 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.25"]; node [fontname="DejaVu Sans",style="rounded,filled",shape=box,color="#C8D5E5",fillcolor="#F0F5FA",fontcolor="#182B46"]; edge [color="#64748B"]; A [label="Discovery / BA-01..04
+Source status + limitations"]; B [label="Business Need
+BN-01..08"]; C [label="Stakeholder Need
+STQ-001..028"]; D [label="Conditional Solution Behavior
+FR-001..028 / QR-001..024"]; E [label="Track A: correctness
+AC / UP + competent oracle"]; F [label="Track B: value
+real comparator A/B/C/D"]; A->B->C->D;D->E;D->F; }

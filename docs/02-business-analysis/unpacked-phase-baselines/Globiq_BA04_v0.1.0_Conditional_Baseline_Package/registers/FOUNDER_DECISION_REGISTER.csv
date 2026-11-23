@@ -1,0 +1,7 @@
+﻿decision_id,selected_direction,approved_scope,not_approved,approval_by,date,status
+BA-04-D01,RP-01 Decision-chain First,RP-01 DC-01..08 prioritized; cross-domain rule index retained,"Does not decide MVP, build sequence, or field AS-IS",Founder,2026-10-22,Approved—analytical direction
+BA-04-D02,Layered Comparability + Qualified Reconciliation,Direct comparison eligibility distinguished from evidenced reconciliation,Does not authorize commercial amendment,Founder,2026-10-22,Approved—analytical direction
+BA-04-D03,Decision-specific Sufficiency + Risk-proportionate Verification,Evidence threshold depends on named decision and competent rule,Does not set universal verification standard,Founder,2026-10-22,Approved—analytical direction
+BA-04-D04,Policy-bound Delegated Assessment + Competent Escalation,Delegated competent reviewer may assess inside valid policy; otherwise escalate,Does not validate any client mandate or AI classification,Founder,2026-10-22,Approved—analytical direction
+BA-04-D05,Separate Action Eligibility + Independent Disclosure Gate,Action authority and disclosure rights independently evaluated when needed,Does not select permission engine or authorize automatic send,Founder,2026-10-22,Approved—analytical direction
+BA-04-D06,Separate Business Disposition + Administrative Lifecycle,"Commercial outcome, tracking state and party claims can differ",Does not mandate DB/state machine or permit closure by default,Founder,2026-10-22,Approved—analytical direction

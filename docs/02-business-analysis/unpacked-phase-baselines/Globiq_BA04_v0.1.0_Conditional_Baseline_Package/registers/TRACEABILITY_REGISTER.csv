@@ -1,0 +1,126 @@
+﻿source_id_or_link,target_id,decision_domain,test_id,relationship,epistemic_status
+BR-C-01,BA04-RC-01,DC-01,DC-01-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-DP-01,BA04-RC-01,DC-01,DC-01-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-DP-01,BA04-RC-02,DC-01,DC-01-T02,Source-derived principle or analysis linkage,Candidate—not validated
+RP01-A03,BA04-RC-02,DC-01,DC-01-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-01,BA04-RC-03,DC-01,DC-01-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-15,BA04-RC-03,DC-01,DC-01-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-03,BA04-RC-04,DC-01,DC-01-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-04,BA04-RC-04,DC-01,DC-01-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-15,BA04-RC-04,DC-01,DC-01-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-08,BA04-RC-05,DC-01,DC-01-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-14,BA04-RC-05,DC-01,DC-01-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-02,BA04-RC-06,DC-01,DC-01-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-03,BA04-RC-06,DC-01,DC-01-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-01,BA04-RC-07,DC-02,DC-02-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-02,BA04-RC-07,DC-02,DC-02-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-11,BA04-RC-07,DC-02,DC-02-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-03,BA04-RC-08,DC-02,DC-02-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-06,BA04-RC-08,DC-02,DC-02-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-06,BA04-RC-09,DC-02,DC-02-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-09,BA04-RC-09,DC-02,DC-02-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-04,BA04-RC-10,DC-02,DC-02-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-05,BA04-RC-10,DC-02,DC-02-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-15,BA04-RC-11,DC-02,DC-02-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-INV-08,BA04-RC-11,DC-02,DC-02-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-12,BA04-RC-12,DC-02,DC-02-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-04,BA04-RC-12,DC-02,DC-02-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-14,BA04-RC-12,DC-02,DC-02-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-INV-07,BA04-RC-13,DC-02,DC-02-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-28,BA04-RC-13,DC-02,DC-02-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-13,BA04-RC-14,DC-02,DC-02-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-09,BA04-RC-14,DC-02,DC-02-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-10,BA04-RC-14,DC-02,DC-02-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA-01-D04,BA04-RC-15,DC-03,DC-03-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-01,BA04-RC-15,DC-03,DC-03-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-02,BA04-RC-16,DC-03,DC-03-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA-01-D04,BA04-RC-16,DC-03,DC-03-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-15,BA04-RC-17,DC-03,DC-03-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-INV-08,BA04-RC-17,DC-03,DC-03-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA-01-D04,BA04-RC-18,DC-03,DC-03-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA-02-D04,BA04-RC-18,DC-03,DC-03-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-19,BA04-RC-19,DC-03,DC-03-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-OD-04,BA04-RC-19,DC-03,DC-03-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA-03-D04,BA04-RC-20,DC-04,DC-04-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-CQ-01,BA04-RC-20,DC-04,DC-04-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-CQ-02,BA04-RC-20,DC-04,DC-04-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-CQ-03,BA04-RC-20,DC-04,DC-04-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA-03-D03,BA04-RC-21,DC-04,DC-04-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-CQ-03,BA04-RC-21,DC-04,DC-04-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-CQ-05,BA04-RC-22,DC-04,DC-04-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA-03-D03,BA04-RC-22,DC-04,DC-04-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA-01-D05,BA04-RC-23,DC-04,DC-04-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-INV-01,BA04-RC-23,DC-04,DC-04-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-INV-07,BA04-RC-24,DC-04,DC-04-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-28,BA04-RC-24,DC-04,DC-04-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-27,BA04-RC-25,DC-05,DC-05-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-17,BA04-RC-25,DC-05,DC-05-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-02,BA04-RC-26,DC-05,DC-05-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-12,BA04-RC-26,DC-05,DC-05-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-20,BA04-RC-26,DC-05,DC-05-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-24,BA04-RC-27,DC-05,DC-05-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-09,BA04-RC-28,DC-05,DC-05-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-INV-04,BA04-RC-28,DC-05,DC-05-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-23,BA04-RC-29,DC-05,DC-05-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-OD-01,BA04-RC-29,DC-05,DC-05-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-13,BA04-RC-30,DC-06,DC-06-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-08,BA04-RC-30,DC-06,DC-06-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-10,BA04-RC-30,DC-06,DC-06-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-03,BA04-RC-31,DC-06,DC-06-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-09,BA04-RC-31,DC-06,DC-06-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-25,BA04-RC-32,DC-06,DC-06-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA-02-D04,BA04-RC-32,DC-06,DC-06-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-16,BA04-RC-33,DC-06,DC-06-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-05,BA04-RC-34,DC-06,DC-06-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-13,BA04-RC-34,DC-06,DC-06-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-26,BA04-RC-35,DC-07,DC-07-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-12,BA04-RC-35,DC-07,DC-07-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-04,BA04-RC-36,DC-07,DC-07-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-14,BA04-RC-36,DC-07,DC-07-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-08,BA04-RC-37,DC-07,DC-07-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-12,BA04-RC-37,DC-07,DC-07-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-14,BA04-RC-37,DC-07,DC-07-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-14,BA04-RC-38,DC-07,DC-07-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-DP-06,BA04-RC-38,DC-07,DC-07-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-15,BA04-RC-39,DC-07,DC-07-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA-02-D01,BA04-RC-39,DC-07,DC-07-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-11,BA04-RC-40,DC-08,DC-08-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA-01-D05,BA04-RC-40,DC-08,DC-08-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-09,BA04-RC-41,DC-08,DC-08-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-10,BA04-RC-41,DC-08,DC-08-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-INV-04,BA04-RC-41,DC-08,DC-08-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-10,BA04-RC-42,DC-08,DC-08-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-INV-05,BA04-RC-42,DC-08,DC-08-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BA-04-D06,BA04-RC-42,DC-08,DC-08-T02,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-11,BA04-RC-43,DC-08,DC-08-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-DP-08,BA04-RC-43,DC-08,DC-08-T03,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-INV-07,BA04-RC-44,DC-08,DC-08-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BA02-BRP-28,BA04-RC-44,DC-08,DC-08-T04,Source-derived principle or analysis linkage,Candidate—not validated
+BR-C-20,BA04-RC-45,DC-08,DC-08-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA-01-D05,BA04-RC-45,DC-08,DC-08-T01,Source-derived principle or analysis linkage,Candidate—not validated
+BA03-DP-01;BR-C-01;BR-C-15,DC-01,DECISION_MODEL,BA04-OD-01,Inherited dependency,Unvalidated
+BR-C-02;BR-C-03;BR-C-06,DC-02,DECISION_MODEL,BA04-OD-02,Inherited dependency,Unvalidated
+BA-01-D04;BA-04-D04;BR-C-01,DC-03,DECISION_MODEL,BA04-OD-03,Inherited dependency,Unvalidated
+BA-03-D03;BA-03-D04;BA03-CQ-01..06,DC-04,DECISION_MODEL,BA04-OD-04,Inherited dependency,Unvalidated
+BA-02-D03;BA-02-D04;BR-C-08;BA02-BRP-12,DC-05,DECISION_MODEL,BA04-OD-05,Inherited dependency,Unvalidated
+BA-02-D02;BA-02-D03;BR-C-13,DC-06,DECISION_MODEL,BA04-OD-06,Inherited dependency,Unvalidated
+BA-02-D01;BR-C-12;BR-C-14,DC-07,DECISION_MODEL,BA04-OD-08,Inherited dependency,Unvalidated
+BA-01-D05;BA-04-D06;BR-C-20,DC-08,DECISION_MODEL,BA04-OD-10,Inherited dependency,Unvalidated
+BA-04-D01,FOUNDER_DECISION,RP-01 DC-01..08 prioritized; cross-domain rule index retained,NA,Founder-approved analytical direction only,Approved within stated boundaries
+BA-04-D02,FOUNDER_DECISION,Direct comparison eligibility distinguished from evidenced reconciliation,NA,Founder-approved analytical direction only,Approved within stated boundaries
+BA-04-D03,FOUNDER_DECISION,Evidence threshold depends on named decision and competent rule,NA,Founder-approved analytical direction only,Approved within stated boundaries
+BA-04-D04,FOUNDER_DECISION,Delegated competent reviewer may assess inside valid policy; otherwise escalate,NA,Founder-approved analytical direction only,Approved within stated boundaries
+BA-04-D05,FOUNDER_DECISION,Action authority and disclosure rights independently evaluated when needed,NA,Founder-approved analytical direction only,Approved within stated boundaries
+BA-04-D06,FOUNDER_DECISION,"Commercial outcome, tracking state and party claims can differ",NA,Founder-approved analytical direction only,Approved within stated boundaries
+BA03-OD-01;BA03-OD-03,BA04-OD-01,DC-01,NA,Unresolved inherited validation dependency,Open
+BA02-OD-02;BA03-OD-09,BA04-OD-02,DC-02,NA,Unresolved inherited validation dependency,Open
+BA03-OD-03;BA02-OD-03,BA04-OD-03,DC-03,NA,Unresolved inherited validation dependency,Open
+BA03-OD-03;BA03-OD-04,BA04-OD-04,DC-04,NA,Unresolved inherited validation dependency,Open
+BA02-OD-01;BA02-OD-03,BA04-OD-05,DC-05,NA,Unresolved inherited validation dependency,Open
+BA02-OD-02;BA02-OD-06;BA03-OD-08,BA04-OD-06,DC-06,NA,Unresolved inherited validation dependency,Open
+BA02-OD-04,BA04-OD-07,DC-01;DC-05;DC-06,NA,Unresolved inherited validation dependency,Open
+BA02-OD-05;BA03-OD-08,BA04-OD-08,DC-07,NA,Unresolved inherited validation dependency,Open
+BA02-OD-08;BA03-OD-05,BA04-OD-09,DC-07,NA,Unresolved inherited validation dependency,Open
+BA03-OD-04;BA02-OD-07,BA04-OD-10,DC-08,NA,Unresolved inherited validation dependency,Open
+BA02-OD-10;BA03-OD-09,BA04-OD-11,DC-02;DC-05;DC-06;DC-08,NA,Unresolved inherited validation dependency,Open
+BA03-OD-01;BA03-OD-06;BA03-OD-07;BA03-OD-10,BA04-OD-12,DC-01..08,NA,Unresolved inherited validation dependency,Open

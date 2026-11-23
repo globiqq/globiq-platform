@@ -1,0 +1,11 @@
+﻿conflict_id,situation,handling,competent_owner_proposed,affected_decisions,open_decisions,status
+CF-01,Two competing commercial amendment revisions,"Compare versions, authority, effectivity and scope; do not choose latest automatically",Commercial/Contract owner,DC-01;DC-02;DC-07,BA04-OD-01;BA04-OD-08,Open; no automatic precedence
+CF-02,Weak evidence; credible important potential consequence,Keep impact potential and evidence uncertainty distinct; qualified case when policy supports,Materiality/Case policy owner,DC-02;DC-03;DC-04,BA04-OD-02;BA04-OD-03,Open; no automatic precedence
+CF-03,Comparable mismatch but no materiality rule,Do not invent threshold; request competent policy review,Materiality policy owner,DC-03,BA04-OD-03,Open; no automatic precedence
+CF-04,Action eligible but disclosure unproven/denied,Hold disclosure only; permit lawful internal work if independent,Disclosure rights owner,DC-05;DC-06,BA04-OD-06,Open; no automatic precedence
+CF-05,Internal standing grant collides with possible external restriction,Check actual source and competent jurisdiction/contract applicability,Legal/rights/policy owner,DC-06,BA04-OD-06;BA04-OD-07,Open; no automatic precedence
+CF-06,"Supplier claims importer accepted change, importer disputes","Record separate claim, proof, authority and case disposition",Commercial authority,DC-02;DC-07;DC-08,BA04-OD-08,Open; no automatic precedence
+CF-07,Competent external decision purported to bind a party,"Validate source, competence, scope, effect without platform arbitration",External/legal competent authority,DC-07;DC-08,BA04-OD-08,Open; no automatic precedence
+CF-08,No-response after purported deadline,"Check delivery, timer source, applicable silence rule; do not assume acceptance",Contract/process authority,DC-07,BA04-OD-09,Open; no automatic precedence
+CF-09,Case administratively closed while business issue unresolved,"Retain both axes, closure basis, residual owner and truthful metrics",Case process owner,DC-08,BA04-OD-10,Open; no automatic precedence
+CF-10,New evidence contradicts earlier closed decision,Preserve time-of-decision evidence; reassess current impact and reopen as permitted,Relevant decision owner,DC-01;DC-02;DC-08,BA04-OD-10,Open; no automatic precedence
