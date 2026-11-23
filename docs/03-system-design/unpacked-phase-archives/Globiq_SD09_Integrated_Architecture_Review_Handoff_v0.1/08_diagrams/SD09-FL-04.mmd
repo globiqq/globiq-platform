@@ -1,0 +1,8 @@
+flowchart TD
+    X["New evidence / changed right / decision"] --> B["Update controlled BA source or decision record"]
+    B --> M["Trace impact to QAS, LM and contracts"]
+    M --> U["Update impacted UML + explanation pairs"]
+    U --> T["Update threat tests and operational scenarios"]
+    T --> Q{"Revalidate affected gates"}
+    Q -->|"Incomplete"| H["Keep candidate; publish open delta"]
+    Q -->|"Fully approved"| F["Version-scoped release"]

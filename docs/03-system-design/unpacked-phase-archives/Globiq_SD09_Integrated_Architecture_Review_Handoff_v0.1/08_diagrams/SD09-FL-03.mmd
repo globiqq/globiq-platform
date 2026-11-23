@@ -1,0 +1,10 @@
+flowchart TD
+    S["45 source and explainer pairs"] --> M{"ID/manifest/source checks?"}
+    M -->|"Fail"| R["Repair candidate source"]
+    M -->|"Pass"| C{"PlantUML/Mermaid compile?"}
+    C -->|"Not run or fail"| R
+    C -->|"Pass"| V{"Visual and semantic review signed?"}
+    V -->|"No"| R
+    V -->|"Yes"| A{"Competent BA/Rights oracle and selected scope?"}
+    A -->|"No"| L["Reference only: not build-approved"]
+    A -->|"Yes"| B["Eligible for scoped build-design review"]

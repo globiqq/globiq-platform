@@ -1,0 +1,13 @@
+﻿Check_ID,Scope,Outcome,Evidence
+IA-01,BA09_unique_80,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-02,BA09_no_build_authorization,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-03,SD00_SD06_exact_diagram_ID_set,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-04,SD06_diagrams_have_source_and_explainer,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-05,SD06_45_review_rows,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-06,SD06_patch_findings_match_review_log,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-07,SD04_SD05_interaction_set,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-08,SD04_SD05_interaction_endpoints,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-09,SD07_24_threat_to_test_linkage,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-10,SD07_SD06_diagram_refs_exist,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-11,SD08_30_QAS_rows,PASS,Independent static/file comparison in SD09; not implementation proof
+IA-12,Source_SHA_integrity,PASS,Independent static/file comparison in SD09; not implementation proof

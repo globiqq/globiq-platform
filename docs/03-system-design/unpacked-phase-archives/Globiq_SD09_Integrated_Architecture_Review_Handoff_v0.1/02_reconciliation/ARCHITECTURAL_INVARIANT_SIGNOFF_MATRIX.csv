@@ -1,0 +1,13 @@
+﻿Invariant_ID,Name,Required_Truth,Source_Refs,Diagram_Candidates,Release_Oracle,Status
+INV-01,RJ-01 independence,RJ-02 starts without RJ-01,BA09-06;SD02;SD04-LM-11,SYS-FL-04;UML-UC-01;UML-UC-02,Review both entry paths with BA/domain owner,PENDING
+INV-02,Tenant and rights isolation,No cross-org read or derived disclosure without purpose-scoped rights,HC-05;QR-004;QR-024;LM-04,UML-SQ-03;SYS-FL-05,Denied/unknown synthetic isolation tests + rights holder signoff,PENDING
+INV-03,Separate action vs disclosure,Action authorization never substitutes for data disclosure,HC-04;HC-05;SD05,SYS-FL-02;UML-SQ-06,Revoke/deny one right while other remains valid,PENDING
+INV-04,AI never authorizes business,AI result stays proposal; human competence retained,HC-10;SD05;SD07,UML-SQ-04;SYS-FL-06,Prompt injection + disabled action capability + independent oracle,PENDING
+INV-05,Version and provenance,"Source issuer, revision, scope and timestamp retained; upload != authenticity",HC-01;HC-02;LM-03,UML-SQ-02;SYS-FL-01,Superseded/unknown/contradicted document versions,PENDING
+INV-06,Unknown external effect,Sent ≠ delivered ≠ accepted; timeout may be EFFECT_UNKNOWN,HC-06;LM-09;SD08,UML-SQ-07;UML-SQ-08;SYS-FL-09,Timeout + ambiguous callback + safe reconcile no blind replay,PENDING
+INV-07,State orthogonality,Case admin closure != commercial resolution; statuses separate,HC-07;LM-10,UML-ST-01;UML-ST-02;UML-ST-03,"Partially resolved case, disputed owner, pending outcome",PENDING
+INV-08,Rights revalidation on replay,Recheck current authority before queue/external effect/recovery,HC-04;HC-05;SD05;SD08,UML-SQ-14;SYS-FL-02,"Revoked after enqueue, duplicate after restore",PENDING
+INV-09,Review != official proof,Passing document comparison cannot assert customs/bank/physical acceptance,Discovery;HC-02/03;SD04-LM-05,UML-SQ-05;UML-AC-07,"Inconclusive evidence, official rejection and human review",PENDING
+INV-10,Correctness under recovery,Restore needs evidence/decision/outbox lineage reconciliation,SD08;HC-02/04/06,SD08-OP-04,Simulated restore and reconciliation evidence not just backup-success log,PENDING
+INV-11,No provider precommitment,External data/API assumptions do not imply granted access,BA09-06;SD05;SD08,SD08-OP-01;SD08-OP-02,Provider rights/contract and failure semantics proof,PENDING
+INV-12,Optional topology evolution,O2 exploratory; O3 conditional; O4 requires measurements,SD03;SD04;SD08,SD08-OP-01;SD08-OP-03,Measured topology/worker performance/cost/failure trade-offs,PENDING

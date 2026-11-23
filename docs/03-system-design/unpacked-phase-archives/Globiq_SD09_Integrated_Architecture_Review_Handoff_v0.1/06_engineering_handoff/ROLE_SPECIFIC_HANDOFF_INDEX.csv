@@ -1,0 +1,10 @@
+﻿Role_ID,Role,Specific_Mandate,Findings,Actions,Status
+FOUNDER_PRODUCT,Founder / Product Lead,"Choose market/segment, first intervention RJ-01/02 & SP; economic/commercial and decision authority; never mistake doc release for build approval",F01;F10;F12;F14,ACT-01;ACT-09;ACT-12,REVIEW INVITATION / NOT APPROVAL
+SYSTEM_ARCHITECT,System Architect / Architecture Owner,Keep traceability/invariants and ADR review; coordinate decisions and diagram semantic alignment,F03;F09;F11;F13,ACT-03;ACT-04;ACT-11,REVIEW INVITATION / NOT APPROVAL
+BACKEND_FULLSTACK,Full-stack / Backend Engineer,"Validate module boundaries, concurrency, effects, idempotency, no rights bypass, precise APIs later",F05;F07;F11,ACT-05;ACT-07;ACT-11,REVIEW INVITATION / NOT APPROVAL
+FRONTEND_UIUX,Frontend / UI-UX Engineer,"Design distinct visual statuses sent/delivered/replied, admin closed/disputed, uncertainty and rights-safe views",F03;F05;F13,ACT-04;ACT-05,REVIEW INVITATION / NOT APPROVAL
+AI_ENGINEER,AI Engineers,"Research-only AI boundaries; evaluate deterministic baselines, model rights/retention, prompt injection and human action separation",F02;F06;F07,ACT-02;ACT-06;ACT-07,REVIEW INVITATION / NOT APPROVAL
+DATA_ANALYST,Data Analyst / Data Engineering,"Define lineage, version attribution, data fitness and independent oracle; protect data across training/indexes/backups",F02;F06;F08,ACT-02;ACT-06;ACT-08,REVIEW INVITATION / NOT APPROVAL
+TESTING_QA,Testing / Quality Engineer,"Execute render, scenario negative tests, business oracles, no test pass before implementation",F03;F04;F07;F15,ACT-03;ACT-04;ACT-07,REVIEW INVITATION / NOT APPROVAL
+DEVOPS,DevOps / SRE Engineer,"Study O2/O3 deployments, incident/recovery drills, security of secrets, region cost and monitored failures",F05;F08;F12;F14,ACT-05;ACT-08;ACT-09;ACT-12,REVIEW INVITATION / NOT APPROVAL
+EXTERNAL_REVIEW,Independent legal/security/domain authority,"Validate trade meaning, content-use rights, applicable law, residual security risks and response oracles",F01;F02;F04;F07;F12,ACT-01;ACT-02;ACT-03;ACT-07;ACT-12,REVIEW INVITATION / NOT APPROVAL
