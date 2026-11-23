@@ -1,0 +1,66 @@
+{
+  "_meta": {
+    "title": "Globiq illustrative cross-workstream payload shapes",
+    "status": "CANDIDATE_SHAPES_NOT_FROZEN",
+    "data_kind": "MANUALLY_AUTHORED_SYNTHETIC_FIXTURES",
+    "not_a_real_trade_derived_dataset": true,
+    "not_real_ocr_output": true,
+    "warning": "Identifiers, values, object names and permissions here are examples only. Do not put mock role headers into production authentication."
+  },
+  "document_extraction_request": {
+    "request_id": "req-demo-001",
+    "document_version_id": "dv-invoice-v1",
+    "document_type": "COMMERCIAL_INVOICE",
+    "purpose": "DOCUMENT_EXTRACTION",
+    "requested_fields": ["supplier_name", "buyer_name", "invoice_number", "po_number", "total_value", "currency", "incoterms", "item_description", "quantity", "uom", "net_weight", "gross_weight"],
+    "content_access": "BACKEND_AUTHORIZED_SCOPED_REFERENCE",
+    "rights_status": "SYNTHETIC_FIXTURE_ONLY"
+  },
+  "document_extraction_response": {
+    "request_id": "req-demo-001",
+    "document_version_id": "dv-invoice-v1",
+    "processing_status": "COMPLETED",
+    "pipeline_version": "demo-fixture-0",
+    "field_candidates": [
+      {"field_key": "quantity", "value_state": "PRESENT", "raw_value": "100 cartons", "normalized_value": 100, "uom": "carton", "evidence": {"status": "UNAVAILABLE", "reason": "FICTIONAL_MOCK_NO_SOURCE_PDF"}},
+      {"field_key": "invoice_number", "value_state": "AMBIGUOUS", "raw_value": null, "normalized_value": null, "evidence": {"status": "UNAVAILABLE", "reason": "FICTIONAL_MOCK_NO_SOURCE_PDF"}}
+    ],
+    "approval_state": "UNREVIEWED"
+  },
+  "version_specific_link_confirmation": {
+    "left_document_version_id": "dv-invoice-v1",
+    "right_document_version_id": "dv-packing-v1",
+    "scope": {"shipment_or_lot": "LOT-DEMO-A", "line_mapping_status": "REVIEWER_CONFIRMED_FOR_DEMO"},
+    "review_action": "CONFIRM_LINK",
+    "evidence_note": "Synthetic same-lot case approved by demo reviewer, not derived from a real document"
+  },
+  "comparison_snapshot": {
+    "comparison_id": "cmp-demo-001",
+    "version_ids": ["dv-invoice-v1", "dv-packing-v1"],
+    "rule_id": "DEMO_QUANTITY_ONLY_NOT_DOMAIN_QUALIFIED",
+    "outcome": "POTENTIAL_DISCREPANCY",
+    "freshness": "STALE",
+    "finding": {"disposition": "CLOSED_WITH_REASON", "closure_reason": "Test-only demo explanation; does not change comparison outcome"},
+    "warning": "No real trade-compliance conclusion is claimed"
+  },
+  "marketplace_browse_response": {
+    "dataset_version": "manual-demo-fixture-001",
+    "dataset_type": "MANUALLY_AUTHORED_SYNTHETIC_EXAMPLE_NOT_TRADE_DERIVED",
+    "items": [
+      {
+        "synthetic_supplier_id": "syn-supplier-001",
+        "synthetic_supplier_name": "Sample Citrus Exporter (fictional)",
+        "synthetic_product_id": "syn-product-001",
+        "product_name": "Illustrative oranges",
+        "supplier_location_country": "EG",
+        "goods_origin_country": null,
+        "origin_data_status": "UNKNOWN",
+        "is_synthetic": true,
+        "verified_supplier": false,
+        "trade_source_id": null,
+        "trade_derivation_status": "NOT_PERFORMED",
+        "public_claim": "Demo only — not a real supplier, offer or verified product origin"
+      }
+    ]
+  }
+}
