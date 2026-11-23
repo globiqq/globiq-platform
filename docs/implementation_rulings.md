@@ -1,4 +1,4 @@
-# Implementation rulings (v0.3)
+# Implementation rulings (v0.3, v0.4)
 
 Choices made where the handoff spec or the brief left one open, each with what it costs if wrong. v0.2 rulings are kept
 under the git tag `v0.2-fields`.
@@ -40,3 +40,29 @@ under the git tag `v0.2-fields`.
   wrong: none.
 - **Evaluation reference order and merged-line joins use the upright positions of the printed strings.** The truth for
   rotated pages was in image coordinates. Cost if wrong: none; the old numbers for rotated and skewed pages were wrong.
+
+## v0.4 — evaluation rulings
+
+Choices made in the metric revision where the audit request left one open. None of them changes the OCR output.
+
+- **Box matching: one-to-one greedy by descending IoU, threshold 0.5.** This is the PASCAL VOC / COCO convention and is
+  deterministic. Cost if wrong: Hungarian matching could add a handful of matches on crowded lines; recall would move by
+  well under a point.
+- **Merged block = a block covering ≥ 50% of the area of two or more printed strings.** Reported separately rather than
+  scored as correct, because the handoff asks for lines, not cells. Cost if wrong: the merged count shifts with the
+  threshold; precision, recall and F1 do not depend on it.
+- **A block over occluded or cut text only is ignored (neither true nor false positive).** That text is excluded from
+  the reference, so the block cannot be judged. Cost if wrong: counting the 60 such blocks on test as false
+  positives would lower precision from 85.75% to 85.42%.
+- **Field metric = exact transcription of printed values, not field extraction.** The OCR returns no fields under
+  handoff 0.1. Exact means identical after collapsing whitespace runs, so a space inside an amount is an error
+  (counted separately as `whitespace_only`). Cost if wrong: if Ragab's side strips internal spaces, 271 of the 1,026
+  wrong critical values on test would not matter downstream.
+- **Primary line CER = whitespace collapsed on both sides.** It keeps numerator and denominator consistent and still
+  counts a missing space between strings. The previous definition and a whitespace-free variant are reported beside
+  it.
+- **Normalized WER removes only label colons and punctuation-only tokens.** Anything that can change a value (digits,
+  separators, currency, case, spaces inside a value) is kept. Cost if wrong: normalized WER stays slightly
+  pessimistic.
+- **Leakage is reported, not fixed.** The audit request said not to change the dataset. Fixing it needs a new
+  evaluation version (HANDOFF.md, open work #3).

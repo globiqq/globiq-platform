@@ -8,20 +8,31 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
-import resource
+import platform
+import statistics
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+
+try:  # POSIX only; on Windows peak memory is not measured (reported as None)
+    import resource
+except ImportError:  # pragma: no cover - exercised on Windows
+    resource = None
 
 import numpy as np
 import pypdfium2 as pdfium
 from PIL import Image, ImageDraw, ImageFont
 
 from ..config import Thresholds
+from ..platform_paths import sans_font
 from .degrade import CONDITIONS, EXPECTED_FLAG, degrade_page
+from .fields import CRITICAL, field_refs_for_document
 from .generator import generate_document
-from .metrics import score_page, summarize
+from .leakage import analyze as analyze_leakage
+from .metrics import frac, score_page, summarize
+from .report import write_markdown  # noqa: F401  (kept importable from here for existing callers)
 
 TYPES = ["commercial_invoice", "packing_list", "bill_of_lading", "purchase_order"]
 FAMILIES = [1, 2, 3, 4, 5, 6]
@@ -52,7 +63,7 @@ def _scaled_items(truth: dict, page: int) -> list[dict]:
 def _faint_page(seed: int) -> tuple[np.ndarray, list[dict]]:
     img = Image.new("RGB", (1241, 1754), (243, 243, 243))
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
+    f = ImageFont.truetype(sans_font(), 15)
     lines = [(60, 120, "Authorized signature"), (60, 230, "Thank you for your business"),
              (640, 230, f"Account: {2211884582 + seed}"), (60, 1640, f"Receipt R-{7800 + seed}"), (1000, 1660, "Page 2 / 2")]
     items = []
@@ -139,18 +150,39 @@ def build(root: Path, families: list[int] | None = None) -> list[dict]:
     return manifest
 
 
-def score_response(resp: dict, req: dict, truth: dict) -> tuple[dict, list[dict]]:
-    """Validator result and per-page scores for one response against the strings printed on its pages."""
+def score_response(resp: dict, req: dict, truth: dict,
+                   field_refs: dict[int, list[dict]] | None = None) -> tuple[dict, list[dict]]:
+    """Validator result and per-page scores for one response against the strings printed on its pages.
+
+    `field_refs`: page_number -> critical-field references (fields.field_refs_for_document); None skips field scoring.
+    """
     from ..vendor.ocr_handoff_validator import validate_response
     v = validate_response(resp, req)
     pages = []
     for p in resp["pages"]:
         t = truth["pages"][str(p["page_number"])]
-        rec = score_page(p, t["items"]) if t["items"] else {"status": p["status"], "flags": p["quality_flags"]}
+        fr = None if field_refs is None else field_refs.get(p["page_number"], [])
+        rec = score_page(p, t["items"], fields=fr) if t["items"] else {"status": p["status"], "flags": p["quality_flags"]}
         rec["expected_status"] = t["expected_status"]
         rec["status"] = p["status"]
         pages.append(rec)
     return v, pages
+
+
+def _field_refs(root: Path, item: dict) -> tuple[dict | None, int]:
+    """Field references for a regular document from the generator truth; specials are not field-scored."""
+    if item.get("special"):
+        return None, 0
+    p = root / "_base" / f"{item['doc_type']}_f{item['family']}_s{item['seed']}.truth.json"
+    if not p.exists():
+        return None, 0
+    return field_refs_for_document(json.loads(p.read_text(encoding="utf-8")))
+
+
+def _peak_rss_mb() -> float | None:
+    if resource is None:
+        return None
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024  # Linux reports KiB
 
 
 def _run_one(args) -> dict:
@@ -160,18 +192,22 @@ def _run_one(args) -> dict:
     rdir = Path(root) / "incoming" / item["document_id"]
     if previous is not None:  # re-score a saved response; timing comes from the run that produced it
         resp = json.loads((rdir / "response.json").read_text())
-        secs, rss = previous["seconds_per_page"] * max(1, len(resp["pages"])), previous["peak_rss_mb"]
+        secs, rss = previous["seconds_per_page"] * max(1, len(resp["pages"])), previous.get("peak_rss_mb")
     else:
+        # timed: process_request = request validation, PNG decoding, preprocessing, OCR, quality checks, response
+        # validation, for all pages of the document. Not timed: PDF rendering and damage (build step), writing JSON.
         t0 = time.monotonic()
         resp = process_request(req, Path(root) / "outgoing", th=th)
         secs = time.monotonic() - t0
-        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+        rss = _peak_rss_mb()
         rdir.mkdir(parents=True, exist_ok=True)
         (rdir / "response.json").write_text(json.dumps(resp), encoding="utf-8")
     truth = json.loads((Path(root) / "truth" / f"{item['document_id']}.json").read_text())
-    v, pages = score_response(resp, req, truth)
+    refs, unmapped = _field_refs(Path(root), item)
+    v, pages = score_response(resp, req, truth, refs)
     return {**item, "valid": v["valid"], "warnings": [w["code"] for w in v["warnings"]], "pages": pages,
-            "seconds_per_page": secs / max(1, len(resp["pages"])), "peak_rss_mb": rss}
+            "seconds_per_page": secs / max(1, len(resp["pages"])), "n_pages": len(resp["pages"]), "peak_rss_mb": rss,
+            "fields_unmapped": unmapped}
 
 
 def evaluate(root: Path, split: str, report: Path, th: Thresholds = Thresholds(), limit: int | None = None,
@@ -193,26 +229,30 @@ def evaluate(root: Path, split: str, report: Path, th: Thresholds = Thresholds()
            "all_responses_valid": all(d["valid"] for d in docs),
            "validator_warnings": sorted({w for d in docs for w in d["warnings"]}),
            "overall": summarize(pages(regular))}
-    agg["by_condition"] = {c: summarize(pages([d for d in regular if d["condition"] == c]))
+    agg["by_condition"] = {c: _slim(summarize(pages([d for d in regular if d["condition"] == c])))
                            for c in CONDITIONS}
-    agg["by_family"] = {f: summarize(pages([d for d in regular if d["family"] == f]))
+    agg["by_family"] = {f: _slim(summarize(pages([d for d in regular if d["family"] == f])))
                         for f in sorted({d["family"] for d in regular})}
     flags = ["rotated", "skewed", "blurry", "low_contrast", "cropped_edge", "occluded", "unreadable_region"]
-    agg["flag_rates"] = {}
+    agg["flag_rates"], agg["flag_counts"] = {}, {}
     for c in CONDITIONS:
         ps = [p for d in regular if d["condition"] == c for p in d["pages"]]
         agg["flag_rates"][c] = {f: round(sum(f in p["flags"] for p in ps) / len(ps), 3) if ps else None for f in flags}
+        agg["flag_counts"][c] = {"pages": len(ps), **{f: sum(f in p["flags"] for p in ps) for f in flags}}
     agg["expected_flag_detected"] = {c: agg["flag_rates"][c][f] for c, f in EXPECTED_FLAG.items()}
+    agg["expected_flag_counts"] = {c: {"flag": f, **frac(agg["flag_counts"][c][f], agg["flag_counts"][c]["pages"])}
+                                   for c, f in EXPECTED_FLAG.items()}
+    agg["samples"] = {c: {"documents": sum(1 for d in regular if d["condition"] == c),
+                          "pages": sum(len(d["pages"]) for d in regular if d["condition"] == c),
+                          "text_pages": len(pages([d for d in regular if d["condition"] == c]))} for c in CONDITIONS}
     specials = [d for d in docs if d["special"]]
-    agg["page_status"] = {"pages": sum(len(d["pages"]) for d in docs),
-                          "correct": sum(p["status"] == p["expected_status"] for d in docs for p in d["pages"]),
-                          "cases": {f"{d['special']}/f{d['family']}/p{i}": (p["expected_status"], p["status"])
-                                    for d in specials if d["special"] == "page_statuses" for i, p in enumerate(d["pages"], 1)}}
-    agg["specials"] = {d["special"]: summarize(pages([x for x in specials if x["special"] == d["special"]]))
+    agg["page_status"] = page_status(docs)
+    agg["specials"] = {d["special"]: _slim(summarize(pages([x for x in specials if x["special"] == d["special"]])))
                        for d in specials if d["special"] != "page_statuses"}
-    sp = sorted(d["seconds_per_page"] for d in regular)
-    agg["seconds_per_page"] = {"median": round(sp[len(sp) // 2], 2), "p95": round(sp[int(0.95 * (len(sp) - 1))], 2)} if sp else None
-    agg["peak_rss_mb"] = round(max(d["peak_rss_mb"] for d in docs), 1)
+    agg["fields_unmapped"] = sum(d.get("fields_unmapped", 0) for d in regular)
+    agg["critical_field_errors"] = _critical_errors(regular)
+    agg.update(_timing(regular, docs, rescore, workers))
+    agg["leakage"] = analyze_leakage(root)
     agg["wall_seconds"] = round(time.time() - t0, 1)
     report.mkdir(parents=True, exist_ok=True)
     (report / f"ocr_eval_{split}{tag}.json").write_text(json.dumps(agg, indent=1), encoding="utf-8")
@@ -220,58 +260,95 @@ def evaluate(root: Path, split: str, report: Path, th: Thresholds = Thresholds()
     return agg
 
 
-def _pct(v) -> str:
-    return "—" if v is None else f"{100 * v:.1f}%"
+def _slim(summary: dict) -> dict:
+    """Per-field tables only in the overall summary; breakdowns keep the per-category field figures."""
+    if "fields" in summary:
+        summary["fields"] = {k: v for k, v in summary["fields"].items() if k != "by_field"}
+    return summary
 
 
-def write_markdown(agg: dict, path: Path, title: str) -> None:
-    o = agg["overall"]
-    lc = o.get("low_conf", {})
-    L = [f"# {title}", "",
-         "Synthetic documents generated for this evaluation, rendered at 150 DPI and packaged as handoff 0.1 requests. "
-         "Truth is exact by construction, not manually verified real-world truth.", "",
-         f"Documents: {agg['config']['documents']} · text pages scored: {o['pages']} · all responses VALID with the "
-         f"project validator: **{agg['all_responses_valid']}** · validator warnings: {', '.join(agg['validator_warnings']) or 'none'}", "",
-         "## Overall", "", "| Metric | Value |", "|---|---|",
-         f"| Character error rate, line by line (order-independent) | {_pct(o['line_cer'])} |",
-         f"| Character / word error rate of the page in reading order | {_pct(o['order_cer'])} / {_pct(o['order_wer'])} |",
-         f"| Printed strings covered by a returned line | {_pct(o['text_coverage'])} |",
-         f"| Lines read exactly right | {_pct(o['block_exact'])} |",
-         f"| Line boxes overlapping the true position (IoU ≥ 0.5) | {_pct(o['box_iou50'])} |",
-         f"| Lines with no printed text under them | {o['spurious_blocks']} |",
-         f"| Lines flagged `low_confidence` | {_pct(lc.get('share_flagged'))} |",
-         f"| Wrong lines that carry the flag (errors caught) | {_pct(lc.get('errors_caught'))} ({lc.get('flagged_wrong')} of "
-         f"{(lc.get('flagged_wrong') or 0) + (lc.get('wrong_unflagged') or 0)}) |",
-         f"| Flagged lines that are actually wrong (flag precision) | {_pct(lc.get('flag_precision'))} |",
-         f"| Page status correct (all pages incl. seeded cases) | {agg['page_status']['correct']} of {agg['page_status']['pages']} |",
-         f"| Seconds per page, median / p95 (2 CPU cores) | {agg['seconds_per_page']['median']} / {agg['seconds_per_page']['p95']} |",
-         f"| Peak memory per worker | {agg['peak_rss_mb']} MB |", "",
-         "## By condition", "", "| Condition | Line CER | Order CER | Coverage | Exact lines | Errors caught by flag | Expected page flag set |",
-         "|---|---|---|---|---|---|---|"]
-    for c, v in agg["by_condition"].items():
-        exp = agg["expected_flag_detected"].get(c)
-        L.append(f"| {c} | {_pct(v['line_cer'])} | {_pct(v['order_cer'])} | {_pct(v['text_coverage'])} | "
-                 f"{_pct(v['block_exact'])} | {_pct((v.get('low_conf') or {}).get('errors_caught'))} | "
-                 f"{'—' if exp is None else _pct(exp)} |")
-    flags = list(next(iter(agg["flag_rates"].values())))
-    L += ["", "## Page flag rates (share of pages carrying each flag)", "",
-          "| Condition | " + " | ".join(flags) + " |", "|---" * (len(flags) + 1) + "|"]
-    for c, v in agg["flag_rates"].items():
-        L.append(f"| {c} | " + " | ".join(_pct(v[f]) for f in flags) + " |")
-    L += ["", "## By layout family", "", "| Family | Line CER | Coverage | Exact lines |", "|---|---|---|---|"]
-    for f, v in agg["by_family"].items():
-        L.append(f"| {f} | {_pct(v['line_cer'])} | {_pct(v['text_coverage'])} | {_pct(v['block_exact'])} |")
-    L += ["", "## What the line confidence meant", "", "| Confidence | Lines | Read exactly right |", "|---|---|---|"]
-    for k, v in o["confidence_bands"].items():
-        L.append(f"| {k} | {v['blocks']} | {_pct(v['exact'])} |")
-    L += ["", "## Seeded cases", ""]
-    for k, (exp, got) in agg["page_status"]["cases"].items():
-        L.append(f"- `{k}`: expected `{exp}`, got `{got}`")
-    for k, v in agg["specials"].items():
-        L.append(f"- `{k}`: line CER {_pct(v['line_cer'])}, coverage {_pct(v['text_coverage'])}, exact lines {_pct(v['block_exact'])}")
-    stamp = agg["by_condition"].get("stamp", {})
-    L.append(f"- strings under a stamp whose line carries the `occluded` flag: {_pct(stamp.get('occluded_items_flagged'))}")
-    path.write_text("\n".join(L) + "\n", encoding="utf-8")
+def page_status(docs: list[dict]) -> dict:
+    """Expected vs returned page status over every page of every document (regular and seeded cases)."""
+    regular = [d for d in docs if not d["special"]]
+    specials = [d for d in docs if d["special"]]
+    allp = [p for d in docs for p in d["pages"]]
+    statuses = ["text_found", "no_text_found", "failed"]
+    matrix = {e: {g: sum(1 for p in allp if p["expected_status"] == e and p["status"] == g) for g in statuses}
+              for e in statuses}
+    return {"pages": len(allp), "correct": sum(p["status"] == p["expected_status"] for p in allp),
+            "pages_regular_documents": sum(len(d["pages"]) for d in regular),
+            "pages_seeded_cases": sum(len(d["pages"]) for d in specials),
+            "confusion": matrix,
+            "per_class": {e: {"recall": frac(matrix[e][e], sum(matrix[e].values())),
+                              "precision": frac(matrix[e][e], sum(matrix[x][e] for x in statuses))} for e in statuses},
+            "cases": {f"{d['special']}/f{d['family']}/p{i}": (p["expected_status"], p["status"])
+                      for d in specials if d["special"] == "page_statuses" for i, p in enumerate(d["pages"], 1)}}
+
+
+def _critical_errors(regular: list[dict]) -> dict:
+    """Every incorrect or missing critical value, with its document context; unflagged ones are listed first."""
+    rows = []
+    for d in regular:
+        for n, p in enumerate(d["pages"], 1):
+            for e in (p.get("fields") or {}).get("errors", []):
+                if e["category"] in CRITICAL:
+                    rows.append({"document_id": d["document_id"], "condition": d["condition"], "page": n, **e})
+    incorrect = [r for r in rows if r["outcome"] == "incorrect"]
+    unflagged = [r for r in incorrect if not r["flagged"]]
+    return {"incorrect": len(incorrect), "incorrect_unflagged": len(unflagged),
+            "incorrect_unflagged_not_whitespace_only": sum(1 for r in unflagged if not r["whitespace_only"]),
+            "missing": sum(1 for r in rows if r["outcome"] == "missing"),
+            "unflagged_by_condition": {c: sum(1 for r in unflagged if r["condition"] == c) for c in CONDITIONS},
+            "unflagged_examples": _spread(unflagged, 40)}
+
+
+def _spread(rows: list[dict], cap: int) -> list[dict]:
+    """Examples spread over conditions and fields: per condition, one row per field first (non-space-only errors
+    first), then the rest; conditions are taken in turn."""
+    per: dict[str, list[dict]] = {}
+    for c in CONDITIONS:
+        rs = sorted((r for r in rows if r["condition"] == c), key=lambda r: (r["whitespace_only"], r["name"]))
+        seen, first, rest = set(), [], []
+        for r in rs:
+            b = r["name"].split("#")[0]
+            (rest if b in seen else first).append(r)
+            seen.add(b)
+        per[c] = first + rest
+    out, k = [], 0
+    while len(out) < cap and any(k < len(v) for v in per.values()):
+        out += [v[k] for v in per.values() if k < len(v)]
+        k += 1
+    return out[:cap]
+
+
+def _nearest_rank(sorted_vals: list[float], q: float) -> float:
+    return sorted_vals[max(0, math.ceil(q * len(sorted_vals)) - 1)]
+
+
+def _timing(regular: list[dict], docs: list[dict], rescore: bool, workers: int) -> dict:
+    sp = sorted(d["seconds_per_page"] for d in regular)
+    rss = [d["peak_rss_mb"] for d in docs if d.get("peak_rss_mb") is not None]
+    out = {"seconds_per_page": {"median": round(statistics.median(sp), 2), "p95": round(_nearest_rank(sp, 0.95), 2)}
+           if sp else None,
+           "peak_rss_mb": round(max(rss), 1) if rss else None}
+    pages = sum(d.get("n_pages", len(d["pages"])) for d in regular)
+    total = sum(d["seconds_per_page"] * d.get("n_pages", len(d["pages"])) for d in regular)
+    out["timing"] = {
+        "unit": "document: mean seconds per page of one document (its process_request time / its page count)",
+        "timed_section": "process_request: request validation, PNG decoding, preprocessing, OCR, quality checks, "
+                         "response validation. Not timed: PDF rendering and damage (build step), writing JSON.",
+        "per_page_latency_measured": False,
+        "documents": len(sp), "pages": pages,
+        "median": round(statistics.median(sp), 3) if sp else None,
+        "p95_nearest_rank": round(_nearest_rank(sp, 0.95), 3) if sp else None,
+        "max": round(sp[-1], 3) if sp else None,
+        "pages_weighted_mean": round(total / pages, 3) if pages else None,
+        "workers": workers, "omp_thread_limit": os.environ.get("OMP_THREAD_LIMIT"),
+        "source": "saved run (rescore: timings copied from the run that produced the responses)" if rescore else "this run",
+        "hardware": None if rescore else {"platform": platform.platform(), "processor": platform.processor() or None,
+                                          "cpu_count": os.cpu_count(), "python": platform.python_version()},
+    }
+    return out
 
 
 def run_cli(args) -> int:

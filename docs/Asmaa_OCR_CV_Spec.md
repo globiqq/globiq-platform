@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Version | 0.3 (OCR only, handoff interface 0.1) |
-| Date | 2026-11-22 |
+| Version | 0.4 (OCR only, handoff interface 0.1; corrected evaluation metrics, Windows support) |
+| Date | 2026-11-23 |
 | Owner | Asmaa (OCR/CV) |
 | Interface partner | Ragab (NLP / integration) |
-| Supersedes | v0.2 (field extraction), kept in git under tag `v0.2-fields` |
+| Supersedes | v0.3 (tag `v0.3-ocr-only`); v0.2 field extraction kept under tag `v0.2-fields` |
 | Status | Ready for Ragab's review |
 
 ## 1. Purpose and scope
@@ -180,19 +180,20 @@ instructions addressed to an AI.
 **Split.** Families 1–3 are the development set (any tuning was done here). Families 4–6 are the held-out test set,
 used once with the final code. 816 documents in total, 408 per split.
 
-**Metrics** (computed in `evaluation/metrics.py`, unit-tested):
+**Metrics** (computed in `evaluation/metrics.py`, `detection.py` and `fields.py`, unit-tested). Exact definitions,
+units, matching rules and the changes made in v0.4: [`EVALUATION_METRICS.md`](EVALUATION_METRICS.md). Every rate is
+reported with its numerator and denominator.
 
-| Metric | Meaning |
-|---|---|
-| Line CER | Character error rate of each returned line against the printed strings under it; missing strings count as deletions, lines over no printed text count as insertions. Independent of order. |
-| Reading-order CER / WER | The whole page joined in returned order vs the printed strings in upright visual-row order |
-| Coverage | Share of printed strings under some returned line |
-| Exact lines | Share of returned lines whose text equals the strings under them |
-| Box IoU ≥ 0.5 | Share of single-string lines whose box overlaps the true box by IoU ≥ 0.5 |
-| `low_confidence` recall / precision | Share of wrong lines that carry the flag / share of flagged lines that are wrong |
-| Flag rates | Share of pages with each quality flag, per condition (clean pages measure false alarms) |
-| Page status | Correct status on all pages including seeded cases |
-| Time, memory | Seconds per page and peak memory per worker on 2 CPU cores |
+| Metric | Unit | Meaning |
+|---|---|---|
+| Line CER | characters | Each returned line against the printed strings under it (whitespace collapsed on both sides); missing strings count as deletions, lines over no printed text as insertions. Independent of order. |
+| Reading-order CER / WER | characters / words | The whole page in returned order vs the printed strings in upright visual-row order. WER is reported raw and normalized (label colons and stray punctuation only; digits, separators, currency and case are never normalized). |
+| Box precision / recall / F1 | boxes | One-to-one greedy matching at IoU ≥ 0.5. Merged lines, duplicates, partial overlaps and missed strings are counted, not excluded. |
+| Exact lines, coverage | blocks, items | Lines read exactly right; printed strings attributed to some returned line |
+| `low_confidence` TP/FP/FN/TN | blocks, field values | Positive = the output is wrong. Precision, recall, F1, false-negative rate |
+| Critical-value transcription | field values | Was each printed identifier, amount, quantity, date and currency value copied exactly? Missing and hidden values stay in the denominator. |
+| Page flags, page status | pages | Per condition; 3 × 3 status confusion matrix |
+| Time, memory | documents | Mean seconds per page of each document (per-page latency not measured); peak memory per worker |
 
 Commands: section 11.
 
@@ -208,18 +209,26 @@ a promise of accuracy on real documents.
 |---|---|---|
 | Documents / text pages scored | 408 / 428 | 408 / 418 |
 | Responses VALID with Ragab's validator (warnings) | all (none) | all (none) |
-| Line CER (order-independent) | 2.7% | 2.6% |
-| Reading-order CER / WER | 3.2% / 6.5% | 3.4% / 9.2% |
-| Printed strings covered by a returned line | 97.9% | 97.7% |
-| Lines read exactly right | 92.7% | 89.8% |
-| Line boxes on the true position (IoU ≥ 0.5) | 99.6% | 100.0% |
-| `low_confidence`: wrong lines flagged (recall) | 69.0% | 69.7% |
-| `low_confidence`: flagged lines that are wrong (precision) | 58.7% | 65.8% |
+| Line CER (characters) | 2.69% (7,059 / 262,217) | 2.53% (6,447 / 254,650) |
+| Reading-order CER (characters) | 3.16% (8,771 / 277,605) | 3.43% (9,283 / 270,300) |
+| Reading-order WER raw / normalized (words) | 6.47% / 6.19% of 42,333 | 9.25% / 8.62% of 42,150 |
+| Printed strings covered by a returned line | 97.9% | 97.7% (19,831 / 20,308) |
+| Lines read exactly right | 92.7% | 89.8% (14,005 / 15,591) |
+| Box detection precision / recall / F1 (IoU ≥ 0.5, one-to-one) | 87.1% / 69.6% / 0.773 | 85.8% / 66.8% / 0.751 |
+| Strings inside a merged line / missed entirely | 5,473 / 408 | 6,256 / 475 |
+| `low_confidence` on lines: recall / precision / F1 | 69.0% / 58.7% / 0.634 | 69.7% / 65.8% / 0.677 |
+| Wrong lines without the flag (false-negative rate) | 31.0% (351 / 1,131) | 30.3% (481 / 1,586) |
+| Critical values copied exactly (identifier, amount, quantity, date, currency) | 89.5% (8,294 / 9,271) | 84.3% (7,900 / 9,372) |
+| Critical values wrong **and not flagged** | 142 of 585 wrong | 391 of 1,026 wrong (248 differ by more than spaces) |
 | Page status correct (incl. blank, faint, corrupt) | 450 / 450 | 439 / 439 |
-| Seconds per page, median / p95 | 2.55 / 3.47 | 2.52 / 3.51 |
+| Seconds per page, per document: median / p95 | 2.54 / 3.48 | 2.52 / 3.51 |
 | Peak memory per worker | 237 MB | 237 MB |
 
-The held-out figures are close to the development figures, so the tuning did not overfit the development layouts.
+The previous report's "line boxes on the true position (IoU ≥ 0.5): 99.6% / 100.0%" counted only lines holding exactly
+one printed string; it left out merged lines and missed strings and is not a detection accuracy (see
+`EVALUATION_METRICS.md` §7). The held-out text figures are close to the development figures, but the test split shares
+party names, payment terms and goods descriptions with dev (report section 8), so this is weak evidence about new
+layouts and no evidence about real documents.
 
 ### 8.2 By image condition (held-out test set)
 
@@ -328,6 +337,12 @@ None is approved for this project, so none is used.
   `occluded` although nothing covers it. The lines there are poorly read either way and carry `low_confidence`.
 - **`low_confidence` is a warning, not a guarantee:** about 3 in 10 wrong lines are not flagged, and 34–41% of flagged
   lines are actually right (section 8.1). Confidence is not a calibrated probability.
+- **Wrong critical values can arrive without a warning:** on the held-out test set, 391 of 1,026 wrongly read
+  identifiers, amounts, quantities, dates and currency values carry no `low_confidence` flag, 248 of them with more than
+  a spacing difference — for example IBAN `GB09…` read as `GBO9…` (also on clean pages), HS code `8911.46.92` read as
+  `8911 46 92`, volume `11.61` read as `1161`. The receiving side must validate such values (checksums, formats).
+- **Line boxes are often merged:** about a third of printed strings sit inside a line box that also holds a neighbouring
+  string (box recall 66.8% at IoU ≥ 0.5 on the test set), because the component returns lines, not cells.
 - **`cropped_edge` is unreliable:** it was set on 71.8% (development) and 39.5% (held-out) of pages with text cut at an
   edge. The strings that were cut are still reported as read where Tesseract read part of them.
 - **Reading order is rows only:** two-column text is interleaved row by row. This follows the handoff (no layout
@@ -352,12 +367,16 @@ globiq-ocr/
     engines/            engine interface + Tesseract adapter
     safety.py           private temp folder, log redaction
     vendor/             Ragab's validator, unchanged
-    evaluation/         generator, degradations, metrics, runner
+    evaluation/         generator, degradations, runner (run.py), report.py,
+                        metrics.py (text, warnings), detection.py (boxes), fields.py (critical values),
+                        leakage.py (dev/test overlap check)
+    platform_paths.py   bundled fonts, Tesseract data folder (Windows and Linux)
     cli.py
+  fonts/                fonts used by the document generator, with licences and SHA256SUMS
   tests/                unit and end-to-end tests
   handoff_spec/         Ragab's package, unchanged, plus incoming/ responses for his 10 samples
   reports/              ocr_eval_dev.md/json, ocr_eval_test.md/json (+ per-document scores)
-  docs/                 this spec, implementation rulings, changes from v0.2
+  docs/                 this spec, EVALUATION_METRICS.md, implementation rulings, change logs
 ```
 
 ```bash
@@ -386,6 +405,7 @@ PYTHONPATH=src python3 -m pytest tests -q
 | Q5 | Should a printed coloured area whose own text reads badly be reported differently from a stamp (for example `unreadable_region` instead of `occluded`)? | Reported as `occluded` (section 10). |
 | Q6 | The proposed guide redline (`GUIDE_ADDENDUM_OCR_ONLY.md`) is for the owner to approve; this component already follows the handoff. | — |
 
-## 13. Changes from v0.2
+## 13. Change history
 
-See `docs/CHANGES_v0.3.md`.
+- v0.3 → v0.4: `docs/CHANGES_v0.4.md` (evaluation metrics corrected, Windows support).
+- v0.2 → v0.3: `docs/CHANGES_v0.3.md` (OCR only, handoff 0.1).

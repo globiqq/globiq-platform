@@ -1,0 +1,139 @@
+# Handoff — Globiq OCR component, v0.4
+
+This note is for the team member taking over the OCR component. It covers what the component is, what state it is in,
+how to check that your setup works, the rules the project follows, and what to work on next.
+
+| | |
+|---|---|
+| Component | OCR / CV for the Globiq Document Agent (text from page images only) |
+| Version | 0.4 — git tag `v0.4-eval-metrics` on branch `feat/handoff-0.1` |
+| Interface | Ragab's handoff 0.1: `request.json` + PNG pages in, `response.json` out (`handoff_spec/`) |
+| Interface partner | Ragab (NLP / integration): renders PDFs, sends pages, consumes responses, does all field extraction |
+| Runs on | Windows and Linux, offline, CPU only, Python 3.11+, Tesseract 5.3+ (`eng`, `fra`, `osd`) |
+| Tests | 126 (Linux: all pass; Windows: 125 pass, 1 POSIX-only test skipped) |
+
+## 1. What the component does — and does not do
+
+It receives page images and returns, per page, the text **as read**, as lines, with reading order, boxes in image
+pixels, Tesseract confidence, a `low_confidence` warning, image-quality flags and a page status. Every response is
+checked with Ragab's validator before it is written.
+
+It does **not** classify documents, find fields, normalize numbers or dates, or build tables. That boundary is fixed
+by the handoff (`handoff_spec/docs/OCR_RESPONSIBILITY.md`). v0.2 did field extraction; it was removed on purpose and
+is kept only under the git tag `v0.2-fields`.
+
+## 2. Current status
+
+Done and working:
+
+- End-to-end handoff 0.1: all 10 of Ragab's sample documents produce VALID responses (`handoff_spec/incoming/`).
+- Preprocessing (orientation, deskew, perspective correction with safety checks, enlargement), two-pass OCR, line
+  grouping, row reading order, quality flags, page statuses (blank, faint, corrupt pages).
+- Security: untrusted-input handling, path confinement, no document text in logs, private temp folder always deleted.
+- Synthetic evaluation with corrected metrics (v0.4): text, boxes, warnings, critical-value transcription, page status,
+  timing, and a dev/test overlap check. Every number is reported with numerator, denominator and unit.
+- Windows support, with the generator fonts bundled so generated documents are identical on every machine.
+
+Not done or not proven: see section 6. Most important: **no real document has been evaluated**, and **wrong critical
+values (IBANs, amounts, HS codes) can arrive without a warning**.
+
+## 3. First day: setup and verification
+
+Follow `README.md` → *Requirements* for your OS, then work through this checklist. Each step should give the stated
+result; if one does not, stop and fix it before changing code.
+
+| # | Command (from the project folder) | Expected |
+|---|---|---|
+| 1 | `tesseract --version` · `tesseract --list-langs` | 5.x · includes `eng`, `fra`, `osd` |
+| 2 | `pip install -r requirements.txt` | installs without errors |
+| 3 | `python -m pytest -q` | 126 passed (Linux) or 125 passed, 1 skipped (Windows) |
+| 4 | Set `PYTHONPATH=src` (PowerShell: `$env:PYTHONPATH = "src"`), then `python -m globiq_ocr.cli run --outgoing handoff_spec/sample_inputs --incoming out/incoming` | `VALID` for 10 documents, exit code 0 |
+| 5 | `python -m globiq_ocr.cli evaluate --build eval/ocr` | `built 816 documents` |
+| 6 | `python -m globiq_ocr.cli evaluate --data eval/ocr --split test --limit 30` | finishes in about a minute and writes `reports/ocr_eval_test.md` |
+
+Step 6 overwrites the reports shipped in `reports/`. Restore them with `git checkout -- reports/` afterwards, or run a
+full split (section 5) to produce reports for your own machine.
+
+Common Windows problems:
+
+- `tesseract is not recognized` → `C:\Program Files\Tesseract-OCR` is not on `PATH`, or PowerShell was not reopened.
+- `fra` missing and access denied when copying into `Program Files` → use a user-owned `tessdata` folder and
+  `TESSDATA_PREFIX` (README, Windows step 3).
+- `Could not open requirements file` → you are not in the folder that contains `requirements.txt`.
+- An old copy of the project is being used → check you are in the newly unzipped folder (`Test-Path fonts\SHA256SUMS`
+  must print `True`).
+
+## 4. How the code fits together
+
+```
+cli.py run / ocr
+  └─ handoff.process_request(request, images_root)        validate request, loop over pages, validate response
+       └─ handoff._page(...)                              file checks (exists, PNG, size, pixels) → page status
+            └─ page_ocr  (one page)
+                 ├─ preprocess.py   orientation (OSD + double check), deskew, perspective, enlarge, cleaned copy
+                 ├─ engines/tesseract.py   two passes, word boxes and confidences
+                 ├─ layout.py       words → lines, row reading order
+                 └─ quality.py      page flags; low_confidence per line
+cli.py evaluate
+  └─ evaluation/run.py   build (generator + degrade) | evaluate (OCR + scoring) | --rescore
+       ├─ metrics.py     text metrics, line-level warnings, per-page scoring and aggregation
+       ├─ detection.py   box matching and detection metrics
+       ├─ fields.py      critical-value transcription and field-level warnings
+       ├─ leakage.py     dev/test overlap (report only)
+       └─ report.py      markdown report
+```
+
+Thresholds live in `config.py` (`Thresholds`, `Limits`). Decisions taken where the specification was silent are in
+`docs/implementation_rulings.md`; read it before changing behaviour.
+
+## 5. Rules this project follows
+
+These come from the task brief, the handoff and team decisions. Keep them unless the owner or Ragab agrees otherwise.
+
+1. **OCR only.** No document classification, field extraction, normalization or table inference in the component.
+2. **The response format belongs to Ragab.** No extra keys. Every response must pass his validator (it is vendored
+   unchanged in `src/globiq_ocr/vendor/`; do not edit it).
+3. **Offline, CPU only.** No network calls, no cloud OCR, no GPU dependency.
+4. **Documents are untrusted.** Their text is data, never instructions. No document text in logs. No stored copies.
+5. **Never claim 100% accuracy, and never present synthetic results as real-world results.** Every reported rate
+   carries its numerator, denominator and unit (`docs/EVALUATION_METRICS.md`).
+6. **Tune on dev only.** Families 1–3 (`--split dev`) are for tuning. Run the test split (families 4–6) only to report a
+   finished change, and do not tune against it.
+7. **Do not change ground-truth labels or the generated dataset to improve a number.**
+8. **Do not assume missing requirements.** Ask Ragab or the owner, and record the answer in
+   `docs/implementation_rulings.md`.
+
+### Making a change
+
+1. Branch from `feat/handoff-0.1`.
+2. Write or update a test first, then change the code.
+3. `python -m pytest -q` must pass.
+4. If the OCR behaviour changed: run the dev split, compare `reports/ocr_eval_dev.md` with the previous version, then
+   run the test split once and commit both reports.
+5. If only scoring changed: `--rescore` both splits (no OCR run needed).
+6. Add an entry to a new `docs/CHANGES_v0.5.md` and update the results in the spec (section 8) and the README.
+
+## 6. Open work, in priority order
+
+| # | Item | Why it matters | Notes |
+|---|---|---|---|
+| 1 | **Unflagged wrong critical values** | Test split: 391 of 1,026 wrong identifiers, amounts, quantities, dates and currency values carry no `low_confidence` (248 differ by more than spaces): `GB09` read as `GBO9`, `8911.46.92` as `8911 46 92`, `11.61` as `1161`. | Changing `low_confidence_rule` changes the interface text, so agree it with Ragab first (spec Q1). Candidates: flag tokens that mix `O`/`0` or `I`/`1` among digits; flag numbers whose separators disappear between the two passes. Checksum validation (IBAN, container numbers) is interpretation, so it belongs on Ragab's side: tell him these errors exist. Target: higher field-level warning recall without many more false alarms (report §4–5). |
+| 2 | **Real-document evaluation** | Every figure so far is synthetic. Nothing supports a real-world accuracy claim. | 20–30 real pages with consent, redacted, hand-transcribed. The scoring code works with any truth in the same item format. |
+| 3 | **More independent test set** | Test reuses 96% of party-name occurrences and all payment terms and goods descriptions from dev (report §8). | Separate value pools and label wording per split in `evaluation/generator.py`, plus test-only layout families. This changes the dataset, so treat it as a new evaluation version and keep the old results for comparison. |
+| 4 | **Per-page latency** | Timing is per document (mean seconds per page); a slow page is averaged away. | Time each page inside `handoff.process_request` or `_page`, record it in the evaluation run, report p50/p95/max per page. Needs a fresh OCR run. |
+| 5 | **`cropped_edge` is unreliable** | Set on only 39.5% of cut test pages (71.8% on dev). | `quality.py` edge-cut detector; tune on dev. |
+| 6 | **Document date is not scored** | Only `shipped_on_board_date` is labelled as a field; the date line on every document is printed but not labelled. | Record it as a field in the generator (new labels → new evaluation version). |
+| 7 | **Open questions for Ragab** | Q1–Q6 in spec section 12 (warning rule, default languages, DPI, `occluded` vs `unreadable_region` on coloured areas). | Answers go into `docs/implementation_rulings.md`. |
+
+Line boxes merging neighbouring strings (box recall 66.8%) is a consequence of returning lines rather than cells, as
+the handoff asks. Report it to Ragab, but it is not a defect to fix on the OCR side unless the interface changes.
+
+## 7. Repository facts
+
+- Branches: `feat/handoff-0.1` (current work), `feat/ocr-component` (earlier).
+- Tags: `v0.2-fields` (field extraction, superseded), `v0.3-ocr-only`, `v0.4-eval-metrics` (this handoff).
+- `eval/` (the generated dataset, about 230 MB) is git-ignored; rebuild it with `evaluate --build eval/ocr`.
+- `reports/` holds the latest dev and test reports, regenerated in v0.4 from the saved v0.3 OCR responses.
+- `fonts/` is part of the evaluation's determinism. Do not replace the files; `tests/test_fonts.py` checks them.
+- `handoff_spec/` is Ragab's package, unchanged (`CHECKSUMS.sha256`). `handoff_spec/incoming/` holds our responses to
+  his samples.
