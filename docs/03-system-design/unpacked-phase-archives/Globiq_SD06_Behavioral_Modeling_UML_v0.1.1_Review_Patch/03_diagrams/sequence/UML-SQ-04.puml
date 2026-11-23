@@ -1,0 +1,33 @@
+@startuml
+title UML-SQ-04 - Optional AI extraction with uncertainty (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Human reviewer" as U
+participant "Coordination role: Document review coordinator LM-05" as C
+participant "Domain candidate: AI extraction candidate LM-12" as P
+participant "Independent qualification: Separate read/extract/provider rights LM-04" as Q
+participant "External/competent: Independent human reviewer" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Request bounded extraction from named document revision
+C -> Q: Qualify read, extract, derive, provider transfer and retention uses
+Q -> C: Return scoped eligibility or deny / unknown
+alt YES: ALL rights needed for chosen processing mode currently qualified?
+  C -> P: Pass only authorized minimum excerpt or fields
+  P -> C: Return source spans, uncertainty and injection-safe proposal
+  C -> U: Show evidence-linked proposal; do not claim Passed
+else NO / UNKNOWN / DENIED
+  C -> U: Hold AI processing; propose non-AI/manual route if lawful
+end
+opt SEPARATE authorization, rights and contextual necessity
+  C -> X: Seek human adjudication of low-confidence fields with separate disclosure gate
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+title UML-AC-05 - SP-D incumbent/managed alternative (EXPLORATORY)
+skinparam shadowing false
+start
+:List current manual/ERP/broker services;
+:Identify data-portability and switching constraints;
+:Estimate comparable cost and accountability;
+if (Incumbent/managed option adequately addresses priority need?) then (Yes)
+  :Document why new platform may not be justified;
+else (No / unknown)
+  :List true gaps and reversible trial options;
+endif
+:Feed decision matrix without declaring winner;
+stop
+@enduml

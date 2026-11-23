@@ -1,0 +1,31 @@
+@startuml
+title UML-SQ-14 - Revocation between queue and effect (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Assigned operator" as U
+participant "Coordination role: Pending work coordinator LM-08" as C
+participant "Domain candidate: Pending intention LM-08" as P
+participant "Independent qualification: Current authority and disclosure LM-01/04" as Q
+participant "External/competent: Competent delegator" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Request action under time-scoped grant
+C -> P: Store intention only, with no protected payload leakage
+X -> Q: Withdraw / narrow grant BEFORE dispatch
+C -> Q: Re-evaluate CURRENT grant and disclosure at effect boundary
+Q -> C: Return current eligibility or revoked / unknown
+alt YES: CURRENT grant and disclosure both valid at dispatch?
+  C -> U: Permit separately-authorized EFFECT attempt only if renewed/valid
+else NO / UNKNOWN / DENIED
+  C -> P: Mark intention HELD; do not emit external effect
+  C -> U: Record revocation-safe outcome with minimal audit
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+title UML-AC-08 - Materiality and owner-policy fallback (EXPLORATORY)
+skinparam shadowing false
+start
+:Describe finding severity and affected obligation;
+:Retrieve competent materiality/owner policy if available;
+:Check policy version, jurisdiction and accountable party;
+if (Applicable policy and owner unambiguously established?) then (Yes)
+  :Route qualified follow-up recommendation to owner;
+else (No / unknown)
+  :Hold classification as needs human policy decision;
+endif
+:Record no forced promotion to breach;
+stop
+@enduml

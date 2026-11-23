@@ -1,0 +1,31 @@
+{
+  "review_date": "2026-10-25",
+  "phase": "SD06",
+  "review_patch_version": "v0.1.1",
+  "source_count": 45,
+  "patched_count": 26,
+  "unchanged_count": 19,
+  "changes": {
+    "Sequence": 15,
+    "Activity": 5,
+    "Class": 1,
+    "SystemFlow": 3,
+    "DataFlow": 1,
+    "AIFlow": 1
+  },
+  "static_checks": {
+    "SD00_exact_ids": true,
+    "45_count": true,
+    "45_unique": true,
+    "45_explainers": true,
+    "source_anchors_in_explainers": true,
+    "changed_diagrams_have_review_entry": true,
+    "status_not_approved": true,
+    "protected_sequence_operations_only_after_gate": true,
+    "source_has_candidate_warning": true,
+    "plantuml_render": "NOT RUN",
+    "mermaid_render": "NOT RUN"
+  },
+  "human_approval": "PENDING",
+  "architecture_for_build": "NOT APPROVED"
+}

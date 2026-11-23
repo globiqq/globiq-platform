@@ -1,0 +1,15 @@
+@startuml
+title UML-AC-12 - Risk-based inspection decision tree (EXPLORATORY)
+skinparam shadowing false
+start
+:Identify applicable contractual and jurisdictional requirements;
+:Separate physical inspection from document review;
+:Check available credible alternatives and actual risk;
+if (Independent inspection required or proportionate?) then (Yes)
+  :Request correct scope/point of inspection with competent party;
+else (No / unknown)
+  :Record reason for no inspection and remaining evidence limits;
+endif
+:Do not infer cargo condition from document check;
+stop
+@enduml

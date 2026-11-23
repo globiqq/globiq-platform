@@ -1,0 +1,33 @@
+@startuml
+title UML-SQ-03 - Scoped evidence read with rights check (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Authorized requester" as U
+participant "Coordination role: Evidence access coordinator" as C
+participant "Domain candidate: Evidence registry LM-03" as P
+participant "Independent qualification: Read-purpose-right-holder qualification LM-04" as Q
+participant "External/competent: Competent rights holder" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Request evidence version for named purpose
+C -> Q: Check principal, organization, evidence use and current rights
+Q -> C: Return allow / deny / unknown at current scope
+alt YES: Current scoped read permitted and source identity resolved?
+  C -> P: Resolve exact authorized evidence version
+  P -> C: Return allowed fields with provenance or unavailable status
+  C -> U: Present only permitted subset; mark unavailable explicitly
+else NO / UNKNOWN / DENIED
+  C -> U: Deny protected read; give rights-safe explanation
+end
+opt SEPARATE authorization, rights and contextual necessity
+  C -> X: Ask rights holder ONLY with permissible minimum disclosure
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

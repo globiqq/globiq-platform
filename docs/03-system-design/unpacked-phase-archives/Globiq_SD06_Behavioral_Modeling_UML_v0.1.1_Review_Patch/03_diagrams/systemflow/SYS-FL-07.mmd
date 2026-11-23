@@ -1,0 +1,12 @@
+flowchart LR
+    Source[Qualified trade context] --> R[Review outcome axis]
+    Source --> C[Case administration axis]
+    Source --> E[External transport / response axis]
+    Source --> B[Business resolution axis]
+    R --> View[Multi-axis status view: source, timestamp, scope]
+    C --> View
+    E --> View
+    B --> View
+    View --> Check[No single universal green status]
+
+%% Diagram ID: SYS-FL-07 (EXPLORATORY)

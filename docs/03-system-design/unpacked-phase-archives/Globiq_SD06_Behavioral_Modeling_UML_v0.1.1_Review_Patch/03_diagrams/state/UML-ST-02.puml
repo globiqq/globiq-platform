@@ -1,0 +1,18 @@
+@startuml
+title UML-ST-02 External observation status (EXPLORATORY)
+skinparam shadowing false
+[*] --> Requested
+Requested --> Eligible : independent gates qualified
+Requested --> Held : rights or authority missing
+Eligible --> Submitted : external submission attempted
+Submitted --> TransportAck : provider acknowledgment verified
+Submitted --> EffectUnknown : timeout or ambiguous outcome
+TransportAck --> ResponseObserved : attributable recipient response
+TransportAck --> EffectUnknown : response/effect still unknown
+EffectUnknown --> ResponseObserved : qualified reconciliation result
+EffectUnknown --> Held : stop unsafe retry / seek adjudication
+note bottom of ResponseObserved
+Response is attributed evidence only.
+It is not official clearance or business acceptance.
+end note
+@enduml

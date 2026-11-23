@@ -1,0 +1,13 @@
+flowchart TB
+    BA[Conditional BA baseline] --> Candidate[Candidate diagram + source anchors]
+    Candidate --> QA{Trace, roles, rights, unknowns reviewed?}
+    QA -->|No| Rework[Revise and retain review debt]
+    QA -->|Yes| Evidence[Independently evaluated quality scenarios]
+    Evidence --> G{Scope, competent approval, rights, and test oracle validated?}
+    G -->|No| Explore[Remain exploratory]
+    G -->|Yes| ADR[Scoped architecture decision review]
+    ADR --> Build{Separate authorization for build?}
+    Build -->|Not yet| Explore
+    Build -->|Yes| Scope[Only authorized scoped design may progress]
+
+%% Diagram ID: SYS-FL-08 (EXPLORATORY)

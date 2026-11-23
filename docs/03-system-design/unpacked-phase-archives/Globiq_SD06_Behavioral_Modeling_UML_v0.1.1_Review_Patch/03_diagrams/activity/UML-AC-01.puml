@@ -1,0 +1,16 @@
+@startuml
+title UML-AC-01 - SP-A process-only comparator (EXPLORATORY)
+skinparam shadowing false
+start
+:Describe existing operator task and handoffs;
+:Identify training or template intervention;
+:Record baseline effort and error modes;
+if (Direct evidence of lower effort and acceptable correctness?) then (Yes)
+  :Record process-only improvement and limits;
+  :Compare total effort to other options;
+else (No / unknown)
+  :Do not claim effectiveness, redesign trial or reject hypothesis;
+endif
+:Preserve measured labor and stakeholder feedback;
+stop
+@enduml

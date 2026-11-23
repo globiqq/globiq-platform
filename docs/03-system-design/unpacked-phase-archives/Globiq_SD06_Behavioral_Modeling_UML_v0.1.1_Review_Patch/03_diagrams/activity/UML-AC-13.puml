@@ -1,0 +1,19 @@
+@startuml
+title UML-AC-13 - Offer cost known/estimated/missing (EXPLORATORY)
+skinparam shadowing false
+start
+:Identify offer references, buyer purpose and source rights;
+if (Quote and price-use rights valid for comparison?) then (Yes)
+  :Read allowed commercial terms and stated quote validity;
+  :List product, freight, insurance, duties and exclusions;
+  if (All prices, rates, units and scope independently comparable?) then (Yes)
+    :Calculate qualified total using deterministic arithmetic;
+  else (No / unknown)
+    :Present partial/estimated figures with missing inputs;
+  endif
+else (No / unknown)
+  :Hold restricted quotes and avoid invented estimates;
+endif
+:Competent buyer decides; no automatic contracting;
+stop
+@enduml

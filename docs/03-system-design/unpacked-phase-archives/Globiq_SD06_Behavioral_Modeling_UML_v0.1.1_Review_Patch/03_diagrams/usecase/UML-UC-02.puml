@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title UML-UC-02 RJ-02 - Existing trade actor goals (EXPLORATORY)
+actor "Authorized operations user" as Ops
+actor "Reviewer" as Rev
+actor "Competent decision owner" as Owner
+actor "External collaborator (optional)" as Partner
+rectangle "Globiq: RJ-02 conceptual scope" {
+  usecase "Identify existing trade context" as UC1
+  usecase "Review source-scoped evidence" as UC2
+  usecase "Qualify case / follow-up" as UC3
+  usecase "Request authorized action" as UC4
+  usecase "Track attributed response" as UC5
+  usecase "Record administrative disposition" as UC6
+}
+Ops --> UC1
+Rev --> UC2
+Rev --> UC3
+Owner --> UC4
+Ops --> UC5
+Partner --> UC5
+Owner --> UC6
+note right of UC5: External role does not require a platform account
+@enduml

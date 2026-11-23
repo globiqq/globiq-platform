@@ -1,0 +1,33 @@
+@startuml
+title UML-SQ-12 - Buyer need to evidence-labelled candidates (RJ-01) (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Buyer / importer" as U
+participant "Coordination role: Supplier search coordination LM-11" as C
+participant "Domain candidate: Supplier candidate search LM-11" as P
+participant "Independent qualification: Supplier data use & recency rights LM-04" as Q
+participant "External/competent: Competent commercial buyer" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Describe need, quantity, destination and missing inputs
+C -> Q: Check permission to access supplier record sources for this purpose
+Q -> C: Return allowed source scope and freshness bounds
+alt YES: Applicable supplier-source access and use qualified?
+  C -> P: Normalize need and query authorized candidate subset
+  P -> C: Return source-labelled candidates, unknown price/capacity flags
+  C -> U: Display comparable claims only; no blanket verification
+else NO / UNKNOWN / DENIED
+  C -> U: No eligible candidates can be claimed; offer manual path
+end
+opt SEPARATE authorization, rights and contextual necessity
+  U -> X: Commercial selection remains a HUMAN decision
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

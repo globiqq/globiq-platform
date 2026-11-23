@@ -1,0 +1,15 @@
+@startuml
+title UML-AC-11 - Competing positions reconciliation (EXPLORATORY)
+skinparam shadowing false
+start
+:Record each party position with source and timestamp;
+:Compare scope/lot and independent physical evidence;
+:Identify missing evidence and competent adjudicator;
+if (Qualified agreed resolution or authoritative decision present?) then (Yes)
+  :Record resolved-in-scope claim with evidence;
+else (No / unknown)
+  :Keep disputed / partial / pending as independent outcomes;
+endif
+:Retain superseded positions and open obligations;
+stop
+@enduml

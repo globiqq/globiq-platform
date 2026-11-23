@@ -1,0 +1,33 @@
+@startuml
+title UML-SQ-15 - Inspection report attribution and scope (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Document reviewer" as U
+participant "Coordination role: Physical evidence coordination LM-03" as C
+participant "Domain candidate: Inspection evidence registry LM-03" as P
+participant "Independent qualification: Inspection-report use and disclosure LM-04" as Q
+participant "External/competent: Claimed inspection issuer (external)" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Offer inspection report, lot and inspection-time claims
+C -> Q: Qualify report use, storage and disclosure for exact purpose
+Q -> C: Return eligible / deny / unknown
+alt YES: Rights to process inspection report qualified?
+  C -> P: Check identifiers, lot boundary, timing, claimed issuer
+  P -> C: Return bounded applicability and authenticity UNKNOWN
+  C -> U: Show scoped report evidence; not physical quality guarantee
+else NO / UNKNOWN / DENIED
+  C -> U: Hold report processing; request evidence of lawful use
+end
+opt SEPARATE authorization, rights and contextual necessity
+  C -> X: Seek issuer confirmation only where legally and technically available
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

@@ -1,0 +1,11 @@
+flowchart TB
+    A[Proposed action with evidence] --> B{Action authority valid now?}
+    B -->|No or unknown| X[Hold effect; preserve audit]
+    B -->|Yes| C{Disclosure permission valid for recipient, data and purpose?}
+    C -->|No or unknown| Y[Do not disclose; request rights clarification]
+    C -->|Yes| D[Eligible for next review only]
+    D --> E{Separate business approval / effect gate?}
+    E -->|No| X
+    E -->|Qualified| F[Candidate controlled effect]
+
+%% Diagram ID: SYS-FL-02 (EXPLORATORY)

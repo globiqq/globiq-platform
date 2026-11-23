@@ -1,0 +1,33 @@
+@startuml
+title UML-SQ-01 - Register existing trade context (RJ-02) (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Authorized operator" as U
+participant "Coordination role: Context intake LM-02" as C
+participant "Domain candidate: Trade context LM-02" as P
+participant "Independent qualification: Representation and evidence rights LM-01/04" as Q
+participant "External/competent: Competent source custodian" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Provide references to existing trade agreement
+C -> Q: Qualify representation, purpose and rights for referenced context
+Q -> C: Return time-scoped allow / deny / unknown
+alt YES: Registration and reference rights CURRENTLY qualified?
+  C -> P: Resolve authorized trade/lot reference and revision
+  P -> C: Return bounded known facts, source attribution and missing fields
+  C -> U: Display registered context; no commercial approval inferred
+else NO / UNKNOWN / DENIED
+  C -> U: Hold restricted lookup; request competence or rights proof
+end
+opt SEPARATE authorization, rights and contextual necessity
+  C -> X: Seek source clarification ONLY if separate disclosure is permitted
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

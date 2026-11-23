@@ -1,0 +1,19 @@
+@startuml
+title UML-AC-07 - Evidence sufficiency and authenticity unknown (EXPLORATORY)
+skinparam shadowing false
+start
+:Receive metadata claim identifying uploader, issuer and scope;
+if (Evidence inspection for intended purpose authorized?) then (Yes)
+  :Inspect permitted provenance and integrity signals;
+  :Assess relevance to lot, timing and business claim;
+  if (Independent competent authenticity/sufficiency proof?) then (Yes)
+    :Record scoped supported evidence only;
+  else (No / unknown)
+    :Retain unsupported or inconclusive claim; seek competent verification;
+  endif
+else (No / unknown)
+  :Hold access and avoid reproducing restricted content;
+endif
+:Never equate uploaded file with authentic issued document;
+stop
+@enduml

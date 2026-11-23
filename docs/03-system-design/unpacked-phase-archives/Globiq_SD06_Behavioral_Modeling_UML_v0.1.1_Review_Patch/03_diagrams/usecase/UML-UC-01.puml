@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title UML-UC-01 RJ-01 - Candidate actor goals (EXPLORATORY)
+actor "Buyer / importer" as Buyer
+actor "Supplier / exporter (optional)" as Supplier
+actor "Competent commercial approver" as Approver
+rectangle "Globiq: RJ-01 research boundary (no selected MVP)" {
+  usecase "Specify trade need" as UC1
+  usecase "Explore source-labelled candidates" as UC2
+  usecase "Request offer / RFQ" as UC3
+  usecase "Compare terms with missing inputs" as UC4
+  usecase "Prepare optional trade-context handoff" as UC5
+}
+Buyer --> UC1
+Buyer --> UC2
+Buyer --> UC3
+Buyer --> UC4
+Supplier --> UC3
+Approver --> UC5
+Buyer --> UC5
+note right of UC5: Optional RJ-02 entry requires separate authority
+@enduml

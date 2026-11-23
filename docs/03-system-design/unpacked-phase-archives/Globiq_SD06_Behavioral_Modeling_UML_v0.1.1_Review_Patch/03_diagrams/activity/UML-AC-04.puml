@@ -1,0 +1,16 @@
+@startuml
+title UML-AC-04 - SP-C+ optional collaborator eligibility (EXPLORATORY)
+skinparam shadowing false
+start
+:Document invited partner role and exact purpose;
+:Separate sharing consent from action authority;
+:Offer optional qualified channel;
+if (Partner accepts within scoped permission?) then (Yes)
+  :Use collaboration channel and log its limits;
+  :Maintain independent business authority;
+else (No / unknown)
+  :Continue standalone workflow with manual/external confirmation;
+endif
+:Measure onboarding effort and alternate-channel delays;
+stop
+@enduml

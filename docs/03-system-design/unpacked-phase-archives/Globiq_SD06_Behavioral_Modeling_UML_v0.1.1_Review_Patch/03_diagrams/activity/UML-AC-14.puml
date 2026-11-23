@@ -1,0 +1,16 @@
+@startuml
+title UML-AC-14 - Independent test and oracle eligibility (EXPLORATORY)
+skinparam shadowing false
+start
+:State narrowly testable research claim and failure costs;
+:Qualify data rights, reuse, retention and provider processing;
+:Separate Ground Truth creation from model outputs;
+if (Competent independent oracle and dataset approved for study?) then (Yes)
+  :Execute controlled AI vs deterministic comparison;
+  :Record errors, uncertainty, cost and human burden;
+else (No / unknown)
+  :Block study, document eligibility gaps without model claims;
+endif
+:Revisit experiment design after human/rights validation;
+stop
+@enduml

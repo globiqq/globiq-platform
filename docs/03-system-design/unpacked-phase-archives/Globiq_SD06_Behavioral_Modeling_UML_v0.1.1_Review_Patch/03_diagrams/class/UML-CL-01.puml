@@ -1,0 +1,29 @@
+@startuml
+title UML-CL-01 Conceptual business vocabulary (EXPLORATORY - NO DB SCHEMA)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+class Party <<concept>>
+class RepresentationClaim <<concept>>
+class TradeContext <<concept>>
+class Obligation <<concept>>
+class Evidence <<concept>>
+class Provenance <<concept>>
+class ReviewObservation <<concept>>
+class CaseCandidate <<concept>>
+class RightsQualification <<concept>>
+class ActionDecision <<concept>>
+class ExternalClaim <<concept>>
+Party -- RepresentationClaim : asserts role
+TradeContext -- Obligation : provides context for
+Evidence -- Provenance : attributed to
+TradeContext -- Evidence : may reference
+Evidence -- ReviewObservation : input within scope
+ReviewObservation -- CaseCandidate : may warrant review
+Evidence -- RightsQualification : evaluated per use
+Party -- ActionDecision : qualified authority needed
+CaseCandidate -- ExternalClaim : may collect
+note bottom
+No persistence entities, fields, FKs,
+cardinalities, endpoints or service boundaries selected.
+end note
+@enduml

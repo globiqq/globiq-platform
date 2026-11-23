@@ -1,0 +1,33 @@
+@startuml
+title UML-SQ-11 - AI versus deterministic baseline evaluation (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Research evaluator" as U
+participant "Coordination role: Experiment coordinator LM-12" as C
+participant "Domain candidate: Deterministic and AI candidates LM-12" as P
+participant "Independent qualification: Test data, AI provider and evaluation rights LM-04" as Q
+participant "External/competent: Independent domain oracle" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Propose controlled evaluation with declared claims
+C -> Q: Verify dataset, retention, model transfer and oracle rights
+Q -> C: Return eligible scope or deny / unknown
+alt YES: Test rights AND independent ground truth available?
+  C -> P: Run deterministic baseline on exact bounded test set
+  C -> P: Run OPTIONAL AI candidate on same lawful test set
+  P -> C: Return separate versioned outputs and uncertainty
+  C -> X: Compare against independently prepared reference judgments
+  X -> C: Report errors, omissions and effort with limitations
+  C -> U: Present comparative evidence; no production approval
+else NO / UNKNOWN / DENIED
+  C -> U: Stop evaluation; no unsupported performance claim
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

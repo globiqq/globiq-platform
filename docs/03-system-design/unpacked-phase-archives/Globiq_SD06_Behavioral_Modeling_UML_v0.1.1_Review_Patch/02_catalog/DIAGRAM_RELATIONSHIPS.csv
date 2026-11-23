@@ -1,0 +1,19 @@
+﻿Diagram_ID,Related_Diagram_ID,Why_distinct
+UML-SQ-01,SYS-FL-04,"Sequence models RJ-02 existing entry; journey map shows independence, not duplicate activity"
+UML-SQ-02,UML-AC-07,Version exchange vs authenticity/sufficiency decision
+UML-SQ-03,SYS-FL-05,Read request interaction vs overall provenance rights pipeline
+UML-SQ-04,SYS-FL-06,One extraction request vs separate model evaluation framework
+UML-SQ-05,UML-AC-08,Case handoff messages vs materiality policy qualification
+UML-SQ-06,UML-AC-09,Delegation confirmation vs independent action/disclosure eligibility
+UML-SQ-07,UML-AC-10,Transport evidence vs reminder/escalation policy process
+UML-SQ-08,UML-ST-02,External response exchange vs external observation status vocabulary
+UML-SQ-09,UML-ST-03,Correction interactions vs independent outcome dimensions
+UML-SQ-10,SYS-FL-07,Administrative closure messages vs cross-axis truth visualization
+UML-SQ-11,UML-AC-14,Evaluation interaction vs eligibility and oracle process (distinct questions)
+UML-SQ-12,UML-AC-13,Sourcing candidate exchange vs offer cost classification
+UML-SQ-13,UML-UC-01,RFQ interaction vs actor goals
+UML-SQ-14,SYS-FL-02,Revocation at effect time vs abstract dual permissions
+UML-SQ-15,UML-AC-12,Inspection report attribution vs contextual need-for-inspection decision
+UML-UC-02,UML-CL-01,RJ-02 actor goals vs conceptual domain vocabulary
+SYS-FL-08,UML-AC-15,Architecture gate overview vs detailed change-impact activity
+SYS-FL-03,UML-AC-01,Alternatives overview vs SP-A test process

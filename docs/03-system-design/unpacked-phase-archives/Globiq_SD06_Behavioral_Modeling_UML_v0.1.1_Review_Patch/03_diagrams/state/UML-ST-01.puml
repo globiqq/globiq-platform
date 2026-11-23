@@ -1,0 +1,18 @@
+@startuml
+title UML-ST-01 Review observation hypotheses (EXPLORATORY)
+skinparam shadowing false
+[*] --> Draft
+Draft --> Assessing : source and scope qualified
+Draft --> Inconclusive : rights / source unknown
+Assessing --> Finding : bounded discrepancy observed
+Assessing --> NoConflictDetected : checks in specified scope
+Assessing --> Inconclusive : cannot assess claim
+Finding --> Reassessment : material revision arrives
+NoConflictDetected --> Reassessment : new relevant source
+Inconclusive --> Reassessment : new qualified evidence
+Reassessment --> Assessing : re-check with history kept
+note bottom of NoConflictDetected
+No detected conflict is not authenticity,
+compliance or physical-goods certification.
+end note
+@enduml

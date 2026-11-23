@@ -1,0 +1,10 @@
+flowchart TD
+    S[Claimed document reference or version] --> P[Untrusted metadata: issuer, uploader, origin]
+    P --> R{Current read and derive rights for this purpose?}
+    R -->|Denied / revoked / unknown| H[Hold processing; explain limitation]
+    R -->|Yes, scoped| D[Minimal authorized derivation]
+    D --> L[Link source IDs, versions, field spans and data origins]
+    L --> O{Independent recipient, purpose and derivative disclosure rights?}
+    O -->|Denied / unknown| H
+    O -->|Scoped yes| X[Disclose only permitted derived fields]
+%% Diagram ID: SYS-FL-05 (EXPLORATORY)

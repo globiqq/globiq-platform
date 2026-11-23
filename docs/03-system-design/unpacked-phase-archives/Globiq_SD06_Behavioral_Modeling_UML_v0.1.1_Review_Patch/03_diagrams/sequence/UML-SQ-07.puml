@@ -1,0 +1,33 @@
+@startuml
+title UML-SQ-07 - Notification send and transport evidence (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Case operator" as U
+participant "Coordination role: Exchange coordination LM-09" as C
+participant "Domain candidate: Candidate notification transport" as P
+participant "Independent qualification: Current action and disclosure qualification LM-04/07" as Q
+participant "External/competent: External recipient" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Request notification to named recipient for stated purpose
+C -> Q: Qualify CURRENT action and recipient-specific disclosure
+Q -> C: Return allow / deny / unknown
+alt YES: Action AND disclosure permitted at dispatch time?
+  C -> P: Attempt authorized send with correlation and idempotency reference
+  P -> C: Return provider ack / rejection / EFFECT_UNKNOWN
+  C -> U: Display source-attributed transport result ONLY
+else NO / UNKNOWN / DENIED
+  C -> U: Hold; no message or restricted content dispatched
+end
+opt SEPARATE authorization, rights and contextual necessity
+  X -> C: Optional separately attributable response; independent state
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml
