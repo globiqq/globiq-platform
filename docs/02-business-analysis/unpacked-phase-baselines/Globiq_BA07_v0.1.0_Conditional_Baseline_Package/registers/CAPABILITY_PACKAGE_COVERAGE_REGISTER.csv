@@ -1,0 +1,37 @@
+﻿Capability_ID,Source_Label,Package_ID,Candidate_Outcome_Approach,Validation,Status
+BC-01,Trade context,SP-A,Human procedure and existing channels,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-01,Trade context,SP-B,Limited tool where need/value proven,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-01,Trade context,SP-C,"Candidate coordination, not mandatory software function",V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-01,Trade context,SP-D,Actual incumbent capability to be assessed,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-02,Evidence and provenance,SP-A,Human procedure and existing channels,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-02,Evidence and provenance,SP-B,Limited tool where need/value proven,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-02,Evidence and provenance,SP-C,"Candidate coordination, not mandatory software function",V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-02,Evidence and provenance,SP-D,Actual incumbent capability to be assessed,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-03,Exception qualification,SP-A,Human procedure and existing channels,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-03,Exception qualification,SP-B,Limited tool where need/value proven,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-03,Exception qualification,SP-C,"Candidate coordination, not mandatory software function",V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-03,Exception qualification,SP-D,Actual incumbent capability to be assessed,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-04,Ownership/authority,SP-A,Human procedure and existing channels,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-04,Ownership/authority,SP-B,Limited tool where need/value proven,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-04,Ownership/authority,SP-C,"Candidate coordination, not mandatory software function",V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-04,Ownership/authority,SP-D,Actual incumbent capability to be assessed,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-05,Resolution coordination,SP-A,Human procedure and existing channels,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-05,Resolution coordination,SP-B,Limited tool where need/value proven,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-05,Resolution coordination,SP-C,"Candidate coordination, not mandatory software function",V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-05,Resolution coordination,SP-D,Actual incumbent capability to be assessed,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-06,Outcome traceability,SP-A,Human procedure and existing channels,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-06,Outcome traceability,SP-B,Limited tool where need/value proven,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-06,Outcome traceability,SP-C,"Candidate coordination, not mandatory software function",V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-06,Outcome traceability,SP-D,Actual incumbent capability to be assessed,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-07,Low-friction intake,SP-A,Human procedure and existing channels,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-07,Low-friction intake,SP-B,Limited tool where need/value proven,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-07,Low-friction intake,SP-C,"Candidate coordination, not mandatory software function",V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-07,Low-friction intake,SP-D,Actual incumbent capability to be assessed,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-08,Controlled collaboration (conditional),SP-A,Existing authorized communication,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-08,Controlled collaboration (conditional),SP-B,Not required by default,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-08,Controlled collaboration (conditional),SP-C,Optional C+ variant to test incremental value,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-08,Controlled collaboration (conditional),SP-D,Subject to vendor/client permissions,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-09,Measurement (validation enabler),SP-A,Evidence measurement may use samples; no dashboard obligation,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-09,Measurement (validation enabler),SP-B,Evidence measurement may use samples; no dashboard obligation,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-09,Measurement (validation enabler),SP-C,Evidence measurement may use samples; no dashboard obligation,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED
+BC-09,Measurement (validation enabler),SP-D,Evidence measurement may use samples; no dashboard obligation,V-01;V-05;V-06;TB-01…04,ALTERNATIVE-CONDITIONED — NOT VALIDATED

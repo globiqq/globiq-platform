@@ -1,0 +1,6 @@
+﻿ID,Gate,Required_Evidence,Current_Status,Restriction
+G06-01,Decision-to-Information Coverage,"IR-001…052; expert review of named purpose, source, unknown",DESK MAPPING AVAILABLE — SME REVIEW OPEN,Not production pass
+G06-02,Source & Rights Qualification,"Actual client source/availability, processing rights and scoped purpose",OPEN — NO VERIFIED CLIENT RIGHTS OR SOURCE,Blocks affected real-data processing
+G06-03,Data Quality & Ground Truth,"Representative rights-qualified cases, owner-approved oracles, disagreement record",NOT PASSED — NO EVALUATION DATASET OR ORACLES,Blocks predictive claims
+G06-04,AI vs Non-AI Feasibility,"Matched comparative tests, safety and actual active labor/value",NOT TESTED — NO AI OR BASELINE EXPERIMENTS,Blocks AI selection/ROI claims
+G06-05,Consequential AI Use Readiness,"Competent authority, policy, enforcement validation, rights and reviewed release",NOT AUTHORIZED,Blocks consequential autonomous use

@@ -1,0 +1,4 @@
+﻿ID,Mode,Condition,Status
+AD-01,Independent organization use,No mandatory external account; normal channels remain,CANDIDATE ANALYTICAL MODE — NOT ROLLOUT
+AD-02,Authorized collaboration,Optional rights-qualified counterparty value evaluated beyond AD-01,CANDIDATE ANALYTICAL MODE — NOT ROLLOUT
+AD-03,Authorized integration,Only when source/system rights and cost prove it viable,CANDIDATE ANALYTICAL MODE — NOT ROLLOUT

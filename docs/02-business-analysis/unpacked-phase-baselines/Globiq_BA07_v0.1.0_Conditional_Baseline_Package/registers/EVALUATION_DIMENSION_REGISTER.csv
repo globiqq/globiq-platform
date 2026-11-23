@@ -1,0 +1,9 @@
+﻿ID,Name,Scope,Evidence_Link,Current_Limit
+EF-01,Business Problem Coverage,Address root cause vs symptom,V-01 actual cases,No quantified coverage
+EF-02,Decision Correctness & Safety,Preserve evidence/authority/rights and accurate outcomes,TB-01; BA-04/05 negative cases,Non-compensatory control
+EF-03,Net Human Effort,Active total human time inclusive of correction and intake,K-01;K-05;K-07;K-08,No measured baseline
+EF-04,Authorized Action & Resolution,Correct initiation and evidenced business disposition,K-02;K-03;K-06,Not inferred from AI recommendation or admin close
+EF-05,Adoption & Operational Fit,"Real workflow, training, standalone use and partner burden",V-05;V-06;K-08,Partner signup not mandated
+EF-06,Data Rights & Feasibility,"Qualified sources, processing rights, compatible policies",BA-02;G06-02;G-03,No client source verified
+EF-07,Customer Net Value & Commerciality,"K-09, buyer/WTP and provider cost-to-serve where applicable",V-07;V-08;K-09;K-10,No price/ROI/PMF evidence
+EF-08,"Complexity, Dependencies & Reversibility",Integration/support/change/risk and comparator incremental cost,TD-01…10;V-08,No architecture selected

@@ -1,0 +1,876 @@
+﻿Link_ID,From_ID,To_ID,Relationship,Status,Evidence_Or_Reference
+BA06-TR-0001,IR-001,DC-01,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0002,IR-002,DC-01,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0003,IR-003,DC-01,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0004,IR-004,DC-01,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0005,IR-005,DC-01,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0006,IR-006,DC-01,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0007,IR-007,DC-01,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0008,IR-008,DC-01,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0009,IR-009,DC-02,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0010,IR-010,DC-02,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0011,IR-011,DC-02,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0012,IR-012,DC-02,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0013,IR-013,DC-02,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0014,IR-014,DC-02,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0015,IR-015,DC-02,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0016,IR-016,DC-02,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0017,IR-017,DC-03,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0018,IR-018,DC-03,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0019,IR-019,DC-03,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0020,IR-020,DC-03,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0021,IR-021,DC-03,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0022,IR-022,DC-03,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0023,IR-023,DC-04,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0024,IR-024,DC-04,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0025,IR-025,DC-04,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0026,IR-026,DC-04,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0027,IR-027,DC-04,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0028,IR-028,DC-04,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0029,IR-029,DC-05,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0030,IR-030,DC-05,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0031,IR-031,DC-05,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0032,IR-032,DC-05,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0033,IR-033,DC-05,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0034,IR-034,DC-05,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0035,IR-035,DC-06,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0036,IR-036,DC-06,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0037,IR-037,DC-06,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0038,IR-038,DC-06,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0039,IR-039,DC-06,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0040,IR-040,DC-06,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0041,IR-041,DC-07,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0042,IR-042,DC-07,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0043,IR-043,DC-07,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0044,IR-044,DC-07,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0045,IR-045,DC-07,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0046,IR-046,DC-07,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0047,IR-047,DC-08,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0048,IR-048,DC-08,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0049,IR-049,DC-08,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0050,IR-050,DC-08,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0051,IR-051,DC-08,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0052,IR-052,DC-08,information needed by decision,ANALYTICAL TRACE — NOT VALIDATED,S-BA04-DEC
+BA06-TR-0053,IR-001,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0054,IR-001,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0055,IR-001,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0056,IR-001,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0057,IR-001,STQ-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0058,IR-001,STQ-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0059,IR-001,STQ-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0060,IR-001,FR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0061,IR-001,FR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0062,IR-001,FR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0063,IR-001,QR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0064,IR-001,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0065,IR-001,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0066,IR-001,QR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0067,IR-002,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0068,IR-002,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0069,IR-002,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0070,IR-002,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0071,IR-002,STQ-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0072,IR-002,STQ-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0073,IR-002,STQ-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0074,IR-002,FR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0075,IR-002,FR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0076,IR-002,FR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0077,IR-002,QR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0078,IR-002,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0079,IR-002,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0080,IR-002,QR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0081,IR-003,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0082,IR-003,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0083,IR-003,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0084,IR-003,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0085,IR-003,STQ-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0086,IR-003,STQ-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0087,IR-003,STQ-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0088,IR-003,FR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0089,IR-003,FR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0090,IR-003,FR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0091,IR-003,QR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0092,IR-003,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0093,IR-003,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0094,IR-003,QR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0095,IR-004,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0096,IR-004,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0097,IR-004,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0098,IR-004,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0099,IR-004,STQ-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0100,IR-004,STQ-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0101,IR-004,STQ-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0102,IR-004,FR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0103,IR-004,FR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0104,IR-004,FR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0105,IR-004,QR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0106,IR-004,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0107,IR-004,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0108,IR-004,QR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0109,IR-005,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0110,IR-005,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0111,IR-005,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0112,IR-005,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0113,IR-005,STQ-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0114,IR-005,STQ-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0115,IR-005,STQ-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0116,IR-005,FR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0117,IR-005,FR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0118,IR-005,FR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0119,IR-005,QR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0120,IR-005,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0121,IR-005,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0122,IR-005,QR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0123,IR-006,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0124,IR-006,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0125,IR-006,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0126,IR-006,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0127,IR-006,STQ-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0128,IR-006,STQ-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0129,IR-006,STQ-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0130,IR-006,FR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0131,IR-006,FR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0132,IR-006,FR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0133,IR-006,QR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0134,IR-006,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0135,IR-006,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0136,IR-006,QR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0137,IR-007,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0138,IR-007,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0139,IR-007,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0140,IR-007,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0141,IR-007,STQ-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0142,IR-007,STQ-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0143,IR-007,STQ-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0144,IR-007,FR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0145,IR-007,FR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0146,IR-007,FR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0147,IR-007,QR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0148,IR-007,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0149,IR-007,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0150,IR-007,QR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0151,IR-008,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0152,IR-008,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0153,IR-008,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0154,IR-008,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0155,IR-008,STQ-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0156,IR-008,STQ-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0157,IR-008,STQ-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0158,IR-008,FR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0159,IR-008,FR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0160,IR-008,FR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0161,IR-008,QR-001,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0162,IR-008,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0163,IR-008,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0164,IR-008,QR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0165,IR-009,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0166,IR-009,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0167,IR-009,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0168,IR-009,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0169,IR-009,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0170,IR-009,STQ-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0171,IR-009,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0172,IR-009,FR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0173,IR-009,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0174,IR-009,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0175,IR-009,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0176,IR-010,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0177,IR-010,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0178,IR-010,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0179,IR-010,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0180,IR-010,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0181,IR-010,STQ-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0182,IR-010,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0183,IR-010,FR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0184,IR-010,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0185,IR-010,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0186,IR-010,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0187,IR-011,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0188,IR-011,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0189,IR-011,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0190,IR-011,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0191,IR-011,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0192,IR-011,STQ-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0193,IR-011,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0194,IR-011,FR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0195,IR-011,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0196,IR-011,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0197,IR-011,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0198,IR-012,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0199,IR-012,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0200,IR-012,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0201,IR-012,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0202,IR-012,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0203,IR-012,STQ-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0204,IR-012,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0205,IR-012,FR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0206,IR-012,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0207,IR-012,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0208,IR-012,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0209,IR-013,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0210,IR-013,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0211,IR-013,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0212,IR-013,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0213,IR-013,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0214,IR-013,STQ-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0215,IR-013,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0216,IR-013,FR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0217,IR-013,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0218,IR-013,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0219,IR-013,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0220,IR-014,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0221,IR-014,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0222,IR-014,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0223,IR-014,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0224,IR-014,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0225,IR-014,STQ-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0226,IR-014,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0227,IR-014,FR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0228,IR-014,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0229,IR-014,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0230,IR-014,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0231,IR-015,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0232,IR-015,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0233,IR-015,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0234,IR-015,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0235,IR-015,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0236,IR-015,STQ-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0237,IR-015,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0238,IR-015,FR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0239,IR-015,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0240,IR-015,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0241,IR-015,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0242,IR-016,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0243,IR-016,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0244,IR-016,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0245,IR-016,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0246,IR-016,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0247,IR-016,STQ-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0248,IR-016,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0249,IR-016,FR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0250,IR-016,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0251,IR-016,QR-002,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0252,IR-016,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0253,IR-017,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0254,IR-017,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0255,IR-017,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0256,IR-017,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0257,IR-017,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0258,IR-017,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0259,IR-017,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0260,IR-017,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0261,IR-017,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0262,IR-017,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0263,IR-017,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0264,IR-017,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0265,IR-018,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0266,IR-018,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0267,IR-018,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0268,IR-018,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0269,IR-018,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0270,IR-018,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0271,IR-018,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0272,IR-018,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0273,IR-018,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0274,IR-018,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0275,IR-018,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0276,IR-018,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0277,IR-019,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0278,IR-019,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0279,IR-019,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0280,IR-019,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0281,IR-019,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0282,IR-019,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0283,IR-019,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0284,IR-019,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0285,IR-019,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0286,IR-019,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0287,IR-019,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0288,IR-019,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0289,IR-020,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0290,IR-020,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0291,IR-020,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0292,IR-020,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0293,IR-020,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0294,IR-020,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0295,IR-020,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0296,IR-020,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0297,IR-020,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0298,IR-020,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0299,IR-020,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0300,IR-020,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0301,IR-021,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0302,IR-021,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0303,IR-021,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0304,IR-021,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0305,IR-021,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0306,IR-021,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0307,IR-021,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0308,IR-021,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0309,IR-021,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0310,IR-021,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0311,IR-021,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0312,IR-021,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0313,IR-022,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0314,IR-022,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0315,IR-022,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0316,IR-022,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0317,IR-022,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0318,IR-022,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0319,IR-022,STQ-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0320,IR-022,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0321,IR-022,FR-005,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0322,IR-022,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0323,IR-022,QR-003,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0324,IR-022,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0325,IR-023,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0326,IR-023,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0327,IR-023,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0328,IR-023,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0329,IR-023,STQ-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0330,IR-023,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0331,IR-023,STQ-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0332,IR-023,FR-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0333,IR-023,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0334,IR-023,FR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0335,IR-023,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0336,IR-024,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0337,IR-024,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0338,IR-024,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0339,IR-024,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0340,IR-024,STQ-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0341,IR-024,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0342,IR-024,STQ-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0343,IR-024,FR-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0344,IR-024,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0345,IR-024,FR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0346,IR-024,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0347,IR-025,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0348,IR-025,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0349,IR-025,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0350,IR-025,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0351,IR-025,STQ-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0352,IR-025,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0353,IR-025,STQ-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0354,IR-025,FR-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0355,IR-025,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0356,IR-025,FR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0357,IR-025,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0358,IR-026,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0359,IR-026,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0360,IR-026,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0361,IR-026,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0362,IR-026,STQ-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0363,IR-026,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0364,IR-026,STQ-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0365,IR-026,FR-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0366,IR-026,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0367,IR-026,FR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0368,IR-026,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0369,IR-027,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0370,IR-027,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0371,IR-027,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0372,IR-027,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0373,IR-027,STQ-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0374,IR-027,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0375,IR-027,STQ-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0376,IR-027,FR-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0377,IR-027,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0378,IR-027,FR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0379,IR-027,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0380,IR-028,DS-02,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0381,IR-028,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0382,IR-028,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0383,IR-028,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0384,IR-028,STQ-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0385,IR-028,STQ-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0386,IR-028,STQ-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0387,IR-028,FR-006,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0388,IR-028,FR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0389,IR-028,FR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0390,IR-028,QR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0391,IR-029,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0392,IR-029,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0393,IR-029,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0394,IR-029,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0395,IR-029,STQ-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0396,IR-029,STQ-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0397,IR-029,STQ-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0398,IR-029,FR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0399,IR-029,FR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0400,IR-029,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0401,IR-029,QR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0402,IR-029,QR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0403,IR-030,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0404,IR-030,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0405,IR-030,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0406,IR-030,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0407,IR-030,STQ-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0408,IR-030,STQ-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0409,IR-030,STQ-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0410,IR-030,FR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0411,IR-030,FR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0412,IR-030,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0413,IR-030,QR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0414,IR-030,QR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0415,IR-031,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0416,IR-031,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0417,IR-031,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0418,IR-031,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0419,IR-031,STQ-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0420,IR-031,STQ-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0421,IR-031,STQ-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0422,IR-031,FR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0423,IR-031,FR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0424,IR-031,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0425,IR-031,QR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0426,IR-031,QR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0427,IR-032,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0428,IR-032,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0429,IR-032,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0430,IR-032,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0431,IR-032,STQ-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0432,IR-032,STQ-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0433,IR-032,STQ-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0434,IR-032,FR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0435,IR-032,FR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0436,IR-032,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0437,IR-032,QR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0438,IR-032,QR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0439,IR-033,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0440,IR-033,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0441,IR-033,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0442,IR-033,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0443,IR-033,STQ-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0444,IR-033,STQ-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0445,IR-033,STQ-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0446,IR-033,FR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0447,IR-033,FR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0448,IR-033,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0449,IR-033,QR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0450,IR-033,QR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0451,IR-034,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0452,IR-034,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0453,IR-034,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0454,IR-034,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0455,IR-034,STQ-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0456,IR-034,STQ-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0457,IR-034,STQ-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0458,IR-034,FR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0459,IR-034,FR-012,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0460,IR-034,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0461,IR-034,QR-009,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0462,IR-034,QR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0463,IR-035,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0464,IR-035,DS-07,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0465,IR-035,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0466,IR-035,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0467,IR-035,STQ-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0468,IR-035,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0469,IR-035,QR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0470,IR-035,QR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0471,IR-035,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0472,IR-036,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0473,IR-036,DS-07,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0474,IR-036,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0475,IR-036,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0476,IR-036,STQ-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0477,IR-036,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0478,IR-036,QR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0479,IR-036,QR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0480,IR-036,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0481,IR-037,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0482,IR-037,DS-07,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0483,IR-037,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0484,IR-037,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0485,IR-037,STQ-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0486,IR-037,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0487,IR-037,QR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0488,IR-037,QR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0489,IR-037,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0490,IR-038,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0491,IR-038,DS-07,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0492,IR-038,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0493,IR-038,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0494,IR-038,STQ-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0495,IR-038,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0496,IR-038,QR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0497,IR-038,QR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0498,IR-038,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0499,IR-039,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0500,IR-039,DS-07,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0501,IR-039,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0502,IR-039,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0503,IR-039,STQ-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0504,IR-039,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0505,IR-039,QR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0506,IR-039,QR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0507,IR-039,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0508,IR-040,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0509,IR-040,DS-07,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0510,IR-040,DS-08,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0511,IR-040,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0512,IR-040,STQ-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0513,IR-040,FR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0514,IR-040,QR-004,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0515,IR-040,QR-010,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0516,IR-040,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0517,IR-041,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0518,IR-041,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0519,IR-041,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0520,IR-041,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0521,IR-041,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0522,IR-041,DS-10,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0523,IR-041,STQ-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0524,IR-041,STQ-016,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0525,IR-041,STQ-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0526,IR-041,STQ-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0527,IR-041,STQ-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0528,IR-041,FR-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0529,IR-041,FR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0530,IR-041,FR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0531,IR-041,FR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0532,IR-041,QR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0533,IR-041,QR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0534,IR-041,QR-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0535,IR-041,QR-018,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0536,IR-042,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0537,IR-042,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0538,IR-042,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0539,IR-042,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0540,IR-042,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0541,IR-042,DS-10,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0542,IR-042,STQ-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0543,IR-042,STQ-016,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0544,IR-042,STQ-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0545,IR-042,STQ-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0546,IR-042,STQ-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0547,IR-042,FR-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0548,IR-042,FR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0549,IR-042,FR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0550,IR-042,FR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0551,IR-042,QR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0552,IR-042,QR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0553,IR-042,QR-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0554,IR-042,QR-018,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0555,IR-043,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0556,IR-043,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0557,IR-043,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0558,IR-043,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0559,IR-043,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0560,IR-043,DS-10,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0561,IR-043,STQ-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0562,IR-043,STQ-016,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0563,IR-043,STQ-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0564,IR-043,STQ-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0565,IR-043,STQ-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0566,IR-043,FR-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0567,IR-043,FR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0568,IR-043,FR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0569,IR-043,FR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0570,IR-043,QR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0571,IR-043,QR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0572,IR-043,QR-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0573,IR-043,QR-018,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0574,IR-044,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0575,IR-044,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0576,IR-044,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0577,IR-044,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0578,IR-044,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0579,IR-044,DS-10,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0580,IR-044,STQ-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0581,IR-044,STQ-016,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0582,IR-044,STQ-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0583,IR-044,STQ-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0584,IR-044,STQ-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0585,IR-044,FR-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0586,IR-044,FR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0587,IR-044,FR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0588,IR-044,FR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0589,IR-044,QR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0590,IR-044,QR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0591,IR-044,QR-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0592,IR-044,QR-018,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0593,IR-045,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0594,IR-045,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0595,IR-045,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0596,IR-045,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0597,IR-045,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0598,IR-045,DS-10,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0599,IR-045,STQ-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0600,IR-045,STQ-016,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0601,IR-045,STQ-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0602,IR-045,STQ-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0603,IR-045,STQ-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0604,IR-045,FR-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0605,IR-045,FR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0606,IR-045,FR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0607,IR-045,FR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0608,IR-045,QR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0609,IR-045,QR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0610,IR-045,QR-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0611,IR-045,QR-018,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0612,IR-046,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0613,IR-046,DS-03,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0614,IR-046,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0615,IR-046,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0616,IR-046,DS-09,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0617,IR-046,DS-10,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0618,IR-046,STQ-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0619,IR-046,STQ-016,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0620,IR-046,STQ-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0621,IR-046,STQ-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0622,IR-046,STQ-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0623,IR-046,FR-014,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0624,IR-046,FR-015,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0625,IR-046,FR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0626,IR-046,FR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0627,IR-046,QR-011,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0628,IR-046,QR-013,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0629,IR-046,QR-017,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0630,IR-046,QR-018,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0631,IR-047,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0632,IR-047,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0633,IR-047,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0634,IR-047,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0635,IR-047,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0636,IR-047,STQ-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0637,IR-047,STQ-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0638,IR-047,STQ-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0639,IR-047,STQ-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0640,IR-047,STQ-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0641,IR-047,STQ-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0642,IR-047,STQ-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0643,IR-047,STQ-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0644,IR-047,FR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0645,IR-047,FR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0646,IR-047,FR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0647,IR-047,FR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0648,IR-047,FR-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0649,IR-047,FR-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0650,IR-047,FR-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0651,IR-047,FR-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0652,IR-047,QR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0653,IR-047,QR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0654,IR-047,QR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0655,IR-047,QR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0656,IR-047,QR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0657,IR-047,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0658,IR-048,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0659,IR-048,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0660,IR-048,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0661,IR-048,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0662,IR-048,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0663,IR-048,STQ-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0664,IR-048,STQ-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0665,IR-048,STQ-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0666,IR-048,STQ-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0667,IR-048,STQ-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0668,IR-048,STQ-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0669,IR-048,STQ-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0670,IR-048,STQ-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0671,IR-048,FR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0672,IR-048,FR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0673,IR-048,FR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0674,IR-048,FR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0675,IR-048,FR-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0676,IR-048,FR-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0677,IR-048,FR-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0678,IR-048,FR-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0679,IR-048,QR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0680,IR-048,QR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0681,IR-048,QR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0682,IR-048,QR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0683,IR-048,QR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0684,IR-048,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0685,IR-049,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0686,IR-049,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0687,IR-049,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0688,IR-049,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0689,IR-049,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0690,IR-049,STQ-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0691,IR-049,STQ-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0692,IR-049,STQ-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0693,IR-049,STQ-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0694,IR-049,STQ-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0695,IR-049,STQ-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0696,IR-049,STQ-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0697,IR-049,STQ-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0698,IR-049,FR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0699,IR-049,FR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0700,IR-049,FR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0701,IR-049,FR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0702,IR-049,FR-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0703,IR-049,FR-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0704,IR-049,FR-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0705,IR-049,FR-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0706,IR-049,QR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0707,IR-049,QR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0708,IR-049,QR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0709,IR-049,QR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0710,IR-049,QR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0711,IR-049,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0712,IR-050,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0713,IR-050,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0714,IR-050,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0715,IR-050,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0716,IR-050,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0717,IR-050,STQ-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0718,IR-050,STQ-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0719,IR-050,STQ-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0720,IR-050,STQ-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0721,IR-050,STQ-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0722,IR-050,STQ-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0723,IR-050,STQ-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0724,IR-050,STQ-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0725,IR-050,FR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0726,IR-050,FR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0727,IR-050,FR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0728,IR-050,FR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0729,IR-050,FR-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0730,IR-050,FR-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0731,IR-050,FR-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0732,IR-050,FR-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0733,IR-050,QR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0734,IR-050,QR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0735,IR-050,QR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0736,IR-050,QR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0737,IR-050,QR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0738,IR-050,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0739,IR-051,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0740,IR-051,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0741,IR-051,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0742,IR-051,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0743,IR-051,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0744,IR-051,STQ-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0745,IR-051,STQ-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0746,IR-051,STQ-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0747,IR-051,STQ-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0748,IR-051,STQ-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0749,IR-051,STQ-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0750,IR-051,STQ-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0751,IR-051,STQ-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0752,IR-051,FR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0753,IR-051,FR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0754,IR-051,FR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0755,IR-051,FR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0756,IR-051,FR-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0757,IR-051,FR-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0758,IR-051,FR-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0759,IR-051,FR-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0760,IR-051,QR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0761,IR-051,QR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0762,IR-051,QR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0763,IR-051,QR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0764,IR-051,QR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0765,IR-051,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0766,IR-052,DS-01,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0767,IR-052,DS-04,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0768,IR-052,DS-05,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0769,IR-052,DS-06,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0770,IR-052,DS-11,candidate source class for IR,ANALYTICAL TRACE — NOT VALIDATED,DA-02 hypothetical
+BA06-TR-0771,IR-052,STQ-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0772,IR-052,STQ-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0773,IR-052,STQ-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0774,IR-052,STQ-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0775,IR-052,STQ-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0776,IR-052,STQ-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0777,IR-052,STQ-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0778,IR-052,STQ-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0779,IR-052,FR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0780,IR-052,FR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0781,IR-052,FR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0782,IR-052,FR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0783,IR-052,FR-025,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0784,IR-052,FR-026,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0785,IR-052,FR-027,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0786,IR-052,FR-028,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0787,IR-052,QR-019,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0788,IR-052,QR-020,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0789,IR-052,QR-021,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0790,IR-052,QR-022,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0791,IR-052,QR-023,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0792,IR-052,QR-024,derives information dependency from conditional BA-05 requirement,ANALYTICAL TRACE — NOT VALIDATED,S-BA05-REQ
+BA06-TR-0793,AO-01,DS-03,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0794,AO-01,DS-14,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0795,AO-02,DS-01,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0796,AO-02,DS-02,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0797,AO-02,DS-03,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0798,AO-03,DS-03,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0799,AO-03,DS-04,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0800,AO-03,DS-07,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0801,AO-04,DS-01,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0802,AO-04,DS-02,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0803,AO-04,DS-03,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0804,AO-04,DS-04,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0805,AO-05,DS-05,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0806,AO-05,DS-06,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0807,AO-05,DS-08,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0808,AO-06,DS-07,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0809,AO-06,DS-08,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0810,AO-06,DS-09,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0811,AO-07,DS-04,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0812,AO-07,DS-05,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0813,AO-07,DS-06,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0814,AO-07,DS-09,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0815,AO-07,DS-11,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0816,AO-08,DS-12,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0817,AO-08,DS-13,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0818,AO-09,DS-05,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0819,AO-09,DS-06,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0820,AO-09,DS-08,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0821,AO-09,DS-09,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0822,AO-10,DS-08,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0823,AO-10,DS-14,AI opportunity candidate data dependency,ANALYTICAL TRACE — NOT VALIDATED,DA-05 candidate
+BA06-TR-0824,NT-01,DC-01,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0825,NT-01,AC-001,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0826,NT-02,DC-01,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0827,NT-02,AC-004,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0828,NT-03,DC-01,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0829,NT-03,AC-005,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0830,NT-04,DC-06,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0831,NT-04,QR-004,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0832,NT-05,DC-02,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0833,NT-05,AC-007,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0834,NT-06,DC-03,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0835,NT-07,QR-008,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0836,NT-08,DC-05,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0837,NT-09,DC-06,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0838,NT-09,QR-024,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0839,NT-10,DC-07,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0840,NT-10,AC-022,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0841,NT-11,DC-07,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0842,NT-11,AC-017,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0843,NT-12,DC-08,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0844,NT-12,AC-027,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0845,NT-15,AO-08,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0846,NT-16,AO-10,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0847,NT-16,QR-024,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0848,NT-18,DC-05,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0849,NT-19,AO-03,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0850,NT-20,DC-01,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0851,NT-21,DC-07,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0852,NT-22,DC-05,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0853,NT-23,AO-10,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0854,NT-24,DC-03,candidate negative verification coverage,ANALYTICAL TRACE — NOT VALIDATED,DA-06 candidate
+BA06-TR-0855,DQ-01,DC-01,quality dimension relevant to decision,ANALYTICAL TRACE — NOT VALIDATED,DA-04 candidate
+BA06-TR-0856,DQ-02,DC-01,quality dimension relevant to decision,ANALYTICAL TRACE — NOT VALIDATED,DA-04 candidate
+BA06-TR-0857,DQ-03,DC-01,quality dimension relevant to decision,ANALYTICAL TRACE — NOT VALIDATED,DA-04 candidate
+BA06-TR-0858,DQ-04,DC-01,quality dimension relevant to decision,ANALYTICAL TRACE — NOT VALIDATED,DA-04 candidate
+BA06-TR-0859,DQ-05,DC-01,quality dimension relevant to decision,ANALYTICAL TRACE — NOT VALIDATED,DA-04 candidate
+BA06-TR-0860,DQ-06,DC-02,quality dimension relevant to decision,ANALYTICAL TRACE — NOT VALIDATED,DA-04 candidate
+BA06-TR-0861,DQ-07,DC-02,quality dimension relevant to decision,ANALYTICAL TRACE — NOT VALIDATED,DA-04 candidate
+BA06-TR-0862,DQ-08,DC-02,quality dimension relevant to decision,ANALYTICAL TRACE — NOT VALIDATED,DA-04 candidate
+BA06-TR-0863,DQ-09,DC-02,quality dimension relevant to decision,ANALYTICAL TRACE — NOT VALIDATED,DA-04 candidate
+BA06-TR-0864,EV-01,AO-01,evaluation task for AI opportunity,ANALYTICAL TRACE — NOT VALIDATED,DA-06
+BA06-TR-0865,EV-02,AO-08,evaluation task for AI opportunity,ANALYTICAL TRACE — NOT VALIDATED,DA-06
+BA06-TR-0866,EV-03,AO-05,evaluation task for AI opportunity,ANALYTICAL TRACE — NOT VALIDATED,DA-06
+BA06-TR-0867,BA-06-D01,BA-06,analytical founder decision,ANALYTICAL TRACE — NOT VALIDATED,Founder decision in conversation 2026-10-24
+BA06-TR-0868,BA-06-D02,BA-06,analytical founder decision,ANALYTICAL TRACE — NOT VALIDATED,Founder decision in conversation 2026-10-24
+BA06-TR-0869,BA-06-D03,BA-06,analytical founder decision,ANALYTICAL TRACE — NOT VALIDATED,Founder decision in conversation 2026-10-24
+BA06-TR-0870,BA-06-D04,BA-06,analytical founder decision,ANALYTICAL TRACE — NOT VALIDATED,Founder decision in conversation 2026-10-24
+BA06-TR-0871,G06-01,BA-06,readiness constraint,ANALYTICAL TRACE — NOT VALIDATED,Founder-reviewed baseline candidate
+BA06-TR-0872,G06-02,BA-06,readiness constraint,ANALYTICAL TRACE — NOT VALIDATED,Founder-reviewed baseline candidate
+BA06-TR-0873,G06-03,BA-06,readiness constraint,ANALYTICAL TRACE — NOT VALIDATED,Founder-reviewed baseline candidate
+BA06-TR-0874,G06-04,BA-06,readiness constraint,ANALYTICAL TRACE — NOT VALIDATED,Founder-reviewed baseline candidate
+BA06-TR-0875,G06-05,BA-06,readiness constraint,ANALYTICAL TRACE — NOT VALIDATED,Founder-reviewed baseline candidate

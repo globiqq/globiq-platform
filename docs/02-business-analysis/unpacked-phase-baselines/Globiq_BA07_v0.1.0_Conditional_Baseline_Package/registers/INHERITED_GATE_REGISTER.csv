@@ -1,0 +1,13 @@
+﻿Gate_ID,Gate_Meaning,Inherited_Status,Source
+G-03,Actual AS-IS and rules,OPEN,S-BA03-OD
+G04-03,Rule source / decision authority,OPEN,Inherited BA04 conditional source
+G04-04,Decision testing,NOT PASSED,Inherited BA04 conditional source
+G04-05,Rights and consequential live authorization,NOT AUTHORIZED,Inherited BA04 conditional source
+G05-03,Customer need validation,OPEN,S-BA05-GATE
+G05-04,Alternatives and net value,NOT PASSED,S-BA05-GATE
+G05-05,Build readiness,NOT AUTHORIZED,S-BA05-GATE
+G06-01,Decision-to-information coverage,DESK MAPPING — SME REVIEW OPEN,S-BA06-GATE
+G06-02,Source and rights qualification,OPEN,S-BA06-GATE
+G06-03,Data quality and ground truth,NOT PASSED,S-BA06-GATE
+G06-04,AI vs non-AI feasibility,NOT TESTED,S-BA06-GATE
+G06-05,Consequential AI readiness,NOT AUTHORIZED,S-BA06-GATE

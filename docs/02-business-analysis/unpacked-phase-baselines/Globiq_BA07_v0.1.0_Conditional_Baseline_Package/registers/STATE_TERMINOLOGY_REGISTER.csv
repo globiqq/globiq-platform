@@ -1,0 +1,17 @@
+﻿State_Dimension,Value,Meaning
+Evidence_Verdict,Not Tested,No fit experiment or oracle exists
+Evidence_Verdict,Evidence Insufficient,Sources cannot establish named claim
+Evidence_Verdict,Provisionally Supported,"Scoped qualified support, not generalized"
+Evidence_Verdict,Contradicted,"Qualified opposing evidence, reassess"
+Evidence_Verdict,Mixed / Context-dependent,Outcome varies by defined context
+Evidence_Verdict,Qualified for Further Evaluation,Further research justified
+Evidence_Verdict,Discontinued / Superseded,Reason and history retained
+Research_Stage,P0,Candidate Defined
+Research_Stage,P1,Research-qualified
+Research_Stage,P2,Experiment-eligible with specific rights/oracle
+Research_Stage,P3,Evidence-reviewed after actual experiments
+Research_Stage,P4,"Eligible for scope decision review, not approval"
+Delivery_Decision,Candidate,Not an adopted scope
+Delivery_Decision,Conditional Baseline,Documentation approved with explicit open gates
+Delivery_Decision,Scope Approved,Separate future competent decision required
+Delivery_Decision,Build Authorized,Separate future approval required

@@ -1,0 +1,27 @@
+﻿ID,Condition,Illustration,Candidate_Treatment,Cross_Reference,Status,Owner_Proposed
+BA06-UP-01,"Known document, no usage right",Source exists but use not permitted,Do not access/process affected source; not absent,QR-004;DC-06,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-02,Unknown shipment scope,Quantity known; PL scope unclear,"Unknown scope, no confirmed shortage",DC-01,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-03,Gross vs net mismatch,Different weight bases,Do not raw-compare,DC-01,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-04,Competing amendments,Two versions with contested applicability,Competent source review,DC-01/02,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-05,OCR uncertain,Important digit unreadable,Observation not verified,DC-02,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-06,Issuer unknown,Upload not proof of issuing authority,Preserve attribution uncertainty,DC-02,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-07,Authentic wrong lot,Real document irrelevant to named transaction,Out of scope,DC-01/02,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-08,Supplier claim of acceptance,Supplier says importer accepted,Source-attributed claim only,DC-07,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-09,AI summary confidentiality,Derived content contains restricted information,Independent disclosure review,DC-06,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-10,Injected tool instruction,Source contains malicious instruction,Treat as untrusted data,AO-03/09,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-11,New contrary evidence,Historical decision challenged,Scoped reassessment no retroactive rewrite,DC-08,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-12,No source found vs inaccessible,Missing and inaccessible treated same,Keep epistemic states distinct,DC-02/06,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-13,Story source not at client,Source hypothesized but not located,Existence unknown,DS-01…14,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-14,Applicable policy version unknown,Known file but governing version unresolved,Applicability review,DC-01/03,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-15,Provider vs importer position,Different source-specific reports,Preserve independent claims,DC-07,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-16,Read rights but processing unknown,Proposed external AI use lacks permission proof,Hold affected processing,DC-06,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-17,"Processing allowed, disclosure not",Internal processing permission only,Do not release externally,DC-06,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-18,Derived output restricted,Summary retains source confidential detail,Review derivative entitlement,DC-06,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-19,Rights expire during task,Grant revoked after drafting,Recheck affected future use,DC-05/06,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-20,Forwarder unofficial statement,Forwarder asserts official status,Do not claim official confirmation,DC-07,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-21,Superseded evidence available,New version affects scope,Preserve history and assess current use,DC-01/08,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-22,Uploader cannot license rights,Custodian lacks underlying sublicense power,Underlying rights review,DC-06,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-23,Sensitive monitoring metadata,Agent traces include confidential context,Purpose/scope/retention review,AO-10,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-24,Invisible versus absent,Authorized user cannot retrieve restricted evidence,Do not label evidence non-existent,DC-02/06,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-25,Old authority snapshot,Past approval treated current grant,Effective-time review,DC-05,CANDIDATE UNTESTED,Relevant data/rights/business owner
+BA06-UP-26,Research grant used in production,Trial consent assumed for training/live use,Separate rights for proposed purpose,DA-03,CANDIDATE UNTESTED,Relevant data/rights/business owner

@@ -1,0 +1,11 @@
+﻿ID,Class,Description,Evidence_Status
+OB-01,Intake,"Collect, upload and associate sources",Candidate cost class — no measurements
+OB-02,Review,"Verify context, provenance and expected decision",Candidate cost class — no measurements
+OB-03,Exceptions,False-alert and bounded-review labor,Candidate cost class — no measurements
+OB-04,Authorization,"Find proper decision owner, obtain approval",Candidate cost class — no measurements
+OB-05,Coordination,"Communicate, follow up, reconcile positions",Candidate cost class — no measurements
+OB-06,Correction,"Fix errors, duplicative entry and rework",Candidate cost class — no measurements
+OB-07,Onboarding,"Train, configure, adapt processes and roles",Candidate cost class — no measurements
+OB-08,Integration,Maintain connections and reconcile systems,Candidate cost class — no measurements
+OB-09,Support,"Human assistance, outages and escalations",Candidate cost class — no measurements
+OB-10,Assurance,"Rights, policy, security and audit work",Candidate cost class — no measurements

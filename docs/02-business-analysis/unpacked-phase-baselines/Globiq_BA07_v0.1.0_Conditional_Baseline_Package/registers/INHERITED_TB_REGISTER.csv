@@ -1,0 +1,5 @@
+﻿ID,Description,Evaluation_Role,Current_Status
+TB-01,Business correctness & safety,Non-compensatory evaluation condition,No evidence of pass; cannot offset unsafe outcomes with savings
+TB-02,Measured operations,Comparative net labor/time/error evidence,No observations
+TB-03,Feasibility and adoption,"Actual permissions, systems, standalone burden",No real client verification
+TB-04,Commerciality,Credible net customer value and buyer/provider economics,No buyer/WTP or paid pilots

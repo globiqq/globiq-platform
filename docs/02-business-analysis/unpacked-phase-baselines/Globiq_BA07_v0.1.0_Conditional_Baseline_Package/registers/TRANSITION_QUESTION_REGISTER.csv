@@ -1,0 +1,11 @@
+﻿ID,Question,Evidence_Needed,Links,Requirement_Status
+TD-01,What is real AS-IS process/system,Actual client walkthrough,V-01;G-03,CANDIDATE QUESTION — BA05-OD-30 OPEN
+TD-02,Who actually owns business decisions,Qualified delegation evidence,BA-02;BA-04,CANDIDATE QUESTION — BA05-OD-30 OPEN
+TD-03,Where are documents and prior records,Source inventory and access,G06-02,CANDIDATE QUESTION — BA05-OD-30 OPEN
+TD-04,May records move/be processed/shared,Rights qualification for named purpose,BA-02;G06-02,CANDIDATE QUESTION — BA05-OD-30 OPEN
+TD-05,Which roles/training change,Role-based adoption burden,K-08,CANDIDATE QUESTION — BA05-OD-30 OPEN
+TD-06,How does work continue during change,Continuity plan candidate,BA05-OD-30,CANDIDATE QUESTION — BA05-OD-30 OPEN
+TD-07,What happens to open cases/history,Prevent false closure/version loss,DC-08,CANDIDATE QUESTION — BA05-OD-30 OPEN
+TD-08,How reversible is change,Rollback feasibility by alternative,EF-08,CANDIDATE QUESTION — BA05-OD-30 OPEN
+TD-09,What dual running is needed,Capture duplicate work and training,K-08;K-09,CANDIDATE QUESTION — BA05-OD-30 OPEN
+TD-10,Who pays transition/support cost,Buyer/provider ledgers,K-09;K-10,CANDIDATE QUESTION — BA05-OD-30 OPEN

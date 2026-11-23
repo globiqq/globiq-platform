@@ -1,0 +1,19 @@
+﻿ID,Question,Inherited_Links,Proposed_Owner,Status
+BA07-OD-01,Actual problem prevalence and burden,V-01;G-03,Discovery/Product + client users,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-02,Source-of-truth for real customer AS-IS,G-03;BA03-OD-01,Process owner,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-03,A/B/C/D comparative net value winner,BA03-OD-07;V-05,Founder/Product + buyer,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-04,Standalone SP-C value and adoption burden,V-05;QR-014,Product/Research,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-05,C+ incremental value and partner rights,V-06;BC-08,Trade/rights owners,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-06,Economic buyer and budget path,V-07,Commercial/product,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-07,Credible WTP and pricing unit,V-07;V-08,Economic buyer + provider,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-08,Variable cost-to-serve and contribution,V-08;K-10,Finance/AI/Operations,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-09,Source rights and required policy owners,G04-03;G06-02,Rights holder & policy owner,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-10,AI data/oracle/negative-test feasibility,G06-03;G06-04,AI + SMEs + QA,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-11,Actual incumbent D capabilities,SP-D;V-01,Client IT + vendor,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-12,Transition requirements after approved AS-IS/TO-BE,BA05-OD-30,Process/product/client owners,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-13,Method for shared negative outcomes and censoring,K-03;K-04;K-05,Measurement owner,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-14,First lane or customer segment choice,V-10,Founder + product/research,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-15,Inspection evidence scope and authenticity,V-04,Trade/issuer qualified owner,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-16,Acceptable experiment data rights and safety,G06-02;G06-05,Data-rights & security owners,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-17,Independent research promotion for RJ-01,V-02;SP-RJ01,Product/research,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
+BA07-OD-18,Approval of scope and product roadmap when evidence sufficient,BA03-OD-07;G05-05,Founder + authorized decision owners,OPEN — CANDIDATE QUESTION; NOT A NEW FOUNDER APPROVAL
