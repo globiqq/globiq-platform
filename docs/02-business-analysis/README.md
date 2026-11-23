@@ -4,4 +4,4 @@ For original BA-stage packages, traceable business rules, requirements, dependen
 
 Keep older baselines available when superseded and link newer founder scope changes through formal impact records.
 
-**Migration pending.**
+**Source imported (conditional status unchanged; no build authorization):** see [SOURCE_INDEX.md](SOURCE_INDEX.md) and [MIGRATION_STATUS.md](MIGRATION_STATUS.md).

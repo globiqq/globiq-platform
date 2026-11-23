@@ -14,4 +14,4 @@ Documentation must preserve source precedence, evidence status and traceability.
 | `07-operations/` | Deployment, monitoring and operational controls |
 | `90-legacy-baselines/` | Historical immutable approved-to-share material |
 
-**Migration status:** structural index only. Source files are **not imported** by this commit. Prioritize inventory, confidentiality, licensing, versions and SHA-256 provenance; never silently overwrite historical decisions.
+**Migration status:** Discovery, Business Analysis and System Design source files are imported with original status preserved. See the [migration closeout](00-governance/source-migration-closeout-2026-11-23.md). Standalone AI Architecture is deferred. Prioritize inventory, confidentiality, licensing, versions and SHA-256 provenance; never silently overwrite historical decisions.

@@ -3,7 +3,8 @@
 Globiq records the source, exact version, evidence/decision status, accountable reviewer, change history and downstream technical impact. **Draft or conditional analytical baselines are not automatic implementation authorization.**
 
 ## Starting points
-- [Source register](source-register.md) — initial source inventory; archive contents and hashes still require migration verification.
+- [Source register](source-register.md) — source inventory and current migration status.
+- [Migration closeout 2026-11-23](source-migration-closeout-2026-11-23.md) — post-migration commit map, hash verification and recorded deviations.
 - [Decision status policy](decision-status.md) — proposed vocabulary and approval rules.
 - [Architecture decisions](adr/README.md) — ADR index, template, and proposed monorepo decision.
 - [Traceability](traceability/README.md) — source → requirement → architecture → tests, preserving unknowns.
