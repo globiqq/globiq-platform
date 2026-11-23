@@ -1,0 +1,14 @@
+flowchart TD
+ A[Actual authorized AS-IS cases] --> B[Measure baseline and root-cause confidence]
+ B --> C[A Process-only]
+ B --> D[B Focused Tool]
+ B --> E[C Globiq Coordination]
+ B --> F[D Incumbent Expansion]
+ C --> G{Decision correctness and rights pass?}
+ D --> G
+ E --> G
+ F --> G
+ G -->|No| H[Reject / redesign hypothesis]
+ G -->|Yes| I[Measure net labor, time, false alerts, effort shifts]
+ I --> J[Adoption, rights, buyer commitment and cost-to-serve]
+ J --> K[Evidence-based option choice, if any]

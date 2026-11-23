@@ -1,0 +1,15 @@
+﻿ID,Kind,Business_Question_or_Criterion,Options_or_Caveat,Controlling_Decision,Open_Decision,Rule_Status
+BA03-CQ-01,Case Qualification,Plausible meaningful business effect,Qualification without confirmed breach,BA-03-D03/D04,BA03-OD-03,Candidate
+BA03-CQ-02,Case Qualification,Material evidence gap beyond bounded review,Unable to verify != passed,BA-03-D03/D04,BA03-OD-03,Candidate
+BA03-CQ-03,Case Qualification,Coordinated follow-up meaningfully exceeds bounded review,Routine supplier question may remain review,BA-03-D03/D04,BA03-OD-03,Candidate
+BA03-CQ-04,Case Qualification,Consequential competent decision required,Role title != authority,BA-03-D03/D04,BA03-OD-03,Candidate
+BA03-CQ-05,Case Qualification,Conflicting credible evidence or business dispositions,No newest-response wins,BA-03-D03/D04,BA03-OD-03,Candidate
+BA03-CQ-06,Case Qualification,Ongoing dependency/escalation with plausible impact,No-response != consent,BA-03-D03/D04,BA03-OD-03,Candidate
+BA03-DP-01,Business Decision Gateway,Are two objects properly comparable?,Comparable / Not comparable / Unknown,BA-03-D03/D04 + BA-02-D01/D04,BA03-OD-03,Candidate
+BA03-DP-02,Business Decision Gateway,Evidence sufficient for decision?,Sufficient / Inconclusive / Needs review,BA-03-D03/D04 + BA-02-D01/D04,BA03-OD-03,Candidate
+BA03-DP-03,Business Decision Gateway,Need qualified exception case?,Conclude review / Link or create case / Expert review,BA-03-D03/D04 + BA-02-D01/D04,BA03-OD-03,Candidate
+BA03-DP-04,Business Decision Gateway,Is external clarification needed?,Internal determination / External request,BA-03-D03/D04 + BA-02-D01/D04,BA03-OD-05,Candidate
+BA03-DP-05,Business Decision Gateway,Can actor disclose these scoped facts?,Allowed / Special approval / Unknown / Denied,BA-03-D03/D04 + BA-02-D01/D04,BA03-OD-08,Candidate
+BA03-DP-06,Business Decision Gateway,What is evidenced exchange state?,Prepared / Sent / Delivered / Responded / Failed / Unknown,BA-03-D03/D04 + BA-02-D01/D04,BA03-OD-05,Candidate
+BA03-DP-07,Business Decision Gateway,How does competent authority treat amendment?,Accepted / Rejected / Inconclusive / Disputed,BA-03-D03/D04 + BA-02-D01/D04,BA03-OD-03,Candidate
+BA03-DP-08,Business Decision Gateway,Has underlying issue been resolved?,Resolved / Awaiting / Disputed / Admin-closed separate,BA-03-D03/D04 + BA-02-D01/D04,BA03-OD-04,Candidate

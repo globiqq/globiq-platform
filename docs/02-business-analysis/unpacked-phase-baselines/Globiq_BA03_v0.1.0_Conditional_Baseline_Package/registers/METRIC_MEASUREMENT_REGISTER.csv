@@ -1,0 +1,11 @@
+﻿BA01_Metric_ID,Name,Proposed_Cohort,Data_Requirement,Bias_Guardrail,Baseline_Value,Status
+K-01,Net Human Effort,Adjudicated material case,Active labor by all contributors; allocate onboarding separately,Review-without-case cost separate and included in economics,TBD; no verified baseline,Unvalidated
+K-02,Time to Authorized Next Action,Issue noticed to authorized action initiated,T0 to T2 proof,Do not start at Case creation,TBD; no verified baseline,Unvalidated
+K-03,Confirmed Resolution Time,Eligible issue resolved with proof,"T0 to T3, open cases retained",No excluding unresolved to improve result,TBD; no verified baseline,Unvalidated
+K-04,Material Miss Rate,Qualified adjudicated material reference set,Reviewer adjudication,AI not own ground truth,TBD; no verified baseline,Unvalidated
+K-05,False Alert Burden,All false/nonmaterial signals reviewed,Review minutes and volume,No case created does not mean zero effort,TBD; no verified baseline,Unvalidated
+K-06,Evidence Sufficiency,Consequential decisions sampled,Independent evidence rubric,Document uploaded != verified,TBD; no verified baseline,Unvalidated
+K-07,Avoidable Rework,Comparable observed processes,Repeat time with cause evidence,Cause must be demonstrated,TBD; no verified baseline,Unvalidated
+K-08,Adoption Burden,Per customer/team/case,Setup training extra review/entry,Include partner & support where relevant,TBD; no verified baseline,Unvalidated
+K-09,Customer Net Value,Relevant customer process and costs,Credible benefits less all increment burden,Never turn elapsed waiting into wages saved,TBD; no verified baseline,Unvalidated
+K-10,Globiq Contribution,Revenue attributable to customer,Variable AI/data/storage/support/review vs receipts,Contribution not overall company profit,TBD; no verified baseline,Unvalidated

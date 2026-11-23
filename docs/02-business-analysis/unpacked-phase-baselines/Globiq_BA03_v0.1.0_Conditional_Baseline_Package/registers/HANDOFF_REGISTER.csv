@@ -1,0 +1,9 @@
+﻿Handoff_ID,From,To,Transferred_Object,Evidence_Of_Completion,Relevant_Failure,Guardrail_Source,Status
+RP01-H01,Signal source,Importer reviewer,Signal/context/document,Origin and time/receipt evidence,BA03-FP-01,BA-02-D01,Candidate; no observed timings
+RP01-H02,Reviewer,Competent materiality/process owner,Assessment/promotion recommendation,Policy scope/version and competency,BA03-FP-03,BA-01-D04,Candidate; no observed timings
+RP01-H03,Ops,Disclosure/Policy Authority,Disclosure request and resource scope,Right + current grant + sensitive approval,BA03-FP-04/05,BA-02-D02/D03/D04,Candidate; no observed timings
+RP01-H04,Importer,Supplier,Scoped clarification request,Approved send plus delivered/unknown status,BA03-FP-06/07,BA-02-D01/D02,Candidate; no observed timings
+RP01-H05,Supplier,Importer reviewer,Response/amendment evidence,Issuer/source/version/claimed effect,BA03-FP-08/09,BA-02-D01,Candidate; no observed timings
+RP01-H06,Reviewer,Commercial Authority,Decision packet,Effective source policy & authority,BA03-FP-08/09,BA-02-D04,Candidate; no observed timings
+RP01-H07,Commercial authority,Process Owner,Decision and authorized next action,Decision evidence and action start,BA03-FP-10,BA-01-D05,Candidate; no observed timings
+RP01-H08,Process Owner,Case Owner / new reviewer,Disposition/new evidence,History; non-resolution truth,BA03-FP-10/12,BA-01-D05,Candidate; no observed timings
