@@ -40,9 +40,11 @@ Also out of scope (from the task brief): frontend, backend, API, authentication 
 | `handoff_spec/ocr_handoff_validator.py` | The acceptance check: every response must be VALID |
 | User decisions | Offline, CPU only; no real labelled samples (synthetic evaluation); documents may be English or French (from Ragab's package) |
 
-"Field accuracy" and field-level precision/recall/F1 from the brief no longer apply, because fields are no longer extracted
-here. The OCR equivalents reported instead are line-level text accuracy (CER, WER, exact lines), text coverage, box accuracy,
-and precision/recall of the `low_confidence` flag and of each page quality flag (section 8).
+"Field accuracy" from the brief cannot mean field extraction here, because fields are extracted on Ragab's side. The OCR
+equivalent reported instead is critical-value transcription: whether every printed identifier, amount, quantity, date and
+currency value was copied exactly, with precision, recall and F1. Also reported: text accuracy (CER, WER, exact lines), text
+coverage, box detection precision/recall/F1, and the confusion matrix of the `low_confidence` flag and of each page quality
+flag (section 8).
 
 ## 3. Decisions and assumptions
 
