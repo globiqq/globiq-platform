@@ -22,6 +22,7 @@ the value exactly?
 """
 from __future__ import annotations
 
+from .metrics import edit_distance
 from .trade_fields import FIELDS
 
 _KIND_CATEGORY = {"code": "identifier", "iban": "identifier", "swift": "identifier", "container": "identifier",
@@ -126,7 +127,7 @@ def score_field_value(ref: str, hyp: str, s: int, e: int, al: list | None = None
 
 def _empty_counts() -> dict:
     return {"n": 0, "correct": 0, "incorrect": 0, "whitespace_only": 0, "missing": 0, "not_visible": 0,
-            "warn": {"tp": 0, "fp": 0, "fn": 0, "tn": 0}}
+            "char_edits": 0, "char_ref": 0, "warn": {"tp": 0, "fp": 0, "fn": 0, "tn": 0}}
 
 
 def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owner: dict[int, int],
@@ -146,6 +147,8 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
         j = owner.get(f["item_index"])
         if j is None:
             c["missing"] += 1
+            c["char_edits"] += len(_ws(f["value"]))
+            c["char_ref"] += len(_ws(f["value"]))
             errors.append({"name": f["name"], "category": f["category"], "ref": f["value"], "got": None,
                            "flagged": None, "outcome": "missing"})
             continue
@@ -161,6 +164,8 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
         outcome, got = score_field_value(ref, hyp, s, s + len(value), aligned.get(j))
         flagged = "low_confidence" in blocks[j]["quality_flags"]
         c[outcome] += 1
+        c["char_edits"] += 0 if outcome == "correct" else edit_distance(value, got)
+        c["char_ref"] += len(value)
         wrong = outcome == "incorrect"
         c["warn"][("tp" if flagged else "fn") if wrong else ("fp" if flagged else "tn")] += 1
         if wrong:
@@ -194,13 +199,14 @@ def _finish(c: dict) -> dict:
             "visible": visible,
             "exact_match": _frac(c["correct"], c["n"]), "exact_match_visible": _frac(c["correct"], visible),
             "precision": p, "recall": r, "f1": _f1(p["rate"], r["rate"]),
+            "cer": {"edits": c["char_edits"], "ref_len": c["char_ref"], "rate": _r(c["char_edits"], c["char_ref"])},
             "warn": {**w, "precision": wp, "recall": wr, "f1": _f1(wp["rate"], wr["rate"]),
                      "fnr": _frac(w["fn"], w["tp"] + w["fn"])}}
 
 
 def _add(a: dict, b: dict) -> None:
-    for k in ("n", "correct", "incorrect", "whitespace_only", "missing", "not_visible"):
-        a[k] += b[k]
+    for k in ("n", "correct", "incorrect", "whitespace_only", "missing", "not_visible", "char_edits", "char_ref"):
+        a[k] += b.get(k, 0)
     for k in a["warn"]:
         a["warn"][k] += b["warn"][k]
 

@@ -191,7 +191,7 @@ def write_markdown(agg: dict, path: Path, title: str) -> None:
                      f" | {_fr(ps['per_class'][e]['recall'])} |")
         L += ["", "Only 6 pages per split exercise `no_text_found` and `failed` (seeded cases); the rest are expected "
               "`text_found`, so overall status accuracy says little about those two classes."]
-    flags = list(next(iter(agg["flag_rates"].values())))
+    flags = list(next(iter(agg["flag_rates"].values()))) if agg["flag_rates"] else []
     L += ["", "Page flags (unit: pages of each condition; count / pages):", "",
           "| Condition | " + " | ".join(flags) + " |", "|---" * (len(flags) + 1) + "|"]
     for cond in agg["flag_rates"]:

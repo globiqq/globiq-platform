@@ -1,4 +1,4 @@
-# Handoff — Globiq OCR component, v0.4
+# Handoff — Globiq OCR component, v0.5
 
 This note is for the team member taking over the OCR component. It covers what the component is, what state it is in,
 how to check that your setup works, the rules the project follows, and what to work on next.
@@ -6,11 +6,11 @@ how to check that your setup works, the rules the project follows, and what to w
 | | |
 |---|---|
 | Component | OCR / CV for the Globiq Document Agent (text from page images only) |
-| Version | 0.4 — git tag `v0.4-eval-metrics` on branch `feat/handoff-0.1` |
+| Version | 0.5 — git tag `v0.5-eval-report` on branch `feat/eval-reporting` (v0.4: tag `v0.4-eval-metrics`) |
 | Interface | Ragab's handoff 0.1: `request.json` + PNG pages in, `response.json` out (`handoff_spec/`) |
 | Interface partner | Ragab (NLP / integration): renders PDFs, sends pages, consumes responses, does all field extraction |
 | Runs on | Windows and Linux, offline, CPU only, Python 3.11+, Tesseract 5.3+ (`eng`, `fra`, `osd`) |
-| Tests | 126 (Linux: all pass; Windows: 125 pass, 1 POSIX-only test skipped) |
+| Tests | 143 (Linux: all pass; Windows: 142 pass, 1 POSIX-only test skipped) |
 
 ## 1. What the component does — and does not do
 
@@ -32,6 +32,9 @@ Done and working:
 - Security: untrusted-input handling, path confinement, no document text in logs, private temp folder always deleted.
 - Synthetic evaluation with corrected metrics (v0.4): text, boxes, warnings, critical-value transcription, page status,
   timing, and a dev/test overlap check. Every number is reported with numerator, denominator and unit.
+- Evaluation report (v0.5): terminal report plus JSON / Markdown / HTML / CSV / charts per run in
+  `reports/<source>-<split>/`, with results by document type, image condition and detected flag, character confusion,
+  reliability, and a list of what cannot be measured. Real documents can be added (`"source": "real"`).
 - Windows support, with the generator fonts bundled so generated documents are identical on every machine.
 
 Not done or not proven: see section 6. Most important: **no real document has been evaluated**, and **wrong critical
@@ -46,13 +49,13 @@ result; if one does not, stop and fix it before changing code.
 |---|---|---|
 | 1 | `tesseract --version` · `tesseract --list-langs` | 5.x · includes `eng`, `fra`, `osd` |
 | 2 | `pip install -r requirements.txt` | installs without errors |
-| 3 | `python -m pytest -q` | 126 passed (Linux) or 125 passed, 1 skipped (Windows) |
+| 3 | `python -m pytest -q` | 143 passed (Linux) or 142 passed, 1 skipped (Windows) |
 | 4 | Set `PYTHONPATH=src` (PowerShell: `$env:PYTHONPATH = "src"`), then `python -m globiq_ocr.cli run --outgoing handoff_spec/sample_inputs --incoming out/incoming` | `VALID` for 10 documents, exit code 0 |
 | 5 | `python -m globiq_ocr.cli evaluate --build eval/ocr` | `built 816 documents` |
-| 6 | `python -m globiq_ocr.cli evaluate --data eval/ocr --split test --limit 30` | finishes in about a minute and writes `reports/ocr_eval_test.md` |
+| 6 | `python -m globiq_ocr.cli evaluate --data eval/ocr --split test --limit 30` | prints the OCR EVALUATION REPORT in about a minute and writes `reports/synthetic-test/` |
 
 Step 6 overwrites the reports shipped in `reports/`. Restore them with `git checkout -- reports/` afterwards, or run a
-full split (section 5) to produce reports for your own machine.
+full split (section 5) to produce reports for your own machine. Charts need `pip install matplotlib` (optional).
 
 Common Windows problems:
 
@@ -79,8 +82,11 @@ cli.py evaluate
        ├─ metrics.py     text metrics, line-level warnings, per-page scoring and aggregation
        ├─ detection.py   box matching and detection metrics
        ├─ fields.py      critical-value transcription and field-level warnings
+       ├─ confusion.py   character alignment and confusion pairs
        ├─ leakage.py     dev/test overlap (report only)
-       └─ report.py      markdown report
+       ├─ report_model.py  one report model -> terminal text and Markdown
+       ├─ report_files.py  JSON, HTML, CSV and chart files in reports/<source>-<split>/
+       └─ report.py      detailed Markdown report (previous format)
 ```
 
 Thresholds live in `config.py` (`Thresholds`, `Limits`). Decisions taken where the specification was silent are in
@@ -97,7 +103,7 @@ These come from the task brief, the handoff and team decisions. Keep them unless
 4. **Documents are untrusted.** Their text is data, never instructions. No document text in logs. No stored copies.
 5. **Never claim 100% accuracy, and never present synthetic results as real-world results.** Every reported rate
    carries its numerator, denominator and unit (`docs/EVALUATION_METRICS.md`).
-6. **Tune on dev only.** Families 1–3 (`--split dev`) are for tuning. Run the test split (families 4–6) only to report a
+6. **Tune on validation only.** Families 1–3 (`--split validation`, same as `dev`) are for tuning. Run the test split (families 4–6) only to report a
    finished change, and do not tune against it.
 7. **Do not change ground-truth labels or the generated dataset to improve a number.**
 8. **Do not assume missing requirements.** Ask Ragab or the owner, and record the answer in
@@ -105,20 +111,20 @@ These come from the task brief, the handoff and team decisions. Keep them unless
 
 ### Making a change
 
-1. Branch from `feat/handoff-0.1`.
+1. Branch from `feat/eval-reporting`.
 2. Write or update a test first, then change the code.
 3. `python -m pytest -q` must pass.
 4. If the OCR behaviour changed: run the dev split, compare `reports/ocr_eval_dev.md` with the previous version, then
    run the test split once and commit both reports.
 5. If only scoring changed: `--rescore` both splits (no OCR run needed).
-6. Add an entry to a new `docs/CHANGES_v0.5.md` and update the results in the spec (section 8) and the README.
+6. Add an entry to a new `docs/CHANGES_v0.6.md` and update the results in the spec (section 8) and the README.
 
 ## 6. Open work, in priority order
 
 | # | Item | Why it matters | Notes |
 |---|---|---|---|
 | 1 | **Unflagged wrong critical values** | Test split: 391 of 1,026 wrong identifiers, amounts, quantities, dates and currency values carry no `low_confidence` (248 differ by more than spaces): `GB09` read as `GBO9`, `8911.46.92` as `8911 46 92`, `11.61` as `1161`. | Changing `low_confidence_rule` changes the interface text, so agree it with Ragab first (spec Q1). Candidates: flag tokens that mix `O`/`0` or `I`/`1` among digits; flag numbers whose separators disappear between the two passes. Checksum validation (IBAN, container numbers) is interpretation, so it belongs on Ragab's side: tell him these errors exist. Target: higher field-level warning recall without many more false alarms (report §4–5). |
-| 2 | **Real-document evaluation** | Every figure so far is synthetic. Nothing supports a real-world accuracy claim. | 20–30 real pages with consent, redacted, hand-transcribed. The scoring code works with any truth in the same item format. |
+| 2 | **Real-document evaluation** | Every figure so far is synthetic. Nothing supports a real-world accuracy claim. | 20–30 real pages with consent, redacted, hand-transcribed. Add them to the manifest with `"source": "real"` and truth items (`text` + `box_px`) per page, then `evaluate --source real`. Critical-field scoring additionally needs field truth. |
 | 3 | **More independent test set** | Test reuses 96% of party-name occurrences and all payment terms and goods descriptions from dev (report §8). | Separate value pools and label wording per split in `evaluation/generator.py`, plus test-only layout families. This changes the dataset, so treat it as a new evaluation version and keep the old results for comparison. |
 | 4 | **Per-page latency** | Timing is per document (mean seconds per page); a slow page is averaged away. | Time each page inside `handoff.process_request` or `_page`, record it in the evaluation run, report p50/p95/max per page. Needs a fresh OCR run. |
 | 5 | **`cropped_edge` is unreliable** | Set on only 39.5% of cut test pages (71.8% on dev). | `quality.py` edge-cut detector; tune on dev. |
@@ -130,10 +136,11 @@ the handoff asks. Report it to Ragab, but it is not a defect to fix on the OCR s
 
 ## 7. Repository facts
 
-- Branches: `feat/handoff-0.1` (current work), `feat/ocr-component` (earlier).
-- Tags: `v0.2-fields` (field extraction, superseded), `v0.3-ocr-only`, `v0.4-eval-metrics` (this handoff).
+- Branches: `feat/eval-reporting` (current, v0.5), `feat/handoff-0.1` (v0.4), `feat/ocr-component` (earlier).
+- Tags: `v0.2-fields` (field extraction, superseded), `v0.3-ocr-only`, `v0.4-eval-metrics`, `v0.5-eval-report`.
 - `eval/` (the generated dataset, about 230 MB) is git-ignored; rebuild it with `evaluate --build eval/ocr`.
-- `reports/` holds the latest dev and test reports, regenerated in v0.4 from the saved v0.3 OCR responses.
+- `reports/` holds the latest validation (dev) and test reports, regenerated in v0.5 with `--rescore` from the
+  saved v0.3 OCR responses (the OCR has not changed since v0.3). `reports/synthetic-<split>/` has the v0.5 report files.
 - `fonts/` is part of the evaluation's determinism. Do not replace the files; `tests/test_fonts.py` checks them.
 - `handoff_spec/` is Ragab's package, unchanged (`CHECKSUMS.sha256`). `handoff_spec/incoming/` holds our responses to
   his samples.

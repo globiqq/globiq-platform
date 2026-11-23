@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Version | 0.4 (OCR only, handoff interface 0.1; corrected evaluation metrics, Windows support) |
-| Date | 2026-11-23 |
+| Version | 0.5 (OCR only, handoff interface 0.1; evaluation report added; OCR unchanged since 0.3) |
+| Date | 2026-11-24 |
 | Owner | Asmaa (OCR/CV) |
 | Interface partner | Ragab (NLP / integration) |
-| Supersedes | v0.3 (tag `v0.3-ocr-only`); v0.2 field extraction kept under tag `v0.2-fields` |
+| Supersedes | v0.4 (tag `v0.4-eval-metrics`); v0.2 field extraction kept under tag `v0.2-fields` |
 | Status | Ready for Ragab's review |
 
 ## 1. Purpose and scope
@@ -223,6 +223,9 @@ a promise of accuracy on real documents.
 | Critical values copied exactly (identifier, amount, quantity, date, currency) | 89.5% (8,294 / 9,271) | 84.3% (7,900 / 9,372) |
 | Critical values wrong **and not flagged** | 142 of 585 wrong | 391 of 1,026 wrong (248 differ by more than spaces) |
 | Page status correct (incl. blank, faint, corrupt) | 450 / 450 | 439 / 439 |
+| Character accuracy (aligned correct / reference characters) | 97.72% (256,227 / 262,217) | 97.80% (249,043 / 254,650) |
+| Exact pages (whole page text identical) | 47.2% (202 / 428) | 36.1% (151 / 418) |
+| Critical-value CER | 2.97% (1,914 / 64,475) | 5.16% (3,350 / 64,921) |
 | Seconds per page, per document: median / p95 | 2.54 / 3.48 | 2.52 / 3.51 |
 | Peak memory per worker | 237 MB | 237 MB |
 
@@ -369,9 +372,11 @@ globiq-ocr/
     engines/            engine interface + Tesseract adapter
     safety.py           private temp folder, log redaction
     vendor/             Ragab's validator, unchanged
-    evaluation/         generator, degradations, runner (run.py), report.py,
+    evaluation/         generator, degradations, runner (run.py),
                         metrics.py (text, warnings), detection.py (boxes), fields.py (critical values),
-                        leakage.py (dev/test overlap check)
+                        confusion.py (character confusion), leakage.py (dev/test overlap check),
+                        report_model.py + report_files.py (terminal / JSON / Markdown / HTML / CSV / charts),
+                        report.py (detailed Markdown report)
     platform_paths.py   bundled fonts, Tesseract data folder (Windows and Linux)
     cli.py
   fonts/                fonts used by the document generator, with licences and SHA256SUMS
@@ -390,8 +395,9 @@ PYTHONPATH=src python3 -m globiq_ocr.cli run --outgoing outgoing --incoming inco
 python3 handoff_spec/ocr_handoff_validator.py --request outgoing/d_xxx/request.json --response incoming/d_xxx/response.json
 # evaluation
 PYTHONPATH=src python3 -m globiq_ocr.cli evaluate --build eval/ocr
-PYTHONPATH=src python3 -m globiq_ocr.cli evaluate --data eval/ocr --split dev
-PYTHONPATH=src python3 -m globiq_ocr.cli evaluate --data eval/ocr --split test
+PYTHONPATH=src python3 -m globiq_ocr.cli evaluate --data eval/ocr --split validation   # = dev, families 1-3
+PYTHONPATH=src python3 -m globiq_ocr.cli evaluate --data eval/ocr --split test         # held out
+# reports: reports/synthetic-<split>/ocr_evaluation_report.{txt,md,html,json} + CSVs + charts
 # tests
 PYTHONPATH=src python3 -m pytest tests -q
 ```
@@ -409,5 +415,6 @@ PYTHONPATH=src python3 -m pytest tests -q
 
 ## 13. Change history
 
+- v0.4 → v0.5: `docs/CHANGES_v0.5.md` (evaluation report; OCR unchanged).
 - v0.3 → v0.4: `docs/CHANGES_v0.4.md` (evaluation metrics corrected, Windows support).
 - v0.2 → v0.3: `docs/CHANGES_v0.3.md` (OCR only, handoff 0.1).

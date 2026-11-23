@@ -192,6 +192,7 @@ def score_page(page: dict, items: list[dict], fields: list[dict] | None = None) 
 
     `fields`: optional critical-field references for this page ({name, value, item_index, category}); see fields.py.
     """
+    from .confusion import char_ops, merge_pairs, pairs_from_ops, to_list
     from .detection import score_detection
     from .fields import score_fields
 
@@ -211,10 +212,12 @@ def score_page(page: dict, items: list[dict], fields: list[dict] | None = None) 
     errors += sum(len(items[k]["text"]) for k in normal_idx if k not in owner)
     # ---- new line CER: one unit per block (its normal items joined by a space) or per unattributed item
     lc, ln = ZERO, ZERO
+    matched, char_pairs = 0, []  # character alignment over the same line units as `lc`
     for k in normal_idx:
         if k not in owner:
             lc += char_errors(items[k]["text"], "", "collapse")
             ln += char_errors(items[k]["text"], "", "remove")
+            char_pairs.append(pairs_from_ops(char_ops(_ws(items[k]["text"]), "")))
     rec = {"blocks": len(blocks), "exact": 0, "scored_blocks": 0, "spurious_blocks": 0, "box_iou50": 0, "box_n": 0,
            "flag": {"flagged_wrong": 0, "flagged_right": 0, "unflagged_wrong": 0, "unflagged_right": 0},
            "spurious_flag": {"flagged": 0, "unflagged": 0},
@@ -232,6 +235,7 @@ def score_page(page: dict, items: list[dict], fields: list[dict] | None = None) 
                 errors += len(_ws(b["text"]))
                 lc += char_errors("", b["text"], "collapse")
                 ln += char_errors("", b["text"], "remove")
+                char_pairs.append(pairs_from_ops(char_ops("", _ws(b["text"]))))
                 rec["spurious_blocks"] += 1
                 rec["spurious_flag"]["flagged" if flagged else "unflagged"] += 1
             continue
@@ -245,6 +249,12 @@ def score_page(page: dict, items: list[dict], fields: list[dict] | None = None) 
         errors += edit_distance(_ws(ref), _ws(hyp))
         lc += char_errors(ref, hyp, "collapse")
         ln += char_errors(ref, hyp, "remove")
+        if _ws(ref) == _ws(hyp):
+            matched += len(_ws(ref))
+        else:
+            ops = char_ops(_ws(ref), _ws(hyp))
+            matched += sum(op == "M" for op, _, _ in ops)
+            char_pairs.append(pairs_from_ops(ops))
         offsets, pos, parts = {}, 0, []
         for k in ordered:
             t = _ws(items[k]["text"])
@@ -275,6 +285,8 @@ def score_page(page: dict, items: list[dict], fields: list[dict] | None = None) 
                 "ref_words": len(ref_text.split()), "status": page["status"],
                 "flags": page.get("quality_flags", []),
                 "special_items": len(special),
+                "exact_page": bool(normal) and oc.edits == 0,
+                "chars": _char_record(matched, merge_pairs(char_pairs), to_list),
                 "text": {"chars_collapse": lc.as_dict(), "chars_nospace": ln.as_dict(), "order_chars": oc.as_dict(),
                          "order_words_raw": ow.as_dict(), "order_words_normalized": own.as_dict()},
                 "detection": score_detection(blocks, items)})
@@ -282,6 +294,14 @@ def score_page(page: dict, items: list[dict], fields: list[dict] | None = None) 
         owner_normal = {k: j for k, j in owner.items() if k in normal_set}
         rec["fields"] = score_fields(fields, items, blocks, owner_normal, block_refs)
     return rec
+
+
+def _char_record(matched: int, pairs: dict, to_list) -> dict:
+    return {"matched": matched,
+            "sub": sum(n for (r, h), n in pairs.items() if r and h),
+            "del": sum(n for (r, h), n in pairs.items() if r and not h),
+            "ins": sum(n for (r, h), n in pairs.items() if h and not r),
+            "pairs": to_list(pairs)}
 
 
 # ---------------------------------------------------------------- aggregation
@@ -366,6 +386,15 @@ def summarize(pages: list[dict]) -> dict:
     occ = sum(p["occluded_items"] for p in tp)
     out["occluded_items_flagged"] = _r(sum(p["occluded_items_flagged"] for p in tp), occ)
     out["occluded_items_flagged_counts"] = frac(sum(p["occluded_items_flagged"] for p in tp), occ)
+    ch = [p for p in tp if "chars" in p and "text" in p]
+    if ch:
+        from .confusion import from_list, merge_pairs, summarize_confusion
+        matched = sum(p["chars"]["matched"] for p in ch)
+        out["character_accuracy"] = frac(matched, sum(p["text"]["chars_collapse"]["ref_len"] for p in ch))
+        out["exact_pages"] = frac(sum(1 for p in ch if p.get("exact_page")), len(ch))
+        out["confusion"] = summarize_confusion(merge_pairs(from_list(p["chars"]["pairs"]) for p in ch), matched)
+        out["_confusion_pairs"] = [[r, h, n] for (r, h), n in
+                                   merge_pairs(from_list(p["chars"]["pairs"]) for p in ch).items()]
     dets = [p["detection"] for p in tp if "detection" in p]
     if dets:
         out["detection"] = summarize_detection(dets)

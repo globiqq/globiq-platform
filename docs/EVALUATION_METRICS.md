@@ -132,3 +132,42 @@ Synthetic only (4 document types, 6 layout families, 3 seeds, English, one rende
 family-disjoint from dev (1–3 vs 4–6), but shares party names (96% of test occurrences), payment terms (100%), goods
 descriptions (100%) and about half of the addresses with dev (`leakage.py`, section 8 of each report). No real document
 has been evaluated; no figure here is a real-world accuracy figure.
+
+## 9. Report metrics added in v0.5 (terminal, Markdown, HTML report)
+
+Every figure below is computed from the same page records as sections 2–6; nothing is estimated.
+
+| Metric | Unit | Definition |
+|---|---|---|
+| CER | characters | `text.chars_collapse` (section 2): line units, whitespace collapsed, edits / reference characters |
+| Character accuracy | characters | reference characters aligned to an identical OCR character (`M` steps of the alignment below) / reference characters, same line units as CER. Equals (reference − substitutions − deletions) / reference, so it lies in [0, 1] and ignores insertions; read it together with CER, which counts insertions. |
+| WER raw / normalized | words | section 2 |
+| Exact line accuracy | lines | `block_exact` (section 2) |
+| Exact page accuracy | pages | pages whose whole text in reading order equals the reference in upright row order (whitespace collapsed), i.e. reading-order character edits = 0 / pages with ground-truth text |
+| Detection P / R / F1, missing, extra, merged | boxes | section 3 |
+| Fragmented strings | items | a printed string with two or more OCR boxes each lying ≥ 50% inside it (intersection / box area). Counted alongside the section-3 buckets, not instead of them. |
+| Critical field accuracy | field values | `fields.critical.exact_match` (section 5) |
+| Critical CER | characters | over critical values that have a covering line or are missing: Levenshtein(value, OCR value) / value length; a missing value counts as all deleted; values that are not visible are left out |
+| Critical errors flagged / not flagged | field values | TP / FN of the field-level warning confusion matrix (section 4) |
+| Successful / failed page rate | pages | pages with status ≠ `failed` / all pages of scored documents (seeded cases included); failures split into expected (the seeded corrupt files) and unexpected |
+| Skipped documents | documents | selected documents that could not be scored: no request, request rejected, OCR error, or (with `--rescore`) no saved response. Each is listed with its reason. |
+| Time per page: average / median / max | documents | page-weighted mean, median and maximum of the per-document mean seconds per page (section 6). True per-page latency is not measured. |
+
+**Character alignment (confusion analysis).** For every line unit, Levenshtein alignment with unit costs between the
+whitespace-collapsed reference and OCR text; one optimal path is taken with the fixed preference
+match/substitution → deletion → insertion. A substitution is an (actual, predicted) pair; a deletion is (actual, ∅); an
+insertion is (∅, predicted); a space is shown as ␠. Strings no line covers are all deletions; lines over no printed
+text are all insertions. The number of non-match steps equals the CER numerator exactly. Where several optimal paths
+exist, the preference decides which pair an edit is reported as; the totals do not change. The matrix (rows actual,
+columns predicted) covers the 15 characters most involved in substitutions plus ∅.
+
+**Groupings.** *Document type* comes from the manifest metadata (types are discovered, not assumed). *Image condition*
+is the damage the generator applied (dataset evidence). *Detected flag* groups pages by the quality flags the pipeline
+itself raised, which also works on real documents; a page with several flags appears in several rows. Seeded test
+cases are excluded from all groupings. The best and worst document types are ranked by line CER.
+
+**Splits and sources.** `--split validation` is the development split (families 1–3, the only split used for
+tuning); `--split test` is the held-out split. The manifest field `source` (`synthetic` by default, or `real`)
+selects the data; `--source` evaluates one source at a time, so synthetic and real results are never aggregated
+together. A page whose truth has `"items": null`, or a document without a truth file, has no ground truth: it is
+counted in processing time and failure rate and listed as N/A for accuracy, never scored as correct or wrong.

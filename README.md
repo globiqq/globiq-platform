@@ -1,6 +1,6 @@
 # Globiq OCR component
 
-**Version 0.4** · OCR only · handoff interface 0.1 · offline, CPU only · Windows and Linux
+**Version 0.5** · OCR only · handoff interface 0.1 · offline, CPU only · Windows and Linux
 
 Reads the text on page images for the Globiq Document Agent and returns it in Ragab's handoff format
 (`ocr_response/0.1`). For each requested page it returns:
@@ -25,9 +25,9 @@ those belong to Ragab's side (NLP / integration).
 | [`docs/Asmaa_OCR_CV_Spec.md`](docs/Asmaa_OCR_CV_Spec.md) | Design, decisions, interface details, measured results, limitations |
 | [`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md) | Exact definition, unit and denominator of every metric |
 | [`docs/implementation_rulings.md`](docs/implementation_rulings.md) | Decisions taken where the specification was silent |
-| [`docs/CHANGES_v0.4.md`](docs/CHANGES_v0.4.md), [`docs/CHANGES_v0.3.md`](docs/CHANGES_v0.3.md) | What changed in each version |
+| [`docs/CHANGES_v0.5.md`](docs/CHANGES_v0.5.md), [`v0.4`](docs/CHANGES_v0.4.md), [`v0.3`](docs/CHANGES_v0.3.md) | What changed in each version |
 | [`handoff_spec/`](handoff_spec/) | Ragab's interface package (unchanged): specification, schemas, validator, samples |
-| [`reports/ocr_eval_test.md`](reports/ocr_eval_test.md) | Latest held-out evaluation report (synthetic data) |
+| [`reports/synthetic-test/ocr_evaluation_report.md`](reports/synthetic-test/ocr_evaluation_report.md) | Latest held-out evaluation report (synthetic data); detailed version in `reports/ocr_eval_test.md` |
 
 ## Requirements
 
@@ -70,7 +70,7 @@ export PYTHONPATH=src
 python -m pytest -q
 ```
 
-Expected: **126 passed** on Linux; **125 passed, 1 skipped** on Windows (the POSIX file-permission test). The fonts used
+Expected: **143 passed** on Linux; **142 passed, 1 skipped** on Windows (the POSIX file-permission test). The fonts used
 to generate test documents are bundled in `fonts/` and checked against `fonts/SHA256SUMS`, so results match across
 machines.
 
@@ -128,34 +128,57 @@ resp = process_request(req, Path("outgoing"))   # dict in ocr_response/0.1 forma
 
 Responses for Ragab's 10 sample documents are in `handoff_spec/incoming/`.
 
-## Evaluation (synthetic documents)
+## Evaluation
 
-The generated dataset (about 230 MB) is not stored in the repository; build it once:
+The generated synthetic dataset (about 230 MB) is not stored in the repository; build it once:
 
 ```bash
-python -m globiq_ocr.cli evaluate --build eval/ocr                          # 816 documents, a few minutes
-python -m globiq_ocr.cli evaluate --data eval/ocr --split test --limit 30   # quick check
-python -m globiq_ocr.cli evaluate --data eval/ocr --split dev               # families 1-3 (tuning)
-python -m globiq_ocr.cli evaluate --data eval/ocr --split test              # families 4-6 (held out), ~10 min on 2 cores
-python -m globiq_ocr.cli evaluate --data eval/ocr --split test --rescore    # re-score saved responses, no OCR
+python -m globiq_ocr.cli evaluate --build eval/ocr                               # 816 documents, a few minutes
+python -m globiq_ocr.cli evaluate --data eval/ocr --split test --limit 30        # quick check
+python -m globiq_ocr.cli evaluate --data eval/ocr --split validation             # families 1-3 (the tuning split)
+python -m globiq_ocr.cli evaluate --data eval/ocr --split test                   # families 4-6, held out, ~10 min
+python -m globiq_ocr.cli evaluate --data eval/ocr --split test --rescore         # re-score saved responses, no OCR
 ```
 
-Reports are written to `reports/ocr_eval_<split>.md` (readable) and `.json` (every number with its numerator and
-denominator). A run overwrites the reports in `reports/`; copy them first if you want to compare.
+Options: `--source synthetic|real` (default synthetic; the two are never mixed), `--report DIR` (default `reports`),
+`--format table|json` (`json` prints the previous one-line summary), `--no-charts`. `--split dev` still works and is the
+same as `validation`.
 
-**All evaluation numbers are synthetic-data results.** They describe behaviour under controlled conditions and are not
-real-world accuracy figures. Latest held-out test results (`reports/ocr_eval_test.md`):
+The command prints a report like a classification report — overall metrics with numerators and denominators, results
+by document type, by image condition and by detected quality flag, critical-field analysis, warning effectiveness,
+character confusion pairs, reliability, and every metric that cannot be measured, as N/A with the reason. It also
+writes, in `reports/<source>-<split>/` (for example `reports/synthetic-test/`):
+
+| File | Contents |
+|---|---|
+| `ocr_evaluation_report.txt` / `.md` / `.html` | The report (HTML is self-contained, charts embedded) |
+| `ocr_evaluation_report.json` | Every number, with numerator and denominator |
+| `character_confusion.csv`, `character_confusion_matrix.csv` | All character error pairs; actual × predicted matrix |
+| `per_document.csv` | One row per document, skipped documents included with the reason |
+| `charts/*.png` | CER and WER by document type, quality conditions, precision vs recall, confusion heatmap, time distribution (needs `pip install matplotlib`; optional) |
+
+The previous files (`reports/ocr_eval_<split>.md/.json`, `reports/ocr_scores_<split>.json`) are still written. A run
+overwrites earlier reports for the same split; copy them first if you want to compare.
+
+**Real documents:** add them to the manifest with `"source": "real"`. Pages with ground truth (`items` in the truth
+file) are scored like synthetic pages; pages with `"items": null`, or documents without a truth file, count only for
+processing time and failure rate.
+
+**All current numbers are synthetic-data results.** They are not real-world accuracy figures. Latest held-out test
+results (`reports/synthetic-test/ocr_evaluation_report.md`):
 
 | Metric | Value |
 |---|---|
-| Line CER | 2.53% (6,447 / 254,650 characters) |
-| Reading-order WER, raw / normalized | 9.25% / 8.62% (of 42,150 words) |
-| Box detection precision / recall (IoU ≥ 0.5, one-to-one) | 85.8% / 66.8% |
-| Critical values (identifiers, amounts, quantities, dates, currency) copied exactly | 84.3% (7,900 / 9,372) |
+| CER / character accuracy | 2.53% / 97.80% (of 254,650 characters) |
+| WER, raw / normalized | 9.25% / 8.62% (of 42,150 words) |
+| Exact lines / exact pages | 89.83% (14,005 / 15,591) / 36.12% (151 / 418) |
+| Detection precision / recall / F1 (IoU ≥ 0.5) | 85.75% / 66.77% / 75.08% |
+| Critical values copied exactly / critical CER | 84.29% (7,900 / 9,372) / 5.16% |
 | Wrong critical values without a `low_confidence` warning | 391 of 1,026 |
-| `low_confidence` on lines: recall / precision | 69.7% / 65.8% |
-| Page status correct | 439 / 439 |
-| Seconds per page (per-document mean): median / p95 | 2.52 / 3.51 |
+| Pages failed | 3 of 439 (all three are the seeded corrupt files) |
+| Seconds per page (per-document mean): average / median / max | 2.60 / 2.52 / 4.17 |
+
+Metric definitions: [`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md).
 
 ## Project layout
 
@@ -171,7 +194,8 @@ globiq-ocr/
     safety.py           private temp folder, log redaction
     platform_paths.py   bundled fonts and Tesseract data folder (Windows / Linux)
     vendor/             Ragab's validator, unchanged
-    evaluation/         generator, degrade, run, report, metrics, detection, fields, leakage
+    evaluation/         generator, degrade, run, metrics, detection, fields, confusion, leakage,
+                        report_model (terminal/Markdown), report_files (JSON/HTML/CSV/charts), report (detailed)
     cli.py              run | ocr | evaluate
   tests/                unit and end-to-end tests (pytest)
   fonts/                generator fonts, licences, SHA256SUMS

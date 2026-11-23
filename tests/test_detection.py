@@ -82,3 +82,15 @@ def test_box_on_occluded_string_is_ignored_not_a_false_positive():
 def test_no_boxes_at_all():
     s = summarize_detection([score_detection([], items(INV))])
     assert (s["tp"], s["fp"], s["fn"]) == (0, 0, 1) and s["precision"]["rate"] is None and s["f1"] is None
+
+
+def test_fragmented_string_is_counted():
+    # one printed string [0,0,200,10] read as two boxes, each lying inside it
+    s = summarize_detection([score_detection(blk([0, 0, 95, 10], [105, 0, 200, 10]), items([0, 0, 200, 10]))])
+    assert s["fragmented_items"] == 1 and s["fragment_blocks"] == 2
+    assert (s["tp"], s["fp"], s["fn"]) == (0, 2, 1)  # IoU of each half is below 0.5
+
+
+def test_not_fragmented_when_one_box_covers_the_string():
+    s = summarize_detection([score_detection(blk([0, 0, 200, 10]), items([0, 0, 200, 10]))])
+    assert s["fragmented_items"] == 0 and s["fragment_blocks"] == 0

@@ -15,10 +15,15 @@ from .fields import base_name, category_of
 _ADDRESS = re.compile(r"^\d+\s+\S.*,\s*\S")  # heuristic: house number, street, then ', city'
 
 
+def _synthetic(manifest: list[dict]) -> list[dict]:
+    """Regular synthetic documents that carry generator metadata (real documents are not part of this check)."""
+    return [m for m in manifest if m.get("source", "synthetic") == "synthetic" and not m.get("special")
+            and all(k in m for k in ("doc_type", "family", "seed", "split"))]
+
+
 def _base_docs(root: Path, split: str) -> list[dict]:
-    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-    stems = sorted({f"{m['doc_type']}_f{m['family']}_s{m['seed']}" for m in manifest
-                    if m["split"] == split and not m["special"]})
+    manifest = _synthetic(json.loads((root / "manifest.json").read_text(encoding="utf-8")))
+    stems = sorted({f"{m['doc_type']}_f{m['family']}_s{m['seed']}" for m in manifest if m["split"] == split})
     out = []
     for s in stems:
         p = root / "_base" / f"{s}.truth.json"
@@ -48,7 +53,7 @@ def analyze(root: Path) -> dict | None:
     dev, test = _base_docs(root, "dev"), _base_docs(root, "test")
     if not dev or not test:
         return None
-    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    manifest = _synthetic(json.loads((root / "manifest.json").read_text(encoding="utf-8")))
     fam = {s: sorted({m["family"] for m in manifest if m["split"] == s}) for s in ("dev", "test")}
     types = {s: sorted({m["doc_type"] for m in manifest if m["split"] == s}) for s in ("dev", "test")}
     cats: dict[str, dict] = {}
@@ -67,7 +72,7 @@ def analyze(root: Path) -> dict | None:
         cats[k] = {"test_distinct": len(distinct), "shared_distinct": len(shared),
                    "test_occurrences": len(occ), "shared_occurrences": sum(1 for o in occ if o in ds),
                    "share_of_test_occurrences": round(sum(1 for o in occ if o in ds) / len(occ), 4) if occ else None,
-                   "examples": sorted(shared, key=len, reverse=True)[:3]}
+                   "examples": sorted(shared, key=lambda x: (-len(x), x))[:3]}
     return {"unit": "generated documents (one per type/family/seed; damage conditions not counted twice)",
             "documents": {"dev": len(dev), "test": len(test)},
             "layout_families": fam, "families_shared": sorted(set(fam["dev"]) & set(fam["test"])),

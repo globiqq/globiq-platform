@@ -97,3 +97,12 @@ def test_markdown_report_is_generated_with_counts_and_synthetic_label(tmp_path):
     assert "not** detection accuracy" in md
     assert "`INV-1` | `INV-l`" in md  # the unflagged wrong invoice number is listed
     assert "Per-page latency was not measured" in md
+
+
+def test_console_fallback_for_windows_code_pages():
+    from globiq_ocr.evaluation.report_model import to_console
+    text = "O -> 0  |  . -> ∅  |  ∅ -> ␠"
+    assert to_console(text, "utf-8") == text
+    out = to_console(text, "cp1252")
+    assert out == "O -> 0  |  . -> (none)  |  (none) -> (space)"
+    out.encode("cp1252")

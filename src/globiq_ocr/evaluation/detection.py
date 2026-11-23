@@ -15,6 +15,8 @@ Matching strategy (documented in docs/EVALUATION_METRICS.md):
    - duplicate: has IoU >= threshold with an item that another block already matched.
    - ignored: covers >= COVER_THRESHOLD of an occluded / cut item and of no normal item (it reads text that is excluded
      from the reference, so it is neither a true nor a false positive).
+5. Fragmented item: two or more blocks each lie at least COVER_THRESHOLD inside the item (intersection / block area),
+   i.e. one printed string was returned as several boxes. Reported in addition to the buckets above.
 """
 from __future__ import annotations
 
@@ -95,7 +97,11 @@ def score_detection(blocks: list[dict], items: list[dict], thr: float = IOU_THRE
             ug["partial"] += 1
         else:
             ug["missed"] += 1
+    inside = [[(_inter(g, p) / _area(p) if _area(p) > 0 else 0.0) >= COVER_THRESHOLD for g in gts] for p in preds]
+    frag_items = [gi for gi in range(len(gts)) if sum(inside[pi][gi] for pi in range(len(preds))) >= 2]
+    frag_blocks = {pi for gi in frag_items for pi in range(len(preds)) if inside[pi][gi]}
     return {"gt": len(gts), "pred": len(preds) - ignored, "tp": len(pairs), "ignored_pred": ignored,
+            "fragmented_items": len(frag_items), "fragment_blocks": len(frag_blocks),
             "pred_without_box": len(blocks) - len(boxed), "excluded_gt_special": len(specials),
             "unmatched_pred": up, "unmatched_gt": ug, "merged_blocks": len(merged),
             "items_in_merged_blocks": sum(1 for gi in range(len(gts)) if any(cov[pi][gi] >= COVER_THRESHOLD for pi in merged)),
@@ -131,5 +137,7 @@ def summarize_detection(pages: list[dict]) -> dict:
             "unmatched_pred": {k: sum(pg["unmatched_pred"][k] for pg in pages)
                                for k in ("merged", "duplicate", "partial", "spurious")},
             "merged_blocks": s("merged_blocks"), "items_in_merged_blocks": s("items_in_merged_blocks"),
+            "fragmented_items": sum(p.get("fragmented_items", 0) for p in pages),
+            "fragment_blocks": sum(p.get("fragment_blocks", 0) for p in pages),
             "ignored_pred": s("ignored_pred"), "pred_without_box": s("pred_without_box"),
             "excluded_gt_special": s("excluded_gt_special")}

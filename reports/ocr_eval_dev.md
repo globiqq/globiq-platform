@@ -1,4 +1,4 @@
-# OCR evaluation — dev split
+# OCR evaluation — synthetic, dev split
 
 > **Synthetic-data evaluation.** Every number below comes from documents generated for this evaluation (ReportLab layouts, rendered at 150 DPI, damaged on purpose). The ground truth is exact by construction. No real scanned or photographed trade document was evaluated, so **none of these figures is a real-world accuracy figure.** The test split is held out from tuning, not a real-world validation set.
 

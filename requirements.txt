@@ -6,5 +6,7 @@ pytesseract>=0.3.10
 # evaluation (test-document generation and rendering)
 pypdfium2>=4
 reportlab>=4
+# optional: charts in the evaluation report (the report works without it)
+# matplotlib>=3.7
 # development
 pytest>=8

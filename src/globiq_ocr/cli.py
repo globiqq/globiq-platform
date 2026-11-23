@@ -2,7 +2,7 @@
 
   run       answer every request in an outgoing/ folder into an incoming/ folder (handoff 0.1 transport)
   ocr       answer one request.json
-  evaluate  build / run the synthetic OCR evaluation
+  evaluate  build / run the OCR evaluation and write the reports
 """
 from __future__ import annotations
 
@@ -26,10 +26,16 @@ def main(argv: list[str] | None = None) -> int:
     oc.add_argument("--request", type=Path, required=True)
     oc.add_argument("--images-root", type=Path, required=True, help="folder the request's image_file paths start from")
     oc.add_argument("-o", "--output", type=Path, help="response.json path (default: stdout)")
-    ev = sub.add_parser("evaluate", help="synthetic OCR evaluation")
+    ev = sub.add_parser("evaluate", help="OCR evaluation against ground truth")
     ev.add_argument("--build", type=Path, help="generate the synthetic dataset into this folder")
     ev.add_argument("--data", type=Path, help="dataset folder")
-    ev.add_argument("--split", choices=["dev", "test", "all"], default="dev")
+    ev.add_argument("--split", choices=["dev", "validation", "test", "all"], default="dev",
+                    help="validation = dev (layout families 1-3, used for tuning); test = held out")
+    ev.add_argument("--source", choices=["synthetic", "real"], default="synthetic",
+                    help="manifest 'source' to evaluate; synthetic and real documents are never mixed")
+    ev.add_argument("--format", choices=["table", "json"], default="table",
+                    help="terminal output: report tables (default) or the previous one-line JSON summary")
+    ev.add_argument("--no-charts", action="store_true", help="do not draw charts (they need matplotlib)")
     ev.add_argument("--report", type=Path, default=Path("reports"))
     ev.add_argument("--accept-conf", type=float)
     ev.add_argument("--limit", type=int)

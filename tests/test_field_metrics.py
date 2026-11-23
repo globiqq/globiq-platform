@@ -114,3 +114,21 @@ def test_field_refs_map_values_to_printed_items():
     assert unmapped == 0
     assert refs[1] == [{"name": "bl_number", "value": "MAEU1", "item_index": 0, "category": "identifier"},
                        {"name": "carrier", "value": "Hapag-Lloyd", "item_index": 1, "category": "other"}]
+
+
+def test_critical_character_error_rate_by_hand():
+    pages = []
+    cases = [("A: GB09", "GB09", "A: GBO9", ()),     # 1 edit over 4 characters
+             ("A: 18.19", "18.19", "A: 1819", ()),  # 1 edit over 5
+             ("A: 7.00", "7.00", "A: 7.00", ())]    # 0 over 4
+    for printed, value, read, flags in cases:
+        its = [{"text": printed, "box_px": [0, 0, 100, 10]}]
+        pages.append(score_page(page(B(0, read, [0, 0, 100, 10], flags)), its,
+                                fields=[F("total_value", value, 0)])["fields"])
+    its = [{"text": "Qty", "box_px": [0, 0, 50, 10]}, {"text": "42", "box_px": [0, 40, 50, 50]}]
+    pages.append(score_page(page(B(0, "Qty", [0, 0, 50, 10])), its, fields=[F("total_value", "42", 1)])["fields"])
+    its = [{"text": "A: 5.00", "box_px": [0, 0, 100, 10], "occluded": True}]
+    pages.append(score_page(page(B(0, "A: 5.0#", [0, 0, 100, 10])), its, fields=[F("total_value", "5.00", 0)])["fields"])
+    s = summarize_fields(pages)["by_category"]["amount"]
+    # missing "42" counts as 2 deletions; the occluded value is excluded from the character rate
+    assert s["cer"] == {"edits": 4, "ref_len": 15, "rate": round(4 / 15, 4)}
