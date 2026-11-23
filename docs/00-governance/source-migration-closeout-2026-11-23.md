@@ -55,7 +55,7 @@ Each stage commit contains exactly its stage inventory, all as additions. No exi
 2. **Line endings.** 201 text sources in stages 05–16 (mostly CSV registers) use CRLF. The repository has `core.autocrlf=true` locally and no `.gitattributes`, so these files were staged with a per-command `core.autocrlf=false` override. That keeps the committed bytes equal to the manifest. No repository configuration was changed.
 3. **HOLD stages 10_BA6 and 16_SD6.** The plan marked these HOLD for binary and archive review. All 19 ZIP archives (9 BA, 10 SD) are listed in the stage inventory and were committed unchanged. Member listings were reviewed: they contain documentation, diagrams, registers and synthetic JSON examples only, with no nested archives, PDFs or raw evidence. Whether the team needs the binary archives in addition to the unpacked trees remains open for review.
 4. **System Design diagram renders.** System Design sources include 101 diagram source files (`.puml`, `.mmd`), with SD06 contributing 36 PlantUML and 9 Mermaid. The package contains no rendered SD images. All 18 PNG and 10 SVG renders belong to BA03–BA07. This matches SD09's own record that no independent render or semantic gate was executed.
-5. **DOCX metadata.** 19 BA DOCX files carry organisational author metadata only (for example `Globiq Project`). `Globiq_BA03_Complete_Baseline.docx` contains embedded Word comments. The comments were preserved and still need content review.
+5. **DOCX metadata.** 19 BA DOCX files carry organisational author metadata only (for example `Globiq Project`). `Globiq_BA03_Complete_Baseline.docx` contains an empty Word comments XML part with zero comments, zero tracked changes and zero hidden text. *(Corrected in the pre-push audit: the earlier version of this item wrongly inferred comments from the presence of that XML part.)*
 6. **Executable helpers.** Eight QA/render scripts (`.py`, `.sh`) in the SD05–SD09 source trees were imported as source artifacts only. They were not executed.
 7. **Exclusions log.** No file was excluded at stage level. Exclusions upstream of this package (embedded duplicate BA ZIP, duplicate Discovery upload, restricted evidence binaries, standalone AI Architecture) are recorded in the intake audit.
 
@@ -70,6 +70,6 @@ Integrity checks confirm byte preservation only. They do not establish licensing
 ## Remaining gates
 
 - Push the branch and confirm PR #1 file navigation and head SHA.
-- Review rights and confidentiality for the binary archives and DOCX comments before any visibility change.
+- Review rights and confidentiality for the binary archives before any visibility change.
 - Decide on the stage 04 path deviation and whether duplicate binary archives are retained.
 - Obtain explicit founder/team approval before merging PR #1.
