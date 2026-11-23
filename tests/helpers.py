@@ -9,7 +9,9 @@ from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+from globiq_ocr.platform_paths import sans_font
+
+FONT = sans_font()
 
 
 def text_pdf(path: Path, pages: list[list[tuple[float, float, str]]], size: int = 11) -> Path:

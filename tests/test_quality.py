@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
 
+from globiq_ocr.platform_paths import sans_font
 from globiq_ocr.quality import assess_page
 from helpers import text_image
 
@@ -63,7 +64,7 @@ def _page150(font_px):
     from PIL import Image, ImageDraw, ImageFont
     img = Image.new("RGB", (1240, 1754), "white")
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", font_px)
+    f = ImageFont.truetype(sans_font(), font_px)
     for i in range(30):
         d.text((80, 100 + 50 * i), f"Line {i}: Pallets 12 x 40 kg, HS 8471.30, total 2,500.00", fill="black", font=f)
     return np.array(img)

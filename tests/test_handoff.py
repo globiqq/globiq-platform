@@ -5,9 +5,10 @@ import pytest
 from PIL import Image, ImageDraw, ImageFont
 
 from globiq_ocr.handoff import process_request, run_folder
+from globiq_ocr.platform_paths import sans_font
 from globiq_ocr.vendor.ocr_handoff_validator import validate_response
 
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONT = sans_font()
 DOC = "d_0123456789ab"
 
 

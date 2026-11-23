@@ -4,9 +4,11 @@ import stat
 
 import pytest
 
+from globiq_ocr.platform_paths import IS_WINDOWS
 from globiq_ocr.safety import private_workdir, install_redacting_logger
 
 
+@pytest.mark.skipif(IS_WINDOWS, reason="POSIX file modes are not enforced on Windows")
 def test_workdir_permissions_and_cleanup():
     with private_workdir() as d:
         assert d.is_dir()

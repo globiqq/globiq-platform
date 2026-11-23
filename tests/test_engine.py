@@ -4,6 +4,7 @@ import cv2
 import pytest
 
 from globiq_ocr.engines import OcrTimeout, TesseractEngine
+from globiq_ocr.platform_paths import IS_WINDOWS, tessdata_dir
 from helpers import text_image
 
 
@@ -26,7 +27,7 @@ def test_recognizes_words_with_boxes(page, no_network):
 
 def test_model_digest_and_version():
     eng = TesseractEngine()
-    with open("/usr/share/tesseract-ocr/5/tessdata/eng.traineddata", "rb") as f:
+    with open(tessdata_dir() / "eng.traineddata", "rb") as f:
         assert eng.model_digest == hashlib.sha256(f.read()).hexdigest()
     assert eng.name == "tesseract" and eng.version.startswith("5.")
 

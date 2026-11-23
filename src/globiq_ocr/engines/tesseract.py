@@ -7,10 +7,10 @@ from pathlib import Path
 import numpy as np
 import pytesseract
 
+from ..platform_paths import tessdata_dir
 from ..types import Box, Word
 from .base import OcrTimeout
 
-_TESSDATA = Path(os.environ.get("TESSDATA_PREFIX", "/usr/share/tesseract-ocr/5/tessdata"))
 
 
 class TesseractEngine:
@@ -20,7 +20,7 @@ class TesseractEngine:
         self.lang = lang
         self.psm = psm
         self.version = str(pytesseract.get_tesseract_version())
-        model = _TESSDATA / f"{lang}.traineddata"
+        model = tessdata_dir() / f"{lang}.traineddata"
         self.model_digest = hashlib.sha256(model.read_bytes()).hexdigest() if model.exists() else "unknown"
         self.config = f"--oem 1 --psm {psm} -c preserve_interword_spaces=1"
 

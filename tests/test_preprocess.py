@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
 
+from globiq_ocr.platform_paths import sans_font
 from globiq_ocr.preprocess import prepare
 from globiq_ocr.quality import assess_page
 from globiq_ocr.types import Box
@@ -76,7 +77,7 @@ def test_dark_header_is_inverted_in_cleaned_pass():
     img = Image.new("RGB", (1240, 1754), "white")
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, 1240, 260], fill=(20, 50, 140))
-    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 44)
+    f = ImageFont.truetype(sans_font(bold=True), 44)
     d.text((80, 90), "CREDIT NOTE", fill="white", font=f)
     d.text((80, 600), "Body text line here", fill="black", font=f)
     arr = np.array(img)
@@ -142,7 +143,7 @@ def test_dark_sidebar_is_never_cropped_away():
     sheet = [(60, 40), (1180, 80), (1150, 1720), (40, 1690)]
     d.polygon(sheet, fill=235)
     d.polygon([(60, 40), (300, 50), (290, 1700), (40, 1690)], fill=40)  # dark sidebar on the sheet
-    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 22)
+    f = ImageFont.truetype(sans_font(), 22)
     for i in range(12):
         d.text((80, 120 + 40 * i), f"Sidebar line {i}", fill=230, font=f)
         d.text((400, 160 + 60 * i), f"Body text line number {i}", fill=20, font=f)

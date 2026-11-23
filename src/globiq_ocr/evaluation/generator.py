@@ -16,32 +16,29 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
+from ..platform_paths import bundled_font
 from .trade_fields import FIELDS
 
 PT2PX = 300 / 72
 PAGE_W, PAGE_H = A4
-FONT_DIR = "/usr/share/fonts/truetype"
-FONTS = {  # family -> (regular, bold)
-    1: ("DejaVuSans", f"{FONT_DIR}/dejavu/DejaVuSans.ttf", f"{FONT_DIR}/dejavu/DejaVuSans-Bold.ttf"),
-    2: ("LiberationSerif", f"{FONT_DIR}/liberation/LiberationSerif-Regular.ttf",
-        f"{FONT_DIR}/liberation/LiberationSerif-Bold.ttf"),
-    3: ("Carlito", f"{FONT_DIR}/crosextra/Carlito-Regular.ttf", f"{FONT_DIR}/crosextra/Carlito-Bold.ttf"),
-    4: ("Inter", "/usr/share/fonts/opentype/inter/Inter-Regular.otf", "/usr/share/fonts/opentype/inter/Inter-Bold.otf"),
-    5: ("LiberationMono", f"{FONT_DIR}/liberation/LiberationMono-Regular.ttf",
-        f"{FONT_DIR}/liberation/LiberationMono-Bold.ttf"),
+FONTS = {  # family -> (registered name, regular file, bold file); all files live in fonts/
+    1: ("DejaVuSans", "DejaVuSans.ttf", "DejaVuSans-Bold.ttf"),
+    2: ("LiberationSerif", "LiberationSerif-Regular.ttf", "LiberationSerif-Bold.ttf"),
+    3: ("Carlito", "Carlito-Regular.ttf", "Carlito-Bold.ttf"),
+    4: ("FreeSans", "FreeSans.ttf", "FreeSansBold.ttf"),
+    5: ("LiberationMono", "LiberationMono-Regular.ttf", "LiberationMono-Bold.ttf"),
     # family 6 is the fresh held-out layout: added after tuning, never used to tune anything
-    6: ("Caladea", f"{FONT_DIR}/crosextra/Caladea-Regular.ttf", f"{FONT_DIR}/crosextra/Caladea-Bold.ttf"),
+    6: ("Caladea", "Caladea-Regular.ttf", "Caladea-Bold.ttf"),
 }
 _REGISTERED: set[str] = set()
 
 
 def _font(family: int, bold: bool = False) -> str:
-    name, reg, bld = FONTS[family]
-    if family == 4:  # reportlab cannot embed CFF-based OTF; use FreeSans as the 4th sans face
-        name, reg, bld = "FreeSans", f"{FONT_DIR}/freefont/FreeSans.ttf", f"{FONT_DIR}/freefont/FreeSansBold.ttf"
+    name, regular, bold_file = FONTS[family]
     fname = name + ("-Bold" if bold else "")
     if fname not in _REGISTERED:
-        pdfmetrics.registerFont(TTFont(fname, bld if bold else reg))
+        path = bundled_font(bold_file if bold else regular)
+        pdfmetrics.registerFont(TTFont(fname, path))
         _REGISTERED.add(fname)
     return fname
 
