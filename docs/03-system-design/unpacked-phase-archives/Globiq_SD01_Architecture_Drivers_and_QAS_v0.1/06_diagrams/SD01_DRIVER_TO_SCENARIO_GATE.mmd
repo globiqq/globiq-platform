@@ -1,0 +1,13 @@
+%% SD01-AUX-01 — EXPLORATORY ANALYSIS ONLY; NOT part of 45 planned diagrams
+flowchart TD
+  BA["Original BA candidates and BA09 handoff"] --> AD["12 architecture drivers — SD01 proposed"]
+  AD --> QAS["24 BA QR scenarios + 6 research-only scenarios"]
+  QAS --> F{"Rights and competent oracle?"}
+  F -->|"No / unknown"| X["Conceptual test design only; no production action"]
+  F -->|"Yes scoped"| E["Eligible for permitted controlled evaluation"]
+  E --> R{"Independent result and review?"}
+  R -->|"No"| X
+  R -->|"Yes"| D["Scoped design option review; separate approval still needed"]
+  D --> G{"Founder and domain Lane B gate?"}
+  G -->|"Not passed"| X
+  G -->|"Passed for chosen scope"| H["Eligible for limited committed design"]

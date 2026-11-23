@@ -1,0 +1,23 @@
+{
+  "qa_status": "DESK PASS; NO RENDER OR HUMAN SIGNOFF",
+  "files_before_manifest": 25,
+  "diagram_count": 8,
+  "diagram_planned_ids_reused": 7,
+  "diagram_new_supplemental": 1,
+  "roles": 18,
+  "external_candidates": 8,
+  "domain_concepts": 26,
+  "trust_boundaries": 10,
+  "negative_cases": 12,
+  "open_questions": 12,
+  "HC_coverage": 12,
+  "SD01_AD_count": 12,
+  "BA_original_requirement_count": 80,
+  "all_12_HC_covered": true,
+  "verified_source_input": "BA09 original archive; SD00 catalog; SD01 drivers/QAS; user Discovery baseline",
+  "render_status": "NOT EXECUTED (renderer unavailable)",
+  "scope_approval": "PENDING",
+  "human_review": "PENDING",
+  "build_approval": "NONE",
+  "sha256_manifest_check": "generated from byte content"
+}

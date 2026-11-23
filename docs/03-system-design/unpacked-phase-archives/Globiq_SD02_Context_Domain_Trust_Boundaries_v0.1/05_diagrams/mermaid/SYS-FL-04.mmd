@@ -1,0 +1,15 @@
+%% SYS-FL-04 | SD-02 v0.1 | 2026-10-25 | EXPLORATORY - NOT APPROVED FOR BUILD | alternative NONE
+%% Source: BA09-06 + original BA/Discovery; no production decisions.
+flowchart LR
+    R1["RJ-01: independently discover / qualify possible partner"]
+    Q["RFQ and source-qualified offer"]
+    H{"Human commercial choice & applicable scope?"}
+    R2["RJ-02: existing trade reference / evidence review"]
+    EX["Company already has supplier/PO/relationship"]
+    END1["Stop at sourcing: no execution commitment"]
+    R1 --> Q --> H
+    H -->|No or unknown| END1
+    H -.->|Optional permitted handoff| R2
+    EX -->|Standalone entry; NO RJ-01 prerequisite| R2
+    classDef uncertain fill:#fffbeb,stroke:#92400e,color:#111827;
+    class H uncertain

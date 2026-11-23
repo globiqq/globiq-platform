@@ -1,0 +1,17 @@
+%% Globiq / SD-00 / EXPLORATORY / NO BUILD / 2026-10-25
+%% Sources: RJ-01; RJ-02; HC-01; HC-05; HC-11; BA09-06
+flowchart LR
+    Buyer[Importer or Buyer]
+    Exporter[Exporter or Supplier]
+    Reviewer[Authorized reviewer]
+    Approver[Competent business approver]
+    Ext[External organization or data source - optional]
+    Rights[Rights holder and policy authority]
+    G[Globiq proposed information and coordination boundary]
+    Buyer -.->|RJ-01 buyer needs or independent RJ-02 context| G
+    Exporter -.->|Offer or authorized evidence when relevant| G
+    Reviewer -.->|Scoped review requests| G
+    Approver -.->|Independent human decision| G
+    Rights -.->|Rights are evaluated, not inferred| G
+    G -.->|Only with qualified integration and rights| Ext
+    G -.->|Unknown or unverified remains explicit| Reviewer

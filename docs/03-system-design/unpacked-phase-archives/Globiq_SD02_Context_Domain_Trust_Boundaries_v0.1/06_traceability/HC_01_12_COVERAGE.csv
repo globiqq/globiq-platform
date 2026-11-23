@@ -1,0 +1,13 @@
+﻿Handoff_Contract,Proposed_SD02_Coverage,Status,Limits
+HC-01,UML-UC-02;UML-CL-01;SYS-FL-01,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-02,UML-CL-01;SYS-FL-05,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-03,UML-UC-02;UML-CL-01;SYS-FL-07,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-04,UML-UC-02;UML-CL-01;SD02-TB-01,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-05,UML-UC-02;SYS-FL-05;SD02-TB-01,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-06,SYS-FL-07;UML-UC-02,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-07,SYS-FL-07;UML-CL-01,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-08,SYS-FL-01;SYS-FL-07,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-09,UML-UC-02;SYS-FL-01,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-10,SYS-FL-05;SD02-TB-01,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-11,UML-UC-01;SYS-FL-04;SYS-FL-01,Exploratory mapping,Source-origin HC controls preserved; no approval
+HC-12,SYS-FL-05;SD02-TB-01,Exploratory mapping,Source-origin HC controls preserved; no approval

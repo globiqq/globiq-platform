@@ -1,0 +1,42 @@
+' SD02 v0.1 | 2026-10-25 | EXPERIMENTAL / NOT APPROVED FOR BUILD
+' BA09-06; SD00 catalog. Alternative selected: NONE. Owner: Architecture review team (proposed).
+@startuml UML-UC-02
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam ArrowColor #334155
+skinparam rectangleBorderColor #64748B
+left to right direction
+actor "Importer operations staff
+(candidate operator)" as Ops
+actor "Qualified reviewer /
+case custodian" as Reviewer
+actor "Competent approver
+(not role-inferred)" as Approver
+actor "Disclosure authority
+(not uploader by default)" as Rights
+actor "Outside provider/party
+OPTIONAL/offline" as External
+rectangle "RJ-02 — existing trade reference
+SP-A/B/C/D alternatives; not selected" {
+usecase "Register authorized trade reference" as U1
+usecase "Assess source/versions & bounded evidence" as U2
+usecase "Qualify review and possible case" as U3
+usecase "Determine task vs decision authority" as U4
+usecase "Qualify external disclosure separately" as U5
+usecase "Record attributed reply and outcome limits" as U6
+usecase "Distinguish admin closure from business result" as U7
+}
+Ops --> U1
+Reviewer --> U2
+Reviewer --> U3
+Approver --> U4
+Rights --> U5
+External ..> U6 : Optional via approved channel
+Reviewer --> U7
+note bottom
+Actor-to-usecase = goal/hypothesis, NOT access grant.
+No mandatory partner registration, customs API or autonomous AI.
+Source: BA02.2/3, BA03, HC-01/03/04/05/06/07/09.
+end note
+@enduml

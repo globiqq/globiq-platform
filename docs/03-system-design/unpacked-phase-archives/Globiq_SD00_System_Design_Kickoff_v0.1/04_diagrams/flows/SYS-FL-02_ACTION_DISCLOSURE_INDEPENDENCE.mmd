@@ -1,0 +1,15 @@
+%% Globiq / SD-00 / EXPLORATORY / NO BUILD / 2026-10-25
+%% Sources: HC-04; HC-05; FR-013; QR-004; QR-010; QR-024
+flowchart TB
+    Request[Proposed business action or evidence exchange]
+    A{Is action permitted in scope and time?}
+    D{Is disclosure independently permitted?}
+    Hold[No effect and request competent review]
+    Restricted[Action review may continue without disclosing restricted content]
+    Candidate[Eligible to propose next step - not automatic execution]
+    Request --> A
+    A -->|No or unknown| Hold
+    A -->|Yes documented| D
+    D -->|No or unknown| Restricted
+    D -->|Yes documented| Candidate
+    Restricted --> Hold

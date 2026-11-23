@@ -1,0 +1,20 @@
+%% SD02-TB-01 | SD-02 v0.1 | 2026-10-25 | EXPLORATORY - NOT APPROVED FOR BUILD | alternative NONE
+%% Source: BA09-06 + original BA/Discovery; no production decisions.
+flowchart LR
+    IN["Actor or external document / untrusted message"]
+    I{"Correct principal & action competence?"}
+    R{"Separate purpose/recipient/data rights?"}
+    EV{"Source & relevant claim qualified?"}
+    OUT["Only scoped candidate claim / review path"]
+    STOP1["Hold consequential action; competent reviewer"]
+    STOP2["Hold unauthorized disclosure or derivative"]
+    STOP3["Unknown / qualified review needed"]
+    IN --> I
+    I -->|No / unknown| STOP1
+    I -->|Yes, applicable| R
+    R -->|No / unknown| STOP2
+    R -->|Yes, exact operation| EV
+    EV -->|Inconclusive| STOP3
+    EV -->|Scoped checks supported| OUT
+    classDef warn fill:#fff7ed,stroke:#c2410c,color:#111827;
+    class STOP1,STOP2,STOP3 warn

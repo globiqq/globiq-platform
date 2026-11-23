@@ -1,0 +1,17 @@
+﻿Edge_ID,From_Concept_or_Actor,To_Concept_or_Actor,Business_Relation_Possibility,Source_Anchors,Explicit_Non_Inference
+EDGE-01,ACT-01,DOM-01,Register contextual reference,HC-01;FR-001,Not ERP integration
+EDGE-02,ACT-12,DOM-07,Upload/document possession claim,HC-02;QR-004,No issuer or rights auto-authority
+EDGE-03,DOM-07,DOM-08,Attribution of bounded claim,BA06 DA-03;HC-02,No automatic authenticity
+EDGE-04,ACT-05,DOM-11,Qualify permissible data operation,HC-05;QR-004,Not blanket access grant
+EDGE-05,DOM-11,DOM-12,Separate disclosure review,FR-013;HC-05,Not conferred by action
+EDGE-06,ACT-03,DOM-17,Apply scoped commercial competence,BA02.3;HC-04,Unknown delegation holds action
+EDGE-07,DOM-13,DOM-14,Investigate bounded differences,HC-03;FR-005,No breach assumption
+EDGE-08,DOM-14,DOM-15,Case qualification when warranted,BA03-CQ-01…06;HC-03,No forced case
+EDGE-09,DOM-15,DOM-18,Track exchange claim,FR-014;FR-015,Sent does not mean delivered
+EDGE-10,DOM-15,DOM-22,Assess business disposition,HC-07;FR-027,No forced resolved state
+EDGE-11,DOM-15,DOM-21,Track admin lifecycle,HC-07;FR-023,No presumed business resolution
+EDGE-12,ACT-17,DOM-23,Define sourcing need,RJ-01;HC-11,No assumed complete fields
+EDGE-13,ACT-06,DOM-24,Return sourced supplier offer,RJ-01;HC-11,No live quantity proof
+EDGE-14,DOM-24,DOM-01,Optional handoff by authorized people,RJ-01;RJ-02;HC-11,RJ02 remains independent
+EDGE-15,ACT-16,DOM-26,Competent independently qualified oracle,BA06 GT-01;HC-10,No circular evaluation
+EDGE-16,DOM-25,DOM-17,Research output never action approval,BA06 GT-01;HC-10,No autonomous commercial action

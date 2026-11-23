@@ -1,0 +1,46 @@
+﻿Diagram_ID,Type,Layer,Question_or_Scenario,Source_Anchors,Distinct_Focus,State,Implementation_Commitment,Initial_Source_File
+UML-SQ-01,Sequence,Execution,Create existing trade context without supplier discovery,HC-01;FR-001;RJ-02,Cross-actor context reference and linkage confirmation,PLANNED / CONDITIONAL,NONE,
+UML-SQ-02,Sequence,Documents,Register new document version and supersession claim,HC-01;HC-02;FR-003;QR-006,Interaction with version owner and review record,PLANNED / CONDITIONAL,NONE,
+UML-SQ-03,Sequence,Data rights,Request scoped evidence read with right-holder challenge,HC-05;QR-004;UP-006,Read permission vs missing document,PLANNED / CONDITIONAL,NONE,
+UML-SQ-04,Sequence,AI / Documents,Optional extraction assistance with uncertain output,HC-02;AO-01;NT-07;G06-04,Review of unsupported fields without automatic Pass,PLANNED / CONDITIONAL,NONE,
+UML-SQ-05,Sequence,Exceptions,Review observation to candidate case handoff,HC-03;FR-006;FR-009;AC-011,Interaction preserving review-vs-breach,PLANNED / CONDITIONAL,NONE,
+UML-SQ-06,Sequence,Authority,Time-bound delegated action confirmation,HC-04;FR-011;FR-012;QR-015,Grantor vs assignee vs approver,PLANNED / CONDITIONAL,NONE,
+UML-SQ-07,Sequence,External exchange,Send notification and record transport evidence,HC-06;FR-014;QF-02,Not equating sent with delivered,PLANNED / CONDITIONAL,NONE,
+UML-SQ-08,Sequence,External exchange,Capture external response as attributed claim,HC-06;FR-015;QF-03,Not equating response with official effect,PLANNED / CONDITIONAL,NONE,
+UML-SQ-09,Sequence,Resolution,Submit correction and request independent verification,HC-07;FR-021;FR-023,Submission differs from verified correction,PLANNED / CONDITIONAL,NONE,
+UML-SQ-10,Sequence,Resolution,Request case closure retaining remaining duties,HC-07;FR-025;FR-027;AC-032,Administrative closure differs business resolution,PLANNED / CONDITIONAL,NONE,
+UML-SQ-11,Sequence,AI / Evaluation,AI versus deterministic baseline with independent oracle,HC-10;G06-02;G06-03;NT-13;NT-14,"Research evaluation, not live agent topology",SEED DRAFT / REVIEW REQUIRED,NONE,04_diagrams/uml/UML-SQ-11_AI_VS_RULES_RESEARCH.puml
+UML-SQ-12,Sequence,RJ01 Discovery,Parse new buyer need and return evidence-labelled candidates,HC-11;RJ-01;V-02,"Freshness and unknowns, separate journey",PLANNED / CONDITIONAL,NONE,
+UML-SQ-13,Sequence,RJ01 Commercial,RFQ offer exchange with independent human approval,RJ-01;V-02,"Offer before shipment documents, actor-authorized",PLANNED / CONDITIONAL,NONE,
+UML-SQ-14,Sequence,Security,Revocation while a pending action awaits approval,HC-04;HC-05;QR-015;UP-021,Avoid TOCTOU grant assumptions,PLANNED / CONDITIONAL,NONE,
+UML-SQ-15,Sequence,Physical evidence,Attribute inspection report to issuer and examination scope,RJ-02;V-04;HC-02,Upload not authenticity and not custody proof,PLANNED / CONDITIONAL,NONE,
+UML-AC-01,Activity,Alternatives,Manual process-only improvement candidate SP-A,SP-A;V-01;G-03,Non-software comparator and operator training,PLANNED / CONDITIONAL,NONE,
+UML-AC-02,Activity,Alternatives,Focused review/issue tool SP-B choice gates,SP-B;HC-03;V-03,Support vs inappropriate certainty,PLANNED / CONDITIONAL,NONE,
+UML-AC-03,Activity,Alternatives,Coordinated case intervention SP-C operating options,SP-C;HC-09;V-05,Value before coordination burden,PLANNED / CONDITIONAL,NONE,
+UML-AC-04,Activity,Alternatives,Optional invited collaborator SP-C+ eligibility,SP-C+;HC-09;QR-014;V-06,Partner declines but standalone persists,PLANNED / CONDITIONAL,NONE,
+UML-AC-05,Activity,Alternatives,Incumbent expansion/managed alternative SP-D,SP-D;V-01;V-07,Incumbent path without assumed Globiq architecture,PLANNED / CONDITIONAL,NONE,
+UML-AC-06,Activity,Business evidence,Qualification of direct comparability vs reconciliation,FR-002;HC-02;AC-003,Differences in comparison basis,PLANNED / CONDITIONAL,NONE,
+UML-AC-07,Activity,Business evidence,Evidence sufficiency and authenticity-unknown assessment,FR-004;FR-005;QR-003,Known/unsupported/inconclusive criteria,PLANNED / CONDITIONAL,NONE,
+UML-AC-08,Activity,Policy,Materiality / owner policy lookup fallback,HC-03;G04-03;FR-009,Unknown materiality is not presumed breach,PLANNED / CONDITIONAL,NONE,
+UML-AC-09,Activity,Policy,Independently evaluate action and disclosure eligibility,HC-05;QR-004;QR-010;QR-024,Separate decisions with distinct authorities,PLANNED / CONDITIONAL,NONE,
+UML-AC-10,Activity,Operations,"Pending deadline, timeout and escalation qualification",FR-016;HC-06;UP-018,"Clock, response missing, escalation alternatives",PLANNED / CONDITIONAL,NONE,
+UML-AC-11,Activity,Disputes,Reconcile competing positions without forced winner,FR-017;FR-024;HC-07,Disputed vs partially supported outcomes,PLANNED / CONDITIONAL,NONE,
+UML-AC-12,Activity,Physical verification,Risk-based evidence/inspection decision tree,RJ-02;V-04,"Pre/post inspection is contextual, not mandatory",PLANNED / CONDITIONAL,NONE,
+UML-AC-13,Activity,Costs,Offer-cost known/estimated/missing classification,RJ-01;V-02,No hallucinated live freight/duties,PLANNED / CONDITIONAL,NONE,
+UML-AC-14,Activity,Experimentation,Research/Oracle eligibility and test selection,HC-10;G06-02;G06-03;G06-04;FT-12,"Rights, GT independence and non-AI baseline",PLANNED / CONDITIONAL,NONE,
+UML-AC-15,Activity,Governance,Impact review after source/policy/decision version change,BA09-06;QF-01;CP-01;CP-04,"Traceability/change-control, not customer operational flow",PLANNED / CONDITIONAL,NONE,
+UML-UC-01,UseCase,Conceptual / Cross-cutting,Actor goals / RJ-01,RJ-01;HC-11;V-02,Independent buyer/supplier goals,SEED DRAFT / REVIEW REQUIRED,NONE,04_diagrams/uml/UML-UC-01_RJ01_ACTOR_GOALS.puml
+UML-UC-02,UseCase,Conceptual / Cross-cutting,Existing trade / role and goals,RJ-02;HC-01;HC-04,Optional partner involvement,SEED DRAFT / REVIEW REQUIRED,NONE,04_diagrams/uml/UML-UC-02_RJ02_ACTOR_GOALS.puml
+UML-ST-01,State,Conceptual / Cross-cutting,Review status conceptual distinctions,HC-03;FR-005;QR-012,Review not breach and inconclusive,SEED DRAFT / REVIEW REQUIRED,NONE,04_diagrams/uml/UML-ST-01_REVIEW_CONCEPTS.puml
+UML-ST-02,State,Conceptual / Cross-cutting,External exchange claim-status,HC-06;FR-014;FR-015;QF-02,Sent / delivered / responded separate,PLANNED / CONDITIONAL,NONE,
+UML-ST-03,State,Conceptual / Cross-cutting,Correction vs case closure vs business resolution,HC-07;FR-021;FR-023;FR-027,Not one boolean lifecycle,PLANNED / CONDITIONAL,NONE,
+UML-CL-01,Class,Conceptual / Cross-cutting,Business concept vocabulary only,BA09-06;HC-01;HC-05,NO physical data schema or multiplicities,SEED DRAFT / REVIEW REQUIRED,NONE,04_diagrams/uml/UML-CL-01_CONCEPTUAL_DOMAIN_VOCABULARY.puml
+SYS-FL-01,SystemFlow,Conceptual / Cross-cutting,Candidate context and trust boundaries,HC-05;HC-11;BA09-06,Conceptual context not selected integration,SEED DRAFT / REVIEW REQUIRED,NONE,04_diagrams/flows/SYS-FL-01_CONCEPTUAL_CONTEXT.mmd
+SYS-FL-02,SystemFlow,Conceptual / Cross-cutting,Evidence source permission vs authority,HC-04;HC-05;QR-004,Separate action and information rights,SEED DRAFT / REVIEW REQUIRED,NONE,04_diagrams/flows/SYS-FL-02_ACTION_DISCLOSURE_INDEPENDENCE.mmd
+SYS-FL-03,SystemFlow,Conceptual / Cross-cutting,Comparative solution options,SP-A;SP-B;SP-C;SP-D,Business intervention comparison,PLANNED / CONDITIONAL,NONE,
+SYS-FL-04,SystemFlow,Conceptual / Cross-cutting,Independent RJ01 / RJ02 journey map,RJ-01;RJ-02,Optional handoff only,PLANNED / CONDITIONAL,NONE,
+SYS-FL-05,DataFlow,Conceptual / Cross-cutting,Source rights and lineage candidates,HC-10;IR-001;DS-01;G06-02,No source connection assumed,PLANNED / CONDITIONAL,NONE,
+SYS-FL-06,AIFlow,Conceptual / Cross-cutting,AI research and independent testing boundaries,HC-10;G06-03;G06-04;NT-13,Not deployable agent architecture,PLANNED / CONDITIONAL,NONE,
+SYS-FL-07,SystemFlow,Conceptual / Cross-cutting,Three-axis uncertainty and outcome mapping,HC-06;HC-07;QR-019,Status truth and external effect,PLANNED / CONDITIONAL,NONE,
+SYS-FL-08,SystemFlow,Conceptual / Cross-cutting,"Quality gate, ADR and design promotion",BA09-06;TB-01;TB-04,No auto-promotion to build,PLANNED / CONDITIONAL,NONE,
+SYS-FL-09,SystemFlow,Conceptual / Cross-cutting,External unknown/timeout/recovery principles,HC-06;UP-018;QF-03,No assumed positive external acknowledgement,PLANNED / CONDITIONAL,NONE,

@@ -1,0 +1,42 @@
+' SD02 v0.1 | 2026-10-25 | EXPERIMENTAL / NOT APPROVED FOR BUILD
+' BA09-06; SD00 catalog. Alternative selected: NONE. Owner: Architecture review team (proposed).
+@startuml SYS-FL-01
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam ArrowColor #334155
+skinparam rectangleBorderColor #64748B
+left to right direction
+skinparam rectangle { BackgroundColor #EFF6FF }
+actor "Importer / buyer user
+(candidate)" as User
+actor "Importer internal reviewer /
+competent approver (candidate)" as Reviewer
+actor "Exporter / forwarder / broker
+OPTIONAL and may be offline" as Partner
+actor "Customs / bank / inspector
+external competence" as Official
+rectangle "GLOBIQ — candidate information/coordination support
+ONLY IF A DIGITAL ALTERNATIVE IS CHOSEN
+NO COMMERCIAL OR OFFICIAL AUTHORITY" as Globiq
+rectangle "Client incumbent tools and channels
+(optional; no integration selected)" as Client
+rectangle "Sourcing and rate sources
+(candidate; unqualified rights/freshness)" as Feeds
+rectangle "External AI processor
+(research option; NOT selected)" as AI
+User --> Globiq : Provide permitted context / view bounded claims
+Reviewer --> Globiq : Review and authorize within qualified scope
+Globiq ..> Partner : Proposed permitted contact / optional collaboration
+Partner ..> Globiq : Attributed reply/evidence via approved route
+Official ..> Globiq : Qualified external-status claim (not automatic)
+Client .. Globiq : Potential import/export reference
+Feeds .. Globiq : Potential dated claims (RJ-01 only)
+AI .. Globiq : Potential research output ONLY
+note bottom of Globiq
+C4 Level-1-style System Context: candidate software box.
+The line indicates a research relationship,
+not an implementation, API, legal right or data flow approval.
+SP-A may use NO Globiq software; RJ-01 and RJ-02 independent.
+end note
+@enduml

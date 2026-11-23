@@ -1,0 +1,14 @@
+{
+  "total_candidates": 45,
+  "sequence": 15,
+  "activity": 15,
+  "seed_files": 7,
+  "checks": [
+    "45 unique candidate IDs",
+    "15 sequence & 15 distinct primary activity scenarios",
+    "7 seed files with source labels and conceptual scope",
+    "Puml delimiters present",
+    "Mermaid flowchart declarations present",
+    "Full rendering not performed"
+  ]
+}

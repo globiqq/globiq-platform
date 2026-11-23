@@ -1,0 +1,22 @@
+' Globiq / SD-00 / EXPLORATORY ONLY — NO BUILD / 2026-10-25
+' Alternative selected: NONE; production authorization: NONE
+@startuml UML-ST-01
+hide empty description
+state "Review initiated" as StartReview
+state "Evidence incomplete" as Missing
+state "Assessment inconclusive" as Unknown
+state "Scoped finding recorded" as Finding
+state "Review closed administratively" as ReviewClosed
+[*] --> StartReview
+StartReview --> Missing : insufficient evidence
+StartReview --> Unknown : unable to determine
+StartReview --> Finding : scoped observation
+Missing --> StartReview : additional evidence permitted
+Unknown --> StartReview : new qualified context
+Finding --> ReviewClosed : reviewer documents outcome
+Unknown --> ReviewClosed : close as inconclusive
+note right of Finding
+Conceptual REVIEW statuses only.
+A finding is not a legal breach or resolved case.
+end note
+@enduml

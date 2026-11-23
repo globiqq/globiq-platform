@@ -1,0 +1,27 @@
+' Globiq / SD-00 / EXPLORATORY ONLY — NO BUILD / 2026-10-25
+' Alternative selected: NONE; production authorization: NONE
+@startuml UML-UC-02
+left to right direction
+skinparam shadowing false
+actor "Authorized importer staff" as Importer
+actor "Trade/document reviewer" as Reviewer
+actor "Competent approver" as Approver
+actor "Optional external party" as Partner
+rectangle "Candidate RJ-02 work (existing trade)
+NOT SELECTED" {
+ usecase "Register applicable trade context" as UC1
+ usecase "Review document evidence" as UC2
+ usecase "Record uncertain issues" as UC3
+ usecase "Request authorized action" as UC4
+ usecase "Share permitted update (optional)" as UC5
+}
+Importer --> UC1
+Reviewer --> UC2
+Reviewer --> UC3
+Approver --> UC4
+Partner --> UC5
+note right of UC5
+Partner participation does not follow automatically.
+Disclosure rights reviewed independently.
+end note
+@enduml
