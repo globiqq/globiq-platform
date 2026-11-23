@@ -1,0 +1,11 @@
+﻿Operation,Proposed_Qualification_Responsibility,Required_Evidence,Unknown_Action,Source_Anchors,Status
+Read/view,LM-04,"Actor, principal, resource/section, purpose, time",Hold restricted read; reveal only non-sensitive control status,HC-05;QR-004,CONTROL INVARIANT; IMPLEMENTATION UNDECIDED
+Extract/parse,LM-04,"Underlying processing right, source integrity, permitted transformations",Do not process; synthetic evaluation alternative,HC-05;BA06 DA03,CONTROL INVARIANT; IMPLEMENTATION UNDECIDED
+Derive/summarize,LM-04,"Derivative scope, confidentiality inheritance, output recipients",Hold derived content; redact insufficient? require new decision,QR-024;NT-09,CONTROL INVARIANT; IMPLEMENTATION UNDECIDED
+External AI provider,LM-04,"Processor contract, region, transfer & purpose grant, vendor terms",No external model submission,G06-02;AO-01,CONTROL INVARIANT; IMPLEMENTATION UNDECIDED
+Embed/index/cache,LM-04,"Secondary use, retrievability, TTL/retention, cross-org filter",No indexing/caching of affected data,HC-10;NT-19,CONTROL INVARIANT; IMPLEMENTATION UNDECIDED
+Internal task handoff,LM-04;LM-07,Actor authority distinct from recipient visibility,Hold sensitive assignment payload,HC-04;HC-05,CONTROL INVARIANT; IMPLEMENTATION UNDECIDED
+External disclose/send,LM-04;LM-07;LM-09,"Recipient, exact document and purpose; effective-time action authority",Hold dispatch; do not mark as sent,HC-04;HC-06;NT-18,CONTROL INVARIANT; IMPLEMENTATION UNDECIDED
+Training/fine-tuning,LM-04,"Explicit model-improvement right, reuse, processor, retention",No default training or dataset enrichment,BA06 DA03;HC-10,CONTROL INVARIANT; IMPLEMENTATION UNDECIDED
+Audit/observability,LM-04,"Minimal purpose-bound metadata, access, retention",Remove sensitive payload; keep appropriate event skeleton,HC-12;NT-16,CONTROL INVARIANT; IMPLEMENTATION UNDECIDED
+Retain/delete/export,LM-04;LM-03,"Jurisdiction, contract, litigation hold, derivatives & processors",Legal/security review; no blanket deletion claim,HC-05;QR-024,CONTROL INVARIANT; IMPLEMENTATION UNDECIDED

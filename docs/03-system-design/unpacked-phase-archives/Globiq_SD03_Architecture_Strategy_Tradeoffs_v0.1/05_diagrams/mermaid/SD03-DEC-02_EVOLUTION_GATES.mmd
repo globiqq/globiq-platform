@@ -1,0 +1,12 @@
+%% SD03-DEC-02 | PROPOSAL ONLY - extraction is not approved
+flowchart TD
+  R["Candidate digital scope selected by authorized owners?"] -->|"No"| RE["Lane A: explore alternatives and test synthetic risks"]
+  R -->|"Yes"| B["Establish modular boundaries and measure workload"]
+  B --> T{"Independent deploy or isolation need demonstrated?"}
+  T -->|"No"| MM["Remain modular; observe and improve"]
+  T -->|"Yes"| S{"Rights, contracts, operations, economics and rollback proven?"}
+  S -->|"No"| TE["Run bounded spikes; retain current design"]
+  S -->|"Yes + separate approval"| EX["Extract one bounded capability incrementally"]
+  EX --> OB["Observe incidents/cost/latency and test reversibility"]
+  OB -->|"Evidence does not support"| TE
+  OB -->|"Evidence supports"| G["Consider next scoped extraction, not blanket conversion"]

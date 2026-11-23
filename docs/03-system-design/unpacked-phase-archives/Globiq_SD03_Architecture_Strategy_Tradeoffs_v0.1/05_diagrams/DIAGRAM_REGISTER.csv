@@ -1,0 +1,5 @@
+Diagram_ID,Type,Focus,Source_Anchors,Counting_Policy,Source_File,Render_Status,Authority_Status
+SD03-OPT-01,Mermaid,Four topology comparisons,SD01 AD-01..12;BA09-06,SUPPLEMENTAL outside 45,mermaid/SD03-OPT-01_DEPLOYMENT_OPTIONS.mmd,UNVERIFIED,RESEARCH ONLY
+SD03-DEC-02,Mermaid,Extraction gates,SD01 QAS-25..30;BA09-06,SUPPLEMENTAL outside 45,mermaid/SD03-DEC-02_EVOLUTION_GATES.mmd,UNVERIFIED,RESEARCH ONLY
+SD03-FLOW-03,Mermaid,Async rights/revocation/unknown,HC-04;HC-05;HC-06;QAS-08;QAS-11;QAS-15,SUPPLEMENTAL outside 45,mermaid/SD03-FLOW-03_ASYNC_RIGHTS_AND_FAILURE.mmd,UNVERIFIED,RESEARCH ONLY
+SD03-SQ-01,PlantUML,Test candidate asynchronous effect,HC-04;HC-05;HC-06;QR-008;QR-015,SUPPLEMENTAL outside 45,plantuml/SD03-SQ-01_CANDIDATE_ASYNC_FAILURE.puml,UNVERIFIED,RESEARCH ONLY

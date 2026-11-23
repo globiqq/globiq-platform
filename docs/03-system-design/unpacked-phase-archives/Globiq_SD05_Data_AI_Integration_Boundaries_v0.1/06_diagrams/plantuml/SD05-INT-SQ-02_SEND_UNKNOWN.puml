@@ -1,0 +1,33 @@
+@startuml
+hide footbox
+actor "Competent actor" as Actor
+participant "Task (LM-08)" as Task
+participant "Decisions (LM-07)" as Decisions
+participant "Rights (LM-04)" as Rights
+participant "Exchange (LM-09)" as Exchange
+participant "External channel (candidate)" as Channel
+Actor -> Task: Request outbound draft action
+Task -> Decisions: Check competent current action authority
+Decisions --> Task: Active/denied/unknown
+alt Not actively authorized
+  Task --> Actor: Held / no send
+else Authorized action
+  Task -> Rights: Independently check recipient, purpose, payload rights
+  alt Rights absent/unknown
+    Rights --> Task: Held / no send
+    Task --> Actor: Disclosure blocked
+  else Both checks current
+    Rights --> Task: Scoped send eligibility
+    Task -> Exchange: Conditional dispatch request, source versions
+    Exchange -> Channel: Attempt external send (not assumed integrated)
+    alt Definitive transport evidence
+      Channel --> Exchange: Attributed observation
+      Exchange --> Task: Transport state only
+    else Timeout or ambiguous result
+      Channel --x Exchange
+      Exchange --> Task: EFFECT_UNKNOWN / reconcile, not blind retry
+    end
+    Task --> Actor: No recipient approval inferred
+  end
+end
+@enduml

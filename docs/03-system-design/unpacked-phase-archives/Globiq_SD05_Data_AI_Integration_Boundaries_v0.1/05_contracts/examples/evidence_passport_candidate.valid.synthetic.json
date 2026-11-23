@@ -1,0 +1,35 @@
+{
+  "schema_version": "sd05-candidate-0.1",
+  "evidence_id": "SYN-EV-001",
+  "source_claim": "synthetic_invoice_sample",
+  "uploader_claim": "synthetic_operator",
+  "custodian_claim": "synthetic_company",
+  "issuer_claim": "synthetic_exporter",
+  "rights_holder_claim": "synthetic_company",
+  "business_scope": {
+    "transaction_ref": "SYN-TX-01",
+    "lot_ref": "SYN-LOT-A",
+    "stage": "PRE_SHIPMENT"
+  },
+  "revision": {
+    "revision_ref": "SYN-INV-R2",
+    "captured_at": "2026-10-25T06:00:00Z",
+    "effective_status": "UNKNOWN"
+  },
+  "provenance": {
+    "source_reference": "SYNTHETIC_FIXTURE_ONLY",
+    "content_digest_ref": "sha256:SYNTHETIC_NOT_ACTUAL_HASH",
+    "confidence_qualification": "UNVERIFIED"
+  },
+  "rights_qualification": {
+    "read": "UNKNOWN",
+    "extract": "UNKNOWN",
+    "derive": "UNKNOWN",
+    "disclose": "DENIED",
+    "external_ai": "DENIED"
+  },
+  "verification": {
+    "result": "NOT_CHECKED",
+    "covered_checks": []
+  }
+}

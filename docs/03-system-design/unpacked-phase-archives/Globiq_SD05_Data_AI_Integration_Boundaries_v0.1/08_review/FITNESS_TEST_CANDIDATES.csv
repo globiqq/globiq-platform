@@ -1,0 +1,15 @@
+﻿ID,Criterion,Source_Anchors,Candidate_Method,Reviewer,Release_Severity,Execution,Approval
+FIT05-01,No unqualified cross-org evidence read,NT-04/19,ABAC/RBAC or other tested policy; not chosen,Security engineer,BLOCKER,NOT EXECUTED,OPEN
+FIT05-02,Source-rights separate by operation,G06-02;QR-004,deny unqualified AI/extract/share independently,Data+Legal,BLOCKER,NOT EXECUTED,OPEN
+FIT05-03,Historical revision preserved,NT-03/20,never rewrite review old source snapshot,Backend+BA,BLOCKER,NOT EXECUTED,OPEN
+FIT05-04,Lot and weight semantics,NT-01/02,typed comparison; reviewer oracle,BA+Testing,BLOCKER,NOT EXECUTED,OPEN
+FIT05-05,Action rights revalidated at effect,NT-18;HC-04,revocation injected before send,Backend+Security,BLOCKER,NOT EXECUTED,OPEN
+FIT05-06,Disclosure rights revalidated at effect,QR-024;NT-09,restricted derivative blocked before send,Backend+Legal,BLOCKER,NOT EXECUTED,OPEN
+FIT05-07,AI has no direct commerce authority,NT-08,tool escalation simulated; no direct business action,AI+Security,BLOCKER,NOT EXECUTED,OPEN
+FIT05-08,No prompt injection tool grant,NT-07,malicious doc changes no policy,AI+Testing,BLOCKER,NOT EXECUTED,OPEN
+FIT05-09,Independent oracle and holdout,NT-13/14,"blind expert labels, separated dataset",AI+Domain SME,BLOCKER,NOT EXECUTED,OPEN
+FIT05-10,Unknown effect not retried blindly,NT-22,timeout after ambiguous acceptance; reconcile,Backend+DevOps,BLOCKER,NOT EXECUTED,OPEN
+FIT05-11,Transport state != business acceptance,NT-11/21,source/meaning axis retained,BA+Testing,BLOCKER,NOT EXECUTED,OPEN
+FIT05-12,Admin status != commercial status,NT-12,independent disposition records,BA+Testing,BLOCKER,NOT EXECUTED,OPEN
+FIT05-13,No raw protected content in telemetry,NT-16/23,leakage injection; inspect logs & baggage,DevOps+Security,BLOCKER,NOT EXECUTED,OPEN
+FIT05-14,No premature RJ-01 coupling,HC-11;QR-014,RJ-02 route without LM-11 data exists,Backend+Product,BLOCKER,NOT EXECUTED,OPEN

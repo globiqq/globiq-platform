@@ -1,0 +1,31 @@
+%% SD04-LA-01 | CANDIDATE / LANE A | HC-01..12 | not services, not deployment, no build approval
+flowchart TB
+  subgraph RJ01["RJ-01: standalone discovery - candidate"]
+    S["LM-11 Sourcing & Offers"]
+  end
+  subgraph RJ02["RJ-02: existing trade execution - candidate"]
+    T["LM-02 Trade Context & Obligations"]
+    E["LM-03 Evidence & Lineage"]
+    R["LM-05 Review & Findings"]
+    C["LM-06 Case Qualification"]
+    TK["LM-08 Coordination & Tasks"]
+    X["LM-09 Exchange & Claims"]
+    O["LM-10 Correction & Disposition"]
+  end
+  subgraph CROSS["Cross-context candidate responsibilities"]
+    P["LM-01 Party & Representation"]
+    A["LM-07 Delegation & Decisions"]
+    D["LM-04 Rights & Disclosure"]
+  end
+  AI["LM-12 AI Evaluation - research only"]
+  S -. "Optional authorized handoff" .-> T
+  T --> R
+  E --> R
+  R --> C
+  C --> TK
+  TK -. "Only after action and disclosure eligibility" .-> X
+  X --> O
+  P -. "Scoped representation" .-> A
+  A -. "Separate authority decision" .-> X
+  D -. "Separate data/disclosure decision" .-> X
+  AI -. "Research proposal only" .-> R

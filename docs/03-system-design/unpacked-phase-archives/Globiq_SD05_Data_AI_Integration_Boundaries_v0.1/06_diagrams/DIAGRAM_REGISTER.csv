@@ -1,0 +1,9 @@
+﻿Diagram_ID,Path,Domain,Kind,Purpose,Nature,Render_QA,Approval
+SD05-DATA-01,06_diagrams/mermaid/SD05-DATA-01_RIGHTS_BEFORE_PROCESSING.mmd,Data,Flow,Rights Before Processing,SD05 SUPPLEMENTARY / NOT SD00 45 COUNT,NOT_EXECUTED (PlantUML/Mermaid CLI unavailable),CANDIDATE
+SD05-DATA-02,06_diagrams/mermaid/SD05-DATA-02_EVIDENCE_LINEAGE.mmd,Data,Flow,Evidence Lineage,SD05 SUPPLEMENTARY / NOT SD00 45 COUNT,NOT_EXECUTED (PlantUML/Mermaid CLI unavailable),CANDIDATE
+SD05-AI-01,06_diagrams/mermaid/SD05-AI-01_NONAI_AI_HUMAN_SEAMS.mmd,AI,Flow,Nonai Ai Human Seams,SD05 SUPPLEMENTARY / NOT SD00 45 COUNT,NOT_EXECUTED (PlantUML/Mermaid CLI unavailable),CANDIDATE
+SD05-INT-01,06_diagrams/mermaid/SD05-INT-01_EXTERNAL_CLAIM_DISTINCTIONS.mmd,Integration,Flow,External Claim Distinctions,SD05 SUPPLEMENTARY / NOT SD00 45 COUNT,NOT_EXECUTED (PlantUML/Mermaid CLI unavailable),CANDIDATE
+SD05-INT-02,06_diagrams/mermaid/SD05-INT-02_ASYNC_CANDIDATE_AND_REVOCATION.mmd,Integration,Flow,Async Candidate And Revocation,SD05 SUPPLEMENTARY / NOT SD00 45 COUNT,NOT_EXECUTED (PlantUML/Mermaid CLI unavailable),CANDIDATE
+SD05-AI-SQ-01,06_diagrams/plantuml/SD05-AI-SQ-01_ADVISORY_PROPOSAL.puml,AI,UML,Advisory Proposal,SD05 SUPPLEMENTARY / NOT SD00 45 COUNT,NOT_EXECUTED (PlantUML/Mermaid CLI unavailable),CANDIDATE
+SD05-INT-SQ-02,06_diagrams/plantuml/SD05-INT-SQ-02_SEND_UNKNOWN.puml,Integration,UML,Send Unknown,SD05 SUPPLEMENTARY / NOT SD00 45 COUNT,NOT_EXECUTED (PlantUML/Mermaid CLI unavailable),CANDIDATE
+SD05-INT-ST-01,06_diagrams/plantuml/SD05-INT-ST-01_EXCHANGE_STATES.puml,Integration,UML,Exchange States,SD05 SUPPLEMENTARY / NOT SD00 45 COUNT,NOT_EXECUTED (PlantUML/Mermaid CLI unavailable),CANDIDATE

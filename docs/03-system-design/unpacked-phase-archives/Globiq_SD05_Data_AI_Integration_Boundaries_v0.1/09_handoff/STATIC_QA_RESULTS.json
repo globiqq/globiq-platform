@@ -1,0 +1,121 @@
+{
+  "pass_count": 22,
+  "checks": [
+    {
+      "check": "02_data/DOM_26_RECORD_VS_TRUTH_CROSSWALK.csv",
+      "result": "PASS",
+      "rows": 26
+    },
+    {
+      "check": "02_data/SOURCE_CLASS_BOUNDARY_REGISTER.csv",
+      "result": "PASS",
+      "rows": 14
+    },
+    {
+      "check": "02_data/IR_52_TO_SOURCE_AND_LM_CROSSWALK.csv",
+      "result": "PASS",
+      "rows": 52
+    },
+    {
+      "check": "03_ai/AO_10_RESEARCH_BOUNDARY_CROSSWALK.csv",
+      "result": "PASS",
+      "rows": 10
+    },
+    {
+      "check": "04_integrations/IC_26_INTERACTION_BOUNDARY_REGISTER.csv",
+      "result": "PASS",
+      "rows": 26
+    },
+    {
+      "check": "07_traceability/NT_24_NEGATIVE_CASE_CROSSWALK.csv",
+      "result": "PASS",
+      "rows": 24
+    },
+    {
+      "check": "07_traceability/ALL_80_BA_REQUIREMENTS_SD05_CROSSWALK.csv",
+      "result": "PASS",
+      "rows": 80
+    },
+    {
+      "check": "07_traceability/HC_12_TO_SD05_MAP.csv",
+      "result": "PASS",
+      "rows": 12
+    },
+    {
+      "check": "06_diagrams/DIAGRAM_REGISTER.csv",
+      "result": "PASS",
+      "rows": 8
+    },
+    {
+      "check": "08_review/FITNESS_TEST_CANDIDATES.csv",
+      "result": "PASS",
+      "rows": 14
+    },
+    {
+      "check": "08_review/TEN_FAILURE_WALKTHROUGHS.csv",
+      "result": "PASS",
+      "rows": 10
+    },
+    {
+      "check": "diagram-source-SD05-DATA-01",
+      "result": "STATIC_ONLY"
+    },
+    {
+      "check": "diagram-source-SD05-DATA-02",
+      "result": "STATIC_ONLY"
+    },
+    {
+      "check": "diagram-source-SD05-AI-01",
+      "result": "STATIC_ONLY"
+    },
+    {
+      "check": "diagram-source-SD05-INT-01",
+      "result": "STATIC_ONLY"
+    },
+    {
+      "check": "diagram-source-SD05-INT-02",
+      "result": "STATIC_ONLY"
+    },
+    {
+      "check": "diagram-source-SD05-AI-SQ-01",
+      "result": "STATIC_ONLY"
+    },
+    {
+      "check": "diagram-source-SD05-INT-SQ-02",
+      "result": "STATIC_ONLY"
+    },
+    {
+      "check": "diagram-source-SD05-INT-ST-01",
+      "result": "STATIC_ONLY"
+    },
+    {
+      "check": "schema-synthetic-evidence_passport_candidate",
+      "result": "PASS_VALID_AND_FAIL_INVALID"
+    },
+    {
+      "check": "schema-synthetic-ai_proposal_candidate",
+      "result": "PASS_VALID_AND_FAIL_INVALID"
+    },
+    {
+      "check": "schema-synthetic-external_effect_candidate",
+      "result": "PASS_VALID_AND_FAIL_INVALID"
+    },
+    {
+      "check": "real-AI-evaluations",
+      "result": "NOT_EXECUTED"
+    },
+    {
+      "check": "end-to-end-integration-tests",
+      "result": "NOT_EXECUTED"
+    },
+    {
+      "check": "diagram-render-tests",
+      "result": "NOT_EXECUTED"
+    },
+    {
+      "check": "business-architecture-human-approval",
+      "result": "PENDING"
+    }
+  ],
+  "scope": "static local files + synthetic JSON schemas ONLY"
+}

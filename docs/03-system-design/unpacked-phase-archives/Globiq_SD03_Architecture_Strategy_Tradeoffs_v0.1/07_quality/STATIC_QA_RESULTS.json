@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-25",
+  "result": "PASS",
+  "static_checks": [
+    "12-driver rows crosswalk",
+    "diagram paths and syntax markers",
+    "source package existence",
+    "markdown nonempty",
+    "CSV headers checked"
+  ],
+  "render_tests_executed": false,
+  "content_signed_off": false,
+  "architecture_selected": false,
+  "risks": 10,
+  "open_questions": 12,
+  "experiments": 8,
+  "option_comparison_rows": 14,
+  "diagrams_supplemental": 4,
+  "issues": []
+}

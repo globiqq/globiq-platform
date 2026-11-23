@@ -1,0 +1,11 @@
+﻿ID,Candidate_External_Party,Potential_Information,Authority_Qualification,Access_or_Rights_Blocker,Related_LMs,Status
+EXT-01,Trading company / importer / exporter,"Identity, authorization, offers, agreements",Human-asserted until qualified,Identity/contract/representation source and consent unknown,LM-01;LM-02;LM-11,NOT CONNECTED / NO APPROVED API
+EXT-02,Supplier / producer data source,"Inventory, capability, certificates",Claimed with timestamp and attribution,"Freshness, license, offered stock and ranking bias unknown",LM-11;LM-04,NOT CONNECTED / NO APPROVED API
+EXT-03,Freight forwarder / carrier,Booking and shipment events,Reported vs independently confirmed,"No provider, API, geography or cost verified",LM-09;LM-02,NOT CONNECTED / NO APPROVED API
+EXT-04,Customs / official trade portal,Document submission / official status,Official ONLY if official authenticated issuer confirms,No portal integration or legal authority approved,LM-09;LM-10,NOT CONNECTED / NO APPROVED API
+EXT-05,Inspector / laboratory / certifier,Reports and conditions,Authenticity not inferred from upload,"Applicability, issuer and scope need verification",LM-03;LM-05,NOT CONNECTED / NO APPROVED API
+EXT-06,Enterprise ERP / TMS,"POs, trade docs, shipment references",Source-attributed internal company state,No customer integration agreement or mapping,LM-02;LM-03,NOT CONNECTED / NO APPROVED API
+EXT-07,Email / messaging notification provider,Send / delivery observations,"Transport receipt, not approval","Channel, consent, quotas, webhook authentication unknown",LM-09;LM-08,NOT CONNECTED / NO APPROVED API
+EXT-08,AI / OCR external processor candidate,Bounded extraction and research,Proposals only; untrusted outputs,"No processor rights, region, retention or vendor selected",LM-12;LM-04,NOT CONNECTED / NO APPROVED API
+EXT-09,Independent ground truth reviewers,Expert adjudication/evaluation,Blind qualified oracle only,"No adjudicators, datasets or rubric signed",LM-12,NOT CONNECTED / NO APPROVED API
+EXT-10,Identity/registry/sanctions provider candidate,Representation and verification claims,Scoped source-specific checks,No access/license/accuracy/country selected,LM-01;LM-11,NOT CONNECTED / NO APPROVED API

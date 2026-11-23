@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Advisory AI proposal — synthetic study schema only",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "proposal_id",
+    "business_context_ref",
+    "purpose",
+    "source_revisions",
+    "rights_check",
+    "model_run_ref",
+    "proposal_status",
+    "uncertainties",
+    "human_review",
+    "business_authority",
+    "external_effect"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "sd05-candidate-0.1"
+    },
+    "proposal_id": {
+      "type": "string"
+    },
+    "business_context_ref": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "source_revisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "rights_check": {
+      "enum": [
+        "SCOPED_QUALIFIED",
+        "BLOCKED",
+        "UNKNOWN"
+      ]
+    },
+    "model_run_ref": {
+      "type": "string"
+    },
+    "proposal_status": {
+      "enum": [
+        "ADVISORY_CANDIDATE",
+        "INCONCLUSIVE",
+        "BLOCKED_RIGHTS",
+        "OUT_OF_SCOPE"
+      ]
+    },
+    "extracted_values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "value",
+          "unit",
+          "source_ref"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_review": {
+      "const": "REQUIRED_AS_APPLICABLE"
+    },
+    "business_authority": {
+      "const": "NONE"
+    },
+    "external_effect": {
+      "const": "NONE"
+    }
+  }
+}

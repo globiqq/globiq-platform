@@ -1,0 +1,32 @@
+@startuml
+hide footbox
+skinparam sequenceMessageAlign center
+actor Reviewer
+participant "Review Module (LM-05)" as Review
+participant "Rights (LM-04)" as Rights
+participant "Evidence (LM-03)" as Evidence
+participant "AI Research (LM-12)" as AI
+participant "Independent oracle (candidate)" as Oracle
+Reviewer -> Review: Request scoped comparison (synthetic/qualified)
+Review -> Rights: Qualify read, extract, model processing
+alt Rights unknown or denied
+  Rights --> Review: Block affected operation
+  Review --> Reviewer: Cannot evaluate protected source
+else Scope qualified for study
+  Rights --> Review: Scoped eligibility / no delegated authority
+  Review -> Evidence: Request exact source versions + lot
+  Evidence --> Review: Versioned source references or unknown
+  alt Applicable data not established
+    Review --> Reviewer: Inconclusive - no Passed
+  else Context qualified
+    opt AI research authorized, non-AI comparison available
+      Review -> AI: Limited qualified data + source references
+      AI --> Review: Advisory structured proposal + uncertainty
+      Review -> Oracle: Independent study evaluation (no self-grading)
+      Oracle --> Review: Evaluation finding (research only)
+    end
+    Review --> Reviewer: Findings and source scopes - human decision
+  end
+end
+note over AI,Review: No commercial authority, direct dispatch or automatic approval
+@enduml

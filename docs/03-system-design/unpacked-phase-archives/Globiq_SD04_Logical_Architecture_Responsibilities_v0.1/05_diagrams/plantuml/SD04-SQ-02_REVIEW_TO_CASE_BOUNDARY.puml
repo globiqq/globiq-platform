@@ -1,0 +1,31 @@
+@startuml
+' SD04-SQ-02 | supplementary interaction, not UML-SQ-05 final | HC-02/03/05/10
+actor "Human reviewer (qualified?)" as HR
+participant "LM-03 Evidence" as Evidence
+participant "LM-04 Rights" as Rights
+participant "LM-05 Review" as Review
+participant "LM-06 Case" as Case
+participant "LM-12 AI Research" as AI
+HR -> Review : Request scoped comparison
+Review -> Rights : Qualify evidence read/extract
+alt rights not established
+ Rights --> Review : Denied / unknown
+ Review --> HR : Hold; don't read protected content
+else rights positive
+ Rights --> Review : Qualified scoped use
+ Review -> Evidence : Read authorized revisions/context
+ Evidence --> Review : Attributed, versioned evidence or missing
+ opt independent AI research permitted
+  Review -> AI : Authorized/synthetic research fixture
+  AI --> Review : Untrusted proposal with sources and unknowns
+ end
+ Review -> Review : Deterministic bounded comparison
+ Review -> Case : Candidate finding with context + uncertainty
+ alt competent materiality criteria unavailable
+  Case --> Review : Unqualified / human adjudication needed
+ else qualified reviewer approves classification
+  Case --> Review : Qualified case reference
+ end
+ Review --> HR : Observation, limits, next qualified step
+end
+@enduml

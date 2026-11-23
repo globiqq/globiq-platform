@@ -1,0 +1,13 @@
+﻿HC_ID,Inherited_Concern,Candidate_Logical_Modules,Source_Status,Major_Unresolved_Question,Do_Not_Infer
+HC-01,Trade document identity & context,LM-02;LM-03;LM-05,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-02,"Revision, comparative evidence and uncertainty",LM-03;LM-05;LM-12,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-03,"Materiality, exception and case qualification",LM-02;LM-05;LM-06,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-04,Delegation and authorized action,LM-01;LM-07;LM-08,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-05,Rights-protected source and disclosure,LM-03;LM-04;LM-07;LM-09,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-06,Exchange and external claims,LM-09;LM-04;LM-07,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-07,"Resolution, correction and closure",LM-06;LM-08;LM-09;LM-10,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-08,Full-burden operations and commercial value,LM-08;LM-10,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-09,Standalone adoption & optional collaboration,LM-01;LM-08;LM-11,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-10,AI source qualification and ground truth,LM-03;LM-04;LM-05;LM-12,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-11,Supplier discovery separate from execution,LM-11;LM-01;LM-02,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation
+HC-12,Cross-organization audit and monitoring,LM-04;LM-09;LM-10,CONTROLLED CONDITIONAL BA09,Applicable scope and competent authority/rights/oracle still require evidence,Handoff does NOT approve implementation

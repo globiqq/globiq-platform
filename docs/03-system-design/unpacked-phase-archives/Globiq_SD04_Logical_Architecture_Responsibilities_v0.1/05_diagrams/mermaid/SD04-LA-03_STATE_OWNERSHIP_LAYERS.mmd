@@ -1,0 +1,23 @@
+%% SD04-LA-03 | DOM-01..26 | external authority != internal state ownership
+flowchart LR
+  subgraph EXT["Outside Globiq: competent authority / issuer / right-holder"]
+    X["Business or legal source of truth"]
+    V["External events and independent oracle"]
+  end
+  subgraph LOGICAL["Candidate product record responsibilities"]
+    A["LM-01/02 Context & Representation"]
+    B["LM-03/04 Evidence metadata & Rights"]
+    C["LM-05/06 Findings & Cases"]
+    D["LM-07/08 Decisions & Tasks"]
+    E["LM-09/10 Exchange & Disposition"]
+    F["LM-11 Offers"]
+    G["LM-12 AI Research"]
+  end
+  X -. "source-qualified claims" .-> A
+  X -. "source/rights attribution" .-> B
+  V -. "qualified external observation" .-> E
+  V -. "independent research labels" .-> G
+  B -. "scoped evidence" .-> C
+  D -. "separate permissions" .-> E
+  G -. "proposal only" .-> C
+  F -. "optional authorized RJ01 link" .-> A

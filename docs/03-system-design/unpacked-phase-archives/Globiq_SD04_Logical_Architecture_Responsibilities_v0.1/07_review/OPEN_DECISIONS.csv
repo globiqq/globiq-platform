@@ -1,0 +1,17 @@
+﻿ID,Open_Decision,Competent_Owner_or_Reviewers,Current_Blocker,Unblock_Evidence,Source_Anchors
+SD04-OD-01,Selected SP-A/B/C/D and RP-01 actual AS-IS,Founder+qualified customer,No committed feature/module subset,Actual process and bounded intervention approval,BA09-04;G-03
+SD04-OD-02,"First country, lane, commodity and contractual context",Founder+Client+Legal/Trade SME,No universal trade obligation policy,Validation interview + jurisdiction review,V-10
+SD04-OD-03,Competent action approver and delegation mechanism,Qualified business principal+Legal,LM-07 no production competence decisions,Signed policy/delegation evidence,HC-04;G04-05
+SD04-OD-04,Rights by each evidence action and derivative,Right-holder+Legal+Security,LM-03/04/09/12 no live protected processing,Rights ledger / DPAs / purpose scope,QR-004;QR-024;G06-02
+SD04-OD-05,Single vs multiple case ownership and materiality qualification,Domain SME+BA,LM-05/06 merge/split unknown,Case walkthroughs + independent adjudication,HC-03
+SD04-OD-06,Multi-party membership vs external participation,Product+Client,LM-01/08 optional boundary,Observed adoption tests,HC-09;QR-014
+SD04-OD-07,"External channel adapters, source and ACK taxonomy",Channel provider+Backend,LM-09 proposed only,Contract and acknowledgement evidence,HC-06;QF-02/03
+SD04-OD-08,Aging and revocation validity at actual effect,Rights/Policy SME+Security,LM-04/07 enforcement oracle missing,Revocation cases and qualified policy,QR-015
+SD04-OD-09,Correction verification vs business closure owners,Customer+Trade SME,LM-10 statuses provisional,Dispute/closure real case validation,HC-07
+SD04-OD-10,AI model data rights and independent benchmark oracle,AI/Data+Rights+Domain SME,LM-12 synthetic research only,"Ground truth rubric, licences and pilot",HC-10;G06-02..05
+SD04-OD-11,Which modules actually change independently and workload characteristics,Backend+DevOps+Product,O2/O3/O4 topology not fixed,"Benchmarks, release and fault data",SD03 ET-01..07
+SD04-OD-12,Retention/deletion/audit constraints per organization and geography,Legal+Security+Data,Historical state mechanics open,Qualified policy mapping,HC-12;QR-024
+SD04-OD-13,Net manual workload of workflows and cost-to-serve,Product+Operations+Finance,No ROI feature ranking,Measured baseline including follow-ups,HC-08
+SD04-OD-14,"Who is accountable for production reliability, backup and incident response",Founder+DevOps,No production ownership,Operational readiness and staffing,SD03-OQ-08
+SD04-OD-15,Diagram semantic review by discipline/domain specialist,BA+Architect+Testing,SD04 drawings supplementary only,Reviewer-approved context and labels,BA09-06;SD00
+SD04-OD-16,Can a combined LM-05/06 boundary reduce needless inter-module chatter?,Backend+BA+Trade SME,Module count provisional,Cohesion and change-frequency review,HC-03

@@ -1,0 +1,12 @@
+flowchart TB
+    I[Business decision and permitted data] --> G{Rights and source scope passed?}
+    G -->|No| B[Blocked or test with synthetic material]
+    G -->|Yes| D[Deterministic baseline]
+    G -->|Yes, research authorized| M[AI proposal study]
+    D --> C[Compare with independent oracle]
+    M --> C
+    C --> U{Uncertainty and review sufficient?}
+    U -->|No| H[Competent human review - no external effect]
+    U -->|Yes| P[Advisory result for human decision]
+    P --> A[Independent action plus disclosure gates]
+    A --> E[External effect only when separately eligible]

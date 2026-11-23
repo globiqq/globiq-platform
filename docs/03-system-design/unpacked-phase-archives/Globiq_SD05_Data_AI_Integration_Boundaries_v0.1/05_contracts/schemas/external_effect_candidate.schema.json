@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "External effect observation — synthetic study schema only",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dispatch_ref",
+    "action_decision_ref",
+    "disclosure_decision_ref",
+    "recipient_ref",
+    "source_revisions",
+    "attempt_state",
+    "source_attribution",
+    "observed_at",
+    "commercial_disposition"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "sd05-candidate-0.1"
+    },
+    "dispatch_ref": {
+      "type": "string"
+    },
+    "action_decision_ref": {
+      "type": "string"
+    },
+    "disclosure_decision_ref": {
+      "type": "string"
+    },
+    "recipient_ref": {
+      "type": "string"
+    },
+    "source_revisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "attempt_state": {
+      "enum": [
+        "PREPARED",
+        "BLOCKED",
+        "ATTEMPTED",
+        "EFFECT_UNKNOWN",
+        "TRANSPORT_ACK",
+        "RECIPIENT_RESPONSE",
+        "EXTERNAL_AUTHORITY_CONFIRMED"
+      ]
+    },
+    "source_attribution": {
+      "type": "string"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "commercial_disposition": {
+      "enum": [
+        "NOT_DETERMINED",
+        "DISPUTED",
+        "QUALIFIED_BUSINESS_RESOLVED"
+      ]
+    }
+  }
+}

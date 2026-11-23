@@ -1,0 +1,11 @@
+﻿Risk_ID,Risk,Mechanism,Impact,Mitigation_Hypothesis,Source_Anchor,Status
+SD03-R01,Premature service fragmentation,Many remote calls before bounded contexts,"Contracts coupling, delays, operational load","O2 baseline, maturity gates",ET-04;QAS-29,OPEN
+SD03-R02,Modules without enforcement become mud,Cross-module direct database use,"Tenant/data control flaws, extraction expensive",Module contracts + tests,AD-01;AD-03,OPEN
+SD03-R03,AI prompt injection crosses action boundary,Untrusted PDF controls model output/actions,Leakage or unauthorized change,Deterministic authz/human decision + isolation tests,QAS-08,OPEN
+SD03-R04,Derived output rights leakage,Async pipeline caches or indexes private info,Cross-org disclosure,"Rights by operation, recipient, derivative",QAS-04;QAS-24,OPEN
+SD03-R05,Ambiguous external effect after timeout,Retry misread as delivery/official approval,False business status / duplicate action,Unknown + idempotency + reconciliation,QAS-11;QAS-18,OPEN
+SD03-R06,Unmeasured cost of service mesh,Overplanned microservices,DevOps debt before customer value,"Cost simulation, no stack selection",QAS-28,OPEN
+SD03-R07,AI worker becomes authority source,Background proposal auto-accepted,Invalid authorization,"Recheck at effect, qualified owner",QAS-15,OPEN
+SD03-R08,Assuming globally valid trade policy,Treat all jurisdictions alike,Legal/operational misstatement,Source-scoped rule versions and SME,AD-10,OPEN
+SD03-R09,Historical truth overwritten,Eventual state overwrites previous decision,Audit inability,Effective at time/version references,QAS-06;QAS-22,OPEN
+SD03-R10,Deployment choice masks business evidence gates,Architecture chosen before MVP/WTP,Wasteful build,Separate SP vs O choices,BA09-04;BA09-06,OPEN
