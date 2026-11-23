@@ -1,0 +1,12 @@
+flowchart TD
+    Change[Reviewed code and contract change] --> Build[Reproducible artifact and dependency checks]
+    Build --> Test[Contract, tenant, rights and unknown-outcome synthetic tests]
+    Test --> Gate{Quality evidence and permissions adequate?}
+    Gate -->|No| Hold[Do not deploy]
+    Gate -->|Yes| Stage[Isolated candidate environment and schema-compatible release]
+    Stage --> Health{Integrity, performance and failure evidence acceptable?}
+    Health -->|No| Roll[Hold effects; execute compatible rollback / forward repair]
+    Health -->|Yes| Promote[Authorized limited rollout then monitoring]
+    Promote --> Monitor{Unacceptable regression?}
+    Monitor -->|Yes| Roll
+    Monitor -->|No| Record[Record release evidence]

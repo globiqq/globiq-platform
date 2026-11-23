@@ -1,0 +1,5 @@
+﻿Option_ID,Logical_basis,Runtime_boundaries,Primary_advantage,Primary_operational_cost,Dominant_risk,Valid_if,Decision_status
+D-1,O2,Core process; storage and external adapters candidate,Low coordination complexity,Core rollout/blast radius,Slow processing affects synchronous requests,Pilot workload small and no proven worker isolation need,PREFERRED STUDY ONLY
+D-2,O2,Core + controlled background process (same code governance),Isolate latency/resource consumption,Queue recovery; worker alarms; version compatibility,Queued revocation and duplicate effects,Async workload measured and authorization gates tested,CONDITIONAL STUDY
+D-3,O3,Core + independently deployed document/AI worker,Independent AI cost/release/failure scaling,Network/contracts/deployment and separate on-call,Rights leakage and drift across deployment boundary,Measured ET-01/03/05 + operations readiness,CONDITIONAL STUDY
+D-4,O4,Selected core service extraction + owned stores,Selective independent teams/releases,Distributed consistency migrations and incident burden,Premature boundaries; distributed correctness,ET-01..07 proof + approved rights/owner,NOT SELECTED

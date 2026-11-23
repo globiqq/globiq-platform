@@ -1,0 +1,41 @@
+@startuml
+ title SD08-OP-09: Async job — effect-time authorization
+ actor "Competent operator" as Human
+ participant "Core / Intent" as Core
+ participant "Worker (candidate)" as Worker
+ participant "Rights qualification" as Rights
+ participant "Action authority" as Auth
+ participant "External adapter" as Ext
+ Human -> Core: Submit candidate authorized intent
+ Core -> Core: Preserve versioned intent; no external success claim
+ Core -> Worker: Dispatch minimal job ref (conditional)
+ Worker -> Rights: Qualify current read and processing purposes
+ alt rights unknown or revoked
+   Rights --> Worker: HOLD
+   Worker --> Core: Held; no protected read
+ else rights current and scoped
+   Rights --> Worker: Qualified for specific operation
+   Worker -> Auth: Recheck current action authority at effect time
+   alt no action authority
+     Auth --> Worker: DENY / HOLD
+     Worker --> Core: Held; no external call
+   else action authorized
+     Auth --> Worker: Scoped authority
+     Worker -> Rights: Recheck destination-specific disclosure
+     alt disclosure unknown / denied
+       Rights --> Worker: HOLD
+       Worker --> Core: Held; no send
+     else disclosure authorized
+       Rights --> Worker: Scoped disclosure
+       Worker -> Ext: Attempt with reference / capability only
+       alt qualified response
+         Ext --> Worker: Attributed observation
+         Worker --> Core: Record observation, not business approval
+       else timeout or ambiguous
+         Ext --> Worker: No definitive outcome
+         Worker --> Core: EFFECT_UNKNOWN; reconcile externally
+       end
+     end
+   end
+ end
+@enduml

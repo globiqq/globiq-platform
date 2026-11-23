@@ -1,0 +1,15 @@
+flowchart TD
+  Src[Versioned attributed evidence] --> Rev[Review state axis]
+  Src --> Ext[External exchange axis]
+  Src --> Case[Case administration axis]
+  Src --> Corr[Correction verification axis]
+  Src --> Biz[Business resolution axis]
+  Rev --> UI[Source/time/scope-labelled human view]
+  Ext --> UI
+  Case --> UI
+  Corr --> UI
+  Biz --> UI
+  UI --> Gate{Is competent business decision independently present?}
+  Gate -->|No/unknown| Hold[Keep unresolved; no universal green]
+  Gate -->|Yes scoped| Qual[Record scoped human decision only]
+%% SD07-FL-04 (EXPLORATORY)

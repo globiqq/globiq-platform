@@ -1,0 +1,15 @@
+flowchart TB
+  Intent[Scoped action intention] --> Q{Authority and disclosure NOW eligible?}
+  Q -->|No / unknown| Held[Hold before dispatch]
+  Q -->|Yes| Send[Candidate correlated effect attempt]
+  Send --> R{What is externally evidenced?}
+  R -->|Attributed definitive| Obs[Record confirmed scoped observation]
+  R -->|Timeout/ambiguous| Unknown[EFFECT_UNKNOWN]
+  Unknown --> Recon{Safe non-duplicating reconciliation allowed?}
+  Recon -->|No / unknown| Manual[Keep UNKNOWN; competent review]
+  Recon -->|Yes| Check[Query independently supported status]
+  Check --> Proof{Definitive evidence now?}
+  Proof -->|Yes| Obs
+  Proof -->|No / unknown| Manual
+  Obs --> B[Business decision remains separate]
+%% SD07-FL-03 (EXPLORATORY)

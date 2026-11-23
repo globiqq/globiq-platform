@@ -1,0 +1,11 @@
+flowchart TD
+    Disaster[Disruption / corrupted state] --> Freeze[Freeze external effects and affected worker dispatch]
+    Freeze --> Place{Lawful restore destination and recovery authority?}
+    Place -->|No / Unknown| Stop[Hold / competent security & legal review]
+    Place -->|Yes| Restore[Restore compatible DB + evidence object versions]
+    Restore --> Link{Lineage, lot, historical decision, rights and policy consistent?}
+    Link -->|No| Quarantine[Quarantine; declare recovery gap]
+    Link -->|Yes| External[Reconcile pending or unknown external effects]
+    External --> Gate{Independent technical, security, domain signoff?}
+    Gate -->|No| Quarantine
+    Gate -->|Yes| Resume[Scoped resume; unresolved gaps disclosed]

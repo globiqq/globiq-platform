@@ -1,0 +1,15 @@
+flowchart TD
+    Req[Candidate external action intent] --> A{Action authority current?}
+    A -->|No or unknown| Hold[Hold]
+    A -->|Yes| D{Disclosure independently permitted?}
+    D -->|No or unknown| Hold
+    D -->|Yes| Attempt[Record qualified external attempt]
+    Attempt --> Resp{Qualified effect evidence?}
+    Resp -->|Definitive response with source| Obs[Record attributed observation]
+    Resp -->|Transport ACK only| Ack[Transport ACK, NOT recipient approval]
+    Resp -->|Timeout / ambiguous| Unknown[EFFECT_UNKNOWN]
+    Ack --> Rec[Reconciliation process]
+    Unknown --> Rec
+    Rec --> Check{Approved authoritative inquiry available?}
+    Check -->|No| Open[Keep Unknown + competent owner]
+    Check -->|Yes| Proof[Record qualified external proof or unresolved]

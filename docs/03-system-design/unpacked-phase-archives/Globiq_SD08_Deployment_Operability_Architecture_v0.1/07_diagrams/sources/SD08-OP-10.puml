@@ -1,0 +1,33 @@
+@startuml
+ title SD08-OP-10: Recovery and external-effect reconciliation
+ actor "Incident commander" as IC
+ participant "Restore controller (candidate)" as R
+ database "Versioned state + blobs" as DB
+ participant "Rights authority" as Rights
+ participant "Qualified external source" as Ext
+ participant "Domain reviewer" as Domain
+ IC -> R: Freeze effects / request isolated restore
+ R -> R: Validate permitted destination and recovery entitlement
+ alt destination/rights unknown
+   R --> IC: HOLD; no restore disclosure
+ else qualified
+   R -> DB: Restore matching state + evidence versions
+   DB --> R: Snapshot references + history
+   R -> Rights: Check revocation and restored access boundaries
+   alt integrity / rights mismatch
+     Rights --> R: Incomplete/denied
+     R --> IC: Quarantine; report recovery gaps
+   else valid for controlled review
+     Rights --> R: Qualified restricted review
+     R -> Ext: Query prior effects if authoritative inquiry allowed
+     alt definitive source status
+       Ext --> R: Source-qualified observation
+     else no status / not available
+       Ext --> R: Unknown
+     end
+     R -> Domain: Present history, attempts and unresolved unknowns
+     Domain --> R: Review outcome, approval not assumed
+     R --> IC: Request separate technical/security/domain resume decision
+   end
+ end
+@enduml

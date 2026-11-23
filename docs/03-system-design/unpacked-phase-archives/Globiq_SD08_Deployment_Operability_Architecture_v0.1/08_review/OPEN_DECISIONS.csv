@@ -1,0 +1,23 @@
+﻿Decision_ID,Question,Competent_owner_TBD,Blocks,Source_anchor,State
+OD-01,Which business segment/scope and SP-A/B/C/D selected?,Founder/product,Blocks build topology,BA09-06;SD07-G01,OPEN / NOT APPROVED
+OD-02,"Selected user journeys, peak concurrency, document size/pages/languages?",Product+Backend+AI,Blocks capacity/compute shape,SD07-G06;HC-08,OPEN / NOT APPROVED
+OD-03,Approved budget envelope and operations spending cap?,Founder+Finance+DevOps,Blocks cloud/vendor selection,SD07-G06;HC-08,OPEN / NOT APPROVED
+OD-04,"Hosting provider, region, subprocessors and lawful transfer rules?",Security/legal/right holder,Blocks residence and cloud choice,HC-05;SD07-G02,OPEN / NOT APPROVED
+OD-05,"Specific data retention/backup regions, rights and legal hold?",Security/legal/right holder,"Blocks backups, logs and DR",HC-05;HC-12,OPEN / NOT APPROVED
+OD-06,SLO/SLA by selected capability and its actual business availability impact?,Product/business owner,Blocks alert and rollout thresholds,SD07-G06,OPEN / NOT APPROVED
+OD-07,RTO/RPO by state category and acceptable historical loss?,Business+Data+DevOps,Blocks DR strategy choice,SD07-G06,OPEN / NOT APPROVED
+OD-08,Whether AI/doc workloads warrant separate worker and which input rights?,AI+DevOps+rights owner,Blocks D-2/D-3 separation,HC-10;SD03-ET-01,OPEN / NOT APPROVED
+OD-09,"Queue semantics, retry/idempotency guarantees, job retention?",Backend+External provider,Blocks async effects,HC-06;SD03-ET-07,OPEN / NOT APPROVED
+OD-10,Which official status inquiry/callback integrations actually exist and are permitted?,Integration/domain owner,Blocks reconciliation automation,HC-06;SD07-G05,OPEN / NOT APPROVED
+OD-11,Identity and business-delegation policy and scope expiry?,Business principal+Security,Blocks effect-time enforceability,HC-04;SD07-G03,OPEN / NOT APPROVED
+OD-12,Separate read/derive/AI-provider/recipient disclosure rights?,Right holders+Legal,"Blocks client data testing, telemetry and AI",HC-05;HC-10,OPEN / NOT APPROVED
+OD-13,Independent evaluation oracle for AI and recovery truth?,Domain reviewer+QA,Blocks accuracy/recovery approval,SD07-G04;HC-10,OPEN / NOT APPROVED
+OD-14,"Module persistence and consistency, DB and object storage options?",Backend+Data+Architect,Blocks deployment storage selection,SD04;HC-01;HC-02,OPEN / NOT APPROVED
+OD-15,"On-call staffing, incident escalation and operator access?",Founder+DevOps+Security,Blocks release and recovery readiness,SD03-ET-06,OPEN / NOT APPROVED
+OD-16,"Logging retention, telemetry provider entitlement and redaction rules?",Security+DevOps,Blocks monitoring vendor and export,HC-12;SD07-QA-08,OPEN / NOT APPROVED
+OD-17,Release strategy and backward-compatible migration obligations?,Backend+DevOps,Blocks CI/CD commitment,SD03-ET-07,OPEN / NOT APPROVED
+OD-18,DR exercise actual result and documented restore integrity?,DevOps+Data+domain owner,Blocks resilience sign-off,SD07-G06;DR-01,OPEN / NOT APPROVED
+OD-19,Business/manual fallback capability for provider/AI downtime?,Product+Domain operator,Blocks degraded mode choice,HC-09;HC-10,OPEN / NOT APPROVED
+OD-20,"Actual cloud/region invoice, workload costs, service quotas and provider contracts?",DevOps+Finance,Blocks price/performance decision,SD03-ET-01,OPEN / NOT APPROVED
+OD-21,Finish visual render and source-review of SD-06 v0.1.1 and SD07?,Architecture+domain reviewer,Blocks diagram signoff,SD07-G08,OPEN / NOT APPROVED
+OD-22,Threat acceptance and security control verification?,Security/legal/domain reviewer,Blocks production security signoff,SD07-G09,OPEN / NOT APPROVED

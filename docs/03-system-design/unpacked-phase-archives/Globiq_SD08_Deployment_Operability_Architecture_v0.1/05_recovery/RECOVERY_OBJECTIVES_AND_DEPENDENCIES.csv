@@ -1,0 +1,9 @@
+﻿Recovery_ID,Capability_or_dataset,Journey,Impact_to_validate,RTO,RPO,Decision_owner,Anchor
+RD-01,User-facing read-only profile/search,RJ-01,User access/business impact,Unset,Unset,Product owner,No scope selected
+RD-02,Trade context & obligations,RJ-02,Current and historical transaction context,Unset,Unset,Domain owner,HC-01
+RD-03,Evidence blob and revision graph,RJ-02,Loss of original or lineage; custody,Unset,Unset,Rights/domain owner,HC-01;HC-02;HC-05
+RD-04,Decision + revocation ledger,RJ-02,Unauthorised effect if policy history lost,Unset,Unset,Competent business authority,HC-04
+RD-05,Case/correction/disposition history,RJ-02,Legal/business ambiguity and lost unresolved duty,Unset,Unset,Domain owner,HC-07
+RD-06,External-effect attempts/observations,RJ-02,Blind duplicate effect on restored queue,Unset,Unset,External provider+ops,HC-06
+RD-07,AI extraction cache/work products,Both candidate,Recomputable only when rights+version valid,Unset,Unset,AI+rights owner,HC-10
+RD-08,Audit / telemetry / secrets/config,Both candidate,Incident investigation and safe recovery,Unset,Unset,Sec+DevOps,HC-12;SD07-G06

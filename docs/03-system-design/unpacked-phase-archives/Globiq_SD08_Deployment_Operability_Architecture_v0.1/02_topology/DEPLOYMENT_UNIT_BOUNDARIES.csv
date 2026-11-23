@@ -1,0 +1,11 @@
+﻿Unit_ID,Candidate_unit,Responsibility,Trust_boundary,Safety_invariant,Source_LMs,Status
+DU-01,Entry/UI boundary,Web/API edge only when approved,Public internet/tenant request,Do not assign business authority from login,LM-01;LM-04;LM-07,Candidate; unknown routing
+DU-02,Governed application core,In-process modules (LM-01..12 candidate),Trusted domain execution,Tenant and rights checks before data/decision,LM-01..LM-12,O2 study deployment
+DU-03,Document workload executor,Bounded scans/extraction jobs,Protected data and untrusted document,Revalidate right before processing; no autonomous effect,LM-03;LM-05;LM-12,Optional process D-2/D-3
+DU-04,Persistence plane,Evidence refs; ledger; point-in-time histories,Sensitive structured records,"Data ownership/backup correctness, access boundaries",LM-02;LM-03;LM-07;LM-09,Store design unselected
+DU-05,Object evidence storage,Source objects if scoped/lawful,Untrusted/rights-managed docs,Separate content access; revision and retention,LM-03;LM-04,Storage product unselected
+DU-06,Job transport,"Job intent metadata / state, optional",Async trust boundary,No privileged raw payload; dedupe not exactly-once guarantee,LM-08;LM-12,Queue unselected
+DU-07,External-effect adapter,Authorized transport attempts and callback checks,Untrusted third-party/provider boundary,Independent disclosure check; UNKNOWN on ambiguity,LM-04;LM-07;LM-09,Connector unapproved
+DU-08,Telemetry exporter,Minimized operational signals,Operator and vendor access boundary,No raw docs/prompts/personal payload; no unapproved region,LM-03;LM-04;LM-09,Monitoring vendor unselected
+DU-09,Backup and restore path,Scoped recoverable state and historical linkage,Backup/restore administrative privilege,"Restore rights, encrypted secrets, object/version consistency",LM-02;LM-03;LM-07,Targets unapproved
+DU-10,Change/release controller,"Build artifact provenance, configuration, rollback",Privileged infra and deploy boundary,Separation of deployment right and business authority,ALL,CI/CD tooling unselected

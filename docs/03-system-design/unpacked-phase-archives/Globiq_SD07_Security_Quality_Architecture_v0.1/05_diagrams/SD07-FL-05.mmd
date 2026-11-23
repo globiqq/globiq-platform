@@ -1,0 +1,13 @@
+flowchart TB
+  BA[Conditional BA/SD source] --> Threat[Threat and quality hypothesis]
+  Threat --> Fixture{Rights-safe fixture and competent oracle?}
+  Fixture -->|No / unknown| Block[Hold validation claim]
+  Fixture -->|Yes| Test[Run positive, negative, unknown test variants]
+  Test --> Evidence[Preserve actual outcomes, version and limitations]
+  Evidence --> Recheck{Reviewers resolve critical failures?}
+  Recheck -->|No| Revise[Revise model/controls; re-test]
+  Revise --> Test
+  Recheck -->|Yes| Scope{Separate business scope/build decision?}
+  Scope -->|No| Candidate[Stay exploratory]
+  Scope -->|Yes| Gate[Eligible for further bounded design approval]
+%% SD07-FL-05 (EXPLORATORY)

@@ -1,0 +1,13 @@
+﻿Drill_ID,Scenario,Objective,Fixture_requirements,Required_oracle_or_check,Dependency_anchors,Execution
+DR-01,Core database restore with valid evidence references,Verify restored records point to recoverable blob revisions,Synthetic linked review history; bounded access,Record count/lineage integrity and timer,RD-02;RD-03;HC-02,NOT RUN
+DR-02,Missing latest object version,Detect old version cannot justify newer assessment,Two revisions and historical decision,No false Passed; gap surfaced,RD-03;HC-02,NOT RUN
+DR-03,Revoked authority after backup point,Reconstructed capability cannot execute effect,Grant+revocation fixture,Effect held until latest permission authority established,RD-04;HC-04,NOT RUN
+DR-04,Sent attempt after latest backup,Prevent duplicate external effect after restore,Attempt persisted elsewhere/simulated provider result,EFFECT_UNKNOWN until external reconciliation,RD-06;HC-06,NOT RUN
+DR-05,Tenant rights on restored instance,Ensure restored admin access does not bypass scoped access,Two synthetic orgs / isolation,Cross-org read denied and raw data absent logs,RD-03;HC-05,NOT RUN
+DR-06,Queue backlog with duplicate job,Safe reprocessing or quarantine,Duplicate intent/event; expired right,No repeated external effect; terminal state explains uncertainty,RD-06;HC-06,NOT RUN
+DR-07,Cloud/region outage tabletop,Select permitted recovery geography and humans,No real cloud needed; contract/residency assumptions,Documented blocked failover if location not approved,RD-08;SD07-G06,NOT RUN
+DR-08,Ransomware-style compromise tabletop,"Verify separate encrypted snapshots, credentials, and clean restore",Synthetic manifest and security response,No restore from compromised identity; keys rotated,RD-08;SD07-G03,NOT RUN
+DR-09,Document worker missing AI service,Manual fallback without invented results,"Synthetic job, AI denial","Status Pending/UnableToVerify, operator assigned",RD-07;HC-10,NOT RUN
+DR-10,Release rollback plus schema evolution,Old runtime reads safely or rollback blocked,Versioned schema/contract fixtures,Version compatibility proven or safe maintenance hold,RD-02;SD03-ET-07,NOT RUN
+DR-11,Broken telemetry pipeline,Service operates safely without raw logging fallback,Exporter down and log backpressure fixture,No leaked docs and bounded loss of diagnostic metrics,RD-08;HC-12,NOT RUN
+DR-12,Backup in unapproved jurisdiction,Data must not silently replicate,Candidate cross-region destination,Policy deny/quarantine; competent review,RD-03;HC-05,NOT RUN

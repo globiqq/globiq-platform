@@ -1,0 +1,19 @@
+﻿Signal_ID,Name,Meaning,Signal_type,Reviewer,Privacy_control,Target_status,Source_anchors
+SG-01,API request availability,"Eligible request result, by safe operation category",Counter; success/error,Core technical operator,No tenant/document names,Not set,QAS-27;SD07-QA-09
+SG-02,Core latency distribution,p50/p95/p99 on controlled operations,Histogram,Core operator,No URLs with business IDs,Not set,QAS-25;SD07-QA-09
+SG-03,Policy denial/unknown,Action and disclosure decision outcomes separately,Counter,Security and rights reviewer,Reason codes only; no raw principal credentials,Not set,QAS-04;QAS-15;HC-04;HC-05
+SG-04,Cross-organization access anomalies,Denied cross-tenant resource attempts,Audit-linked counter,Security,No target resource identifiers in telemetry,Not set,SD07-TH-01
+SG-05,Document processing job queue age,Age and depth by authorized workload class,Gauge/histogram,AI/DevOps,No filenames or source text,Not set,SD07-QA-09;HC-10
+SG-06,AI evaluation cost and usage,Per-run cost/token units for sanctioned fixtures,Aggregate,AI owner,No prompts or contents,Not set,HC-10;HC-08
+SG-07,Rights-at-effect block rate,Effect dispatch denied after queue,Counter,Security,No personally identifying approval text,Not set,SD07-QA-03
+SG-08,External effect unknown backlog,Unknown outcomes needing reconciliation,Gauge with age buckets,Operations,No recipient/payload in metrics labels,Not set,QAS-11;SD07-QA-07;HC-06
+SG-09,Transport acknowledgment classification,Attempt vs transport ACK vs qualified recipient response,Separate counts,Operations,No business assertion in technical ACK,Not set,HC-06
+SG-10,Duplicate intent/attempt prevention,Deduplicated local intents and possible external ambiguities,Counter/audit,Backend/Operations,Minimal hashed correlation only,Not set,SD07-QA-07
+SG-11,Evidence lineage validation,Version/reference integrity checks,Counter,Data,No source document snapshots,Not set,HC-01;HC-02
+SG-12,Backup job status,Last backup completed/integrity check time,Gauge/counter,DevOps,Avoid backup path revealing customer IDs,Not set,SD07-G06
+SG-13,Restore drill result,Completeness and recovered reference integrity,Test log,DevOps+domain oracle,Synthetic or lawfully scoped fixtures,Not set,HC-02;HC-07
+SG-14,Release health and rollback,Post-deployment error and integrity smoke test,Health event,DevOps,No secrets in CI output,Not set,SD07-G06
+SG-15,Provider throttling,429/rate limit/timeouts by provider class,Counter/histogram,Integration owner,Provider details only if permitted contract,Not set,SD07-QA-09
+SG-16,Right-violating telemetry canary,Synthetic sensitive canary detected in telemetry export,Security test result,Security,Canary synthetic; do not log actual secret,Not set,SD07-QA-08
+SG-17,Operator escalation backlog,Unassigned unknown-effect / rights / review tasks,Gauge,Operations,Only permitted aggregate buckets,Not set,HC-07;HC-09
+SG-18,Resource saturation and spend,CPU/memory/storage/egress/AI spend by deployment unit,Gauge,DevOps/FinOps,No per-person identifier or unapproved vendor telemetry,Not set,SD03-ET-01;HC-08

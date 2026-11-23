@@ -1,0 +1,10 @@
+flowchart LR
+    Runtime[Core / worker / integration] --> Filter[Allowlist / scrub / classify technical signal]
+    Filter --> G{Telemetry processing and disclosure allowed?}
+    G -->|No / Unknown| Local[Minimum protected local status / block export]
+    G -->|Yes| Signals[Metrics / traces / logs as appropriate]
+    Signals --> Collector[Candidate collector, unselected]
+    Collector --> Dash[Role-scoped operational view]
+    Signals -.separate event lineage.-> Audit[Rights-governed audit ledger]
+    Dash --> Operator[Authorized operator]
+    Audit --> Reviewer[Competent qualified reviewer]
