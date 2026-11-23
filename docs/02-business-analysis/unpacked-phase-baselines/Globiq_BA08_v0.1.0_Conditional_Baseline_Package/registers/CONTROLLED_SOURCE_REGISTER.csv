@@ -1,0 +1,4 @@
+﻿Source_ID,Source_Archive,Archive_SHA256,Archive_Member_Count,Source_Status,BA08_Use
+BA-05-BASELINE-ARCHIVE,Globiq_BA05_v0.1.0_Conditional_Baseline_Package.zip,31ed2cefb49b1610d23ebafa7e3d00978c28e14091d8a86e52bfe9c332281815,47,APPROVED CONDITIONAL HISTORIC RELEASE — READ ONLY,Evidence base; no retroactive modification
+BA-06-BASELINE-ARCHIVE,Globiq_BA06_v0.1.0_Conditional_Baseline_Package.zip,27467b85f4ec1842b88b1be9133d0875915100bc196d83940842fc306b27396b,49,APPROVED CONDITIONAL HISTORIC RELEASE — READ ONLY,Evidence base; no retroactive modification
+BA-07-BASELINE-ARCHIVE,Globiq_BA07_v0.1.0_Conditional_Baseline_Package.zip,90a2286230a7869d0bd77fd732b55afc8c1cf18d4d85ffbb567b55bec852c96b,65,APPROVED CONDITIONAL HISTORIC RELEASE — READ ONLY,Evidence base; no retroactive modification

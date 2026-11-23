@@ -1,0 +1,13 @@
+﻿ID,Risk,Failure_Mode,Severity,Control,Status
+R09-01,Source priority confusion,Newer supplemental link silently overwrites earlier original,Critical,Source version + original/CP link separation; zero origin patch,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-02,False quality certification,800 dimension rows treated as 800 passes,High,Preserve initial review not certified semantics,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-03,Business/rights merger,Domain approver incorrectly assumed to grant disclosure rights,Critical,Layered S1…S5 and proof per scope/time,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-04,Research scope becomes MVP,SP-C or AO promoted without selected alternative and value evidence,Critical,No build issue without separate authorization,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-05,Synthetic/real evidence confusion,RP-01 treated as observed company process,High,Synthetic provenance and G-03 open,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-06,Double count trace links,BA08 mirrored 1839 BA05-07 original links added as new links,High,Mirrored copy audit only; original count separate,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-07,Invalid dimensional or KPI value,Admin closure mistaken for confirmed resolution,High,K-03 definition + competent oracle and censoring,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-08,AI truth circularity,Model creates and evaluates own oracle,Critical,Independent GT-01 and NT-13/14/17 carry-forward,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-09,Supplier portal overcommit,C+ or RJ-01 treated as mandatory component,High,Standalone first; separate research queues,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-10,Design untracked change,Exploration details silently harden to constraints,High,BA09-HC crosswalk + architectural ADR only after scope authorization,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-11,Missing real domain reviewers,Role name treated as approved competent signer,Critical,BA08-OSC-01 and BA05-OD-31 remain open,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED
+R09-12,International universal claim,Rules invented for countries/lane/commodities,Critical,Jurisdiction and competent source gates,OPEN / CONTROL DESIGNED / NOT EMPIRICALLY CLOSED

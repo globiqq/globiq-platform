@@ -1,0 +1,6 @@
+﻿ID,Decision_Title,Founder_Status,Effect,Product_Approval
+BA-08-D01,"Bidirectional, Risk-tiered Requirements Quality + Dual-track Verification & Validation",FOUNDER+AI ENGINEER APPROVED ANALYTICAL METHOD,RQ-01…10; bidirectional semantic trace; verification ≠ business validation,NONE — DOCUMENT RELEASE ONLY
+BA-08-D02,Evidence-graded Finding Adjudication + Controlled Source Corrections + Track-specific Coverage,FOUNDER+AI ENGINEER APPROVED ANALYTICAL METHOD,QF tracking; source integrity; Track A/B appropriate to claim,NONE — DOCUMENT RELEASE ONLY
+BA-08-D03,Risk-scoped Oracle Contracts + Semantic Coverage Adjudication + Controlled Test Design,FOUNDER+AI ENGINEER APPROVED ANALYTICAL METHOD,AC/UP/NT/FT; positive/negative/unknown; no fake coverage pass,NONE — DOCUMENT RELEASE ONLY
+BA-08-D04,Evidence-graded Controlled Change + Domain-competent Review + Non-retroactive Baseline Corrections,FOUNDER+AI ENGINEER APPROVED ANALYTICAL METHOD,QF-01…11; CP-01…04 proposed; no silently patched origins,NONE — DOCUMENT RELEASE ONLY
+BA-08-D05,Competence- and Authority-scoped Oracle Contracts + Layered Sign-off + Independent Approval Boundaries,FOUNDER+AI ENGINEER APPROVED ANALYTICAL METHOD,BA08-OSC-01; S1…S5 are independent jurisdiction/approval scopes,NONE — DOCUMENT RELEASE ONLY
