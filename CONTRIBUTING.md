@@ -28,7 +28,20 @@ Globiq is a private, early-stage engineering repository. These are **proposed te
 - Add or update relevant tests with implementation changes: unit tests local to code; integration, E2E, architecture, authorization and AI evaluation as appropriate.
 - Include negative, missing, inconsistent and ambiguous inputs where relevant.
 - For AI changes, document evaluation data rights, benchmark design, measured results and limitations. Synthetic fixtures are not evidence of real-world performance.
-- Mark `Not run`, `Not implemented`, or `N/A` honestly in PR descriptions. The scaffold has no runnable application or CI pipeline yet.
+- Mark `Not run`, `Not implemented`, or `N/A` honestly in PR descriptions. The scaffold has no runnable application or application test suite yet.
+
+## Continuous integration
+- The only CI workflow is **Docs integrity** ([`.github/workflows/docs-integrity.yml`](.github/workflows/docs-integrity.yml), job `docs-integrity`). It runs on pull requests and pushes to `main`. The repository owner reported a successful run on commit `47cfec1`.
+- It checks documentation and repository hygiene only:
+  - original-source integrity against the SHA-256 inventory;
+  - embedded source manifests;
+  - relative Markdown links;
+  - a credential pattern scan;
+  - large-file and archive restrictions.
+
+  Details and coverage limits are in [scripts/docs_integrity/README.md](scripts/docs_integrity/README.md).
+- It does **not** build, test or validate application functionality, AI accuracy, security controls or the MVP. A green run means byte preservation and hygiene only. It is not evidence of implementation, test success, build approval or production readiness.
+- If a change touches an original source file, the check fails unless an approved governance decision updates the file and its inventory entry together. Never edit baselines just to make the check pass.
 
 ## Privacy and security
 - Never commit keys, tokens, passwords, real customer shipment documents, identifying pilot records, unapproved datasets, or confidential research notes.
@@ -44,6 +57,11 @@ Globiq is a private, early-stage engineering repository. These are **proposed te
 
 ## Ownership and GitHub setup
 `.github/CODEOWNERS` initially uses one administrative account as a **temporary review routing fallback**. Domain-based team ownership is still proposed and must be agreed with the founder, mapped to real GitHub identities and reviewed before activation. The presence of CODEOWNERS does not by itself enforce approval rules; confirm plan/branch policies in repository settings.
+
+**Current state:**
+- Branch protection and rulesets for `main` are **deferred** and not yet configured, so the `docs-integrity` check and reviews are not enforced.
+- The repository foundation pull request has **not** received an independent review. Self-review is not independent approval.
+- Merging still requires explicit founder authorization.
 
 ## Definition of done (adapt to the change)
 - Scope and relevant business/technical decisions linked.
