@@ -1,0 +1,56 @@
+name: Docs integrity
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs-integrity:
+    name: docs-integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        # actions/checkout v4.2.2, pinned to the full commit SHA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Show tool versions
+        run: |
+          python3 --version
+          git --version
+
+      # Stdlib-only checks. They read committed blobs from the Git index and
+      # never execute archived research scripts or need the external NLP code.
+      - name: Self-test integrity checkers
+        run: python3 -m unittest discover -s scripts/docs_integrity/tests -v
+
+      - name: Original source inventory (SHA-256, .gitattributes protection)
+        run: python3 scripts/docs_integrity/check_source_inventory.py
+
+      - name: Embedded source manifests
+        if: ${{ !cancelled() }}
+        run: python3 scripts/docs_integrity/check_embedded_manifests.py
+
+      - name: Relative Markdown links (known breaks baselined individually)
+        if: ${{ !cancelled() }}
+        run: python3 scripts/docs_integrity/check_links.py
+
+      - name: Credential scan (values never printed)
+        if: ${{ !cancelled() }}
+        run: python3 scripts/docs_integrity/check_secrets.py
+
+      - name: Large files and archives
+        if: ${{ !cancelled() }}
+        run: python3 scripts/docs_integrity/check_files.py
