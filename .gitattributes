@@ -1,0 +1,47 @@
+# Globiq Git attributes
+#
+# Purpose: keep imported original source documentation byte-for-byte
+# identical to its migration manifests on every platform, including
+# Windows clients with core.autocrlf=true.
+#
+# Scope is deliberately narrow. No repository-wide `text=auto` is set, so
+# operational Markdown, application code and scripts keep their current
+# behaviour (stored as LF per .editorconfig) and normal readable diffs.
+#
+# Never run `git add --renormalize` over the source trees below. Changing
+# these rules does not rewrite blobs that are already committed.
+
+# --- Original source trees: no line-ending conversion on checkout or add ---
+# `-text` disables EOL normalization only; text diffs stay readable.
+/docs/01-product-discovery/baseline-v0.1.1-RC/** -text
+/docs/02-business-analysis/source-package/** -text
+/docs/02-business-analysis/unpacked-phase-baselines/** -text
+/docs/03-system-design/source-archives/** -text
+/docs/03-system-design/source-bundle/** -text
+/docs/03-system-design/unpacked-phase-archives/** -text
+/docs/04-ai-architecture/source-package/** -text
+/docs/08-mvp-implementation/source-package/** -text
+# BA original stage baselines live under source-package/source_baselines/;
+# matched explicitly so a relocation keeps protection.
+**/source_baselines/** -text
+
+# --- Readable diffs for Graphviz sources ---
+# Git for Windows' system gitattributes maps *.dot to the Word-template
+# `astextplain` converter; here *.dot files are Graphviz text sources.
+*.dot diff
+
+# --- Binary artifacts anywhere: no conversion, no textual diff or merge ---
+*.zip binary
+*.7z binary
+*.gz binary
+*.tar binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
