@@ -7,14 +7,18 @@ Globiq is a proposed B2B global-trade platform designed to help exporters, impor
 
 ## Project status
 
-**Engineering foundation / architecture exploration — not production-ready.** The repository is being established in stages. The architecture and development conventions below are proposals to be reviewed against the Product Discovery, Business Analysis, System Design, and AI Architecture baselines. No accuracy, customer-validation, deployment, or integration claims are implied by this README.
+**Engineering foundation / documentation baseline — not production-ready.** Source documentation for Product Discovery, Business Analysis, System Design, AI Architecture and the MVP Implementation Roadmap is imported on the draft foundation pull-request branch with its original versions and approval statuses preserved; it is **not merged into `main`**. The architecture and development conventions below are proposals to be reviewed against those sources. No accuracy, customer-validation, deployment, or integration claims are implied by this README.
 
-## Current first-delivery direction
+## Current MVP direction (documented founder direction — working plan)
 
-1. **Document intelligence and trade-case workflows (priority):** target an end-to-end, human-reviewed workflow for the document families specified in the founder's trade-document guide, including commercial/financial documents (PO, pro forma and commercial invoices, letters of credit and collection documents), transport documents (B/L, AWB, packing lists), and origin, inspection, health/agricultural, and applicable customs documents. Per-type rules, interfaces, permissions, test oracles, and readiness remain to be defined and validated.
-2. **Intelligent supplier/product search (limited slice):** support a narrow, explicitly bounded search capability. Its exact scope, permitted data sources, ranking behavior, and pilot inclusion remain open.
+The latest documented direction is the [MVP Implementation Roadmap v1.0](docs/08-mvp-implementation/README.md) (working implementation plan, 2026-11-06). It guides engineering planning; it is **not** evidence that any capability is implemented, tested, validated with customers, or production-ready.
 
-The sourcing journey and trade-execution journey are separate business capabilities. Any handoff must be explicit and appropriately authorized; trade-document review must not require prior use of sourcing.
+1. **Document Intelligence / Document Agent (core flow):** the first vertical slice is review and comparison of a **Commercial Invoice and Packing List** inside a private, authorized trade case: AI-extracted field candidates with source evidence, human review, document versioning and linking, qualified comparison and findings. Additional document families (15 targeted families) are **qualified progressively**, per type or subtype; no family is treated as supported until it is qualified.
+2. **Marketplace — Browse-Only:** list and detail browsing of clearly labeled **synthetic/demo** supplier and product records derived from permitted trade-data analysis. No real supplier claims.
+
+**Not in the current MVP plan:** Search (intelligent or keyword), chatbot/RAG, and autonomous Agentic Workflow, as well as external bank/customs filing, compliance certification and real supplier transactions.
+
+Implementation is **synthetic-first**: real customer documents and processing by external OCR/LLM providers require separate rights, permissions and approval. The Marketplace and trade-document capabilities are independent; any handoff between them must be explicit and appropriately authorized, and trade-document review must not require prior use of the Marketplace.
 
 ## Proposed engineering direction
 
@@ -47,7 +51,7 @@ globiq-platform/
 
 Source documents have distinct statuses: **Draft**, **Conditional Baseline**, **Founder Direction**, **Proposed Design**, and **Validated/Approved**. A conditional business-analysis baseline or a design diagram is not automatic permission to implement a policy or launch a pilot. Historical decisions are preserved; subsequent changes use traceable decision records and impact analysis.
 
-The later founder direction (November 1–2, 2026) broadens first-delivery document coverage and includes a small search slice. This does not retroactively rewrite the earlier bounded-pilot baselines.
+Earlier founder direction (November 1–2, 2026) broadened first-delivery document coverage and included a small search slice. For the current MVP, that search slice is superseded by the Browse-Only Marketplace recorded in the MVP roadmap's decision trace. Neither change retroactively rewrites earlier sources: Discovery, Business Analysis, System Design and AI Architecture documents are preserved as imported and may still describe Search or bounded pilots. The imported AI Architecture is a functional baseline **candidate for review**, not a production-approved architecture.
 
 ## Engineering workflow
 
@@ -69,4 +73,4 @@ For how to propose changes, see [CONTRIBUTING.md](CONTRIBUTING.md). For vulnerab
 
 ---
 
-**Repository state:** foundation in progress. Documentation migration, executable application code, and CI/CD are tracked as separate work; their presence is not assumed.
+**Repository state:** foundation in progress. Source documentation is imported on the draft pull-request branch and is not merged into `main`; see the [documentation hub](docs/README.md). Executable application code and CI/CD are tracked as separate work; their presence is not assumed.
