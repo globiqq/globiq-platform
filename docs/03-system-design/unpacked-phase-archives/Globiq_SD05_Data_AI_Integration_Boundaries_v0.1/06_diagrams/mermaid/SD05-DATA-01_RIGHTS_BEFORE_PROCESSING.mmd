@@ -1,0 +1,11 @@
+flowchart TD
+    A[Source claim or upload] --> P[Capture provenance and scope]
+    P --> Q{Operation-specific rights qualified?}
+    Q -->|No or unknown| H[Hold affected operation]
+    Q -->|Yes| V{Correct transaction, lot, version?}
+    V -->|No or unknown| U[Inconclusive: request qualification]
+    V -->|Yes| X[Bounded extraction / comparison candidate]
+    X --> D[Protect derivative with source lineage]
+    D --> R{Recipient / purpose rights qualified?}
+    R -->|No or unknown| H
+    R -->|Yes| O[Authorized recipient review only]

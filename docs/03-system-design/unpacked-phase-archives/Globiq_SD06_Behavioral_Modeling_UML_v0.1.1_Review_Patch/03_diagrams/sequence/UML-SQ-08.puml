@@ -1,0 +1,30 @@
+@startuml
+title UML-SQ-08 - External response as attributed claim (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Case operator" as U
+participant "Coordination role: Response intake LM-09" as C
+participant "Domain candidate: External-claim observation LM-09" as P
+participant "Independent qualification: Attribution and disclosure rights LM-04" as Q
+participant "External/competent: External responding party" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+X -> C: Send untrusted external response / callback
+C -> Q: Qualify minimal handling, response attribution and disclosure rights
+Q -> C: Return scoped eligible / unknown / reject
+alt YES: Provenance and handling permissions sufficient for scoped use?
+  C -> P: Correlate to named request without interpreting business approval
+  P -> C: Record attributed claim with source/time/confidence limits
+  C -> U: Show response as claim, NOT official effect or acceptance
+else NO / UNKNOWN / DENIED
+  C -> U: Quarantine or reject untrusted/unmatched response safely
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

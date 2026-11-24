@@ -1,0 +1,11 @@
+﻿ID,Hypothesis,Source_Validation_Links,Expected_Evidence,Current_Status
+VE-01,S-02 exception pain occurs materially,V-01;K-01,"Recent consented cases, cohort, severity/frequency",OPEN / NOT TESTED
+VE-02,A offers effective procedural improvement,V-01;G-03,Representative before/after cases and competent review,OPEN / NOT TESTED
+VE-03,B offers incremental value over A,V-01;V-03;K-05,"Comparable narrow task tests, full human burden",OPEN / NOT TESTED
+VE-04,C offers standalone net value,V-05;K-09,"Independent company use, rights and comparative cost",OPEN / NOT TESTED
+VE-05,C+ offers incremental value beyond C,V-06;K-08,"Permitted partner trial, measured partner burden",OPEN / NOT TESTED
+VE-06,D does not already cover need more efficiently,V-01;EF-08,Client-specific incumbent capability and incremental cost,OPEN / NOT TESTED
+VE-07,Economic buyer has authorized budget path,V-07,Actual purchasing decision and buying-center evidence,OPEN / NOT TESTED
+VE-08,WTP matches suitable viable revenue model,V-07;V-08,Qualified commercial commitment; no interest-only inference,OPEN / NOT TESTED
+VE-09,Globiq cost-to-serve can sustain customer,V-08;K-10,Measured receipts and attributable variable cost,OPEN / NOT TESTED
+VE-10,AI gives net benefit vs non-AI task baseline,V-03;V-09;G06-04,"Qualified data, independent oracle, net review cost",OPEN / NOT TESTED

@@ -1,0 +1,29 @@
+﻿Rule_ID,Candidate_Principle,Founder_Direction_Or_BA01_Link,Proposed_Owner_Role,Risk_Link,Policy_Domain,Epistemic_Status,Governance_Status,Implementation_State
+BA02-BRP-01,Collaboration does not itself transfer decision authority,BA-02-D01,ST-03/ST-09,R-07,DECISION,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-02,Delegation must be scoped and demonstrable where material,BA-02-D01,ST-04/ST-03,R-07,DELEGATION,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-03,View/upload does not imply disclosure or approval rights,BA-02-D02,ST-05,R-24,EVIDENCE,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-04,"External claims retain issuer, scope and verification qualification",BA-02-D01,ST-06/ST-09,R-06/R-21,EVIDENCE,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-05,Revocation requires impact review of future/in-flight actions,BA-02-D01,ST-04/ST-08,R-07/R-24,DELEGATION,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-06,"Action completion, other party claim and case settlement stay distinct",BA-01-D05;BA-02-D01,ST-03,R-21,DECISION,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-07,Partner membership not universally required for internal value,BA-02-D01,ST-01/ST-14,R-10/R-25,COLLAB,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-08,External sharing requires adequate basis and bounded permissions,BA-02-D02,ST-05/ST-08,R-01/R-24,EVIDENCE,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-09,Possession or permission to use is not evidence of authenticity or rights title,BA-02-D02,ST-05/ST-06,R-06/R-24,EVIDENCE,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-10,"External sharing checks right, actor authority and scope separately",BA-02-D02,ST-05/ST-04,R-04/R-24,EVIDENCE,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-11,View/respond access does not itself allow editing primary source or settlement,BA-02-D02,ST-03/ST-05,R-07,COLLAB,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-12,Authority is evaluated at time of consequential use,BA-02-D03,ST-04,R-07,DELEGATION,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-13,Expired/revoked/changed grant triggers in-flight and future-use impact review,BA-02-D03,ST-04/ST-08,R-07/R-24,DELEGATION,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-14,Claims and decisions retain organization/source/authority/scope,BA-02-D01,ST-03/ST-09,R-21,DECISION,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-15,Last updater does not automatically prevail in a business dispute,BA-02-D01,ST-03/ST-09,R-21/R-22,CONFLICT,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-16,Derived AI summaries may retain source confidentiality restrictions,BA-02-D02,ST-05/ST-08,R-20/R-24,EVIDENCE,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-17,Revocation cannot guarantee erasure of prior external copies,BA-02-D02,ST-05/ST-08,R-24,REVOCATION,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-18,Unclear entitlement or disclosure right is not implicit permission,BA-02-D02,ST-05/ST-08,R-24,EVIDENCE,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-19,Policy approval covers only actions within its defined applicable scope,BA-02-D03,ST-04,R-07/R-24,APPROVAL,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-20,Standing grants limited to covered action/resource/purpose/conditions,BA-02-D03,ST-04,R-04/R-07,APPROVAL,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-21,"Sensitivity is determined by context/impact, not verb label only",BA-02-D03,ST-04/ST-08,R-01/R-24,APPROVAL,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-22,Sensitive action needs competent approval when applicable rule requires,BA-02-D03;BA-02-D04,ST-03/ST-05,R-07/R-24,APPROVAL,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-23,Unknown right/authority never becomes permission by default,BA-02-D03,ST-04/ST-08,R-07/R-24,APPROVAL,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-24,One-off approval is not indefinite repeat delegation,BA-02-D03,ST-04,R-07,APPROVAL,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-25,"Commercial approval, disclosure right and technical access are separate",BA-02-D04,ST-03/ST-05/ST-07,R-01/R-07/R-24,DECISION,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-26,Prepared/approved/sent/delivered/responded are distinct when relevant,BA-02-D03,ST-01/ST-09,R-08/R-25,COLLAB,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-27,AI cannot self-authorize restricted actions or bypass applicable denial,BA-02-D03;BA-02-D04,ST-04/ST-08,R-01/R-02/R-07,AI,Interpretation/Candidate,Needs competent owner approval,Not build-ready
+BA02-BRP-28,"Evaluate past decisions using historical authority, not current role alone",BA-02-D04,ST-04/ST-08,R-07,DELEGATION,Interpretation/Candidate,Needs competent owner approval,Not build-ready

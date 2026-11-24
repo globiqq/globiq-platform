@@ -1,0 +1,48 @@
+' SD02 v0.1 | 2026-10-25 | EXPERIMENTAL / NOT APPROVED FOR BUILD
+' BA09-06; SD00 catalog. Alternative selected: NONE. Owner: Architecture review team (proposed).
+@startuml UML-CL-01
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam ArrowColor #334155
+skinparam rectangleBorderColor #64748B
+hide methods
+hide attributes
+skinparam classAttributeIconSize 0
+class "TradeContext" as T
+class "Party" as P
+class "EvidenceItem" as E
+class "EvidenceClaim" as C
+class "RightsQualification" as R
+class "Review" as V
+class "Finding" as F
+class "QualifiedCase" as K
+class "TaskAssignment" as A
+class "ActionDecision" as D
+class "DisclosureDecision" as X
+class "ExchangeEvent" as H
+class "BusinessDisposition" as O
+class "AdministrativeDisposition" as Z
+class "SourcingNeed (RJ-01)" as N
+class "SupplierOffer (RJ-01)" as Q
+P -- T : involved (context-qualified)
+T -- E : applicability claim
+E -- C : supports/references claimed fact
+E .. R : use rights checked independently
+V -- F : review outputs
+F .. K : may justify qualified case
+K .. A : follow-through proposal
+A .. D : authority distinct from performer
+D .. X : action eligibility != disclosure
+K .. H : attributed exchange events
+K .. O : business outcome evidence
+K .. Z : administrative tracking
+N .. Q : qualified sourcing relation
+Q .. T : optional human handoff ONLY
+note bottom
+CONCEPTS, NOT implementation classes.
+No fields, cardinality, aggregate boundaries, DB, service ownership,
+UML association = discussion link, not granted permission.
+Source: BA09-06; BA02, BA03, BA06; HC-01..11.
+end note
+@enduml

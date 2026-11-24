@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence Passport — synthetic study schema only",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "source_claim",
+    "uploader_claim",
+    "custodian_claim",
+    "issuer_claim",
+    "rights_holder_claim",
+    "business_scope",
+    "revision",
+    "provenance",
+    "rights_qualification",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "sd05-candidate-0.1"
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "source_claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uploader_claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "custodian_claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issuer_claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rights_holder_claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transaction_ref",
+        "lot_ref",
+        "stage"
+      ],
+      "properties": {
+        "transaction_ref": {
+          "type": "string"
+        },
+        "lot_ref": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "string"
+        }
+      }
+    },
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_ref",
+        "captured_at",
+        "effective_status"
+      ],
+      "properties": {
+        "revision_ref": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "effective_status": {
+          "enum": [
+            "CANDIDATE",
+            "QUALIFIED",
+            "SUPERSEDED",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_reference",
+        "content_digest_ref",
+        "confidence_qualification"
+      ],
+      "properties": {
+        "source_reference": {
+          "type": "string"
+        },
+        "content_digest_ref": {
+          "type": "string"
+        },
+        "confidence_qualification": {
+          "enum": [
+            "SOURCE_ATTESTED",
+            "UNVERIFIED",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "rights_qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read",
+        "extract",
+        "derive",
+        "disclose",
+        "external_ai"
+      ],
+      "properties": {
+        "read": {
+          "enum": [
+            "ALLOWED_SCOPED",
+            "DENIED",
+            "UNKNOWN"
+          ]
+        },
+        "extract": {
+          "enum": [
+            "ALLOWED_SCOPED",
+            "DENIED",
+            "UNKNOWN"
+          ]
+        },
+        "derive": {
+          "enum": [
+            "ALLOWED_SCOPED",
+            "DENIED",
+            "UNKNOWN"
+          ]
+        },
+        "disclose": {
+          "enum": [
+            "ALLOWED_SCOPED",
+            "DENIED",
+            "UNKNOWN"
+          ]
+        },
+        "external_ai": {
+          "enum": [
+            "ALLOWED_SCOPED",
+            "DENIED",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result",
+        "covered_checks"
+      ],
+      "properties": {
+        "result": {
+          "enum": [
+            "NOT_CHECKED",
+            "INCONCLUSIVE",
+            "SCOPED_CHECK_PASSED",
+            "DISCREPANCY"
+          ]
+        },
+        "covered_checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

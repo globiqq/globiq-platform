@@ -1,0 +1,6 @@
+﻿Layer,Name,Competent_Review_Basis,Prohibited_Inference
+S1,Document/requirement quality,"BA/QA review of wording, trace, risk fit",Not customer-need or domain-rule approval
+S2,Domain/business oracle,Competent rule/decision owner for named context,Not data-use rights
+S3,Data access/use/processing rights,Rights-holder or appropriate policy authority for test purpose,Not commercial correctness
+S4,Test evaluation result,Independent experiment/method + domain reviewers,Not MVP or build authority
+S5,Scope/design/build authorization,Separate competent product/investment and other required approvals,Does not override S2/S3 or safety

@@ -1,0 +1,13 @@
+﻿Question_ID,Decision_Question,Competent_Decision_Source,Inherited_Anchor,Design_Consequence_Until_Resolved
+SD02-OQ-01,"Which first importer/legal organization, jurisdiction and product lane is actually in scope?",Founder+validated customer,BA01;V-10,Research only; context diagrams not selected
+SD02-OQ-02,Who performed each relevant step and what is actual AS-IS workflow?,Customer operations owner,G-03;V-01,No implementation workflow
+SD02-OQ-03,Can partner remain offline and provide needed evidence via existing channel?,Customer and external provider,HC-09;V-05;V-06,Preserve optional edge
+SD02-OQ-04,Who is contractually competent to approve material trade change?,Customer commercial/policy owner,BA05-OD-31;G04-05,No global role shortcuts
+SD02-OQ-05,Who holds evidence and derived-output disclosure rights by operation?,Rights holder / legal,QR-004;QR-024;G06-02,No cross-org sharing/processor choice
+SD02-OQ-06,"Which sources and inspection issuers can be authenticated, when and for which lot?",Issuer/domain specialist,V-04;HC-02,Unable to verify remains valid
+SD02-OQ-07,Can any customs/bank event be independently verified from competent source?,External institution + legal SME,HC-06;QF-02;QF-03,No official API/status selected
+SD02-OQ-08,What is the approved evidence and business-case model for AI comparisons?,Domain oracle + AI team,G06-02;G06-03;G06-04,Only independent oracle research
+SD02-OQ-09,Will actual customer benefit from SP-C above SP-B or incumbent SP-D?,Founder + economic buyer,V-01;V-05;V-07,No winner or service topology
+SD02-OQ-10,Can sourcing sources justify source age/capacity/verification claims?,Rights source + customer sourcing,V-02;V-10,No live listing promise
+SD02-OQ-11,"Which status evidence is acceptable for external delivery, response and official effect?",Channel/provider and competent official,QF-02;QF-03;HC-06,Keep Unknown allowed
+SD02-OQ-12,When can administrative closure occur without a resolved business disposition?,Customer case owner/commercial authority,QF-07;HC-07,Preserve separate axes

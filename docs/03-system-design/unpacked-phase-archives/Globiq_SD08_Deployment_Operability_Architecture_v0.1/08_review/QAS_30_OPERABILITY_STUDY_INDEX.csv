@@ -1,0 +1,31 @@
+﻿QAS_ID,Original_Quality_Pressure,Potential_SD08_Topic,Diagram_hypothesis,Source_status,Execution,Note
+QAS-01,Context integrity,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-02,Evidence lineage,State/evidence/restore,SD08-OP-04;SD08-OP-10,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-03,Uncertainty correctness,State/evidence/restore,SD08-OP-04;SD08-OP-10,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-04,Rights-protected evidence use,Security/Authority,SD08-OP-05;SD08-OP-09,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-05,Explainable comparison,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-06,Historical integrity,State/evidence/restore,SD08-OP-04;SD08-OP-10,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-07,Review adoption burden,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-08,AI content boundary,Security/Authority,SD08-OP-05;SD08-OP-09,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-09,Authority integrity,Security/Authority,SD08-OP-05;SD08-OP-09,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-10,Disclosure integrity,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-11,Exchange status truth,External effect/reconciliation,SD08-OP-03;SD08-OP-10,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-12,Case semantics integrity,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-13,Party attribution integrity,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-14,Standalone adoption ability,State/evidence/restore,SD08-OP-04;SD08-OP-10,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-15,Temporal delegation integrity,Security/Authority,SD08-OP-05;SD08-OP-09,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-16,Net effort tracking,External effect/reconciliation,SD08-OP-03;SD08-OP-10,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-17,Claim attribution,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-18,External effect correctness,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-19,Business resolution truth,External effect/reconciliation,SD08-OP-03;SD08-OP-10,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-20,Closure independence,External effect/reconciliation,SD08-OP-03;SD08-OP-10,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-21,Partial scope correctness,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-22,History at decision-time,State/evidence/restore,SD08-OP-04;SD08-OP-10,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-23,Metric cohort integrity,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-24,Rights-aware outcome reporting,Security/Authority,SD08-OP-05;SD08-OP-09,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-25,Performance,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-26,Recovery,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-27,Availability,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-28,Capacity,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-29,Modifiability,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner
+QAS-30,Security/Operations,Needs scoped operability review,SD08-OP-01;SD08-OP-07,ORIGINAL CANDIDATE,NOT EXECUTED,Study index only; chosen mapping may be refined by domain owner

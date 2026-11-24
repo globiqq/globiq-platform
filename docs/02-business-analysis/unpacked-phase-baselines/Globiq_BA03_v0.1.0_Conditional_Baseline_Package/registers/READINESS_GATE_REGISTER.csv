@@ -1,0 +1,7 @@
+﻿Gate_ID,Name,Current_Status,Evidence_To_Pass,Current_Limitation
+G03-DOC,Analytical documentation,PASS,Founder approval of conditional review and D01..D04,Does not imply process reality
+G03-ASIS,Verified actual AS-IS,OPEN,Authorized real-case chronologies with source qualification,Cannot label RP01 verified
+G03-CAUSE,Causal process benefit,OPEN,Root mechanism and controlled comparison,No causal ROI
+G03-TOBE,TO-BE option selection,OPEN,A/B/C/D safety + credible economic comparison,No selected implementation
+G-03,Inherited Process + Rules,OPEN,Client competent business rules and process validation,BA-04 unresolved
+G03-LIVE,Live data / consequential actions,NOT PASSED,BA-02 rights/authority plus data/security tests,Cannot perform real cross-org disclosure

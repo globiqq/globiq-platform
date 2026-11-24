@@ -1,0 +1,17 @@
+%% SD04-LA-02 | candidate logical dependencies, no synchronous/async choice, no actual deployment
+flowchart LR
+    T["LM-02 Context"] --> E["LM-03 Evidence"]
+    E --> D["LM-04 Rights"]
+    R["LM-05 Review"] --> T
+    R --> E
+    R --> C["LM-06 Cases"]
+    C --> K["LM-08 Tasks"]
+    K --> A["LM-07 Authority"]
+    X["LM-09 Exchange"] --> A
+    X --> D
+    O["LM-10 Disposition"] --> X
+    O --> K
+    S["LM-11 Sourcing"] -. "optional" .-> T
+    I["LM-12 AI Research"] -. "advisory" .-> R
+    N["LM-01 Representation"] -. "competence inputs" .-> A
+    D -. "principal context" .-> N

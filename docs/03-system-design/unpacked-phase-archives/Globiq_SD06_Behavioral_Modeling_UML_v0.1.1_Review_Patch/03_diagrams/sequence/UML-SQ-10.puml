@@ -1,0 +1,35 @@
+@startuml
+title UML-SQ-10 - Administrative closure with remaining obligations (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Case operator" as U
+participant "Coordination role: Case coordination LM-06" as C
+participant "Domain candidate: Case/status ledger LM-06/10" as P
+participant "Independent qualification: Close authority + evidence read LM-01/04" as Q
+participant "External/competent: Competent business principal" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Request administrative closure for bounded case
+C -> Q: Qualify case visibility and competent administrative close right
+Q -> C: Return current scope / denial / unknown
+alt YES: Qualified to inspect and administratively close THIS case?
+  C -> P: Retrieve authorized open obligations, disputes and owners
+  P -> C: Return ADMIN and BUSINESS state axes independently
+  C -> U: Request explicit scope-limited human closure decision
+  U -> C: Record human close / defer decision with reason
+  C -> P: Preserve open commercial obligations separately
+else NO / UNKNOWN / DENIED
+  C -> U: Keep case open; request competent actor or missing evidence
+end
+opt SEPARATE authorization, rights and contextual necessity
+  C -> X: Escalate unresolved BUSINESS outcome if separately authorized
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

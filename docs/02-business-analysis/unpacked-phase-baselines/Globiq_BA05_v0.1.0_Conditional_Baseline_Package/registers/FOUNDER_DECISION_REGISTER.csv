@@ -1,0 +1,5 @@
+﻿ID,Direction,Interpretation,Approval_Status
+BA-05-D01,RP-01 Scenario-first + Capability Coverage,"RP-01 is research reference; retain BC-01..09 coverage, RP-02/03 cross-check and alternatives A/B/C/D",Founder-approved analytical direction
+BA-05-D02,Solution-neutral Needs + Alternative-conditioned Solution Requirements,Business and stakeholder needs independent of technology; FR/QR are conditional on applicable alternative,Founder-approved analytical direction
+BA-05-D03,Dual-track Verification + Evidence-gated Value Validation,Track A behavior/safety and Track B real needs/economic value are independently evaluated,Founder-approved analytical direction
+BA-05-D04,Linked Outcome Evidence + Proportionate Measurement,"Tie outcomes to evidence/scope/authority; measure value with proportionate, source-appropriate collection, no event architecture",Founder-approved analytical direction

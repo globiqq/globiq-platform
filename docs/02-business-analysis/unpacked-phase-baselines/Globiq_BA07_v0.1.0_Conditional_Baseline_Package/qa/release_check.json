@@ -1,0 +1,15 @@
+{
+  "release": "BA-07 v0.1.0 Conditional Analytical Baseline",
+  "checks": 34,
+  "passed": 34,
+  "failed": 0,
+  "rows": 711,
+  "requirements": 80,
+  "requirement_option_coverage": 320,
+  "source_inherited_fit_rows": 236,
+  "ba07_crosscut_supplemental_rows": 84,
+  "finder_open_original": true,
+  "word_pages": 39,
+  "brief_pages": 1,
+  "file_manifest_rows": 62
+}

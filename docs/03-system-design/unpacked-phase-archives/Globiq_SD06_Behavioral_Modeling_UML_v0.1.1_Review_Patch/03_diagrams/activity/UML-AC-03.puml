@@ -1,0 +1,16 @@
+@startuml
+title UML-AC-03 - SP-C coordinated case viability (EXPLORATORY)
+skinparam shadowing false
+start
+:Select concrete case with review finding;
+:Estimate coordination handoffs and consent work;
+:Identify competent owners for each obligation;
+if (Net operational value plausible after burden?) then (Yes)
+  :Study qualified case coordination only;
+  :Measure follow-up clarity and manual actions;
+else (No / unknown)
+  :Keep focused/manual approach, record reason;
+endif
+:Preserve cost-of-coordination evidence for option review;
+stop
+@enduml

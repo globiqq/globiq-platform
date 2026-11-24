@@ -1,0 +1,9 @@
+﻿ID,Dependency,Type,Source_Links,Impacts,Current_Status
+BA07-DEP-01,Actual problem and AS-IS,Evidence,V-01;G-03,A/B/C/D fit and economics,No current-client process demonstrated
+BA07-DEP-02,"Policy, authority and data rights",Rights/Policy,BA-02;BA-04;G06-02,Any consequential processing/disclosure,Blocks affected activity where unqualified
+BA07-DEP-03,Operational baseline and cohorts,Evidence,K-01…08;V-01;V-05,Net effort and value comparisons,No observed values
+BA07-DEP-04,Data/ground truth quality,Rights/Evidence,G06-02;G06-03;V-03,AO-01…07 comparative AI studies,No eligible real dataset
+BA07-DEP-05,Independent and incremental collaboration value,Comparison,V-05;V-06,SP-C/SP-C+ differential claims,No trials
+BA07-DEP-06,Economic buyer and budget path,Commercial,V-07,WTP and commercial selection,No buyer confirmed
+BA07-DEP-07,Provider unit cost and receipts,Economic,V-08;K-10,Sustainable service unit economics,No usage measurement
+BA07-DEP-08,Actual incumbent alternatives,Comparison,BA-03 A/B/C/D;V-01,D fair cost and fit; C increment,No actual client ERP/TMS/DMS evaluated

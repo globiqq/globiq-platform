@@ -1,0 +1,7 @@
+﻿Variant_ID,Context,Candidate_Actors,Process_Differentiator,Validation,Current_Status
+BA03-VR-A,Internal-led,Import Operations,"Internal evidence, owner and policy mapping",V-01,Candidate; unobserved
+BA03-VR-B,Broker-assisted,Service provider and importer,Explicit scope/delegation and external update,V-01/V-06,Candidate; unobserved
+BA03-VR-C,Pre-shipment,Supplier and document preparation,PO/delivery stage and revisions,V-01,Candidate; unobserved
+BA03-VR-D,In transit / external,Forwarder / authority interface,Reported versus confirmed external event,V-01/V-04,Candidate; unobserved
+BA03-VR-E,At receipt / physical,Receiver / inspector,Physical evidence at relevant time and scope,V-04,Candidate; unobserved
+BA03-VR-F,Counterparty outside platform,Importer using external communications,Proof of prepared/sent/delivered/response,V-05/V-06,Candidate; unobserved

@@ -1,0 +1,27 @@
+{
+  "schema_version": "sd05-candidate-0.1",
+  "proposal_id": "SYN-AIP-001",
+  "business_context_ref": "SYN-TX-01",
+  "purpose": "quantity_difference_research",
+  "source_revisions": [
+    "SYN-INV-R2",
+    "SYN-PL-P1"
+  ],
+  "rights_check": "SCOPED_QUALIFIED",
+  "model_run_ref": "SYN-NO_REAL_MODEL_EXECUTED",
+  "proposal_status": "ADVISORY_CANDIDATE",
+  "extracted_values": [
+    {
+      "field": "net_weight",
+      "value": 20000,
+      "unit": "kg",
+      "source_ref": "SYN-INV-R2:p1"
+    }
+  ],
+  "uncertainties": [
+    "Synthetic only; no customer permissions or independent oracle established"
+  ],
+  "human_review": "REQUIRED_AS_APPLICABLE",
+  "business_authority": "NONE",
+  "external_effect": "NONE"
+}

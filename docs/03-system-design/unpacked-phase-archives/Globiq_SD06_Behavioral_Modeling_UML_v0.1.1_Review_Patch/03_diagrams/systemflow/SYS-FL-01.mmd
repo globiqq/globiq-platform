@@ -1,0 +1,14 @@
+flowchart TB
+    Buyer[Customer operator] --> G[Globiq research boundary]
+    Src[Claimed issuer or rights holder] --> In[Untrusted external intake or reference]
+    Ext[External broker, supplier or authority] --> In
+    In --> R{Source scope, current data rights and provenance eligible?}
+    G --> R
+    R -->|No, revoked or unknown| H[Hold access or disclosure; minimal audit]
+    R -->|Scoped and current| E[Permitted source-labelled review]
+    E --> A{Human action and disclosure independently qualified?}
+    A -->|No or unknown| H
+    A -->|Yes| Hum[Refer recommendation to competent human]
+    AI[Optional bounded AI proposal] -.-> E
+    Hum --> S[Record qualified decision; not external legal effect]
+%% Diagram ID: SYS-FL-01 (EXPLORATORY)

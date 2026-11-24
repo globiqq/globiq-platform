@@ -1,0 +1,18 @@
+flowchart TB
+    User[Authorized user or external party] --> Edge[Candidate access boundary]
+    Edge --> Core[O2: Deployable application core]
+    subgraph Mod[In-process logical responsibilities, NOT services]
+      Gov[Representation / Rights / Decisions]
+      Trade[Trade / Evidence / Review / Tasks]
+      Discover[Independent RJ-01 sourcing]
+      AI[AI evaluation support boundary]
+    end
+    Core --> Gov
+    Core --> Trade
+    Core --> Discover
+    Core -.conditional approved processing.-> AI
+    Core --> Data[(Candidate state and evidence stores)]
+    Core --> Effect[Authorized external-effect boundary]
+    Effect -.qualified interface if approved.-> Provider[External counterparty/provider]
+    Core --> Obs[Minimized telemetry]
+    Data -.authorized backups.-> Backup[(Backup destination: undecided)]

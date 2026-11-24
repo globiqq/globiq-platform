@@ -1,0 +1,11 @@
+﻿ID,Quality_Check,Question,Status
+EQ-01,Claim fit,Named claim and experiment purpose,CANDIDATE — NOT TESTED
+EQ-02,Source rights,Purpose-scoped use and derived data rights,CANDIDATE — NOT TESTED
+EQ-03,Comparable context,"Matching case complexity, commercial scope and time",CANDIDATE — NOT TESTED
+EQ-04,Independent oracle,Non-circular expert-reviewed expected outcome,CANDIDATE — NOT TESTED
+EQ-05,Equivalent information,No privileged hindsight for one alternative,CANDIDATE — NOT TESTED
+EQ-06,Full burden,"Active labor, correction, training, partners and provider",CANDIDATE — NOT TESTED
+EQ-07,Negative outcomes,"Misses, false alerts and unresolved cases retained",CANDIDATE — NOT TESTED
+EQ-08,Attribution,Distinguish tool from concurrent process changes,CANDIDATE — NOT TESTED
+EQ-09,Commercial authority,Real buyer and budget decision evidence,CANDIDATE — NOT TESTED
+EQ-10,Reproducibility,Versioned protocol and uncertainty limits,CANDIDATE — NOT TESTED

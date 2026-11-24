@@ -1,0 +1,31 @@
+@startuml
+title UML-SQ-13 - RFQ offer exchange with human selection (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Buying-side operator" as U
+participant "Coordination role: RFQ coordination LM-11" as C
+participant "Domain candidate: Offer record LM-11" as P
+participant "Independent qualification: Recipient-specific send and response rights LM-04" as Q
+participant "External/competent: External supplier (may be off-platform)" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Draft RFQ and identify recipient and purpose
+C -> Q: Check sender authority, recipient-specific disclosure rights
+Q -> C: Return current approval / deny / unknown
+alt YES: Sender and RFQ disclosure scoped and authorized NOW?
+  C -> X: Transmit authorized request through candidate channel
+  X -> C: Return quote OR no response (separate observed statuses)
+  C -> P: Record terms, source and missing fields of quote if present
+  C -> U: Display options; selection requires separate human decision
+else NO / UNKNOWN / DENIED
+  C -> U: Hold request; no external send
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

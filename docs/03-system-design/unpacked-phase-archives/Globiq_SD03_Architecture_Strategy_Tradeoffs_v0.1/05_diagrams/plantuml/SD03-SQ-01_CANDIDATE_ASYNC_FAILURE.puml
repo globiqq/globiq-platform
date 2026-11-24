@@ -1,0 +1,39 @@
+@startuml
+' SD03-SQ-01 Supplemental exploratory design experiment; not part of 15 committed sequence drawings
+' No selected system architecture, technology, live AI agent, or integration.
+title SD03-SQ-01 — Conditional async action with revocation (NOT BUILD AUTHORIZED)
+actor "Client authorized actor?" as U
+participant "Candidate modular core" as Core
+participant "Optional background processor" as Work
+participant "Policy and competent human authority" as Auth
+participant "External channel (not guaranteed)" as Ext
+U -> Core : request scoped review (purpose + source)
+Core -> Auth : source/rights/competence qualification?
+alt no permission / unknown
+  Auth --> Core : hold
+  Core --> U : refused or limited status
+else source-qualified for internal study
+  Auth --> Core : qualified context only
+  Core -> Work : candidate task with limited context
+  Work --> Core : candidate result and uncertainty (not approval)
+  Core -> Auth : recheck at proposed consequential effect
+  alt grant revoked / disclosure rights missing
+    Auth --> Core : deny effect
+    Core --> U : held; no external disclosure
+  else proper human approval if applicable
+    Auth --> Core : scoped authorization evidence
+    Core -> Ext : attempt with dedupe reference
+    alt acknowledgement absent
+      Ext --> Core : timeout / unknown
+      Core --> U : Sent-attempt; delivery unknown
+    else trustworthy ACK
+      Ext --> Core : source-specific ACK
+      Core --> U : record bounded technical confirmation
+    end
+  end
+end
+note bottom
+Exploratory scenario. Partner may remain off platform.
+Service/queue/provider choice and business approval are NOT selected.
+end note
+@enduml

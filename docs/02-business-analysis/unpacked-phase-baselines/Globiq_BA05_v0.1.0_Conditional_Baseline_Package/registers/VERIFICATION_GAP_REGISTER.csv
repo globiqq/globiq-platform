@@ -1,0 +1,4 @@
+﻿Requirement_ID,Coverage_State,Missing_Proof,Proposed_Oracle,Action,Status
+QR-004,NO DIRECT APPROVED ACCEPTANCE SCENARIO,Evidence-read rights violation and protected inaccessible metadata test,Competent client rights/security or pilot owner as appropriate,Draft and approve targeted scenario/test oracle in follow-up review; not implemented,OPEN
+QR-014,NO DIRECT APPROVED ACCEPTANCE SCENARIO,Independent importer use / partner not enrolled comparative usability case,Competent client rights/security or pilot owner as appropriate,Draft and approve targeted scenario/test oracle in follow-up review; not implemented,OPEN
+QR-024,NO DIRECT APPROVED ACCEPTANCE SCENARIO,Unauthorized reporting/summary leak and delegated reporting rights test,Competent client rights/security or pilot owner as appropriate,Draft and approve targeted scenario/test oracle in follow-up review; not implemented,OPEN

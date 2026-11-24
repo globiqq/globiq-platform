@@ -1,0 +1,7 @@
+﻿ID,Measurement_Field,Concern,Minimum_Evidence_Required,Proposed_Owner_Unassigned,Status
+SLO-01,Latency,User-perceived operations + background work,"Task/input size, user journey, p95 vs p99, locale, budget",Founder/Product + DevOps,UNSET / not approved
+SLO-02,Concurrency/throughput,"Expected active organizations/users, doc pages, batch traffic","Business forecast, synthetic stress target, peak vs average",Founder/Product + Backend,UNSET / not approved
+SLO-03,Availability,"Hours of operation, holidays, planned maintenance tolerance",Actual business support windows and incident loss tolerance,Product + DevOps,UNSET / not approved
+SLO-04,Recovery,Data loss/RPO/RTO vs commercial damage,"Critical record types, recovery tolerance and organization policy",Product + Security + DevOps,UNSET / not approved
+SLO-05,Retention/residency,"Source rights, processing purpose, geography, retention",Legal and contracted guidance by jurisdiction,Competent rights/legal owner,UNSET / not approved
+SLO-06,Operating unit economics,AI/doc costs and full-human effort,"Pilot operating cohorts, rate contracts, false alert review burden",Founder/Finance + Data Analysis,UNSET / not approved

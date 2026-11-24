@@ -1,0 +1,23 @@
+%% SD01-AUX-02 — exploratory constraint map; NOT runtime architecture
+flowchart LR
+   subgraph Sources["Sources of design pressure"]
+     E["Trade evidence and history"]
+     B["Authority and disclosures"]
+     A["Fallible or malicious AI input"]
+     O["External events and optional partners"]
+   end
+   subgraph DriverGroups["Research driver groups"]
+     D1["AD-01/02: rights & competence"]
+     D2["AD-03/04/12: truth & context"]
+     D3["AD-05/06: bounded AI evidence"]
+     D4["AD-07/08/09/10/11: failure, fit, rules & data"]
+   end
+   E-->D2
+   B-->D1
+   A-->D3
+   O-->D4
+   D1 --> QT["Candidate test & review questions"]
+   D2 --> QT
+   D3 --> QT
+   D4 --> QT
+   QT --> OPEN["NO selected topology / NO production assertion"]

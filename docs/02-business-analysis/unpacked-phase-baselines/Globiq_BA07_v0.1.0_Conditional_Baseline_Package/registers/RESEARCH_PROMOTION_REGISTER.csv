@@ -1,0 +1,6 @@
+﻿Stage,Title,Required_Evidence,Boundary,Scope_Status
+P0,Candidate Defined,Defined scoped hypothesis and alternatives,No field evidence required to define hypothesis,RESEARCH ONLY — NO APPROVED BUILD
+P1,Research-qualified,"Falsifiable question, comparator, intended oracle, risks",Requires research review; not automatic,RESEARCH ONLY — NO APPROVED BUILD
+P2,Experiment-eligible,"Purpose-scoped data rights, eligible methods, independent oracle",Separate experiment approval; no live use inferred,RESEARCH ONLY — NO APPROVED BUILD
+P3,Evidence-reviewed,"Actual experiment, errors, controls, net effort and limitations documented",Requires trials; none executed,RESEARCH ONLY — NO APPROVED BUILD
+P4,Eligible for Scope Decision Review,"Sufficient contextual value, rights, adoption, risk and commercial evidence","Not scope approval, build approval or architecture",RESEARCH ONLY — NO APPROVED BUILD

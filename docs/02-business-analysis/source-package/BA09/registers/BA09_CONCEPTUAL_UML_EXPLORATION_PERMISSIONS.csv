@@ -1,0 +1,7 @@
+﻿ID,Candidate_Diagram,Allowed_Content,Forbidden_Inference,Reference,Approval
+UML-EX-01,Domain vocabulary / high-level concept map,"Business need, document, evidence, party, claim, authority and outcome","NO class attributes, DB cardinalities or code entities selected",BA-01;BA-02;BA-04;BA-05,PERMISSION TO EXPLORE ONLY; NOT AN APPROVED UML DESIGN
+UML-EX-02,Use-case hypothesis map,Actor goals; manual vs digital alternative interactions,"NO actor competence, legal authority or selected functionality inferred",BA-02;BA-03;BA-07,PERMISSION TO EXPLORE ONLY; NOT AN APPROVED UML DESIGN
+UML-EX-03,Activity/swimlane candidate (RP-01),Variant process A/B/C/D with unknown/exception branches,NOT observed AS-IS; NOT selected TO-BE,BA-03;BA-07,PERMISSION TO EXPLORE ONLY; NOT AN APPROVED UML DESIGN
+UML-EX-04,Conceptual state distinctions,"Review/case, action/disclosure, sent/delivered, close/resolved",NOT implementation lifecycle FSM or uniform company policy,BA-04;BA-05,PERMISSION TO EXPLORE ONLY; NOT AN APPROVED UML DESIGN
+UML-EX-05,Candidate system context/trust boundaries,"Potential client company, external org, rights owner, evidence class","NOT selected integrations, cloud components or information rights",BA-02;BA-06,PERMISSION TO EXPLORE ONLY; NOT AN APPROVED UML DESIGN
+UML-EX-06,AI evaluation conceptual sequence,"Independent oracle, data rights, test input, model/non-AI comparison and reviewer","NOT model/agent topology, tool permissions or production action",BA-06;BA-08,PERMISSION TO EXPLORE ONLY; NOT AN APPROVED UML DESIGN

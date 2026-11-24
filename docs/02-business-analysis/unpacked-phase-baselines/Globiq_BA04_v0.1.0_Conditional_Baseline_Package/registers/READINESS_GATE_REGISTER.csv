@@ -1,0 +1,7 @@
+﻿gate_id,name,criteria,assessment,boundary
+G04-01,Analytical consistency,"DC boundaries, lineage, unknown paths, founder decisions",PASS — desk analytical only,Does not prove case-level truth
+G04-02,Controlled documentation,"45 candidates tracked, canonical rule families, 12 OD, test cases, QA checks",CONDITIONALLY PASS after artifact QA,Documentation approval only
+G04-03,Client policy & rights validation,"Rule source, exact scope/jurisdiction/time, competent owner, actual signoff",OPEN,Blocks binding affected customer decisions
+G04-04,Decision model verification,Adversarial and normal cases with domain SME expected outcomes and error measures,NOT PASSED,Blocks production decision logic
+G04-05,Consequential live use,"Rights, identity, permissions, data protection, security and incident readiness demonstrated",NOT AUTHORIZED,Blocks live sensitive disclosure or AI actions
+G-03,Inherited Process + Rules,Observed process and competent executable rule validation,OPEN (inherited),BA-03 AS-IS remains unverified

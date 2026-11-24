@@ -1,0 +1,13 @@
+﻿Risk_ID,Impact_Lens,Risk_Event,Relevant_Drivers,Proposed_Mitigation,Proposed_Owner_Unassigned,State
+SD01-R01,High,Source BA09 conditional mistaken for customer-approved implementation,All,No architecture winner or build approval; lane status retained,Founder/product,Method approved only; Lane B blocked
+SD01-R02,Critical,Cross-organization originals or AI derivatives disclosed without rights,AD-01;AD-05,Independent rights-by-purpose and recipient scenarios; unknown denies release,Qualified rights owner,Unresolved
+SD01-R03,Critical,Task assignment/AI suggestion mistaken for commercial authority,AD-02;AD-05,Time/scoped grant oracles and no autonomous consequential act,Business authority,Unresolved
+SD01-R04,Critical,Sent/Delivered/Responded/external effects conflated after retries,AD-04;AD-07,"Unknown states, controlled retry/ack scenario; QF-02/03 remain open",Integration and process owner,Unresolved
+SD01-R05,High,Latest uploaded revision incorrectly supersedes effective approved revision,AD-03,Reconstruct historical decision/effective-version fixtures,Trade policy owner,Unresolved
+SD01-R06,High,AI evaluation contaminated or self-labeled oracle,AD-06,Independent gold labels and disjoint evaluation set; NG no rights,AI/evaluation owner,Unresolved
+SD01-R07,High,False improvement claim despite partner/onboarding/rework burden,AD-08;AD-09,Compare all-person cost vs SP-A; no net value without measurements,Customer operations,Unresolved
+SD01-R08,High,Selected implementation assumes legal rule or common global regime,AD-10,Scoped policy/jurisdiction/time oracle; preserve policy conflicts,Trade legal SME,Unresolved
+SD01-R09,High,Physical damage inferred impossible due to matching documents,AD-12,Distinguish documentary from physical evidence and issuer authenticity,Inspection domain SME,Unresolved
+SD01-R10,Medium,Missing workload/availability data leads fabricated SLO and overengineering,Engineering QAS,Refrain from numerical target; profile after segment/capacity definition,DevOps/product,Unresolved
+SD01-R11,High,QR-004/014/024 acceptance gaps obscured by new study QAS,AD-01;AD-08,"QAS is proposal, does not close QF-06 or create approved BA AC",BA/QA owner,Unresolved
+SD01-R12,Medium,SD01 novel mapping implicitly overwrites original BA links,All,Mark all crosswalk additions proposed; preserve verbatim source and QF-04/05,Systems analyst,Controlled in docs

@@ -1,0 +1,35 @@
+' SD02 v0.1 | 2026-10-25 | EXPERIMENTAL / NOT APPROVED FOR BUILD
+' BA09-06; SD00 catalog. Alternative selected: NONE. Owner: Architecture review team (proposed).
+@startuml UML-UC-01
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam ArrowColor #334155
+skinparam rectangleBorderColor #64748B
+left to right direction
+actor "Buyer / importer
+(sourcing actor)" as Buyer
+actor "Supplier / exporter
+(optional participant)" as Supplier
+actor "Competent commercial
+decision maker" as Decider
+rectangle "RJ-01 — hypothetical sourcing support ONLY
+SP-RJ01: not selected" {
+usecase "Describe need; retain unknown inputs" as U1
+usecase "Review source-qualified candidates" as U2
+usecase "Request/compare dated offers" as U3
+usecase "Human-select commercial proposal" as U4
+usecase "OPTIONAL link into new execution context" as U5
+}
+Buyer --> U1
+Buyer --> U2
+Buyer --> U3
+Supplier ..> U3 : May respond outside Globiq
+Decider --> U4
+Decider ..> U5 : If new trade execution starts
+note bottom
+No live supplier capacity, blanket verified status,
+mandatory deal/ERP creation, automatic legal commitment.
+Source: Discovery RJ-01; HC-11; V-02; V-10.
+end note
+@enduml

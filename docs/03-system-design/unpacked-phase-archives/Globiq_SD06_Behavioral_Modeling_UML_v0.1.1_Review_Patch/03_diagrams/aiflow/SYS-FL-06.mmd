@@ -1,0 +1,15 @@
+flowchart TB
+    Claim[Research question, not approved AI capability] --> Rights{Test, dataset, reuse and provider rights qualified?}
+    Rights -->|No or unknown| Stop[No legitimate comparative test]
+    Rights -->|Yes| Oracle{Independent qualified ground truth and evaluator?}
+    Oracle -->|No / unknown| Stop
+    Oracle -->|Yes| Inputs[Versioned lawful test set]
+    Inputs --> Rule[Deterministic/manual baseline]
+    Inputs --> AI[Optional AI candidate in permitted environment]
+    GT[Independent sealed reference judgments] --> Eval[Controlled comparison of errors, effort and uncertainty]
+    Rule --> Eval
+    AI --> Eval
+    Oracle -.-> GT
+    Eval --> Report[Source-limited result with limitations]
+    Report --> Gate[Separate scope and build authorization remains blocked]
+%% Diagram ID: SYS-FL-06 (EXPLORATORY)

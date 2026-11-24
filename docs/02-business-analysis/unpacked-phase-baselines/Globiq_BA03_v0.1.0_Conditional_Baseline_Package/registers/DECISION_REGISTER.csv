@@ -1,0 +1,5 @@
+﻿Decision_ID,Approved_Analytical_Direction,Context_Refs,Founder_Approval_Date,Governance_Status,Excluded_Approvals
+BA-03-D01,Two-level Mapping: Trade Execution L0 + Exception Handling L1,BA-01-D03 / BA-02-D01,2026-10-22,Founder-approved analytical direction; conditional documentation,"Not field AS-IS, TO-BE winner, MVP, legal policy, technical design"
+BA-03-D02,RP-01 Document Discrepancy & Authorized Clarification as first reference process,RJ-02 / BA-01-D04,2026-10-22,Founder-approved analytical direction; conditional documentation,"Not field AS-IS, TO-BE winner, MVP, legal policy, technical design"
+BA-03-D03,Two-stage: Bounded Review → Qualified Exception Case,BA-01-D05 / BA-02-D02,2026-10-22,Founder-approved analytical direction; conditional documentation,"Not field AS-IS, TO-BE winner, MVP, legal policy, technical design"
+BA-03-D04,"Risk- & Coordination-based Qualification, no global thresholds/automation",BA-01-D04 / BA-02-D03/D04,2026-10-22,Founder-approved analytical direction; conditional documentation,"Not field AS-IS, TO-BE winner, MVP, legal policy, technical design"

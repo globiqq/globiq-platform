@@ -1,0 +1,451 @@
+{
+  "date": "2026-10-25",
+  "passes": 74,
+  "failures": 0,
+  "checks": [
+    {
+      "Check_ID": "BA08-QA-001",
+      "Check": "Original BA05 archive CRC",
+      "Pass": true,
+      "Evidence": "/mnt/data/Globiq_BA05_v0.1.0_Conditional_Baseline_Package.zip"
+    },
+    {
+      "Check_ID": "BA08-QA-002",
+      "Check": "Original BA06 archive CRC",
+      "Pass": true,
+      "Evidence": "/mnt/data/Globiq_BA06_v0.1.0_Conditional_Baseline_Package.zip"
+    },
+    {
+      "Check_ID": "BA08-QA-003",
+      "Check": "Original BA07 archive CRC",
+      "Pass": true,
+      "Evidence": "/mnt/data/Globiq_BA07_v0.1.0_Conditional_Baseline_Package.zip"
+    },
+    {
+      "Check_ID": "BA08-QA-004",
+      "Check": "BA05 requirement origin count",
+      "Pass": true,
+      "Evidence": "80"
+    },
+    {
+      "Check_ID": "BA08-QA-005",
+      "Check": "BA08 individual requirement rows",
+      "Pass": true,
+      "Evidence": "80"
+    },
+    {
+      "Check_ID": "BA08-QA-006",
+      "Check": "80 unique requirement IDs",
+      "Pass": true,
+      "Evidence": "80 STQ FR QR"
+    },
+    {
+      "Check_ID": "BA08-QA-007",
+      "Check": "STQ28 FR28 QR24",
+      "Pass": true,
+      "Evidence": "28/28/24"
+    },
+    {
+      "Check_ID": "BA08-QA-008",
+      "Check": "All BA05 statements copied unchanged",
+      "Pass": true,
+      "Evidence": "80/80 exact"
+    },
+    {
+      "Check_ID": "BA08-QA-009",
+      "Check": "All BA05 source statuses preserved",
+      "Pass": true,
+      "Evidence": "80/80 exact"
+    },
+    {
+      "Check_ID": "BA08-QA-010",
+      "Check": "All BA05 need/process links preserved",
+      "Pass": true,
+      "Evidence": "80/80 exact"
+    },
+    {
+      "Check_ID": "BA08-QA-011",
+      "Check": "800 requirement dimension rows",
+      "Pass": true,
+      "Evidence": "800"
+    },
+    {
+      "Check_ID": "BA08-QA-012",
+      "Check": "Exactly ten dimensions per requirement",
+      "Pass": true,
+      "Evidence": "80 × 10"
+    },
+    {
+      "Check_ID": "BA08-QA-013",
+      "Check": "No quality dimension falsely certified",
+      "Pass": true,
+      "Evidence": "all NOT CERTIFIED"
+    },
+    {
+      "Check_ID": "BA08-QA-014",
+      "Check": "33 source and 33 enriched acceptance scenarios",
+      "Pass": true,
+      "Evidence": "33"
+    },
+    {
+      "Check_ID": "BA08-QA-015",
+      "Check": "Given/When/Then preserved verbatim",
+      "Pass": true,
+      "Evidence": "33/33"
+    },
+    {
+      "Check_ID": "BA08-QA-016",
+      "Check": "All AC execution unexecuted",
+      "Pass": true,
+      "Evidence": "33/33"
+    },
+    {
+      "Check_ID": "BA08-QA-017",
+      "Check": "All client oracles remain unapproved",
+      "Pass": true,
+      "Evidence": "33/33"
+    },
+    {
+      "Check_ID": "BA08-QA-018",
+      "Check": "Original Track A=32 Track B=1",
+      "Pass": true,
+      "Evidence": "32/1"
+    },
+    {
+      "Check_ID": "BA08-QA-019",
+      "Check": "34 UP source/enriched paths",
+      "Pass": true,
+      "Evidence": "34/34"
+    },
+    {
+      "Check_ID": "BA08-QA-020",
+      "Check": "All UP triggers and treatments preserved",
+      "Pass": true,
+      "Evidence": "34/34"
+    },
+    {
+      "Check_ID": "BA08-QA-021",
+      "Check": "No UP candidate link disguised as original",
+      "Pass": true,
+      "Evidence": "34/34"
+    },
+    {
+      "Check_ID": "BA08-QA-022",
+      "Check": "Exactly 95 source acceptance associations",
+      "Pass": true,
+      "Evidence": "95"
+    },
+    {
+      "Check_ID": "BA08-QA-023",
+      "Check": "49 direct AC requirements",
+      "Pass": true,
+      "Evidence": "49"
+    },
+    {
+      "Check_ID": "BA08-QA-024",
+      "Check": "45 direct Track A requirements",
+      "Pass": true,
+      "Evidence": "45"
+    },
+    {
+      "Check_ID": "BA08-QA-025",
+      "Check": "Original 3 QR no direct AC",
+      "Pass": true,
+      "Evidence": "QR-004/014/024"
+    },
+    {
+      "Check_ID": "BA08-QA-026",
+      "Check": "FR008/018 QR007/016 Track B only",
+      "Pass": true,
+      "Evidence": "4"
+    },
+    {
+      "Check_ID": "BA08-QA-027",
+      "Check": "11 QF with independent disposition",
+      "Pass": true,
+      "Evidence": "QF-01…11"
+    },
+    {
+      "Check_ID": "BA08-QA-028",
+      "Check": "4 CP proposed and not applied",
+      "Pass": true,
+      "Evidence": "CP-01…04"
+    },
+    {
+      "Check_ID": "BA08-QA-029",
+      "Check": "7 gap-remediation candidates only",
+      "Pass": true,
+      "Evidence": "BA08-VC-01…07"
+    },
+    {
+      "Check_ID": "BA08-QA-030",
+      "Check": "33 draft OSC contracts",
+      "Pass": true,
+      "Evidence": "33/33"
+    },
+    {
+      "Check_ID": "BA08-QA-031",
+      "Check": "Exactly five signoff layers",
+      "Pass": true,
+      "Evidence": "S1…S5"
+    },
+    {
+      "Check_ID": "BA08-QA-032",
+      "Check": "1839 inherited trace rows",
+      "Pass": true,
+      "Evidence": "1839"
+    },
+    {
+      "Check_ID": "BA08-QA-033",
+      "Check": "All inherited links preserve source From/To/relation",
+      "Pass": true,
+      "Evidence": "1839"
+    },
+    {
+      "Check_ID": "BA08-QA-034",
+      "Check": "No BA08 supplement presented as inherited",
+      "Pass": true,
+      "Evidence": "91"
+    },
+    {
+      "Check_ID": "BA08-QA-035",
+      "Check": "New trace links have unique IDs",
+      "Pass": true,
+      "Evidence": "91"
+    },
+    {
+      "Check_ID": "BA08-QA-036",
+      "Check": "BA05 trace exact rows",
+      "Pass": true,
+      "Evidence": "253"
+    },
+    {
+      "Check_ID": "BA08-QA-037",
+      "Check": "BA06 trace exact rows",
+      "Pass": true,
+      "Evidence": "875"
+    },
+    {
+      "Check_ID": "BA08-QA-038",
+      "Check": "BA07 trace exact rows",
+      "Pass": true,
+      "Evidence": "711"
+    },
+    {
+      "Check_ID": "BA08-QA-039",
+      "Check": "BA07 F01 legacy supplemental retained",
+      "Pass": true,
+      "Evidence": "3"
+    },
+    {
+      "Check_ID": "BA08-QA-040",
+      "Check": "BA06 origin still missing NT13/14/17 source trace",
+      "Pass": true,
+      "Evidence": "origin unchanged"
+    },
+    {
+      "Check_ID": "BA08-QA-041",
+      "Check": "Cross-phase NT and FT inventories",
+      "Pass": true,
+      "Evidence": "24 NT + 12 FT"
+    },
+    {
+      "Check_ID": "BA08-QA-042",
+      "Check": "71 original open decision records inherited",
+      "Pass": true,
+      "Evidence": "71"
+    },
+    {
+      "Check_ID": "BA08-QA-043",
+      "Check": "BA05-OD30/31 retained",
+      "Pass": true,
+      "Evidence": "2"
+    },
+    {
+      "Check_ID": "BA08-QA-044",
+      "Check": "All BA05/BA06/BA07-view source gates present",
+      "Pass": true,
+      "Evidence": "23"
+    },
+    {
+      "Check_ID": "BA08-QA-045",
+      "Check": "No inherited gate promoted by BA08",
+      "Pass": true,
+      "Evidence": "source exact"
+    },
+    {
+      "Check_ID": "BA08-QA-046",
+      "Check": "Five approved analytic decisions",
+      "Pass": true,
+      "Evidence": "D01…D05"
+    },
+    {
+      "Check_ID": "BA08-QA-047",
+      "Check": "Ten RC08 criteria present",
+      "Pass": true,
+      "Evidence": "10"
+    },
+    {
+      "Check_ID": "BA08-QA-048",
+      "Check": "Globiq_BA08_Complete_Baseline.docx readable and edited",
+      "Pass": true,
+      "Evidence": "(170, 22)"
+    },
+    {
+      "Check_ID": "BA08-QA-049",
+      "Check": "Globiq_BA08_Complete_Baseline.docx footer correct BA08",
+      "Pass": true,
+      "Evidence": "GLOBIQ  /  BUSINESS ANALYSIS  •  BA-08"
+    },
+    {
+      "Check_ID": "BA08-QA-050",
+      "Check": "Globiq_BA08_Executive_Brief_AR.docx readable and edited",
+      "Pass": true,
+      "Evidence": "(15, 0)"
+    },
+    {
+      "Check_ID": "BA08-QA-051",
+      "Check": "Globiq_BA08_Executive_Brief_AR.docx footer correct BA08",
+      "Pass": true,
+      "Evidence": "GLOBIQ  /  BUSINESS ANALYSIS  •  BA-08"
+    },
+    {
+      "Check_ID": "BA08-QA-052",
+      "Check": "Full Word rendered and visually sampled",
+      "Pass": true,
+      "Evidence": "31 pages; visual contact and individual page 18 reviewed"
+    },
+    {
+      "Check_ID": "BA08-QA-053",
+      "Check": "Executive Arabic Word rendered",
+      "Pass": true,
+      "Evidence": "1 pages"
+    },
+    {
+      "Check_ID": "BA08-QA-054",
+      "Check": "No prior source ZIP file modified against SHA256 register",
+      "Pass": true,
+      "Evidence": "3 archives unchanged"
+    },
+    {
+      "Check_ID": "BA08-QA-055",
+      "Check": "CSV readable ACCEPTANCE_ORACLE_REVIEW_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "33 rows; 17 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-056",
+      "Check": "CSV readable BA08_SUPPLEMENTAL_TRACEABILITY.csv",
+      "Pass": true,
+      "Evidence": "91 rows; 7 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-057",
+      "Check": "CSV readable CONTROLLED_CHANGE_PROPOSAL_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "4 rows; 12 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-058",
+      "Check": "CSV readable CONTROLLED_SOURCE_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "3 rows; 6 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-059",
+      "Check": "CSV readable CROSS_PHASE_OPEN_DECISION_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "71 rows; 6 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-060",
+      "Check": "CSV readable CROSS_PHASE_TRACEABILITY_UNMODIFIED.csv",
+      "Pass": true,
+      "Evidence": "1839 rows; 10 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-061",
+      "Check": "CSV readable FALSIFICATION_CROSSPHASE_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "12 rows; 7 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-062",
+      "Check": "CSV readable FOUNDER_DECISION_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "5 rows; 5 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-063",
+      "Check": "CSV readable INHERITED_READINESS_GATE_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "23 rows; 5 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-064",
+      "Check": "CSV readable NEGATIVE_TEST_CROSSPHASE_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "24 rows; 9 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-065",
+      "Check": "CSV readable ORACLE_CONTRACT_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "33 rows; 19 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-066",
+      "Check": "CSV readable QUALITY_CRITERIA_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "10 rows; 3 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-067",
+      "Check": "CSV readable QUALITY_FINDING_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "11 rows; 9 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-068",
+      "Check": "CSV readable RELEASE_CRITERIA_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "10 rows; 5 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-069",
+      "Check": "CSV readable REQUIREMENT_ACCEPTANCE_CROSSWALK.csv",
+      "Pass": true,
+      "Evidence": "80 rows; 8 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-070",
+      "Check": "CSV readable REQUIREMENT_QUALITY_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "80 rows; 22 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-071",
+      "Check": "CSV readable RQ_DIMENSION_ASSESSMENT_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "800 rows; 7 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-072",
+      "Check": "CSV readable SIGNOFF_LAYER_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "5 rows; 4 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-073",
+      "Check": "CSV readable UNKNOWN_PATH_MAPPING_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "34 rows; 12 columns"
+    },
+    {
+      "Check_ID": "BA08-QA-074",
+      "Check": "CSV readable VERIFICATION_CANDIDATE_REGISTER.csv",
+      "Pass": true,
+      "Evidence": "7 rows; 7 columns"
+    }
+  ]
+}

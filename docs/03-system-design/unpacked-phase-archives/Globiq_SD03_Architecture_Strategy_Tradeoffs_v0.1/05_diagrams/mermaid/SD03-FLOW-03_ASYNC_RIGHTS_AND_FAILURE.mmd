@@ -1,0 +1,14 @@
+%% SD03-FLOW-03 | hypothetical async work, NOT production API/queue choice
+flowchart TD
+   A["Authorized actor submits scoped work request"] --> B["Record source, tenant, purpose, initial qualification"]
+   B --> C["Candidate async processing / technical retry"]
+   C --> D["AI/rules output as attributed proposal"]
+   D --> E{"Effect requested?"}
+   E -->|"No"| F["Store rights-scoped proposal with uncertainty"]
+   E -->|"Yes"| G{"Recheck current business authority AND disclosure rights"}
+   G -->|"No / revoked / unknown"| H["Hold effect; do not disclose"]
+   G -->|"Yes, within scope"| I["Human competent decision if required"]
+   I --> J["Attempt external action, record attempt identity"]
+   J --> K{"Authoritative acknowledgement available?"}
+   K -->|"No"| L["External result unknown; reconcile; never claim delivered"]
+   K -->|"Yes"| M["Record exact confirmed scope with source, not assumed approval"]

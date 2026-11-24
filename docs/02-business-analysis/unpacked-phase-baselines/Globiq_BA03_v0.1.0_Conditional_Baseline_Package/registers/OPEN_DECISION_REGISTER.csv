@@ -1,0 +1,11 @@
+﻿Open_ID,Question,Proposed_Competent_Owner,Impacted_Gate,Consequence,Status,Owner_Assigned
+BA03-OD-01,Observed RP-01 process chronology and actor roles?,Importer Operations / BA Research,Verified AS-IS,Blocking verified-ASIS claim,OPEN,Not yet accepted/verified
+BA03-OD-02,Which variants frequent/costly across eligible firms?,Pilot Process Owner / BA,Segmentation & prioritization,Blocking prevalence claims,OPEN,Not yet accepted/verified
+BA03-OD-03,Context-sensitive case promotion and materiality policies?,Competent Policy Owner / BA-04,Automated qualification,Blocking executable thresholds,OPEN,Not yet accepted/verified
+BA03-OD-04,Authoritative process state/transition/closure semantics?,Process Owner / BA-04,State machine/FR,Blocking final workflow,OPEN,Not yet accepted/verified
+BA03-OD-05,"Timeout, delivery/no-response and escalation procedure?",Process Owner / competent contract authority,External wait/escalation,Blocking active timers,OPEN,Not yet accepted/verified
+BA03-OD-06,Verified root causes and active labor economics?,BA Research / Pilot Process Owner,Causal benefit,Blocking measured ROI,OPEN,Not yet accepted/verified
+BA03-OD-07,"Comparative TO-BE A/B/C/D winner, if any?",Founder/Product + Real Economic Buyer,Scope/MVP,Blocking selection,OPEN,Not yet accepted/verified
+BA03-OD-08,Actual rights/access/licenses/delegation for studied evidence?,Legal/Rights/Security / BA-02 Owners,Live data and sharing,Blocking live disclosure,OPEN,Not yet accepted/verified
+BA03-OD-09,"AI error, misses, false alerts and autonomous-action authority?",ML/Data + Independent Qualified Reviewer,AI implementation,Blocking high-risk automation,OPEN,Not yet accepted/verified
+BA03-OD-10,Actual economic buyer buy signal and cost-to-serve?,Buyer + Commercial/Founder,Pricing/commercial,Blocking paid viability claims,OPEN,Not yet accepted/verified

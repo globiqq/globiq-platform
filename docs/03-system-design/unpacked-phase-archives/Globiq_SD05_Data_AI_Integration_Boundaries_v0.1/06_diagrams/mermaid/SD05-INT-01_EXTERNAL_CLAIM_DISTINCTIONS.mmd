@@ -1,0 +1,12 @@
+flowchart TB
+    A[Drafted] --> B[Authorized action]
+    B --> C[Attempt recorded]
+    C --> D{Channel observation}
+    D -->|Timeout / ambiguous| U[External effect UNKNOWN]
+    D -->|Transport ack| T[Transport acknowledged only]
+    D -->|Definitive not sent| N[Qualified failed attempt]
+    T --> R{Actual recipient or competent authority evidence?}
+    R -->|No| W[Await independent result]
+    R -->|Yes| F[Record attributed source response]
+    F --> Q[Separate competent business disposition]
+    U --> M[Reconcile before possible retry]

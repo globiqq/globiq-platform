@@ -1,0 +1,9 @@
+﻿Cause_ID,Activity_ID,Cause_Hypothesis,Influence,Disconfirming_Evidence_to_Seek,Validation_ID,Evidence_Status
+BA03-RC-01,RP01-A02,Context cannot be found promptly,Direct or partial,Client can find right reference immediately,V-01,Hypothesis; no actual observation
+BA03-RC-02,RP01-A03,Scope/unit/net-gross mismatch,Direct or partial,Actual staff never compare unlike scope,V-01/V-03,Hypothesis; no actual observation
+BA03-RC-03,RP01-A04,Superseded versions/amendment records not linked,Direct or partial,Approved version universally visible,V-01,Hypothesis; no actual observation
+BA03-RC-04,RP01-A05,Materiality policy ambiguous,Policy-dependent,Qualified reviewers agree on clear valid policy,V-01/V-03,Hypothesis; no actual observation
+BA03-RC-05,RP01-A06/A07,Unclear owner or disclosure rights,Policy-dependent,Approvals already fast and justified,V-01/V-05,Hypothesis; no actual observation
+BA03-RC-06,RP01-A08/A09,Send/delivery/reply friction,Mixed external,"Requests always delivered, supplier late for unrelated reason",V-01/V-05,Hypothesis; no actual observation
+BA03-RC-07,RP01-A10/A11,Repeated review or approval queue,Internal/partial,Competent authority needs no repeated clarifications,V-01/V-05,Hypothesis; no actual observation
+BA03-RC-08,RP01-A12/A13,Closure truth/version history unclear,Direct/partial,All prior dispositions and evidence traced,V-01,Hypothesis; no actual observation

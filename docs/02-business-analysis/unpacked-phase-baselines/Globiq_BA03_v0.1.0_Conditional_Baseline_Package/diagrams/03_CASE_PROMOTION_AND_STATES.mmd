@@ -1,0 +1,12 @@
+flowchart TD
+ A[Signal] --> B[Bounded Review]
+ B --> C{Relevant contextual assessment}
+ C -->|Justified or nonmaterial| D[Document bounded result; no mandatory case]
+ C -->|Important unknown or material risk| E{Need coordination / approval / proof?}
+ E -->|Yes| F[Create or link Qualified Exception Case]
+ E -->|No| G[Scoped inconclusive review outcome by competent policy]
+ F --> H[Action / Exchange / Decision independently evidenced]
+ H --> I{Commercial dispute actually resolved?}
+ I -->|Confirmed with authority and proof| J[Resolved in scope]
+ I -->|No or unknown| K[Awaiting / Disputed / Unresolved]
+ K -. materially new evidence .-> B

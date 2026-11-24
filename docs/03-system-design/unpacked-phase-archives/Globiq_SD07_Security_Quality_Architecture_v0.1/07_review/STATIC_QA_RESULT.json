@@ -1,0 +1,18 @@
+{
+  "source": "BA09 + SD00-SD06 v0.1.1",
+  "phase": "SD07",
+  "version": "v0.1",
+  "status": "EXPLORATORY",
+  "asset_count": 10,
+  "threat_scenarios": 24,
+  "control_seams": 12,
+  "test_specs": 24,
+  "quality_fitness": 14,
+  "additional_diagrams": 5,
+  "all_threat_SD06_IDs_resolve": true,
+  "tests_executed": false,
+  "real_diagram_rendered": false,
+  "business_approval": false,
+  "security_review_approved": false,
+  "build_approval": false
+}

@@ -1,0 +1,11 @@
+﻿Asset_ID,Asset,Trust_Concern,Logical_Candidates,Journey,Primary_Misuse
+AST-01,Organization-bound trade context,tenant scope; party claim; evidence scope,LM-01/02,RJ-02,Wrong-organization document retrieval
+AST-02,Versioned document source,uploader != issuer; revision != authenticity,LM-03,RJ-02,Forgery; wrong lot; stale revision
+AST-03,Disclosure rights & consent,principal; purpose; recipient; time,LM-04,Both,Unauthorized share or derived disclosure
+AST-04,Human commercial decisions,competence; delegation; expiry; revocation,LM-07,RJ-02,Approval spoof or expired grant
+AST-05,Review findings & case states,evidence; materiality; policy version,LM-05/06/10,RJ-02,Wrong breach/resolution promotion
+AST-06,External transport status,request/ack/unknown/response,LM-08/09,RJ-02,Spoofed callback or duplicate effect
+AST-07,Supplier and quote claims,source freshness; conditional offer terms,LM-11,RJ-01,Supplier impersonation; fabricated rates
+AST-08,AI proposals and evaluation,source spans; test set; independent oracle,LM-12,Both candidate,Prompt injection; cross-context output leak
+AST-09,Derived artifacts/logs,lineage; applied rights; retention,LM-03/04/12,Both candidate,Rights revocation not propagated
+AST-10,Potential identity/access boundary,unconfirmed organization membership / user role,LM-01/04,Both,Privilege escalation/IDOR

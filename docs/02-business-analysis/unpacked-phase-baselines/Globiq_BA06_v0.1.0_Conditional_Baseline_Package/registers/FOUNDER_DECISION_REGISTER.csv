@@ -1,0 +1,5 @@
+﻿ID,Founder_Direction,Approved_Analytical_Choice,Explicit_Non_Approval,Status
+BA-06-D01,Decision-to-Information First + AI Opportunity Assessment,Start with DC-01…08 and conditional BA-05; only then qualify sources/rights and AI vs non-AI,"Analytical method only; not data, model, or product selection",FOUNDER APPROVED — ANALYTICAL ONLY
+BA-06-D02,Shared Evidence Passport + Decision-scoped Information Contracts + Independent Rights Qualification,Preserve provenance/versions separate from evidence sufficiency and lawful scoped use,Conceptual contracts only; no data schema or permission engine,FOUNDER APPROVED — ANALYTICAL ONLY
+BA-06-D03,Purpose-scoped Source Qualification + Risk-tiered Validation,Qualify sources for purpose and scale validation depth to risk; synthetic only for bounded research,No blanket consent or numeric risk levels,FOUNDER APPROVED — ANALYTICAL ONLY
+BA-06-D04,"Task-scoped Ground Truth + Baseline-first, Risk-tiered Evaluation",Compare each candidate AI task to human/deterministic alternatives with independent ground truth and safety,"No model, agent, accuracy targets, MVP or live use",FOUNDER APPROVED — ANALYTICAL ONLY

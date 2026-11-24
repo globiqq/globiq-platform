@@ -1,0 +1,801 @@
+﻿Requirement_ID,Quality_ID,Criterion,Desk_Review_Assessment,Source_Anchor,Evidence_Limit,Review_Approval
+STQ-001,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-001,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-001,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-001,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-001,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-001,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-001,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-001,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-001,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-001,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-002,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-002,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-002,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-002,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-002,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-002,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-002,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-002,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-002,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-002,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-003,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-003,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-003,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-003,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-003,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-003,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-003,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-003,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-003,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-003,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-004,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-004,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-004,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-004,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-004,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-004,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-004,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-004,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-004,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-004,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-005,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-005,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-005,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-005,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-005,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-005,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-005,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-005,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-005,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-005,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-006,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-006,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-006,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-006,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-006,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-006,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-006,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-006,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-006,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-006,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-007,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-007,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-007,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-007,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-007,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-007,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-007,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-007,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-007,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-007,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-008,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-008,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-008,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-008,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-008,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-008,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-008,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-008,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-008,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-008,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-009,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-009,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-009,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-009,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-009,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-009,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-009,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-009,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-009,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-009,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-010,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-010,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-010,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-010,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-010,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-010,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-010,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-010,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-010,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-010,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-011,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-011,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-011,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-011,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-011,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:STQ-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-011,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-011,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-011,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-011,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-011,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-012,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-012,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-012,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-012,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-012,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-012,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-012,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-012,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-012,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-012,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-013,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-013,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-013,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-013,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-013,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:STQ-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-013,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-013,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-013,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-013,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-013,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-014,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-014,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-014,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-014,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-014,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:STQ-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-014,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-014,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-014,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-014,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-014,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-015,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-015,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-015,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-015,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-015,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-015,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-015,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-015,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-015,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-015,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-016,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-016,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-016,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-016,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-016,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-016,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-016,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-016,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-016,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-016,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-017,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-017,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-017,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-017,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-017,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-017,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-017,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-017,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-017,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-017,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-018,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-018,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-018,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-018,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-018,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-018,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-018,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-018,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-018,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-018,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-019,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-019,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-019,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-019,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-019,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-019,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-019,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-019,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-019,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-019,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-020,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-020,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-020,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-020,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-020,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-020,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-020,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-020,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-020,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-020,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-021,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-021,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-021,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-021,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-021,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-021,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-021,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-021,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-021,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-021,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-022,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-022,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-022,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-022,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-022,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-022,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-022,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-022,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-022,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-022,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-023,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-023,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-023,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-023,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-023,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-023,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-023,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-023,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-023,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-023,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-024,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-024,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-024,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-024,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-024,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-024,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-024,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-024,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-024,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-024,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-025,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-025,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-025,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-025,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-025,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-025,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-025,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-025,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-025,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-025,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-026,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-026,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-026,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-026,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-026,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-026,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-026,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-026,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-026,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-026,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-027,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-027,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-027,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-027,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-027,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-027,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-027,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-027,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-027,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-027,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-028,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-028,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-028,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-028,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-028,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-028,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-028,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-028,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:STQ-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-028,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:STQ-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+STQ-028,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:STQ-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-001,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-001,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-001,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-001,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-001,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-001,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-001,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-001,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-001,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-001,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-002,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-002,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-002,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-002,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-002,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-002,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-002,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-002,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-002,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-002,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-003,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-003,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-003,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-003,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-003,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-003,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-003,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-003,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-003,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-003,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-004,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-004,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-004,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-004,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-004,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-004,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-004,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-004,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-004,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-004,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-005,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-005,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-005,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-005,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-005,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-005,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-005,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-005,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-005,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-005,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-006,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-006,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-006,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-006,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-006,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-006,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-006,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-006,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-006,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-006,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-007,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-007,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-007,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-007,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-007,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-007,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-007,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-007,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-007,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-007,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-008,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-008,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-008,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-008,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-008,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-008,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-008,RQ-07,Verifiability / track fit,TRACK-SPECIFIC VERIFICATION GAP — OPEN,BA-05/REQUIREMENT_REGISTER.csv:FR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-008,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-008,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-008,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-009,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-009,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-009,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-009,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-009,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-009,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-009,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-009,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-009,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-009,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-010,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-010,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-010,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-010,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-010,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-010,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-010,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-010,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-010,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-010,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-011,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-011,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-011,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-011,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-011,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:FR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-011,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-011,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-011,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-011,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-011,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-012,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-012,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-012,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-012,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-012,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-012,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-012,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-012,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-012,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-012,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-013,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-013,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-013,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-013,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-013,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:FR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-013,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-013,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-013,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-013,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-013,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-014,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-014,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-014,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-014,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-014,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-014,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-014,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-014,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-014,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:FR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-014,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-015,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-015,RQ-02,Clarity / non-ambiguity,SPECIFIC WORDING FINDING — CHANGE PROPOSED,BA-05/REQUIREMENT_REGISTER.csv:FR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-015,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-015,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-015,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-015,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-015,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-015,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-015,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-015,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-016,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-016,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-016,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-016,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-016,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-016,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-016,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-016,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-016,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-016,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-017,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-017,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-017,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-017,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-017,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-017,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-017,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-017,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-017,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-017,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-018,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-018,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-018,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-018,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-018,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-018,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-018,RQ-07,Verifiability / track fit,TRACK-SPECIFIC VERIFICATION GAP — OPEN,BA-05/REQUIREMENT_REGISTER.csv:FR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-018,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-018,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-018,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-019,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-019,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-019,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-019,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-019,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-019,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-019,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-019,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-019,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-019,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-020,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-020,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-020,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-020,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-020,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:FR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-020,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-020,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-020,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-020,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-020,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-021,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-021,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-021,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-021,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-021,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-021,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-021,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-021,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-021,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-021,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-022,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-022,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-022,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-022,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-022,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:FR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-022,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-022,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-022,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-022,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-022,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-023,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-023,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-023,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-023,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-023,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-023,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-023,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-023,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-023,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-023,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-024,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-024,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-024,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-024,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-024,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:FR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-024,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-024,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-024,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-024,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-024,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-025,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-025,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-025,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-025,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-025,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-025,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-025,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-025,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-025,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-025,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-025,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-026,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-026,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-026,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-026,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-026,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-026,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-026,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-026,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-026,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-026,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-026,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-027,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-027,RQ-02,Clarity / non-ambiguity,SPECIFIC WORDING FINDING — CHANGE PROPOSED,BA-05/REQUIREMENT_REGISTER.csv:FR-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-027,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-027,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-027,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-027,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-027,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-027,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-027,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-027,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-027,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-028,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-028,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-028,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-028,RQ-04,Context & alternative applicability,CONDITIONAL ON UNSELECTED ALTERNATIVE — NO BUILD APPLICABILITY DETERMINED,BA-05/REQUIREMENT_REGISTER.csv:FR-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-028,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-028,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-028,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-028,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:FR-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-028,RQ-09,Traceability precision and change impact,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:FR-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+FR-028,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:FR-028,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-001,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-001,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-001,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-001,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-001,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-001,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-001,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-001,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-001,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-001,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-001,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-002,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-002,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-002,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-002,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-002,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:QR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-002,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-002,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-002,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-002,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-002,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-002,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-003,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-003,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-003,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-003,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-003,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-003,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-003,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-003,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-003,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-003,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-003,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-004,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-004,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-004,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-004,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-004,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:QR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-004,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-004,RQ-07,Verifiability / track fit,TRACK-SPECIFIC VERIFICATION GAP — OPEN,BA-05/REQUIREMENT_REGISTER.csv:QR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-004,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-004,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-004,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-004,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-005,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-005,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-005,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-005,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-005,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-005,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-005,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-005,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-005,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-005,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-005,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-006,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-006,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-006,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-006,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-006,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-006,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-006,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-006,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-006,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-006,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-006,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-007,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-007,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-007,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-007,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-007,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-007,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-007,RQ-07,Verifiability / track fit,TRACK-SPECIFIC VERIFICATION GAP — OPEN,BA-05/REQUIREMENT_REGISTER.csv:QR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-007,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-007,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-007,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-007,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-008,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-008,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-008,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-008,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-008,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:QR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-008,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-008,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-008,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-008,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-008,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-008,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-009,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-009,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-009,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-009,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-009,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:QR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-009,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-009,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-009,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-009,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-009,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-009,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-010,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-010,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-010,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-010,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-010,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:QR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-010,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-010,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-010,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-010,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-010,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-010,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-011,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-011,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-011,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-011,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-011,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-011,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-011,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-011,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-011,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-011,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-011,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-012,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-012,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-012,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-012,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-012,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-012,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-012,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-012,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-012,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-012,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-012,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-013,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-013,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-013,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-013,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-013,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-013,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-013,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-013,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-013,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-013,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-013,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-014,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-014,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-014,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-014,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-014,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-014,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-014,RQ-07,Verifiability / track fit,TRACK-SPECIFIC VERIFICATION GAP — OPEN,BA-05/REQUIREMENT_REGISTER.csv:QR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-014,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-014,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-014,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-014,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-015,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-015,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-015,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-015,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-015,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:QR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-015,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-015,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-015,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-015,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-015,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-015,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-016,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-016,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-016,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-016,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-016,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-016,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-016,RQ-07,Verifiability / track fit,TRACK-SPECIFIC VERIFICATION GAP — OPEN,BA-05/REQUIREMENT_REGISTER.csv:QR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-016,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-016,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-016,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-016,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-017,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-017,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-017,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-017,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-017,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-017,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-017,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-017,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-017,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-017,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-017,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-018,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-018,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-018,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-018,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-018,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:QR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-018,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-018,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-018,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-018,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-018,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-018,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-019,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-019,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-019,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-019,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-019,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-019,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-019,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-019,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-019,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-019,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-019,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-020,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-020,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-020,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-020,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-020,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-020,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-020,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-020,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-020,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-020,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-020,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-021,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-021,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-021,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-021,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-021,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-021,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-021,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-021,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-021,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-021,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-021,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-022,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-022,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-022,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-022,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-022,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-022,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-022,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-022,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-022,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-022,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-022,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-023,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-023,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-023,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-023,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-023,RQ-05,Authority / rights,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-023,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-023,RQ-07,Verifiability / track fit,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-023,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-023,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-023,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-023,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-024,RQ-01,Necessity & rationale,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-024,RQ-02,Clarity / non-ambiguity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-024,RQ-03,Atomicity,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-024,RQ-04,Context & alternative applicability,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-024,RQ-05,Authority / rights,DOMAIN AUTHORITY / RIGHTS NOT CLIENT-VERIFIED,BA-05/REQUIREMENT_REGISTER.csv:QR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-024,RQ-06,Internal and cross-phase consistency,INITIAL DESK REVIEW — CONTEXTUAL CHECK; NOT CERTIFIED PASS,BA-05/REQUIREMENT_REGISTER.csv:QR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-024,RQ-07,Verifiability / track fit,TRACK-SPECIFIC VERIFICATION GAP — OPEN,BA-05/REQUIREMENT_REGISTER.csv:QR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-024,RQ-08,Positive/negative/unknown coverage,AC/UP REVIEW CANDIDATE; POSITIVE-NEGATIVE-UNKNOWN SEMANTICS TO BE CONFIRMED,BA-05/REQUIREMENT_REGISTER.csv:QR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-024,RQ-09,Traceability precision and change impact,TRACE PRECISION / COMPOSITE LINKS NEED SEMANTIC ADJUDICATION,BA-05/REQUIREMENT_REGISTER.csv:QR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED
+QR-024,RQ-10,Evidence / approval integrity,NOT CUSTOMER VALIDATED / NOT SIGNED OFF,BA-05/REQUIREMENT_REGISTER.csv:QR-024,Not field confirmed; no client-approved oracle,NOT CERTIFIED

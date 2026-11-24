@@ -1,0 +1,27 @@
+﻿Concept_ID,Concept_Name,Applicability,Conceptual_Meaning,Source_Anchors,Forbidden_Inference
+DOM-01,TradeContext,RJ-02,Transaction/commitment reference and applicability scope,BA01 BC-01;HC-01,No universal PO/shipment hierarchy
+DOM-02,TradeObligation,RJ-02,"Relevant obligation, stage, parties and terms where known",BA01 BN-01;BA-04 DC-01,Not assumed from template alone
+DOM-03,Party,Both,Business organization/institution involved or referenced,BA02.2;Discovery RJ-01/RJ-02,Party != authorized system member
+DOM-04,RepresentationClaim,Both,Claim actor is acting for a principal,BA02.2;HC-04,Authentication != representation authority
+DOM-05,DelegationGrant,Both,Scoped/time bounded business-action competence,BA02.3;FR-011;FR-012,Task assignment != delegation
+DOM-06,PolicyContext,RJ-02,"Applicable rule owner, scope, effective time and uncertainty",BA04 DC-03;HC-03,No global universal policy precedence
+DOM-07,EvidenceItem,RJ-02,"Uploaded/referenced content with source, version, applicability",BA06 DA-03;HC-02,Upload != authenticity or rights
+DOM-08,EvidenceClaim,Both,Attributed assertion supported or not by EvidenceItem,BA06 DA-03;HC-02,Claim != independent verification
+DOM-09,EvidenceRevision,RJ-02,Supersession/lineage and historical versions,FR-003;QR-006;HC-02,Supersession != silent deletion
+DOM-10,EvidencePassport,RJ-02,Issuer/uploader/custodian/holder/version/transaction/check scope,BA06 DA-03,Not proof that issuer is genuine
+DOM-11,RightsQualification,Both,"Source-qualified purpose, operation, actor, recipient, time and derived use",BA02.4;BA06 DA-03;HC-05,Read ≠ train ≠ disclose ≠ index
+DOM-12,DisclosureDecision,Both,Separate eligibility decision for a specific release,FR-013;HC-05,Action approval cannot substitute
+DOM-13,Review,RJ-02,Bounded human/system-assisted consistency investigation,BA03.5;HC-03,Review != breach or confirmed dispute
+DOM-14,Finding,RJ-02,Bounded observation/discrepancy or inconclusive finding,FR-005;FR-006;HC-03,Difference alone != legally material
+DOM-15,QualifiedCase,RJ-02,Case with followthrough criterion requiring qualified ownership,BA03-CQ-01…06;HC-03,Not auto-case from every signal
+DOM-16,TaskAssignment,RJ-02,"Assigned follow-up duty, owner and status",HC-04;BA02.3,Task performed != commercial authorization
+DOM-17,ActionDecision,RJ-02,Competent approval/rejection/hold and source of competence,BA02.3;HC-04,Approval != execution
+DOM-18,ExchangeEvent,RJ-02,Prepared/sent/delivery evidence/reply as distinct observations,FR-014;FR-015;HC-06,Sent != delivered != responded
+DOM-19,ExternalEffectClaim,RJ-02,Attributed claim about external official/commercial effect,HC-06;BA02.3,Broker report != official effect
+DOM-20,CorrectionEvidence,RJ-02,Revised material and what was subsequently verified,HC-07;FR-021/23,Submitted != verified/accepted
+DOM-21,AdministrativeDisposition,RJ-02,Tracking state such as close/reopen,HC-07;FR-023,Closed != commercially resolved
+DOM-22,BusinessDisposition,RJ-02,Bounded accepted/disputed/unresolved/censored claim,HC-07;FR-027;QR-023,Do not force resolution from time expiry
+DOM-23,SourcingNeed,RJ-01,"Buyer requested product, quantity, location and constraints",Discovery 2.3;HC-11,Missing fields stay unknown
+DOM-24,SupplierOffer,RJ-01,Dated source-qualified price/capability and terms,Discovery 2.3;HC-11,No presumed live capacity or verified badge
+DOM-25,AIResearchProposal,Research only,"Limited model output with sources/uncertainty, human reviewer",BA06 GT-01;HC-10,Not production autonomous action
+DOM-26,IndependentOracle,Research only,Qualified independent reference and reviewer competence,BA06 GT-01;HC-10,Not inferred from same model output

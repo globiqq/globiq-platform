@@ -1,0 +1,30 @@
+' Globiq / SD-00 / EXPLORATORY ONLY — NO BUILD / 2026-10-25
+' Alternative selected: NONE; production authorization: NONE
+@startuml UML-UC-01
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+actor "Importer / Buyer" as Buyer
+actor "Exporter / Supplier" as Supplier
+rectangle "Candidate RJ-01 capability boundary
+NOT SELECTED" {
+ usecase "Describe purchasing need" as UC1
+ usecase "Assess sourced candidates" as UC2
+ usecase "Request quotation" as UC3
+ usecase "Respond with offer" as UC4
+ usecase "Human review / select" as UC5
+}
+Buyer --> UC1
+Buyer --> UC2
+Buyer --> UC3
+Supplier --> UC4
+Buyer --> UC5
+note bottom of UC2
+Supplier identity/current capacity may be unknown.
+No blanket Verified label.
+end note
+note right of UC5
+Commercial decision stays with competent human.
+RJ-02 handoff is OPTIONAL.
+end note
+@enduml

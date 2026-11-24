@@ -1,0 +1,20 @@
+%% SYS-FL-05 | SD-02 v0.1 | 2026-10-25 | EXPLORATORY - NOT APPROVED FOR BUILD | alternative NONE
+%% Source: BA09-06 + original BA/Discovery; no production decisions.
+flowchart TB
+    S["Source / claimed issuer / uploader / custodian (distinct)"]
+    P["Evidence Passport: version, scope, time, subject, claimed source"]
+    R{"Rights for the exact operation / purpose / actor / recipient?"}
+    HOLD["Hold affected use; don't assert evidence absent"]
+    C["Bounded extracted / interpreted CLAIM - not objective truth"]
+    E{"Qualified scope, applicability & independent verification?"}
+    U["Unknown / discrepancy / reviewer-needed outcome"]
+    D["Limited supported claim, never blanket authenticity"]
+    DER["Derived summary / search index / reporting: rights reassessed"]
+    S --> P --> R
+    R -->|No / unknown| HOLD
+    R -->|Scoped permission| C --> E
+    E -->|No / unknown| U
+    E -->|Qualified for this claim| D
+    C -.->|Potential derivative| DER --> R
+    classDef risk fill:#fff7ed,stroke:#c2410c,color:#111827;
+    class HOLD,U risk

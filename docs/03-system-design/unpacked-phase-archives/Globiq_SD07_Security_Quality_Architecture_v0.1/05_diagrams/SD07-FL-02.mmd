@@ -1,0 +1,12 @@
+flowchart LR
+  Doc[Authorized but untrusted document] --> Isolate[Treat instructions in document as data]
+  Isolate --> Eval{Processing rights and allowed tool scope?}
+  Eval -->|No / unknown| Hold[Hold AI operation]
+  Eval -->|Yes| AI[Bounded AI extraction or proposal]
+  AI --> Verify[Deterministic output validation + source attribution]
+  Verify --> Auth{Any requested privileged effect?}
+  Auth -->|Yes| Stop[Refer to human + independent authority gate]
+  Auth -->|No| Human[Human reviews proposal and uncertainty]
+  Stop --> Human
+  Human --> Record[Observation only: not commercial approval]
+%% SD07-FL-02 (EXPLORATORY)

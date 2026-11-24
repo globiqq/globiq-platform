@@ -1,0 +1,38 @@
+' Globiq / SD-00 / EXPLORATORY ONLY — NO BUILD / 2026-10-25
+' Alternative selected: NONE; production authorization: NONE
+@startuml UML-SQ-11
+actor "Research owner" as Owner
+participant "Rights reviewer
+(candidate role)" as Rights
+participant "Independent domain oracle
+(candidate role)" as Oracle
+participant "Deterministic baseline
+(candidate)" as Rules
+participant "AI candidate
+(candidate, isolated)" as AI
+participant "Evaluation recorder" as Eval
+Owner -> Rights : Request permitted sample and use purpose
+alt Rights/source unconfirmed
+ Rights --> Owner : Not eligible / research blocked
+else Rights confirmed for specific evaluation
+ Rights --> Owner : Scope, limits and retention terms
+ Owner -> Oracle : Request independent expected outcomes
+ alt No qualified independent ground truth
+  Oracle --> Owner : Oracle unavailable / no performance claim
+ else Independent outcomes qualified
+  Oracle --> Owner : Expected outcomes with uncertainty labels
+  Owner -> Rules : Run bounded deterministic baseline
+  Rules --> Eval : Baseline results and provenance
+  Owner -> AI : Run bounded, non-actioning evaluation
+  AI --> Eval : Candidate outputs, uncertainty, cost
+  Eval -> Oracle : Review disagreements and unknowns
+  Oracle --> Eval : Adjudication with domain scope
+  Eval --> Owner : Comparative evidence, not deployment authorization
+ end
+end
+note over AI,Eval
+No real documents without rights.
+No generated ground truth or autonomous business action.
+HC-10 / G06-02…05 / NT-13/14/17.
+end note
+@enduml

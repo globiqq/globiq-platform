@@ -1,0 +1,50 @@
+@startuml
+' SD04-CMP-01 | CANDIDATE / LANE A | HC-01..12 | NOT services or deployment topology
+skinparam componentStyle rectangle
+left to right direction
+package "RJ-01 (independent)" {
+ component "LM-11
+Sourcing & Offers" as sourcing
+}
+package "RJ-02 (candidate)" {
+ component "LM-02
+Trade Context" as trade
+ component "LM-03
+Evidence & Lineage" as evidence
+ component "LM-05
+Review" as review
+ component "LM-06
+Case Qualification" as cases
+ component "LM-08
+Tasks" as tasks
+ component "LM-09
+Exchange & Claims" as exchange
+ component "LM-10
+Correction & Disposition" as disposition
+}
+package "Shared candidate responsibilities" {
+ component "LM-01
+Representation" as parties
+ component "LM-04
+Rights & Disclosure" as rights
+ component "LM-07
+Delegation & Decisions" as authority
+ component "LM-12
+AI Research ONLY" as ai
+}
+sourcing ..> trade : optional human-authorized link
+trade --> review : bounded context
+rights ..> evidence : scoped evidence use
+review --> cases : candidate finding
+cases --> tasks : qualified follow-up
+tasks ..> exchange : proposed notice
+exchange --> disposition : qualified observations
+parties ..> authority : representation claims
+authority ..> exchange : action competence at effect
+rights ..> exchange : separate disclosure gate
+ai ..> review : research proposal only
+note bottom of trade
+  Conceptual module boundaries only.
+  No database, service or implementation API chosen.
+end note
+@enduml

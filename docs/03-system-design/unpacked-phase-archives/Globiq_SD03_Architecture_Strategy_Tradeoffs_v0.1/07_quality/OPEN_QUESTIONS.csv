@@ -1,0 +1,13 @@
+﻿ID,Open_Question,Anchors,Competent_Owner,Until_Resolved
+SD03-OQ-01,Which SP-A/B/C/D business intervention is selected?,BA09-04;BA09-06,Founder+qualified client,Lane A only
+SD03-OQ-02,"Which first customer, trade lane and jurisdiction?",V-10;SD02-OQ-01,Product+customer+legal,No production rights/legality assertions
+SD03-OQ-03,"What are workload sizes: users, peak RPS, document KB/MB, AI concurrency?",QAS-25;QAS-28,Backend+DevOps+Product,No service scaling decision
+SD03-OQ-04,"What is an approved cost-to-serve, run budget and staffing?",HC-08;G05-04,Founder+Finance/DevOps,No economic comparisons measured
+SD03-OQ-05,Who can qualify and authorize action/disclosure and retention?,HC-04;HC-05;QAS-04,Trade/rights owner+Legal,No external effect under unknown
+SD03-OQ-06,"Which AI/OCR source, data rights and ground truth can run controlled test?",HC-10;G06-02…05,AI/Data+rights+oracle owner,Synthetic fixtures only
+SD03-OQ-07,How often do contexts actually require independent release?,ET-02;BA09-06,Engineering leads,No forced services
+SD03-OQ-08,"Who owns deploy operations, on-call and recovery controls?",QAS-26;QAS-27,DevOps+Founder,No production service decomposition
+SD03-OQ-09,"Which external integration has confirmed contract, ACK evidence?",HC-06;QF-02;QF-03,External partner+Backend,No live API presumed
+SD03-OQ-10,What audit record access and data residence restrictions are approved?,HC-12;QAS-30,Legal+Security,No telemetry dump of sensitive docs
+SD03-OQ-11,What are noncompensable commercial effects vs technical retries?,HC-04;HC-06,Trade/Legal owner,No generic saga auto-compensation
+SD03-OQ-12,What triggers extra investment in O4 vs O2/O3?,ET-01..07,Founder+Tech leads,Review triggers not arbitrary schedule

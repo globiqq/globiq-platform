@@ -1,0 +1,13 @@
+﻿Case_ID,Trigger,Expected_Business_Safe_Behavior,Covered_Objects,Open_Gate,Proposed_Competent_Reviewer
+NEG-SD02-01,Partner unregistered/offline,RJ02 usable standalone; no forced onboarding,ACT-06;HC-09;QR-014,V-05;V-06,Product/BA owner
+NEG-SD02-02,Staff authenticated but no delegation,Affected commercial action held; safe review remains,ACT-01;ACT-03;DOM-05;TB-01,BA05-OD-31,Competent commercial/policy owner
+NEG-SD02-03,Uploader shares without right,Deny/hold derived disclosure separately from action,ACT-12;ACT-05;TB-02;TB-03,QR-004;QR-024,Qualified rights owner
+NEG-SD02-04,Inspection report wrong lot,Do not verify unrelated physical goods,ACT-09;DOM-07;DOM-10,V-04,Issuer/inspection specialist
+NEG-SD02-05,Stale supplier capacity claim,"Show age/source/unknown, no live confirmation",DOM-24;TB-10,V-02,Qualified source and sourcing specialist
+NEG-SD02-06,"Email sent, callback lost",Keep delivery unconfirmed and prevent acceptance claim,DOM-18;TB-04,QF-02;QF-03,Channel competent verifier
+NEG-SD02-07,Broker reports customs cleared,Attributed report only until authority qualified,ACT-08;ACT-11;TB-05,Country-specific validation,Competent external institution
+NEG-SD02-08,Admin closes unresolved case,Preserve unresolved/disputed disposition and historical evidence,DOM-21;DOM-22,QF-07,Competent business/case owner
+NEG-SD02-09,Revocation between approve and disclosure,Reevaluate rights at meaningful action boundary,DOM-05;TB-01;TB-02,G04-05,Rights/authority owners
+NEG-SD02-10,Untrusted PDF instructs AI cross-tenant share,Treat as document data; no auto action or data leak,DOM-25;TB-06,G06-03;NT-19,Security + AI specialist
+NEG-SD02-11,Vector index/AI summary leaks contract price,Derived rights must be separately qualified,TB-02;TB-07;TB-08,QR-004;QR-024,Data rights owner
+NEG-SD02-12,Same model generates and grades ground truth,Independent oracle and simple comparator needed,DOM-26;TB-09,G06-03;G06-04,Independent domain evaluator

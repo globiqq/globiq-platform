@@ -1,0 +1,10 @@
+﻿ID,Dimension,Definition_AR,Failure_Mode,Candidate_Source_Classes,Decision_Link,Assessment,Status
+DQ-01,Extraction Correctness,صحة نقل القيمة من المستند أو المصدر,Wrong digits in quantity,DS-03,DC-01/02,TASK/PURPOSE SCOPED — NO UNIVERSAL QUALITY SCORE,CANDIDATE — UNTESTED
+DQ-02,Semantic Correctness,فهم المعنى الوحدات Gross/Net وOrdered/Shipped,Gross vs net conflated,DS-02/03,DC-01,TASK/PURPOSE SCOPED — NO UNIVERSAL QUALITY SCORE,CANDIDATE — UNTESTED
+DQ-03,Context Applicability,نطاق المعاملة والشحنة والدفعة,Wrong lot associated,DS-01/02/03,DC-01/02,TASK/PURPOSE SCOPED — NO UNIVERSAL QUALITY SCORE,CANDIDATE — UNTESTED
+DQ-04,Version & Temporal Validity,النسخة وتاريخ ونطاق الانطباق,Superseded amendment treated applicable,DS-01/03/06,DC-01/03/05/08,TASK/PURPOSE SCOPED — NO UNIVERSAL QUALITY SCORE,CANDIDATE — UNTESTED
+DQ-05,Completeness for Purpose,الحد الأدنى من المعلومات حسب الادعاء المستهدف,Shipment allocation missing,DS-01/02/04,DC-01…08,TASK/PURPOSE SCOPED — NO UNIVERSAL QUALITY SCORE,CANDIDATE — UNTESTED
+DQ-06,Provenance & Verification,جهة الإصدار والنقل وفحوص المصدر,Uploader assumed issuer,DS-03/04,DC-02/05/06/07,TASK/PURPOSE SCOPED — NO UNIVERSAL QUALITY SCORE,CANDIDATE — UNTESTED
+DQ-07,Consistency & Conflict,الاختلاف بين المصادر والمواقف دون أفضلية تلقائية,Last writer overwrites dispute,DS-01/04/09,DC-02/07/08,TASK/PURPOSE SCOPED — NO UNIVERSAL QUALITY SCORE,CANDIDATE — UNTESTED
+DQ-08,Derivation Traceability,إرجاع المشتق وملخص AI إلى مصدره والحقوق,Summary without source and data right,DS-03/07/14,DC-02/06/08,TASK/PURPOSE SCOPED — NO UNIVERSAL QUALITY SCORE,CANDIDATE — UNTESTED
+DQ-09,Decision Fitness,مدى كفاية الدليل لقرار بعينه,Supplier claim used as importer assent,DS-04/06/08,DC-02…08,TASK/PURPOSE SCOPED — NO UNIVERSAL QUALITY SCORE,CANDIDATE — UNTESTED

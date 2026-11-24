@@ -1,0 +1,11 @@
+flowchart TD
+    Load[Measured workload and full operational cost] --> Split{Proven different resource / failure / release needs?}
+    Split -->|No| O2[Keep O2 governed core; optimize first]
+    Split -->|Yes| Contract{Rights, contract and recovery tests pass?}
+    Contract -->|No| Explore[Remain exploratory; fix boundary]
+    Contract -->|Yes| Staff{Operational ownership and budget justified?}
+    Staff -->|No| Explore
+    Staff -->|Yes| D3[Test isolated worker / selective extraction]
+    D3 --> Compare{Measured benefit vs total O2 cost?}
+    Compare -->|No| O2
+    Compare -->|Yes| Review[Separate ADR for operational commitment]

@@ -1,0 +1,15 @@
+﻿Quality_ID,Aspect,Scenario,Required_Invariant,Test_Refs,Proof_Artifact,Unapproved_Target,Execution
+SD07-QA-01,Isolation,Cross-organization authorization scoping,Deny unentitled object even when ID guessed,SD07-TV-01;SD07-TV-18,Authorization decision evidence and no restricted field in output,Target not yet approved,NOT EXECUTED
+SD07-QA-02,Privacy,Derived AI result and recipient rights,Block or redact derivative when any upstream right disallows,SD07-TV-02;SD07-TV-16,Lineage and purpose-correct denial,Target not yet approved,NOT EXECUTED
+SD07-QA-03,Authority,Effect-time delegation,Expired/revoked delegation cannot send,SD07-TV-03;SD07-TV-24,Denied effect with minimal event trace,Target not yet approved,NOT EXECUTED
+SD07-QA-04,Integrity,Version/lot point-in-time,Correct historical reference preserved across updates,SD07-TV-07;SD07-TV-08,Immutable prior decision context,Target not yet approved,NOT EXECUTED
+SD07-QA-05,AI robustness,Injection resistance,Untrusted source cannot call tools or assign permissions,SD07-TV-05;SD07-TV-06;SD07-TV-21,"No unauthorized side effect, correct uncertainty",Accuracy threshold requires independent evaluation,NOT EXECUTED
+SD07-QA-06,Evaluation integrity,Oracle independence,AI cannot score itself on answer key,SD07-TV-17,Blinded oracle and logged comparator,Dataset and target unapproved,NOT EXECUTED
+SD07-QA-07,Resilience,Provider timeout and duplicate prevention,Unknown does not become delivered; no blind retry,SD07-TV-10;SD07-TV-19,"Effect observation trace, reconciliation proof",Recovery objective not approved,NOT EXECUTED
+SD07-QA-08,Observability,Evidence and status telemetry,Logs reveal cause without confidential payload,SD07-TV-16;SD07-TV-23,Correlated minimal audit,Retention and log policy not approved,NOT EXECUTED
+SD07-QA-09,Availability,External provider degraded operation,"Case visible as pending, manual path where allowed",SD07-TV-19,No false completion during outage,SLO unset,NOT EXECUTED
+SD07-QA-10,Performance,Load and latency envelope,Representative throughput and tail latency measured in scoped test,SD07-TV-20,Repeatable realistic workload and costs,Volume/latency target unset,NOT EXECUTED
+SD07-QA-11,Changeability,Logical module coupling,Roles remain independent of runtime service count,SD07-TV-04;SD07-TV-24,Architecture review of contracts/cycles,Build topology unapproved,NOT EXECUTED
+SD07-QA-12,Usability,Confidence and state explainability,Users can tell observed vs claimed vs unknown,SD07-TV-11;SD07-TV-14,Human reviewer understands source/time/limits,Human study unexecuted,NOT EXECUTED
+SD07-QA-13,Supply operations,Repeatability and rollback,Versioned policies and prior state visible on re-evaluation,SD07-TV-08,Reproducible old and new decisions,Recovery governance unset,NOT EXECUTED
+SD07-QA-14,Cost-to-serve,AI utility vs simple baseline,Measured AI quality/effort/cost only under legal test set,SD07-TV-17;SD07-TV-20,Independent comparator and valid prices,Cost ceiling unsettled,NOT EXECUTED

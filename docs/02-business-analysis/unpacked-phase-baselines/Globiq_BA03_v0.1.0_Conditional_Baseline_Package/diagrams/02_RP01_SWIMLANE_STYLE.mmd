@@ -1,0 +1,25 @@
+flowchart TB
+ subgraph O[Importer Operations]
+  A[Signal and trade context] --> B[Compare scope, units, versions]
+  B --> C[Bounded Review]
+  D[Prepare scoped clarification] --> E[Capture dispatch, waiting and response]
+  K[Document current business disposition]
+ end
+ subgraph P[Qualified Decision and Disclosure Authority]
+  G{Material risk or coordination?}
+  H{Valid disclosure right and delegation?}
+  I[Evaluate amendment and competent outcome]
+ end
+ subgraph S[Supplier External]
+  J[Receive clarification and optionally reply]
+ end
+ C --> G
+ G -->|No| K
+ G -->|Yes| D
+ D --> H
+ H -->|Hold or deny| K
+ H -->|Allowed| E
+ E --> J
+ J --> I
+ I --> K
+ K -. new evidence .-> B

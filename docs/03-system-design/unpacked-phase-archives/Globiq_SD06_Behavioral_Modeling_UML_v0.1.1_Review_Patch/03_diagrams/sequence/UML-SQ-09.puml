@@ -1,0 +1,32 @@
+@startuml
+title UML-SQ-09 - Correction submission and independent verification (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Case owner" as U
+participant "Coordination role: Correction coordinator LM-10" as C
+participant "Domain candidate: Evidence revision LM-03" as P
+participant "Independent qualification: Correction storage/verification rights LM-04" as Q
+participant "External/competent: Competent independent verifier" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Submit corrected-evidence claim for specific revision
+C -> Q: Check submitter, storage and verification-use rights
+Q -> C: Return rights eligible / deny / unknown
+alt YES: Authorized to record correction claim?
+  C -> P: Register new version and preserve superseded history
+  P -> C: Return SUBMITTED reference; not verified
+  C -> X: Request independent competent confirmation if permitted
+  X -> C: Return CONFIRMED / REJECTED / PENDING with scope
+  C -> U: Present separate correction status; unresolved if pending
+else NO / UNKNOWN / DENIED
+  C -> U: Hold upload/use; do not assert correction submitted
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

@@ -1,0 +1,13 @@
+flowchart TB
+  External[Uploader or claimed issuer: untrusted] --> Meta[Minimal source metadata]
+  Client[Named human principal and purpose] --> Gate{Read/use right scoped and current?}
+  Meta --> Gate
+  Gate -->|No or unknown| Hold[Hold; no protected content read]
+  Gate -->|Yes| Read[Read permitted evidence version]
+  Read --> Derive{Extract/derive/model-transfer rights?}
+  Derive -->|No or unknown| Hold
+  Derive -->|Qualified| Result[Attributed derived result + source lineage]
+  Result --> Share{Recipient-specific derivative disclosure right?}
+  Share -->|No or unknown| Hold
+  Share -->|Yes| Out[Only permitted disclosure; no authenticity inferred]
+%% SD07-FL-01 (EXPLORATORY)

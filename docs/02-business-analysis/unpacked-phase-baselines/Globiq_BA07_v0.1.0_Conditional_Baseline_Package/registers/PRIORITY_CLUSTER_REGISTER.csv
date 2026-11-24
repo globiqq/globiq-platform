@@ -1,0 +1,9 @@
+﻿ID,Cluster,Need_Group_Links,Decision_Value_Links,AI_Links,Next_Research_Question,Build_Status
+PRC-01,"Context, evidence and comparability",N-01;N-02,DC-01;DC-02,AO-01;AO-02;AO-03;AO-04,Prove operational error and access,NOT PRIORITIZED FOR BUILD
+PRC-02,Review and case qualification,N-03,DC-03;DC-04,AO-04;AO-05,Distinguish materiality and case,NOT PRIORITIZED FOR BUILD
+PRC-03,Ownership and authorized action,N-04,DC-05,AO-05,Obtain actual grant/policy owner,NOT PRIORITIZED FOR BUILD
+PRC-04,Scoped rights and disclosure,N-04;N-10,DC-06,AO-03;AO-06,Check rights for derived sharing,NOT PRIORITIZED FOR BUILD
+PRC-05,Exchange and business outcome,N-05;N-06;N-07;N-08,DC-07;DC-08,AO-06;AO-07,Sent/delivered and resolved/open distinctions,NOT PRIORITIZED FOR BUILD
+PRC-06,Independent adoption and value,N-09,K-01;K-08;K-09,AO-09,V-05 before incremental V-06,NOT PRIORITIZED FOR BUILD
+PRC-07,Partner discovery research,RJ-01,V-02;V-10,AO-08,Distinct hypothesis and data source scope,NOT PRIORITIZED FOR BUILD
+PRC-08,Agent security and monitoring,N-10,G06-05,AO-09;AO-10,Risks before architecture,NOT PRIORITIZED FOR BUILD

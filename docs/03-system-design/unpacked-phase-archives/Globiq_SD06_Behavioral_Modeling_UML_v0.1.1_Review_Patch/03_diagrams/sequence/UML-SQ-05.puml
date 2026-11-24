@@ -1,0 +1,32 @@
+@startuml
+title UML-SQ-05 - Review observation to candidate case (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Qualified case reviewer" as U
+participant "Coordination role: Observation coordinator LM-05" as C
+participant "Domain candidate: Review observation LM-05" as P
+participant "Independent qualification: Evidence use and competent case policy LM-04/06" as Q
+participant "External/competent: Competent case owner" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Request review of specifically identified observation
+C -> Q: Qualify evidence-use scope and applicable case/owner policy
+Q -> C: Return scoped eligibility, policy version and unknowns
+alt YES: Rights and competent promotion policy currently established?
+  C -> P: Evaluate observed discrepancy in defined scope
+  P -> C: Return finding / inconclusive with supporting provenance
+  C -> X: Refer CASE CANDIDATE for human determination if warranted
+  X -> C: Confirm owner determination OR pending
+  C -> U: Show qualified observed state, not automatic breach
+else NO / UNKNOWN / DENIED
+  C -> U: Keep observation unpromoted; request competent review
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

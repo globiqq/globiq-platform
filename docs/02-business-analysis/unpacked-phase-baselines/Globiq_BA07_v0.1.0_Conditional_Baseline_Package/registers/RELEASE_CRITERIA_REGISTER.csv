@@ -1,0 +1,9 @@
+﻿ID,Criterion,Verification_Method,Release_Outcome
+RC-01,D01…D06 exact founder-approved decision scope retained,Release document decision register,PASS — DOCUMENT RELEASE ONLY
+RC-02,BA07-01…07 analytical coverage with explicit limitations,Named sections and registers,PASS — DOCUMENT RELEASE ONLY
+RC-03,"SP types, alternatives, standalone C/C+ and RJ-01 distinguished",Scope register and glossary,PASS — DOCUMENT RELEASE ONLY
+RC-04,Referential integrity and orphan/dead-link checks,Automatic test; inherited gaps explicit,PASS — DOCUMENT RELEASE ONLY
+RC-05,"Inherited OD, QR gaps, V-01…10, G-03 and rights preserved",Gap/validation/gate registers,PASS — DOCUMENT RELEASE ONLY
+RC-06,No simulated test or commercial claim promoted to validated,Text/prohibition scan + manual review,PASS — DOCUMENT RELEASE ONLY
+RC-07,"ZIP CRC, hashes, DOCX render and accessible layout reviewed",QA script and visual render,PASS — DOCUMENT RELEASE ONLY
+RC-08,Founder sign-off on BA-07 Final Integrated Review,Explicit user sign-off in current conversation,PASS — DOCUMENT RELEASE ONLY

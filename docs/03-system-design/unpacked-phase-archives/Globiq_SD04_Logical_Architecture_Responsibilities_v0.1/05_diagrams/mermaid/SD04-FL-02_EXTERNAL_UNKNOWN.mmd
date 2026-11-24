@@ -1,0 +1,13 @@
+%% SD04-FL-02 | HC-06; QF-02/03; AD-07 | no live external integration assumed
+flowchart TD
+  pre["Approved action + rights at effect-time"] --> intent["Record exchange intent and correlation"]
+  intent --> send["Potential external channel attempt"]
+  send --> ack{"Transport observation?"}
+  ack -->|"Confirmed transport evidence"| recorded["Log observed transport fact only"]
+  ack -->|"Timeout / ambiguous"| unk["Unknown outcome: reconciliation required"]
+  ack -->|"Definitively refused"| refused["Refusal with source and reason"]
+  recorded --> response{"Competent recipient response?"}
+  response -->|"No / unknown"| wait["No business/official effect asserted"]
+  response -->|"Yes with qualified source"| claim["Attributed claim, pending applicable qualification"]
+  unk --> wait
+  refused --> wait

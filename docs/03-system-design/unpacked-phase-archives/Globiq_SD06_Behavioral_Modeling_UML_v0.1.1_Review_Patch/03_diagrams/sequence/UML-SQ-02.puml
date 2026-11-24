@@ -1,0 +1,33 @@
+@startuml
+title UML-SQ-02 - Register document revision and supersession (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Document contributor" as U
+participant "Coordination role: Evidence intake LM-03" as C
+participant "Domain candidate: Evidence & lineage LM-03" as P
+participant "Independent qualification: Use/storage/processing rights LM-04" as Q
+participant "External/competent: Competent document custodian" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Offer new document version and supersession claim
+C -> Q: Check storage, read, comparison and retention rights separately
+Q -> C: Return scoped allow / deny / unknown
+alt YES: Rights for version processing qualified NOW?
+  C -> P: Compare version metadata and authorized prior records
+  P -> C: Return revision reference with supersession UNCONFIRMED
+  C -> U: Report recorded claim; do not replace historical evidence
+else NO / UNKNOWN / DENIED
+  C -> U: Hold content processing; preserve only authorized minimal audit
+end
+opt SEPARATE authorization, rights and contextual necessity
+  C -> X: Ask applicability confirmation ONLY under authorized disclosure
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

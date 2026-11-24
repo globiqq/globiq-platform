@@ -1,0 +1,19 @@
+@startuml
+[*] --> Prepared
+Prepared --> Held : authority / disclosure unknown
+Prepared --> Eligible : both scoped and current
+Eligible --> Attempted : dispatch tried
+Attempted --> TransportAcknowledged : transport proof only
+Attempted --> EffectUnknown : timeout / ambiguity
+Attempted --> FailedAttempt : definite failure evidence
+EffectUnknown --> Reconciled : qualified query / human reconciliation
+TransportAcknowledged --> RecipientResponse : recipient evidence
+Reconciled --> TransportAcknowledged : only if supported
+Reconciled --> FailedAttempt : only if supported
+Held --> Prepared : new scoped authorization / reconsideration
+note right of TransportAcknowledged
+Not commercial approval.
+External official confirmation and
+business disposition are other axes.
+end note
+@enduml

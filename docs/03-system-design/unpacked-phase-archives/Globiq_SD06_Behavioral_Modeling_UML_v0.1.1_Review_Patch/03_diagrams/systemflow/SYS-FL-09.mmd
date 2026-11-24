@@ -1,0 +1,15 @@
+flowchart TD
+    Req[Proposed external effect] --> Q{Current action authority and disclosure rights?}
+    Q -->|No / unknown| Hold[Hold without external effect]
+    Q -->|Yes| Send[Candidate dispatch with correlation and idempotency token]
+    Send --> Result{Qualified definitive external evidence?}
+    Result -->|Yes, scoped| Obs[Record attributed observed transport/effect status]
+    Result -->|Timeout / unknown| Unk[EFFECT_UNKNOWN: no blind retry]
+    Unk --> Safe{Safe status inquiry or qualified human reconciliation possible?}
+    Safe -->|No| Pending[Remain UNKNOWN; human follow-up]
+    Safe -->|Yes| Query[Reconcile without unauthorized resubmission]
+    Query --> Proof{Independent definitive evidence obtained?}
+    Proof -->|Yes| Obs
+    Proof -->|No / unknown| Pending
+    Obs --> End[No automatic delivery, official clearance or deal acceptance]
+%% Diagram ID: SYS-FL-09 (EXPLORATORY)

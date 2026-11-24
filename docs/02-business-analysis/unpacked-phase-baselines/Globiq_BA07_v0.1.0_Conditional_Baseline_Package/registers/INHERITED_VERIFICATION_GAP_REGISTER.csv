@@ -1,0 +1,4 @@
+﻿Requirement_ID,Gap,BA07_Lead_Links,Closure_Status
+QR-004,Evidence rights protected,DC-06;G06-02;FT-06;EQ-02,Candidate test leads only; direct acceptance oracle remains absent
+QR-014,Standalone adoption,V-05;SP-C;FT-07,Candidate standalone study only; direct AC remains absent
+QR-024,Rights-aware reporting,DC-06;G06-02;FT-06;NT-09,Candidate rights-of-derived-output testing; direct AC remains absent

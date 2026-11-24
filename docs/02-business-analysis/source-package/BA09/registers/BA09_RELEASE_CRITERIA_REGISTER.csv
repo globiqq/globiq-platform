@@ -1,0 +1,13 @@
+﻿ID,Required,Verification_Method,Status
+RC09-01,User delegation and prior founder approvals accurately distinguished,Source + BA09 Governance Register,PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-02,All BA00…08 original packages preserved and integrity-checked,Source SHA256 + ZIP CRC + package presence,PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-03,Canonical source relationships indexed once; mirror not double counted,"2069 originals + 91 BA08 supplemental (88 proposed and 3 verified source mappings), 1839 mirrored only",PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-04,Core records and required source statuses preserved,80/33/34/52/14/10/24/12/6 inventories,PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-05,QF-01…11 and CP-01…04 carried with no silent closure/application,11 finding + 4 patch records untouched,PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-06,"Open decisions, V-01…10 and gates intact",BA04/05/06/07 and BA08 gate mirrors compared,PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-07,Role-specific contracts cover concerns and prohibit build inference,12 concerns × 9 role packs = 108,PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-08,Lane A exploration separated from Lane B committed design,HC & UML restrictions reviewed,PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-09,No false AS-IS/customer/Oracle/test/AI/scope claims,Status audit for claims and inherited descriptions,PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-10,Complete unabridged previous source texts and archives included,Markdown compendium + all 9 archives,PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-11,DOCX generation and visual page inspection completed,renderer image review and table layout QA,PASS — CONDITIONAL DOCUMENTATION ONLY
+RC09-12,"Final BA package archive, member manifest and CRC verified",archive SHA + Zip CRC + listed paths,PASS — CONDITIONAL DOCUMENTATION ONLY

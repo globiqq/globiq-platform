@@ -1,0 +1,5 @@
+﻿Finding_ID,Category,Original_Observation,Controlled_Mitigation,Release_Disposition
+F-01,BA-06 inherited traceability completeness,"NT-13, NT-14, NT-17 appear in NT register but have no direct BA-06 master TR link","Add BA-07 supplemental links to GT-01/HOC-01, cite original source; propose future BA-06 patch, do not mutate prior baseline",CARRIED-FORWARD MITIGATION; ORIGINAL BA-06 STILL UNCHANGED
+F-02,BA-05 acceptance coverage debt,"QR-004, QR-014, QR-024 lack direct candidate verification scenario","Map to rights, standalone, derivative-report tests as candidate coverage; retain missing direct AC and unexecuted status",CARRIED-FORWARD; NOT CLOSED
+F-03,Discovery validation coverage,V-04 and V-10 not prominently represented in prior BA-07 cross-links,"Add direct V-04/10 mapping to tests, packages, rights and segment relevance",RESOLVED IN BA-07 DOCUMENTATION; FIELD VALIDATION OPEN
+F-04,State & terminology collisions,"Evidence verdicts, P0..P4 research stages and delivery authorizations previously vulnerable to conflation",Normalize three independent state columns and keep C+ variant/RJ-01 track types distinct,RESOLVED AS DOCUMENT MODEL; NO TECH STATE MACHINE

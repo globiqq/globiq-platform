@@ -1,0 +1,32 @@
+@startuml
+title UML-SQ-06 - Time-scoped delegated action confirmation (EXPLORATORY)
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 68
+autonumber
+actor "Human: Assigned operator" as U
+participant "Coordination role: Action proposal LM-07" as C
+participant "Domain candidate: Decision record LM-07" as P
+participant "Independent qualification: Current authority and evidence rights LM-01/04" as Q
+participant "External/competent: Competent human approver" as X
+note over U,X
+CONCEPTUAL / RIGHTS AND BUSINESS AUTHORITY UNVERIFIED
+No selected API, service, provider, process or MVP
+end note
+U -> C: Request business-affecting action for named trade context
+C -> Q: Qualify principal, delegation, scope, expiry, evidence-use rights
+Q -> C: Return scoped allow / deny / unknown
+alt YES: Current action authority AND evidence-use rights established?
+  C -> P: Prepare bounded evidence-linked decision proposal
+  P -> X: Present decision to competent HUMAN approver
+  X -> P: Explicit approve / reject / defer within scope
+  P -> C: Record human decision with timestamp and competence
+  C -> U: Report decision status; NO external effect implied
+else NO / UNKNOWN / DENIED
+  C -> U: Hold action; no privileged evidence packet compiled
+end
+note over C,P
+Observations are not official approvals or independent proof
+end note
+@enduml

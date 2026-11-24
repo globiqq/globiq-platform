@@ -1,0 +1,10 @@
+flowchart LR
+    RJ1[RJ-01 Independent supplier discovery] --> Q[Find, RFQ, compare in scoped context]
+    Q --> H{Human commercial decision exists?}
+    H -->|No / unknown| End[No execution context presumed]
+    H -->|Yes| Rights{Separate handoff consent, source rights and authority?}
+    Rights -->|No or unknown| End
+    Rights -.->|Qualified optional handoff| RJ2[RJ-02 Existing trade coordination]
+    Existing[Existing trade relationship outside Globiq] --> RJ2
+    RJ2 --> Review[Stage-specific evidence and human-led review]
+%% Diagram ID: SYS-FL-04 (EXPLORATORY)

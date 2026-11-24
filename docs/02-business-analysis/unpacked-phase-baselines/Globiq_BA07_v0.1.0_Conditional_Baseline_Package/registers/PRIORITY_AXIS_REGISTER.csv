@@ -1,0 +1,5 @@
+﻿ID,Axis,Scope,Current_Boundary
+P1,Business Importance,Need severity/frequency/criticality/user/buyer value,Not validated with S-02
+P2,Evidence Strength,"Provenance, independent support, counterevidence, applicability",Desk evidence not customer validation
+P3,Readiness,Analytical vs experiment vs implementation qualification,Design/build not ready
+P4,Risk & Consequence,"Safety harm, misuse, reversibility, opportunity cost and dependency",No quantified risk score

@@ -1,0 +1,10 @@
+%% SD04-FL-01 | HC-04/05; QR-004/015/024 | example process logic, not approved production runtime
+flowchart TD
+  req["Request to execute action and disclose evidence"] --> qualified{"Competent actor and action grant current?"}
+  qualified -->|"No / unknown"| hold["Hold - competent human review"]
+  qualified -->|Yes| rights{"Recipient, purpose, material and derivative rights current?"}
+  rights -->|"No / unknown"| hold
+  rights -->|Yes| effect{"Check again at actual effect boundary"}
+  effect -->|"Revoked / changed"| hold
+  effect -->|"Still qualified"| permit["Eligible to consider bounded external action"]
+  permit --> ledger["Record separate attempt and observed outcome; not presumed delivered"]

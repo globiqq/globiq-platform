@@ -1,0 +1,15 @@
+flowchart LR
+    Need[Research user problem and evidence] --> Alt{Compare intervention choices}
+    Alt --> A[SP-A manual process/training]
+    Alt --> B[SP-B bounded review tool]
+    Alt --> C[SP-C coordinated cases]
+    Alt --> D[SP-D incumbent/managed services]
+    C -. optional collaborator .-> CP[SP-C+ permission and partner participation]
+    A --> Gate[Measure adoption, correctness, effort, rights]
+    B --> Gate
+    C --> Gate
+    D --> Gate
+    CP --> Gate
+    Gate --> Hold[No selected MVP without validated decision]
+
+%% Diagram ID: SYS-FL-03 (EXPLORATORY)

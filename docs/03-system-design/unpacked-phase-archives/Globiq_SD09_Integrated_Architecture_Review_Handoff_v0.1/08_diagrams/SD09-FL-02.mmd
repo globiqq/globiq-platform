@@ -1,0 +1,11 @@
+flowchart LR
+    R["Proposal or user request"] --> C{"Current action authority?"}
+    C -->|"No/Unknown"| H["Hold and document reason"]
+    C -->|"Yes"| D{"Data read/derive/disclose/provider rights?"}
+    D -->|"No/Unknown"| H
+    D -->|"Scoped valid"| E{"Effects allowed and independently confirmed?"}
+    E -->|"Not yet"| O["Candidate/no execution"]
+    E -->|"Yes"| X["Attempt effect with correlation"]
+    X --> S{"Authoritative external result?"}
+    S -->|"Unknown/timeout"| U["EFFECT_UNKNOWN + reconcile"]
+    S -->|"Observed"| V["Record sourced state only"]

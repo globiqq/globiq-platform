@@ -1,0 +1,23 @@
+{
+  "scope": "Static documentation consistency checks only; not real renderer or runtime tests",
+  "checks": {
+    "diagram_source_explainer_pairs": true,
+    "unique_diagram_ids": true,
+    "hc_01_through_12": true,
+    "qas_01_through_30": true,
+    "all_mermaid_have_flowchart": true,
+    "all_plantuml_wrapped": true,
+    "explainer_ids_and_steps": true,
+    "handbook_complete": true,
+    "all_anchors_not_empty": true,
+    "rights_timeout_unknown_covered": true,
+    "no_lana_b_approval": true,
+    "recovery_targets_unset": true
+  },
+  "passed": 12,
+  "total": 12,
+  "failed": [],
+  "render_status": "NOT EXECUTED",
+  "runtime_fault_tests": "NOT EXECUTED",
+  "review_status": "PENDING"
+}

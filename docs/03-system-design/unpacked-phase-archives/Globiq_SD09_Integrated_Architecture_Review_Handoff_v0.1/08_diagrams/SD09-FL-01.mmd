@@ -1,0 +1,10 @@
+flowchart TD
+    BA["Discovery + BA09: Conditional baseline"] --> SD["SD00-SD08: Candidate architecture"]
+    SD --> Audit["SD09: Independent audit and reconciliation"]
+    Audit --> Test["Proposed tests and role handoffs"]
+    Audit --> Gate{"Independent source and authority proof?"}
+    Gate -->|"No or unknown"| A["Lane A: Study only"]
+    Gate -->|"Scoped proof + recorded decision"| B["Potential scoped Lane B evaluation"]
+    B --> Sign["Distinct committed design approval"]
+    Sign -->|"Not approved"| A
+    Sign -->|"Approved"| Build["Only the authorized implementation scope"]

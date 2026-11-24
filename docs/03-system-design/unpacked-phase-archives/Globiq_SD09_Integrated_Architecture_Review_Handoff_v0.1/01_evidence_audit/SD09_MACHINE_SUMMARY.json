@@ -1,0 +1,53 @@
+{
+  "project": "Globiq",
+  "phase": "SD-09",
+  "version": "0.1",
+  "as_of": "2026-10-25",
+  "documentation_status": "PREPARED FOR REVIEW",
+  "architecture_build_status": "NOT AUTHORIZED",
+  "input": {
+    "BA09_requirements": 80,
+    "BA09_open_decisions": 83,
+    "SD00_diagram_plan": 45,
+    "SD06_patched_diagrams": 45,
+    "SD06_patch_changed": 26,
+    "SD06_patch_unchanged": 19,
+    "SD04_logical_module_candidates": 12,
+    "SD04_SD05_interactions": 26,
+    "SD07_threats": 24,
+    "SD07_tests_not_executed": 24,
+    "SD08_drills_not_executed": 12
+  },
+  "independent_static_checks": {
+    "BA09_unique_80": true,
+    "BA09_no_build_authorization": true,
+    "SD00_SD06_exact_diagram_ID_set": true,
+    "SD06_diagrams_have_source_and_explainer": true,
+    "SD06_45_review_rows": true,
+    "SD06_patch_findings_match_review_log": true,
+    "SD04_SD05_interaction_set": true,
+    "SD04_SD05_interaction_endpoints": true,
+    "SD07_24_threat_to_test_linkage": true,
+    "SD07_SD06_diagram_refs_exist": true,
+    "SD08_30_QAS_rows": true,
+    "Source_SHA_integrity": true
+  },
+  "findings": {
+    "total": 15,
+    "blocking": 2,
+    "high": 9,
+    "medium": 4
+  },
+  "testing_status": {
+    "diagram_render": "NOT EXECUTED",
+    "security_test_execution": "NOT EXECUTED",
+    "AI_eval": "NOT EXECUTED",
+    "recovery_drill": "NOT EXECUTED",
+    "business_human_approvals": "NOT VERIFIED"
+  },
+  "notes": [
+    "Source SHA and traceability are not runtime or legal verification",
+    "O2 is exploration direction only",
+    "45 SD06 diagram source IDs preserved; source BA status unchanged"
+  ]
+}

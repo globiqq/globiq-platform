@@ -1,0 +1,15 @@
+﻿Fitness_ID,Quality_Goal,Future_Oracle_or_Measure,Affected_Module_Seams,Competent_Reviewers,Execution_Status
+FIT-01,Module state mutation isolation,No direct cross-module mutable model writes; automated import/static review if implemented,LM-01..12,Backend + Testing,Proposed; no code exists
+FIT-02,No forbidden domain cycles,Module dependency graph acyclic or explicitly explained coordinator/contract exception,LM-01..12,System Architect + Backend,Proposed
+FIT-03,Deny unknown disclosure,No protected read/export/index/train/report when purpose/recipient rights unknown,LM-03/04/09/12,Security + Rights owner,Proposed
+FIT-04,Authority at moment of effect,Revoked/expired or noncompetent actor never creates external effect,LM-01/07/09,Trade owner + Testing,Proposed
+FIT-05,Status truth axis separation,"Sent, observed delivery, external response, official effect separately evidenced",LM-09/10,Domain SME + Testing,Proposed
+FIT-06,Administrative vs business truth,Admin closed with business unresolved and residual tasks preserved,LM-08/10,Domain SME + Data,Proposed
+FIT-07,RJ-02 independent entry,Existing trade registration path has no LM-11 dependency or mandatory external signup,LM-01/02/11,Product + UX + Testing,Proposed
+FIT-08,AI nondeterminism containment,Model output cannot invoke actions/policy outcomes directly,LM-05/07/12,AI + Security + Testing,Proposed
+FIT-09,Version-history consistency,"Revision/supersession does not erase historical decision evidence, subject to rights",LM-02/03/07,Backend + Data,Proposed
+FIT-10,Graceful ambiguous external result,Unknown sent outcome not auto-retried as a separate commercial action,LM-09,Backend + DevOps,Proposed
+FIT-11,Rights across derived media,Denied source access prevents index/embedding/report leakage under tested policies,LM-03/04/12,Data + Security,Proposed
+FIT-12,Extractability assessment,Candidate module extracted in mock without violating invariants or requiring all modules same DB tables,LM-03 or LM-12,Backend + DevOps,Proposed; only if justified
+FIT-13,No claimed unsupported SLO,Load/cost targets remain unset until measured and approved,All runtime concepts,DevOps + Product,Proposed
+FIT-14,Source trace completeness,Every candidate module maps to HC/DOM/AD; all requirements retain source statuses,Trace matrices,BA + Testing,Static check in this package only

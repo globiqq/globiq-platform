@@ -1,0 +1,11 @@
+﻿Diagram_ID,Title,Type,Source_path,Explainer_path,Anchors,Status
+SD08-OP-01,O2 Deployment Candidate,mermaid,07_diagrams/sources/SD08-OP-01.mmd,07_diagrams/explainers/SD08-OP-01.md,LM-01..12;SD03-O2;SD04,CANDIDATE / NOT RENDERED
+SD08-OP-02,O3 Worker Isolation Candidate,mermaid,07_diagrams/sources/SD08-OP-02.mmd,07_diagrams/explainers/SD08-OP-02.md,SD03-O3;HC-05;HC-10;SD07-TH-03,CANDIDATE / NOT RENDERED
+SD08-OP-03,"External Timeout, Retry and Reconciliation",mermaid,07_diagrams/sources/SD08-OP-03.mmd,07_diagrams/explainers/SD08-OP-03.md,HC-06;QAS-11;SD07-QA-07,CANDIDATE / NOT RENDERED
+SD08-OP-04,Backup Restore and Consistency,mermaid,07_diagrams/sources/SD08-OP-04.mmd,07_diagrams/explainers/SD08-OP-04.md,HC-01;HC-02;HC-04;HC-06;SD07-G06,CANDIDATE / NOT RENDERED
+SD08-OP-05,Observability and Disclosure,mermaid,07_diagrams/sources/SD08-OP-05.mmd,07_diagrams/explainers/SD08-OP-05.md,HC-12;SD07-QA-08;QR-024,CANDIDATE / NOT RENDERED
+SD08-OP-06,Progressive Rollout and Rollback,mermaid,07_diagrams/sources/SD08-OP-06.mmd,07_diagrams/explainers/SD08-OP-06.md,SD03-ET-07;SD07-QA-04;HC-02,CANDIDATE / NOT RENDERED
+SD08-OP-07,Cost and Scaling Decision,mermaid,07_diagrams/sources/SD08-OP-07.mmd,07_diagrams/explainers/SD08-OP-07.md,SD03-ET-01;SD03-ET-06;HC-08,CANDIDATE / NOT RENDERED
+SD08-OP-08,Incident Command and Safe Freeze,mermaid,07_diagrams/sources/SD08-OP-08.mmd,07_diagrams/explainers/SD08-OP-08.md,SD07-TH-01;SD07-TH-03;HC-05;HC-06,CANDIDATE / NOT RENDERED
+SD08-OP-09,Async Job Effect-Time Gate,plantuml,07_diagrams/sources/SD08-OP-09.puml,07_diagrams/explainers/SD08-OP-09.md,SD05;HC-04;HC-05;QAS-15,CANDIDATE / NOT RENDERED
+SD08-OP-10,Restore Replay Reconciliation Sequence,plantuml,07_diagrams/sources/SD08-OP-10.puml,07_diagrams/explainers/SD08-OP-10.md,HC-02;HC-04;HC-06;SD07-G06,CANDIDATE / NOT RENDERED

@@ -1,0 +1,31 @@
+' Globiq / SD-00 / EXPLORATORY ONLY — NO BUILD / 2026-10-25
+' Alternative selected: NONE; production authorization: NONE
+@startuml UML-CL-01
+skinparam classAttributeIconSize 0
+hide methods
+hide attributes
+class "Trade context" as Trade
+class "Document evidence" as Evidence
+class "Evidence claim" as Claim
+class "Organization / party" as Party
+class "Rights holder" as Rights
+class "Authorized action" as Action
+class "Disclosure decision" as Disclosure
+class "Review finding" as Finding
+class "Case candidate" as Case
+class "External response claim" as Response
+Trade -- Evidence : scoped relevance proposed
+Evidence -- Claim : source-qualified claim
+Party -- Trade : involved in context
+Rights -- Evidence : access-purpose authority distinct
+Action -- Party : requires competent authority
+Disclosure -- Evidence : independent rights check
+Finding -- Claim : limited observation
+Case -- Finding : potential qualification
+Response -- Case : attributed claim, not verified effect
+note bottom
+CONCEPTUAL VOCABULARY ONLY.
+No concrete classes, DB keys, attributes, cardinalities, service boundaries
+or persistent implementation state has been selected.
+end note
+@enduml

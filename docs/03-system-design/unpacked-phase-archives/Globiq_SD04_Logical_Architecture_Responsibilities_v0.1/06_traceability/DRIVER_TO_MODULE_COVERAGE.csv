@@ -1,0 +1,13 @@
+﻿Driver_ID,Original_Driver,Candidate_Modules,Validation_Claim,Review_Status
+AD-01,Rights-qualified evidence and derived disclosure,LM-03;LM-04,Trace only; not tested,PROPOSED
+AD-02,Action authority and temporal delegation,LM-01;LM-07,Trace only; not tested,PROPOSED
+AD-03,"Evidence provenance, applicability and revision history",LM-02;LM-03;LM-05,Trace only; not tested,PROPOSED
+AD-04,Independent status axes and bounded claims,LM-06;LM-08;LM-09;LM-10,Trace only; not tested,PROPOSED
+AD-05,Untrusted input and bounded AI/agent proposals,LM-05;LM-12,Trace only; not tested,PROPOSED
+AD-06,AI vs non-AI comparative usefulness,LM-05;LM-12,Trace only; not tested,PROPOSED
+AD-07,"Partial failures, retries and external-effect ambiguity",LM-07;LM-09;LM-10,Trace only; not tested,PROPOSED
+AD-08,Standalone optional collaboration and RJ-01 independence,LM-01;LM-08;LM-11,Trace only; not tested,PROPOSED
+AD-09,Net operating effort and claim-accurate metrics,LM-08;LM-10,Trace only; not tested,PROPOSED
+AD-10,Context-specific evolving trade rules,LM-02;LM-05;LM-06,Trace only; not tested,PROPOSED
+AD-11,Fresh supplier data and separate discovery track,LM-11,Trace only; not tested,PROPOSED
+AD-12,Documentary vs physical truth,LM-03;LM-05;LM-10,Trace only; not tested,PROPOSED

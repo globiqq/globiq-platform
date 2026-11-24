@@ -1,0 +1,12 @@
+flowchart LR
+    Operator[Authorized caller] --> Core[Core app / governed decisions]
+    Core --> Intent[(Minimal job-intent reference)]
+    Intent -.conditional queue after approval.-> Work[Isolated document/AI worker]
+    Work --> Gate{Current purpose, rights and expiry valid?}
+    Gate -->|No or unknown| Hold[Hold / minimal audit]
+    Gate -->|Yes| Source[(Protected source via scoped read)]
+    Source --> Model[Conditional extraction / model analysis]
+    Model --> Proposal[Advisory result with lineage]
+    Proposal --> Core
+    Core --> Human[Competent human review]
+    Human -.separate approved effect gate.-> Effect[External action adapter]

@@ -1,0 +1,39 @@
+@startuml
+' SD04-SQ-01 | supplementary architecture contract hypothesis | HC-04/05; QR-015
+actor "Authorized human (claimed)" as Human
+participant "LM-08 Tasks" as Task
+participant "LM-07 Decisions" as Action
+participant "LM-04 Rights" as Rights
+participant "LM-09 Exchange" as Exchange
+participant "External channel (unknown)" as Channel
+Human -> Task : Request consequential step
+Task -> Action : Request competent decision
+Action --> Task : Candidate authority evaluation
+Task -> Exchange : Propose effect with scope
+Exchange -> Action : Revalidate current action grant
+alt grant revoked / unknown
+ Action --> Exchange : Denied / unknown
+ Exchange --> Task : Hold, no external effect
+else grant valid
+ Action --> Exchange : Qualified action at effect-time
+ Exchange -> Rights : Qualify content+recipient+purpose+derivatives
+ alt rights missing / revoked
+  Rights --> Exchange : Denied / unknown
+  Exchange --> Task : Hold, no disclosure
+ else rights valid
+  Rights --> Exchange : Eligible disclosure for scoped effect
+  Exchange -> Channel : Attempt scoped send
+  alt timeout or ambiguous ACK
+   Channel --> Exchange : Unknown outcome
+   Exchange --> Task : Reconciliation required (no blind retry)
+  else transport observation received
+   Channel --> Exchange : Transport evidence only
+   Exchange --> Task : Sent/transport observed; not accepted
+  end
+ end
+end
+note over Task,Exchange
+ This diagram does not assert channel existence,
+ commercial authority, or deployable services.
+end note
+@enduml

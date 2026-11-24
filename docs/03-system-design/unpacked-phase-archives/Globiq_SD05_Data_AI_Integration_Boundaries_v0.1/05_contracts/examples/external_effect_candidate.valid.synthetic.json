@@ -1,0 +1,14 @@
+{
+  "schema_version": "sd05-candidate-0.1",
+  "dispatch_ref": "SYN-DS-01",
+  "action_decision_ref": "SYN-HUMAN-DECISION-NOT-REAL",
+  "disclosure_decision_ref": "SYN-RIGHTS-DECISION-NOT-REAL",
+  "recipient_ref": "SYN-RECIPIENT",
+  "source_revisions": [
+    "SYN-INV-R2"
+  ],
+  "attempt_state": "EFFECT_UNKNOWN",
+  "source_attribution": "SYNTHETIC_TRANSPORT_SIMULATION",
+  "observed_at": "2026-10-25T06:01:00Z",
+  "commercial_disposition": "NOT_DETERMINED"
+}

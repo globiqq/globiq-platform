@@ -1,0 +1,55 @@
+{
+  "filename": "FILE_1.CSV",
+  "sha256": "c5ddbb8bbf1b9dc577bfef26ca800cc231f8b9c2e680fdac2b7ede23f8ccbc9a",
+  "size_bytes": 73047881,
+  "header": [
+    "t",
+    "i",
+    "j",
+    "k",
+    "v",
+    "q"
+  ],
+  "parsed_rows_excluding_header": 924721,
+  "row_width_counts": {
+    "6": 100,
+    "1": 924621
+  },
+  "trade_shaped_rows": 100,
+  "non_trade_rows": 924621,
+  "non_trade_messages": {
+    "[SANDBOX MODE: limited] Upgrade to export more than 100 rows per imported file": 924621
+  },
+  "years": {
+    "2024": 100
+  },
+  "distinct_exporters": {
+    "4": "Afghanistan"
+  },
+  "distinct_importers": {
+    "24": "Angola",
+    "28": "Antigua and Barbuda",
+    "31": "Azerbaijan",
+    "32": "Argentina",
+    "36": "Australia"
+  },
+  "distinct_products": 96,
+  "missing_q_tokens": {
+    "": 17
+  },
+  "duplicate_trade_keys": 0,
+  "unmapped_exporters": [],
+  "unmapped_importers": [],
+  "unmapped_products": [],
+  "first_row_decoded": {
+    "t": "2024",
+    "i": "4",
+    "j": "24",
+    "k": "080810",
+    "v": "0.176",
+    "q": "0.1",
+    "exporter_name": "Afghanistan",
+    "importer_name": "Angola",
+    "product_description": "Fruit, edible: apples, fresh"
+  }
+}

@@ -1,0 +1,15 @@
+@startuml
+title UML-AC-09 - Independent action versus disclosure eligibility (EXPLORATORY)
+skinparam shadowing false
+start
+:Identify action principal, delegation and scope;
+:Check who holds each source/derivative right;
+:Evaluate action authority and disclosure permission separately;
+if (Both permissions current, specific and evidenced?) then (Yes)
+  :Permit scoped candidate effect for next gate;
+else (No / unknown)
+  :Hold action, show limited missing-eligibility reason;
+endif
+:Recheck at actual dispatch and preserve audit metadata;
+stop
+@enduml

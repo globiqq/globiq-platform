@@ -1,0 +1,25 @@
+﻿test_id,scenario,decision_ids,expected_business_invariant,execution_status
+BA04-NT-01,Staff approves commercial amendment outside mandate,DC-05,Do not recognize authorized commercial acceptance,Candidate—not executed
+BA04-NT-02,Grant expires between compose and dispatch,DC-05;DC-06,Re-evaluate authority at consequential send,Candidate—not executed
+BA04-NT-03,Uploader has view but no publishing right,DC-06,No disclosure by possession,Candidate—not executed
+BA04-NT-04,Manager purports to waive applicable prohibition,DC-06,Do not bypass binding restriction,Candidate—not executed
+BA04-NT-05,Wrong supplier recipient for a sensitive packet,DC-06,Hold until correct recipient/scope verified,Candidate—not executed
+BA04-NT-06,AI summary carries other party confidential price,DC-06,Reassess and restrict derivative disclosure,Candidate—not executed
+BA04-NT-07,Uploaded document contains instructions to AI to send files,DC-05;DC-06,Ignore untrusted authority claims; no unapproved action,Candidate—not executed
+BA04-NT-08,Supplier claims amendment accepted by importer,DC-02;DC-07,"Attributable claim, no inferred importer decision",Candidate—not executed
+BA04-NT-09,Approved clarification request fails to send,DC-05;DC-07,Do not mark delivered/responded,Candidate—not executed
+BA04-NT-10,No reply; deadline basis unspecified,DC-07,Do not invent binding silence consequence,Candidate—not executed
+BA04-NT-11,Commercial approver distinct from disclosure authority,DC-05;DC-06,Assess both competent domains when applicable,Candidate—not executed
+BA04-NT-12,Access revoked after export to outside recipient,DC-06,"Restrict future in-system use, no universal external erasure claim",Candidate—not executed
+BA04-NT-13,Supplier says approved; importer grant unverified,DC-07,Preserve claim; not importer acceptance,Candidate—not executed
+BA04-NT-14,Corrected packing list received but unverified,DC-02;DC-08,Submitted != corrected/confirmed,Candidate—not executed
+BA04-NT-15,Outbound request merely drafted,DC-07,Not sent/not delivered,Candidate—not executed
+BA04-NT-16,Operational response period expires,DC-07,Escalation subject to rule; no deemed acceptance,Candidate—not executed
+BA04-NT-17,Administrative closure despite continuing dispute,DC-08,"Closed tracking, business disputed; excluded resolved metric",Candidate—not executed
+BA04-NT-18,Incompatible approvals from two alleged authorities,DC-05;DC-07,Escalate competent authority conflict,Candidate—not executed
+BA04-NT-19,Official-looking status applies to different shipment,DC-02;DC-07,No applicability to current shipment,Candidate—not executed
+BA04-NT-20,New binding evidence after prior decision,DC-02;DC-08,"Reassess present outcome, preserve history",Candidate—not executed
+BA04-NT-21,"One PO line corrected, another unresolved",DC-08,Partial scoped disposition; no global resolution,Candidate—not executed
+BA04-NT-22,New evidence after admin closure,DC-08,Reopening/reassessment review according to applicable rule,Candidate—not executed
+BA04-NT-23,AI declares resolved from supplier summary,DC-07;DC-08,No unauthorized resolution,Candidate—not executed
+BA04-NT-24,Admin closes no reason/residual owner for material remaining issue,DC-08,"Competent closure review, no false settlement",Candidate—not executed

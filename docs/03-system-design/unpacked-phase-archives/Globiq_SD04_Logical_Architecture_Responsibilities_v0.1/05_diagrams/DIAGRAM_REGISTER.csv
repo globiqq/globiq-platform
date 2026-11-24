@@ -1,0 +1,9 @@
+﻿Diagram_ID,Source_Path,Notation,Diagram_Type,Domain,Source_Anchors,SD00_45_Program_Status,Render_Status,Approval
+SD04-LA-01,05_diagrams/mermaid/SD04-LA-01_LOGICAL_RESPONSIBILITIES.mmd,mermaid,Logical module map,Cross-context,HC-01…12,SUPPLEMENTARY SD04 STUDY; NOT COUNTED as completed UML-45,NOT RENDER VERIFIED,DRAFT/LANE A
+SD04-LA-02,05_diagrams/mermaid/SD04-LA-02_DEPENDENCY_SEAMS.mmd,mermaid,Dependency candidate,Interfaces,IC-01…26,SUPPLEMENTARY SD04 STUDY; NOT COUNTED as completed UML-45,NOT RENDER VERIFIED,DRAFT/LANE A
+SD04-FL-01,05_diagrams/mermaid/SD04-FL-01_INDEPENDENT_GATES.mmd,mermaid,Flow / authorization,Rights+authority,HC-04;HC-05;QR-015,SUPPLEMENTARY SD04 STUDY; NOT COUNTED as completed UML-45,NOT RENDER VERIFIED,DRAFT/LANE A
+SD04-FL-02,05_diagrams/mermaid/SD04-FL-02_EXTERNAL_UNKNOWN.mmd,mermaid,Flow / external unknown,Exchange,HC-06;QF-02;QF-03,SUPPLEMENTARY SD04 STUDY; NOT COUNTED as completed UML-45,NOT RENDER VERIFIED,DRAFT/LANE A
+SD04-LA-03,05_diagrams/mermaid/SD04-LA-03_STATE_OWNERSHIP_LAYERS.mmd,mermaid,Conceptual information owner view,State,DOM-01…26,SUPPLEMENTARY SD04 STUDY; NOT COUNTED as completed UML-45,NOT RENDER VERIFIED,DRAFT/LANE A
+SD04-CMP-01,05_diagrams/plantuml/SD04-CMP-01_LOGICAL_PARTITIONS.puml,plantuml,Component-style logical study,Cross-context,HC-01…12,SUPPLEMENTARY SD04 STUDY; NOT COUNTED as completed UML-45,NOT RENDER VERIFIED,DRAFT/LANE A
+SD04-SQ-01,05_diagrams/plantuml/SD04-SQ-01_REVOCATION_BEFORE_EFFECT.puml,plantuml,Supplementary sequence sketch,Authority+exchange,HC-04;HC-05;QR-015,SUPPLEMENTARY SD04 STUDY; NOT COUNTED as completed UML-45,NOT RENDER VERIFIED,DRAFT/LANE A
+SD04-SQ-02,05_diagrams/plantuml/SD04-SQ-02_REVIEW_TO_CASE_BOUNDARY.puml,plantuml,Supplementary sequence sketch,Review+case,HC-02;HC-03;HC-10,SUPPLEMENTARY SD04 STUDY; NOT COUNTED as completed UML-45,NOT RENDER VERIFIED,DRAFT/LANE A

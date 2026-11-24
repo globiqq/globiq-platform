@@ -1,0 +1,19 @@
+@startuml
+title UML-AC-10 - Pending deadline and escalation qualification (EXPLORATORY)
+skinparam shadowing false
+start
+:Identify candidate task and minimal non-sensitive scope;
+if (Operator authorized to view status and deadline evidence?) then (Yes)
+  :Read permitted task status, due-date source and time zone;
+  :Distinguish attempted, delivered, responded and unresolved;
+  if (Competent policy authorizes scoped escalation now?) then (Yes)
+    :Prepare escalation proposal for qualified human;
+  else (No / unknown)
+    :Keep state pending; request manual policy clarification;
+  endif
+else (No / unknown)
+  :Hold data access; return no protected task details;
+endif
+:Reassess after qualified source update; no auto breach;
+stop
+@enduml

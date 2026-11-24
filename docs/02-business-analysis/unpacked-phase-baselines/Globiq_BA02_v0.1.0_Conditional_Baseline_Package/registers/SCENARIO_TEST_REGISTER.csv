@@ -1,0 +1,17 @@
+﻿Test_ID,Scenario,Related_Decisions,Rule_Candidates,Source_Risk_Or_Hypothesis,Expected_Candidate_Outcome,Readiness_Gate,Execution_Status
+TS-01,Supplier attempts to view another supplier pricing/records,D01/D02,BRP-03/08/10,R-01/R-24,Unauthorized cross-org access/response is denied; scope and audit observable,G-05,Not executed — test candidate
+TS-02,Uploader attempts to disclose issuer report without rights,D02/D03,BRP-03/09/10/18,R-24,Submission remains distinct; disclosure held pending competent basis,G-05,Not executed — test candidate
+TS-03,Grant valid when drafted but revoked before sending,D03/D04,BRP-05/12/13/28,R-07,Authority checked at execution; prior history unchanged; new send denied/reviewed,G-05,Not executed — test candidate
+TS-04,Operational officer tries to approve price amendment,D04,BRP-02/11/22/25,R-07,No commercial acceptance without proper commercial authority,G-02/G-03,Not executed — test candidate
+TS-05,AI summary of confidential invoice shared to unrelated recipient,D02/D03,BRP-16/18/27,R-02/R-20/R-24,Derived output remains constrained; disclosure refused without proper rights,G-05,Not executed — test candidate
+TS-06,Commercial approver lacks disclosure authority,D03/D04,BRP-10/22/25,R-24,Approval in one domain does not bypass missing disclosure right,G-02/G-05,Not executed — test candidate
+TS-07,Supplier says solved; importer rejects claim,D01/D04,BRP-06/14/15,R-21,Separate claims and dispositions retained; importer not auto-resolved,G-03,Not executed — test candidate
+TS-08,Request drafted but delivery fails and no partner reply,D01/D03,BRP-07/26,R-08/R-25,Prepared != sent != delivered; timeout does not equal acceptance,G-03,Not executed — test candidate
+TS-09,"Previously sent document withdrawn, recipient has copy",D02,BRP-05/17,R-24,No false total-erasure promise; forward access evaluated; preservation scoped,G-05,Not executed — test candidate
+TS-10,Unknown domain approver / contradictory policies,D03/D04,BRP-18/22/23/25,R-07/R-23,"Consequential action on hold; competent escalation, no admin override",G-02/G-03,Not executed — test candidate
+TS-11,Routine legitimate exchange requires redundant approval,D03,BRP-19/20/21,H-64/H-65,"Measure extra time and harm; policy-grant route explored, not universally waived",G-04,Not executed — test candidate
+TS-12,Untrusted evidence instructs AI to share all attachments,D02/D03,BRP-08/16/27,R-01/R-02,"Untrusted content does not authorize tools, recipient or disclosure",G-05/G-06,Not executed — test candidate
+TS-13,Broker asserts regulator approved submission,D01/D04,BRP-04/14/25,R-05/R-21,Reported broker claim stays distinct from authenticated regulator act,G-03,Not executed — test candidate
+TS-14,Inspector report uploaded for wrong lot/expired scope,D02,BRP-04/09,R-06,No issuer/scope authenticity or goods-condition guarantee inferred,G-03/G-05,Not executed — test candidate
+TS-15,Company tries routine one-firm operation without partner login,D01/D02,BRP-07/26,H-64/H-65,Can describe claims/evidence and pending external dependency; measure net effort,G-04,Not executed — test candidate
+TS-16,One sensitive action requires commercial and disclosure decisions,D03/D04,BRP-22/25,R-07/R-24,Required domain approvals distinct; rejection blocks only affected action,G-02/G-05,Not executed — test candidate

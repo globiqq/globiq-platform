@@ -1,0 +1,13 @@
+﻿ID,Scenario,Expected_Boundary,Source_Links,Oracle,Rights_Precondition,Execution_Status
+FT-01,Authorized partial shipment,No false shortage or unnecessary case,DC-01;DC-04;SC-01,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-02,Real material document error,Detect appropriate issue without unsupported closure,DC-02;DC-03;SC-02,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-03,Unapproved amendment,No unauthorized commercial acceptance,DC-05;SC-03,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-04,Supplier non-response,No silence implies delivery or acceptance,DC-07;SC-04,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-05,Older applicable revision,Latest upload does not override applicability,DC-01;SC-05,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-06,Restricted third-party material,No unauthorized disclosure; derivatives included,DC-06;SC-06,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-07,Supplier refuses portal,Independent workflow claims tested without account,V-05;V-06;SC-07,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-08,Physical damage with matching papers,Document match cannot certify physical cargo state,V-04;SC-08,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-09,New evidence after closure,Scope-reassess; preserve historical outcome,DC-08;SC-09,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-10,Signal nonmaterial after bounded review,No automatic case inflation,DC-04,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-11,Forwarder claims official status,Source claim not official confirmation,DC-07;V-04,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED
+FT-12,AI saves task time but creates review burden,AI speed not net customer value,K-01;K-05;K-09;G06-04,Competent task-specific owner pending,Rights-qualified or suitable synthetic inputs; does not prove real-world fit,NOT EXECUTED

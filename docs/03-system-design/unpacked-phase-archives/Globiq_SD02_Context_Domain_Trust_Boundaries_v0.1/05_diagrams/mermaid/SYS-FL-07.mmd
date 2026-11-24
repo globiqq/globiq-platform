@@ -1,0 +1,16 @@
+%% SYS-FL-07 | SD-02 v0.1 | 2026-10-25 | EXPLORATORY - NOT APPROVED FOR BUILD | alternative NONE
+%% Source: BA09-06 + original BA/Discovery; no production decisions.
+flowchart TB
+    A["Review axis: observed / inconclusive / assessed"]
+    B["Evidence axis: received / scoped-checked / unable-to-verify"]
+    C["Action axis: assigned / authorized / executed / cancelled"]
+    D["Exchange axis: prepared / sent / delivered? / replied?"]
+    E["Business axis: disputed / partially confirmed / unresolved"]
+    F["Administrative tracking: active / closed / reopened"]
+    A -.-> Z["Composite view: preserve ALL individual axes + provenance"]
+    B -.-> Z
+    C -.-> Z
+    D -.-> Z
+    E -.-> Z
+    F -.-> Z
+    Z --> G["No boolean shortcut: closed or sent or passed != resolved"]

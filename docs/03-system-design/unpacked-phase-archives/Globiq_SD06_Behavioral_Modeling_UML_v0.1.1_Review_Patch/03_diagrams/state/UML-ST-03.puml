@@ -1,0 +1,25 @@
+@startuml
+title UML-ST-03 Orthogonal outcome distinctions (EXPLORATORY)
+skinparam shadowing false
+state "Correction dimension" as COR {
+[*] --> Proposed
+Proposed --> SubmittedCorrection : changed evidence submitted
+SubmittedCorrection --> VerifiedCorrection : competent independent confirmation
+SubmittedCorrection --> DisputedCorrection : rejected or conflicting proof
+}
+state "Case admin dimension" as CASE {
+[*] --> OpenCase
+OpenCase --> AdminClosed : competent administrative closure
+AdminClosed --> OpenCase : reopened with cause
+}
+state "Business outcome dimension" as BUS {
+[*] --> Unresolved
+Unresolved --> Partial : only some obligations settled
+Unresolved --> Disputed : conflicting positions persist
+Partial --> ScopedConfirmed : competent verified limited resolution
+}
+note bottom
+Dimensions do not automatically update each other.
+AdminClosed does NOT mean ScopedConfirmed.
+end note
+@enduml

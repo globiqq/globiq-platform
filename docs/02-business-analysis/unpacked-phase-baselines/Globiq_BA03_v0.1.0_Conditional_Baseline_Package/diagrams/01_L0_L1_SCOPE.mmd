@@ -1,0 +1,12 @@
+flowchart TD
+  A[Existing commitment: PO / contract] --> B[Preparation and applicable evidence]
+  B --> C[Shipment / external events when applicable]
+  C --> D[Receipt / reconciliation / disposition]
+  B -. potential signal .-> E[Exception Handling L1]
+  C -. potential signal .-> E
+  D -. potential signal .-> E
+  E --> F[Bounded Review]
+  F --> G{Follow-up or material risk?}
+  G -->|No| H[Scoped review disposition]
+  G -->|Yes| I[Qualified Exception Case]
+  I --> J[Authorized action and truthful outcome]

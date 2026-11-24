@@ -1,0 +1,19 @@
+@startuml
+title UML-AC-06 - Direct comparison versus reconciliation (EXPLORATORY)
+skinparam shadowing false
+start
+:Identify candidate fields, source versions and stated uses;
+if (Required reading and comparison rights exist?) then (Yes)
+  :Compare lot, context, date, revision and underlying units;
+  if (Direct comparison basis established?) then (Yes)
+    :Normalize while retaining raw source values;
+    :Produce bounded difference observation;
+  else (No / unknown)
+    :Mark reconciliation or competent human review needed;
+  endif
+else (No / unknown)
+  :Hold protected data processing and comparison;
+endif
+:No textual mismatch automatically becomes commercial breach;
+stop
+@enduml

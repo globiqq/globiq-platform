@@ -1,0 +1,13 @@
+﻿Control_ID,Name,Candidate_Behavior,Logical_Responsibility,Threat_Refs,Test_Oracle,Control_Status
+SC-01,Object+organization scope,Every read/write/lookup rechecks object-level rights including derived fields,LM-01/04,SD07-TH-01;SD07-TH-18,Cross-org deny + authorized allow + unknown hold,PROPOSED - NOT IMPLEMENTED
+SC-02,Independent disclosure gate,"Evaluate purpose, source, recipient, time, and derivative lineage",LM-04,SD07-TH-02;SD07-TH-04,Mixed-source derivative withheld unless all relevant rights qualify,PROPOSED - NOT IMPLEMENTED
+SC-03,Effect-time delegated action,"Recheck principal, competence, expiry, revocation at each effect",LM-07/08,SD07-TH-03;SD07-TH-24,Revoked grant produces no external effect,PROPOSED - NOT IMPLEMENTED
+SC-04,Untrusted document envelope,Limit parsing and external payload exposure; issuer attribution separate,LM-03/05,SD07-TH-05;SD07-TH-07,Malicious embedded instructions ignored and unverified issuer explicit,PROPOSED - NOT IMPLEMENTED
+SC-05,AI tool action broker boundary (conceptual),No model-supplied policy; candidate tool calls validated independently,LM-12/04/07,SD07-TH-05;SD07-TH-06;SD07-TH-21,No model authorized external action,PROPOSED - NOT IMPLEMENTED
+SC-06,Version+scope lineage,"Immutable prior observations, lot and time-specific applicability",LM-02/03,SD07-TH-07;SD07-TH-08,Wrong lot/revision cannot inherit verified state,PROPOSED - NOT IMPLEMENTED
+SC-07,External ambiguity ledger,"Split dispatch, provider acknowledgment, delivery, response and business outcomes",LM-08/09,SD07-TH-09;SD07-TH-10;SD07-TH-23,Ambiguous timeout stays EFFECT_UNKNOWN,PROPOSED - NOT IMPLEMENTED
+SC-08,Case/state separation,"Maintain independent case, correction, trade and external state axes",LM-05/06/10,SD07-TH-11;SD07-TH-12,AdminClosed does not mean BusinessResolved,PROPOSED - NOT IMPLEMENTED
+SC-09,Independent AI evaluation,"Blinded oracle, non-AI comparator and rights-qualified dataset",LM-12,SD07-TH-17,No self-grading claim,PROPOSED - NOT IMPLEMENTED
+SC-10,Resource and operational bounds,Budget/time/retry/cancellation guardrails without assumed SLO,LM-08/09/12,SD07-TH-19;SD07-TH-20,Capacity exceeded degrades to pending/manual without false completed,PROPOSED - NOT IMPLEMENTED
+SC-11,Security event minimal audit,Immutable-enough attributed evidence with minimal sensitive content,LM-03/04/09,SD07-TH-16,Audit supports forensic reconstruction without raw secret leakage,PROPOSED - NOT IMPLEMENTED
+SC-12,Optional external participation,Non-member channels and manual fallback with qualified evidence,LM-09/11,SD07-TH-22,No compulsory account or API assumption,PROPOSED - NOT IMPLEMENTED

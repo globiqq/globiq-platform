@@ -1,0 +1,12 @@
+flowchart TD
+    Detect[Anomaly / incident signal] --> Triage[Define affected org, capability and scope minimally]
+    Triage --> Safety{Risk of unauthorized disclosure/effect?}
+    Safety -->|Yes or unknown| Freeze[Stop affected export, jobs and external effects]
+    Safety -->|No| Observe[Constrained investigate and preserve operational continuity]
+    Freeze --> Preserve[Preserve minimal time/version/correlation evidence]
+    Observe --> Preserve
+    Preserve --> Classify[Separate technical signal from qualified business claim]
+    Classify --> Recovery[Controlled remediation and negative tests]
+    Recovery --> Sign{Named security, ops and domain approval?}
+    Sign -->|No| Freeze
+    Sign -->|Yes| Resume[Scoped resume; follow-up and remaining Unknown]

@@ -1,0 +1,16 @@
+﻿ID,Decision_Question,Competent_Owner,Implication,Source_Anchors,Status
+SD05-OD-01,Chosen SP-A/B/C/D + real AS-IS and MVP,Founder/Product + client,Blocks committed data processing/use-case set,BA09-04;G-03,OPEN / UNAPPROVED
+SD05-OD-02,"Data access licenses, source rights, processors, derivatives","Rights holders, Security, Legal","Blocks affected real-data reads, AI, embeddings & sharing",G06-02;QR-004;QR-024,OPEN / UNAPPROVED
+SD05-OD-03,"Real independent oracle, field labels, test split",Domain SME + AI QA,Blocks safety/accuracy claims and AI selection,G06-03;NT-14,OPEN / UNAPPROVED
+SD05-OD-04,Qualified authority/delegation grant mechanisms,Business principal + Legal,Blocks consequential actions,HC-04;NT-18,OPEN / UNAPPROVED
+SD05-OD-05,External party connector agreements and status semantics,Provider & integration lead,Blocks live outbound integrations,HC-06;QF-02,OPEN / UNAPPROVED
+SD05-OD-06,"Effective trade document revisions, lot and scope policy",Commercial SME,Blocks reliable reconciliation,HC-01;HC-02,OPEN / UNAPPROVED
+SD05-OD-07,Cost vs benefit: AI and non-AI per selected task,Product + data/AI lead,Blocks AI tech choice ROI conclusion,HC-08;G06-04,OPEN / UNAPPROVED
+SD05-OD-08,Worker isolation / queue choice with latency+cost workload proof,Backend + AI + DevOps,Blocks O3 extraction commitment,SD03 O3;SD04 IC,OPEN / UNAPPROVED
+SD05-OD-09,"Geography, commodity, trade direction, legal policy versions",Product + qualified trade/legal SME,Blocks compliance logic,V-10;BA06 DS-06,OPEN / UNAPPROVED
+SD05-OD-10,"Data residency, retention, deletion, legal hold & keys",Security/Legal+DevOps,Blocks production policy,HC-05;HC-12,OPEN / UNAPPROVED
+SD05-OD-11,"Selected quality SLOs, capacity and error budgets",Product+Ops,Blocks performance and hosting commitments,SD01 targets open,OPEN / UNAPPROVED
+SD05-OD-12,External effect idempotency and reconciliation capability,Provider + Backend + BA,Blocks retry guarantees,NT-22,OPEN / UNAPPROVED
+SD05-OD-13,Typed schema changes and compatibility/version policy,Backend+Data+QA,Blocks committed APIs/events,SD04 IC-01…26,OPEN / UNAPPROVED
+SD05-OD-14,Role/operator privacy-aware telemetry purposes,Security + legal + DevOps,Blocks protected logging/agent monitoring,NT-16;HC-12,OPEN / UNAPPROVED
+SD05-OD-15,SentinelX integration readiness and security value,Security + DevOps + AI,Not a required control; research candidate only,AO-10;NT-23,OPEN / UNAPPROVED

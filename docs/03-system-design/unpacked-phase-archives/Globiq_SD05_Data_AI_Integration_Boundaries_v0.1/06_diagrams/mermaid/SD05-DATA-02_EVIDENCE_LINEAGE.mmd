@@ -1,0 +1,11 @@
+flowchart LR
+    O[Original issuer claim] --> R1[Revision R1]
+    O --> R2[Revision R2 - candidate effective]
+    R1 --> H[Historical review observation]
+    R2 --> E[Extracted typed fields]
+    C[Context: shipment and lot] --> E
+    E --> F[Finding with both source versions]
+    P[Rights by operation] -.-> E
+    P -.-> F
+    R2 -. supersedes if qualified .-> R1
+    F --> V[Human qualification: not official acceptance]

@@ -1,0 +1,11 @@
+﻿ID,Research_Question,Method,Affected_Links,Inherited_Status
+V-01,"Actual problem, work, role and baseline",Recent interviews & case reconstruction,RP-01;SP-A;SP-B;SP-C;SP-D;K-01,FIELD PENDING
+V-02,Better supplier discovery,Qualified sourcing tasks vs existing sourcing,SP-RJ01;AO-08,FIELD/DATA PENDING
+V-03,Document AI correctness,Rights-qualified document evaluations with independent oracle,SP-B;SP-C;AO-01;AO-02,TEST PENDING
+V-04,Inspection evidence authenticity/scope,Issuer verification and use-right feasibility,FT-08;FT-11;SP-A;SP-B;SP-C;SP-D,RESEARCH/FIELD PENDING
+V-05,Standalone value,Single-firm current process vs candidate,SP-B;SP-C;SP-C+;BC-08;K-08,FIELD PENDING
+V-06,Incremental collaboration value,SP-C+ with authorized partner vs SP-C independent,SP-C+;BC-08,FIELD PENDING
+V-07,Buyer and WTP,Actual budget-owner and procurement evidence,VE-07;VE-08;TB-04,FIELD PENDING
+V-08,Unit economics,Measured usage and service variable cost,K-10;VE-09;SP-C,TEST PENDING
+V-09,Agent safety and usefulness,Threat scenarios and non-AI comparator,AO-09;AO-10;G06-05,TEST PENDING
+V-10,First lane/segment,"Market, buyer access, rights and recruitment comparison",SP-RJ01;SP-A;SP-B;SP-C;SP-D,OPEN

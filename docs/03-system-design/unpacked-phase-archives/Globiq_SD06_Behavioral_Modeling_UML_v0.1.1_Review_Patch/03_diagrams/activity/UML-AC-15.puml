@@ -1,0 +1,15 @@
+@startuml
+title UML-AC-15 - Source / policy version impact assessment (EXPLORATORY)
+skinparam shadowing false
+start
+:Capture change origin, authority and affected time range;
+:Find referenced requirements, diagrams, tests and ADRs;
+:Classify downstream decision as unchanged or needing review;
+if (Impacted authority/scope/rights can be revalidated?) then (Yes)
+  :Update candidate diagrams and trace map under review;
+else (No / unknown)
+  :Mark affected models blocked and preserve previous version;
+endif
+:Re-run QA and record reviewer plus change-log outcome;
+stop
+@enduml

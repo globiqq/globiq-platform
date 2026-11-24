@@ -1,0 +1,19 @@
+@startuml
+title UML-AC-02 - SP-B bounded review option gates (EXPLORATORY)
+skinparam shadowing false
+start
+:Define bounded review claim and comparison basis;
+:Identify source revision, purpose and rights holder;
+if (Current evidence read / processing rights independently qualified?) then (Yes)
+  :Apply deterministic comparison to authorized fields;
+  if (Enough source-qualified evidence to issue bounded finding?) then (Yes)
+    :Present scoped result with known limits;
+  else (No / unknown)
+    :Return inconclusive, do not issue Passed;
+  endif
+else (No / unknown)
+  :Hold review; offer rights-safe/manual alternative if permitted;
+endif
+:Record effort and false-alert measurement as untested research;
+stop
+@enduml

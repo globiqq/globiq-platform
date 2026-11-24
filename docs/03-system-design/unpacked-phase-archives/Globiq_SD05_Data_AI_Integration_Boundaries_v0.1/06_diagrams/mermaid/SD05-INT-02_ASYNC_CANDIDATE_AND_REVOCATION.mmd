@@ -1,0 +1,11 @@
+flowchart LR
+    C[Conditional operation request] --> L[Local request record - candidate]
+    L -. if async choice selected .-> J[Queued work]
+    L --> K[In-process path also possible]
+    J --> G{Revalidate authority and rights now}
+    K --> G
+    G -->|Revoked or unknown| H[Hold; minimal audit]
+    G -->|Both scoped current| X[Attempt conditional adapter effect]
+    X --> Y{External definitive status?}
+    Y -->|Unknown| U[Needs reconciliation]
+    Y -->|Qualified evidence| O[Record source-attributed observation]
