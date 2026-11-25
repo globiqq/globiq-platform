@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Version | 0.5 (OCR only, handoff interface 0.1; evaluation report added; OCR unchanged since 0.3) |
-| Date | 2026-11-24 |
+| Version | 0.6 (OCR only, handoff interface 0.1; field validation module for the NLP side; OCR unchanged since 0.3) |
+| Date | 2026-11-26 |
 | Owner | Asmaa (OCR/CV) |
 | Interface partner | Ragab (NLP / integration) |
-| Supersedes | v0.4 (tag `v0.4-eval-metrics`); v0.2 field extraction kept under tag `v0.2-fields` |
+| Supersedes | v0.5 (tag `v0.5-eval-report`); v0.2 field extraction kept under tag `v0.2-fields` |
 | Status | Ready for Ragab's review |
 
 ## 1. Purpose and scope
@@ -342,6 +342,8 @@ None is approved for this project, so none is used.
   `occluded` although nothing covers it. The lines there are poorly read either way and carry `low_confidence`.
 - **`low_confidence` is a warning, not a guarantee:** about 3 in 10 wrong lines are not flagged, and 34–41% of flagged
   lines are actually right (section 8.1). Confidence is not a calibrated probability.
+- **Field validation is available but outside the OCR response:** `globiq_ocr.field_validation` (v0.6) checks extracted
+  values by field type; the NLP side must call it. See `docs/FIELD_VALIDATION.md`.
 - **Wrong critical values can arrive without a warning:** on the held-out test set, 391 of 1,026 wrongly read
   identifiers, amounts, quantities, dates and currency values carry no `low_confidence` flag, 248 of them with more than
   a spacing difference — for example IBAN `GB09…` read as `GBO9…` (also on clean pages), HS code `8911.46.92` read as
@@ -415,6 +417,7 @@ PYTHONPATH=src python3 -m pytest tests -q
 
 ## 13. Change history
 
+- v0.5 → v0.6: `docs/CHANGES_v0.6.md` (field validation for critical values; OCR unchanged).
 - v0.4 → v0.5: `docs/CHANGES_v0.5.md` (evaluation report; OCR unchanged).
 - v0.3 → v0.4: `docs/CHANGES_v0.4.md` (evaluation metrics corrected, Windows support).
 - v0.2 → v0.3: `docs/CHANGES_v0.3.md` (OCR only, handoff 0.1).

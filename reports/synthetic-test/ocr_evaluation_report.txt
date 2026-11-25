@@ -19,19 +19,20 @@ OVERALL OCR METRICS
 Unit and denominator are shown for every rate. Definitions:
 docs/EVALUATION_METRICS.md, section 9.
 
-metric                             value  numerator / denominator  unit
---------------------------------  ------  -----------------------  ------------
-CER (line, whitespace collapsed)   2.53%          6,447 / 254,650  characters
-Character accuracy                97.80%        249,043 / 254,650  characters
-WER (raw)                          9.25%           3,897 / 42,150  words
-WER (normalized)                   8.62%           3,632 / 42,150  words
-Exact line accuracy               89.83%          14,005 / 15,591  lines
-Exact page accuracy               36.12%                151 / 418  pages
-Detection precision               85.75%          13,560 / 15,814  boxes
-Detection recall                  66.77%          13,560 / 20,308  boxes
-Detection F1                      75.08%                           boxes
-Critical field accuracy           84.29%            7,900 / 9,372  field values
-Critical CER                       5.16%           3,350 / 64,921  characters
+metric                                     value  numerator / denominator  unit
+----------------------------------------  ------  -----------------------  ------------
+CER (line, whitespace collapsed)           2.53%          6,447 / 254,650  characters
+Character accuracy                        97.80%        249,043 / 254,650  characters
+WER (raw)                                  9.25%           3,897 / 42,150  words
+WER (normalized)                           8.62%           3,632 / 42,150  words
+Exact line accuracy                       89.83%          14,005 / 15,591  lines
+Exact page accuracy                       36.12%                151 / 418  pages
+Detection precision                       85.75%          13,560 / 15,814  boxes
+Detection recall                          66.77%          13,560 / 20,308  boxes
+Detection F1                              75.08%                           boxes
+Critical field accuracy                   84.29%            7,900 / 9,372  field values
+Critical CER                               5.16%           3,350 / 64,921  characters
+Critical accuracy after field validation  88.72%            8,315 / 9,372  field values
 
 TEXT DETECTION
 ------------------------------------------------------------------------------
@@ -96,6 +97,33 @@ stamp                hs_code#0  3096.22.64              3096.22 64
 crop_edge            hs_code#0  8911.46.92              8911 46 92
 photo                amount#1   2,924.86                29248
 clean                iban       GB09QLPP21218148541625  GBO9QLPP21218148541625
+
+CRITICAL FIELD VALIDATION (POST-OCR, BY FIELD TYPE)
+------------------------------------------------------------------------------
+globiq_ocr.field_validation run on each critical value with its field type and
+the line's low_confidence flag, as the NLP side would after extracting the
+field. The OCR response is unchanged.
+Look-alike characters are corrected only when a checksum confirms it (IBAN,
+container number); separator repairs only on lines not flagged low_confidence;
+everything else is a suggestion.
+no hints = field type only. convention = the document uses '.' as decimal
+point and 2 decimals for money (inferable from its other amounts). Details:
+docs/FIELD_VALIDATION.md.
+
+                                                         no hints        convention known
+-----------------------------------------  ----------------------  ----------------------
+Correct after validation                   82.90% (7,769 / 9,372)  88.72% (8,315 / 9,372)
+  accepted as read (OCR exact)                              7,384                   7,900
+  same value, different format                                146                     161
+  corrected to the right value                                239                     254
+Wrong corrections                                               9                      10
+Wrong value accepted unchanged                                214                     192
+Wrong value rejected for review                               348                     409
+Correct value rejected (false alarm)                          603                       0
+Missing / not visible                                   229 / 200               246 / 200
+Accepted values that are wrong                2.79% (223 / 7,992)     2.37% (202 / 8,517)
+Values sent to review                        10.63% (951 / 8,943)     4.58% (409 / 8,926)
+Wrong values neither flagged nor rejected        6.69% (64 / 956)      5.95% (61 / 1,026)
 
 CONFIDENCE WARNING EFFECTIVENESS (LOW_CONFIDENCE)
 ------------------------------------------------------------------------------

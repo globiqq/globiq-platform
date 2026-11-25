@@ -32,6 +32,7 @@ Unit and denominator are shown for every rate. Definitions: docs/EVALUATION_METR
 | Detection F1 | 77.34% |  | boxes |
 | Critical field accuracy | 89.46% | 8,294 / 9,271 | field values |
 | Critical CER | 2.97% | 1,914 / 64,475 | characters |
+| Critical accuracy after field validation | 91.24% | 8,459 / 9,271 | field values |
 
 ## Text detection
 
@@ -100,6 +101,29 @@ Under handoff 0.1 the OCR returns lines, not fields: this measures transcription
 | crop_edge | iban | `GB04HXRZ83490165243827` | `GBO4HXRZ83490165243827` |
 | photo | amount#3 | `438,628.60` | `438.628 60` |
 | blur | cbm | `7.08` | `7 08` |
+
+## Critical field validation (post-OCR, by field type)
+
+globiq_ocr.field_validation run on each critical value with its field type and the line's low_confidence flag, as the NLP side would after extracting the field. The OCR response is unchanged.
+
+Look-alike characters are corrected only when a checksum confirms it (IBAN, container number); separator repairs only on lines not flagged low_confidence; everything else is a suggestion.
+
+no hints = field type only. convention = the document uses '.' as decimal point and 2 decimals for money (inferable from its other amounts). Details: docs/FIELD_VALIDATION.md.
+
+|  | no hints | convention known |
+|---|---:|---:|
+| Correct after validation | 84.18% (7,804 / 9,271) | 91.24% (8,459 / 9,271) |
+|   accepted as read (OCR exact) | 7,666 | 8,294 |
+|   same value, different format | 46 | 70 |
+|   corrected to the right value | 92 | 95 |
+| Wrong corrections | 2 | 2 |
+| Wrong value accepted unchanged | 187 | 161 |
+| Wrong value rejected for review | 189 | 257 |
+| Correct value rejected (false alarm) | 724 | 0 |
+| Missing / not visible | 160 / 205 | 187 / 205 |
+| Accepted values that are wrong | 2.36% (189 / 7,993) | 1.89% (163 / 8,622) |
+| Values sent to review | 10.25% (913 / 8,906) | 2.89% (257 / 8,879) |
+| Wrong values neither flagged nor rejected | 7.17% (37 / 516) | 5.81% (34 / 585) |
 
 ## Confidence warning effectiveness (low_confidence)
 

@@ -105,6 +105,8 @@ def build_sections(agg: dict) -> list[Section]:
             ["Detection F1", f1_pct(_g(det, "f1")), "", "boxes"],
             ["Critical field accuracy", pct(_g(cf, "exact_match", "rate")), frac_s(_g(cf, "exact_match")), "field values"],
             ["Critical CER", pct(_g(cf, "cer", "rate")), ec_s(_g(cf, "cer")), "characters"],
+            ["Critical accuracy after field validation", pct(_g(cf, "validation", "convention", "accuracy", "rate")),
+             frac_s(_g(cf, "validation", "convention", "accuracy")), "field values"],
         ], "lrrl")]))
 
     if det:
@@ -158,6 +160,33 @@ def build_sections(agg: dict) -> list[Section]:
         if ex:
             out[-1].tables.append(Table(["condition", "field", "printed", "OCR"],
                                         [[r["condition"], r["name"], r["ref"], str(r["got"])] for r in ex[:12]], "llll"))
+
+    val = _g(fld, "critical", "validation")
+    if val:
+        def vrow(label, key, fmt):
+            return [label] + [fmt(val[sc]) for sc in ("no_hints", "convention")]
+        cnt = lambda k: (lambda v: f"{v[k]:,}")
+        fr = lambda k: (lambda v: f"{pct(v[k]['rate'])} ({frac_s(v[k])})")
+        rows = [vrow("Correct after validation", "accuracy", fr("accuracy")),
+                vrow("  accepted as read (OCR exact)", "", cnt("accepted_correct")),
+                vrow("  same value, different format", "", cnt("format_equivalent")),
+                vrow("  corrected to the right value", "", cnt("fixed")),
+                vrow("Wrong corrections", "", cnt("wrong_correction")),
+                vrow("Wrong value accepted unchanged", "", cnt("silent_error")),
+                vrow("Wrong value rejected for review", "", cnt("caught")),
+                vrow("Correct value rejected (false alarm)", "", cnt("false_rejection")),
+                vrow("Missing / not visible", "", lambda v: f"{v['missing']:,} / {v['not_visible']:,}"),
+                vrow("Accepted values that are wrong", "", fr("silent_wrong")),
+                vrow("Values sent to review", "", fr("review")),
+                vrow("Wrong values neither flagged nor rejected", "", fr("undetected_errors"))]
+        out.append(Section("Critical field validation (post-OCR, by field type)", notes=[
+            "globiq_ocr.field_validation run on each critical value with its field type and the line's "
+            "low_confidence flag, as the NLP side would after extracting the field. The OCR response is unchanged.",
+            "Look-alike characters are corrected only when a checksum confirms it (IBAN, container number); "
+            "separator repairs only on lines not flagged low_confidence; everything else is a suggestion.",
+            "no hints = field type only. convention = the document uses '.' as decimal point and 2 decimals for "
+            "money (inferable from its other amounts). Details: docs/FIELD_VALIDATION.md."],
+            tables=[Table(["", "no hints", "convention known"], rows, "lrr")]))
 
     w = o.get("warning")
     if w:

@@ -31,6 +31,7 @@ border-radius:6px}img{max-width:100%;border:1px solid #d0d7de;border-radius:6px;
 <tr><td class=''>Detection F1</td><td class='r'>77.34%</td><td class='r'></td><td class=''>boxes</td></tr>
 <tr><td class=''>Critical field accuracy</td><td class='r'>89.46%</td><td class='r'>8,294 / 9,271</td><td class=''>field values</td></tr>
 <tr><td class=''>Critical CER</td><td class='r'>2.97%</td><td class='r'>1,914 / 64,475</td><td class=''>characters</td></tr>
+<tr><td class=''>Critical accuracy after field validation</td><td class='r'>91.24%</td><td class='r'>8,459 / 9,271</td><td class=''>field values</td></tr>
 </table>
 <h2>Text detection</h2>
 <p class='note'>One-to-one matching of OCR line boxes to printed strings at IoU &gt;= 0.5.</p>
@@ -89,6 +90,24 @@ border-radius:6px}img{max-width:100%;border:1px solid #d0d7de;border-radius:6px;
 <tr><td class=''>crop_edge</td><td class=''>iban</td><td class=''>GB04HXRZ83490165243827</td><td class=''>GBO4HXRZ83490165243827</td></tr>
 <tr><td class=''>photo</td><td class=''>amount#3</td><td class=''>438,628.60</td><td class=''>438.628 60</td></tr>
 <tr><td class=''>blur</td><td class=''>cbm</td><td class=''>7.08</td><td class=''>7 08</td></tr>
+</table>
+<h2>Critical field validation (post-OCR, by field type)</h2>
+<p class='note'>globiq_ocr.field_validation run on each critical value with its field type and the line&#x27;s low_confidence flag, as the NLP side would after extracting the field. The OCR response is unchanged.</p>
+<p class='note'>Look-alike characters are corrected only when a checksum confirms it (IBAN, container number); separator repairs only on lines not flagged low_confidence; everything else is a suggestion.</p>
+<p class='note'>no hints = field type only. convention = the document uses &#x27;.&#x27; as decimal point and 2 decimals for money (inferable from its other amounts). Details: docs/FIELD_VALIDATION.md.</p>
+<table><tr><th></th><th>no hints</th><th>convention known</th></tr>
+<tr><td class=''>Correct after validation</td><td class='r'>84.18% (7,804 / 9,271)</td><td class='r'>91.24% (8,459 / 9,271)</td></tr>
+<tr><td class=''>  accepted as read (OCR exact)</td><td class='r'>7,666</td><td class='r'>8,294</td></tr>
+<tr><td class=''>  same value, different format</td><td class='r'>46</td><td class='r'>70</td></tr>
+<tr><td class=''>  corrected to the right value</td><td class='r'>92</td><td class='r'>95</td></tr>
+<tr><td class=''>Wrong corrections</td><td class='r'>2</td><td class='r'>2</td></tr>
+<tr><td class=''>Wrong value accepted unchanged</td><td class='r'>187</td><td class='r'>161</td></tr>
+<tr><td class=''>Wrong value rejected for review</td><td class='r'>189</td><td class='r'>257</td></tr>
+<tr><td class=''>Correct value rejected (false alarm)</td><td class='r'>724</td><td class='r'>0</td></tr>
+<tr><td class=''>Missing / not visible</td><td class='r'>160 / 205</td><td class='r'>187 / 205</td></tr>
+<tr><td class=''>Accepted values that are wrong</td><td class='r'>2.36% (189 / 7,993)</td><td class='r'>1.89% (163 / 8,622)</td></tr>
+<tr><td class=''>Values sent to review</td><td class='r'>10.25% (913 / 8,906)</td><td class='r'>2.89% (257 / 8,879)</td></tr>
+<tr><td class=''>Wrong values neither flagged nor rejected</td><td class='r'>7.17% (37 / 516)</td><td class='r'>5.81% (34 / 585)</td></tr>
 </table>
 <h2>Confidence warning effectiveness (low_confidence)</h2>
 <p class='note'>Positive = the output is wrong. TP wrong+flagged, FP right+flagged, FN wrong+unflagged, TN right+unflagged.</p>

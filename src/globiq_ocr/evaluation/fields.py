@@ -130,6 +130,15 @@ def _empty_counts() -> dict:
             "char_edits": 0, "char_ref": 0, "warn": {"tp": 0, "fp": 0, "fn": 0, "tn": 0}}
 
 
+def _validation_hook(c: dict, f: dict, got: str | None, flagged: bool | None, visible: bool, wrong: bool) -> None:
+    """Field-type validation outcome (critical fields only); see validation_eval.py."""
+    from . import validation_eval as ve
+    if f["category"] not in CRITICAL or base_name(f["name"]) not in ve.VALIDATOR_TYPE:
+        return
+    c.setdefault("validation", ve.empty())
+    ve.record(c["validation"], ve.outcome(f["name"], f["value"], got, flagged, visible), wrong, flagged)
+
+
 def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owner: dict[int, int],
                  block_refs: dict[int, tuple[str, dict[int, int]]]) -> dict:
     counts: dict[str, dict] = {}
@@ -143,6 +152,7 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
         it = items[f["item_index"]]
         if it.get("occluded") or it.get("cut"):
             c["not_visible"] += 1
+            _validation_hook(c, f, None, None, False, False)
             continue
         j = owner.get(f["item_index"])
         if j is None:
@@ -151,6 +161,7 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
             c["char_ref"] += len(_ws(f["value"]))
             errors.append({"name": f["name"], "category": f["category"], "ref": f["value"], "got": None,
                            "flagged": None, "outcome": "missing"})
+            _validation_hook(c, f, None, None, True, False)
             continue
         ref, offsets = block_refs[j]
         hyp = _ws(blocks[j]["text"])
@@ -167,6 +178,7 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
         c["char_edits"] += 0 if outcome == "correct" else edit_distance(value, got)
         c["char_ref"] += len(value)
         wrong = outcome == "incorrect"
+        _validation_hook(c, f, got, flagged, True, wrong)
         c["warn"][("tp" if flagged else "fn") if wrong else ("fp" if flagged else "tn")] += 1
         if wrong:
             ws_only = got.replace(" ", "") == value.replace(" ", "")
@@ -191,6 +203,14 @@ def _f1(p, r):
 
 
 def _finish(c: dict) -> dict:
+    out = _finish_core(c)
+    if "validation" in c:
+        from . import validation_eval as ve
+        out["validation"] = ve.finish(c["validation"], c["n"])
+    return out
+
+
+def _finish_core(c: dict) -> dict:
     visible = c["n"] - c["not_visible"]
     p, r = _frac(c["correct"], c["correct"] + c["incorrect"]), _frac(c["correct"], c["n"])
     w = c["warn"]
@@ -205,6 +225,10 @@ def _finish(c: dict) -> dict:
 
 
 def _add(a: dict, b: dict) -> None:
+    if "validation" in b:
+        from . import validation_eval as ve
+        a.setdefault("validation", ve.empty())
+        ve.add(a["validation"], b["validation"])
     for k in ("n", "correct", "incorrect", "whitespace_only", "missing", "not_visible", "char_edits", "char_ref"):
         a[k] += b.get(k, 0)
     for k in a["warn"]:
