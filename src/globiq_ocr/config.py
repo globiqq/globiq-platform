@@ -12,3 +12,5 @@ class Limits:
 class Thresholds:
     # Tesseract word confidence (0-100) below which a line is flagged low_confidence.
     accept_word_conf: float = 80.0
+    # Also flag lines whose text has a shape OCR errors produce (text_signals.py). Never changes text.
+    text_shape_checks: bool = True

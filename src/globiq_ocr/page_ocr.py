@@ -19,13 +19,18 @@ from .engines import OcrEngine, OcrTimeout
 from .layout import build_lines, row_order
 from .preprocess import prepare
 from .quality import assess_page, flatten
+from .text_signals import line_signals, page_convention
 from .types import Box, Line, Word
 
 # Rule text sent in engine.low_confidence_rule. Keep in step with _low_confidence().
 LOW_CONFIDENCE_RULE = (
     "Set on a line when the lowest Tesseract LSTM word confidence in the line is below {accept:g} (0-100 scale), "
-    "or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place. "
-    "Threshold chosen on synthetic development documents; not a universal threshold."
+    "or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place, "
+    "or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two "
+    "digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on "
+    "a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups "
+    "thousands. The text itself is never changed. "
+    "Threshold and checks chosen on synthetic development documents; not universal."
 )
 CONFIDENCE_SEMANTICS = (
     "Tesseract {version} LSTM word confidence, 0-100 (higher = more certain; not a calibrated probability). "
@@ -187,6 +192,12 @@ def read_page(rgb: np.ndarray, dpi: float, engine: OcrEngine, limits: Limits, th
         if any(box.intersection(o) > 0 for o in occlusions):
             bflags.append("occluded")
         blocks.append(Block(text, _clip(box, W, H), conf, bflags))
+
+    if th.text_shape_checks:  # flags are only added; text, boxes and confidences stay as read
+        convention = page_convention([b.text for b in blocks])
+        for b in blocks:
+            if "low_confidence" not in b.flags and line_signals(b.text, convention):
+                b.flags.insert(0, "low_confidence")
 
     prep_words = [w for pid in ("A", "B") for l in lines[pid] for w in l.words]
     prep_occl = [prep.transform.to_prepared(o) for o in occlusions]

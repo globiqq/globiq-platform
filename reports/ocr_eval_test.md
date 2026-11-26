@@ -98,16 +98,16 @@ Positive class = the output is wrong. TP = wrong and flagged, FP = right and fla
 
 | Unit | TP | FP | FN | TN | Precision | Recall | F1 | False-negative rate |
 |---|---|---|---|---|---|---|---|---|
-| Blocks over printed text | 1,105 | 573 | 481 | 13,432 | 65.8% (1,105 / 1,678) | 69.7% (1,105 / 1,586) | 0.6771 | 30.3% (481 / 1,586) |
-| … plus blocks with no printed text under them (counted as wrong) | 1,142 | 573 | 494 | 13,432 | 66.6% (1,142 / 1,715) | 69.8% (1,142 / 1,636) | 0.6816 | 30.2% (494 / 1,636) |
-| Critical field values (see section 5) | 635 | 600 | 391 | 7,300 | 51.4% (635 / 1,235) | 61.9% (635 / 1,026) | 0.5617 | 38.1% (391 / 1,026) |
+| Blocks over printed text | 1,137 | 573 | 449 | 13,432 | 66.5% (1,137 / 1,710) | 71.7% (1,137 / 1,586) | 0.6899 | 28.3% (449 / 1,586) |
+| … plus blocks with no printed text under them (counted as wrong) | 1,174 | 573 | 462 | 13,432 | 67.2% (1,174 / 1,747) | 71.8% (1,174 / 1,636) | 0.6941 | 28.2% (462 / 1,636) |
+| Critical field values (see section 5) | 675 | 606 | 351 | 7,294 | 52.7% (675 / 1,281) | 65.8% (675 / 1,026) | 0.5852 | 34.2% (351 / 1,026) |
 
 Per condition. Two different units, kept apart: the **page flag** is the page-level flag the damage should raise (unit: pages); the **block warning recall** is the share of wrong blocks that carry `low_confidence` (unit: wrong blocks).
 
 | Condition | Expected page flag | Page flag set (pages) | Block warning recall (wrong blocks) | Block warning precision (flagged blocks) |
 |---|---|---|---|---|
 | clean | — | — | 41.8% (23 / 55) | 69.7% (23 / 33) |
-| blur | blurry | 100.0% (38 / 38) | 87.3% (660 / 756) | 80.2% (660 / 823) |
+| blur | blurry | 100.0% (38 / 38) | 88.2% (667 / 756) | 80.4% (667 / 830) |
 | low_res | — | — | 53.7% (29 / 54) | 56.9% (29 / 51) |
 | skew | skewed | 100.0% (38 / 38) | 40.0% (22 / 55) | 52.4% (22 / 42) |
 | rot90 | rotated | 100.0% (38 / 38) | 41.8% (23 / 55) | 69.7% (23 / 33) |
@@ -116,7 +116,7 @@ Per condition. Two different units, kept apart: the **page flag** is the page-le
 | shadow_low_contrast | low_contrast | 100.0% (38 / 38) | 76.5% (39 / 51) | 25.8% (39 / 151) |
 | stamp | occluded | 100.0% (38 / 38) | 42.1% (24 / 57) | 60.0% (24 / 40) |
 | crop_edge | cropped_edge | 39.5% (15 / 38) | 27.9% (19 / 68) | 70.4% (19 / 27) |
-| photo | skewed | 100.0% (38 / 38) | 67.3% (228 / 339) | 55.5% (228 / 411) |
+| photo | skewed | 100.0% (38 / 38) | 74.6% (253 / 339) | 58.0% (253 / 436) |
 
 ## 5. Field-level transcription (critical values)
 
@@ -137,30 +137,30 @@ Unit: printed field values from the generator truth (regular documents). Under h
 
 | Critical field | Category | Values | Exact match | Incorrect | Missing | Not visible | Wrong and not flagged (FN) |
 |---|---|---|---|---|---|---|---|
-| amount | amount | 902 | 76.8% (693 / 902) | 112 | 38 | 59 | 41 |
+| amount | amount | 902 | 76.8% (693 / 902) | 112 | 38 | 59 | 36 |
 | bl_number | identifier | 99 | 89.9% (89 / 99) | 5 | 5 | 0 | 0 |
-| cbm | quantity | 1,056 | 86.2% (910 / 1,056) | 82 | 19 | 45 | 39 |
+| cbm | quantity | 1,056 | 86.2% (910 / 1,056) | 82 | 19 | 45 | 37 |
 | container_number | identifier | 99 | 87.9% (87 / 99) | 6 | 6 | 0 | 2 |
 | currency | currency | 198 | 93.4% (185 / 198) | 3 | 10 | 0 | 1 |
-| gross_weight | quantity | 1,122 | 87.1% (977 / 1,122) | 103 | 15 | 27 | 35 |
-| hs_code | identifier | 473 | 65.3% (309 / 473) | 153 | 7 | 4 | 91 |
+| gross_weight | quantity | 1,122 | 87.1% (977 / 1,122) | 103 | 15 | 27 | 23 |
+| hs_code | identifier | 473 | 65.3% (309 / 473) | 153 | 7 | 4 | 89 |
 | iban | identifier | 66 | 68.2% (45 / 66) | 21 | 0 | 0 | 11 |
 | invoice_number | identifier | 220 | 85.0% (187 / 220) | 32 | 0 | 1 | 5 |
 | item_code | identifier | 473 | 79.3% (375 / 473) | 85 | 7 | 6 | 12 |
-| net_weight | quantity | 605 | 83.3% (504 / 605) | 88 | 8 | 5 | 38 |
-| package_count | quantity | 1,067 | 92.2% (984 / 1,067) | 46 | 20 | 17 | 5 |
+| net_weight | quantity | 605 | 83.3% (504 / 605) | 88 | 8 | 5 | 30 |
+| package_count | quantity | 1,067 | 92.2% (984 / 1,067) | 46 | 20 | 17 | 4 |
 | po_number | identifier | 264 | 82.6% (218 / 264) | 46 | 0 | 0 | 12 |
-| quantity | quantity | 1,353 | 88.2% (1,194 / 1,353) | 84 | 71 | 4 | 28 |
+| quantity | quantity | 1,353 | 88.2% (1,194 / 1,353) | 84 | 71 | 4 | 23 |
 | seal_number | identifier | 99 | 89.9% (89 / 99) | 4 | 6 | 0 | 0 |
 | shipped_on_board_date | date | 99 | 99.0% (98 / 99) | 1 | 0 | 0 | 0 |
 | supplier_tax_id | identifier | 66 | 95.5% (63 / 66) | 3 | 0 | 0 | 0 |
 | swift | identifier | 11 | 90.9% (10 / 11) | 1 | 0 | 0 | 0 |
-| total_value | amount | 198 | 73.7% (146 / 198) | 48 | 0 | 4 | 24 |
-| unit_price | amount | 902 | 81.7% (737 / 902) | 103 | 34 | 28 | 47 |
+| total_value | amount | 198 | 73.7% (146 / 198) | 48 | 0 | 4 | 21 |
+| unit_price | amount | 902 | 81.7% (737 / 902) | 103 | 34 | 28 | 45 |
 
-**Critical values transcribed wrongly without a `low_confidence` warning: 391 of 1,026 wrong values** (248 of them differ by more than spaces). Missing critical values: 246.
+**Critical values transcribed wrongly without a `low_confidence` warning: 351 of 1,026 wrong values** (208 of them differ by more than spaces). Missing critical values: 246.
 
-Unflagged by condition: clean 33, blur 60, low_res 22, skew 33, rot90 33, rot180 33, noise_jpeg 21, shadow_low_contrast 10, stamp 25, crop_edge 34, photo 87
+Unflagged by condition: clean 33, blur 52, low_res 22, skew 33, rot90 33, rot180 33, noise_jpeg 21, shadow_low_contrast 10, stamp 25, crop_edge 34, photo 55
 
 | Condition | Field | Printed | OCR | Space-only |
 |---|---|---|---|---|
@@ -224,10 +224,10 @@ Page flags (unit: pages of each condition; count / pages):
 
 - Unit: document: mean seconds per page of one document (its process_request time / its page count). **Per-page latency was not measured**; a slow page inside a multi-page document is averaged with its other pages.
 - Timed section: process_request: request validation, PNG decoding, preprocessing, OCR, quality checks, response validation. Not timed: PDF rendering and damage (build step), writing JSON.
-- Documents: 396 (418 pages). Median 2.524 s · p95 (nearest rank) 3.511 s · max 4.172 s · page-weighted mean 2.595 s.
+- Documents: 396 (418 pages). Median 3.045 s · p95 (nearest rank) 4.178 s · max 5.87 s · page-weighted mean 3.126 s.
 - Parallelism: 2 worker processes, OMP_THREAD_LIMIT=1. Render resolution 150 DPI (low_res pages: 100 DPI).
-- Source of the timings: saved run (rescore: timings copied from the run that produced the responses). Hardware: not recorded for the run that produced these responses (sandbox: 2-core Intel Xeon 2.1 GHz).
-- Peak memory per worker: 237.2 MB.
+- Source of the timings: this run. Hardware: Linux-6.18.44-fc-v880-x86_64-with-glibc2.39, 2 logical CPUs, processor 'x86_64', Python 3.13.18.
+- Peak memory per worker: 242.7 MB.
 
 ## 8. Dataset limitations and dev/test independence
 

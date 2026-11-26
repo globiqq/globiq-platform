@@ -1,6 +1,6 @@
 # Globiq OCR component
 
-**Version 0.6** · OCR only · handoff interface 0.1 · offline, CPU only · Windows and Linux
+**Version 0.7** · OCR only · handoff interface 0.1 · offline, CPU only · Windows and Linux
 
 Reads the text on page images for the Globiq Document Agent and returns it in Ragab's handoff format
 (`ocr_response/0.1`). For each requested page it returns:
@@ -25,8 +25,9 @@ those belong to Ragab's side (NLP / integration).
 | [`docs/Asmaa_OCR_CV_Spec.md`](docs/Asmaa_OCR_CV_Spec.md) | Design, decisions, interface details, measured results, limitations |
 | [`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md) | Exact definition, unit and denominator of every metric |
 | [`docs/FIELD_VALIDATION.md`](docs/FIELD_VALIDATION.md) | Field-type validation of critical values for the NLP side: API, rules, measured effect |
+| [`docs/LOW_CONFIDENCE.md`](docs/LOW_CONFIDENCE.md) | The `low_confidence` rule: checks, evidence, results, risks on real documents |
 | [`docs/implementation_rulings.md`](docs/implementation_rulings.md) | Decisions taken where the specification was silent |
-| [`docs/CHANGES_v0.6.md`](docs/CHANGES_v0.6.md), [`v0.5`](docs/CHANGES_v0.5.md), [`v0.4`](docs/CHANGES_v0.4.md), [`v0.3`](docs/CHANGES_v0.3.md) | What changed in each version |
+| [`docs/CHANGES_v0.7.md`](docs/CHANGES_v0.7.md), [`v0.6`](docs/CHANGES_v0.6.md), [`v0.5`](docs/CHANGES_v0.5.md), [`v0.4`](docs/CHANGES_v0.4.md), [`v0.3`](docs/CHANGES_v0.3.md) | What changed in each version |
 | [`handoff_spec/`](handoff_spec/) | Ragab's interface package (unchanged): specification, schemas, validator, samples |
 | [`reports/synthetic-test/ocr_evaluation_report.md`](reports/synthetic-test/ocr_evaluation_report.md) | Latest held-out evaluation report (synthetic data); detailed version in `reports/ocr_eval_test.md` |
 
@@ -71,7 +72,7 @@ export PYTHONPATH=src
 python -m pytest -q
 ```
 
-Expected: **194 passed** on Linux; **193 passed, 1 skipped** on Windows (the POSIX file-permission test). The fonts used
+Expected: **231 passed** on Linux; **230 passed, 1 skipped** on Windows (the POSIX file-permission test). The fonts used
 to generate test documents are bundled in `fonts/` and checked against `fonts/SHA256SUMS`, so results match across
 machines.
 
@@ -175,10 +176,11 @@ results (`reports/synthetic-test/ocr_evaluation_report.md`):
 | Exact lines / exact pages | 89.83% (14,005 / 15,591) / 36.12% (151 / 418) |
 | Detection precision / recall / F1 (IoU ≥ 0.5) | 85.75% / 66.77% / 75.08% |
 | Critical values copied exactly / critical CER | 84.29% (7,900 / 9,372) / 5.16% |
-| Wrong critical values without a `low_confidence` warning | 391 of 1,026 |
-| Critical values correct after field validation (convention known) / wrong values neither flagged nor rejected | 88.72% (8,315 / 9,372) / 61 of 1,026 |
+| Wrong lines flagged `low_confidence` (recall / precision) | 71.69% (1,137 / 1,586) / 66.49% |
+| Wrong critical values without a `low_confidence` warning | 351 of 1,026 |
+| Critical values correct after field validation (convention known) / wrong values neither flagged nor rejected | 88.45% (8,290 / 9,372) / 49 of 1,026 |
 | Pages failed | 3 of 439 (all three are the seeded corrupt files) |
-| Seconds per page (per-document mean): average / median / max | 2.60 / 2.52 / 4.17 |
+| Seconds per page (per-document mean): average / median / max | 3.13 / 3.05 / 5.87 (loaded 2-core container) |
 
 Metric definitions: [`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md).
 
@@ -194,6 +196,7 @@ globiq-ocr/
     layout.py           words -> lines, row reading order
     engines/            engine interface + Tesseract adapter
     field_validation/   field-type checks of extracted values for the NLP side (IBAN, container, amounts, dates...)
+    text_signals.py     text-shape checks that add low_confidence (never change text)
     safety.py           private temp folder, log redaction
     platform_paths.py   bundled fonts and Tesseract data folder (Windows / Linux)
     vendor/             Ragab's validator, unchanged

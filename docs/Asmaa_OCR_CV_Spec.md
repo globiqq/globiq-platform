@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Version | 0.6 (OCR only, handoff interface 0.1; field validation module for the NLP side; OCR unchanged since 0.3) |
+| Version | 0.7 (OCR only, handoff interface 0.1; `low_confidence` adds text-shape checks; text output unchanged since 0.3) |
 | Date | 2026-11-26 |
 | Owner | Asmaa (OCR/CV) |
 | Interface partner | Ragab (NLP / integration) |
-| Supersedes | v0.5 (tag `v0.5-eval-report`); v0.2 field extraction kept under tag `v0.2-fields` |
+| Supersedes | v0.6 (tag `v0.6-field-validation`); v0.2 field extraction kept under tag `v0.2-fields` |
 | Status | Ready for Ragab's review |
 
 ## 1. Purpose and scope
@@ -75,7 +75,7 @@ requested page appears exactly once.
 |---|---|
 | `name` / `version` | `tesseract` / `5.3.4` |
 | `confidence_semantics` | "Tesseract 5.3.4 LSTM word confidence, 0-100 (higher = more certain; not a calibrated probability). A line's value is the lowest word confidence among its words." `null` if no block has a confidence. |
-| `low_confidence_rule` | "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place. Threshold chosen on synthetic development documents; not a universal threshold." `null` if no block is flagged. |
+| `low_confidence_rule` | "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place, or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups thousands. The text itself is never changed. Threshold and checks chosen on synthetic development documents; not universal." `null` if no block is flagged. Details: `docs/LOW_CONFIDENCE.md`. |
 
 **Page status:** `text_found` when at least one line was read; `no_text_found` when the engine read nothing (decided by
 running OCR, never from pixel counts alone, because faint sparse text looks blank to a pixel count); `failed` with one of:
@@ -218,16 +218,16 @@ a promise of accuracy on real documents.
 | Lines read exactly right | 92.7% | 89.8% (14,005 / 15,591) |
 | Box detection precision / recall / F1 (IoU ≥ 0.5, one-to-one) | 87.1% / 69.6% / 0.773 | 85.8% / 66.8% / 0.751 |
 | Strings inside a merged line / missed entirely | 5,473 / 408 | 6,256 / 475 |
-| `low_confidence` on lines: recall / precision / F1 | 69.0% / 58.7% / 0.634 | 69.7% / 65.8% / 0.677 |
-| Wrong lines without the flag (false-negative rate) | 31.0% (351 / 1,131) | 30.3% (481 / 1,586) |
+| `low_confidence` on lines: recall / precision / F1 (v0.7) | 72.9% / 60.1% / 0.659 (v0.6: 69.0% / 58.7% / 0.634) | 71.7% / 66.5% / 0.690 (v0.6: 69.7% / 65.8% / 0.677) |
+| Wrong lines without the flag (false-negative rate) | 27.1% (306 / 1,131) | 28.3% (449 / 1,586) |
 | Critical values copied exactly (identifier, amount, quantity, date, currency) | 89.5% (8,294 / 9,271) | 84.3% (7,900 / 9,372) |
-| Critical values wrong **and not flagged** | 142 of 585 wrong | 391 of 1,026 wrong (248 differ by more than spaces) |
+| Critical values wrong **and not flagged** (v0.7) | 96 of 585 wrong (v0.6: 142) | 351 of 1,026 wrong (v0.6: 391; 208 differ by more than spaces) |
 | Page status correct (incl. blank, faint, corrupt) | 450 / 450 | 439 / 439 |
 | Character accuracy (aligned correct / reference characters) | 97.72% (256,227 / 262,217) | 97.80% (249,043 / 254,650) |
 | Exact pages (whole page text identical) | 47.2% (202 / 428) | 36.1% (151 / 418) |
 | Critical-value CER | 2.97% (1,914 / 64,475) | 5.16% (3,350 / 64,921) |
-| Seconds per page, per document: median / p95 | 2.54 / 3.48 | 2.52 / 3.51 |
-| Peak memory per worker | 237 MB | 237 MB |
+| Seconds per page, per document: median / p95 | 3.02 / 4.23 (v0.7 run, loaded 2-core container; v0.6: 2.54 / 3.48) | 3.05 / 4.18 (v0.6: 2.52 / 3.51) |
+| Peak memory per worker | 237 MB | 243 MB |
 
 The previous report's "line boxes on the true position (IoU ≥ 0.5): 99.6% / 100.0%" counted only lines holding exactly
 one printed string; it left out merged lines and missed strings and is not a detection accuracy (see
@@ -340,8 +340,10 @@ None is approved for this project, so none is used.
 - **`occluded` on printed coloured areas:** when the text printed on a coloured area itself reads badly (the noisy blue
   header of d_8664ff6dfc90, the green sidebar and blue table band on the blurred photos), the area is reported as
   `occluded` although nothing covers it. The lines there are poorly read either way and carry `low_confidence`.
-- **`low_confidence` is a warning, not a guarantee:** about 3 in 10 wrong lines are not flagged, and 34–41% of flagged
-  lines are actually right (section 8.1). Confidence is not a calibrated probability.
+- **`low_confidence` is a warning, not a guarantee:** after v0.7, 27–28% of wrong lines are still not flagged (mostly
+  dropped words, case changes and wrong digits in well-formed numbers) and 33–39% of flagged lines are actually right
+  (section 8.1). Confidence is not a calibrated probability. The v0.7 text-shape checks may flag correct three-decimal
+  numbers on comma-grouping pages (`1.250 t`) on real documents (`docs/LOW_CONFIDENCE.md` section 4).
 - **Field validation is available but outside the OCR response:** `globiq_ocr.field_validation` (v0.6) checks extracted
   values by field type; the NLP side must call it. See `docs/FIELD_VALIDATION.md`.
 - **Wrong critical values can arrive without a warning:** on the held-out test set, 391 of 1,026 wrongly read
@@ -417,6 +419,7 @@ PYTHONPATH=src python3 -m pytest tests -q
 
 ## 13. Change history
 
+- v0.6 → v0.7: `docs/CHANGES_v0.7.md` (text-shape checks in `low_confidence`; text unchanged).
 - v0.5 → v0.6: `docs/CHANGES_v0.6.md` (field validation for critical values; OCR unchanged).
 - v0.4 → v0.5: `docs/CHANGES_v0.5.md` (evaluation report; OCR unchanged).
 - v0.3 → v0.4: `docs/CHANGES_v0.4.md` (evaluation metrics corrected, Windows support).

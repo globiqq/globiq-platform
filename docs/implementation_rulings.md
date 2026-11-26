@@ -1,4 +1,4 @@
-# Implementation rulings (v0.3, v0.4)
+# Implementation rulings (v0.3, v0.4, v0.7)
 
 Choices made where the handoff spec or the brief left one open, each with what it costs if wrong. v0.2 rulings are kept
 under the git tag `v0.2-fields`.
@@ -66,3 +66,21 @@ Choices made in the metric revision where the audit request left one open. None 
   pessimistic.
 - **Leakage is reported, not fixed.** The audit request said not to change the dataset. Fixing it needs a new
   evaluation version (HANDOFF.md, open work #3).
+
+## v0.7 — `low_confidence` rulings
+
+- **Text-shape checks only add the flag.** The text is the handoff's "text as read"; a check that suspects an error
+  can only ask for review. Cost if wrong: none to the text; a false alarm costs a review.
+- **Kept only checks that fired on unflagged wrong lines on the validation split, with zero false alarms there.**
+  Checks that only re-flagged already flagged lines were dropped (no benefit, more code).
+- **The page's number convention needs two agreeing unambiguous numbers and a 4:1 majority.** Below that the two
+  convention checks stay off, so pages with few numbers or mixed styles get no new flags. Cost if wrong: missed
+  catches on number-poor pages.
+- **`long_ungrouped` only on lines with two or more numbers and no letters (table rows).** On Ragab's samples a
+  standalone order number (`17219`) fired; ZIP codes sit in lines with letters. Cost if wrong: a damaged amount alone
+  on its line, or next to a label, is not flagged by this check.
+- **`digit_in_word` (`1QF`) dropped.** It fired on every UK postcode in Ragab's samples (`EC1A 1BB`), and its
+  validation catches were one recurring product name; on the test split it caught nothing. Cost if wrong: OCR errors
+  of the `IQF` -> `1QF` kind are flagged only by confidence or pass disagreement.
+- **No precision rule.** Every rule that removed false alarms on validation also hid real errors (best: −47 / −21).
+  Revisit with real documents.
