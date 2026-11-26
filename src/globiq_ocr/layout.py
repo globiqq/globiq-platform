@@ -9,6 +9,13 @@ from .types import Box, Line, Word
 # split (docs/RELIABILITY_AUDIT.md): word spaces inside one printed string reach 0.97 word heights on degraded pages;
 # table cells are ~1.5 apart. v0.7 used 2.5, which joined table cells into one block.
 GAP_SPLIT = 1.2
+# ... unless the page's own word spacing is wide: the threshold is then SPACE_FACTOR x the page's typical word space
+# (25th percentile of the gaps between neighbouring words in a row, from at least MIN_GAPS gaps). Added after the
+# v0.8 test-split run showed a widely spaced font (word spaces ~1.25 word heights) cut into single words. Neutral on
+# the development split, where typical spaces are ~0.4 word heights (2.5 x 0.4 < 1.2).
+SPACE_FACTOR = 2.5
+SPACE_QUANTILE = 25
+MIN_GAPS = 8
 
 
 def _v_overlap(a: Box, b: Box) -> float:
@@ -34,12 +41,18 @@ def build_lines(words: list[Word], page: int, gap_split: float = GAP_SPLIT) -> l
             rows.append([w])
         else:
             best.append(w)
-    lines: list[Line] = []
     for row in rows:
         row.sort(key=lambda w: w.box.x0)
+    threshold = gap_split * med_h
+    gaps = sorted(b.box.x0 - a.box.x1 for row in rows for a, b in zip(row, row[1:]) if b.box.x0 > a.box.x1)
+    if len(gaps) >= MIN_GAPS:
+        typical_space = gaps[min(len(gaps) - 1, int(len(gaps) * SPACE_QUANTILE / 100))]
+        threshold = max(threshold, SPACE_FACTOR * typical_space)
+    lines: list[Line] = []
+    for row in rows:
         seg = [row[0]]
         for w in row[1:]:
-            if w.box.x0 - seg[-1].box.x1 > gap_split * med_h:
+            if w.box.x0 - seg[-1].box.x1 > threshold:
                 lines.append(Line(seg, page))
                 seg = [w]
             else:

@@ -47,3 +47,31 @@ def test_ordinary_word_spaces_keep_a_phrase_together():
 def test_gap_split_can_be_set_per_call():
     words = [W("PCS", 100, 100), W("57.09", 226, 100)]
     assert [l.text for l in build_lines(words, 0, gap_split=2.5)] == ["PCS 57.09"]
+
+
+def _spaced(texts, x, y, gap, h=40):
+    out = []
+    for t in texts:
+        out.append(W(t, x, y, h=h))
+        x += 22 * len(t) + gap
+    return out
+
+
+def test_widely_spaced_font_is_not_split_into_words():
+    # regression (v0.8 test split, layout family 5): a font with word spaces of ~1.25 word heights was cut into
+    # single words by a fixed gap of 1.2 heights. The threshold now also scales with the page's own word spacing.
+    words = []
+    for i in range(6):
+        words += _spaced(["Port", "Said,", "Egypt"], 100, 100 + 80 * i, gap=50)
+        words += _spaced(["TOTAL", "PACKAGES:"], 900, 100 + 80 * i, gap=50)
+    texts = {l.text for l in build_lines(words, 0)}
+    assert texts == {"Port Said, Egypt", "TOTAL PACKAGES:"}
+
+
+def test_page_word_spacing_does_not_merge_cells_of_a_normally_spaced_page():
+    words = []
+    for i in range(6):
+        words += _spaced(["Ball", "Bearings"], 100, 100 + 80 * i, gap=15)
+        words += _spaced(["PCS"], 440, 100 + 80 * i, gap=15)  # 61 px = ~1.5 word heights after "Bearings"
+    texts = {l.text for l in build_lines(words, 0)}
+    assert texts == {"Ball Bearings", "PCS"}

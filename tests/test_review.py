@@ -136,3 +136,11 @@ def test_review_as_dict_is_json_ready():
     d = review("currency", "USD", **_ok()).as_dict()
     assert d["decision"] == "accepted" and d["raw_value"] == "USD" and d["source_box"] == [10.0, 20.0, 90.0, 40.0]
     assert isinstance(d["reasons"], list) and isinstance(d["candidates"], list)
+
+
+def test_ambiguous_number_needs_review_not_rejection():
+    # '1,234' is a valid amount under one convention and a different one under the other: it is not an invalid read
+    r = review("amount", "1,234", **_ok())
+    assert r.decision == NEEDS_REVIEW
+    assert "ambiguous" in r.reasons
+    assert review("amount", "1,234", decimal_separator=".", **_ok()).decision == ACCEPTED

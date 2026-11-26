@@ -6,7 +6,8 @@ line and page quality flags). It never changes the value: `raw_value` is exactly
     accepted      the value is well formed as printed AND nothing in the OCR evidence speaks against it
     needs_review  the value may be right, but some evidence is weak (low confidence, flagged line or page, a correction
                   or repair would be needed, unknown field type); a person must check it against the image
-    rejected      the value as read is not a valid value of its type (empty, bad format, failed checksum, ...)
+    rejected      the value as read is not a valid value of its type (empty, bad format, failed checksum, ...);
+                  a reading that is valid in more than one way (ambiguous, e.g. '1,234') is needs_review instead
 
 A format check is never enough on its own: a valid IBAN or container check digit only says the reading is
 consistent, not that it is the printed value. Every reason that applies is reported, not only the first.
@@ -67,7 +68,9 @@ def review(field_type: str, raw_value: str | None, *, confidence: float | None =
     reasons: list[str] = []
     rejected = False
     candidates = tuple(res.candidates)
-    if res.status == INVALID:
+    if res.status == INVALID and res.reason == "ambiguous":
+        reasons.append("ambiguous")  # valid under more than one reading (e.g. '1,234'): a person or a hint decides
+    elif res.status == INVALID:
         rejected = True
         reasons.append(res.reason or "invalid")
     elif res.status == UNCHECKED:
