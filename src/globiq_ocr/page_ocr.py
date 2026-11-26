@@ -22,10 +22,11 @@ from .quality import assess_page, flatten
 from .text_signals import line_signals, page_convention
 from .types import Box, Line, Word
 
-# Rule text sent in engine.low_confidence_rule. Keep in step with _low_confidence().
+# Rule text sent in engine.low_confidence_rule. Keep in step with assemble_blocks().
 LOW_CONFIDENCE_RULE = (
     "Set on a line when the lowest Tesseract LSTM word confidence in the line is below {accept:g} (0-100 scale), "
-    "or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place, "
+    "or when a second Tesseract pass reads different text at the same place (over a cleaned copy of the page; on "
+    "pages flagged blurry, the line is read from a sharpened copy and checked against a differently sharpened copy), "
     "or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two "
     "digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on "
     "a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups "
@@ -139,25 +140,93 @@ def unread_ink(gray: np.ndarray, words: list[Word], occlusions: list[Box]) -> bo
     return count >= 2
 
 
+# Unsharp-mask settings for pages assessed as blurry: (sigma in original-image pixels, amount). The sigma is scaled by
+# the preprocessing upscale. Chosen on the synthetic development split; every setting tried (sigma 1.5-3, amount
+# 1-3) improved blurred pages a lot, see docs/RELIABILITY_AUDIT.md. Real-world blur is not Gaussian: unverified.
+SHARPEN_PRIMARY = (1.5, 3.0)
+SHARPEN_CHECK = (2.0, 2.0)
+
+
+def unsharp(gray: np.ndarray, sigma: float, amount: float) -> np.ndarray:
+    """gray + amount * (gray - Gaussian(gray, sigma)), clipped to 0..255."""
+    g = gray.astype(np.float32)
+    return np.clip(g + amount * (g - cv2.GaussianBlur(g, (0, 0), sigma)), 0, 255).astype(np.uint8)
+
+
+def _confident(line: Line, accept: float) -> bool:
+    return any(w.conf is not None and w.conf >= accept for w in line.words)
+
+
+def assemble_blocks(lines: dict[str, list[Line]], primary: str, secondary: str, transform, occlusions: list[Box],
+                    W: int, H: int, th: Thresholds) -> list[Block]:
+    """Blocks in reading order from the primary pass's lines, plus (fill_from_other_passes) lines another pass read
+    where the primary pass read nothing. Text, boxes and confidences are taken as read; only flags are derived."""
+    def strength(pid: str) -> float:
+        return sum(len(w.text) for l in lines[pid] for w in l.words if w.conf is not None and w.conf >= th.accept_word_conf)
+
+    use = list(lines[primary])
+    added: set[int] = set()
+    if th.fill_from_other_passes:
+        for pid in sorted((p for p in lines if p != primary), key=strength, reverse=True):
+            for l in lines[pid]:
+                if _confident(l, th.accept_word_conf) and not any(l.box.intersection(u.box) > 0 for u in use):
+                    use.append(l)
+                    added.add(id(l))
+
+    to_orig = transform.to_original
+    blocks: list[Block] = []
+    for line in row_order(use):
+        words = [w for w in line.words if w.text]
+        if not words:
+            continue
+        text = _text(words)
+        confs = [w.conf for w in words if w.conf is not None]
+        conf = round(min(confs), 2) if confs else None
+        bflags: list[str] = []
+        # an added line exists only where the primary pass read nothing, so there is no second reading to compare
+        other = None if id(line) in added else _other_pass_text(line, lines[secondary])
+        disagree = other is not None and re.sub(r"\s", "", other) != re.sub(r"\s", "", text)
+        if (conf is not None and conf < th.accept_word_conf) or disagree:
+            bflags.append("low_confidence")
+        box = to_orig(line.box)
+        if any(box.intersection(o) > 0 for o in occlusions):
+            bflags.append("occluded")
+        blocks.append(Block(text, _clip(box, W, H), conf, bflags))
+
+    if th.text_shape_checks:  # flags are only added; text, boxes and confidences stay as read
+        convention = page_convention([b.text for b in blocks])
+        for b in blocks:
+            if "low_confidence" not in b.flags and line_signals(b.text, convention):
+                b.flags.insert(0, "low_confidence")
+    return blocks
+
+
 def read_page(rgb: np.ndarray, dpi: float, engine: OcrEngine, limits: Limits, th: Thresholds) -> PageOCR:
     H, W = rgb.shape[:2]
     quality = assess_page(rgb, int(round(dpi)))
     # never decide "no text" from pixels alone: faint, sparse text looks blank to a pixel count
     prep = prepare(rgb, quality, int(round(dpi)))
     deadline = time.monotonic() + limits.page_timeout_s
+    passes = [("A", prep.gray_oriented), ("B", prep.cleaned)]
+    sharpened = th.sharpen_blurry and "blurry" in quality.issues
+    if sharpened:
+        for pid, (sigma, amount) in (("S1", SHARPEN_PRIMARY), ("S2", SHARPEN_CHECK)):
+            passes.append((pid, unsharp(prep.gray_oriented, sigma * prep.upscale, amount)))
     lines: dict[str, list[Line]] = {}
-    for pid, image in (("A", prep.gray_oriented), ("B", prep.cleaned)):
+    for pid, image in passes:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise OcrTimeout()
-        lines[pid] = build_lines(engine.recognize(image, timeout_s=remaining), 0)
+        lines[pid] = build_lines(engine.recognize(image, timeout_s=remaining), 0, th.line_gap_split)
 
     def strength(pid: str) -> float:
         return sum(len(w.text) for l in lines[pid] for w in l.words if w.conf is not None and w.conf >= th.accept_word_conf)
-    primary, secondary = ("B", "A") if strength("B") > 1.1 * strength("A") else ("A", "B")
+    if sharpened:
+        primary, secondary = "S1", "S2"
+    else:
+        primary, secondary = ("B", "A") if strength("B") > 1.1 * strength("A") else ("A", "B")
 
     to_orig = prep.transform.to_original
-    all_words_orig = [Word(w.text, to_orig(w.box), w.conf) for pid in ("A", "B") for l in lines[pid] for w in l.words]
     primary_words = [Word(w.text, to_orig(w.box), w.conf) for l in lines[primary] for w in l.words]
     occlusions = confirm_occlusions(rgb, quality.occlusions, primary_words, th.accept_word_conf)
 
@@ -175,31 +244,9 @@ def read_page(rgb: np.ndarray, dpi: float, engine: OcrEngine, limits: Limits, th
     if occlusions:
         flags.append("occluded")
 
-    blocks: list[Block] = []
-    for line in row_order(lines[primary]):
-        words = [w for w in line.words if w.text]
-        if not words:
-            continue
-        text = _text(words)
-        confs = [w.conf for w in words if w.conf is not None]
-        conf = round(min(confs), 2) if confs else None
-        bflags: list[str] = []
-        other = _other_pass_text(line, lines[secondary])
-        disagree = other is not None and re.sub(r"\s", "", other) != re.sub(r"\s", "", text)
-        if (conf is not None and conf < th.accept_word_conf) or disagree:
-            bflags.append("low_confidence")
-        box = to_orig(line.box)
-        if any(box.intersection(o) > 0 for o in occlusions):
-            bflags.append("occluded")
-        blocks.append(Block(text, _clip(box, W, H), conf, bflags))
+    blocks = assemble_blocks(lines, primary, secondary, prep.transform, occlusions, W, H, th)
 
-    if th.text_shape_checks:  # flags are only added; text, boxes and confidences stay as read
-        convention = page_convention([b.text for b in blocks])
-        for b in blocks:
-            if "low_confidence" not in b.flags and line_signals(b.text, convention):
-                b.flags.insert(0, "low_confidence")
-
-    prep_words = [w for pid in ("A", "B") for l in lines[pid] for w in l.words]
+    prep_words = [w for pid in lines for l in lines[pid] for w in l.words]
     prep_occl = [prep.transform.to_prepared(o) for o in occlusions]
     if unread_ink(prep.gray_oriented, prep_words, prep_occl):
         flags.append("unreadable_region")

@@ -63,4 +63,9 @@ def validate(field_type: str, text: str | None, *, decimal_separator: str | None
     return Result(field_type, UNCHECKED, text, reason="unknown_field_type")
 
 
-__all__ = ["validate", "Result", "FIELD_TYPES", "VALID", "CORRECTED", "INVALID", "UNCHECKED"]
+from .review import (ACCEPT_CONFIDENCE, ACCEPTED, DECISIONS, NEEDS_REVIEW, REJECTED, REVIEW_PAGE_FLAGS,  # noqa: E402
+                     Review, review, review_block_value)
+
+__all__ = ["validate", "Result", "FIELD_TYPES", "VALID", "CORRECTED", "INVALID", "UNCHECKED",
+           "review", "review_block_value", "Review", "ACCEPTED", "NEEDS_REVIEW", "REJECTED", "DECISIONS",
+           "ACCEPT_CONFIDENCE", "REVIEW_PAGE_FLAGS"]

@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     ev = sub.add_parser("evaluate", help="OCR evaluation against ground truth")
     ev.add_argument("--build", type=Path, help="generate the synthetic dataset into this folder")
     ev.add_argument("--data", type=Path, help="dataset folder")
-    ev.add_argument("--split", choices=["dev", "validation", "test", "all"], default="dev",
+    ev.add_argument("--split", choices=["dev", "validation", "test", "holdout", "all"], default="dev",
                     help="validation = dev (layout families 1-3, used for tuning); test = held out")
     ev.add_argument("--source", choices=["synthetic", "real"], default="synthetic",
                     help="manifest 'source' to evaluate; synthetic and real documents are never mixed")

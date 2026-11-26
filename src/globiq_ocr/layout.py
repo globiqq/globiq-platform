@@ -5,7 +5,10 @@ import statistics
 
 from .types import Box, Line, Word
 
-GAP_SPLIT = 2.5        # x median word heights: horizontal gap that ends a line segment
+# x median word height: a horizontal gap wider than this ends a line segment. Measured on the synthetic development
+# split (docs/RELIABILITY_AUDIT.md): word spaces inside one printed string reach 0.97 word heights on degraded pages;
+# table cells are ~1.5 apart. v0.7 used 2.5, which joined table cells into one block.
+GAP_SPLIT = 1.2
 
 
 def _v_overlap(a: Box, b: Box) -> float:
@@ -13,7 +16,7 @@ def _v_overlap(a: Box, b: Box) -> float:
     return inter / max(1.0, min(a.height, b.height))
 
 
-def build_lines(words: list[Word], page: int) -> list[Line]:
+def build_lines(words: list[Word], page: int, gap_split: float = GAP_SPLIT) -> list[Line]:
     if not words:
         return []
     med_h = statistics.median(w.box.height for w in words) or 1.0
@@ -36,7 +39,7 @@ def build_lines(words: list[Word], page: int) -> list[Line]:
         row.sort(key=lambda w: w.box.x0)
         seg = [row[0]]
         for w in row[1:]:
-            if w.box.x0 - seg[-1].box.x1 > GAP_SPLIT * med_h:
+            if w.box.x0 - seg[-1].box.x1 > gap_split * med_h:
                 lines.append(Line(seg, page))
                 seg = [w]
             else:

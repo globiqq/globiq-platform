@@ -139,9 +139,22 @@ def _validation_hook(c: dict, f: dict, got: str | None, flagged: bool | None, vi
     ve.record(c["validation"], ve.outcome(f["name"], f["value"], got, flagged, visible), wrong, flagged)
 
 
+def _decision_hook(c: dict, f: dict, got: str | None, block: dict | None, page_flags, wrong: bool) -> str | None:
+    """Review decision for a visible critical value (review_eval.py); returns the 'convention' decision."""
+    from . import review_eval as rv
+    from .validation_eval import VALIDATOR_TYPE
+    if f["category"] not in CRITICAL or base_name(f["name"]) not in VALIDATOR_TYPE:
+        return None
+    c.setdefault("decision", rv.empty())
+    d = rv.decide(f["name"], got, block, page_flags)
+    rv.record(c["decision"], d, wrong)
+    return d["convention"]
+
+
 def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owner: dict[int, int],
-                 block_refs: dict[int, tuple[str, dict[int, int]]]) -> dict:
+                 block_refs: dict[int, tuple[str, dict[int, int]]], page_flags=()) -> dict:
     counts: dict[str, dict] = {}
+    cells = {"n": 0, "exact_block": 0}  # table-cell values (name#k): is the cell its own block, read exactly?
     errors: list[dict] = []
     cats: dict[str, str] = {}
     aligned: dict[int, list] = {}
@@ -162,6 +175,8 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
             errors.append({"name": f["name"], "category": f["category"], "ref": f["value"], "got": None,
                            "flagged": None, "outcome": "missing"})
             _validation_hook(c, f, None, None, True, False)
+            _decision_hook(c, f, None, None, page_flags, False)
+            cells["n"] += "#" in f["name"]
             continue
         ref, offsets = block_refs[j]
         hyp = _ws(blocks[j]["text"])
@@ -179,13 +194,17 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
         c["char_ref"] += len(value)
         wrong = outcome == "incorrect"
         _validation_hook(c, f, got, flagged, True, wrong)
+        decision = _decision_hook(c, f, got, blocks[j], page_flags, wrong)
+        if "#" in f["name"]:
+            cells["n"] += 1
+            cells["exact_block"] += _ws(blocks[j]["text"]) == _ws(it["text"])
         c["warn"][("tp" if flagged else "fn") if wrong else ("fp" if flagged else "tn")] += 1
         if wrong:
             ws_only = got.replace(" ", "") == value.replace(" ", "")
             c["whitespace_only"] += ws_only
             errors.append({"name": f["name"], "category": f["category"], "ref": value, "got": got, "flagged": flagged,
-                           "outcome": "incorrect", "whitespace_only": ws_only})
-    return {"counts": counts, "categories": cats, "errors": errors}
+                           "outcome": "incorrect", "whitespace_only": ws_only, "decision": decision})
+    return {"counts": counts, "categories": cats, "errors": errors, "table_cells": cells}
 
 
 def _r(a, b):
@@ -207,6 +226,9 @@ def _finish(c: dict) -> dict:
     if "validation" in c:
         from . import validation_eval as ve
         out["validation"] = ve.finish(c["validation"], c["n"])
+    if "decision" in c:
+        from . import review_eval as rv
+        out["decision"] = rv.finish(c["decision"])
     return out
 
 
@@ -229,6 +251,9 @@ def _add(a: dict, b: dict) -> None:
         from . import validation_eval as ve
         a.setdefault("validation", ve.empty())
         ve.add(a["validation"], b["validation"])
+    if "decision" in b:
+        from . import review_eval as rv
+        rv.add(a.setdefault("decision", {}), b["decision"])
     for k in ("n", "correct", "incorrect", "whitespace_only", "missing", "not_visible", "char_edits", "char_ref"):
         a[k] += b.get(k, 0)
     for k in a["warn"]:
@@ -248,8 +273,10 @@ def summarize_fields(pages: list[dict]) -> dict:
             if cat in CRITICAL:
                 _add(crit, c)
     cat_of = {base_name(n): pg["categories"][n] for pg in pages for n in pg["counts"]}
+    cells = {k: sum((pg.get("table_cells") or {}).get(k, 0) for pg in pages) for k in ("n", "exact_block")}
     return {"unit": "printed field values (synthetic ground truth); exact transcription in the covering OCR line",
             "critical_categories": list(CRITICAL),
             "all": _finish(total), "critical": _finish(crit),
             "by_category": {k: _finish(v) for k, v in sorted(by_cat.items())},
-            "by_field": {k: {"category": cat_of[k], **_finish(v)} for k, v in sorted(by_field.items())}}
+            "by_field": {k: {"category": cat_of[k], **_finish(v)} for k, v in sorted(by_field.items())},
+            "table_cells": {**cells, "exact_block_rate": _frac(cells["exact_block"], cells["n"])}}

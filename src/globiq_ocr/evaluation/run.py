@@ -32,6 +32,7 @@ from .degrade import CONDITIONS, EXPECTED_FLAG, degrade_page
 from .fields import CRITICAL, field_refs_for_document
 from .generator import generate_document
 from .leakage import analyze as analyze_leakage
+from .intervals import bootstrap
 from .metrics import frac, score_page, summarize
 from .report import write_markdown  # noqa: F401  (kept importable from here for existing callers)
 
@@ -40,8 +41,12 @@ FAMILIES = [1, 2, 3, 4, 5, 6]
 SEEDS = [1, 2, 3]
 SPLIT = {1: "dev", 2: "dev", 3: "dev", 4: "test", 5: "test", 6: "test"}
 # CLI split names -> manifest split. "validation" is the development split (families 1-3), the only one used for tuning.
-SPLIT_ALIASES = {"validation": "dev", "dev": "dev", "test": "test", "all": "all"}
-SPLIT_LABEL = {"dev": "validation", "test": "test", "all": "all-splits"}
+SPLIT_ALIASES = {"validation": "dev", "dev": "dev", "test": "test", "holdout": "holdout", "all": "all"}
+SPLIT_LABEL = {"dev": "validation", "test": "test", "holdout": "holdout", "all": "all-splits"}
+# Held-out split (v0.8): test-split layout families with seeds no earlier run used. Built into its own folder, scored
+# once, never used to choose anything. Same generator vocabulary, so it is not independent of dev/test in content.
+HOLDOUT_FAMILIES = [4, 5, 6]
+HOLDOUT_SEEDS = [11, 12, 13]
 SOURCES = ("synthetic", "real")
 SMALL_RUN = 8  # documents; up to this many are scored in-process
 DPI = 150
@@ -102,15 +107,17 @@ def _write(out: Path, truth_dir: Path, doc_id: str, pages: list[tuple[int, np.nd
     return {"document_id": doc_id, **meta}
 
 
-def build(root: Path, families: list[int] | None = None) -> list[dict]:
+def build(root: Path, families: list[int] | None = None, seeds: list[int] | None = None, split: str | None = None,
+          specials: bool = True) -> list[dict]:
     out, truth_dir, base = root / "outgoing", root / "truth", root / "_base"
     for p in (out, truth_dir, base):
         p.mkdir(parents=True, exist_ok=True)
     manifest = []
+    split_override = split
     for fam in families or FAMILIES:
-        split = SPLIT[fam]
+        split = split_override or SPLIT[fam]
         for dt in TYPES:
-            for seed in SEEDS:
+            for seed in seeds or SEEDS:
                 pdf = generate_document(dt, fam, seed, base)
                 truth = json.loads((base / f"{pdf.stem}.truth.json").read_text())
                 rendered = _render(pdf)
@@ -123,6 +130,8 @@ def build(root: Path, families: list[int] | None = None) -> list[dict]:
                         ptruth[i + 1] = {"items": items, "expected_status": "text_found"}
                     manifest.append(_write(out, truth_dir, doc_id, pages, {"doc_type": dt, "family": fam, "seed": seed,
                                            "condition": cond, "special": None, "split": split}, ptruth))
+        if not specials:
+            continue
         # seeded cases (clean rendering)
         for dt, sp in GEN_SPECIALS:
             pdf = generate_document(dt, fam, 1, base, special=sp)
@@ -305,9 +314,10 @@ def evaluate(root: Path, split: str, report: Path, th: Thresholds = Thresholds()
     agg["fields_unmapped"] = sum(d.get("fields_unmapped", 0) for d in regular)
     agg["critical_field_errors"] = _critical_errors(regular)
     agg.update(_timing(regular, docs, rescore, workers))
-    agg["leakage"] = analyze_leakage(root) if source == "synthetic" and msplit != "all" else None
+    agg["leakage"] = analyze_leakage(root) if source == "synthetic" and msplit in ("dev", "test") else None
     agg["confusion_pairs"] = agg["overall"].pop("_confusion_pairs", [])
     agg["groups"] = groups(regular, conds)
+    agg["intervals"] = bootstrap([[p for p in d["pages"] if p.get("ref_chars")] for d in regular])
     agg["dataset"] = dataset_info(items, all_docs, skipped, msplit, source)
     agg["reliability"] = reliability(all_docs)
     agg["not_available"] = not_available(agg, docs)
@@ -530,7 +540,11 @@ def not_available(agg: dict, docs: list[dict]) -> list[dict]:
 
 def run_cli(args) -> int:
     if args.build:
-        print(f"built {len(build(args.build))} documents in {args.build}")
+        if args.split == "holdout":  # its own folder; regular documents only
+            n = len(build(args.build, HOLDOUT_FAMILIES, HOLDOUT_SEEDS, split="holdout", specials=False))
+        else:
+            n = len(build(args.build))
+        print(f"built {n} documents in {args.build}")
         return 0
     if args.data is None:
         print("evaluate: --data is required unless --build is given", file=sys.stderr)

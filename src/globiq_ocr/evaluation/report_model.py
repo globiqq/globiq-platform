@@ -188,6 +188,69 @@ def build_sections(agg: dict) -> list[Section]:
             "money (inferable from its other amounts). Details: docs/FIELD_VALIDATION.md."],
             tables=[Table(["", "no hints", "convention known"], rows, "lrr")]))
 
+    dec = _g(fld, "critical", "decision")
+    if dec:
+        def drow(label, fn):
+            return [label] + [fn(dec[sc]) for sc in ("convention", "no_hints")]
+        c_ = lambda k: (lambda v: f"{v['counts'][k]:,}")
+        r_ = lambda k: (lambda v: f"{pct(v[k]['rate'])} ({frac_s(v[k])}) [{', '.join(pct(x) for x in v[k]['ci95'])}]"
+                        if v[k].get("ci95") else "n/a")
+        rows = [drow("Accepted, correct", c_("accepted_correct")),
+                drow("Accepted, WRONG (silent error)", c_("accepted_wrong")),
+                drow("Needs review, wrong (caught)", c_("needs_review_wrong")),
+                drow("Needs review, correct (review burden)", c_("needs_review_correct")),
+                drow("Rejected, wrong (caught)", c_("rejected_wrong")),
+                drow("Rejected, correct (false rejection)", c_("rejected_correct")),
+                drow("Missing (no OCR line over the value)", c_("missing")),
+                drow("Critical warning recall", r_("warning_recall")),
+                drow("Critical warning precision", r_("warning_precision")),
+                drow("Accuracy of accepted values", r_("accepted_accuracy")),
+                drow("Auto-accept rate", r_("auto_accept_rate"))]
+        frows = []
+        for name, v in fld["by_field"].items():
+            d = _g(v, "decision", "convention")
+            if d:
+                frows.append([name, v["category"], f"{d['visible']:,}", f"{d['counts']['accepted_correct']:,}",
+                              f"{d['counts']['accepted_wrong']:,}", f"{d['counts']['needs_review_wrong'] + d['counts']['rejected_wrong']:,}",
+                              f"{d['counts']['needs_review_correct'] + d['counts']['rejected_correct']:,}",
+                              f"{d['counts']['missing']:,}", pct(d["warning_recall"]["rate"]),
+                              pct(d["accepted_accuracy"]["rate"])])
+        out.append(Section("Critical value review decisions (accepted / needs review / rejected)", notes=[
+            "field_validation.review on each visible critical value as OCR read it at its printed position, with the "
+            "covering line's confidence and flags and the page's flags. A format check alone never accepts a value.",
+            "Warning recall = wrong values not accepted / wrong values. Brackets: Wilson 95% interval (values on one "
+            "page are not independent; see the bootstrap intervals for headline numbers). Details: docs/REVIEW_DECISIONS.md."],
+            tables=[Table(["", "convention known", "no hints"], rows, "lrr"),
+                    Table(["field", "category", "visible", "accepted ok", "accepted WRONG", "caught", "review burden",
+                           "missing", "warn recall", "accepted acc."], frows, "llrrrrrrrr")]))
+
+    iv = agg.get("intervals")
+    if iv:
+        labels = {"line_cer": "CER (line)", "order_wer_normalized": "WER (normalized)", "block_exact": "Exact line accuracy",
+                  "box_f1": "Detection F1", "critical_exact": "Critical exact transcription",
+                  "critical_warning_recall": "Critical warning recall (review decisions)",
+                  "critical_warning_precision": "Critical warning precision (review decisions)",
+                  "critical_accepted_accuracy": "Accuracy of accepted critical values"}
+        rows = [[labels.get(k, k), pct(v["estimate"]), " – ".join(pct(x) for x in v["ci95"]) if v["ci95"] else "n/a",
+                 f"{v['documents']:,}"] for k, v in iv.items()]
+        out.append(Section("95% intervals (document-level bootstrap)", notes=[
+            "Whole documents resampled with replacement, 1,000 times, fixed seed. Sampling variation inside this "
+            "dataset only; says nothing about documents unlike these."],
+            tables=[Table(["metric", "estimate", "95% interval", "documents"], rows, "lrrr")]))
+
+    ro, tc = o.get("reading_order"), _g(fld, "table_cells")
+    if ro or tc:
+        kv = []
+        if ro:
+            kv.append(("Reading order (consecutive strings in order)", pct(ro["rate"]), frac_s(ro)))
+        if tc:
+            kv.append(("Table cells read as their own exact block", pct(_g(tc, "exact_block_rate", "rate")),
+                       frac_s(tc.get("exact_block_rate"))))
+        out.append(Section("Layout quality", notes=[
+            "Reading order: pairs of consecutive printed strings (visual row order) held by different OCR blocks; "
+            "correct when the blocks come in the same order. Table cells: line-item values (unit price, amount, "
+            "HS code, item code, ...) whose covering block is exactly the cell's text."], kv=kv))
+
     w = o.get("warning")
     if w:
         rows = []

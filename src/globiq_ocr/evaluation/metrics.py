@@ -152,24 +152,29 @@ def _special(it: dict) -> bool:
     return bool(it.get("occluded") or it.get("cut"))
 
 
-def _row_order_text(items: list[dict]) -> str:
-    """Printed strings in visual row order of the upright page (the order a reader of the document follows)."""
+def _row_order(items: list[dict]) -> list[int]:
+    """Indices of the printed strings in visual row order of the upright page (the order a reader follows)."""
     def box(i):
         return i.get("upright_px", i["box_px"])
     rows: list[list[dict]] = []
-    for it in sorted(items, key=lambda i: (box(i)[1] + box(i)[3]) / 2):
+    for k, it in sorted(enumerate(items), key=lambda ki: (box(ki[1])[1] + box(ki[1])[3]) / 2):
         cy = (box(it)[1] + box(it)[3]) / 2
         h = box(it)[3] - box(it)[1]
         for row in rows:
-            rcy = _st.median((box(r)[1] + box(r)[3]) / 2 for r in row)
-            rh = _st.median(box(r)[3] - box(r)[1] for r in row)
+            rcy = _st.median((box(r)[1] + box(r)[3]) / 2 for _, r in row)
+            rh = _st.median(box(r)[3] - box(r)[1] for _, r in row)
             if abs(cy - rcy) <= 0.5 * min(h, rh):
-                row.append(it)
+                row.append((k, it))
                 break
         else:
-            rows.append([it])
-    rows.sort(key=lambda r: _st.median((box(i)[1] + box(i)[3]) / 2 for i in r))
-    return " ".join(i["text"] for r in rows for i in sorted(r, key=lambda i: box(i)[0]))
+            rows.append([(k, it)])
+    rows.sort(key=lambda r: _st.median((box(i)[1] + box(i)[3]) / 2 for _, i in r))
+    return [k for r in rows for k, _ in sorted(r, key=lambda ki: box(ki[1])[0])]
+
+
+def _row_order_text(items: list[dict]) -> str:
+    """Printed strings in visual row order of the upright page (the order a reader of the document follows)."""
+    return " ".join(items[k]["text"] for k in _row_order(items))
 
 
 def _assign(blocks: list[dict], items: list[dict]) -> dict[int, int]:
@@ -290,9 +295,14 @@ def score_page(page: dict, items: list[dict], fields: list[dict] | None = None) 
                 "text": {"chars_collapse": lc.as_dict(), "chars_nospace": ln.as_dict(), "order_chars": oc.as_dict(),
                          "order_words_raw": ow.as_dict(), "order_words_normalized": own.as_dict()},
                 "detection": score_detection(blocks, items)})
+    # reading order: consecutive strings (visual row order) held by different blocks must come in block order
+    pos = [b["reading_order"] for b in blocks]
+    seq = [owner[normal_idx[k]] for k in _row_order(normal) if normal_idx[k] in owner]
+    pairs = [(a, b) for a, b in zip(seq, seq[1:]) if a != b]
+    rec["reading_order"] = {"pairs": len(pairs), "correct": sum(pos[a] < pos[b] for a, b in pairs)}
     if fields is not None:
         owner_normal = {k: j for k, j in owner.items() if k in normal_set}
-        rec["fields"] = score_fields(fields, items, blocks, owner_normal, block_refs)
+        rec["fields"] = score_fields(fields, items, blocks, owner_normal, block_refs, page.get("quality_flags") or ())
     return rec
 
 
@@ -350,6 +360,8 @@ def summarize(pages: list[dict]) -> dict:
         out["text"] = {k: _sum_counts(new, k) for k in ("chars_collapse", "chars_nospace", "order_chars",
                                                         "order_words_raw", "order_words_normalized")}
         out["order_cer"] = out["text"]["order_chars"]["rate"]
+        ro = [p["reading_order"] for p in tp if "reading_order" in p]
+        out["reading_order"] = frac(sum(r["correct"] for r in ro), sum(r["pairs"] for r in ro))
         out["order_wer"] = out["text"]["order_words_raw"]["rate"]
     else:  # page records from an older run
         out["order_cer"] = _r(sum(p["order_cer"] * p["ref_chars"] for p in tp), sum(p["ref_chars"] for p in tp))

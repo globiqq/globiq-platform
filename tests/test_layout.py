@@ -30,3 +30,20 @@ def test_tall_word_does_not_merge_neighbouring_rows():
 def test_row_order_reads_rows_top_to_bottom_left_to_right():
     lines = build_lines([W("Total", 1200, 300), W("Seller", 100, 100), W("Date:", 1200, 102), W("Buyer", 100, 300)], 0)
     assert [l.text for l in row_order(lines)] == ["Seller", "Date:", "Buyer", "Total"]
+
+
+def test_table_cells_a_cell_gap_apart_are_separate_lines():
+    # table cells are printed about 1.25 line heights apart: ~1.5 word heights between the word boxes
+    words = [W("PCS", 100, 100), W("57.09", 226, 100), W("Ball", 500, 100), W("Bearings", 603, 100)]
+    assert sorted(l.text for l in build_lines(words, 0)) == ["57.09", "Ball Bearings", "PCS"]
+
+
+def test_ordinary_word_spaces_keep_a_phrase_together():
+    # 0.75 word heights between words: wider than any word space measured inside one printed string (max 0.97)
+    words = [W("Frozen", 100, 100), W("Strawberries", 262, 100), W("IQF", 556, 100)]
+    assert [l.text for l in build_lines(words, 0)] == ["Frozen Strawberries IQF"]
+
+
+def test_gap_split_can_be_set_per_call():
+    words = [W("PCS", 100, 100), W("57.09", 226, 100)]
+    assert [l.text for l in build_lines(words, 0, gap_split=2.5)] == ["PCS 57.09"]
