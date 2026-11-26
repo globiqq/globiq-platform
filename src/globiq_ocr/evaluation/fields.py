@@ -146,7 +146,7 @@ def _decision_hook(c: dict, f: dict, got: str | None, block: dict | None, page_f
     if f["category"] not in CRITICAL or base_name(f["name"]) not in VALIDATOR_TYPE:
         return None
     c.setdefault("decision", rv.empty())
-    d = rv.decide(f["name"], got, block, page_flags)
+    d = rv.decide(f["name"], got, block, page_flags, ref=f["value"])
     rv.record(c["decision"], d, wrong)
     return d["convention"]
 

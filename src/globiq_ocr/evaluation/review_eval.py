@@ -6,12 +6,16 @@ page's flags, and compares with the truth:
 
     accepted_correct       auto-accepted and identical to the printed value
     accepted_wrong         auto-accepted but different from the printed value: the dangerous case
+    accepted_equivalent    auto-accepted; transcription differs from the print but the extracted (canonical) value is the
+                           printed value ('8911 46 92' for '8911.46.92'): no wrong value reaches the consumer
     needs_review_correct   sent to a person, was right (review burden)
     needs_review_wrong     sent to a person, was wrong (caught)
     rejected_correct       rejected, was right (false rejection)
     rejected_wrong         rejected, was wrong (caught)
     missing                no OCR line covers the value (visible to the consumer as a missing field, not silent)
 
+`*_equivalent` exists for every decision with an extracted value. Two views are reported: value level (equivalent
+counts as right: what the consumer receives) and transcription level (equivalent counts as wrong).
 Rates: warning recall = wrong values not accepted / wrong values; warning precision = wrong values among those not
 accepted; accepted accuracy = correct among accepted; auto-accept rate = accepted / visible values.
 Intervals are Wilson 95% intervals on the counts. Values on one page are not independent, so these intervals are
@@ -21,12 +25,12 @@ from __future__ import annotations
 
 import math
 
-from ..field_validation import review
+from ..field_validation import review, validate
 from .fields import base_name
 from .validation_eval import SCENARIOS, VALIDATOR_TYPE, _kwargs
 
-KEYS = ("accepted_correct", "accepted_wrong", "needs_review_correct", "needs_review_wrong", "rejected_correct",
-        "rejected_wrong", "missing")
+KEYS = ("accepted_correct", "accepted_equivalent", "accepted_wrong", "needs_review_correct", "needs_review_equivalent",
+        "needs_review_wrong", "rejected_correct", "rejected_wrong", "missing")
 
 
 def wilson(n: int, of: int, z: float = 1.96) -> list[float] | None:
@@ -47,19 +51,32 @@ def empty() -> dict:
     return {s: dict.fromkeys(KEYS, 0) for s in SCENARIOS}
 
 
-def decide(name: str, got: str | None, block: dict | None, page_flags) -> dict[str, str]:
-    """scenario -> decision ('accepted' | 'needs_review' | 'rejected' | 'missing') for one visible value."""
+def decide(name: str, got: str | None, block: dict | None, page_flags, ref: str | None = None) -> dict[str, str]:
+    """scenario -> decision ('accepted' | 'needs_review' | 'rejected' | 'missing') for one visible value; with `ref`
+    (the printed value), a decision whose extracted value equals the printed value's canonical value but whose text
+    differs gets the suffix '+equivalent'."""
     if got is None or block is None:
         return {s: "missing" for s in SCENARIOS}
     vtype = VALIDATOR_TYPE[base_name(name)]
-    return {s: review(vtype, got, confidence=block.get("confidence"), quality_flags=block.get("quality_flags") or (),
-                      page_flags=page_flags or (), source_box=block.get("bbox"), **_kwargs(vtype, s)).decision
-            for s in SCENARIOS}
+    out = {}
+    for s in SCENARIOS:
+        kw = _kwargs(vtype, s)
+        r = review(vtype, got, confidence=block.get("confidence"), quality_flags=block.get("quality_flags") or (),
+                   page_flags=page_flags or (), source_box=block.get("bbox"), **kw)
+        equivalent = (ref is not None and got != ref and r.extracted_value is not None
+                      and validate(vtype, ref, **kw).value == r.extracted_value)
+        out[s] = r.decision + ("+equivalent" if equivalent else "")
+    return out
 
 
 def record(counts: dict, decisions: dict[str, str], wrong: bool) -> None:
     for s, d in decisions.items():
-        counts[s]["missing" if d == "missing" else f"{d}_{'wrong' if wrong else 'correct'}"] += 1
+        if d == "missing":
+            counts[s]["missing"] += 1
+        elif d.endswith("+equivalent") and wrong:
+            counts[s][f"{d.split('+')[0]}_equivalent"] += 1
+        else:
+            counts[s][f"{d.split('+')[0]}_{'wrong' if wrong else 'correct'}"] += 1
 
 
 def add(a: dict, b: dict) -> None:
@@ -68,15 +85,19 @@ def add(a: dict, b: dict) -> None:
             a.setdefault(s, dict.fromkeys(KEYS, 0))[k] += b[s].get(k, 0)
 
 
-def decision_rates(c: dict) -> dict:
-    wrong = c["accepted_wrong"] + c["needs_review_wrong"] + c["rejected_wrong"]
+def decision_rates(counts: dict) -> dict:
+    c = {k: counts.get(k, 0) for k in KEYS}
+    wrong = c["accepted_wrong"] + c["needs_review_wrong"] + c["rejected_wrong"]          # wrong values
     caught = c["needs_review_wrong"] + c["rejected_wrong"]
-    flagged = caught + c["needs_review_correct"] + c["rejected_correct"]
-    accepted = c["accepted_correct"] + c["accepted_wrong"]
+    equiv = c["accepted_equivalent"] + c["needs_review_equivalent"]
+    flagged = caught + c["needs_review_correct"] + c["needs_review_equivalent"] + c["rejected_correct"]
+    accepted = c["accepted_correct"] + c["accepted_equivalent"] + c["accepted_wrong"]
     visible = accepted + flagged + c["missing"]
-    return {"counts": dict(c), "visible": visible, "wrong": wrong,
+    return {"counts": c, "visible": visible, "wrong": wrong, "wrong_transcriptions": wrong + equiv,
             "warning_recall": rate(caught, wrong), "warning_precision": rate(caught, flagged),
-            "accepted_accuracy": rate(c["accepted_correct"], accepted), "auto_accept_rate": rate(accepted, visible),
+            "warning_recall_transcription": rate(caught + c["needs_review_equivalent"], wrong + equiv),
+            "accepted_accuracy": rate(c["accepted_correct"] + c["accepted_equivalent"], accepted),
+            "accepted_exact": rate(c["accepted_correct"], accepted), "auto_accept_rate": rate(accepted, visible),
             "silent_errors": c["accepted_wrong"], "review_rate": rate(flagged, visible)}
 
 

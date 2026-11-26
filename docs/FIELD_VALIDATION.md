@@ -110,3 +110,14 @@ Reading the table:
   cross-check outside the OCR (e.g. line items vs total) can catch.
 
 All figures are synthetic. They are not real-world accuracy figures.
+
+## 6. Review decisions (v0.8)
+
+`validate()` says whether a value is well formed. It does not say whether the value may be used. For that, call
+`review()` / `review_block_value()`: they combine the validation result with the OCR evidence (line confidence,
+line and page flags) and return **accepted / needs_review / rejected**, keeping the raw value, extracted value,
+validation status, every reason, confidence and source box. A `corrected` result is never accepted; it becomes a
+candidate in a `needs_review` decision. See `docs/REVIEW_DECISIONS.md`.
+
+`Result.accepted` is unchanged (true for `valid` and `corrected`) so existing callers keep working; new code should
+use `review()`.

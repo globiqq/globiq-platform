@@ -94,3 +94,19 @@ def test_summarize_fields_aggregates_critical_decisions():
     assert d["counts"]["accepted_correct"] == 1 and d["counts"]["needs_review_wrong"] == 1
     assert d["warning_recall"]["rate"] == 1.0
     assert s["by_field"]["total_value"]["decision"]["convention"]["counts"]["accepted_correct"] == 1
+
+
+def test_same_value_in_another_format_is_counted_apart_from_a_wrong_value():
+    # '8911 46 92' for printed '8911.46.92': a different transcription of the same HS code
+    f = score("HS: 8911 46 92", "8911.46.92", "HS: 8911.46.92", name="hs_code#0")
+    d = dec(f, name="hs_code#0")
+    assert d["accepted_equivalent"] == 1 and d["accepted_wrong"] == 0
+    r = decision_rates(d)
+    assert r["wrong"] == 0 and r["wrong_transcriptions"] == 1
+    assert r["accepted_accuracy"]["n"] == 1 and r["accepted_exact"]["n"] == 0
+
+
+def test_lost_decimal_point_in_a_measure_is_a_wrong_value_not_a_format_difference():
+    f = score("CBM: 2180", "21.80", "CBM: 21.80", name="cbm")
+    d = dec(f, name="cbm")
+    assert d["accepted_wrong"] == 1 and d["accepted_equivalent"] == 0

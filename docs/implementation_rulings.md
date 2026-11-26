@@ -1,4 +1,4 @@
-# Implementation rulings (v0.3, v0.4, v0.7)
+# Implementation rulings (v0.3, v0.4, v0.7, v0.8)
 
 Choices made where the handoff spec or the brief left one open, each with what it costs if wrong. v0.2 rulings are kept
 under the git tag `v0.2-fields`.
@@ -84,3 +84,36 @@ Choices made in the metric revision where the audit request left one open. None 
   of the `IQF` -> `1QF` kind are flagged only by confidence or pass disagreement.
 - **No precision rule.** Every rule that removed false alarms on validation also hid real errors (best: −47 / −21).
   Revisit with real documents.
+
+## v0.8 — trade-document reliability rulings
+
+Each ruling: what was decided — why — what it costs if wrong.
+
+1. **No approval gate between the audit and the changes.** The task said "do not stop"; the audit
+   (`docs/RELIABILITY_AUDIT.md`) states the expected benefit and regression risk of every change before it was
+   made, and the user was sent a progress summary. — Cost if wrong: the user would have preferred a different scope.
+2. **Sharpened passes only on pages assessed `blurry`.** On dev the flag fired on 75/78 blur/photo pages and on no
+   other page. — A real page wrongly assessed blurry is read from a sharpened copy (more noise); a blurred page not
+   assessed blurry gets no benefit.
+3. **Sharpening settings chosen on dev among six settings (σ 1–3 × upscale, amount 1–3).** All six improved blurred
+   pages a lot; the pair with the best accuracy and warning recall was taken. — Synthetic blur is Gaussian; real
+   motion or defocus blur is not. Unverified on real documents.
+4. **Lines from another pass are added only where the primary pass read nothing**, and are not flagged for that
+   alone (flagging cost 8.6 points of precision for 1.1 points of recall on dev). — A stamp or noise read by one
+   pass can appear as an extra block (spurious blocks on dev 164 → 195).
+5. **Review policy: confidence ≥ 80 and `blurry` pages to review, chosen on dev and frozen before the test and
+   held-out runs.** — Precision of the review queue is low (about 6% on dev): every critical value on a blurry page
+   goes to a person.
+6. **Old test split used for diagnosis.** The first v0.8 test run showed a widely spaced font (layout family 5) cut
+   into single words by the fixed 1.2 gap. The line threshold now also scales with the page's own word spacing
+   (neutral on dev). Because this fix was prompted by the test split, the test split is no longer an independent
+   measurement for v0.8; the held-out split is. — If more test-only problems exist, the held-out run will show them.
+7. **Held-out split = layout families 4–6 with seeds 11–13**, built once into `eval/ocr_holdout/`. A first held-out
+   run started automatically after the first test run; it was stopped after about 35 documents, before any score was
+   computed or looked at, and its responses were deleted. — Same generator vocabulary and the same three layout
+   families as the old test split: it is new data, not a new kind of document.
+8. **Ambiguous readings go to review, not rejection** (`1,234` with no known convention is a valid amount under one
+   convention). Decided from dev (705 false rejections without hints) before the final runs. — None for the
+   convention-known scenario, which has no ambiguous readings.
+9. **`Result.accepted` (v0.6) is kept unchanged for compatibility**; the new `review()` is the decision to use.
+   — A consumer that keeps using `Result.accepted` still treats checksum-confirmed corrections as accepted.

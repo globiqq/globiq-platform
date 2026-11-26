@@ -196,13 +196,16 @@ def build_sections(agg: dict) -> list[Section]:
         r_ = lambda k: (lambda v: f"{pct(v[k]['rate'])} ({frac_s(v[k])}) [{', '.join(pct(x) for x in v[k]['ci95'])}]"
                         if v[k].get("ci95") else "n/a")
         rows = [drow("Accepted, correct", c_("accepted_correct")),
-                drow("Accepted, WRONG (silent error)", c_("accepted_wrong")),
+                drow("Accepted, same value, other format", c_("accepted_equivalent")),
+                drow("Accepted, WRONG VALUE (silent error)", c_("accepted_wrong")),
                 drow("Needs review, wrong (caught)", c_("needs_review_wrong")),
                 drow("Needs review, correct (review burden)", c_("needs_review_correct")),
+                drow("Needs review, same value, other format", c_("needs_review_equivalent")),
                 drow("Rejected, wrong (caught)", c_("rejected_wrong")),
                 drow("Rejected, correct (false rejection)", c_("rejected_correct")),
                 drow("Missing (no OCR line over the value)", c_("missing")),
-                drow("Critical warning recall", r_("warning_recall")),
+                drow("Critical warning recall (wrong values)", r_("warning_recall")),
+                drow("  same, counting format differences as wrong", r_("warning_recall_transcription")),
                 drow("Critical warning precision", r_("warning_precision")),
                 drow("Accuracy of accepted values", r_("accepted_accuracy")),
                 drow("Auto-accept rate", r_("auto_accept_rate"))]
@@ -218,6 +221,8 @@ def build_sections(agg: dict) -> list[Section]:
         out.append(Section("Critical value review decisions (accepted / needs review / rejected)", notes=[
             "field_validation.review on each visible critical value as OCR read it at its printed position, with the "
             "covering line's confidence and flags and the page's flags. A format check alone never accepts a value.",
+            "Same value, other format: the transcription differs from the print but the extracted canonical value "
+            "equals the printed value ('8911 46 92' for '8911.46.92'). "
             "Warning recall = wrong values not accepted / wrong values. Brackets: Wilson 95% interval (values on one "
             "page are not independent; see the bootstrap intervals for headline numbers). Details: docs/REVIEW_DECISIONS.md."],
             tables=[Table(["", "convention known", "no hints"], rows, "lrr"),

@@ -171,3 +171,22 @@ tuning); `--split test` is the held-out split. The manifest field `source` (`syn
 selects the data; `--source` evaluates one source at a time, so synthetic and real results are never aggregated
 together. A page whose truth has `"items": null`, or a document without a truth file, has no ground truth: it is
 counted in processing time and failure rate and listed as N/A for accuracy, never scored as correct or wrong.
+
+
+## 10. Metrics added in v0.8
+
+| metric | definition | where |
+|---|---|---|
+| Review decisions | per visible critical value: `field_validation.review` on the text OCR produced at the value's printed position, with the covering line's confidence and flags and the page's flags; crossed with exact correctness → accepted_correct / accepted_wrong / needs_review_correct / needs_review_wrong / rejected_correct / rejected_wrong / missing | `review_eval.py` |
+| Critical warning recall (decisions) | wrong values not accepted ÷ wrong values (missing values are counted separately: the consumer sees them as missing) | `review_eval.decision_rates` |
+| Critical warning precision (decisions) | wrong values among the values not accepted | same |
+| Accuracy of accepted values | correct ÷ accepted | same |
+| Auto-accept rate | accepted ÷ visible values | same |
+| Reading order | pairs of consecutive printed strings (visual row order of the upright page) held by different blocks; correct when the blocks come in the same order | `metrics.score_page` |
+| Table-cell exact block | line-item values (`name#k`: unit price, amount, HS code, item code, quantities) whose covering block text is exactly the cell's text | `fields.score_fields` |
+| 95% intervals | document-level bootstrap (1,000 resamples, fixed seed) of line CER, normalized WER, exact lines, box F1, critical exact, critical warning recall / precision, accepted accuracy; Wilson intervals on decision rates in the decision table | `intervals.py` |
+| Held-out split | layout families 4–6, seeds 11–13, built with `evaluate --build eval/ocr_holdout --split holdout`, scored once | `run.py` |
+
+The critical warning recall of v0.5–v0.7 (wrong values on lines flagged `low_confidence`) is still reported
+unchanged in "Confidence warning effectiveness"; the decision-based recall is a different measure: it also counts page
+flags, confidence and validation, and asks whether a wrong value can reach the consumer as accepted.

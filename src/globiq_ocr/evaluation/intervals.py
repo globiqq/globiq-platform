@@ -24,12 +24,14 @@ def _crit(page: dict) -> dict:
         out["correct"] += c["correct"]
         out["visible"] += c["n"] - c["not_visible"]
         d = (c.get("decision") or {}).get("convention")
-        if d:
-            out["caught"] += d["needs_review_wrong"] + d["rejected_wrong"]
-            out["wrong"] += d["needs_review_wrong"] + d["rejected_wrong"] + d["accepted_wrong"]
-            out["flagged"] += d["needs_review_wrong"] + d["rejected_wrong"] + d["needs_review_correct"] + d["rejected_correct"]
-            out["acc_ok"] += d["accepted_correct"]
-            out["acc"] += d["accepted_correct"] + d["accepted_wrong"]
+        if d:  # value level: a different transcription of the same canonical value is not a wrong value
+            g = lambda k: d.get(k, 0)
+            out["caught"] += g("needs_review_wrong") + g("rejected_wrong")
+            out["wrong"] += g("needs_review_wrong") + g("rejected_wrong") + g("accepted_wrong")
+            out["flagged"] += (g("needs_review_wrong") + g("rejected_wrong") + g("needs_review_correct")
+                               + g("needs_review_equivalent") + g("rejected_correct"))
+            out["acc_ok"] += g("accepted_correct") + g("accepted_equivalent")
+            out["acc"] += g("accepted_correct") + g("accepted_equivalent") + g("accepted_wrong")
     return out
 
 
