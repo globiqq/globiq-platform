@@ -1,4 +1,4 @@
-# `low_confidence` detection — v0.7
+# `low_confidence` detection — v0.7, with v0.8 changes (section 5)
 
 The `low_confidence` flag on a line tells the next stage "check this line". v0.7 adds three text-shape checks to the
 rule. They only **add** the flag: text, boxes, confidences, reading order and every other flag are unchanged (verified
@@ -94,3 +94,21 @@ These cost false alarms, never wrong text. Measure them on real documents before
 
 Timing: the fresh runs took a median of 3.0 s per page against 2.5 s in v0.6, but they ran on a different, fully loaded
 2-core container; the checks themselves cost 0.07 ms per page.
+
+## 5. v0.8 changes
+
+The rule is the same; what it is applied to changed:
+
+- **Blurry pages.** On pages assessed `blurry`, lines are read from a sharpened copy of the page (unsharp mask,
+  σ = 1.5 px × upscale, amount 3) and the agreement check compares them with a second, differently sharpened copy
+  (σ = 2 px × upscale, amount 2). On other pages: unchanged (gray page vs cleaned page).
+- **Added lines.** A line that another pass read where the primary pass read nothing is added; it is flagged only by
+  its own confidence or text shape (there is no second reading to compare).
+- **Line splitting.** Lines are split at smaller gaps (table cells become separate blocks), so the unit being flagged
+  is smaller.
+
+Effect on the development split (synthetic): wrong lines that are not flagged 306 → 189, flags on correct lines
+548 → 390. The *rates* look worse (recall 72.9% → 47.4%, precision 60.1% → 30.4%) because sharpening removed most
+of the errors the flag used to catch (wrong lines 1,131 → 359); what is left is harder to detect. For critical
+values the flag is now one input of `field_validation.review` (docs/REVIEW_DECISIONS.md), which also sends every
+critical value on a blurry page to review.

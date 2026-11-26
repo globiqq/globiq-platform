@@ -483,7 +483,10 @@ def dataset_info(selected: list[dict], all_docs: list[dict], skipped: list[dict]
     ps = [p for d in ok for p in d["pages"]]
     return {"source": source, "split": msplit, "label": f"{source}-{SPLIT_LABEL[msplit]}",
             "split_note": {"dev": "validation = development split (layout families 1-3); the only split used for tuning",
-                           "test": "test = held-out split (layout families 4-6); not used for tuning",
+                           "test": "test = old test split (layout families 4-6, seeds 1-3); seen by earlier versions and used "
+                                   "to diagnose the v0.8 line splitting, so not independent for v0.8",
+                           "holdout": "holdout = held-out split (layout families 4-6, seeds 11-13); built for v0.8, scored "
+                                      "once with the frozen configuration, never used to choose anything",
                            "all": "both splits together: for checks only, not for reporting results"}[msplit],
             "documents_selected": len(selected), "documents_scored": len(ok), "documents_skipped": len(skipped),
             "skipped": [{"document_id": d["document_id"], "reason": d["skip_reason"]} for d in skipped],

@@ -35,3 +35,11 @@ def test_holdout_split_uses_test_families_and_unused_seeds():
     assert SPLIT_ALIASES["holdout"] == "holdout"
     assert HOLDOUT_FAMILIES == [4, 5, 6]
     assert not set(HOLDOUT_SEEDS) & set(SEEDS) and 9 not in HOLDOUT_SEEDS
+
+
+def test_dataset_info_describes_every_split():
+    # regression (v0.8): the first held-out run crashed after OCR because the holdout split had no note
+    from globiq_ocr.evaluation.run import SPLIT_ALIASES as S, dataset_info
+    for split in set(S.values()):
+        info = dataset_info([], [], [], split, "synthetic")
+        assert info["split_note"] and info["label"].startswith("synthetic-")
