@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.7 (OCR only, handoff interface 0.1; `low_confidence` adds text-shape checks; text output unchanged since 0.3) |
+| Version | 0.8 (OCR only, handoff interface 0.1; v0.8: table-cell line splitting, sharpened passes on blurry pages, review decisions for critical values) |
 | Date | 2026-11-26 |
 | Owner | Asmaa (OCR/CV) |
 | Interface partner | Ragab (NLP / integration) |
@@ -200,6 +200,10 @@ reported with its numerator and denominator.
 Commands: section 11.
 
 ## 8. Measured results
+
+> **v0.8:** the tables in this section are the v0.7 results. v0.8 results on the dev, old test and new held-out
+> splits, with v0.7 rescored the same way, are in `docs/RELIABILITY_RESULTS.md`; the v0.8 pipeline changes are in
+> `docs/CHANGES_v0.8.md` and `docs/RELIABILITY_AUDIT.md`.
 
 All numbers come from the final code, on 2 CPU cores, Tesseract 5.3.4 fast models. Full reports:
 `reports/ocr_eval_dev.md` and `reports/ocr_eval_test.md`. These are measured on generated documents (D3); they are not

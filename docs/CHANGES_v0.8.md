@@ -32,7 +32,7 @@ unchanged. See `docs/REVIEW_DECISIONS.md`.
 
 ## Tests
 
-231 tests (v0.7) → 287: review rules, decision evaluation, block assembly and fill, blurry-page passes,
+231 tests (v0.7) → 288: review rules, decision evaluation, block assembly and fill, blurry-page passes,
 line splitting (table cells, wide spacing), reading order, intervals, and an end-to-end blurred-page regression test
 (decimal points and thousands separators read correctly). No test was removed.
 

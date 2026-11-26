@@ -117,3 +117,9 @@ Each ruling: what was decided — why — what it costs if wrong.
    convention-known scenario, which has no ambiguous readings.
 9. **`Result.accepted` (v0.6) is kept unchanged for compatibility**; the new `review()` is the decision to use.
    — A consumer that keeps using `Result.accepted` still treats checksum-confirmed corrections as accepted.
+10. **The v0.8 configuration was not changed after the held-out run**, although the regenerated responses for Ragab's
+    sample inputs show many extra fragment blocks on their three blurry photographed pages. Changing it now would
+    leave the held-out numbers describing a different configuration, or use the held-out split a second time. The
+    finding is reported as a known gap with concrete mitigations and the existing switches
+    (`docs/PRODUCTION_READINESS.md`, gap 3b). — Cost if wrong: Ragab receives noisier blocks on blurry photos until
+    the mitigation has been measured.

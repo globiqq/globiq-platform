@@ -47,7 +47,7 @@ Detection (box) errors: 6,241 printed strings sat inside 2,496 merged blocks. Ta
 | P2 | Box F1 0.77; 32% of strings in merged blocks; table cells merged | `GAP_SPLIT = 2.5` word heights is wider than a table-cell gap (≈1.7) | `layout.build_lines` | `GAP_SPLIT = 1.2`, from the measured gap distributions (section 4) | box P/R/F1, merged blocks, fragmented items |
 | P3 | Lines missing when the primary pass reads nothing in a region (photo corners, faint areas) | Only the primary pass's lines become blocks | `page_ocr.read_page` | Add a line from another pass when no primary line overlaps it and it has a confident word | text coverage, critical "missing", spurious blocks |
 | P4 | A format-valid value is treated as usable; `corrected` reads as accepted | `Result.accepted` is true for `valid` and `corrected`; no decision layer | `field_validation` | New `review()` → accepted / needs_review / rejected with raw value, extracted value, validation status, all reasons, confidence, source box, page | critical warning recall/precision, accepted-value accuracy, auto-accept rate |
-| P5 | Critical warning recall 83.6% (dev) / 65.8% (test) | `low_confidence` is a line signal; nothing combines page state, confidence, validation | `review()` policy | Accept only if valid as printed AND line not flagged AND confidence ≥ threshold AND page not blurry/occluded/unreadable | same as P4 |
+| P5 | Critical warning recall 83.6% (dev) / 65.8% (test) | `low_confidence` is a line signal; nothing combines page state, confidence, validation | `review()` policy | Accept only if valid as printed AND line not flagged AND confidence ≥ threshold AND page not blurry (final policy, chosen on dev: `docs/REVIEW_DECISIONS.md`) | same as P4 |
 | P6 | No confidence intervals; no per-field decision tables; test split already seen several times | Evaluation gaps | `evaluation/` | Wilson intervals; document-level bootstrap for CER; decision tables per field / document type / condition; a new untouched held-out split | report sections |
 | P7 | Reading-order and table-cell quality not reported | Not measured | `evaluation/` | Reading-order: share of correctly ordered adjacent pairs of matched strings; table cells: share of table-cell strings that are their own exact block | new report rows |
 
@@ -78,14 +78,15 @@ Unsharp mask on the upscaled grey image, `g + a·(g − Gaussian(g, σ))`, σ in
 
 | primary pass on blurry pages | line CER | critical exact (blurry pages) |
 |---|---:|---:|
-| v0.7 choice (A or B) | 10.9% | 58.2% |
+| v0.7 (A or B, v0.7 lines) | 10.8% | 58.1% |
+| A or B, with P2 + P3 | 6.6% | 65.5% |
 | σ = 2·upscale, a = 1 | 1.6% | 87.8% |
 | σ = 3·upscale, a = 2 | 1.4% | 89.1% |
 | σ = 2·upscale, a = 2 | 1.1% | 92.5% |
 | σ = 2·upscale, a = 3 | 1.0% | 94.2% |
 | **σ = 1.5·upscale, a = 3** | **1.3%** | **95.2%** |
 
-(Line CER here is with P2 and P3 applied.) Every setting tried gives a large gain, so the gain does not depend on
+(Rows below the first two: sharpened primary with P2 and P3 applied, agreement pass = A.) Every setting tried gives a large gain, so the gain does not depend on
 matching the synthetic blur exactly. Chosen: primary σ = 1.5·upscale, a = 3; agreement pass σ = 2·upscale, a = 2
 (the pair with the best warning recall among the high-accuracy primaries).
 *Expected benefit:* critical exact on blurred pages from ~35% to ~90%, on photos from ~81% to ~95%.
@@ -99,9 +100,10 @@ covering line 187 → 67, line CER 2.66% → 1.92%, spurious blocks 164 → 195.
 filled (flagging them: warning recall +1.1 points for precision −8.6 points); they keep the usual flags.
 *Regression risk:* a few more spurious blocks (stamps, noise read by one pass).
 
-**P1+P2+P3 together (dev, replay):** line CER 2.73% → 1.27%, normalized order WER 6.19% → 3.0%, exact blocks
-92.7% → 97.6%, box F1 0.773 → 0.98, critical exact 91.5% → 97.9%. To be confirmed by a full run and then on
-data the changes were not chosen on.
+**P1+P2+P3 together (dev, replay; confirmed by the full run):** line CER 2.73% → 1.21%, normalized WER 6.19% →
+2.75%, exact blocks 92.7% → 98.1%, box F1 0.773 → 0.980, critical exact 91.5% → 98.3%. The line-level
+`low_confidence` rates fall (recall 72.9% → 47.4%, precision 60.1% → 30.4%) although the counts improve (wrong lines
+not flagged 306 → 189, false flags 548 → 390): most errors the flag used to catch are gone.
 
 **P4/P5 — review decisions.** No change to OCR output. The policy thresholds (confidence, which page flags) are
 chosen on dev after P1–P3 and frozen before any held-out run.
@@ -120,3 +122,12 @@ chosen on dev after P1–P3 and frozen before any held-out run.
 Every number here is from synthetic documents produced by this project's own generator and degraded by its own
 damage functions. They are useful for comparing versions of the pipeline. They are not evidence of accuracy on
 real scanned or photographed trade documents.
+
+## 7. Addendum after the first test-split run
+
+The first v0.8 run on the old test split showed one regression the dev split could not show: layout family 5 uses
+word spaces of about 1.25 word heights, so the fixed 1.2 gap cut its lines into single words (clean-page CER 0.4% →
+10.3%). The line threshold is now max(1.2 × median word height, 2.5 × the page's 25th-percentile word gap). This is
+neutral on dev and fixed the regression on the old test split. Because the fix was prompted by the old test split,
+that split is no longer an independent measurement; the held-out split (families 4–6, unused seeds) is.
+Results: `docs/RELIABILITY_RESULTS.md`.

@@ -5,7 +5,7 @@
   "name": "tesseract",
   "version": "5.3.4",
   "confidence_semantics": "Tesseract 5.3.4 LSTM word confidence, 0-100 (higher = more certain; not a calibrated probability). A line's value is the lowest word confidence among its words.",
-  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place, or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups thousands. The text itself is never changed. Threshold and checks chosen on synthetic development documents; not universal."
+  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass reads different text at the same place (over a cleaned copy of the page; on pages flagged blurry, the line is read from a sharpened copy and checked against a differently sharpened copy), or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups thousands. The text itself is never changed. Threshold and checks chosen on synthetic development documents; not universal."
  },
  "pages": [
   {

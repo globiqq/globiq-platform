@@ -5,7 +5,7 @@
   "name": "tesseract",
   "version": "5.3.4",
   "confidence_semantics": "Tesseract 5.3.4 LSTM word confidence, 0-100 (higher = more certain; not a calibrated probability). A line's value is the lowest word confidence among its words.",
-  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place, or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups thousands. The text itself is never changed. Threshold and checks chosen on synthetic development documents; not universal."
+  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass reads different text at the same place (over a cleaned copy of the page; on pages flagged blurry, the line is read from a sharpened copy and checked against a differently sharpened copy), or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups thousands. The text itself is never changed. Threshold and checks chosen on synthetic development documents; not universal."
  },
  "pages": [
   {
@@ -56,37 +56,89 @@
      "block_id": "p1-b0002",
      "reading_order": 2,
      "level": "line",
-     "text": "34 Market St Suite 393 78701 Austin, TX USA",
+     "text": "34 Market St",
      "bbox": [
       240.2,
-      181.6,
-      620.8,
-      199.5
+      186.6,
+      332.8,
+      199.0
      ],
      "confidence": 96.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
+     "quality_flags": []
     },
     {
      "block_id": "p1-b0003",
      "reading_order": 3,
      "level": "line",
-     "text": "(285) 555-1314 - accounts@ borealfilms.com www.borealfilm s.com",
+     "text": "Suite 393",
      "bbox": [
-      165.0,
-      198.9,
-      693.3,
-      229.2
+      351.7,
+      184.7,
+      423.8,
+      197.3
      ],
-     "confidence": 80.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
+     "confidence": 96.0,
+     "quality_flags": []
     },
     {
      "block_id": "p1-b0004",
      "reading_order": 4,
+     "level": "line",
+     "text": "78701 Austin, TX",
+     "bbox": [
+      443.7,
+      182.3,
+      571.8,
+      196.3
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0005",
+     "reading_order": 5,
+     "level": "line",
+     "text": "USA",
+     "bbox": [
+      590.6,
+      181.6,
+      620.8,
+      193.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0006",
+     "reading_order": 6,
+     "level": "line",
+     "text": "(285) 555-1314 - accounts@ borealfilms.com",
+     "bbox": [
+      165.0,
+      201.8,
+      511.3,
+      229.2
+     ],
+     "confidence": 87.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0007",
+     "reading_order": 7,
+     "level": "line",
+     "text": "www.borealfilm s.com",
+     "bbox": [
+      529.0,
+      200.9,
+      693.1,
+      215.5
+     ],
+     "confidence": 80.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0008",
+     "reading_order": 8,
      "level": "line",
      "text": "Number",
      "bbox": [
@@ -99,8 +151,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0005",
-     "reading_order": 5,
+     "block_id": "p1-b0009",
+     "reading_order": 9,
      "level": "line",
      "text": "R-7861",
      "bbox": [
@@ -113,8 +165,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0006",
-     "reading_order": 6,
+     "block_id": "p1-b0010",
+     "reading_order": 10,
      "level": "line",
      "text": "Date",
      "bbox": [
@@ -127,8 +179,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0007",
-     "reading_order": 7,
+     "block_id": "p1-b0011",
+     "reading_order": 11,
      "level": "line",
      "text": "30 Jul 2024",
      "bbox": [
@@ -141,8 +193,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0008",
-     "reading_order": 8,
+     "block_id": "p1-b0012",
+     "reading_order": 12,
      "level": "line",
      "text": "Time",
      "bbox": [
@@ -155,8 +207,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0009",
-     "reading_order": 9,
+     "block_id": "p1-b0013",
+     "reading_order": 13,
      "level": "line",
      "text": "04:58",
      "bbox": [
@@ -169,8 +221,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0010",
-     "reading_order": 10,
+     "block_id": "p1-b0014",
+     "reading_order": 14,
      "level": "line",
      "text": "Transaction",
      "bbox": [
@@ -183,8 +235,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0011",
-     "reading_order": 11,
+     "block_id": "p1-b0015",
+     "reading_order": 15,
      "level": "line",
      "text": "ROO9000",
      "bbox": [
@@ -199,8 +251,8 @@
      ]
     },
     {
-     "block_id": "p1-b0012",
-     "reading_order": 12,
+     "block_id": "p1-b0016",
+     "reading_order": 16,
      "level": "line",
      "text": "Store",
      "bbox": [
@@ -213,8 +265,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0013",
-     "reading_order": 13,
+     "block_id": "p1-b0017",
+     "reading_order": 17,
      "level": "line",
      "text": "#2",
      "bbox": [
@@ -227,8 +279,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0014",
-     "reading_order": 14,
+     "block_id": "p1-b0018",
+     "reading_order": 18,
      "level": "line",
      "text": "Served by",
      "bbox": [
@@ -241,8 +293,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0015",
-     "reading_order": 15,
+     "block_id": "p1-b0019",
+     "reading_order": 19,
      "level": "line",
      "text": "Mike Hillyer",
      "bbox": [
@@ -255,8 +307,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0016",
-     "reading_order": 16,
+     "block_id": "p1-b0020",
+     "reading_order": 20,
      "level": "line",
      "text": "RECEIPT",
      "bbox": [
@@ -269,8 +321,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0017",
-     "reading_order": 17,
+     "block_id": "p1-b0021",
+     "reading_order": 21,
      "level": "line",
      "text": "Rented on",
      "bbox": [
@@ -283,22 +335,36 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0018",
-     "reading_order": 18,
+     "block_id": "p1-b0022",
+     "reading_order": 22,
      "level": "line",
-     "text": "Returned on 8 Aug 2024",
+     "text": "Returned on",
      "bbox": [
-      590.9,
+      591.0,
+      487.6,
+      683.6,
+      500.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0023",
+     "reading_order": 23,
+     "level": "line",
+     "text": "8 Aug 2024",
+     "bbox": [
+      713.9,
       484.6,
       812.7,
-      503.6
+      501.6
      ],
      "confidence": 95.0,
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0019",
-     "reading_order": 19,
+     "block_id": "p1-b0024",
+     "reading_order": 24,
      "level": "line",
      "text": "30 Jul 2024",
      "bbox": [
@@ -311,8 +377,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0020",
-     "reading_order": 20,
+     "block_id": "p1-b0025",
+     "reading_order": 25,
      "level": "line",
      "text": "cu",
      "bbox": [
@@ -325,8 +391,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0021",
-     "reading_order": 21,
+     "block_id": "p1-b0026",
+     "reading_order": 26,
      "level": "line",
      "text": "-",
      "bbox": [
@@ -341,8 +407,8 @@
      ]
     },
     {
-     "block_id": "p1-b0022",
-     "reading_order": 22,
+     "block_id": "p1-b0027",
+     "reading_order": 27,
      "level": "line",
      "text": "Kristina Chambers",
      "bbox": [
@@ -355,8 +421,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0023",
-     "reading_order": 23,
+     "block_id": "p1-b0028",
+     "reading_order": 28,
      "level": "line",
      "text": "544 Tarsus Boulevard",
      "bbox": [
@@ -369,8 +435,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0024",
-     "reading_order": 24,
+     "block_id": "p1-b0029",
+     "reading_order": 29,
      "level": "line",
      "text": "53145 Valle de la Pascua",
      "bbox": [
@@ -383,8 +449,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0025",
-     "reading_order": 25,
+     "block_id": "p1-b0030",
+     "reading_order": 30,
      "level": "line",
      "text": "Venezuela",
      "bbox": [
@@ -399,8 +465,8 @@
      ]
     },
     {
-     "block_id": "p1-b0026",
-     "reading_order": 26,
+     "block_id": "p1-b0031",
+     "reading_order": 31,
      "level": "line",
      "text": "Description",
      "bbox": [
@@ -413,8 +479,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0027",
-     "reading_order": 27,
+     "block_id": "p1-b0032",
+     "reading_order": 32,
      "level": "line",
      "text": "Qty",
      "bbox": [
@@ -427,8 +493,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0028",
-     "reading_order": 28,
+     "block_id": "p1-b0033",
+     "reading_order": 33,
      "level": "line",
      "text": "Amount",
      "bbox": [
@@ -441,8 +507,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0029",
-     "reading_order": 29,
+     "block_id": "p1-b0034",
+     "reading_order": 34,
      "level": "line",
      "text": "South Wait",
      "bbox": [
@@ -455,8 +521,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0030",
-     "reading_order": 30,
+     "block_id": "p1-b0035",
+     "reading_order": 35,
      "level": "line",
      "text": "$2.99",
      "bbox": [
@@ -469,8 +535,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0031",
-     "reading_order": 31,
+     "block_id": "p1-b0036",
+     "reading_order": 36,
      "level": "line",
      "text": "Late return fee",
      "bbox": [
@@ -483,8 +549,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0032",
-     "reading_order": 32,
+     "block_id": "p1-b0037",
+     "reading_order": 37,
      "level": "line",
      "text": "$5.00",
      "bbox": [
@@ -497,8 +563,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0033",
-     "reading_order": 33,
+     "block_id": "p1-b0038",
+     "reading_order": 38,
      "level": "line",
      "text": "Payment",
      "bbox": [
@@ -511,8 +577,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0034",
-     "reading_order": 34,
+     "block_id": "p1-b0039",
+     "reading_order": 39,
      "level": "line",
      "text": "Card Visa se",
      "bbox": [
@@ -527,8 +593,8 @@
      ]
     },
     {
-     "block_id": "p1-b0035",
-     "reading_order": 35,
+     "block_id": "p1-b0040",
+     "reading_order": 40,
      "level": "line",
      "text": "Subtotal",
      "bbox": [
@@ -541,8 +607,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0036",
-     "reading_order": 36,
+     "block_id": "p1-b0041",
+     "reading_order": 41,
      "level": "line",
      "text": "$7.99",
      "bbox": [
@@ -555,8 +621,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0037",
-     "reading_order": 37,
+     "block_id": "p1-b0042",
+     "reading_order": 42,
      "level": "line",
      "text": "method",
      "bbox": [
@@ -569,8 +635,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0038",
-     "reading_order": 38,
+     "block_id": "p1-b0043",
+     "reading_order": 43,
      "level": "line",
      "text": "4848",
      "bbox": [
@@ -583,8 +649,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0039",
-     "reading_order": 39,
+     "block_id": "p1-b0044",
+     "reading_order": 44,
      "level": "line",
      "text": "Amount paid",
      "bbox": [
@@ -597,8 +663,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0040",
-     "reading_order": 40,
+     "block_id": "p1-b0045",
+     "reading_order": 45,
      "level": "line",
      "text": "$7.99",
      "bbox": [
@@ -611,8 +677,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0041",
-     "reading_order": 41,
+     "block_id": "p1-b0046",
+     "reading_order": 46,
      "level": "line",
      "text": "Total",
      "bbox": [
@@ -625,8 +691,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0042",
-     "reading_order": 42,
+     "block_id": "p1-b0047",
+     "reading_order": 47,
      "level": "line",
      "text": "$7.99",
      "bbox": [
@@ -639,8 +705,8 @@
      "quality_flags": []
     },
     {
-     "block_id": "p1-b0043",
-     "reading_order": 43,
+     "block_id": "p1-b0048",
+     "reading_order": 48,
      "level": "line",
      "text": "Keep this receipt for your records.",
      "bbox": [
@@ -655,8 +721,8 @@
      ]
     },
     {
-     "block_id": "p1-b0044",
-     "reading_order": 44,
+     "block_id": "p1-b0049",
+     "reading_order": 49,
      "level": "line",
      "text": "Receipt R-786 1",
      "bbox": [
@@ -671,8 +737,8 @@
      ]
     },
     {
-     "block_id": "p1-b0045",
-     "reading_order": 45,
+     "block_id": "p1-b0050",
+     "reading_order": 50,
      "level": "line",
      "text": "Page 1/2",
      "bbox": [

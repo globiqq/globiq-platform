@@ -1,6 +1,6 @@
 # Globiq OCR component
 
-**Version 0.7** · OCR only · handoff interface 0.1 · offline, CPU only · Windows and Linux
+**Version 0.8** · OCR only · handoff interface 0.1 · offline, CPU only · Windows and Linux
 
 Reads the text on page images for the Globiq Document Agent and returns it in Ragab's handoff format
 (`ocr_response/0.1`). For each requested page it returns:
@@ -26,10 +26,14 @@ those belong to Ragab's side (NLP / integration).
 | [`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md) | Exact definition, unit and denominator of every metric |
 | [`docs/FIELD_VALIDATION.md`](docs/FIELD_VALIDATION.md) | Field-type validation of critical values for the NLP side: API, rules, measured effect |
 | [`docs/LOW_CONFIDENCE.md`](docs/LOW_CONFIDENCE.md) | The `low_confidence` rule: checks, evidence, results, risks on real documents |
+| [`docs/REVIEW_DECISIONS.md`](docs/REVIEW_DECISIONS.md) | `review()`: accepted / needs review / rejected for critical values, and how the policy was chosen |
+| [`docs/RELIABILITY_AUDIT.md`](docs/RELIABILITY_AUDIT.md) | v0.8 audit: root causes, changes, expected benefit and regression risk |
+| [`docs/RELIABILITY_RESULTS.md`](docs/RELIABILITY_RESULTS.md) | v0.7 vs v0.8 on dev, old test and held-out splits; per field, document type, condition; error analysis |
+| [`docs/PRODUCTION_READINESS.md`](docs/PRODUCTION_READINESS.md) | What the evidence supports, known gaps, what is needed before production |
 | [`docs/implementation_rulings.md`](docs/implementation_rulings.md) | Decisions taken where the specification was silent |
-| [`docs/CHANGES_v0.7.md`](docs/CHANGES_v0.7.md), [`v0.6`](docs/CHANGES_v0.6.md), [`v0.5`](docs/CHANGES_v0.5.md), [`v0.4`](docs/CHANGES_v0.4.md), [`v0.3`](docs/CHANGES_v0.3.md) | What changed in each version |
+| [`docs/CHANGES_v0.8.md`](docs/CHANGES_v0.8.md), [`v0.7`](docs/CHANGES_v0.7.md), [`v0.6`](docs/CHANGES_v0.6.md), [`v0.5`](docs/CHANGES_v0.5.md), [`v0.4`](docs/CHANGES_v0.4.md), [`v0.3`](docs/CHANGES_v0.3.md) | What changed in each version |
 | [`handoff_spec/`](handoff_spec/) | Ragab's interface package (unchanged): specification, schemas, validator, samples |
-| [`reports/synthetic-test/ocr_evaluation_report.md`](reports/synthetic-test/ocr_evaluation_report.md) | Latest held-out evaluation report (synthetic data); detailed version in `reports/ocr_eval_test.md` |
+| [`reports/synthetic-holdout/ocr_evaluation_report.md`](reports/synthetic-holdout/ocr_evaluation_report.md) | Held-out evaluation report (synthetic data, scored once); detailed version in `reports/ocr_eval_holdout.md` |
 
 ## Requirements
 
@@ -138,7 +142,9 @@ The generated synthetic dataset (about 230 MB) is not stored in the repository; 
 python -m globiq_ocr.cli evaluate --build eval/ocr                               # 816 documents, a few minutes
 python -m globiq_ocr.cli evaluate --data eval/ocr --split test --limit 30        # quick check
 python -m globiq_ocr.cli evaluate --data eval/ocr --split validation             # families 1-3 (the tuning split)
-python -m globiq_ocr.cli evaluate --data eval/ocr --split test                   # families 4-6, held out, ~10 min
+python -m globiq_ocr.cli evaluate --data eval/ocr --split test                   # families 4-6 (old test split), ~12 min
+python -m globiq_ocr.cli evaluate --build eval/ocr_holdout --split holdout      # held-out split: families 4-6, new seeds
+python -m globiq_ocr.cli evaluate --data eval/ocr_holdout --split holdout       # score it (once per version)
 python -m globiq_ocr.cli evaluate --data eval/ocr --split test --rescore         # re-score saved responses, no OCR
 ```
 
@@ -166,21 +172,21 @@ overwrites earlier reports for the same split; copy them first if you want to co
 file) are scored like synthetic pages; pages with `"items": null`, or documents without a truth file, count only for
 processing time and failure rate.
 
-**All current numbers are synthetic-data results.** They are not real-world accuracy figures. Latest held-out test
-results (`reports/synthetic-test/ocr_evaluation_report.md`):
+**All current numbers are synthetic-data results.** They are not real-world accuracy figures, and they do not
+justify unattended production use (`docs/PRODUCTION_READINESS.md`). v0.8 on the held-out split, scored once
+(`reports/synthetic-holdout/ocr_evaluation_report.md`; v0.7 vs v0.8 on every split: `docs/RELIABILITY_RESULTS.md`):
 
 | Metric | Value |
 |---|---|
-| CER / character accuracy | 2.53% / 97.80% (of 254,650 characters) |
-| WER, raw / normalized | 9.25% / 8.62% (of 42,150 words) |
-| Exact lines / exact pages | 89.83% (14,005 / 15,591) / 36.12% (151 / 418) |
-| Detection precision / recall / F1 (IoU ≥ 0.5) | 85.75% / 66.77% / 75.08% |
-| Critical values copied exactly / critical CER | 84.29% (7,900 / 9,372) / 5.16% |
-| Wrong lines flagged `low_confidence` (recall / precision) | 71.69% (1,137 / 1,586) / 66.49% |
-| Wrong critical values without a `low_confidence` warning | 351 of 1,026 |
-| Critical values correct after field validation (convention known) / wrong values neither flagged nor rejected | 88.45% (8,290 / 9,372) / 49 of 1,026 |
-| Pages failed | 3 of 439 (all three are the seeded corrupt files) |
-| Seconds per page (per-document mean): average / median / max | 3.13 / 3.05 / 5.87 (loaded 2-core container) |
+| CER / character accuracy | 0.99% / 99.28% (of 256,030 characters) |
+| WER, raw / normalized | 4.78% / 4.57% (of 42,370 words) |
+| Exact lines / exact pages | 94.62% (17,669 / 18,673) / 28.10% (120 / 427) |
+| Detection precision / recall / F1 (IoU ≥ 0.5) | 95.40% / 88.25% / 91.69% |
+| Critical values copied exactly (visible) / critical CER | 91.40% (8,368 / 9,155) / 2.00% |
+| Critical values: accepted / needs review / rejected / missing | 6,884 / 1,977 / 219 / 75 (of 9,155) |
+| Wrong critical values auto-accepted / accuracy of accepted values | 17 of 601 wrong values / 99.75% |
+| Wrong lines flagged `low_confidence` (recall / precision) | 52.49% (527 / 1,004) / 48.93% |
+| Seconds per page: median / p95 | 2.56 / 5.11 (loaded 2-core container) |
 
 Metric definitions: [`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md).
 
@@ -221,6 +227,17 @@ numbers only when exactly one repair fits and the line was not flagged `low_conf
 from globiq_ocr.field_validation import validate
 validate("iban", "GB580FX103603665258293").value        # 'GB58OFXI03603665258293' (checksum-confirmed)
 validate("amount", "5141", decimal_separator=".", decimals=2).reason   # 'wrong_decimals' -> review
+```
+
+`validate()` says whether a value is well formed; `review()` says what may be done with it (v0.8). It returns
+**accepted / needs_review / rejected** with the raw value, extracted value, validation status, every reason, the line
+confidence and the source box. A format or checksum pass alone never accepts a value, and a correction is never
+auto-accepted. See [`docs/REVIEW_DECISIONS.md`](docs/REVIEW_DECISIONS.md).
+
+```python
+from globiq_ocr.field_validation import review_block_value
+r = review_block_value("amount", "1,234.56", block, page, decimal_separator=".", decimals=2)
+r.decision, r.reasons, r.source_box
 ```
 
 ## Security in brief

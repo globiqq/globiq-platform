@@ -5,7 +5,7 @@
   "name": "tesseract",
   "version": "5.3.4",
   "confidence_semantics": "Tesseract 5.3.4 LSTM word confidence, 0-100 (higher = more certain; not a calibrated probability). A line's value is the lowest word confidence among its words.",
-  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass over a cleaned copy of the page reads different text at the same place, or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups thousands. The text itself is never changed. Threshold and checks chosen on synthetic development documents; not universal."
+  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass reads different text at the same place (over a cleaned copy of the page; on pages flagged blurry, the line is read from a sharpened copy and checked against a differently sharpened copy), or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups thousands. The text itself is never changed. Threshold and checks chosen on synthetic development documents; not universal."
  },
  "pages": [
   {
@@ -27,28 +27,30 @@
      "block_id": "p1-b0000",
      "reading_order": 0,
      "level": "line",
-     "text": "PURCHASE ORDER",
+     "text": "a ha",
      "bbox": [
-      630.0,
-      128.6,
-      1082.2,
-      184.6
+      170.2,
+      83.4,
+      184.4,
+      88.5
      ],
-     "confidence": 95.0,
-     "quality_flags": []
+     "confidence": 18.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
     },
     {
      "block_id": "p1-b0001",
      "reading_order": 1,
      "level": "line",
-     "text": "Number",
+     "text": "TP)",
      "bbox": [
-      631.7,
-      202.1,
-      694.7,
-      216.1
+      256.3,
+      71.4,
+      296.7,
+      82.3
      ],
-     "confidence": 67.0,
+     "confidence": 39.0,
      "quality_flags": [
       "low_confidence"
      ]
@@ -57,28 +59,30 @@
      "block_id": "p1-b0002",
      "reading_order": 2,
      "level": "line",
-     "text": "PO-2015-234575",
+     "text": "a",
      "bbox": [
-      776.4,
-      188.5,
-      931.5,
-      211.1
+      236.4,
+      95.4,
+      246.1,
+      100.3
      ],
-     "confidence": 80.0,
-     "quality_flags": []
+     "confidence": 21.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
     },
     {
      "block_id": "p1-b0003",
      "reading_order": 3,
      "level": "line",
-     "text": "tris Distribution inc.",
+     "text": "ied",
      "bbox": [
-      102.5,
-      235.0,
-      310.0,
-      270.0
+      246.8,
+      81.6,
+      272.4,
+      96.8
      ],
-     "confidence": 86.0,
+     "confidence": 39.0,
      "quality_flags": [
       "low_confidence"
      ]
@@ -87,42 +91,46 @@
      "block_id": "p1-b0004",
      "reading_order": 4,
      "level": "line",
-     "text": "Date",
+     "text": "a",
      "bbox": [
-      633.1,
-      231.3,
-      670.1,
-      245.1
+      292.1,
+      87.2,
+      311.0,
+      96.6
      ],
-     "confidence": 83.0,
-     "quality_flags": []
+     "confidence": 59.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
     },
     {
      "block_id": "p1-b0005",
      "reading_order": 5,
      "level": "line",
-     "text": "1 Sep 2015",
+     "text": "T4",
      "bbox": [
-      830.2,
-      214.9,
-      935.2,
-      243.4
+      476.3,
+      77.6,
+      486.4,
+      80.1
      ],
-     "confidence": 92.0,
-     "quality_flags": []
+     "confidence": 39.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
     },
     {
      "block_id": "p1-b0006",
      "reading_order": 6,
      "level": "line",
-     "text": "fresh puppies \"euate debvery natrornante",
+     "text": "i,",
      "bbox": [
-      106.4,
-      256.6,
-      460.2,
-      287.9
+      210.0,
+      98.9,
+      224.4,
+      107.6
      ],
-     "confidence": 0.0,
+     "confidence": 7.0,
      "quality_flags": [
       "low_confidence"
      ]
@@ -131,14 +139,14 @@
      "block_id": "p1-b0007",
      "reading_order": 7,
      "level": "line",
-     "text": "Deirery date",
+     "text": "CE",
      "bbox": [
-      634.5,
-      257.4,
-      741.5,
-      276.1
+      295.7,
+      100.4,
+      307.9,
+      105.4
      ],
-     "confidence": 26.0,
+     "confidence": 74.0,
      "quality_flags": [
       "low_confidence"
      ]
@@ -147,28 +155,30 @@
      "block_id": "p1-b0008",
      "reading_order": 8,
      "level": "line",
-     "text": "5 Oct 2015",
+     "text": "+",
      "bbox": [
-      834.1,
-      244.0,
-      934.6,
-      272.8
+      299.0,
+      95.3,
+      308.6,
+      99.8
      ],
-     "confidence": 93.0,
-     "quality_flags": []
+     "confidence": 30.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
     },
     {
      "block_id": "p1-b0009",
      "reading_order": 9,
      "level": "line",
-     "text": "189 Oak Street",
+     "text": "pe",
      "bbox": [
-      109.1,
-      291.9,
-      231.0,
-      319.8
+      288.0,
+      105.9,
+      307.3,
+      113.8
      ],
-     "confidence": 77.0,
+     "confidence": 34.0,
      "quality_flags": [
       "low_confidence"
      ]
@@ -177,14 +187,14 @@
      "block_id": "p1-b0010",
      "reading_order": 10,
      "level": "line",
-     "text": "02120 Boston, MA",
+     "text": "AL",
      "bbox": [
-      107.7,
-      314.0,
-      259.2,
-      343.9
+      119.3,
+      127.4,
+      134.7,
+      136.6
      ],
-     "confidence": 79.0,
+     "confidence": 61.0,
      "quality_flags": [
       "low_confidence"
      ]
@@ -193,14 +203,14 @@
      "block_id": "p1-b0011",
      "reading_order": 11,
      "level": "line",
-     "text": "ACOouN fo",
+     "text": "Pe",
      "bbox": [
-      635.9,
-      287.1,
-      726.8,
-      302.5
+      179.8,
+      115.5,
+      193.9,
+      128.1
      ],
-     "confidence": 0.0,
+     "confidence": 28.0,
      "quality_flags": [
       "low_confidence"
      ]
@@ -209,14 +219,14 @@
      "block_id": "p1-b0012",
      "reading_order": 12,
      "level": "line",
-     "text": "s",
+     "text": "Ft fan’",
      "bbox": [
-      923.5,
-      274.4,
-      935.2,
-      290.0
+      214.6,
+      108.1,
+      272.7,
+      134.4
      ],
-     "confidence": 39.0,
+     "confidence": 18.0,
      "quality_flags": [
       "low_confidence"
      ]
@@ -225,28 +235,30 @@
      "block_id": "p1-b0013",
      "reading_order": 13,
      "level": "line",
-     "text": "USA",
+     "text": "ue |",
      "bbox": [
-      109.5,
-      344.7,
-      144.1,
-      360.3
+      235.9,
+      125.7,
+      270.7,
+      143.9
      ],
-     "confidence": 96.0,
-     "quality_flags": []
+     "confidence": 14.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
     },
     {
      "block_id": "p1-b0014",
      "reading_order": 14,
      "level": "line",
-     "text": "Ragquested Dy Margaret Peacock",
+     "text": "1’",
      "bbox": [
-      636.6,
-      300.8,
-      939.3,
-      338.0
+      212.6,
+      140.4,
+      226.1,
+      152.0
      ],
-     "confidence": 15.0,
+     "confidence": 43.0,
      "quality_flags": [
       "low_confidence"
      ]
@@ -255,30 +267,28 @@
      "block_id": "p1-b0015",
      "reading_order": 15,
      "level": "line",
-     "text": "Phone: (949) 555-4560",
+     "text": "it",
      "bbox": [
-      111.1,
       359.5,
-      300.5,
-      383.3
+      136.0,
+      366.9,
+      143.9
      ],
-     "confidence": 58.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
+     "confidence": 80.0,
+     "quality_flags": []
     },
     {
      "block_id": "p1-b0016",
      "reading_order": 16,
      "level": "line",
-     "text": "Carrier",
+     "text": "=\"",
      "bbox": [
-      637.7,
-      346.5,
-      690.7,
-      360.5
+      96.2,
+      237.1,
+      110.8,
+      241.8
      ],
-     "confidence": 51.0,
+     "confidence": 66.0,
      "quality_flags": [
       "low_confidence"
      ]
@@ -287,58 +297,12 @@
      "block_id": "p1-b0017",
      "reading_order": 17,
      "level": "line",
-     "text": "Speedy Express",
+     "text": "1. :",
      "bbox": [
-      789.8,
-      329.8,
-      939.2,
-      359.1
-     ],
-     "confidence": 94.0,
-     "quality_flags": []
-    },
-    {
-     "block_id": "p1-b0018",
-     "reading_order": 18,
-     "level": "line",
-     "text": "COUNTS",
-     "bbox": [
-      112.1,
-      386.5,
-      199.5,
-      410.7
-     ],
-     "confidence": 5.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0019",
-     "reading_order": 19,
-     "level": "line",
-     "text": "Aion Com",
-     "bbox": [
-      246.5,
-      378.7,
-      360.3,
-      404.2
-     ],
-     "confidence": 36.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0020",
-     "reading_order": 20,
-     "level": "line",
-     "text": "rare MAN DUTEON Com",
-     "bbox": [
-      111.3,
-      403.9,
-      315.0,
-      434.3
+      123.2,
+      235.7,
+      161.0,
+      255.5
      ],
      "confidence": 0.0,
      "quality_flags": [
@@ -346,8 +310,702 @@
      ]
     },
     {
+     "block_id": "p1-b0018",
+     "reading_order": 18,
+     "level": "line",
+     "text": "ARE os |",
+     "bbox": [
+      119.6,
+      151.1,
+      201.9,
+      172.1
+     ],
+     "confidence": 26.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0019",
+     "reading_order": 19,
+     "level": "line",
+     "text": "1D",
+     "bbox": [
+      121.3,
+      188.7,
+      149.2,
+      207.5
+     ],
+     "confidence": 88.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0020",
+     "reading_order": 20,
+     "level": "line",
+     "text": "AN =",
+     "bbox": [
+      172.8,
+      207.3,
+      200.1,
+      215.1
+     ],
+     "confidence": 21.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
      "block_id": "p1-b0021",
      "reading_order": 21,
+     "level": "line",
+     "text": "os",
+     "bbox": [
+      177.1,
+      213.2,
+      202.1,
+      244.8
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0022",
+     "reading_order": 22,
+     "level": "line",
+     "text": "ll as",
+     "bbox": [
+      211.4,
+      228.9,
+      239.8,
+      248.7
+     ],
+     "confidence": 26.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0023",
+     "reading_order": 23,
+     "level": "line",
+     "text": "“ti",
+     "bbox": [
+      220.4,
+      188.2,
+      241.0,
+      200.7
+     ],
+     "confidence": 49.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0024",
+     "reading_order": 24,
+     "level": "line",
+     "text": "At,",
+     "bbox": [
+      233.7,
+      213.5,
+      247.1,
+      224.1
+     ],
+     "confidence": 55.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0025",
+     "reading_order": 25,
+     "level": "line",
+     "text": "al",
+     "bbox": [
+      258.2,
+      152.0,
+      265.5,
+      158.8
+     ],
+     "confidence": 52.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0026",
+     "reading_order": 26,
+     "level": "line",
+     "text": "Number",
+     "bbox": [
+      626.3,
+      194.4,
+      698.5,
+      224.4
+     ],
+     "confidence": 66.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0027",
+     "reading_order": 27,
+     "level": "line",
+     "text": "PURCHASE ORDER",
+     "bbox": [
+      628.9,
+      106.2,
+      1071.3,
+      208.1
+     ],
+     "confidence": 54.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0028",
+     "reading_order": 28,
+     "level": "line",
+     "text": "PO-2015-234575",
+     "bbox": [
+      776.2,
+      183.9,
+      935.2,
+      215.5
+     ],
+     "confidence": 75.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0029",
+     "reading_order": 29,
+     "level": "line",
+     "text": "|",
+     "bbox": [
+      1095.4,
+      104.4,
+      1119.2,
+      183.8
+     ],
+     "confidence": 44.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0030",
+     "reading_order": 30,
+     "level": "line",
+     "text": "Hs rte",
+     "bbox": [
+      135.0,
+      252.0,
+      197.3,
+      271.5
+     ],
+     "confidence": 18.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0031",
+     "reading_order": 31,
+     "level": "line",
+     "text": "11e",
+     "bbox": [
+      217.3,
+      246.6,
+      234.6,
+      254.9
+     ],
+     "confidence": 34.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0032",
+     "reading_order": 32,
+     "level": "line",
+     "text": "reilabie Gelyery nai,",
+     "bbox": [
+      229.5,
+      250.3,
+      466.4,
+      285.8
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0033",
+     "reading_order": 33,
+     "level": "line",
+     "text": "Ome",
+     "bbox": [
+      631.6,
+      231.8,
+      670.7,
+      246.7
+     ],
+     "confidence": 69.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0034",
+     "reading_order": 34,
+     "level": "line",
+     "text": "1 Sep 2015",
+     "bbox": [
+      824.4,
+      209.5,
+      932.9,
+      247.2
+     ],
+     "confidence": 53.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0035",
+     "reading_order": 35,
+     "level": "line",
+     "text": "ut",
+     "bbox": [
+      100.3,
+      301.9,
+      118.1,
+      309.7
+     ],
+     "confidence": 64.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0036",
+     "reading_order": 36,
+     "level": "line",
+     "text": "pi Street",
+     "bbox": [
+      155.3,
+      286.6,
+      236.9,
+      316.0
+     ],
+     "confidence": 21.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0037",
+     "reading_order": 37,
+     "level": "line",
+     "text": "DMC",
+     "bbox": [
+      191.3,
+      310.1,
+      206.1,
+      316.3
+     ],
+     "confidence": 41.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0038",
+     "reading_order": 38,
+     "level": "line",
+     "text": "ars",
+     "bbox": [
+      195.2,
+      287.2,
+      213.9,
+      291.6
+     ],
+     "confidence": 31.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0039",
+     "reading_order": 39,
+     "level": "line",
+     "text": "a,",
+     "bbox": [
+      237.0,
+      292.5,
+      247.6,
+      306.0
+     ],
+     "confidence": 35.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0040",
+     "reading_order": 40,
+     "level": "line",
+     "text": "Der ary dat",
+     "bbox": [
+      632.5,
+      257.3,
+      732.6,
+      277.7
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0041",
+     "reading_order": 41,
+     "level": "line",
+     "text": "5",
+     "bbox": [
+      832.0,
+      247.3,
+      845.4,
+      266.4
+     ],
+     "confidence": 93.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0042",
+     "reading_order": 42,
+     "level": "line",
+     "text": "Oct 2015",
+     "bbox": [
+      848.4,
+      241.5,
+      935.2,
+      283.1
+     ],
+     "confidence": 86.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0043",
+     "reading_order": 43,
+     "level": "line",
+     "text": "ACCOR Ho.",
+     "bbox": [
+      634.9,
+      286.6,
+      728.4,
+      304.1
+     ],
+     "confidence": 17.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0044",
+     "reading_order": 44,
+     "level": "line",
+     "text": "3",
+     "bbox": [
+      915.0,
+      274.4,
+      935.2,
+      290.4
+     ],
+     "confidence": 49.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0045",
+     "reading_order": 45,
+     "level": "line",
+     "text": "Hf",
+     "bbox": [
+      63.9,
+      324.7,
+      81.3,
+      344.5
+     ],
+     "confidence": 22.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0046",
+     "reading_order": 46,
+     "level": "line",
+     "text": "=",
+     "bbox": [
+      137.1,
+      336.7,
+      152.4,
+      345.5
+     ],
+     "confidence": 88.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0047",
+     "reading_order": 47,
+     "level": "line",
+     "text": "Du",
+     "bbox": [
+      204.0,
+      343.0,
+      218.9,
+      354.2
+     ],
+     "confidence": 50.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0048",
+     "reading_order": 48,
+     "level": "line",
+     "text": "Requested",
+     "bbox": [
+      636.2,
+      313.9,
+      722.9,
+      334.0
+     ],
+     "confidence": 60.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0049",
+     "reading_order": 49,
+     "level": "line",
+     "text": "ty",
+     "bbox": [
+      728.3,
+      317.7,
+      746.4,
+      330.1
+     ],
+     "confidence": 73.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0050",
+     "reading_order": 50,
+     "level": "line",
+     "text": "Margaret",
+     "bbox": [
+      768.0,
+      305.3,
+      857.5,
+      333.1
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0051",
+     "reading_order": 51,
+     "level": "line",
+     "text": "Peacock",
+     "bbox": [
+      858.2,
+      287.4,
+      937.8,
+      327.1
+     ],
+     "confidence": 88.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0052",
+     "reading_order": 52,
+     "level": "line",
+     "text": "555-4560",
+     "bbox": [
+      218.8,
+      356.5,
+      301.1,
+      379.5
+     ],
+     "confidence": 58.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0053",
+     "reading_order": 53,
+     "level": "line",
+     "text": "AT = Or",
+     "bbox": [
+      640.2,
+      345.8,
+      693.4,
+      363.9
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0054",
+     "reading_order": 54,
+     "level": "line",
+     "text": "Speedy Express",
+     "bbox": [
+      791.8,
+      329.8,
+      940.7,
+      359.5
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0055",
+     "reading_order": 55,
+     "level": "line",
+     "text": "a",
+     "bbox": [
+      71.4,
+      395.3,
+      90.6,
+      401.2
+     ],
+     "confidence": 57.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0056",
+     "reading_order": 56,
+     "level": "line",
+     "text": "ste",
+     "bbox": [
+      107.4,
+      384.1,
+      136.7,
+      403.0
+     ],
+     "confidence": 55.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0057",
+     "reading_order": 57,
+     "level": "line",
+     "text": "a4",
+     "bbox": [
+      291.7,
+      387.8,
+      306.0,
+      394.0
+     ],
+     "confidence": 40.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0058",
+     "reading_order": 58,
+     "level": "line",
+     "text": "se",
+     "bbox": [
+      79.6,
+      399.7,
+      103.8,
+      416.8
+     ],
+     "confidence": 37.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0059",
+     "reading_order": 59,
+     "level": "line",
+     "text": "[=",
+     "bbox": [
+      38.3,
+      414.9,
+      48.1,
+      423.4
+     ],
+     "confidence": 51.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0060",
+     "reading_order": 60,
+     "level": "line",
+     "text": "LE",
+     "bbox": [
+      95.3,
+      415.0,
+      108.3,
+      425.1
+     ],
+     "confidence": 50.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0061",
+     "reading_order": 61,
+     "level": "line",
+     "text": "21%",
+     "bbox": [
+      130.6,
+      429.2,
+      145.8,
+      434.9
+     ],
+     "confidence": 61.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0062",
+     "reading_order": 62,
      "level": "line",
      "text": "EN 22 1405483",
      "bbox": [
@@ -362,15 +1020,15 @@
      ]
     },
     {
-     "block_id": "p1-b0022",
-     "reading_order": 22,
+     "block_id": "p1-b0063",
+     "reading_order": 63,
      "level": "line",
-     "text": "ve Noes",
+     "text": "1",
      "bbox": [
-      120.1,
-      489.9,
-      173.9,
-      500.5
+      68.4,
+      457.8,
+      72.1,
+      462.0
      ],
      "confidence": 0.0,
      "quality_flags": [
@@ -378,63 +1036,15 @@
      ]
     },
     {
-     "block_id": "p1-b0023",
-     "reading_order": 23,
+     "block_id": "p1-b0064",
+     "reading_order": 64,
      "level": "line",
-     "text": "DELIVER",
+     "text": "tr",
      "bbox": [
-      624.5,
-      465.0,
-      681.8,
-      475.8
-     ],
-     "confidence": 41.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0024",
-     "reading_order": 24,
-     "level": "line",
-     "text": "Cooperative de Quesos ‘Las Cabras’",
-     "bbox": [
-      117.1,
-      495.8,
-      482.3,
-      536.6
-     ],
-     "confidence": 66.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0025",
-     "reading_order": 25,
-     "level": "line",
-     "text": "iris Distribution inc.",
-     "bbox": [
-      622.5,
-      478.8,
-      829.9,
-      511.4
-     ],
-     "confidence": 29.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0026",
-     "reading_order": 26,
-     "level": "line",
-     "text": "Attn Antomo dei Vaile Saavedra",
-     "bbox": [
-      118.8,
-      524.7,
-      384.0,
-      557.6
+      63.6,
+      461.8,
+      72.5,
+      471.7
      ],
      "confidence": 64.0,
      "quality_flags": [
@@ -442,31 +1052,249 @@
      ]
     },
     {
-     "block_id": "p1-b0027",
-     "reading_order": 27,
+     "block_id": "p1-b0065",
+     "reading_order": 65,
      "level": "line",
-     "text": "189 Osk Street",
+     "text": "ail",
      "bbox": [
-      627.7,
-      506.3,
-      750.1,
-      533.7
+      66.6,
+      471.8,
+      83.8,
+      488.6
      ],
-     "confidence": 61.0,
+     "confidence": 46.0,
      "quality_flags": [
       "low_confidence"
      ]
     },
     {
-     "block_id": "p1-b0028",
-     "reading_order": 28,
+     "block_id": "p1-b0066",
+     "reading_order": 66,
      "level": "line",
-     "text": "Calle Get Rosai 4",
+     "text": "ees",
      "bbox": [
-      119.9,
-      553.4,
-      257.2,
-      580.1
+      137.2,
+      472.6,
+      168.7,
+      483.6
+     ],
+     "confidence": 32.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0067",
+     "reading_order": 67,
+     "level": "line",
+     "text": "y",
+     "bbox": [
+      137.8,
+      462.7,
+      166.8,
+      476.6
+     ],
+     "confidence": 35.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0068",
+     "reading_order": 68,
+     "level": "line",
+     "text": "DAELISER FO",
+     "bbox": [
+      624.0,
+      462.7,
+      708.4,
+      477.8
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0069",
+     "reading_order": 69,
+     "level": "line",
+     "text": "ee",
+     "bbox": [
+      42.6,
+      512.4,
+      82.4,
+      542.8
+     ],
+     "confidence": 47.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0070",
+     "reading_order": 70,
+     "level": "line",
+     "text": "ul",
+     "bbox": [
+      71.8,
+      537.4,
+      82.1,
+      544.9
+     ],
+     "confidence": 11.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0071",
+     "reading_order": 71,
+     "level": "line",
+     "text": "de Quesos ‘Las Cabras",
+     "bbox": [
+      243.9,
+      495.2,
+      475.4,
+      531.9
+     ],
+     "confidence": 88.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0072",
+     "reading_order": 72,
+     "level": "line",
+     "text": "iris Distribution Inc.",
+     "bbox": [
+      624.6,
+      480.4,
+      828.2,
+      506.8
+     ],
+     "confidence": 31.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0073",
+     "reading_order": 73,
+     "level": "line",
+     "text": "|: ie",
+     "bbox": [
+      43.5,
+      540.4,
+      104.1,
+      567.3
+     ],
+     "confidence": 48.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0074",
+     "reading_order": 74,
+     "level": "line",
+     "text": "Vaile Saavedra",
+     "bbox": [
+      260.7,
+      525.7,
+      383.8,
+      547.1
+     ],
+     "confidence": 66.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0075",
+     "reading_order": 75,
+     "level": "line",
+     "text": "189 Hak Street",
+     "bbox": [
+      627.6,
+      504.8,
+      750.6,
+      533.7
+     ],
+     "confidence": 75.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0076",
+     "reading_order": 76,
+     "level": "line",
+     "text": "yy",
+     "bbox": [
+      45.8,
+      568.3,
+      53.7,
+      577.7
+     ],
+     "confidence": 41.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0077",
+     "reading_order": 77,
+     "level": "line",
+     "text": "02110 Boston, MA",
+     "bbox": [
+      626.9,
+      529.4,
+      777.9,
+      551.8
+     ],
+     "confidence": 80.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0078",
+     "reading_order": 78,
+     "level": "line",
+     "text": "_ 33007 Oviedo",
+     "bbox": [
+      107.9,
+      573.9,
+      237.7,
+      600.2
+     ],
+     "confidence": 87.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0079",
+     "reading_order": 79,
+     "level": "line",
+     "text": "USA",
+     "bbox": [
+      627.5,
+      557.5,
+      663.6,
+      573.3
+     ],
+     "confidence": 93.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0080",
+     "reading_order": 80,
+     "level": "line",
+     "text": "RE",
+     "bbox": [
+      54.5,
+      623.7,
+      68.9,
+      632.3
      ],
      "confidence": 52.0,
      "quality_flags": [
@@ -474,158 +1302,48 @@
      ]
     },
     {
-     "block_id": "p1-b0029",
-     "reading_order": 29,
+     "block_id": "p1-b0081",
+     "reading_order": 81,
      "level": "line",
-     "text": "02110 Boston, MA",
+     "text": "RER",
      "bbox": [
-      624.8,
-      527.9,
-      779.3,
-      558.4
+      63.2,
+      637.6,
+      80.7,
+      650.4
      ],
-     "confidence": 81.0,
+     "confidence": 32.0,
      "quality_flags": [
       "low_confidence"
      ]
     },
     {
-     "block_id": "p1-b0030",
-     "reading_order": 30,
+     "block_id": "p1-b0082",
+     "reading_order": 82,
      "level": "line",
-     "text": "33007 Oviedo",
+     "text": "= at ‘Spain",
      "bbox": [
-      122.6,
-      578.4,
-      236.6,
-      598.0
+      69.0,
+      599.2,
+      170.4,
+      634.6
      ],
-     "confidence": 91.0,
-     "quality_flags": []
-    },
-    {
-     "block_id": "p1-b0031",
-     "reading_order": 31,
-     "level": "line",
-     "text": "USA",
-     "bbox": [
-      628.0,
-      558.1,
-      662.6,
-      572.7
-     ],
-     "confidence": 95.0,
-     "quality_flags": []
-    },
-    {
-     "block_id": "p1-b0032",
-     "reading_order": 32,
-     "level": "line",
-     "text": "Spon",
-     "bbox": [
-      122.7,
-      603.8,
-      168.4,
-      621.5
-     ],
-     "confidence": 37.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0033",
-     "reading_order": 33,
-     "level": "line",
-     "text": "Phone. (949) 555-4560",
-     "bbox": [
-      629.0,
-      571.4,
-      819.6,
-      596.2
-     ],
-     "confidence": 72.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0034",
-     "reading_order": 34,
-     "level": "line",
-     "text": "Phone: (98) 598 76 54",
-     "bbox": [
-      123.1,
-      616.5,
-      308.0,
-      648.5
-     ],
-     "confidence": 89.0,
+     "confidence": 21.0,
      "quality_flags": [
       "low_confidence",
       "occluded"
      ]
     },
     {
-     "block_id": "p1-b0035",
-     "reading_order": 35,
+     "block_id": "p1-b0083",
+     "reading_order": 83,
      "level": "line",
-     "text": "ME —",
+     "text": "1981 598 76 54",
      "bbox": [
-      199.1,
-      693.8,
-      241.3,
-      709.8
-     ],
-     "confidence": 30.0,
-     "quality_flags": [
-      "low_confidence",
-      "occluded"
-     ]
-    },
-    {
-     "block_id": "p1-b0036",
-     "reading_order": 36,
-     "level": "line",
-     "text": "22",
-     "bbox": [
-      379.3,
-      693.4,
-      394.0,
-      698.6
-     ],
-     "confidence": 78.0,
-     "quality_flags": [
-      "low_confidence",
-      "occluded"
-     ]
-    },
-    {
-     "block_id": "p1-b0037",
-     "reading_order": 37,
-     "level": "line",
-     "text": "012",
-     "bbox": [
-      138.6,
-      725.9,
-      169.8,
-      741.8
-     ],
-     "confidence": 53.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0038",
-     "reading_order": 38,
-     "level": "line",
-     "text": "Questo Manchego Ls Pastora",
-     "bbox": [
-      263.9,
-      708.2,
-      501.1,
-      740.7
+      181.6,
+      607.0,
+      307.6,
+      647.1
      ],
      "confidence": 73.0,
      "quality_flags": [
@@ -634,208 +1352,376 @@
      ]
     },
     {
-     "block_id": "p1-b0039",
-     "reading_order": 39,
+     "block_id": "p1-b0084",
+     "reading_order": 84,
      "level": "line",
-     "text": "43",
+     "text": "Prone: (949) 555-4560",
      "bbox": [
-      705.5,
-      699.2,
-      726.1,
-      714.6
+      628.5,
+      570.5,
+      819.1,
+      596.7
      ],
-     "confidence": 83.0,
+     "confidence": 60.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0085",
+     "reading_order": 85,
+     "level": "line",
+     "text": "pee ai",
+     "bbox": [
+      104.7,
+      644.9,
+      166.4,
+      663.9
+     ],
+     "confidence": 16.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0086",
+     "reading_order": 86,
+     "level": "line",
+     "text": "es",
+     "bbox": [
+      63.8,
+      669.3,
+      97.3,
+      682.4
+     ],
+     "confidence": 30.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0087",
+     "reading_order": 87,
+     "level": "line",
+     "text": "ay",
+     "bbox": [
+      109.8,
+      659.8,
+      128.4,
+      672.7
+     ],
+     "confidence": 44.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0088",
+     "reading_order": 88,
+     "level": "line",
+     "text": "So",
+     "bbox": [
+      122.8,
+      668.5,
+      144.5,
+      674.6
+     ],
+     "confidence": 28.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0089",
+     "reading_order": 89,
+     "level": "line",
+     "text": "r",
+     "bbox": [
+      63.7,
+      679.5,
+      73.4,
+      694.9
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0090",
+     "reading_order": 90,
+     "level": "line",
+     "text": "pi",
+     "bbox": [
+      89.9,
+      683.3,
+      108.9,
+      704.7
+     ],
+     "confidence": 41.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0091",
+     "reading_order": 91,
+     "level": "line",
+     "text": "Detiris",
+     "bbox": [
+      265.7,
+      681.9,
+      321.1,
+      694.6
+     ],
+     "confidence": 64.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0092",
+     "reading_order": 92,
+     "level": "line",
+     "text": "on",
+     "bbox": [
+      342.7,
+      682.6,
+      359.1,
+      691.3
+     ],
+     "confidence": 94.0,
      "quality_flags": [
       "occluded"
      ]
     },
     {
-     "block_id": "p1-b0040",
-     "reading_order": 40,
+     "block_id": "p1-b0093",
+     "reading_order": 93,
      "level": "line",
-     "text": "$348.00",
+     "text": "Oty",
+     "bbox": [
+      695.7,
+      662.2,
+      724.3,
+      676.6
+     ],
+     "confidence": 82.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0094",
+     "reading_order": 94,
+     "level": "line",
+     "text": "Veit price",
+     "bbox": [
+      781.5,
+      655.0,
+      860.6,
+      672.4
+     ],
+     "confidence": 72.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0095",
+     "reading_order": 95,
+     "level": "line",
+     "text": "Disc",
+     "bbox": [
+      910.4,
+      651.0,
+      943.4,
+      664.1
+     ],
+     "confidence": 88.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0096",
+     "reading_order": 96,
+     "level": "line",
+     "text": "Asrount",
+     "bbox": [
+      1033.8,
+      644.0,
+      1096.2,
+      658.5
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0097",
+     "reading_order": 97,
+     "level": "line",
+     "text": "Es",
+     "bbox": [
+      51.6,
+      707.6,
+      72.0,
+      728.6
+     ],
+     "confidence": 2.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0098",
+     "reading_order": 98,
+     "level": "line",
+     "text": "A",
+     "bbox": [
+      106.9,
+      712.0,
+      124.6,
+      718.9
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0099",
+     "reading_order": 99,
+     "level": "line",
+     "text": "Pi",
+     "bbox": [
+      95.0,
+      725.2,
+      112.5,
+      736.5
+     ],
+     "confidence": 36.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0100",
+     "reading_order": 100,
+     "level": "line",
+     "text": "O12",
+     "bbox": [
+      137.5,
+      723.2,
+      173.4,
+      744.9
+     ],
+     "confidence": 62.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0101",
+     "reading_order": 101,
+     "level": "line",
+     "text": "Quito Manchego Ls Pastoral",
+     "bbox": [
+      263.3,
+      705.8,
+      499.2,
+      742.2
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0102",
+     "reading_order": 102,
+     "level": "line",
+     "text": "43",
+     "bbox": [
+      705.4,
+      698.6,
+      726.7,
+      715.1
+     ],
+     "confidence": 93.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0103",
+     "reading_order": 103,
+     "level": "line",
+     "text": "$35.00",
      "bbox": [
       806.8,
       692.4,
       864.0,
       710.2
      ],
-     "confidence": 68.0,
+     "confidence": 64.0,
      "quality_flags": [
       "low_confidence",
       "occluded"
      ]
     },
     {
-     "block_id": "p1-b0041",
-     "reading_order": 41,
+     "block_id": "p1-b0104",
+     "reading_order": 104,
      "level": "line",
-     "text": ".",
-     "bbox": [
-      946.0,
-      695.2,
-      950.7,
-      698.9
-     ],
-     "confidence": 20.0,
-     "quality_flags": [
-      "low_confidence",
-      "occluded"
-     ]
-    },
-    {
-     "block_id": "p1-b0042",
-     "reading_order": 42,
-     "level": "line",
-     "text": "5163400",
+     "text": "$1,634.60",
      "bbox": [
       1016.6,
-      681.4,
+      680.9,
       1100.2,
-      699.9
+      700.4
      ],
-     "confidence": 56.0,
+     "confidence": 74.0,
      "quality_flags": [
       "low_confidence",
       "occluded"
      ]
     },
     {
-     "block_id": "p1-b0043",
-     "reading_order": 43,
+     "block_id": "p1-b0105",
+     "reading_order": 105,
      "level": "line",
-     "text": "tay ery? LL À",
+     "text": "a",
      "bbox": [
-      132.2,
-      784.2,
-      246.3,
-      804.7
+      55.1,
+      759.9,
+      66.9,
+      767.0
      ],
-     "confidence": 20.0,
+     "confidence": 25.0,
      "quality_flags": [
       "low_confidence"
      ]
     },
     {
-     "block_id": "p1-b0044",
-     "reading_order": 44,
+     "block_id": "p1-b0106",
+     "reading_order": 106,
      "level": "line",
-     "text": "51.634 00",
+     "text": "Lil",
      "bbox": [
-      1020.0,
-      750.2,
-      1105.5,
-      777.3
-     ],
-     "confidence": 71.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0045",
-     "reading_order": 45,
-     "level": "line",
-     "text": "Net 60 days",
-     "bbox": [
-      132.3,
-      807.5,
-      231.2,
-      834.7
-     ],
-     "confidence": 87.0,
-     "quality_flags": []
-    },
-    {
-     "block_id": "p1-b0046",
-     "reading_order": 46,
-     "level": "line",
-     "text": "Tux 8.2%",
-     "bbox": [
-      711.8,
-      805.7,
-      788.8,
-      830.9
-     ],
-     "confidence": 51.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0047",
-     "reading_order": 47,
-     "level": "line",
-     "text": "$134 81",
-     "bbox": [
-      1037.5,
-      792.8,
-      1103.6,
-      810.0
-     ],
-     "confidence": 77.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0048",
-     "reading_order": 48,
-     "level": "line",
-     "text": "Pleote Confirm Unis oruier a5 quote cur PO number on all",
-     "bbox": [
-      134.8,
-      830.7,
-      605.3,
-      866.2
-     ],
-     "confidence": 0.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0049",
-     "reading_order": 49,
-     "level": "line",
-     "text": "Mrytet 5 ont Geavery LME",
-     "bbox": [
-      135.8,
-      864.3,
-      359.9,
-      892.2
-     ],
-     "confidence": 0.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0050",
-     "reading_order": 50,
-     "level": "line",
-     "text": "$1,768.81",
-     "bbox": [
-      1000.8,
-      816.7,
-      1119.1,
-      863.3
-     ],
-     "confidence": 57.0,
-     "quality_flags": [
-      "low_confidence"
-     ]
-    },
-    {
-     "block_id": "p1-b0051",
-     "reading_order": 51,
-     "level": "line",
-     "text": "Apororted iy",
-     "bbox": [
-      145.8,
-      1063.6,
-      245.8,
-      1080.9
+      148.4,
+      752.0,
+      167.8,
+      762.4
      ],
      "confidence": 48.0,
      "quality_flags": [
@@ -843,47 +1729,207 @@
      ]
     },
     {
-     "block_id": "p1-b0052",
-     "reading_order": 52,
+     "block_id": "p1-b0107",
+     "reading_order": 107,
      "level": "line",
-     "text": "There vos ty # lue sy",
+     "text": "i",
      "bbox": [
-      542.1,
-      1137.7,
-      735.9,
-      1157.1
+      185.8,
+      760.3,
+      192.2,
+      768.1
      ],
-     "confidence": 23.0,
+     "confidence": 51.0,
      "quality_flags": [
       "low_confidence"
      ]
     },
     {
-     "block_id": "p1-b0053",
-     "reading_order": 53,
+     "block_id": "p1-b0108",
+     "reading_order": 108,
      "level": "line",
-     "text": "vs Osetra ctr La: ‘#4 Ine Strest",
+     "text": "Ste",
      "bbox": [
-      361.2,
-      1162.8,
-      612.4,
-      1185.0
+      63.2,
+      770.3,
+      110.8,
+      794.6
      ],
-     "confidence": 3.0,
+     "confidence": 34.0,
      "quality_flags": [
       "low_confidence"
      ]
     },
     {
-     "block_id": "p1-b0054",
-     "reading_order": 54,
+     "block_id": "p1-b0109",
+     "reading_order": 109,
      "level": "line",
-     "text": "io Gaia A BA O22 7495469",
+     "text": "|",
      "bbox": [
-      657.4,
-      1147.6,
-      922.1,
-      1171.0
+      55.8,
+      793.6,
+      76.3,
+      846.9
+     ],
+     "confidence": 25.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0110",
+     "reading_order": 110,
+     "level": "line",
+     "text": "7 san",
+     "bbox": [
+      57.9,
+      836.2,
+      95.5,
+      859.9
+     ],
+     "confidence": 38.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0111",
+     "reading_order": 111,
+     "level": "line",
+     "text": "fal",
+     "bbox": [
+      59.3,
+      854.7,
+      74.2,
+      864.4
+     ],
+     "confidence": 69.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0112",
+     "reading_order": 112,
+     "level": "line",
+     "text": "Qi",
+     "bbox": [
+      60.0,
+      870.3,
+      73.1,
+      882.9
+     ],
+     "confidence": 53.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0113",
+     "reading_order": 113,
+     "level": "line",
+     "text": "ie",
+     "bbox": [
+      61.2,
+      882.9,
+      80.3,
+      896.3
+     ],
+     "confidence": 40.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0114",
+     "reading_order": 114,
+     "level": "line",
+     "text": "Cm",
+     "bbox": [
+      61.8,
+      896.0,
+      79.7,
+      904.8
+     ],
+     "confidence": 62.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0115",
+     "reading_order": 115,
+     "level": "line",
+     "text": "e",
+     "bbox": [
+      103.2,
+      851.9,
+      110.5,
+      858.2
+     ],
+     "confidence": 4.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0116",
+     "reading_order": 116,
+     "level": "line",
+     "text": "ait",
+     "bbox": [
+      119.5,
+      879.4,
+      132.0,
+      889.0
+     ],
+     "confidence": 75.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0117",
+     "reading_order": 117,
+     "level": "line",
+     "text": "A2",
+     "bbox": [
+      121.9,
+      835.6,
+      136.5,
+      848.3
+     ],
+     "confidence": 60.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0118",
+     "reading_order": 118,
+     "level": "line",
+     "text": "Ver",
+     "bbox": [
+      128.0,
+      866.7,
+      167.0,
+      879.0
+     ],
+     "confidence": 28.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0119",
+     "reading_order": 119,
+     "level": "line",
+     "text": "Net 60 dey.",
+     "bbox": [
+      129.2,
+      805.1,
+      239.7,
+      844.4
      ],
      "confidence": 0.0,
      "quality_flags": [
@@ -891,47 +1937,619 @@
      ]
     },
     {
-     "block_id": "p1-b0055",
-     "reading_order": 55,
+     "block_id": "p1-b0120",
+     "reading_order": 120,
      "level": "line",
-     "text": "EC ewe Ore PO)",
+     "text": "Plane ni",
      "bbox": [
-      172.9,
-      1615.8,
-      304.7,
-      1632.7
+      131.0,
+      822.8,
+      237.2,
+      885.3
      ],
-     "confidence": 20.0,
+     "confidence": 35.0,
      "quality_flags": [
       "low_confidence"
      ]
     },
     {
-     "block_id": "p1-b0056",
-     "reading_order": 56,
+     "block_id": "p1-b0121",
+     "reading_order": 121,
      "level": "line",
-     "text": "$2463",
+     "text": "mt",
      "bbox": [
-      340.2,
-      1611.4,
-      405.6,
-      1625.1
+      152.2,
+      800.3,
+      162.1,
+      808.8
      ],
-     "confidence": 32.0,
+     "confidence": 47.0,
      "quality_flags": [
       "low_confidence"
      ]
     },
     {
-     "block_id": "p1-b0057",
-     "reading_order": 57,
+     "block_id": "p1-b0122",
+     "reading_order": 122,
      "level": "line",
-     "text": "Pog",
+     "text": "MY Traurs",
      "bbox": [
-      1083.3,
-      1577.2,
-      1114.9,
-      1591.2
+      173.3,
+      777.6,
+      248.3,
+      804.2
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0123",
+     "reading_order": 123,
+     "level": "line",
+     "text": "4 Sed detyery notes,",
+     "bbox": [
+      181.9,
+      857.1,
+      363.5,
+      891.9
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0124",
+     "reading_order": 124,
+     "level": "line",
+     "text": "a}",
+     "bbox": [
+      186.1,
+      888.1,
+      199.4,
+      896.2
+     ],
+     "confidence": 56.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0125",
+     "reading_order": 125,
+     "level": "line",
+     "text": "ii are a",
+     "bbox": [
+      258.0,
+      818.7,
+      360.9,
+      865.1
+     ],
+     "confidence": 36.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0126",
+     "reading_order": 126,
+     "level": "line",
+     "text": "quote our PO meme on at",
+     "bbox": [
+      382.2,
+      803.9,
+      624.2,
+      873.0
+     ],
+     "confidence": 48.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0127",
+     "reading_order": 127,
+     "level": "line",
+     "text": "Tax 2.2%",
+     "bbox": [
+      711.3,
+      805.2,
+      789.3,
+      831.5
+     ],
+     "confidence": 38.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0128",
+     "reading_order": 128,
+     "level": "line",
+     "text": "Total",
+     "bbox": [
+      715.4,
+      850.3,
+      767.2,
+      869.8
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0129",
+     "reading_order": 129,
+     "level": "line",
+     "text": "Subional",
+     "bbox": [
+      712.0,
+      768.1,
+      781.1,
+      785.9
+     ],
+     "confidence": 33.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0130",
+     "reading_order": 130,
+     "level": "line",
+     "text": "$1,768.81",
+     "bbox": [
+      1001.6,
+      834.7,
+      1106.9,
+      857.8
+     ],
+     "confidence": 59.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0131",
+     "reading_order": 131,
+     "level": "line",
+     "text": "$3,634,600",
+     "bbox": [
+      1020.1,
+      751.8,
+      1103.7,
+      771.3
+     ],
+     "confidence": 64.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0132",
+     "reading_order": 132,
+     "level": "line",
+     "text": "$134.81",
+     "bbox": [
+      1037.0,
+      792.3,
+      1104.2,
+      810.5
+     ],
+     "confidence": 48.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0133",
+     "reading_order": 133,
+     "level": "line",
+     "text": "ce",
+     "bbox": [
+      61.2,
+      903.7,
+      76.1,
+      924.3
+     ],
+     "confidence": 41.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0134",
+     "reading_order": 134,
+     "level": "line",
+     "text": "Log in",
+     "bbox": [
+      69.5,
+      920.7,
+      96.4,
+      940.9
+     ],
+     "confidence": 38.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0135",
+     "reading_order": 135,
+     "level": "line",
+     "text": "il",
+     "bbox": [
+      104.1,
+      911.6,
+      118.9,
+      928.2
+     ],
+     "confidence": 51.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0136",
+     "reading_order": 136,
+     "level": "line",
+     "text": "=",
+     "bbox": [
+      120.9,
+      927.1,
+      138.4,
+      939.0
+     ],
+     "confidence": 43.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0137",
+     "reading_order": 137,
+     "level": "line",
+     "text": "11 wal",
+     "bbox": [
+      158.6,
+      918.5,
+      193.0,
+      929.1
+     ],
+     "confidence": 3.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0138",
+     "reading_order": 138,
+     "level": "line",
+     "text": "#",
+     "bbox": [
+      159.4,
+      906.1,
+      168.3,
+      915.5
+     ],
+     "confidence": 38.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0139",
+     "reading_order": 139,
+     "level": "line",
+     "text": "ee",
+     "bbox": [
+      63.4,
+      949.2,
+      75.2,
+      956.8
+     ],
+     "confidence": 52.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0140",
+     "reading_order": 140,
+     "level": "line",
+     "text": "ya",
+     "bbox": [
+      63.8,
+      957.0,
+      80.6,
+      975.3
+     ],
+     "confidence": 59.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0141",
+     "reading_order": 141,
+     "level": "line",
+     "text": "[eal",
+     "bbox": [
+      119.3,
+      965.0,
+      153.3,
+      978.1
+     ],
+     "confidence": 27.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0142",
+     "reading_order": 142,
+     "level": "line",
+     "text": "Re",
+     "bbox": [
+      64.2,
+      973.7,
+      108.0,
+      994.3
+     ],
+     "confidence": 6.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0143",
+     "reading_order": 143,
+     "level": "line",
+     "text": "=",
+     "bbox": [
+      65.9,
+      991.0,
+      80.3,
+      1000.2
+     ],
+     "confidence": 77.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0144",
+     "reading_order": 144,
+     "level": "line",
+     "text": "Ti",
+     "bbox": [
+      175.7,
+      983.0,
+      193.1,
+      992.3
+     ],
+     "confidence": 46.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0145",
+     "reading_order": 145,
+     "level": "line",
+     "text": "[re es",
+     "bbox": [
+      65.9,
+      999.9,
+      104.2,
+      1008.7
+     ],
+     "confidence": 25.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0146",
+     "reading_order": 146,
+     "level": "line",
+     "text": "=a",
+     "bbox": [
+      122.8,
+      997.8,
+      136.1,
+      1004.9
+     ],
+     "confidence": 81.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0147",
+     "reading_order": 147,
+     "level": "line",
+     "text": "f ae",
+     "bbox": [
+      66.7,
+      1005.7,
+      118.8,
+      1030.7
+     ],
+     "confidence": 15.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0148",
+     "reading_order": 148,
+     "level": "line",
+     "text": "3",
+     "bbox": [
+      162.7,
+      1015.6,
+      170.9,
+      1020.0
+     ],
+     "confidence": 39.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0149",
+     "reading_order": 149,
+     "level": "line",
+     "text": "ra",
+     "bbox": [
+      157.5,
+      1019.9,
+      176.4,
+      1039.8
+     ],
+     "confidence": 26.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0150",
+     "reading_order": 150,
+     "level": "line",
+     "text": "Le",
+     "bbox": [
+      100.2,
+      1047.8,
+      107.6,
+      1056.1
+     ],
+     "confidence": 51.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0151",
+     "reading_order": 151,
+     "level": "line",
+     "text": "te i",
+     "bbox": [
+      68.6,
+      1054.1,
+      112.6,
+      1088.1
+     ],
+     "confidence": 29.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0152",
+     "reading_order": 152,
+     "level": "line",
+     "text": "œil",
+     "bbox": [
+      279.7,
+      1062.8,
+      292.6,
+      1072.4
+     ],
+     "confidence": 52.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0153",
+     "reading_order": 153,
+     "level": "line",
+     "text": "i Bes uy",
+     "bbox": [
+      71.5,
+      1102.2,
+      120.8,
+      1122.1
+     ],
+     "confidence": 21.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0154",
+     "reading_order": 154,
+     "level": "line",
+     "text": "=",
+     "bbox": [
+      80.5,
+      1103.4,
+      96.6,
+      1108.1
+     ],
+     "confidence": 55.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0155",
+     "reading_order": 155,
+     "level": "line",
+     "text": "ah",
+     "bbox": [
+      141.0,
+      1102.7,
+      161.8,
+      1121.2
+     ],
+     "confidence": 40.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0156",
+     "reading_order": 156,
+     "level": "line",
+     "text": "Au",
+     "bbox": [
+      111.7,
+      1118.8,
+      129.2,
+      1129.1
+     ],
+     "confidence": 73.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0157",
+     "reading_order": 157,
+     "level": "line",
+     "text": "it",
+     "bbox": [
+      73.4,
+      1134.1,
+      82.0,
+      1146.0
+     ],
+     "confidence": 28.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0158",
+     "reading_order": 158,
+     "level": "line",
+     "text": "ye",
+     "bbox": [
+      103.8,
+      1151.5,
+      115.5,
+      1156.6
      ],
      "confidence": 17.0,
      "quality_flags": [
@@ -939,17 +2557,1659 @@
      ]
     },
     {
-     "block_id": "p1-b0058",
-     "reading_order": 58,
+     "block_id": "p1-b0159",
+     "reading_order": 159,
+     "level": "line",
+     "text": "iT",
+     "bbox": [
+      123.5,
+      1132.0,
+      176.7,
+      1151.1
+     ],
+     "confidence": 29.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0160",
+     "reading_order": 160,
+     "level": "line",
+     "text": "eee de",
+     "bbox": [
+      239.9,
+      1137.5,
+      309.8,
+      1149.4
+     ],
+     "confidence": 20.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0161",
+     "reading_order": 161,
      "level": "line",
      "text": "—",
      "bbox": [
-      632.8,
-      1659.2,
-      656.4,
-      1662.3
+      414.4,
+      1134.9,
+      445.5,
+      1139.4
      ],
      "confidence": 63.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0162",
+     "reading_order": 162,
+     "level": "line",
+     "text": "lita",
+     "bbox": [
+      73.8,
+      1151.0,
+      96.1,
+      1168.5
+     ],
+     "confidence": 60.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0163",
+     "reading_order": 163,
+     "level": "line",
+     "text": "et SL +",
+     "bbox": [
+      126.2,
+      1157.3,
+      161.4,
+      1174.0
+     ],
+     "confidence": 9.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0164",
+     "reading_order": 164,
+     "level": "line",
+     "text": "pr:",
+     "bbox": [
+      130.4,
+      1172.2,
+      142.9,
+      1184.3
+     ],
+     "confidence": 47.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0165",
+     "reading_order": 165,
+     "level": "line",
+     "text": "Thee pete Fy pour Lire",
+     "bbox": [
+      540.6,
+      1137.3,
+      733.0,
+      1159.7
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0166",
+     "reading_order": 166,
+     "level": "line",
+     "text": "1118 JTE:",
+     "bbox": [
+      98.9,
+      1178.8,
+      202.8,
+      1206.3
+     ],
+     "confidence": 20.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0167",
+     "reading_order": 167,
+     "level": "line",
+     "text": "AP Gestation Fe 333 Ore Srreet DL sie, 144 USA: IND 22 rébs4éa",
+     "bbox": [
+      356.3,
+      1138.1,
+      923.0,
+      1193.2
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0168",
+     "reading_order": 168,
+     "level": "line",
+     "text": "ILE",
+     "bbox": [
+      137.2,
+      1199.2,
+      154.3,
+      1213.0
+     ],
+     "confidence": 65.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0169",
+     "reading_order": 169,
+     "level": "line",
+     "text": "LC",
+     "bbox": [
+      127.4,
+      1222.9,
+      149.8,
+      1233.0
+     ],
+     "confidence": 37.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0170",
+     "reading_order": 170,
+     "level": "line",
+     "text": "Ul",
+     "bbox": [
+      297.6,
+      1213.4,
+      304.6,
+      1225.2
+     ],
+     "confidence": 26.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0171",
+     "reading_order": 171,
+     "level": "line",
+     "text": "-",
+     "bbox": [
+      443.6,
+      1209.8,
+      447.7,
+      1212.0
+     ],
+     "confidence": 71.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0172",
+     "reading_order": 172,
+     "level": "line",
+     "text": "if] RE",
+     "bbox": [
+      120.7,
+      1229.3,
+      172.3,
+      1243.8
+     ],
+     "confidence": 23.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0173",
+     "reading_order": 173,
+     "level": "line",
+     "text": "{2",
+     "bbox": [
+      210.0,
+      1223.9,
+      222.2,
+      1239.0
+     ],
+     "confidence": 48.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0174",
+     "reading_order": 174,
+     "level": "line",
+     "text": "11",
+     "bbox": [
+      151.2,
+      1239.6,
+      168.1,
+      1248.3
+     ],
+     "confidence": 68.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0175",
+     "reading_order": 175,
+     "level": "line",
+     "text": "a",
+     "bbox": [
+      195.7,
+      1248.0,
+      211.6,
+      1268.7
+     ],
+     "confidence": 32.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0176",
+     "reading_order": 176,
+     "level": "line",
+     "text": "=I 4 ke",
+     "bbox": [
+      183.0,
+      1264.7,
+      227.8,
+      1284.8
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0177",
+     "reading_order": 177,
+     "level": "line",
+     "text": "(TAN",
+     "bbox": [
+      255.3,
+      1269.0,
+      281.8,
+      1281.8
+     ],
+     "confidence": 52.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0178",
+     "reading_order": 178,
+     "level": "line",
+     "text": "Un)",
+     "bbox": [
+      317.4,
+      1270.9,
+      336.1,
+      1276.3
+     ],
+     "confidence": 39.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0179",
+     "reading_order": 179,
+     "level": "line",
+     "text": "Lee",
+     "bbox": [
+      220.6,
+      1277.6,
+      240.1,
+      1289.0
+     ],
+     "confidence": 37.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0180",
+     "reading_order": 180,
+     "level": "line",
+     "text": "TZ",
+     "bbox": [
+      191.5,
+      1305.8,
+      206.3,
+      1313.0
+     ],
+     "confidence": 42.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0181",
+     "reading_order": 181,
+     "level": "line",
+     "text": "Dei",
+     "bbox": [
+      233.8,
+      1300.9,
+      254.3,
+      1312.9
+     ],
+     "confidence": 46.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0182",
+     "reading_order": 182,
+     "level": "line",
+     "text": "ri",
+     "bbox": [
+      160.2,
+      1310.1,
+      201.0,
+      1329.0
+     ],
+     "confidence": 43.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0183",
+     "reading_order": 183,
+     "level": "line",
+     "text": "tie",
+     "bbox": [
+      234.2,
+      1309.6,
+      251.2,
+      1330.4
+     ],
+     "confidence": 48.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0184",
+     "reading_order": 184,
+     "level": "line",
+     "text": "it",
+     "bbox": [
+      279.7,
+      1319.1,
+      291.2,
+      1329.2
+     ],
+     "confidence": 79.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0185",
+     "reading_order": 185,
+     "level": "line",
+     "text": "fl",
+     "bbox": [
+      329.2,
+      1318.2,
+      341.2,
+      1328.7
+     ],
+     "confidence": 34.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0186",
+     "reading_order": 186,
+     "level": "line",
+     "text": "17% ial",
+     "bbox": [
+      165.0,
+      1347.1,
+      210.8,
+      1366.3
+     ],
+     "confidence": 40.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0187",
+     "reading_order": 187,
+     "level": "line",
+     "text": "a)",
+     "bbox": [
+      247.5,
+      1345.6,
+      262.3,
+      1374.2
+     ],
+     "confidence": 15.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0188",
+     "reading_order": 188,
+     "level": "line",
+     "text": "ud",
+     "bbox": [
+      261.4,
+      1343.7,
+      269.3,
+      1352.1
+     ],
+     "confidence": 45.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0189",
+     "reading_order": 189,
+     "level": "line",
+     "text": "+",
+     "bbox": [
+      166.2,
+      1383.2,
+      177.9,
+      1387.3
+     ],
+     "confidence": 62.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0190",
+     "reading_order": 190,
+     "level": "line",
+     "text": "i",
+     "bbox": [
+      169.9,
+      1377.3,
+      176.2,
+      1383.6
+     ],
+     "confidence": 70.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0191",
+     "reading_order": 191,
+     "level": "line",
+     "text": "1. stipe as {",
+     "bbox": [
+      227.7,
+      1366.4,
+      317.4,
+      1387.8
+     ],
+     "confidence": 15.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0192",
+     "reading_order": 192,
+     "level": "line",
+     "text": "rh",
+     "bbox": [
+      295.9,
+      1373.3,
+      310.5,
+      1387.4
+     ],
+     "confidence": 33.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0193",
+     "reading_order": 193,
+     "level": "line",
+     "text": "er” a7",
+     "bbox": [
+      205.6,
+      1398.9,
+      257.0,
+      1411.4
+     ],
+     "confidence": 42.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0194",
+     "reading_order": 194,
+     "level": "line",
+     "text": "Liz",
+     "bbox": [
+      218.0,
+      1398.3,
+      227.7,
+      1403.8
+     ],
+     "confidence": 5.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0195",
+     "reading_order": 195,
+     "level": "line",
+     "text": "+",
+     "bbox": [
+      359.9,
+      1392.5,
+      368.4,
+      1403.8
+     ],
+     "confidence": 58.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0196",
+     "reading_order": 196,
+     "level": "line",
+     "text": "NE",
+     "bbox": [
+      303.0,
+      1415.5,
+      336.7,
+      1432.1
+     ],
+     "confidence": 46.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0197",
+     "reading_order": 197,
+     "level": "line",
+     "text": "Af",
+     "bbox": [
+      535.9,
+      1408.0,
+      540.7,
+      1415.8
+     ],
+     "confidence": 25.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0198",
+     "reading_order": 198,
+     "level": "line",
+     "text": "iF",
+     "bbox": [
+      242.6,
+      1439.6,
+      253.9,
+      1448.1
+     ],
+     "confidence": 26.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0199",
+     "reading_order": 199,
+     "level": "line",
+     "text": "i",
+     "bbox": [
+      239.8,
+      1463.9,
+      258.6,
+      1472.3
+     ],
+     "confidence": 35.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0200",
+     "reading_order": 200,
+     "level": "line",
+     "text": "ey",
+     "bbox": [
+      303.0,
+      1446.6,
+      337.6,
+      1470.7
+     ],
+     "confidence": 27.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0201",
+     "reading_order": 201,
+     "level": "line",
+     "text": "pene",
+     "bbox": [
+      359.9,
+      1452.9,
+      380.1,
+      1459.9
+     ],
+     "confidence": 43.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0202",
+     "reading_order": 202,
+     "level": "line",
+     "text": ". *:",
+     "bbox": [
+      364.8,
+      1461.2,
+      376.0,
+      1466.7
+     ],
+     "confidence": 9.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0203",
+     "reading_order": 203,
+     "level": "line",
+     "text": "—",
+     "bbox": [
+      369.6,
+      1447.3,
+      383.7,
+      1450.4
+     ],
+     "confidence": 66.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0204",
+     "reading_order": 204,
+     "level": "line",
+     "text": "|",
+     "bbox": [
+      382.2,
+      1439.7,
+      385.4,
+      1453.8
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0205",
+     "reading_order": 205,
+     "level": "line",
+     "text": "lf",
+     "bbox": [
+      408.0,
+      1455.8,
+      414.4,
+      1464.1
+     ],
+     "confidence": 67.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0206",
+     "reading_order": 206,
+     "level": "line",
+     "text": "pi.",
+     "bbox": [
+      287.5,
+      1487.7,
+      304.2,
+      1504.5
+     ],
+     "confidence": 30.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0207",
+     "reading_order": 207,
+     "level": "line",
+     "text": "Tha",
+     "bbox": [
+      327.2,
+      1470.6,
+      368.4,
+      1498.0
+     ],
+     "confidence": 25.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0208",
+     "reading_order": 208,
+     "level": "line",
+     "text": "au",
+     "bbox": [
+      391.4,
+      1484.2,
+      417.7,
+      1502.4
+     ],
+     "confidence": 8.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0209",
+     "reading_order": 209,
+     "level": "line",
+     "text": "Th)",
+     "bbox": [
+      1185.4,
+      1463.1,
+      1206.2,
+      1472.1
+     ],
+     "confidence": 37.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0210",
+     "reading_order": 210,
+     "level": "line",
+     "text": "Si",
+     "bbox": [
+      327.6,
+      1519.1,
+      348.2,
+      1532.6
+     ],
+     "confidence": 50.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0211",
+     "reading_order": 211,
+     "level": "line",
+     "text": "ra ‘as",
+     "bbox": [
+      381.7,
+      1509.6,
+      419.2,
+      1531.9
+     ],
+     "confidence": 35.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0212",
+     "reading_order": 212,
+     "level": "line",
+     "text": "SS",
+     "bbox": [
+      391.8,
+      1521.7,
+      408.2,
+      1530.9
+     ],
+     "confidence": 22.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0213",
+     "reading_order": 213,
+     "level": "line",
+     "text": "i.",
+     "bbox": [
+      689.6,
+      1511.5,
+      697.3,
+      1515.9
+     ],
+     "confidence": 15.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0214",
+     "reading_order": 214,
+     "level": "line",
+     "text": "ai",
+     "bbox": [
+      289.8,
+      1535.6,
+      298.2,
+      1543.9
+     ],
+     "confidence": 75.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0215",
+     "reading_order": 215,
+     "level": "line",
+     "text": "aoe",
+     "bbox": [
+      315.5,
+      1538.7,
+      336.8,
+      1545.2
+     ],
+     "confidence": 21.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0216",
+     "reading_order": 216,
+     "level": "line",
+     "text": "aad",
+     "bbox": [
+      383.6,
+      1529.3,
+      394.3,
+      1534.8
+     ],
+     "confidence": 25.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0217",
+     "reading_order": 217,
+     "level": "line",
+     "text": "ae",
+     "bbox": [
+      445.3,
+      1531.2,
+      459.0,
+      1536.3
+     ],
+     "confidence": 39.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0218",
+     "reading_order": 218,
+     "level": "line",
+     "text": "ty",
+     "bbox": [
+      407.9,
+      1535.6,
+      419.4,
+      1545.7
+     ],
+     "confidence": 13.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0219",
+     "reading_order": 219,
+     "level": "line",
+     "text": "ia.",
+     "bbox": [
+      330.2,
+      1551.7,
+      357.5,
+      1561.0
+     ],
+     "confidence": 38.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0220",
+     "reading_order": 220,
+     "level": "line",
+     "text": "a",
+     "bbox": [
+      344.0,
+      1559.9,
+      352.5,
+      1568.8
+     ],
+     "confidence": 15.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0221",
+     "reading_order": 221,
+     "level": "line",
+     "text": "PRIT GTS,",
+     "bbox": [
+      375.6,
+      1546.9,
+      445.8,
+      1566.7
+     ],
+     "confidence": 20.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0222",
+     "reading_order": 222,
+     "level": "line",
+     "text": "Can",
+     "bbox": [
+      447.9,
+      1543.8,
+      457.7,
+      1550.2
+     ],
+     "confidence": 55.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0223",
+     "reading_order": 223,
+     "level": "line",
+     "text": "re.",
+     "bbox": [
+      452.1,
+      1548.0,
+      463.9,
+      1555.0
+     ],
+     "confidence": 56.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0224",
+     "reading_order": 224,
+     "level": "line",
+     "text": "=",
+     "bbox": [
+      506.3,
+      1550.1,
+      523.0,
+      1554.9
+     ],
+     "confidence": 27.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0225",
+     "reading_order": 225,
+     "level": "line",
+     "text": "| 1",
+     "bbox": [
+      1181.2,
+      1510.5,
+      1210.1,
+      1520.9
+     ],
+     "confidence": 52.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0226",
+     "reading_order": 226,
+     "level": "line",
+     "text": "=",
+     "bbox": [
+      1204.8,
+      1522.7,
+      1216.0,
+      1528.2
+     ],
+     "confidence": 28.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0227",
+     "reading_order": 227,
+     "level": "line",
+     "text": "4",
+     "bbox": [
+      316.8,
+      1575.6,
+      329.2,
+      1584.7
+     ],
+     "confidence": 7.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0228",
+     "reading_order": 228,
+     "level": "line",
+     "text": "IL",
+     "bbox": [
+      343.9,
+      1576.1,
+      370.1,
+      1592.8
+     ],
+     "confidence": 4.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0229",
+     "reading_order": 229,
+     "level": "line",
+     "text": "es",
+     "bbox": [
+      394.9,
+      1563.2,
+      440.3,
+      1585.8
+     ],
+     "confidence": 44.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0230",
+     "reading_order": 230,
+     "level": "line",
+     "text": "tip",
+     "bbox": [
+      457.4,
+      1573.1,
+      482.0,
+      1587.8
+     ],
+     "confidence": 38.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0231",
+     "reading_order": 231,
+     "level": "line",
+     "text": "=",
+     "bbox": [
+      530.1,
+      1575.9,
+      537.8,
+      1580.7
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0232",
+     "reading_order": 232,
+     "level": "line",
+     "text": "| \"",
+     "bbox": [
+      1152.2,
+      1543.2,
+      1176.0,
+      1551.3
+     ],
+     "confidence": 22.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0233",
+     "reading_order": 233,
+     "level": "line",
+     "text": "i”, To",
+     "bbox": [
+      1184.4,
+      1534.3,
+      1223.8,
+      1545.2
+     ],
+     "confidence": 3.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0234",
+     "reading_order": 234,
+     "level": "line",
+     "text": "a)",
+     "bbox": [
+      1200.4,
+      1535.5,
+      1210.5,
+      1548.9
+     ],
+     "confidence": 49.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0235",
+     "reading_order": 235,
+     "level": "line",
+     "text": "ia",
+     "bbox": [
+      328.1,
+      1591.9,
+      344.3,
+      1596.6
+     ],
+     "confidence": 26.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0236",
+     "reading_order": 236,
+     "level": "line",
+     "text": "~",
+     "bbox": [
+      391.9,
+      1585.5,
+      402.4,
+      1597.0
+     ],
+     "confidence": 16.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0237",
+     "reading_order": 237,
+     "level": "line",
+     "text": "1%",
+     "bbox": [
+      383.4,
+      1617.6,
+      402.2,
+      1635.4
+     ],
+     "confidence": 48.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0238",
+     "reading_order": 238,
+     "level": "line",
+     "text": "AN",
+     "bbox": [
+      385.5,
+      1597.4,
+      416.6,
+      1611.8
+     ],
+     "confidence": 48.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0239",
+     "reading_order": 239,
+     "level": "line",
+     "text": "ive Fe",
+     "bbox": [
+      410.2,
+      1619.9,
+      468.2,
+      1635.6
+     ],
+     "confidence": 32.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0240",
+     "reading_order": 240,
+     "level": "line",
+     "text": "as",
+     "bbox": [
+      418.4,
+      1606.5,
+      434.4,
+      1617.2
+     ],
+     "confidence": 29.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0241",
+     "reading_order": 241,
+     "level": "line",
+     "text": "it onl",
+     "bbox": [
+      468.0,
+      1605.8,
+      500.0,
+      1629.3
+     ],
+     "confidence": 30.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0242",
+     "reading_order": 242,
+     "level": "line",
+     "text": "a |",
+     "bbox": [
+      501.6,
+      1588.4,
+      518.4,
+      1605.6
+     ],
+     "confidence": 30.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0243",
+     "reading_order": 243,
+     "level": "line",
+     "text": "tt",
+     "bbox": [
+      505.1,
+      1598.2,
+      512.6,
+      1608.0
+     ],
+     "confidence": 24.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0244",
+     "reading_order": 244,
+     "level": "line",
+     "text": "a1",
+     "bbox": [
+      540.1,
+      1597.2,
+      552.7,
+      1609.3
+     ],
+     "confidence": 18.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0245",
+     "reading_order": 245,
+     "level": "line",
+     "text": "nie?",
+     "bbox": [
+      623.4,
+      1599.8,
+      643.6,
+      1617.2
+     ],
+     "confidence": 55.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0246",
+     "reading_order": 246,
+     "level": "line",
+     "text": "i",
+     "bbox": [
+      961.7,
+      1599.9,
+      968.1,
+      1607.2
+     ],
+     "confidence": 51.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0247",
+     "reading_order": 247,
+     "level": "line",
+     "text": "I>",
+     "bbox": [
+      1065.2,
+      1575.6,
+      1077.1,
+      1584.1
+     ],
+     "confidence": 58.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0248",
+     "reading_order": 248,
+     "level": "line",
+     "text": "Pen 1}",
+     "bbox": [
+      1080.8,
+      1564.8,
+      1155.2,
+      1599.3
+     ],
+     "confidence": 29.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0249",
+     "reading_order": 249,
+     "level": "line",
+     "text": "ice",
+     "bbox": [
+      1100.3,
+      1567.8,
+      1111.7,
+      1575.4
+     ],
+     "confidence": 64.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0250",
+     "reading_order": 250,
+     "level": "line",
+     "text": "=",
+     "bbox": [
+      1212.0,
+      1567.4,
+      1222.9,
+      1577.4
+     ],
+     "confidence": 56.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0251",
+     "reading_order": 251,
+     "level": "line",
+     "text": "tj",
+     "bbox": [
+      273.9,
+      1640.1,
+      280.2,
+      1647.3
+     ],
+     "confidence": 50.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0252",
+     "reading_order": 252,
+     "level": "line",
+     "text": "TT nd ere",
+     "bbox": [
+      295.1,
+      1656.0,
+      497.1,
+      1680.3
+     ],
+     "confidence": 35.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0253",
+     "reading_order": 253,
+     "level": "line",
+     "text": "Lay",
+     "bbox": [
+      351.9,
+      1638.8,
+      366.9,
+      1649.0
+     ],
+     "confidence": 12.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0254",
+     "reading_order": 254,
+     "level": "line",
+     "text": "J",
+     "bbox": [
+      395.9,
+      1658.7,
+      401.3,
+      1665.9
+     ],
+     "confidence": 63.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0255",
+     "reading_order": 255,
+     "level": "line",
+     "text": "pie",
+     "bbox": [
+      489.3,
+      1631.3,
+      542.5,
+      1659.8
+     ],
+     "confidence": 35.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0256",
+     "reading_order": 256,
+     "level": "line",
+     "text": "EE",
+     "bbox": [
+      636.8,
+      1638.8,
+      664.1,
+      1657.6
+     ],
+     "confidence": 42.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0257",
+     "reading_order": 257,
+     "level": "line",
+     "text": "eatin",
+     "bbox": [
+      679.8,
+      1646.5,
+      732.0,
+      1655.0
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0258",
+     "reading_order": 258,
+     "level": "line",
+     "text": "Ter",
+     "bbox": [
+      847.7,
+      1641.5,
+      863.9,
+      1647.8
+     ],
+     "confidence": 21.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0259",
+     "reading_order": 259,
+     "level": "line",
+     "text": "iy",
+     "bbox": [
+      1039.7,
+      1607.7,
+      1055.5,
+      1624.4
+     ],
+     "confidence": 44.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0260",
+     "reading_order": 260,
+     "level": "line",
+     "text": "et Ss",
+     "bbox": [
+      1127.7,
+      1613.1,
+      1190.0,
+      1633.6
+     ],
+     "confidence": 21.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0261",
+     "reading_order": 261,
+     "level": "line",
+     "text": "1e",
+     "bbox": [
+      1127.8,
+      1608.1,
+      1139.0,
+      1612.1
+     ],
+     "confidence": 88.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0262",
+     "reading_order": 262,
+     "level": "line",
+     "text": "|",
+     "bbox": [
+      1209.9,
+      1616.8,
+      1227.2,
+      1625.1
+     ],
+     "confidence": 18.0,
      "quality_flags": [
       "low_confidence"
      ]
