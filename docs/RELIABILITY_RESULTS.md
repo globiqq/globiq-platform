@@ -194,11 +194,16 @@ What happened to them (review decision, convention known):
   is a well-formed number, so neither the format check nor the line confidence objects. The fix needs
   document-level context that the OCR line does not have. Two options: the NLP side passes `decimals=2` for
   measures when the document's other volumes have two decimals, or a new text-shape check flags a number without
-  decimals in a column whose other numbers have them. Neither has been built or tested.
-- **Space errors** (297) are the most common error on the held-out set. Layout family 5 prints values with spacing
-  that Tesseract reads as an extra or a missing space. Most are caught, either as `needs_review` or as the same value.
-- **Blur and photo** still hold 44% of the remaining critical errors. Every one of them is sent to review (page
-  flag `blurry`).
+  decimals in a column whose other numbers have them. Neither has been built or tested. The 15 cases come from 5
+  printed values; `1.68` on one bill of lading fails in 9 of its 11 image conditions (the other two are blurry
+  pages, sent to review). That is a systematic failure for that print, not random noise, which is why the intervals
+  resample whole documents.
+- **Space errors** (297) are the most common error on the held-out set. 282 of them come from layout family 5, whose
+  print spacing Tesseract reads as an extra or a missing space. Most are caught, either as `needs_review` or as the
+  same value.
+- **Blur and photo** still hold 44% of the remaining critical errors. None of them is auto-accepted: every critical
+  value on a blurry page goes to review (page flag `blurry`). 65 of them have no OCR line at all and reach the
+  consumer as missing.
 
 ## 7. Other measurements (held-out, v0.8)
 
