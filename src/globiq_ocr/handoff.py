@@ -56,7 +56,7 @@ def _failed(n: int, code: str, message: str, size: tuple[int, int] | None = None
             "quality_flags": [], "blocks": []}
 
 
-def _page(page: dict, images_root: Path, engine, limits: Limits, th: Thresholds) -> dict:
+def _page(page: dict, images_root: Path, engine, limits: Limits, th: Thresholds, trace: list | None = None) -> dict:
     n = page["page_number"]
     want_w, want_h = page["image"]["width"], page["image"]["height"]
     path = resolve_image(images_root, page["image_file"])
@@ -92,13 +92,20 @@ def _page(page: dict, images_root: Path, engine, limits: Limits, th: Thresholds)
         return _failed(n, "engine_error", f"processing error ({type(e).__name__})", (w, h))
     blocks = [{"block_id": f"p{n}-b{i:04d}", "reading_order": i, "level": "line", "text": b.text, "bbox": b.bbox,
                "confidence": b.confidence, "quality_flags": b.flags} for i, b in enumerate(r.blocks)]
+    if trace is not None:  # beside the response, never in it; block ids and pass names only, no text
+        trace.append({"page_number": n, **r.passes,
+                      "blocks": [{"block_id": blk["block_id"], "source_pass": b.source_pass}
+                                 for blk, b in zip(blocks, r.blocks)]})
     return {"page_number": n, "status": r.status, "failure": None,
             "image": {"width": r.width, "height": r.height, "coordinate_system": "image_pixels_top_left"},
             "quality_flags": r.quality_flags, "blocks": blocks}
 
 
 def process_request(request: dict, images_root: Path, engine=None, limits: Limits = Limits(),
-                    th: Thresholds = Thresholds()) -> dict:
+                    th: Thresholds = Thresholds(), trace: dict | None = None) -> dict:
+    """The handoff 0.1 response. With `trace` (a dict), also fills it with the OCR pass of every block (v0.9):
+    {"document_id", "pages": [{"page_number", "primary_pass", "secondary_pass", "sharpened", "passes_run",
+    "blocks": [{"block_id", "source_pass"}]}]}. The trace holds no document text; the response is unchanged."""
     images_root = Path(images_root)
     rep = validate_request(request)
     for p in request.get("pages", []):
@@ -111,7 +118,8 @@ def process_request(request: dict, images_root: Path, engine=None, limits: Limit
     with private_workdir() as wd:
         tempfile.tempdir = str(wd)  # engine temp files stay in a private, auto-deleted folder
         try:
-            pages = [_page(p, images_root, engine, limits, th) for p in request["pages"]]
+            tpages: list | None = [] if trace is not None else None
+            pages = [_page(p, images_root, engine, limits, th, tpages) for p in request["pages"]]
         finally:
             tempfile.tempdir = old_tmp
     any_conf = any(b["confidence"] is not None for p in pages for b in p["blocks"])
@@ -127,12 +135,16 @@ def process_request(request: dict, images_root: Path, engine=None, limits: Limit
     check = validate_response(response, request)
     if not check["valid"]:  # a bug on this side: never send an invalid response
         raise RuntimeError("response failed validation: " + "; ".join(e["code"] for e in check["errors"]))
+    if trace is not None:
+        trace.update({"document_id": request["document_id"], "pages": tpages})
     log.info("document_done pages=%s blocks=%s", len(pages), sum(len(p["blocks"]) for p in pages))
     return response
 
 
-def run_folder(outgoing: Path, incoming: Path, document_id: str | None = None, **kw) -> dict[str, str]:
-    """Answer every request under outgoing/<document_id>/request.json into incoming/<document_id>/response.json."""
+def run_folder(outgoing: Path, incoming: Path, document_id: str | None = None, trace: bool = False,
+               **kw) -> dict[str, str]:
+    """Answer every request under outgoing/<document_id>/request.json into incoming/<document_id>/response.json.
+    With trace=True, also write incoming/<document_id>/ocr_trace.json (OCR pass per block; no text)."""
     outgoing, incoming = Path(outgoing), Path(incoming)
     results: dict[str, str] = {}
     for req_path in sorted(outgoing.glob("*/request.json")):
@@ -141,12 +153,15 @@ def run_folder(outgoing: Path, incoming: Path, document_id: str | None = None, *
         if document_id and doc != document_id:
             continue
         try:
-            response = process_request(request, outgoing, **kw)
+            tr: dict | None = {} if trace else None
+            response = process_request(request, outgoing, trace=tr, **kw)
         except ValueError as e:
             results[doc or req_path.parent.name] = f"REJECTED: {e}"
             continue
         target = incoming / doc
         target.mkdir(parents=True, exist_ok=True)
         (target / "response.json").write_text(json.dumps(response, indent=1, ensure_ascii=False), encoding="utf-8")
+        if tr is not None:
+            (target / "ocr_trace.json").write_text(json.dumps(tr, indent=1), encoding="utf-8")
         results[doc] = "VALID"
     return results

@@ -45,6 +45,7 @@ class Block:
     bbox: list[float] | None
     confidence: float | None
     flags: list[str] = field(default_factory=list)
+    source_pass: str | None = None   # v0.9: pass that read the line (A gray, B cleaned, S1/S2 sharpened); not in handoff
 
 
 @dataclass
@@ -55,6 +56,7 @@ class PageOCR:
     height: int
     quality_flags: list[str]
     blocks: list[Block]              # in reading order
+    passes: dict = field(default_factory=dict)  # v0.9: primary / secondary pass, sharpened, passes run (no text)
 
 
 def _text(words: list[Word]) -> str:
@@ -157,21 +159,55 @@ def _confident(line: Line, accept: float) -> bool:
     return any(w.conf is not None and w.conf >= accept for w in line.words)
 
 
+def _confident_chars(line: Line, accept: float) -> int:
+    return sum(sum(c.isalnum() for c in w.text) for w in line.words if w.conf is not None and w.conf >= accept)
+
+
+def _strength(lines: list[Line], accept: float) -> float:
+    return sum(len(w.text) for l in lines for w in l.words if w.conf is not None and w.conf >= accept)
+
+
+def choose_passes(lines: dict[str, list[Line]], sharpened: bool, th: Thresholds) -> tuple[str, str]:
+    """(primary, secondary). v0.7 rule: B if it reads > 1.1 x A's confident characters, else A. On pages with
+    sharpened passes, S1 (checked against S2) replaces that choice only when it reads more confident characters than
+    the chosen unsharpened pass, or always when sharpen_gate is off (v0.8)."""
+    def strength(pid):
+        return _strength(lines[pid], th.accept_word_conf)
+    primary, secondary = ("B", "A") if strength("B") > 1.1 * strength("A") else ("A", "B")
+    if sharpened and (not th.sharpen_gate or strength("S1") > strength(primary)):
+        return "S1", "S2"
+    return primary, secondary
+
+
+def _same_text(a: Line, b: Line) -> bool:
+    return re.sub(r"\s", "", _text(a.words)) == re.sub(r"\s", "", _text(b.words))
+
+
 def assemble_blocks(lines: dict[str, list[Line]], primary: str, secondary: str, transform, occlusions: list[Box],
                     W: int, H: int, th: Thresholds) -> list[Block]:
     """Blocks in reading order from the primary pass's lines, plus (fill_from_other_passes) lines another pass read
     where the primary pass read nothing. Text, boxes and confidences are taken as read; only flags are derived."""
     def strength(pid: str) -> float:
-        return sum(len(w.text) for l in lines[pid] for w in l.words if w.conf is not None and w.conf >= th.accept_word_conf)
+        return _strength(lines[pid], th.accept_word_conf)
 
     use = list(lines[primary])
+    origin = {id(l): primary for l in use}
     added: set[int] = set()
     if th.fill_from_other_passes:
-        for pid in sorted((p for p in lines if p != primary), key=strength, reverse=True):
+        others = sorted((p for p in lines if p != primary), key=strength, reverse=True)
+        need_agreement = th.fill_require_agreement and len(others) > 1
+        for pid in others:
             for l in lines[pid]:
-                if _confident(l, th.accept_word_conf) and not any(l.box.intersection(u.box) > 0 for u in use):
-                    use.append(l)
-                    added.add(id(l))
+                if not _confident(l, th.accept_word_conf) or any(l.box.intersection(u.box) > 0 for u in use):
+                    continue
+                if _confident_chars(l, th.accept_word_conf) < th.fill_min_confident_chars:
+                    continue
+                if need_agreement and not any(_same_text(l, m) and l.box.intersection(m.box) > 0
+                                              for q in others if q != pid for m in lines[q]):
+                    continue
+                use.append(l)
+                added.add(id(l))
+                origin[id(l)] = pid
 
     to_orig = transform.to_original
     blocks: list[Block] = []
@@ -191,7 +227,7 @@ def assemble_blocks(lines: dict[str, list[Line]], primary: str, secondary: str, 
         box = to_orig(line.box)
         if any(box.intersection(o) > 0 for o in occlusions):
             bflags.append("occluded")
-        blocks.append(Block(text, _clip(box, W, H), conf, bflags))
+        blocks.append(Block(text, _clip(box, W, H), conf, bflags, origin.get(id(line))))
 
     if th.text_shape_checks:  # flags are only added; text, boxes and confidences stay as read
         convention = page_convention([b.text for b in blocks])
@@ -219,12 +255,7 @@ def read_page(rgb: np.ndarray, dpi: float, engine: OcrEngine, limits: Limits, th
             raise OcrTimeout()
         lines[pid] = build_lines(engine.recognize(image, timeout_s=remaining), 0, th.line_gap_split)
 
-    def strength(pid: str) -> float:
-        return sum(len(w.text) for l in lines[pid] for w in l.words if w.conf is not None and w.conf >= th.accept_word_conf)
-    if sharpened:
-        primary, secondary = "S1", "S2"
-    else:
-        primary, secondary = ("B", "A") if strength("B") > 1.1 * strength("A") else ("A", "B")
+    primary, secondary = choose_passes(lines, sharpened, th)
 
     to_orig = prep.transform.to_original
     primary_words = [Word(w.text, to_orig(w.box), w.conf) for l in lines[primary] for w in l.words]
@@ -251,4 +282,6 @@ def read_page(rgb: np.ndarray, dpi: float, engine: OcrEngine, limits: Limits, th
     if unread_ink(prep.gray_oriented, prep_words, prep_occl):
         flags.append("unreadable_region")
     status = "text_found" if blocks else "no_text_found"
-    return PageOCR(status, None, W, H, flags, blocks)
+    return PageOCR(status, None, W, H, flags, blocks,
+                   {"primary_pass": primary, "secondary_pass": secondary, "sharpened": sharpened,
+                    "passes_run": list(lines)})

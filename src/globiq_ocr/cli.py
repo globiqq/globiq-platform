@@ -22,6 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     rn.add_argument("--outgoing", type=Path, required=True)
     rn.add_argument("--incoming", type=Path, required=True)
     rn.add_argument("--document", help="only this document_id")
+    rn.add_argument("--trace", action="store_true", help="also write ocr_trace.json: the OCR pass of every block (no text)")
     oc = sub.add_parser("ocr", help="answer one request.json")
     oc.add_argument("--request", type=Path, required=True)
     oc.add_argument("--images-root", type=Path, required=True, help="folder the request's image_file paths start from")
@@ -44,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     if args.cmd == "run":
-        results = run_folder(args.outgoing, args.incoming, args.document)
+        results = run_folder(args.outgoing, args.incoming, args.document, trace=args.trace)
         for doc, status in results.items():
             print(f"{doc}: {status}")
         return 0 if results and all(v == "VALID" for v in results.values()) else 1
