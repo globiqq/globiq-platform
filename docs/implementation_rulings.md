@@ -1,4 +1,4 @@
-# Implementation rulings (v0.3, v0.4, v0.7, v0.8)
+# Implementation rulings (v0.3, v0.4, v0.7, v0.8, v0.9)
 
 Choices made where the handoff spec or the brief left one open, each with what it costs if wrong. v0.2 rulings are kept
 under the git tag `v0.2-fields`.
@@ -123,3 +123,28 @@ Each ruling: what was decided — why — what it costs if wrong.
     finding is reported as a known gap with concrete mitigations and the existing switches
     (`docs/PRODUCTION_READINESS.md`, gap 3b). — Cost if wrong: Ragab receives noisier blocks on blurry photos until
     the mitigation has been measured.
+
+## v0.9 — critical reliability rulings
+
+1. **Context is evidence, a declaration is a rule.** Column or document precision only sends a value to review;
+   only a format the caller declares (decimals, mask) makes a value invalid. — If a column convention is wrong
+   (e.g. a legitimately different value), the cost is one extra review, never a rejection.
+2. **The unknown-convention rule needs a unit.** Quantities use the same `measure` validator as CBM; without this,
+   correct unit-less quantities went to review (found by the decision diff). — A weight or volume written without
+   a unit and with no column evidence is not held to the rule.
+3. **Line arithmetic flags the whole line.** A mismatch cannot tell which value is wrong. — About 9 correct values
+   per split went to review with a wrong neighbour.
+4. **No column-total check for packages / weights / volumes.** The synthetic printed totals are random, so the check
+   could not be evaluated. — The dev package-count misread (`211` → `241`) is not caught by any rule.
+5. **No change to the blurry-page review rule** although it causes most of the review burden: it alone catches
+   2 (dev) / 3 (old test) wrong values that no other signal separates. — Precision stays far below the target.
+6. **Sharpening gate on, agreement-for-fill off.** The gate is the v0.7 principle the task requires; it costs
+   0.57 points of critical exact on dev and was kept, reported, and switchable. The agreement rule cost real lines on
+   dev with no labelled evidence of benefit, so it is available but off. Ragab's samples were only observed,
+   after the defaults had been chosen. — If the gate is wrong for real blurred scans, critical accuracy on those
+   pages drops (their values still all go to review).
+7. **A fresh held-out set (seeds 21–23)** is the independent measurement for v0.9. The v0.8 held-out set (seeds
+   11–13) drove the CBM work, so its v0.9 result is reported but marked not independent. The old test split remains
+   diagnosis-used. — Same generator, same layout families 4–6: new values and damage, not new kinds of document.
+8. **The pass identifier is reported beside the response, not in it** (`ocr_trace.json`, no text): the handoff 0.1
+   schema does not allow extra block fields, and changing the schema is an interface change for the NLP side.

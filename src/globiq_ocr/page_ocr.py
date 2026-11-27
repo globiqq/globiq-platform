@@ -179,6 +179,18 @@ def choose_passes(lines: dict[str, list[Line]], sharpened: bool, th: Thresholds)
     return primary, secondary
 
 
+_NUMBER = re.compile(r"\d{1,3}(?:[.,]\d{3})*(?:[.,]\d+)?|\d+(?:[.,]\d+)?")
+
+
+def _fill_evidence(line: Line, th: Thresholds) -> bool:
+    """Enough confident text to add a line the primary pass did not read: fill_min_confident_chars confident letters
+    or digits, or a number read with confidence whatever its length (short package counts and quantities are real
+    text; texture fragments are mostly letters and marks)."""
+    if _confident_chars(line, th.accept_word_conf) >= th.fill_min_confident_chars:
+        return True
+    return all(w.conf is not None and w.conf >= th.accept_word_conf and _NUMBER.fullmatch(w.text) for w in line.words)
+
+
 def _same_text(a: Line, b: Line) -> bool:
     return re.sub(r"\s", "", _text(a.words)) == re.sub(r"\s", "", _text(b.words))
 
@@ -200,7 +212,7 @@ def assemble_blocks(lines: dict[str, list[Line]], primary: str, secondary: str, 
             for l in lines[pid]:
                 if not _confident(l, th.accept_word_conf) or any(l.box.intersection(u.box) > 0 for u in use):
                     continue
-                if _confident_chars(l, th.accept_word_conf) < th.fill_min_confident_chars:
+                if not _fill_evidence(l, th):
                     continue
                 if need_agreement and not any(_same_text(l, m) and l.box.intersection(m.box) > 0
                                               for q in others if q != pid for m in lines[q]):

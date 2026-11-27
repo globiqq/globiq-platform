@@ -42,13 +42,14 @@ def _lines(**chars):
 
 
 def test_sharpened_pass_is_primary_when_it_reads_more_confident_text():
-    assert choose_passes(_lines(A=10, B=12, S1=30, S2=28), True, Thresholds()) == ("S1", "S2")
+    assert choose_passes(_lines(A=10, B=12, S1=30, S2=28), True, Thresholds(sharpen_gate=True)) == ("S1", "S2")
 
 
 def test_sharpened_pass_is_not_primary_when_it_reads_less():
-    # e.g. a photo whose texture sharpening turned into fragments: fall back to the v0.7 rule between A and B
-    assert choose_passes(_lines(A=30, B=12, S1=20, S2=18), True, Thresholds()) == ("A", "B")
-    assert choose_passes(_lines(A=10, B=30, S1=20, S2=18), True, Thresholds()) == ("B", "A")
+    # with the gate on, e.g. a photo whose texture sharpening turned into fragments: the v0.7 rule between A and B
+    gate = Thresholds(sharpen_gate=True)
+    assert choose_passes(_lines(A=30, B=12, S1=20, S2=18), True, gate) == ("A", "B")
+    assert choose_passes(_lines(A=10, B=30, S1=20, S2=18), True, gate) == ("B", "A")
 
 
 def test_v07_rule_on_unsharpened_pages_is_unchanged():
@@ -119,3 +120,24 @@ def test_every_block_records_the_pass_that_read_it():
     lines = {"A": L(W("Total", 100, 100)), "B": L(W("Total", 100, 100), W("SELLER:", 100, 400))}
     out = assemble(lines)
     assert [(b.text, b.source_pass) for b in out] == [("Total", "A"), ("SELLER:", "B")]
+
+
+def test_short_confident_number_is_still_filled():
+    # v0.9 finding (dev and held-out): the 3-character rule dropped real short package counts and quantities
+    # ('4', '26') that only another pass had read; a confident number is filled whatever its length
+    lines = {"A": L(W("Total", 100, 100)), "B": L(W("Total", 100, 100), W("26", 100, 400), W("4", 100, 600))}
+    assert text_of(assemble(lines)) == ["Total", "26", "4"]
+
+
+def test_short_letter_fragments_are_still_not_filled():
+    lines = {"A": L(W("Total", 100, 100)), "B": L(W("Total", 100, 100), W("ie", 100, 400), W("T4", 100, 600),
+                                                   W("1’", 100, 800))}
+    assert text_of(assemble(lines)) == ["Total"]
+
+
+def test_sharpen_gate_is_off_by_default():
+    # v0.9 finding on dev: the strength gate picked unsharpened readings on blurry pages where the sharpened one read
+    # amounts, unit prices and quantities better; kept as a switch for real photographed documents
+    assert Thresholds().sharpen_gate is False
+    assert choose_passes(_lines(A=30, B=12, S1=20, S2=18), True, Thresholds()) == ("S1", "S2")
+    assert choose_passes(_lines(A=30, B=12, S1=20, S2=18), True, Thresholds(sharpen_gate=True)) == ("A", "B")

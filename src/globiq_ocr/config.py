@@ -22,13 +22,18 @@ class Thresholds:
     # Add a line read by another pass where the primary pass read nothing at all (no overlapping line) and the line
     # has at least one word at or above accept_word_conf. The added line keeps its own text, confidence and flags.
     fill_from_other_passes: bool = True
-    # v0.9: a filled line needs at least this many confident (>= accept_word_conf) letters or digits.
+    # v0.9: a filled line needs at least this many confident (>= accept_word_conf) letters or digits, unless it is a
+    # number read with confidence (short counts such as '4' or '26' are real text).
     fill_min_confident_chars: int = 3
     # v0.9, off by default: when the primary pass has more than one other pass beside it (pages with sharpened
     # passes), a filled line must be read the same way (spaces ignored) by two of them. On the synthetic development
     # split it lost real lines (line CER 1.20% -> 1.42%, critical values with no line 50 -> 66) and there is no
     # labelled real photo to show a benefit; available for real-document testing.
     fill_require_agreement: bool = False
-    # v0.9: on blurry pages, the sharpened reading is primary only if it reads more confident text than the better
-    # unsharpened pass (the v0.7 strength rule); otherwise the v0.7 choice between A and B stands.
-    sharpen_gate: bool = True
+    # v0.9, off by default: on blurry pages, the sharpened reading is primary only if it reads more confident text
+    # than the better unsharpened pass (the v0.7 strength rule); otherwise the v0.7 choice between A and B stands.
+    # On the synthetic development split it lowered exact reading of unit prices (97.9% -> 97.0%), quantities
+    # (97.4% -> 96.8%) and amounts (99.9% -> 99.6%): confident-character counts are a poor judge on blurred pages.
+    # It removed most fragment blocks on two of Ragab's photographed samples (no ground truth): test it on real
+    # photographed documents before turning it on.
+    sharpen_gate: bool = False
