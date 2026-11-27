@@ -13,6 +13,7 @@ Documentation must preserve source precedence, evidence status and traceability.
 | `06-quality/` | Quality strategy, acceptance evidence and evaluation plans |
 | `07-operations/` | Deployment, monitoring and operational controls |
 | [`08-mvp-implementation/`](08-mvp-implementation/README.md) | MVP Implementation Roadmap v1.0 (working plan), role handoffs and release gates |
+| [`09-backend-architecture/`](09-backend-architecture/README.md) | Backend Architecture package v0.1 (conditional; not production validated) |
 | `90-legacy-baselines/` | Historical immutable approved-to-share material |
 
 ## Source indexes
@@ -24,7 +25,8 @@ Documentation must preserve source precedence, evidence status and traceability.
 | System Design | [SOURCE_INDEX](03-system-design/SOURCE_INDEX.md) | [MIGRATION_STATUS](03-system-design/MIGRATION_STATUS.md) |
 | AI Architecture | [SOURCE_INDEX](04-ai-architecture/SOURCE_INDEX.md) | [MIGRATION_STATUS](04-ai-architecture/MIGRATION_STATUS.md) |
 | MVP Implementation | [SOURCE_INDEX](08-mvp-implementation/SOURCE_INDEX.md) | [MIGRATION_STATUS](08-mvp-implementation/MIGRATION_STATUS.md) |
+| Backend Architecture | [SOURCE_INDEX](09-backend-architecture/SOURCE_INDEX.md) | [MIGRATION_STATUS](09-backend-architecture/MIGRATION_STATUS.md) |
 
-**Migration status:** all five documentation areas are imported into the draft pull-request branch with their original versions and statuses preserved. They are **not merged into `main`**. See the [source register](00-governance/source-register.md), the historical [migration closeout (2026-11-23)](00-governance/source-migration-closeout-2026-11-23.md) and the [post-push verification record (2026-11-24)](00-governance/documentation-post-push-verification-2026-11-24.md).
+**Migration status:** the first five documentation areas were imported with their original versions and statuses preserved and merged into `main` through PR #1. Backend Architecture is imported on `chore/repository-foundation-v0.2`; 456 of 459 files are committed and 3 `.log` files are held. It is not yet pushed or merged. See the [source register](00-governance/source-register.md), the historical [migration closeout (2026-11-23)](00-governance/source-migration-closeout-2026-11-23.md) and the [post-push verification record (2026-11-24)](00-governance/documentation-post-push-verification-2026-11-24.md).
 
 An imported file is not an approval. Confidentiality, licensing, engineering readiness and formal approval gates remain open. Prioritize inventory, versions and SHA-256 provenance; never silently overwrite historical decisions.
