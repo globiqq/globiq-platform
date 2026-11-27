@@ -1,0 +1,13 @@
+﻿module_id,name,planned_work_packages,gated_backlog_wps,stage5_status
+BE-M01,Identity & Membership,WP-M1-01;WP-M1-02;WP-M1-03;WP-M2-01;WP-M2-02;WP-M2-03;WP-M2-06;WP-M3-12;WP-M6-01,WP-G-02,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M02,Authorization & Rights Qualification,WP-M0-01;WP-M0-03;WP-M1-01;WP-M1-02;WP-M1-03;WP-M2-04;WP-M2-06;WP-M3-10;WP-M3-12;WP-M4-07;WP-M5-04;WP-M5-08;WP-M6-01,WP-G-03;WP-G-07,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M03,Trade Case Context,WP-M2-01;WP-M3-01;WP-M3-12;WP-M6-06,,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M04,Document Versions & Evidence Registry,WP-M0-04;WP-M2-01;WP-M3-02;WP-M3-03;WP-M3-04;WP-M3-12;WP-M4-01;WP-M4-03;WP-M4-07;WP-M5-01;WP-M6-01;WP-M6-04;WP-M6-06,WP-G-03,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M05,Extraction Candidate Intake,WP-M0-04;WP-M3-05;WP-M3-12;WP-M5-02;WP-M5-03;WP-M5-04;WP-M6-03,WP-G-03;WP-G-09,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M06,Human Review & Provenance Qualification,WP-M1-01;WP-M1-02;WP-M1-03;WP-M3-06;WP-M3-12;WP-M4-07;WP-M6-01;WP-M6-02,WP-G-07,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M07,Version/Scope Linking,WP-M3-07;WP-M3-12;WP-M6-02,,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M08,Qualified Comparison,WP-M3-08;WP-M3-10;WP-M3-12;WP-M4-01;WP-M4-02;WP-M4-06;WP-M4-07;WP-M5-08;WP-M6-02;WP-M6-06,WP-G-04;WP-G-09,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M09,Findings & Disposition,WP-M3-09;WP-M3-12;WP-M6-02,WP-G-01,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M10,Qualification & Reliance Control,WP-M3-11;WP-M3-12;WP-M4-04;WP-M4-05;WP-M4-07;WP-M6-02;WP-M6-04,WP-G-06,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M11,Synthetic Marketplace Catalog,WP-M0-04;WP-M5-05;WP-M5-06;WP-M5-07;WP-M5-08;WP-M6-06,WP-G-05,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval
+BE-M12,Audit Decision Evidence,WP-M1-02;WP-M1-03;WP-M2-05;WP-M3-12;WP-M4-06;WP-M5-02;WP-M6-03;WP-M6-04,,RECOMMENDED — conditional synthetic MVP; NOT deployment/approval

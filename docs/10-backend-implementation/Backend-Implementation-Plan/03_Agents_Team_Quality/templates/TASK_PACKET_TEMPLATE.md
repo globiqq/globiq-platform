@@ -1,0 +1,20 @@
+# Backend Task Contract — TEMPLATE ONLY / NOT AUTHORIZED
+- WP ID / Task ID: `WP-M__-__` / `BE-...`
+- Source baseline exact ID / hash / acceptance status:
+- Business objective / outcome:
+- Risk tier / policy gate:
+- Modules / operations / invariants / ADR refs:
+- Source WP owner and reviewer (copy, never replace):
+- Human implementation lead authorization ID / date:
+- Prerequisites accepted / safe qualified mock:
+- Allowed repository paths / forbidden paths:
+- Synthetic fixtures with digest, rights and source type:
+- Modes: PLAN → authorized IMPLEMENT → REVIEW → VERIFY:
+- Positive and negative acceptance oracles:
+- Test commands (only actually known commands; omit rather than invent):
+- DB migration / rollout / rollback / concurrency considerations:
+- External interface FE/AI/Data contract and handoff (not their full implementations):
+- NO-GO / escalation points:
+- Required independent human reviewer:
+- Evidence attachment IDs and actual PR/commit SHA:
+- Task final state (not equal to architecture approval):

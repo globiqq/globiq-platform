@@ -44,3 +44,8 @@ verify	docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional
 verify	docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design/FILE_MANIFEST_SHA256.csv	docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design	67	paths relative to stage folder
 skip	docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design/registers/UPSTREAM_SOURCE_SHA256.csv	upstream stage ZIP register; the original ZIP packages are not stored in Git (their extracted contents are covered by FILE_MANIFEST_SHA256.csv and source-inventory.sha256)
 verify	docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/FILE_MANIFEST_SHA256.csv	docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries	15	paths relative to stage folder
+# --- Backend Implementation Plan v1.0 (added 2026-11-27) ---
+verify	docs/10-backend-implementation/Backend-Implementation-Plan/01_Strategy/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/Backend-Implementation-Plan/01_Strategy	7	paths relative to stage folder
+verify	docs/10-backend-implementation/Backend-Implementation-Plan/02_Work_Breakdown/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/Backend-Implementation-Plan/02_Work_Breakdown	21	paths relative to stage folder
+verify	docs/10-backend-implementation/Backend-Implementation-Plan/03_Agents_Team_Quality/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/Backend-Implementation-Plan/03_Agents_Team_Quality	34	paths relative to stage folder
+verify	docs/10-backend-implementation/Backend-Implementation-Plan/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/Backend-Implementation-Plan	160	paths relative to package root

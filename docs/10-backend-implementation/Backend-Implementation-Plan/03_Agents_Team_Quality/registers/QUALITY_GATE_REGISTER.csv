@@ -1,0 +1,17 @@
+﻿gate_id,title,applies_to,required_evidence,no_go_rule,owner,status
+GQ-01,Pinned source & approval status,Every task,"Hash, source ID/status, WP ref",MISSING_SOURCE or status conflict => stop,Backend Lead,DESIGNED_NOT_CONFIGURED
+GQ-02,"Synthetic data, rights and scope",Every task,"Approved synthetic fixture manifest, scope exclusions",Unknown rights/real data => block,Founder / authorized rights owner,DESIGNED_NOT_CONFIGURED
+GQ-03,Positive and P0 negative tests,Changed behavior,"Actual test logs, valid oracles",Untested/failed denial P0 => no merge,Aya / QA,DESIGNED_NOT_CONFIGURED
+GQ-04,"Tenant, role, resource authorization",Protected API/DB,Product BOLA/revocation results,Cross-tenant leak/unknown rights => fail closed,Backend Lead + independent reviewer,DESIGNED_NOT_CONFIGURED
+GQ-05,Maker/checker and provenance independence,Review/Link,Same person across accounts + unknown maker negative tests,Self-review accepted => no-go,QA + authorized domain reviewer,DESIGNED_NOT_CONFIGURED
+GQ-06,"Version freshness, protective holds",Review/Link/Compare,Current version/scope + hold effect-time test,Stale or held current reliance => no-go,Backend + QA,DESIGNED_NOT_CONFIGURED
+GQ-07,Audit and idempotency atomicity,Protected mutation/retries,"Transaction, dedup, timeout reconciliation actual logs",Duplicate effect or audit failure hidden => no-go,Backend + QA,DESIGNED_NOT_CONFIGURED
+GQ-08,Real DB schema/migrations/isolation,PostgreSQL tasks,"Migrations, rollback, pooled tenant tests on Postgres",SQLite/reference tests only => insufficient,DevOps + DB reviewer + QA,DESIGNED_NOT_CONFIGURED
+GQ-09,API/DTO + Viewer disclosure,Contract changes,Schema/fixture and consumer negative tests,Viewer includes protected fields => no-go,Backend + FE contract representative + QA,DESIGNED_NOT_CONFIGURED
+GQ-10,AI candidates and worker integrity,AI contract/backend worker,"Exact version/digest, no approval, evidence and retry tests","Candidate becomes approval, invented evidence => no-go",Backend + Ragab + QA,DESIGNED_NOT_CONFIGURED
+GQ-11,Private blob and recovery,Storage/restore,"Digest, revocation, DB+object+audit+holds restore proof",Source mismatch or exposure => no-go,DevOps + Backend + QA,DESIGNED_NOT_CONFIGURED
+GQ-12,Independent human review,Every PR,"Named eligible human review, comments resolved",Agent-only review/self-approved critical PR => block,Independent human reviewer,DESIGNED_NOT_CONFIGURED
+GQ-13,"Configured CI, secrets, dependencies",Every changed code PR,"Actual PR checks, no credentials, lockfile inspection",Disabled CI/secret leak => block,DevOps + QA,DESIGNED_NOT_CONFIGURED
+GQ-14,Synthetic demo release isolation,M7 release,"Separate founder decision, synthetic fixture/rights proof",Task accepted != release approved,Founder / authorized release owner,DESIGNED_NOT_CONFIGURED
+GQ-15,Open policy/authority gates,Gated task/feature,"Approver identity, scope, decision, time",No decision => NO effect/NO API,Founder/rightsholder/domain authority,DESIGNED_NOT_CONFIGURED
+GQ-16,Measured reliability/cost/perf,Staging/runtime validation,Environment-specific measurements and limitations,Numbers inferred without measurement => mark unknown,DevOps + Founder + QA,DESIGNED_NOT_CONFIGURED

@@ -1,0 +1,13 @@
+id,strategy,status,source,acceptance_oracle,responsible,follow_up
+STR-01,"Vertical-slice delivery, not endpoint-first",RECOMMENDED_STAGE12_1,Stage11 docs/17; Skill implementation plan,Acceptance = runnable positive+negative flow,Founder/Backend,Stage12.2 tasking
+STR-02,"M0–M7 preserved, grouped into A–D increments",RECOMMENDED_STAGE12_1,Stage11 docs/17,"Increment gates mapped, no arbitrary dates",Founder/Backend,Stage12.2 DAG
+STR-03,Django/DRF vs FastAPI fair A/B before selection,DEFERRED_SELECTION,S10-ADR-02; SP-01,"Same scenario, same evidence, named review",Founder/Backend; Aya,M1
+STR-04,Real PostgreSQL tenant/concurrency proof before lock,RECOMMENDED_UNVALIDATED,S10-ADR-03; SP-02,Migrations + tenant + pooled/RLS + concurrency tests,Backend; Samar; Aya,M2
+STR-05,Effect-time auth/holds/audit default-deny,DERIVED_FROM_ACCEPTED_D1_AND_CANDIDATE_ENFORCEMENT,D1.01–30; Stage11 transaction design,No protected effect before required guard,Backend; Aya,M3
+STR-06,Mock AI first; no auto approval,DERIVED_FROM_FOUNDER_MVP_AND_D1,Stage11 docs/17; S10-ADR-07,Version-bound candidates; reviewer independent,Ragab; Backend; Aya,M3
+STR-07,Synthetic marketplace browse-only independent,DERIVED_FROM_FOUNDER_MVP,MVP Roadmap; Stage11 docs/17,Qualified demo release with no live supplier claims,Ragab; Backend; Mostafa,M5
+STR-08,Idempotent durable jobs and private bytes: conditional adapters,RECOMMENDED_UNVALIDATED,S10-ADR-05/06; SP-03/04,Failure/retry/revocation proven on real env,Backend; Ragab; Samar; Aya,M4–M5
+STR-09,Run actual product P0 and coordinated recovery prior to acceptance,REQUIRED_EVIDENCE_GATE,S10 scorecard; SP-01–09,"Executed-product tests, restore evidence, signatures",Aya; Samar; Founder,M6–M7
+STR-10,Business/rights/commercial operations remain gated,DERIVED_FROM_EXISTING_POLICY_AND_OPEN_GATES,D1 + S10 open gates,"No unapproved endpoint/effect, no customer provider egress",Founder; business/rightsholder,Until explicit signoff
+STR-11,Plan fully documented before coding agents start,FOUNDER_DIRECTION_THIS_TURN,Founder conversation Stage12,No agent task or code started until complete plan approval,Founder,After Stage12 final ZIP
+STR-12,Separate Architecture package and Implementation Plan,FOUNDER_DIRECTION_THIS_TURN,Founder conversation Stage12,Architecture source immutable; plan separate and traceable,Founder,Final plan review

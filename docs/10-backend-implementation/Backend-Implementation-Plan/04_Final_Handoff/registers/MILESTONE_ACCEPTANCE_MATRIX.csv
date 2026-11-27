@@ -1,0 +1,9 @@
+milestone,increment,planned_wps,future_outcome,required_exit_evidence,planning_state,implementation_state,milestone_approval,estimated_duration
+M0,A,5,"Source ledger, repo governance, harness, synthetic fixtures, reproducible environments","Verified source hashes, reviewed branch controls, tests configured",DESIGNED,NOT_STARTED,PENDING,TBD_AFTER_CAPACITY_AND_M1_SPIKE
+M1,A,4,Equivalent Django/DRF and FastAPI security slice,Same-oracle test evidence and human framework decision,DESIGNED,NOT_STARTED,PENDING,TBD_AFTER_CAPACITY_AND_M1_SPIKE
+M2,A,6,"Real PostgreSQL, tenant/identity/security and transactional audit foundation",Actual PostgreSQL migration/concurrency/authorization evidence,DESIGNED,NOT_STARTED,PENDING,TBD_AFTER_CAPACITY_AND_M1_SPIKE
+M3,B,12,Protected synthetic Invoice/PL journey,Real Backend tests for Case → Version → MockCandidate → Review → Link → Compare → Viewer,DESIGNED,NOT_STARTED,PENDING,TBD_AFTER_CAPACITY_AND_M1_SPIKE
+M4,C,7,"Version changes, late provenance, holds, retries and qualified reliance",Cross-version and late-evidence P0 negative tests without unsafe bypass,DESIGNED,NOT_STARTED,PENDING,TBD_AFTER_CAPACITY_AND_M1_SPIKE
+M5,C,8,"Private storage, AI worker contract, synthetic catalog browse",Source rights/digest/worker recovery and independent catalog browse,DESIGNED,NOT_STARTED,PENDING,TBD_AFTER_CAPACITY_AND_M1_SPIKE
+M6,D,7,"Product-wide runtime security, failure, load and restore evidence",P0 product test oracles and coordinated restore with explicit blocked cases,DESIGNED,NOT_STARTED,PENDING,TBD_AFTER_CAPACITY_AND_M1_SPIKE
+M7,D,4,"Stage9 reconciliation, ADR signoff candidates and release handoff","Named acceptance or blockers, separately signed synthetic demonstration",DESIGNED,NOT_STARTED,PENDING,TBD_AFTER_CAPACITY_AND_M1_SPIKE

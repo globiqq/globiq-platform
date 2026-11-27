@@ -1,6 +1,6 @@
 # Backend Architecture — migration status
 
-**Imported:** 2026-11-27 on branch `chore/repository-foundation-v0.2`. The local migration is complete but **not yet pushed or merged** at the time of writing; verify the remote state before relying on it.
+**Imported:** 2026-11-27 on branch `chore/repository-foundation-v0.2`. The migration is complete, and it was **merged into `main` through PR #2** (merge commit `020bee7`) with its 16 commits preserved. Merging records the files; it approves nothing.
 
 **Source:** folder `Backend-Architecture` — consolidated review edition v0.1 (2026-11-27). It has 459 original files, 1,741,576 bytes, and no archives or symlinks. The package's own [master manifest](Backend-Architecture/00_GOVERNANCE/FILE_MANIFEST_SHA256.csv) verifies 458 of 458 entries.
 
@@ -12,7 +12,7 @@
 - `Backend-Architecture/10_ADRs_and_Conditional_Baseline/evidence/STAGE9_ORIGINAL_PYTEST_RUN.log`
 - `Backend-Architecture/11_Detailed_Backend_Design/evidence/static_qa_execution.log`
 
-**Integrity CI (verified locally; not yet run on GitHub for these commits):**
+**Integrity CI (verified locally at import):**
 
 - All 459 originals are in `scripts/docs_integrity/baseline/source-inventory.sha256`. The whole-repository inventory protects **1,391** original files.
 - The package's 13 verifiable embedded manifests are configured in `embedded-manifests.tsv` and all fully verify. The master manifest verifies **458 of 458**, with nothing outside coverage. The upstream stage-ZIP register is skipped because those ZIPs are not stored in Git.

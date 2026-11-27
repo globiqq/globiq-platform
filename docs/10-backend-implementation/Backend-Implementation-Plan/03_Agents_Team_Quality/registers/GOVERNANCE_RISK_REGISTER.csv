@@ -1,0 +1,17 @@
+﻿risk_id,risk,severity,mitigation,accountable,status
+R01,Unprotected main or bypass of required review,HIGH,"No direct main, verify GitHub branch rules & token constraints",Founder + DevOps,OPEN_PLANNING
+R02,Missing Stage4–11 canonical files inside repo,HIGH,Pin source manifests; no guessing,Founder,OPEN_PLANNING
+R03,"Agent policy only in CLAUDE.md, no real enforcement",HIGH,Constrain OS/credentials/network/GitHub/CI,DevOps + Founder,OPEN_PLANNING
+R04,Agent reads confidential customer trade data,CRITICAL,Synthetic-only sandbox and access denial,Founder + rights owner,OPEN_PLANNING
+R05,P0 deny test removed to pass CI,CRITICAL,Independent QA review + mandatory checks,Aya / QA,OPEN_PLANNING
+R06,Reviewer agent mistaken for independent human,HIGH,Actual named eligible human approval,Founder,OPEN_PLANNING
+R07,Concurrent agents change authoritative schema,HIGH,One writer per boundary and serial migration plan,Backend Lead,OPEN_PLANNING
+R08,Hallucinated acceptance from Stage9 reference tests,HIGH,Evidence tier product-only gating,Aya / QA,OPEN_PLANNING
+R09,Unreviewed dependency/supply-chain execution,HIGH,Pinned deps / licenses / lock review,DevOps,OPEN_PLANNING
+R10,Unapproved real OCR/model provider egress,CRITICAL,Network deny until rights approval,Ragab + Founder,OPEN_PLANNING
+R11,Prompt injection in PDF/README/tool output,HIGH,Untrusted content boundary + sandbox,Backend Lead,OPEN_PLANNING
+R12,No external qualified human reviewer for founder PR,HIGH,Block critical merge,Founder,OPEN_PLANNING
+R13,Conditional ADR quietly changed by PR,HIGH,Governance checks + owner signoff,Founder,OPEN_PLANNING
+R14,Backend WBS expands into FE/AI system plan,MEDIUM,Interface-only boundary + separate handoffs,Founder,OPEN_PLANNING
+R15,Cost/model/context usage unbounded,MEDIUM,Measure & limit later with approved budgets,Founder,OPEN_PLANNING
+R16,GitHub comment event triggers privileged automation,HIGH,Audit workflows before agent app integration,DevOps,OPEN_PLANNING

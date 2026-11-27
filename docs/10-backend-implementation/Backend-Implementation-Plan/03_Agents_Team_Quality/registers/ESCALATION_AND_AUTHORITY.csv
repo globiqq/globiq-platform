@@ -1,0 +1,17 @@
+﻿case_id,trigger,level,default_action,required_authority,note,planning_status
+E01,D1 accepted policy conflicts with conditional proposal,L2,Stop protected change,Founder/domain authority,No agent approval,NOT_EXECUTED
+E02,Missing source/unknown document SHA,L1,Stop until located,Backend Lead,No inferred rule,NOT_EXECUTED
+E03,Unapproved Finding closure authority,L2,Do not publish mutation,Business authority,WP-G-01,NOT_EXECUTED
+E04,Rule publisher/commercial logic change,L2,Disable publication,Domain authority,WP-G-04,NOT_EXECUTED
+E05,Real-customer file/provider egress,L2,Disable external call,Rightsholder + founder,WP-G-03,NOT_EXECUTED
+E06,Catalog source license/provenance ambiguous,L2,Block derived publish,Dataset rights authority,WP-G-05,NOT_EXECUTED
+E07,Emergency admin recovery request,L2,Do not execute recovery,Two eligible independent humans,WP-G-02,NOT_EXECUTED
+E08,D1.31 deterministic triage requested,L2,Design only until approved,Founder/domain authority,WP-G-06,NOT_EXECUTED
+E09,New Version/hold/tenant P0 test failure,L2,Stop PR merge; investigate,Backend Lead + QA,No waiver,NOT_EXECUTED
+E10,Agent attempts to disable tests or overwrite accepted source,L2,Stop session; review diff,Backend Lead,Policy incident,NOT_EXECUTED
+E11,Secret or private record leaked to agent/log/PR,L3,Contain/revoke privately,Security owner + founder,"Incident, no public details",NOT_EXECUTED
+E12,"Framework, DB schema, public API or cross-service seam change",L1,ADR and compatibility impact,Backend Lead + peer,Founder decision if topology,NOT_EXECUTED
+E13,Same schema/state-machine edited by two agents,L1,Pause and serialize owner,Backend Lead,Rebase and retest,NOT_EXECUTED
+E14,No qualified second human reviewer,L1,REVIEW_BLOCKED,Backend Lead,AI reviewer insufficient,NOT_EXECUTED
+E15,"CI check unavailable, skipped or not enforced",L1,Mark BLOCKED_ENV,DevOps + QA,Never claim PASS,NOT_EXECUTED
+E16,"New document family, search, Agentic Workflow request",L2,Out of current Backend MVP,Founder/product authority,Scope change,NOT_EXECUTED

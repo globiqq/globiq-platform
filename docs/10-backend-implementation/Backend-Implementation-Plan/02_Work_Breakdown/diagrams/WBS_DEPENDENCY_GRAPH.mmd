@@ -1,0 +1,196 @@
+flowchart LR
+  %% Stage12.2 recommended dependency topology — NOT a time estimate
+  %% Gated backlog deliberately excluded from normal implementation critical path
+  subgraph M0["M0 — Increment A"]
+    WP_M0_01["WP-M0-01 Pin source-of-truth and appr"]
+    WP_M0_02["WP-M0-02 Repository branch and review"]
+    WP_M0_03["WP-M0-03 Backend test and contract ha"]
+    WP_M0_04["WP-M0-04 Permissioned synthetic fixtu"]
+    WP_M0_05["WP-M0-05 Reproducible local and integ"]
+  end
+  subgraph M1["M1 — Increment A"]
+    WP_M1_01["WP-M1-01 Equal-oracle framework spike"]
+    WP_M1_02["WP-M1-02 Django/DRF controlled refere"]
+    WP_M1_03["WP-M1-03 FastAPI controlled reference"]
+    WP_M1_04["WP-M1-04 Framework evidence & selecti"]
+  end
+  subgraph M2["M2 — Increment A"]
+    WP_M2_01["WP-M2-01 PostgreSQL test environment "]
+    WP_M2_02["WP-M2-02 Trusted identity and authent"]
+    WP_M2_03["WP-M2-03 Organization membership and "]
+    WP_M2_04["WP-M2-04 Tenant, resource and source-"]
+    WP_M2_05["WP-M2-05 Transactional audit and idem"]
+    WP_M2_06["WP-M2-06 PostgreSQL isolation, RLS an"]
+  end
+  subgraph M3["M3 — Increment B"]
+    WP_M3_01["WP-M3-01 Trade Case create/list/detai"]
+    WP_M3_02["WP-M3-02 Immutable Invoice/PL version"]
+    WP_M3_03["WP-M3-03 Initial private synthetic st"]
+    WP_M3_04["WP-M3-04 Maker, evidence and versione"]
+    WP_M3_05["WP-M3-05 Mock extraction and field ca"]
+    WP_M3_11["WP-M3-11 Minimal authoritative hold/r"]
+    WP_M3_06["WP-M3-06 Independent field review and"]
+    WP_M3_07["WP-M3-07 Independent version-to-scope"]
+    WP_M3_08["WP-M3-08 Explicit demo-only determini"]
+    WP_M3_09["WP-M3-09 Finding record from comparis"]
+    WP_M3_10["WP-M3-10 Recipient-safe comparison DT"]
+    WP_M3_12["WP-M3-12 Integrated P0 Golden Path ac"]
+  end
+  subgraph M4["M4 — Increment C"]
+    WP_M4_01["WP-M4-01 Version v2 and independent f"]
+    WP_M4_02["WP-M4-02 Explicit recheck intent and "]
+    WP_M4_03["WP-M4-03 Append-only late maker prove"]
+    WP_M4_04["WP-M4-04 Independent triage and quali"]
+    WP_M4_05["WP-M4-05 Scoped protective hold and r"]
+    WP_M4_06["WP-M4-06 Idempotency recovery and unk"]
+    WP_M4_07["WP-M4-07 Race and late-change P0 regr"]
+  end
+  subgraph M5["M5 — Increment C"]
+    WP_M5_01["WP-M5-01 Private storage lifecycle & "]
+    WP_M5_02["WP-M5-02 Durable job dispatcher, outb"]
+    WP_M5_03["WP-M5-03 Extraction contract, evidenc"]
+    WP_M5_04["WP-M5-04 Provider integration boundar"]
+    WP_M5_05["WP-M5-05 Synthetic catalog release in"]
+    WP_M5_06["WP-M5-06 Catalog qualification and at"]
+    WP_M5_07["WP-M5-07 Browse-only catalog list/det"]
+    WP_M5_08["WP-M5-08 Typed frontend contract inte"]
+  end
+  subgraph M6["M6 — Increment D"]
+    WP_M6_01["WP-M6-01 Product P0 authorization and"]
+    WP_M6_02["WP-M6-02 Product lifecycle, historica"]
+    WP_M6_03["WP-M6-03 Crash, duplicate job, retry "]
+    WP_M6_04["WP-M6-04 Coordinated PostgreSQL/objec"]
+    WP_M6_05["WP-M6-05 Measured synthetic workload,"]
+    WP_M6_06["WP-M6-06 End-to-end synthetic staging"]
+    WP_M6_07["WP-M6-07 Cross-source test matrix & e"]
+  end
+  subgraph M7["M7 — Increment D"]
+    WP_M7_01["WP-M7-01 Stage9 SP01–09 evidence reco"]
+    WP_M7_02["WP-M7-02 ADR acceptance with named au"]
+    WP_M7_03["WP-M7-03 Final technical handoff, run"]
+    WP_M7_04["WP-M7-04 Founder synthetic-release de"]
+  end
+  WP_M0_01 --> WP_M0_02
+  WP_M0_01 --> WP_M0_03
+  WP_M0_01 --> WP_M0_04
+  WP_M0_02 --> WP_M0_05
+  WP_M0_01 --> WP_M1_01
+  WP_M0_03 --> WP_M1_01
+  WP_M0_04 --> WP_M1_01
+  WP_M1_01 --> WP_M1_02
+  WP_M0_05 --> WP_M1_02
+  WP_M1_01 --> WP_M1_03
+  WP_M0_05 --> WP_M1_03
+  WP_M1_02 --> WP_M1_04
+  WP_M1_03 --> WP_M1_04
+  WP_M0_05 --> WP_M2_01
+  WP_M0_03 --> WP_M2_01
+  WP_M1_04 --> WP_M2_02
+  WP_M2_01 --> WP_M2_02
+  WP_M2_02 --> WP_M2_03
+  WP_M2_01 --> WP_M2_03
+  WP_M2_02 --> WP_M2_04
+  WP_M2_03 --> WP_M2_04
+  WP_M2_01 --> WP_M2_05
+  WP_M2_02 --> WP_M2_05
+  WP_M2_03 --> WP_M2_06
+  WP_M2_04 --> WP_M2_06
+  WP_M2_05 --> WP_M2_06
+  WP_M2_04 --> WP_M3_01
+  WP_M2_05 --> WP_M3_01
+  WP_M2_06 --> WP_M3_01
+  WP_M3_01 --> WP_M3_02
+  WP_M2_05 --> WP_M3_02
+  WP_M0_04 --> WP_M3_02
+  WP_M3_02 --> WP_M3_03
+  WP_M2_04 --> WP_M3_03
+  WP_M3_02 --> WP_M3_04
+  WP_M3_03 --> WP_M3_04
+  WP_M3_04 --> WP_M3_05
+  WP_M0_04 --> WP_M3_05
+  WP_M2_04 --> WP_M3_11
+  WP_M2_05 --> WP_M3_11
+  WP_M3_02 --> WP_M3_11
+  WP_M3_05 --> WP_M3_06
+  WP_M3_11 --> WP_M3_06
+  WP_M2_05 --> WP_M3_06
+  WP_M3_06 --> WP_M3_07
+  WP_M3_11 --> WP_M3_07
+  WP_M3_07 --> WP_M3_08
+  WP_M3_11 --> WP_M3_08
+  WP_M2_05 --> WP_M3_08
+  WP_M3_08 --> WP_M3_09
+  WP_M3_08 --> WP_M3_10
+  WP_M2_04 --> WP_M3_10
+  WP_M3_09 --> WP_M3_12
+  WP_M3_10 --> WP_M3_12
+  WP_M3_11 --> WP_M3_12
+  WP_M2_06 --> WP_M3_12
+  WP_M3_08 --> WP_M4_01
+  WP_M3_02 --> WP_M4_01
+  WP_M4_01 --> WP_M4_02
+  WP_M3_07 --> WP_M4_02
+  WP_M3_04 --> WP_M4_03
+  WP_M3_06 --> WP_M4_03
+  WP_M4_03 --> WP_M4_04
+  WP_M3_11 --> WP_M4_04
+  WP_M3_11 --> WP_M4_05
+  WP_M4_03 --> WP_M4_05
+  WP_M2_05 --> WP_M4_05
+  WP_M2_05 --> WP_M4_06
+  WP_M3_08 --> WP_M4_06
+  WP_M4_02 --> WP_M4_06
+  WP_M4_01 --> WP_M4_07
+  WP_M4_02 --> WP_M4_07
+  WP_M4_03 --> WP_M4_07
+  WP_M4_05 --> WP_M4_07
+  WP_M4_06 --> WP_M4_07
+  WP_M3_03 --> WP_M5_01
+  WP_M2_04 --> WP_M5_01
+  WP_M2_05 --> WP_M5_01
+  WP_M3_05 --> WP_M5_02
+  WP_M2_05 --> WP_M5_02
+  WP_M5_01 --> WP_M5_02
+  WP_M5_02 --> WP_M5_03
+  WP_M0_04 --> WP_M5_03
+  WP_M5_03 --> WP_M5_04
+  WP_M2_04 --> WP_M5_04
+  WP_M0_04 --> WP_M5_05
+  WP_M2_04 --> WP_M5_05
+  WP_M2_05 --> WP_M5_05
+  WP_M5_05 --> WP_M5_06
+  WP_M2_05 --> WP_M5_06
+  WP_M5_06 --> WP_M5_07
+  WP_M2_04 --> WP_M5_07
+  WP_M3_10 --> WP_M5_08
+  WP_M5_07 --> WP_M5_08
+  WP_M4_01 --> WP_M5_08
+  WP_M3_12 --> WP_M6_01
+  WP_M4_07 --> WP_M6_01
+  WP_M5_01 --> WP_M6_01
+  WP_M4_07 --> WP_M6_02
+  WP_M3_12 --> WP_M6_02
+  WP_M5_02 --> WP_M6_03
+  WP_M4_06 --> WP_M6_03
+  WP_M5_01 --> WP_M6_04
+  WP_M5_02 --> WP_M6_04
+  WP_M4_05 --> WP_M6_04
+  WP_M2_01 --> WP_M6_04
+  WP_M3_12 --> WP_M6_05
+  WP_M5_02 --> WP_M6_05
+  WP_M5_07 --> WP_M6_05
+  WP_M5_08 --> WP_M6_06
+  WP_M6_01 --> WP_M6_06
+  WP_M6_02 --> WP_M6_06
+  WP_M6_03 --> WP_M6_06
+  WP_M6_01 --> WP_M6_07
+  WP_M6_02 --> WP_M6_07
+  WP_M6_03 --> WP_M6_07
+  WP_M6_04 --> WP_M6_07
+  WP_M6_05 --> WP_M6_07
+  WP_M6_06 --> WP_M6_07
+  WP_M6_07 --> WP_M7_01
+  WP_M7_01 --> WP_M7_02
+  WP_M7_01 --> WP_M7_03
+  WP_M7_02 --> WP_M7_03
+  WP_M7_03 --> WP_M7_04
