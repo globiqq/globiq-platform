@@ -22,6 +22,7 @@ PROTECTED_ROOTS = (
     'docs/04-ai-architecture/source-package/',
     'docs/08-mvp-implementation/source-package/',
     'docs/09-backend-architecture/Backend-Architecture/',
+    'docs/10-backend-implementation/Backend-Implementation-Plan/',
 )
 
 
