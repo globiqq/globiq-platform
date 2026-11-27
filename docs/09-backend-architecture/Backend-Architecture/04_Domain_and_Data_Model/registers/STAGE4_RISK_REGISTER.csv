@@ -1,0 +1,17 @@
+﻿risk_id,severity,description,affected_domain,mitigation,owner,status
+S4-R01,HIGH,Unknown client rights and external processor permissions,Real document intake / OCR sharing,No real customer/provider processing without source-specific authorization,Founder + rights owner,OPEN: real data
+S4-R02,HIGH,Org-wide Reviewer read scope may violate client confidentiality,Case and source read,D1 org-wide access remains synthetic; scope-based confidentiality gate before real pilot,Founder + customer/rights authority,OPEN: real data
+S4-R03,HIGH,Two independent eligible humans unavailable for last-admin recovery,Account recovery,Hold restricted recovery; do not implement fictitious universal support override,Founder + security operations,OPEN: real recovery
+S4-R04,HIGH,Identity matching across accounts insufficient,Maker-checker and recovery independence,Stable user + qualified same-human evidence; hold uncertain cases,Backend + security,PROPOSED
+S4-R05,HIGH,Source and derivatives rights simplified to is_allowed,Reading/AI/catalog,Per-operation purpose and derivative rights with UNKNOWN=HOLD,Backend + rights owner,PROPOSED
+S4-R06,HIGH,Comparison source scope ambiguous,Lot/line/UOM mapping,Qualified exact link and unit rules; no automatic match,Backend + domain reviewer,PROPOSED
+S4-R07,HIGH,Stale revalidation or delayed hold propagation,Review/Link/Compare,Authoritative effect-time guard and dependency graph,Backend + QA,PROPOSED
+S4-R08,HIGH,SD02 conceptual labels promoted to mandatory tables,Domain model,Mark logical candidates and freeze only after Stage5/11 approval,Backend owner,GUARDED
+S4-R09,HIGH,False verified supplier from trade-flow dataset,Synthetic catalog,Fictional labels and source/invented separation,AI Data + Backend + QA,PROPOSED
+S4-R10,MEDIUM,Receipt ambiguous subtype silently assigned,Family qualification,NOT_YET_QUALIFIED until subtype verified,Backend + AI Data,PROPOSED
+S4-R11,HIGH,Loss of audit/decision version links,Historical source trace,Append-only ReviewEvent/decision reason and protected consistency,Backend + QA,PROPOSED
+S4-R12,MEDIUM,Fictional dataset release with unqualified source license,Marketplace publication,No release until permitted lineage and derivative rights qualified,AI Data + founder,OPEN: sourced data
+S4-R13,MEDIUM,Unknown performance/capacity hides data access cost,Storage/index choice,Delay indexes and partitioning until traffic/payload metrics,Backend + DevOps,UNKNOWN
+S4-R14,HIGH,Data retention/delete rules inferred globally,Personal/customer/evidence data,No fixed expiry/residency promises without competent policy,Founder + rights/privacy owner,OPEN: real data
+S4-R15,MEDIUM,No runnable backend on verified repository main,Design-to-code handoff,Treat this pack as candidate design; check code/branches at implementation planning,Backend owner,KNOWN on inspected main
+S4-R16,MEDIUM,Catalog→trade-case coupling accidentally mandatory,RJ-01/RJ-02,Independent data ownership and explicit optional future handoff,Backend + FE,GUARDED

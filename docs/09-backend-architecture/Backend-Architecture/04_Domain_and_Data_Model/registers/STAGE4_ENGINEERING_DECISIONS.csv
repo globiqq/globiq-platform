@@ -1,0 +1,15 @@
+﻿id,decision,status,source,implications,owner,review_at
+S4-ENG-01,"Separate TradeCase, Document, immutable DocumentVersion, Candidate, ReviewEvent, Link, Run, Finding",RECOMMENDED,MVP-SC/D1,Do not collapse into a single verification record,Backend,Stage 5/11
+S4-ENG-02,Version-qualified person/maker relationships and evidence amendments,RECOMMENDED,D1-21/26/29,No uploader-only check or mutable sole prepared_by field,Backend/security,Stage 5/11
+S4-ENG-03,"Comparison Outcome, Freshness, Reliance and Finding Disposition independent",RECOMMENDED,D1-27/MVP-SC,HOLD and STALE coexist without rewriting history,Backend,Stage 5/11
+S4-ENG-04,"Exact two-version, typed invoice/pl linking in first slice; scope is qualified mapping",RECOMMENDED,MVP-SC,Not universal trade many-to-many claim,Backend + domain reviewer,Stage 6
+S4-ENG-05,Rights qualification as per-operation and per-derivative references,RECOMMENDED,SD02/SD05,No global can_use boolean or hidden FE disclosure,Backend + rights owner,Stage 5/8
+S4-ENG-06,Immutable Decision/Audit history with current derived projections,RECOMMENDED,D1/SD05,No event sourcing selection,Backend,Stage 7/11
+S4-ENG-07,Keep RJ-01 synthetic Catalog independent of RJ-02 TradeCase,RECOMMENDED,MVP-SC/SD02,No required catalog selection to create case,Backend + AI Data,Stage 5
+S4-ENG-08,No physical DB/ORM/index/vendor choice in Stage 4,DECIDED METHOD,Skill S4/S23,Measure access patterns before storage optimization,Backend,Stage 7/11
+S4-ENG-09,Controlled DocumentFamilyProfile revision and Receipt subtype gating,RECOMMENDED,MVP-SC,15 targets not 15 tested/available products,Backend + AI Data + QA,Stage 6/11
+S4-ENG-10,Protect current reliance with authoritative holds and effect-time checks,RECOMMENDED,D1-27/30,No asynchronous projection bypass,Backend/security,Stage 7/8/11
+S4-ENG-11,MVP Document belongs to one TradeCase as simplifying candidate,CANDIDATE,MVP-SC,Needs review if document reused across cases,Backend + founder if product impact,Stage 5
+S4-ENG-12,No default anonymous synthetic catalog read permission assumed,OPEN,D1/MVP-SC,Choose in API authorization design; real release separate,Founder if external-facing scope,Stage 6
+S4-ENG-13,"No fixed global data retention, residency or sharing TTL",OPEN,SD05/BA09,Qualified owner decision required before real data,Founder + rights/privacy owner,Pre-real-data
+S4-ENG-14,No extension to autonomous action/compliance engine or Search,SCOPE FIXED,MVP-SC/TRACE,Explicit new founder scope needed,Founder,Reopen on scope change

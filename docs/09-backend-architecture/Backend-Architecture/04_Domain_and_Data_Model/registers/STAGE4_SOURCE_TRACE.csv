@@ -1,0 +1,11 @@
+﻿artifact_anchor,sources,supported_claim,status_caveat
+S4-ENTITY-ACCESS,MVP-SC;D1;SK-S4,"Identity, Organization, Membership, AdminGrant and exact-action rights",Accepted policies vs candidate model
+S4-ENTITY-DOC,MVP-SC;MVP-AG;SD05,"DocumentVersion, FieldCandidate, ReviewEvent and Golden Path","MVP accepted semantics, implementation candidate"
+S4-REL-SHIPMENT,SD02;BA09,Shipment/PO/Lot multiplicities explicitly not set,Cannot assert global trade cardinality
+S4-INV-REVIEW,D1-21;D1-22;D1-26;D1-27,"Maker-checker, link and provenance hold",Founder accepted policy
+S4-STATE-AXES,MVP-SC;D1-27,Outcome/freshness/reliance/finding independent,Founder accepted logical separation
+S4-RIGHTS,SD02;SD05;D1-24/25,Rights per operation/derivative; viewer projection,Conceptual source and D1 accepted
+S4-MARKET,MVP-SC;MVP-TRACE;MVP-AG,"Synthetic browse list/detail, 15 doc families separate target",Current founder direction
+S4-ASSIGN,MVP-IF,"Backend authoritative, AI/Data extraction and synthetic data, FE, QA, DevOps",Working role allocation
+S4-NO-PHYSICAL,SK-S4;SD02;SD06,Conceptual to logical; no SQL/ORM,"Method, not technology decision"
+S4-GATES,BA09;SD05;MVP-AG,"Real data, processing, business competent authorities open",Do not auto-approve

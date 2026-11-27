@@ -1,0 +1,37 @@
+﻿concept,domain,description,logical_identity,lifecycle,authority_owner,sensitivity,source,status
+User,Identity,"Platform principal stable across memberships, not proof of unique human",user_id,Active/Locked; history,Backend identity boundary,HIGH,D1,Accepted concept
+Organization,Identity,Private workspace/tenant,organization_id,Active/limited,Backend,HIGH,MVP-SC,Accepted concept
+Membership,Identity,"User-Organization association, current operational role optional",membership_id,Invited/Active/Suspended/Removed,Backend,HIGH,D1 DEC-01/18/19,Accepted policy; detailed lifecycle candidate
+AdminGrant,Identity,Independent elevated organization administration grant,admin_grant_id,Granted/Revoked; evented,Backend,HIGH,D1 DEC-06/11/12,Accepted concept
+Invitation,Identity,Authorized invitation with provisional operational role,invitation_id,Issued/Accepted/Expired/Revoked,Backend,MEDIUM,D1 DEC-02/04,Candidate lifecycle
+RecoveryCase,Identity,Restricted last-admin/emergency entitlement recovery,recovery_case_id,Requested/Verified/Approved/Executed/Failed,Backend,HIGH,D1 DEC-13..17,Candidate structure
+BusinessPartyRef,Trade context,"Claimed external party like buyer, supplier, issuer; independent of User",party_ref_id,Claimed/Qualified per purpose,Backend stores claim; real owner external,HIGH,SD02/BA09,Candidate; no global registry
+TradeCase,Trade context,Org-owned context for related document review,trade_case_id,Open/administrative state distinct from business resolution,Backend,HIGH,MVP-SC/BA09,MVP concept
+ContextScopeRef,Trade context,Specific shipment/lot/line/PO scope reference (not global shipment truth),scope_ref_id,Versioned/qualified where needed,Backend,HIGH,MVP-SC/SD02,Candidate value/ref
+Document,Documents,Logical document identity inside case; family/classification not proof,document_id,Created; versions appended,Backend,HIGH,MVP-SC,MVP concept
+DocumentVersion,Documents,Immutable source revision with stable identity and content hash/reference,document_version_id,Created/processing; no in-place source replacement,Backend,HIGH,MVP-SC/SD05,Accepted semantics
+DocumentFamilyProfile,Documents,"Qualified type/subtype applicability, release and field rule profile",family_profile_id + revision,Not qualified/qualified; explicit subtype,Backend tracks; qualified domain owner decides,MEDIUM,MVP-SC/AG,Candidate profile
+EvidenceArtifact,Evidence,Protected source object or permissioned fixture with rights/provenance,evidence_id,Captured/superseded/restricted,Backend references; source issuer external,HIGH,SD05/D1,Candidate model
+EvidenceLocator,Evidence,Page/bounding region or explicit UNAVAILABLE for candidate,locator_ref or value,Available/Unavailable,AI proposes; Backend validates,MEDIUM,MVP-SC/SD05,Candidate nested value
+SourceRightsDecision,Evidence,Action/purpose/recipient/processor-scoped qualification and limitations,rights_decision_id + policy rev,Current/Expired/Revoked/Unknown,Backend records; competent rights owner qualifies,HIGH,SD02/SD05,"Candidate, rights not granted"
+MakerContribution,Evidence,Uploader and known material source preparers for one version,contribution_id,Append/correct by assessment,Backend,HIGH,D1 DEC-21/26,"Accepted policy, candidate representation"
+ProvenanceAmendment,Evidence,New assertion or proof for maker/source without silent overwrite,amendment_id,Submitted/Assessed,Backend,HIGH,D1 DEC-27..30,Candidate model
+QualificationHold,Evidence,Current reliance block on decisions and dependents,hold_id,Active/Resolved with immutable history,Backend,HIGH,D1 DEC-27/30,"Accepted policy, candidate object"
+ExtractionAttempt,AI intake,Single attempt on version with adapter/revision and error/uncertainty,extraction_attempt_id,Queued/Running/Completed/Failed/Unknown,Backend orchestrates; AI/Data proposes,MEDIUM,MVP-IF/SD05,Candidate model
+FieldCandidate,AI intake,"Untrusted extraction value, typed unit, state and exact evidence",candidate_id,Produced/retained; not overwritten as approval,AI proposes; Backend stores,HIGH,MVP-SC,MVP concept
+FieldCorrectionProposal,Review,Human suggested correction without qualifying review,correction_proposal_id,Proposed/Reviewed,Backend,HIGH,D1 DEC-09/21,Candidate optional record
+ReviewEvent,Review,Independent version-scoped human field confirmation/correction decision,review_event_id,Append-only; reliance may later change,Backend,HIGH,MVP-SC/D1,Accepted semantics
+LinkSuggestion,Link,AI/human candidate mapping only,link_suggestion_id,Suggested/Dismissed,AI or user proposes; Backend stores,MEDIUM,MVP-SC,Candidate optional
+VersionScopeLink,Link,Human-confirmed exact two-version scoped linkage,link_id,Confirmed/Superseded; reliance separate,Backend,HIGH,MVP-SC/D1,Accepted semantics
+ComparisonRuleVersion,Comparison,Qualified deterministic field/unit/scope rule revision,rule_id + rule_version,Draft/Qualified/Retired,Backend policy; domain review needed,MEDIUM,MVP-SC/SD05,Candidate
+ComparisonRequest,Comparison,Explicit authorized Compare/Re-check intent,request_id,Accepted/Rejected/Unknown,Backend,HIGH,D1 DEC-23,Candidate
+ComparisonRun,Comparison,One exact version/link/rule snapshot and outcome,comparison_run_id,Not-run decision or executed immutable result,Backend,HIGH,MVP-SC/D1,Accepted concept
+ComparisonReliance,Comparison,Current qualification/freshness evaluation derived from active facts,reliance_assessment_id/revision,Qualified/Held; Fresh/STALE separate,Backend,HIGH,D1 DEC-27,Candidate derived status
+Finding,Comparison,One scoped discrepancy record from run,finding_id,Open/closed-with-reason tracked separately,Backend,HIGH,MVP-SC,Accepted semantics
+FindingDispositionEvent,Comparison,Human disposition and reason; does not alter comparison result,disposition_event_id,Append-only,Backend,HIGH,MVP-SC,Candidate
+AuditDecisionRecord,Cross-cutting,Minimal durable history of consequential decisions and policy version,audit_ref_id,Append-only with lawful retention,Backend,HIGH,D1/SD04,"Candidate, not event sourcing choice"
+TradeFlowDatasetVersion,Marketplace,Permitted source dataset+period+method+limitations,dataset_version_id,Qualified/replaced,AI/Data prepares; Backend validates release,MEDIUM,MVP-SC/AG,Candidate
+TradeFlowObservation,Marketplace,"Source-derived country-product-country record, source period and method",observation_id,Immutable in dataset version,AI/Data prepares,MEDIUM,MVP-SC,Candidate
+SyntheticCatalogRelease,Marketplace,Versioned browsing snapshot with visible fake labels,catalog_release_id,Draft/Qualified/Published/Withdrawn,AI/Data produces; Backend publishes gated,MEDIUM,MVP-SC,Candidate
+FictionalSupplierCard,Marketplace,Generated fictional supplier display profile,supplier_card_id,Within specific release only,AI/Data,LOW/MEDIUM,MVP-SC,Candidate
+FictionalProductCard,Marketplace,Generated fictional product/offer display item with source labels,product_card_id,Within specific release only,AI/Data,LOW/MEDIUM,MVP-SC,Candidate

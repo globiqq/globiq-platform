@@ -1,0 +1,15 @@
+﻿pattern,filters,sort,volume,latency_target,candidate_implications,owner
+List own TradeCases,org_id and active membership; scope/rights,recent update,UNKNOWN,No SLO approved,Tenant filter/pagination; safe default,Backend
+Open a TradeCase,case_id + org/action/purpose,none,UNKNOWN,No SLO approved,No existence leak on cross org,Backend
+List versions for Document,document_id + case and rights,version order,UNKNOWN,No SLO approved,Immutable version ordering; exclude unauthorized records,Backend
+Get FieldCandidates for version,version_id + effective permissions,field/type/order,UNKNOWN,No SLO approved,Evidence projection and UNAVAILABLE mapping,Backend
+Get review history,version_id + review scope + rights,occurred_at,UNKNOWN,No SLO approved,Append-only history; page safely,Backend
+Confirm link,2 version IDs + qualified field reviews + scope,n/a,UNKNOWN,No SLO approved,"Guard exact pair, separate source rights and maker sets",Backend
+Request comparison/re-check,link/version/rule + intent id,n/a,UNKNOWN,No SLO approved,"Idempotent intent, new intentional recheck",Backend
+Read comparison detail,comparison_id / org/resource/purpose,none,UNKNOWN,No SLO approved,Field-aware restricted projection,Backend
+Viewer lifecycle summary,comparison_id + disclosure rights,none,UNKNOWN,No SLO approved,Explicit allowlist execution/freshness only,Backend
+Trace impact graph,decision refs / version / holds,dependency version,UNKNOWN,No SLO approved,Bounded graph walk and effect-time hold check,Backend
+Submit provenance amendment,version ID + source refs + effective rights,n/a,UNKNOWN,No SLO approved,"Write append claim, no overwrite",Backend
+Browse synthetic catalog,qualified catalog release ID,stable card order,UNKNOWN,No SLO approved,"List/detail pagination, synthetic labels; no search",Backend serves/AI Data builds
+Upload permitted docs,case/document/version and content limits,n/a,UNKNOWN,No SLO approved,"Source identity + hash, secure storage boundary",Backend
+AI extraction attempt status,version/attempt ref,attempt time,UNKNOWN,No SLO approved,"No implied human decision, opaque provider failure",Backend and AI Data

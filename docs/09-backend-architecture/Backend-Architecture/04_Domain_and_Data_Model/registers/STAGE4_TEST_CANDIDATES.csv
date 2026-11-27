@@ -1,0 +1,53 @@
+﻿test_id,layer,invariant_id,stimulus,expected_oracle,owner,execution_status,source
+S4-T01,INVARIANT_NEGATIVE,S4-I01,Try to violate: One ACTIVE organization per User (MVP),Backend prevents unsafe result; Reject competing activation; audit,Backend+QA,NOT_RUN,D1
+S4-T02,INVARIANT_NEGATIVE,S4-I02,Try to violate: REMOVED membership terminal,Backend prevents unsafe result; New membership through onboarding/recovery,Backend+QA,NOT_RUN,D1
+S4-T03,INVARIANT_NEGATIVE,S4-I03,Try to violate: Admin grant distinct from operational role,Backend prevents unsafe result; Deny + auditable reason,Backend+QA,NOT_RUN,D1
+S4-T04,INVARIANT_NEGATIVE,S4-I04,Try to violate: At least one protected Admin path,Backend prevents unsafe result; Block + restricted path,Backend+QA,NOT_RUN,D1
+S4-T05,INVARIANT_NEGATIVE,S4-I05,Try to violate: Org/resource/action/rights gates,Backend prevents unsafe result; Deny or hold affected action,Backend+QA,NOT_RUN,D1/SD07
+S4-T06,INVARIANT_NEGATIVE,S4-I06,Try to violate: Original DocumentVersion immutable,Backend prevents unsafe result; Reject in-place overwrite,Backend+QA,NOT_RUN,MVP-SC
+S4-T07,INVARIANT_NEGATIVE,S4-I07,Try to violate: Source version provenance traceable,Backend prevents unsafe result; Hold if independence unprovable,Backend+QA,NOT_RUN,D1/SD05
+S4-T08,INVARIANT_NEGATIVE,S4-I08,Try to violate: AI output never equals approved field,Backend prevents unsafe result; Reject auto-approval,Backend+QA,NOT_RUN,MVP-SC
+S4-T09,INVARIANT_NEGATIVE,S4-I09,Try to violate: Review scoped to exact version and independent human,Backend prevents unsafe result; Deny or hold,Backend+QA,NOT_RUN,D1-21/26
+S4-T10,INVARIANT_NEGATIVE,S4-I10,Try to violate: Link exact two versions + scoped relationship,Backend prevents unsafe result; Reject unqualified link,Backend+QA,NOT_RUN,D1-22
+S4-T11,INVARIANT_NEGATIVE,S4-I11,Try to violate: Same Case/PO not sufficient for link,Backend prevents unsafe result; NOT_RUN/HOLD,Backend+QA,NOT_RUN,MVP-SC
+S4-T12,INVARIANT_NEGATIVE,S4-I12,Try to violate: Comparisons explicit and rule/input qualified,Backend prevents unsafe result; NOT_RUN or qualified outcome,Backend+QA,NOT_RUN,D1-23/MVP-SC
+S4-T13,INVARIANT_NEGATIVE,S4-I13,Try to violate: New version never inherits review/link,Backend prevents unsafe result; Mark affected old result STALE; no auto-run,Backend+QA,NOT_RUN,MVP-SC
+S4-T14,INVARIANT_NEGATIVE,S4-I14,Try to violate: Comparison Outcome vs Freshness vs Reliance distinct,"Backend prevents unsafe result; Block current reliance, preserve history",Backend+QA,NOT_RUN,D1-27
+S4-T15,INVARIANT_NEGATIVE,S4-I15,Try to violate: Finding disposition cannot modify comparison outcome,Backend prevents unsafe result; Reject mutation,Backend+QA,NOT_RUN,MVP-SC
+S4-T16,INVARIANT_NEGATIVE,S4-I16,Try to violate: Viewer summary lifecycle only if rights qualify,Backend prevents unsafe result; Deny/omit protected fields,Backend+QA,NOT_RUN,D1-24/25
+S4-T17,INVARIANT_NEGATIVE,S4-I17,Try to violate: Rights are action/derivative/purpose-scoped,Backend prevents unsafe result; Hold/deny affected operation,Backend+QA,NOT_RUN,SD05/SD02
+S4-T18,INVARIANT_NEGATIVE,S4-I18,Try to violate: Evidence amendments append not overwrite,Backend prevents unsafe result; No silent history replacement,Backend+QA,NOT_RUN,D1-28/29
+S4-T19,INVARIANT_NEGATIVE,S4-I19,Try to violate: Protective hold limited and authoritative,Backend prevents unsafe result; Block affected current reliance,Backend+QA,NOT_RUN,D1-27/30; D1-31 proposed
+S4-T20,INVARIANT_NEGATIVE,S4-I20,Try to violate: Hold propagation is dependency-aware,Backend prevents unsafe result; Reconcile incomplete graph; safe scope,Backend+QA,NOT_RUN,D1-27
+S4-T21,INVARIANT_NEGATIVE,S4-I21,Try to violate: Evidence locator UNAVAILABLE is first-class,Backend prevents unsafe result; Return unknown and explicit provenance,Backend+QA,NOT_RUN,MVP-SC
+S4-T22,INVARIANT_NEGATIVE,S4-I22,Try to violate: No permission of source implies derived rights,Backend prevents unsafe result; Do not disclose unqualified derived data,Backend+QA,NOT_RUN,SD05
+S4-T23,INVARIANT_NEGATIVE,S4-I23,Try to violate: Catalog never treated as real offer,Backend prevents unsafe result; Reject misleading publication,Backend+QA,NOT_RUN,MVP-SC
+S4-T24,INVARIANT_NEGATIVE,S4-I24,Try to violate: Catalog source claim separated from fictional scenario values,Backend prevents unsafe result; Unknown origin retained; audit transformation,Backend+QA,NOT_RUN,MVP-SC
+S4-T25,INVARIANT_NEGATIVE,S4-I25,Try to violate: No Search/Chatbot/Autonomous action in MVP,Backend prevents unsafe result; Reject unsupported API/actions,Backend+QA,NOT_RUN,MVP-TRACE
+S4-T26,INVARIANT_NEGATIVE,S4-I26,Try to violate: Receipt subtype explicit,Backend prevents unsafe result; NOT_YET_QUALIFIED,Backend+QA,NOT_RUN,MVP-SC
+S4-T27,INVARIANT_NEGATIVE,S4-I27,Try to violate: All 15 families targets not all released,Backend prevents unsafe result; Explicit capability gate,Backend+QA,NOT_RUN,MVP-AG
+S4-T28,INVARIANT_NEGATIVE,S4-I28,Try to violate: Audit and decision coupled when consequential,Backend prevents unsafe result; Rollback or reconcile unknown outcome,Backend+QA,NOT_RUN,D1/Skill
+S4-T29,INVARIANT_NEGATIVE,S4-I29,Try to violate: Identity challenge not based only on membership ID,Backend prevents unsafe result; No two-account bypass when same person known,Backend+QA,NOT_RUN,D1
+S4-T30,INVARIANT_NEGATIVE,S4-I30,Try to violate: Source and record retention not invented,Backend prevents unsafe result; Escalate before real-data use,Backend+QA,NOT_RUN,SD05
+S4-T31,INVARIANT_NEGATIVE,S4-I31,Try to violate: No unauthorized cross-case or cross-tenant evidence dereference,Backend prevents unsafe result; Deny; no existence leakage,Backend+QA,NOT_RUN,D1/SD07
+S4-T32,INVARIANT_NEGATIVE,S4-I32,Try to violate: No automatic external acceptance inference,Backend prevents unsafe result; Represent unknown precisely,Backend+QA,NOT_RUN,BA09/SD02
+S4-T33,COMPATIBILITY,S4-I06,Two uploads have same external invoice number but distinct file/source,Do not merge version identities on invoice number,Backend+QA,NOT_RUN,MVP-SC
+S4-T34,AUTHORIZATION,S4-I05,Client submits altered org/role claim to approve review,Server uses trusted identity and org context; deny,Backend+QA,NOT_RUN,D1
+S4-T35,ROLE_REVOKE,S4-I09,Reviewer role revoked between display and approve commit,Commit denied after effect-time recheck,Backend+QA,NOT_RUN,D1
+S4-T36,AI_UNCERTAINTY,S4-I21,OCR returns unreadable field with no source location,Field UNREADABLE and Evidence UNAVAILABLE; never fake bbox,AI+Backend+QA,NOT_RUN,MVP-SC
+S4-T37,SCOPED_RULE,S4-I12,"Invoice 100 cartons LOT-A, PL 100 cartons LOT-B",No MATCHED due to scope mismatch,Backend+QA,NOT_RUN,MVP-SC
+S4-T38,SCOPED_RULE,S4-I12,"Invoice 100 kg, PL 100 pieces without conversion",No numeric match,Backend+QA,NOT_RUN,MVP-SC
+S4-T39,HISTORY,S4-I14,New maker evidence confirms historical reviewer maker on v1,"Keep old Outcome, hold current reliance, audit lineage",Backend+QA,NOT_RUN,D1
+S4-T40,SECURITY,S4-I16,Viewer tries detail/include=findings and alternate endpoint,"No outcome, count, evidence, values across any representation",Backend+QA,NOT_RUN,D1
+S4-T41,SECURITY,S4-I31,Guess cross-tenant evidence ID,"No payload, no existence inference",Backend+QA,NOT_RUN,D1
+S4-T42,SECURITY,S4-I17,User with READ permission requests external OCR processing,No implied processing rights; hold/deny,Backend+QA,NOT_RUN,SD05
+S4-T43,RETRY,S4-I28,Same compare request retried after timeout with idempotency key,One logical intent; reconcile unknown outcome,Backend+QA,NOT_RUN,Skill
+S4-T44,RECHECK,S4-I13,Fresh explicit recheck uses distinct intent after v2,New result; old unchanged,Backend+QA,NOT_RUN,MVP-SC
+S4-T45,MARKETPLACE,S4-I23,Synthetic card is missing DEMO label,Release validation blocks or display contract fails,AI+Backend+FE+QA,NOT_RUN,MVP-AG
+S4-T46,MARKETPLACE,S4-I24,Fictional company claims actual stock based only on trade-flow study,Reject/qualify false real offer claim,AI+Backend+QA,NOT_RUN,MVP-SC
+S4-T47,FAMILY,S4-I26,Receipt without subtype classified payment completed,Reject unsupported inference/NOT_YET_QUALIFIED,AI+Backend+QA,NOT_RUN,MVP-SC
+S4-T48,PRIVACY,S4-I17,User requests training on customer docs with upload-only license,No training without separate rights,AI+Backend+QA,NOT_RUN,SD05
+S4-T49,CONCURRENCY,S4-I19,Protective Hold committed while dependent comparison worker delayed,Effect-time policy denies current reliance during lag,Backend+QA,NOT_RUN,D1
+S4-T50,RECOVERY,S4-I04,Last Admin recovery verifier and approver same human different accounts,Cannot approve recovery; two-person guard,Backend+QA,NOT_RUN,D1
+S4-T51,MODEL,S4-I22,Summary or cache reuses data after rights revocation,Qualified future effect denied; historical event preserved,Backend+QA,NOT_RUN,SD05
+S4-T52,TENANT,S4-I31,Synthetic product catalog card ID used to infer private TradeCase,No implicit authorized case reference or cross-context join,Backend+QA,NOT_RUN,MVP-SC
