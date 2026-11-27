@@ -1,0 +1,15 @@
+﻿gate_id,gate,stage9_status,source_evidence,stage10_status
+G09-01,Evidence provenance and source inventory,PASS_STATIC,Tracked original source and SHA256 snapshot of 26 contract files.,UNCHANGED_NOT_PROMOTED
+G09-02,Stage6 contract schemas/fixtures,PASS_STATIC,"13 positive schema fixtures, 13 unexpected top-level field rejections, further negative checks; see pytest.",UNCHANGED_NOT_PROMOTED
+G09-03,Reference security and consistency oracle,PASS_REFERENCE_ONLY,"Selected isolated FastAPI/SQLite tests, NOT product authorization/DB.",UNCHANGED_NOT_PROMOTED
+G09-04,SP01 framework A/B,BLOCKED,No Django/DRF installed; no fair comparison.,UNCHANGED_NOT_PROMOTED
+G09-05,SP02 PostgreSQL real transactions/RLS,BLOCKED,No PostgreSQL server/psycopg/docker.,UNCHANGED_NOT_PROMOTED
+G09-06,SP03 private blob provider and signed URL revocation,BLOCKED,Local in-memory proxy does not prove actual provider behavior.,UNCHANGED_NOT_PROMOTED
+G09-07,SP04 real outbox worker crash/duplicate delivery,BLOCKED,"Reference local SQLite persistence, not real distributed worker.",UNCHANGED_NOT_PROMOTED
+G09-08,SP05 OCR accuracy and source lineage,BLOCKED,No provider execution or permitted golden OCR fixtures.,UNCHANGED_NOT_PROMOTED
+G09-09,SP06 product security P0 suite,BLOCKED,No runnable Globiq backend on inspected main.,UNCHANGED_NOT_PROMOTED
+G09-10,SP07 load/performance,BLOCKED,No actual API/workload and targets.,UNCHANGED_NOT_PROMOTED
+G09-11,SP08 coordinated restore,BLOCKED,No actual DB+object+audi/holds environment.,UNCHANGED_NOT_PROMOTED
+G09-12,SP09 measured cost/review minutes,BLOCKED,No measured cases/prices or reviewer timing.,UNCHANGED_NOT_PROMOTED
+G09-13,Stage8 80 tests executed on product,NOT_EXECUTED,0/80 product runtime tests; the reference spike tests do NOT count as product passes.,UNCHANGED_NOT_PROMOTED
+G09-14,Stage10 acceptance gate,NOT_MET,"Can carry conditional architecture & documented blockers, cannot label architecture validated.",UNCHANGED_NOT_PROMOTED

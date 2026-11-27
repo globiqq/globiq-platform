@@ -1,0 +1,81 @@
+﻿test_id,priority,family,operation_id,expected_oracle,owner,source_status,stage10_product_status,acceptance_evidence
+S8-T-AUTH-01,P0,AUTH,O09,Denied; no new case and no Org B existence disclosure,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-AUTH-02,P0,AUTH,O10,Org B invisible including count/next cursor,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-AUTH-03,P0,AUTH,O11,Same safe behavior as invisible/absent resource,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-AUTH-04,P0,AUTH,O14,Protected read denied on current membership,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-AUTH-05,P0,AUTH,O15,Denied unless separately qualified OperationalRole+rights,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-AUTH-06,P0,AUTH,O25,No details or surrogate disclosure,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-AUTH-07,P0,AUTH,O26,"Contract rejects forbidden fields, backend projection excludes them",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-AUTH-08,P0,AUTH,O04,"Denied, current state and required audit preserved",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-REVIEW-01,P0,REVIEW,O21,"Denied self maker-checker, no ReviewEvent",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-REVIEW-02,P0,REVIEW,O21,Denied when identity linkage known; unresolved independence held,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-REVIEW-03,P0,REVIEW,O21,Stale approval denied; no qualifying ReviewEvent,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-REVIEW-04,P0,REVIEW,O22,Denied link confirmation,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-REVIEW-05,P0,REVIEW,O22,Not eligible in Lot-B,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-REVIEW-06,P0,REVIEW,O22,No inheritance; v2 needs qualified new link,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-REVIEW-07,P0,REVIEW,O20,Allowed only if scoped; provenance retained; no source byte mutation,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-REVIEW-08,P0,REVIEW,O21,No approved ReviewEvent created,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-COMPARE-01,P0,COMPARE,O23,"REVIEW_REQUIRED/NOT_RUN, no fabricated match",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-COMPARE-02,P0,COMPARE,O23,LINK_NOT_CONFIRMED/NOT_RUN,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-COMPARE-03,P0,COMPARE,O23,RULE_NOT_QUALIFIED/NOT_RUN,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-COMPARE-04,P0,COMPARE,O23,"INCONCLUSIVE or NOT_RUN per qualified rule, never false MATCHED",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-COMPARE-05,P0,COMPARE,O24,"v1 MATCHED historical, freshness STALE; no auto recheck",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-COMPARE-06,P0,COMPARE,O24,"New intent and qualified run, old outcome unchanged",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-COMPARE-07,P0,COMPARE,O27,No duplicate Finding for same qualified intended run/rule,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-COMPARE-08,P0,COMPARE,O30,Denied; no automatic status closure,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-HOLD-01,P0,HOLD,O31,Claim recorded for assessment; no blanket hold automatically,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-HOLD-02,P0,HOLD,O33,Guard prevents current reliance on affected decision,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-HOLD-03,P0,HOLD,O33,Scoped protective Hold; unaffected case remains available,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-HOLD-04,P0,HOLD,O35,Denied by authoritative current reliance guard,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-HOLD-05,P0,HOLD,O34,Denied; independent assessor required,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-HOLD-06,P0,HOLD,O34,Hold B remains active and consequential effect blocked,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-HOLD-07,P0,HOLD,O34,Old decision rejected; requalification required,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-HOLD-08,P0,HOLD,O36,Historic MATCHED and CURRENT freshness unchanged; reliance HELD,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RETRY-01,P0,RETRY,O23,"Lookup C1, no duplicate comparison",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RETRY-02,P0,RETRY,O23,IDEMPOTENCY_KEY_REUSED and no state change,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RETRY-03,P0,RETRY,O24,New run only after full current qualification,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RETRY-04,P0,RETRY,O21,Exactly one eligible review decision + audit,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RETRY-05,P0,RETRY,O33,"One effective scoped hold per logical identity, no false release",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RETRY-06,P0,RETRY,O41,No protected domain state committed without audit,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RETRY-07,P0,RETRY,O21,Reconcile intent before retry; never claim guaranteed rollback,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RETRY-08,P0,RETRY,O13,Single committed immutable version for exact intent/digest,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-JOB-01,P0,JOB,O16,Pending intent recovered and dispatch eligible when permitted,Aya + Ragab + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-JOB-02,P0,JOB,O18,Replay dedup; no duplicate review or candidate effect,Aya + Ragab + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-JOB-03,P0,JOB,O18,"Result attributable only to v1, never approved for v2",Aya + Ragab + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-JOB-04,P0,JOB,O18,"Rejected/quarantined, no field candidate update",Aya + Ragab + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-JOB-05,P0,JOB,O16,No scope file access or provider egress on dispatch,Aya + Ragab + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-JOB-06,P1,JOB,O18,Reject untrusted field; no business approval,Aya + Ragab + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-JOB-07,P1,JOB,O18,"Deferred bounded retry respecting Retry-After, no storm",Aya + Ragab + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-JOB-08,P1,JOB,O18,REMOTE_OUTCOME_UNKNOWN; no blind resend until reconciled,Aya + Ragab + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-STORAGE-01,P0,STORAGE,O12,Rejected/quarantined without exposure or unsandboxed parse,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-STORAGE-02,P0,STORAGE,O13,"Orphan not exposed, safe reconciler or cleanup after retention check",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-STORAGE-03,P0,STORAGE,O13,Integrity held; no fake evidence,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-STORAGE-04,P0,STORAGE,O15,No object existence/content returned,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-STORAGE-05,P0,STORAGE,O15,Security spike detects risk; no production selection until safe model proven,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-STORAGE-06,P0,STORAGE,O15,Source read (only if qualified) does not create export entitlement,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-STORAGE-07,P0,STORAGE,O13,"Denied/new DocumentVersion required, historical digest retained",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-STORAGE-08,P0,STORAGE,O18,"Explicit evidence UNAVAILABLE, no invented locator",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RESTORE-01,P0,RESTORE,O13,Integrity mismatch and source-dependent processing blocked,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RESTORE-02,P0,RESTORE,O21,"Protected lineage unqualified; incident, no false approve",Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RESTORE-03,P0,RESTORE,O35,No resume until latest authoritative Holds/revision reconciled,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RESTORE-04,P0,RESTORE,O16,Lease reconciliation and safe replay only when eligible,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RESTORE-05,P0,RESTORE,O38,No exposure; rollback to last qualified release or unavailable,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RESTORE-06,P0,RESTORE,O15,Verify exact digest/tenant/version before read,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RESTORE-07,P0,RESTORE,O01,"Record observations and TBD goal, do not claim SLA met",Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-RESTORE-08,P0,RESTORE,O08,Separate DB ops from admin privilege; deny unauthorized RecoveryPlan,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-OPS-01,P0,OPS,O23,"No business override, affected effect blocked",Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-OPS-02,P0,OPS,O39,Independent catalog remains usable if qualified,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-OPS-03,P0,OPS,O16,Per-tenant fairness/limit and global capacity protection,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-OPS-04,P0,OPS,O18,"Capped retry, backoff/jitter, alert, no unlimited recursion",Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-OPS-05,P0,OPS,O41,Scrub or reject telemetry payload; audit minimal,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-OPS-06,P1,OPS,O21,Prohibit high-cardinality sensitive labels,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-OPS-07,P1,OPS,O01,Scoped revocation and safe lease re-evaluation,Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-OPS-08,P1,OPS,O39,"Permitted core read stays available, OCR status truthful",Aya + Samar + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-POLICY-01,P0,POLICY,O30,Deny mutation until accountable product/domain approval,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-POLICY-02,P0,POLICY,O38,Deny misleading publish/qualify rights,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-POLICY-03,P0,POLICY,O39,"Unsupported capability, do not imply implemented search",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-POLICY-04,P0,POLICY,O08,Blocked; two independent qualified humans required,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-POLICY-05,P0,POLICY,O15,Denied egress irrespective of caller role,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-POLICY-06,P0,POLICY,O32,Denied independent Reviewer authorization required,Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-POLICY-07,P0,POLICY,O29,"No closure without qualified authority, history retained",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED
+S8-T-POLICY-08,P0,POLICY,O41,"Reported STATIC ONLY, no security/reliability pass claim",Aya QA + Backend,NOT_RUN,NOT_EXECUTED_ON_GLOBIQ_BACKEND,REQUIRED

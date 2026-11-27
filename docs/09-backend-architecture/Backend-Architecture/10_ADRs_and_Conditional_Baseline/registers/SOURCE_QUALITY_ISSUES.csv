@@ -1,0 +1,3 @@
+﻿issue_id,severity,source,observation,disposition,owner,status
+S10-SRC-01,HIGH,D1/registers/DECISION_REGISTER.csv,BE-D1-DEC-31 has RECOMMENDED status but source/evidence metadata points to founder accepted conversation,"Preserve RECOMMENDED, correct metadata only after D1 review; no founder approval inferred",Backend/Founder,OPEN_NON_BLOCKING_FOR_SYNTHETIC_DESIGN
+S10-SRC-01,HIGH,D1/registers/DECISION_REGISTER.csv,BE-D1-DEC-31 has RECOMMENDED status but source/evidence metadata points to founder accepted conversation,"Preserve RECOMMENDED, correct metadata only after D1 review; no founder approval inferred",Backend/Founder,OPEN_NON_BLOCKING_FOR_SYNTHETIC_DESIGN

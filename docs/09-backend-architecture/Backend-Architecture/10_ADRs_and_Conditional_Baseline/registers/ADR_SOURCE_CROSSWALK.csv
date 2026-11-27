@@ -1,0 +1,17 @@
+﻿source_adr,source_stage,source_title,source_status,source_approval,stage10_canonical,stage10_status,reason
+S7-ADR-01,Stage 7,Domain-modular core,PROPOSED,PENDING,S10-ADR-01,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S7-ADR-02,Stage 7,Relational authoritative state,PROPOSED,PENDING,S10-ADR-03,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S7-ADR-03,Stage 7,Framework shortlist,PROPOSED,PENDING,S10-ADR-02,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S7-ADR-04,Stage 7,Protected API boundary,PROPOSED,PENDING,S10-ADR-04,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S7-ADR-05,Stage 7,Document job dispatch,PROPOSED,PENDING,S10-ADR-05,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S7-ADR-06,Stage 7,Private source storage,PROPOSED,PENDING,S10-ADR-06,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S7-ADR-07,Stage 7,Versioned deterministic comparison,PROPOSED,PENDING,S10-ADR-07,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S7-ADR-08,Stage 7,No premature infrastructure,PROPOSED,PENDING,S10-ADR-11,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S8-ADR-01,Stage 8,Fail-closed protected effects and scoped degradation,PROPOSED,NOT_RECORDED,S10-ADR-08,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S8-ADR-02,Stage 8,Intent-bound idempotency and durable job/outbox candidate,PROPOSED,NOT_RECORDED,S10-ADR-05;S10-ADR-09,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S8-ADR-03,Stage 8,"Private immutable source, staged upload and digest reconciliation",PROPOSED,NOT_RECORDED,S10-ADR-06,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S8-ADR-04,Stage 8,Redacted telemetry and mandatory audit separation,PROPOSED,NOT_RECORDED,S10-ADR-09,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S8-ADR-05,Stage 8,Multi-component backup and verified restore drills,PROPOSED,NOT_RECORDED,S10-ADR-10,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S8-ADR-06,Stage 8,Bounded retry and tenant-fair resource budgets,PROPOSED,NOT_RECORDED,S10-ADR-05;S10-ADR-10,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S8-ADR-07,Stage 8,No emergency authorization bypass,PROPOSED,NOT_RECORDED,S10-ADR-08,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met
+S8-ADR-08,Stage 8,Synthetic-first protected delivery gates,PROPOSED,NOT_RECORDED,S10-ADR-11,CONDITIONAL_NOT_ACCEPTED,Source candidate remains proposed; Stage9 gate not met

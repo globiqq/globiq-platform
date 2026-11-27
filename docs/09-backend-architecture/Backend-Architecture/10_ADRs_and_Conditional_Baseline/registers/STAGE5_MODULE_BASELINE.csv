@@ -1,0 +1,13 @@
+﻿module_id,module,logical_path,state_owner,invariant,physical_deployment,runtime_code
+BE-M01,Identity & Membership,platform/identity,Active membership and security posture,No inherited operating authority from AdminGrant,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M02,Authorization & Rights Qualification,platform/authorization,Policy inputs and qualified source/derivative rights decision,UNKNOWN/expired/revoked: deny affected operation,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M03,Trade Case Context,capabilities/trade_execution/cases,"Case state, scope/party claims and case ownership",Sourcing never required to create case,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M04,Document Versions & Evidence Registry,capabilities/trade_execution/documents,Exact version and its observed/claimed source history,No overwrite of existing version or approved provenance,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M05,Extraction Candidate Intake,capabilities/trade_execution/extraction,Version-bound attempts/candidates and qualified profile revision refs,AI output cannot set approved/matched,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M06,Human Review & Provenance Qualification,capabilities/trade_execution/review,Version/field/scope ReviewEvents and qualified maker assessments,Reviewer cannot approve version they made,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M07,Version/Scope Linking,capabilities/trade_execution/linking,Confirmed link decisions with dependent review refs,Same PO/Case not enough; no automatic v2 inheritance,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M08,Qualified Comparison,capabilities/trade_execution/comparison,"Rule snapshots, request intents, run history and freshness basis",No auto recheck; no false MATCHED,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M09,Findings & Disposition,capabilities/trade_execution/findings,Finding lifecycle and disposition events,CLOSED_WITH_REASON != MATCHED,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M10,Qualification & Reliance Control,platform/decision_qualification,Authoritative hold/reliance restrictions and impact decisions,System-verified violation guard; dependent effect-time hold,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M11,Synthetic Marketplace Catalog,capabilities/sourcing/catalog,Published release snapshot and permitted public/detail projections,is_synthetic true; browse-only; no mandatory case dependency,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED
+BE-M12,Audit Decision Evidence,platform/audit,Append-only decision/audit references and redaction policy,Audit commit tied to protected state changes,NOT_ONE_SERVICE_PER_MODULE,NOT_VERIFIED

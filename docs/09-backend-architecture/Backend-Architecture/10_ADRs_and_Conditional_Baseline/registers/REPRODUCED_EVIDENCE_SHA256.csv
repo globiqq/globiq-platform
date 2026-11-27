@@ -1,0 +1,5 @@
+﻿path,sha256,note
+evidence/STAGE8_ORIGINAL_TEST_SOURCE.csv,2158defd2df33b98d3658a4f042b77c902e431368818a53c5d542fc4a375726e,"Exact copied source evidence, not rerun in Stage10"
+evidence/STAGE9_ORIGINAL_ADR_READINESS.csv,5b0b2b025f1299a2d602d5da10504f184833d5af9be74abd50f697793c0b1848,"Exact copied source evidence, not rerun in Stage10"
+evidence/STAGE9_ORIGINAL_PYTEST_RUN.log,746d5e87405656c924fb87aac176af12653523b7137051eac6911226dbe5a198,"Exact copied source evidence, not rerun in Stage10"
+evidence/STAGE9_ORIGINAL_SPIKE_VERDICTS.csv,5a828cb75eedb16fe8cf33e5de239286da7d2accb9a9ff724364e368ed08a285,"Exact copied source evidence, not rerun in Stage10"
