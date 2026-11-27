@@ -30,6 +30,7 @@ from .fields import base_name
 from .validation_eval import SCENARIOS, VALIDATOR_TYPE, _kwargs
 
 USE_CONTEXT = True     # v0.9: pass the other values of the same field on the page as column context
+USE_CONSISTENCY = True # v0.9: pass cross-field arithmetic reasons (quantity x unit price = amount, sum = total)
 RECORD_INPUTS = False  # keep each value's review inputs in the page scores (analysis only; off in normal runs)
 # What the NLP side knows from the column header: these fields are physical measures in this unit. Quantity is
 # deliberately absent (pieces, cartons, ...: integers are normal there).
@@ -57,8 +58,30 @@ def empty() -> dict:
     return {s: dict.fromkeys(KEYS, 0) for s in SCENARIOS}
 
 
+def page_consistency(values: dict[str, str | None], scenario: str, all_names=()) -> dict[str, tuple]:
+    """Cross-field reasons per field name for one page, from the values as OCR read them (consistency.py):
+    quantity#k x unit_price#k = amount#k, and the amounts add up to total_value when the page holds every line and
+    every line amount was read (`all_names`: every field of the page, including hidden and missing ones)."""
+    from ..field_validation.consistency import line_item_checks, total_check
+    hints = SCENARIOS[scenario]
+    kw = {"decimal_separator": hints.get("decimal_separator"), "money_decimals": hints.get("money_decimals")}
+    idx = sorted({int(n.split("#")[1]) for n in values if n.split("#")[0] == "amount" and "#" in n})
+    out: dict[str, tuple] = {}
+    items = [{f: values.get(f"{f}#{k}") for f in ("quantity", "unit_price", "amount")} for k in idx]
+    for k, res in zip(idx, line_item_checks(items, **kw)):
+        for f, reasons in res.items():
+            if reasons and f"{f}#{k}" in values:
+                out[f"{f}#{k}"] = reasons
+    every = sorted({int(n.split("#")[1]) for n in (all_names or values) if n.split("#")[0] == "amount" and "#" in n})
+    if "total_value" in values and idx and idx == every and idx == list(range(len(idx))):
+        t = total_check([values[f"amount#{k}"] for k in idx], values["total_value"], **kw)
+        if t:
+            out["total_value"] = t
+    return out
+
+
 def decide(name: str, got: str | None, block: dict | None, page_flags, ref: str | None = None,
-           column=()) -> dict[str, str]:
+           column=(), consistency: dict | None = None) -> dict[str, str]:
     """scenario -> decision ('accepted' | 'needs_review' | 'rejected' | 'missing') for one visible value; with `ref`
     (the printed value), a decision whose extracted value equals the printed value's canonical value but whose text
     differs gets the suffix '+equivalent'."""
@@ -70,7 +93,8 @@ def decide(name: str, got: str | None, block: dict | None, page_flags, ref: str 
         kw = _kwargs(vtype, s)
         ctx = None
         if vtype in ("amount", "measure"):
-            ctx = {"column_values": list(column), "unit": FIELD_UNIT.get(base_name(name))}
+            ctx = {"column_values": list(column), "unit": FIELD_UNIT.get(base_name(name)),
+                   "consistency_reasons": list((consistency or {}).get(s, ()))}
         r = review(vtype, got, confidence=block.get("confidence"), quality_flags=block.get("quality_flags") or (),
                    page_flags=page_flags or (), source_box=block.get("bbox"), context=ctx, **kw)
         equivalent = (ref is not None and got != ref and r.extracted_value is not None

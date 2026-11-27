@@ -147,3 +147,37 @@ def test_review_inputs_are_recorded_only_on_request():
         rv.RECORD_INPUTS = False
     rec = next(x for x in f["review_inputs"] if x["name"] == "cbm#1")
     assert rec["column"] == ["15.58", "13.54"] and rec["got"] == "168" and rec["wrong"]
+
+
+def _invoice_line(q, p, a, refs=("5,571", "12.40", "69,080.40")):
+    its, blocks, fields = [], [], []
+    for k, (name, v, r) in enumerate(zip(("quantity#0", "unit_price#0", "amount#0"), (q, p, a), refs)):
+        x = 100 + 300 * k
+        its.append({"text": r, "box_px": [x, 100, x + 200, 130]})
+        blocks.append(B(k, v, [x - 2, 98, x + 202, 132]))
+        fields.append(F(name, r, k))
+    return score_page({"status": "text_found", "quality_flags": [], "blocks": blocks}, its, fields=fields)["fields"]
+
+
+def test_line_arithmetic_catches_a_misread_quantity():
+    # v0.9 regression: '5,571' read '5,971' with confidence 95-96 was auto-accepted in v0.8
+    f = _invoice_line("5,971", "12.40", "69,080.40")
+    assert dec(f, name="quantity#0")["needs_review_wrong"] == 1
+    assert dec(f, name="unit_price#0")["needs_review_correct"] == 1   # the price of catching it: the line goes to review
+    assert dec(f, name="amount#0")["needs_review_correct"] == 1
+
+
+def test_consistent_line_stays_accepted():
+    f = _invoice_line("5,571", "12.40", "69,080.40")
+    assert all(dec(f, name=n)["accepted_correct"] == 1 for n in ("quantity#0", "unit_price#0", "amount#0"))
+
+
+def test_total_is_not_checked_when_a_line_amount_is_hidden():
+    # v0.9 Stage 2 finding: an amount under a stamp (not visible) made the visible amounts look complete
+    its = [{"text": "100.00", "box_px": [100, 100, 300, 130]},
+           {"text": "200.00", "box_px": [100, 200, 300, 230], "occluded": True},
+           {"text": "300.00", "box_px": [100, 300, 300, 330]}]
+    blocks = [B(0, "100.00", [98, 98, 302, 132]), B(2, "300.00", [98, 298, 302, 332])]
+    fields = [F("amount#0", "100.00", 0), F("amount#1", "200.00", 1), F("total_value", "300.00", 2)]
+    f = score_page({"status": "text_found", "quality_flags": [], "blocks": blocks}, its, fields=fields)["fields"]
+    assert dec(f, name="total_value")["accepted_correct"] == 1

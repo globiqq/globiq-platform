@@ -34,6 +34,7 @@ class FieldContext:
     expected_format: str | None = None
     column_values: tuple = ()
     document_values: tuple = ()
+    consistency_reasons: tuple = ()   # from consistency.py (cross-field arithmetic); each one means needs_review
 
     @classmethod
     def coerce(cls, ctx) -> "FieldContext | None":
@@ -47,7 +48,7 @@ class FieldContext:
             k = _ALIASES.get(k, k)
             if k not in known:
                 raise ValueError(f"unknown context key {k!r}")
-            out[k] = tuple(v) if k in ("column_values", "document_values") else v
+            out[k] = tuple(v) if k in ("column_values", "document_values", "consistency_reasons") else v
         return cls(**out)
 
 

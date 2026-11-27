@@ -140,7 +140,7 @@ def _validation_hook(c: dict, f: dict, got: str | None, flagged: bool | None, vi
 
 
 def _decision_hook(c: dict, f: dict, got: str | None, block: dict | None, page_flags, wrong: bool,
-                   column=(), inputs: list | None = None) -> str | None:
+                   column=(), inputs: list | None = None, consistency: dict | None = None) -> str | None:
     """Review decision for a visible critical value (review_eval.py); returns the 'convention' decision.
     `column`: the other values of the same field on the page, as OCR read them (v0.9 column context)."""
     from . import review_eval as rv
@@ -148,17 +148,18 @@ def _decision_hook(c: dict, f: dict, got: str | None, block: dict | None, page_f
     if f["category"] not in CRITICAL or base_name(f["name"]) not in VALIDATOR_TYPE:
         return None
     c.setdefault("decision", rv.empty())
-    d = rv.decide(f["name"], got, block, page_flags, ref=f["value"], column=column)
+    d = rv.decide(f["name"], got, block, page_flags, ref=f["value"], column=column, consistency=consistency)
     rv.record(c["decision"], d, wrong)
     if inputs is not None:
         inputs.append({"name": f["name"], "ref": f["value"], "got": got, "wrong": wrong, "column": list(column),
                        "confidence": None if block is None else block.get("confidence"),
                        "quality_flags": [] if block is None else list(block.get("quality_flags") or []),
-                       "page_flags": list(page_flags or []), "decision": d})
+                       "page_flags": list(page_flags or []), "decision": d,
+                       "consistency": {k: list(v) for k, v in (consistency or {}).items()}})
     return d["convention"]
 
 
-def _deferred_decisions(pending: list, page_flags) -> list | None:
+def _deferred_decisions(pending: list, page_flags, all_names=()) -> list | None:
     """Decide every pending value once all values of the page are known, so each sees its column."""
     from . import review_eval as rv
     columns: dict[str, list] = {}
@@ -166,9 +167,12 @@ def _deferred_decisions(pending: list, page_flags) -> list | None:
         if got is not None:
             columns.setdefault(base_name(f["name"]), []).append((f["name"], got))
     inputs = [] if rv.RECORD_INPUTS else None
+    values = {f["name"]: got for c, f, got, block, wrong, err in pending if got is not None}
+    by_scenario = {s: rv.page_consistency(values, s, all_names) for s in rv.SCENARIOS} if rv.USE_CONSISTENCY else {}
     for c, f, got, block, wrong, err in pending:
         col = tuple(g for n, g in columns.get(base_name(f["name"]), []) if n != f["name"]) if rv.USE_CONTEXT else ()
-        d = _decision_hook(c, f, got, block, page_flags, wrong, col, inputs)
+        cons = {s: r.get(f["name"], ()) for s, r in by_scenario.items()}
+        d = _decision_hook(c, f, got, block, page_flags, wrong, col, inputs, cons)
         if err is not None:
             err["decision"] = d
     return inputs
@@ -230,7 +234,7 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
                    "outcome": "incorrect", "whitespace_only": ws_only, "decision": None}
             errors.append(err)
         pending.append((c, f, got, blocks[j], wrong, err))
-    inputs = _deferred_decisions(pending, page_flags)
+    inputs = _deferred_decisions(pending, page_flags, [f["name"] for f in fields])
     out = {"counts": counts, "categories": cats, "errors": errors, "table_cells": cells}
     if inputs is not None:
         out["review_inputs"] = inputs

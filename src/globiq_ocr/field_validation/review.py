@@ -103,6 +103,8 @@ def review(field_type: str, raw_value: str | None, *, confidence: float | None =
         reasons += ["correction_not_auto_accepted", res.reason or "corrected"]
         if res.value is not None and res.value not in candidates:
             candidates = (res.value,) + candidates
+    if ctx is not None:
+        reasons += [r for r in ctx.consistency_reasons if r not in reasons]
     for flag, code in REVIEW_LINE_FLAGS.items():
         if flag in quality_flags:
             reasons.append(code)
