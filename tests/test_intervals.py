@@ -43,3 +43,10 @@ def test_dataset_info_describes_every_split():
     for split in set(S.values()):
         info = dataset_info([], [], [], split, "synthetic")
         assert info["split_note"] and info["label"].startswith("synthetic-")
+
+
+def test_holdout_seeds_can_be_chosen_for_a_fresh_held_out_set():
+    # v0.9: a second held-out set (seeds 21-23) for an estimate nothing was ever chosen on
+    from globiq_ocr.evaluation.run import HOLDOUT2_SEEDS, parse_seeds
+    assert parse_seeds("21,22,23") == [21, 22, 23] == HOLDOUT2_SEEDS
+    assert not set(HOLDOUT2_SEEDS) & (set(SEEDS) | set(HOLDOUT_SEEDS) | {9})

@@ -207,3 +207,14 @@ def test_unitless_quantity_with_one_neighbour_is_not_sent_to_review():
     assert review("measure", "494", decimal_separator=".", **OK).decision == ACCEPTED
     r = review("measure", "494", context=FieldContext(unit="kg", column_values=("344",)), decimal_separator=".", **OK)
     assert "decimal_convention_unknown" in r.reasons
+
+
+def test_review_block_value_takes_the_pass_from_the_ocr_trace():
+    from globiq_ocr.field_validation import review_block_value
+    block = {"block_id": "p1-b0007", "text": "CBM 154", "bbox": [1, 2, 3, 4], "confidence": 96.0, "quality_flags": []}
+    page = {"page_number": 1, "quality_flags": []}
+    trace = {"document_id": "d_x", "pages": [{"page_number": 1, "blocks": [{"block_id": "p1-b0007", "source_pass": "S1"}]}]}
+    r = review_block_value("measure", "154", block, page, trace=trace,
+                           context=FieldContext(unit="m3", column_values=CBM_COLUMN))
+    assert (r.ocr_pass, r.page_number, r.source_box, r.raw_value) == ("S1", 1, [1, 2, 3, 4], "154")
+    assert review_block_value("measure", "154", block, page).ocr_pass is None

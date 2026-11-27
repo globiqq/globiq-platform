@@ -29,6 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     oc.add_argument("-o", "--output", type=Path, help="response.json path (default: stdout)")
     ev = sub.add_parser("evaluate", help="OCR evaluation against ground truth")
     ev.add_argument("--build", type=Path, help="generate the synthetic dataset into this folder")
+    ev.add_argument("--seeds", help="with --build --split holdout: comma-separated seeds (default 11,12,13)")
     ev.add_argument("--data", type=Path, help="dataset folder")
     ev.add_argument("--split", choices=["dev", "validation", "test", "holdout", "all"], default="dev",
                     help="validation = dev (layout families 1-3, used for tuning); test = held out")

@@ -126,13 +126,19 @@ def review(field_type: str, raw_value: str | None, *, confidence: float | None =
                   expected, ocr_pass)
 
 
-def review_block_value(field_type: str, raw_value: str, block: dict, page: dict, **kw) -> Review:
+def review_block_value(field_type: str, raw_value: str, block: dict, page: dict, trace: dict | None = None,
+                       **kw) -> Review:
     """`review` for a value taken from one handoff-0.1 block; `page` is the response page that holds the block.
 
-    The value must appear in the block text exactly as given (the value is located, never rebuilt)."""
+    The value must appear in the block text exactly as given (the value is located, never rebuilt). `trace`: the
+    ocr_trace.json written beside the response (v0.9); when given, the block's OCR pass is recorded."""
     text = block.get("text") or ""
     if raw_value is None or str(raw_value) not in text:
         raise ValueError("raw_value must be a substring of the block text, exactly as read")
+    if trace is not None and "ocr_pass" not in kw:
+        kw["ocr_pass"] = next((b.get("source_pass") for p in trace.get("pages", [])
+                               if p.get("page_number") == page.get("page_number")
+                               for b in p.get("blocks", []) if b.get("block_id") == block.get("block_id")), None)
     return review(field_type, raw_value, confidence=block.get("confidence"),
                   quality_flags=block.get("quality_flags") or (), page_flags=page.get("quality_flags") or (),
                   source_box=block.get("bbox"), page_number=page.get("page_number"), **kw)

@@ -47,6 +47,12 @@ SPLIT_LABEL = {"dev": "validation", "test": "test", "holdout": "holdout", "all":
 # once, never used to choose anything. Same generator vocabulary, so it is not independent of dev/test in content.
 HOLDOUT_FAMILIES = [4, 5, 6]
 HOLDOUT_SEEDS = [11, 12, 13]
+# v0.9: a second held-out set, built after the v0.8 held-out split had informed v0.9's priorities.
+HOLDOUT2_SEEDS = [21, 22, 23]
+
+
+def parse_seeds(text: str) -> list[int]:
+    return [int(x) for x in text.split(",") if x.strip()]
 SOURCES = ("synthetic", "real")
 SMALL_RUN = 8  # documents; up to this many are scored in-process
 DPI = 150
@@ -544,7 +550,8 @@ def not_available(agg: dict, docs: list[dict]) -> list[dict]:
 def run_cli(args) -> int:
     if args.build:
         if args.split == "holdout":  # its own folder; regular documents only
-            n = len(build(args.build, HOLDOUT_FAMILIES, HOLDOUT_SEEDS, split="holdout", specials=False))
+            seeds = parse_seeds(args.seeds) if getattr(args, "seeds", None) else HOLDOUT_SEEDS
+            n = len(build(args.build, HOLDOUT_FAMILIES, seeds, split="holdout", specials=False))
         else:
             n = len(build(args.build))
         print(f"built {n} documents in {args.build}")
