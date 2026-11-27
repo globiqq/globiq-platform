@@ -181,3 +181,14 @@ def test_total_is_not_checked_when_a_line_amount_is_hidden():
     fields = [F("amount#0", "100.00", 0), F("amount#1", "200.00", 1), F("total_value", "300.00", 2)]
     f = score_page({"status": "text_found", "quality_flags": [], "blocks": blocks}, its, fields=fields)["fields"]
     assert dec(f, name="total_value")["accepted_correct"] == 1
+
+
+def test_review_reasons_are_counted_for_wrong_and_correct_values():
+    # v0.9 Stage 3: the report shows which rule sends which values to review
+    f1 = score("Total: 1,234.56", "1,234.56", "Total: 1,234.56", page_flags=["blurry"])            # correct, page only
+    f2 = score("Total: 1,284.56", "1,234.56", "Total: 1,234.56", flags=["low_confidence"], conf=60)  # wrong, two reasons
+    s = summarize_fields([f1, f2])
+    r = s["critical"]["decision_reasons"]["convention"]
+    assert r["page_blurry"] == {"wrong": 0, "correct": 1, "only_wrong": 0, "only_correct": 1}
+    assert r["line_low_confidence"] == {"wrong": 1, "correct": 0, "only_wrong": 0, "only_correct": 0}
+    assert r["confidence_below_threshold"]["wrong"] == 1

@@ -82,13 +82,18 @@ def page_consistency(values: dict[str, str | None], scenario: str, all_names=())
 
 def decide(name: str, got: str | None, block: dict | None, page_flags, ref: str | None = None,
            column=(), consistency: dict | None = None) -> dict[str, str]:
+    return decide_full(name, got, block, page_flags, ref, column, consistency)[0]
+
+
+def decide_full(name: str, got: str | None, block: dict | None, page_flags, ref: str | None = None,
+                column=(), consistency: dict | None = None) -> tuple[dict[str, str], dict[str, tuple]]:
     """scenario -> decision ('accepted' | 'needs_review' | 'rejected' | 'missing') for one visible value; with `ref`
     (the printed value), a decision whose extracted value equals the printed value's canonical value but whose text
     differs gets the suffix '+equivalent'."""
     if got is None or block is None:
-        return {s: "missing" for s in SCENARIOS}
+        return {s: "missing" for s in SCENARIOS}, {s: () for s in SCENARIOS}
     vtype = VALIDATOR_TYPE[base_name(name)]
-    out = {}
+    out, why = {}, {}
     for s in SCENARIOS:
         kw = _kwargs(vtype, s)
         ctx = None
@@ -100,7 +105,30 @@ def decide(name: str, got: str | None, block: dict | None, page_flags, ref: str 
         equivalent = (ref is not None and got != ref and r.extracted_value is not None
                       and validate(vtype, ref, **kw).value == r.extracted_value)
         out[s] = r.decision + ("+equivalent" if equivalent else "")
-    return out
+        why[s] = () if r.decision == "accepted" else r.reasons
+    return out, why
+
+
+def record_reasons(acc: dict, decisions: dict[str, str], why: dict[str, tuple], wrong: bool) -> None:
+    """Per scenario and reason: how many wrong / correct values it sent to review, and how many it alone sent.
+    A different transcription of the same value counts as correct. 'correction_not_auto_accepted' always comes with
+    the correction's own reason and is not counted separately."""
+    for s, reasons in why.items():
+        rs = [r for r in reasons if r != "correction_not_auto_accepted"]
+        tag = "wrong" if wrong and not decisions[s].endswith("+equivalent") else "correct"
+        for r in rs:
+            c = acc.setdefault(s, {}).setdefault(r, {"wrong": 0, "correct": 0, "only_wrong": 0, "only_correct": 0})
+            c[tag] += 1
+            if len(rs) == 1:
+                c[f"only_{tag}"] += 1
+
+
+def add_reasons(a: dict, b: dict) -> None:
+    for s, rs in b.items():
+        for r, c in rs.items():
+            t = a.setdefault(s, {}).setdefault(r, dict.fromkeys(c, 0))
+            for k, v in c.items():
+                t[k] = t.get(k, 0) + v
 
 
 def record(counts: dict, decisions: dict[str, str], wrong: bool) -> None:

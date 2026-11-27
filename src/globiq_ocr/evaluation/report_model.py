@@ -229,6 +229,17 @@ def build_sections(agg: dict) -> list[Section]:
                     Table(["field", "category", "visible", "accepted ok", "accepted WRONG", "caught", "review burden",
                            "missing", "warn recall", "accepted acc."], frows, "llrrrrrrrr")]))
 
+    why = _g(fld, "critical", "decision_reasons", "convention")
+    if why:
+        rows = [[r, f"{c['wrong']:,}", f"{c['correct']:,}", f"{c['only_wrong']:,}", f"{c['only_correct']:,}"]
+                for r, c in sorted(why.items(), key=lambda kv: -(kv[1]["wrong"] + kv[1]["correct"]))]
+        out.append(Section("Why critical values went to review (convention known)", notes=[
+            "Per reason: wrong and correct values it sent to review or rejected; 'only' = values it alone sent. A rule "
+            "whose 'only correct' count is large and 'only wrong' small is where the review burden comes from; "
+            "removing it would let its 'only wrong' values through unreviewed."],
+            tables=[Table(["reason", "wrong values", "correct values", "only reason: wrong", "only reason: correct"],
+                          rows, "lrrrr")]))
+
     iv = agg.get("intervals")
     if iv:
         labels = {"line_cer": "CER (line)", "order_wer_normalized": "WER (normalized)", "block_exact": "Exact line accuracy",

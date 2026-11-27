@@ -148,8 +148,9 @@ def _decision_hook(c: dict, f: dict, got: str | None, block: dict | None, page_f
     if f["category"] not in CRITICAL or base_name(f["name"]) not in VALIDATOR_TYPE:
         return None
     c.setdefault("decision", rv.empty())
-    d = rv.decide(f["name"], got, block, page_flags, ref=f["value"], column=column, consistency=consistency)
+    d, why = rv.decide_full(f["name"], got, block, page_flags, ref=f["value"], column=column, consistency=consistency)
     rv.record(c["decision"], d, wrong)
+    rv.record_reasons(c.setdefault("decision_reasons", {}), d, why, wrong)
     if inputs is not None:
         inputs.append({"name": f["name"], "ref": f["value"], "got": got, "wrong": wrong, "column": list(column),
                        "confidence": None if block is None else block.get("confidence"),
@@ -263,6 +264,7 @@ def _finish(c: dict) -> dict:
     if "decision" in c:
         from . import review_eval as rv
         out["decision"] = rv.finish(c["decision"])
+        out["decision_reasons"] = c.get("decision_reasons", {})
     return out
 
 
@@ -288,6 +290,7 @@ def _add(a: dict, b: dict) -> None:
     if "decision" in b:
         from . import review_eval as rv
         rv.add(a.setdefault("decision", {}), b["decision"])
+        rv.add_reasons(a.setdefault("decision_reasons", {}), b.get("decision_reasons", {}))
     for k in ("n", "correct", "incorrect", "whitespace_only", "missing", "not_visible", "char_edits", "char_ref"):
         a[k] += b.get(k, 0)
     for k in a["warn"]:
