@@ -1,0 +1,11 @@
+﻿Decision_ID,Topic,Status,Disposition,Evidence_Basis,Review_Trigger
+S23-ED-01,Track Stage 2 drivers by scope and priority,RECOMMENDED,P0: permission/version/rights/human review first; P1: cost/latency tuning,Source SD01 AD01..AD12 + MVP v1.0 + D1,Reopen when selected pilot scope changes
+S23-ED-02,Use six-part QAS with explicit falsification oracles,RECOMMENDED,Measure negative controls using repeatable synthetic tests; independent labels for AI,Backend Skill Stage3 and SD01 method,Reopen if agreed QA toolchain lacks capability
+S23-ED-03,No numeric SLO/capacity/cost commitment without load evidence,RECOMMENDED,"Capture p50/p95/p99 and defined cohorts, no invented thresholds",SD01 UNSET;SD08 Capacity,Reopen with approved pilot workload and budget
+S23-ED-04,Keep interactive request and long-running AI workload models separate,RECOMMENDED,"Track queue wait, processing and user read latency independently",MVP workflow;SD08,Reopen on synchronous OCR requirement
+S23-ED-05,"Existing GitHub main is documentation scaffold, not runnable API",OBSERVED,Do not select implementation stack or claim verified tests based on scaffold,GitHub tree a5a6f8caef088f29b29d09f69c780457b4127505,Reopen after receipt of implementation branch/working tree
+S23-ED-06,First workload validation on Invoice/PackingList synthetic slice,RECOMMENDED,Incremental synthetic scenarios include v2/re-check/holds,MVP v1.0,Reopen if founder changes vertical slice
+S23-ED-07,No automatic search/autonomous compliance claims,CARRIED_ACCEPTED_SCOPE,Browse-only synthetic catalog; AI proposes not approves,MVP SC-01 and D1,Requires explicit founder scope change
+S23-ED-08,Treat RPO/RTO/SLA/retention/residency as unresolved gates,DEFERRED,"Keep fields and owner/measurement route, do not assume values",SD01 UNSET;SD08,Approved target and region available
+S23-ED-09,Qualify cross-team contracts before physical module choices,RECOMMENDED,Capture exact input/output/error/rights expectations; no new vendor selection,MVP Ownership/Interfaces,Reopen after repo/data review
+S23-ED-10,No production or real-data pilot implied by stage exit,CARRIED_GATE,Stage 2-3 desk-prepared is not test passed/build approved,SD09 Build Readiness;D1 pack,Owner signoff and execution evidence

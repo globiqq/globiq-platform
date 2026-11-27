@@ -1,0 +1,14 @@
+﻿Source_ID,Source_Type,Exact_Source,Authority_Status,Relevant_Evidence
+SRC-01,MVP_CURRENT_SCOPE,Globiq_MVP_Implementation_Roadmap_v1.0.zip::shared/01_SHARED_SYSTEM_CONTEXT_EN.md,Founder latest working MVP,Invoice↔PackingList + synthetic browse-only; no Search/agentic
+SRC-02,MVP_ROADMAP,Globiq_MVP_Implementation_Roadmap_v1.0.zip::shared/02_IMPLEMENTATION_ROADMAP.md,Working sequence,Stage0 actual code inventory; first vertical slice
+SRC-03,MVP_CONTRACT,Globiq_MVP_Implementation_Roadmap_v1.0.zip::shared/03_OWNERSHIP_AND_INTERFACES.md,Candidate contracts,Backend FE AI ownership; error/field/version rights
+SRC-04,D1_POLICIES,Globiq_Backend_D1_Conditional_Baseline_v0.1.zip::docs/01_DECISION_REGISTER.md,30 founder-accepted; others rec,Identity/roles/maker/link/visibility/evidence holds
+SRC-05,D1_GATE,Globiq_Backend_D1_Conditional_Baseline_v0.1.zip::docs/09_QUALITY_GATE_HANDOFF.md,Conditional design,Founder escalations and test/repo/rights boundaries
+SRC-06,SD01_DRIVERS,Globiq_System_Design.zip::02_SD_phase_archives/Globiq_SD01_Architecture_Drivers_and_QAS_v0.1.zip::Globiq_SD01_Architecture_Drivers_and_QAS_v0.1/02_drivers/ARCHITECTURE_DRIVER_REGISTER.csv,Upstream proposals,12 non-MVP-specific drivers; retain source state
+SRC-07,SD01_QUALITY,Globiq_System_Design.zip::02_SD_phase_archives/Globiq_SD01_Architecture_Drivers_and_QAS_v0.1.zip::Globiq_SD01_Architecture_Drivers_and_QAS_v0.1/03_quality_scenarios/QAS_REGISTER.csv,Upstream proposals,30 QAS: 24 BA-linked + 6 technical; numerical targets unset
+SRC-08,SD01_TARGETS,Globiq_System_Design.zip::02_SD_phase_archives/Globiq_SD01_Architecture_Drivers_and_QAS_v0.1.zip::Globiq_SD01_Architecture_Drivers_and_QAS_v0.1/03_quality_scenarios/UNSET_SERVICE_TARGETS_REGISTER.csv,No approved numeric targets,"Latency, concurrency, availability, recovery, retention, costs"
+SRC-09,SD08_CAPACITY,Globiq_System_Design.zip::02_SD_phase_archives/Globiq_SD08_Deployment_Operability_Architecture_v0.1.zip::Globiq_SD08_Deployment_Operability_Architecture_v0.1/06_delivery/CAPACITY_COST_AND_SCALING_STUDY.md,Candidate operability study,"Workload variables & cost, no invented values"
+SRC-10,SD09_GATE,Globiq_System_Design.zip::03_SD09_audit/Globiq_SD09_Integrated_Architecture_Review_Handoff_v0.1.zip::Globiq_SD09_Integrated_Architecture_Review_Handoff_v0.1/07_gates_release/BUILD_READINESS_GATES.md,Audit baseline,Documentation prepared != build/pilot authorization
+SRC-11,REPO_TREE,https://api.github.com/repos/globiqq/globiq-platform/git/trees/main?recursive=1,Observed read-only on main,"1,228 tree entries, 1,005 blobs, SHA a5a6f8caef088f29b29d09f69c780457b4127505"
+SRC-12,REPO_ADR,https://github.com/globiqq/globiq-platform/blob/main/docs/00-governance/adr/0001-monorepo-modular-core.md,Proposed,Modular core and optional worker; not accepted
+SRC-13,SKILL,Backend-Architecture-Skill(1).zip::01-core/architecture-workflow.md,Method,Stage2/3 and quality/workload requirements
