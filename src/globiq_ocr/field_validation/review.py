@@ -17,6 +17,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .checks import CORRECTED, INVALID, UNCHECKED, VALID
+from .context import FieldContext, explicit_decimals, precision_check
+
+NUMBER_TYPES = ("amount", "measure")  # number types held to a decimal precision (counts are integers by definition)
 
 ACCEPTED, NEEDS_REVIEW, REJECTED = "accepted", "needs_review", "rejected"
 DECISIONS = (ACCEPTED, NEEDS_REVIEW, REJECTED)
@@ -45,27 +48,48 @@ class Review:
     source_box: list | None = None
     page_number: int | None = None
     candidates: tuple = field(default_factory=tuple)
+    expected_format: dict | None = None   # v0.9: expected precision, where it came from, what was observed
+    ocr_pass: str | None = None           # v0.9: OCR pass that produced the value's line, when the caller knows it
 
     def as_dict(self) -> dict:
         return {"decision": self.decision, "field_type": self.field_type, "raw_value": self.raw_value,
                 "extracted_value": self.extracted_value, "validation_status": self.validation_status,
                 "reasons": list(self.reasons), "confidence": self.confidence,
                 "source_box": None if self.source_box is None else list(self.source_box),
-                "page_number": self.page_number, "candidates": list(self.candidates)}
+                "page_number": self.page_number, "candidates": list(self.candidates),
+                "expected_format": None if self.expected_format is None else dict(self.expected_format),
+                "ocr_pass": self.ocr_pass}
 
 
 def review(field_type: str, raw_value: str | None, *, confidence: float | None = None, quality_flags=(),
            page_flags=(), source_box=None, page_number: int | None = None,
            accept_confidence: float = ACCEPT_CONFIDENCE, review_page_flags=REVIEW_PAGE_FLAGS,
            decimal_separator: str | None = None, decimals: int | None = None,
-           date_order: str | None = None) -> Review:
-    """Decide what may be done with one extracted critical value. See the module docstring."""
+           date_order: str | None = None, context=None, ocr_pass: str | None = None) -> Review:
+    """Decide what may be done with one extracted critical value. See the module docstring.
+
+    context (v0.9): FieldContext or dict with unit, decimals, expected_format, column_values, document_values.
+    Declared decimals make a value without them invalid; column / document precision is evidence for review only."""
     from . import validate  # late import: field_validation/__init__ imports this module
     raw = "" if raw_value is None else str(raw_value)
     flagged = "low_confidence" in quality_flags
+    ctx = FieldContext.coerce(context)
+    reasons: list[str] = []
+    expected = None
+    if field_type in NUMBER_TYPES:
+        decimals, ctx_reasons = explicit_decimals(decimals, ctx, decimal_separator)
+        reasons += ctx_reasons
     res = validate(field_type, raw, decimal_separator=decimal_separator, decimals=decimals, date_order=date_order,
                    low_confidence=flagged)
-    reasons: list[str] = []
+    if field_type in NUMBER_TYPES:
+        if decimals is not None:
+            got = precision_check(field_type, res.value, None, decimal_separator)[0]["observed_decimals"] \
+                if res.status == VALID else None
+            expected = {"decimals": decimals, "source": "explicit", "unit": None, "support": None, "of": None,
+                        "observed_decimals": got}
+        elif res.status == VALID and (ctx is not None or field_type == "measure"):
+            expected, prec_reasons = precision_check(field_type, res.value, ctx, decimal_separator)
+            reasons += prec_reasons
     rejected = False
     candidates = tuple(res.candidates)
     if res.status == INVALID and res.reason == "ambiguous":
@@ -96,7 +120,8 @@ def review(field_type: str, raw_value: str | None, *, confidence: float | None =
     else:
         decision, reasons = ACCEPTED, ["checks_passed"]
     return Review(decision, field_type, raw, res.value if res.status == VALID else None, res.status, tuple(reasons),
-                  confidence, None if source_box is None else list(source_box), page_number, candidates)
+                  confidence, None if source_box is None else list(source_box), page_number, candidates,
+                  expected, ocr_pass)
 
 
 def review_block_value(field_type: str, raw_value: str, block: dict, page: dict, **kw) -> Review:

@@ -109,4 +109,41 @@ def test_same_value_in_another_format_is_counted_apart_from_a_wrong_value():
 def test_lost_decimal_point_in_a_measure_is_a_wrong_value_not_a_format_difference():
     f = score("CBM: 2180", "21.80", "CBM: 21.80", name="cbm")
     d = dec(f, name="cbm")
-    assert d["accepted_wrong"] == 1 and d["accepted_equivalent"] == 0
+    # v0.8 accepted it (accepted_wrong); v0.9 sends an integer measure with no known convention to review
+    assert d["needs_review_wrong"] == 1 and d["accepted_wrong"] == 0
+    assert d["accepted_equivalent"] == 0 and d["needs_review_equivalent"] == 0
+
+
+def _page_with(values, refs, name="cbm"):
+    its, blocks, fields = [], [], []
+    for k, (v, r) in enumerate(zip(values, refs)):
+        y = 100 + 60 * k
+        its.append({"text": r, "box_px": [100, y, 300, y + 30]})
+        blocks.append(B(k, v, [98, y - 2, 302, y + 32]))
+        fields.append(F(f"{name}#{k}", r, k))
+    return score_page({"status": "text_found", "quality_flags": [], "blocks": blocks}, its, fields=fields)["fields"]
+
+
+def test_column_context_catches_a_lost_decimal_point_among_its_neighbours():
+    # v0.9 regression: '1.68' read '168' in a column of two-decimal volumes
+    f = _page_with(["15.58", "168", "13.54"], ["15.58", "1.68", "13.54"])
+    assert dec(f, name="cbm#1")["needs_review_wrong"] == 1
+    assert dec(f, name="cbm#0")["accepted_correct"] == 1 and dec(f, name="cbm#2")["accepted_correct"] == 1
+    assert next(e for e in f["errors"] if e["name"] == "cbm#1")["decision"] == "needs_review"
+
+
+def test_quantity_column_decisions_do_not_use_decimal_context():
+    f = _page_with(["7,920", "100", "25"], ["7,520", "100", "25"], name="quantity")
+    assert dec(f, name="quantity#0")["accepted_wrong"] == 1   # a 5 read as 9: not a precision problem
+
+
+def test_review_inputs_are_recorded_only_on_request():
+    from globiq_ocr.evaluation import review_eval as rv
+    assert "review_inputs" not in _page_with(["15.58", "168"], ["15.58", "1.68"])
+    rv.RECORD_INPUTS = True
+    try:
+        f = _page_with(["15.58", "168", "13.54"], ["15.58", "1.68", "13.54"])
+    finally:
+        rv.RECORD_INPUTS = False
+    rec = next(x for x in f["review_inputs"] if x["name"] == "cbm#1")
+    assert rec["column"] == ["15.58", "13.54"] and rec["got"] == "168" and rec["wrong"]

@@ -139,16 +139,39 @@ def _validation_hook(c: dict, f: dict, got: str | None, flagged: bool | None, vi
     ve.record(c["validation"], ve.outcome(f["name"], f["value"], got, flagged, visible), wrong, flagged)
 
 
-def _decision_hook(c: dict, f: dict, got: str | None, block: dict | None, page_flags, wrong: bool) -> str | None:
-    """Review decision for a visible critical value (review_eval.py); returns the 'convention' decision."""
+def _decision_hook(c: dict, f: dict, got: str | None, block: dict | None, page_flags, wrong: bool,
+                   column=(), inputs: list | None = None) -> str | None:
+    """Review decision for a visible critical value (review_eval.py); returns the 'convention' decision.
+    `column`: the other values of the same field on the page, as OCR read them (v0.9 column context)."""
     from . import review_eval as rv
     from .validation_eval import VALIDATOR_TYPE
     if f["category"] not in CRITICAL or base_name(f["name"]) not in VALIDATOR_TYPE:
         return None
     c.setdefault("decision", rv.empty())
-    d = rv.decide(f["name"], got, block, page_flags, ref=f["value"])
+    d = rv.decide(f["name"], got, block, page_flags, ref=f["value"], column=column)
     rv.record(c["decision"], d, wrong)
+    if inputs is not None:
+        inputs.append({"name": f["name"], "ref": f["value"], "got": got, "wrong": wrong, "column": list(column),
+                       "confidence": None if block is None else block.get("confidence"),
+                       "quality_flags": [] if block is None else list(block.get("quality_flags") or []),
+                       "page_flags": list(page_flags or []), "decision": d})
     return d["convention"]
+
+
+def _deferred_decisions(pending: list, page_flags) -> list | None:
+    """Decide every pending value once all values of the page are known, so each sees its column."""
+    from . import review_eval as rv
+    columns: dict[str, list] = {}
+    for c, f, got, block, wrong, err in pending:
+        if got is not None:
+            columns.setdefault(base_name(f["name"]), []).append((f["name"], got))
+    inputs = [] if rv.RECORD_INPUTS else None
+    for c, f, got, block, wrong, err in pending:
+        col = tuple(g for n, g in columns.get(base_name(f["name"]), []) if n != f["name"]) if rv.USE_CONTEXT else ()
+        d = _decision_hook(c, f, got, block, page_flags, wrong, col, inputs)
+        if err is not None:
+            err["decision"] = d
+    return inputs
 
 
 def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owner: dict[int, int],
@@ -158,6 +181,7 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
     errors: list[dict] = []
     cats: dict[str, str] = {}
     aligned: dict[int, list] = {}
+    pending: list = []  # review decisions wait until every value of the page is known (column context)
     for f in fields:
         c = counts.setdefault(f["name"], _empty_counts())
         cats[f["name"]] = f["category"]
@@ -175,7 +199,7 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
             errors.append({"name": f["name"], "category": f["category"], "ref": f["value"], "got": None,
                            "flagged": None, "outcome": "missing"})
             _validation_hook(c, f, None, None, True, False)
-            _decision_hook(c, f, None, None, page_flags, False)
+            pending.append((c, f, None, None, False, None))
             cells["n"] += "#" in f["name"]
             continue
         ref, offsets = block_refs[j]
@@ -194,17 +218,23 @@ def score_fields(fields: list[dict], items: list[dict], blocks: list[dict], owne
         c["char_ref"] += len(value)
         wrong = outcome == "incorrect"
         _validation_hook(c, f, got, flagged, True, wrong)
-        decision = _decision_hook(c, f, got, blocks[j], page_flags, wrong)
         if "#" in f["name"]:
             cells["n"] += 1
             cells["exact_block"] += _ws(blocks[j]["text"]) == _ws(it["text"])
         c["warn"][("tp" if flagged else "fn") if wrong else ("fp" if flagged else "tn")] += 1
+        err = None
         if wrong:
             ws_only = got.replace(" ", "") == value.replace(" ", "")
             c["whitespace_only"] += ws_only
-            errors.append({"name": f["name"], "category": f["category"], "ref": value, "got": got, "flagged": flagged,
-                           "outcome": "incorrect", "whitespace_only": ws_only, "decision": decision})
-    return {"counts": counts, "categories": cats, "errors": errors, "table_cells": cells}
+            err = {"name": f["name"], "category": f["category"], "ref": value, "got": got, "flagged": flagged,
+                   "outcome": "incorrect", "whitespace_only": ws_only, "decision": None}
+            errors.append(err)
+        pending.append((c, f, got, blocks[j], wrong, err))
+    inputs = _deferred_decisions(pending, page_flags)
+    out = {"counts": counts, "categories": cats, "errors": errors, "table_cells": cells}
+    if inputs is not None:
+        out["review_inputs"] = inputs
+    return out
 
 
 def _r(a, b):

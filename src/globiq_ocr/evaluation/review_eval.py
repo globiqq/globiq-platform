@@ -29,6 +29,12 @@ from ..field_validation import review, validate
 from .fields import base_name
 from .validation_eval import SCENARIOS, VALIDATOR_TYPE, _kwargs
 
+USE_CONTEXT = True     # v0.9: pass the other values of the same field on the page as column context
+RECORD_INPUTS = False  # keep each value's review inputs in the page scores (analysis only; off in normal runs)
+# What the NLP side knows from the column header: these fields are physical measures in this unit. Quantity is
+# deliberately absent (pieces, cartons, ...: integers are normal there).
+FIELD_UNIT = {"cbm": "m3", "gross_weight": "kg", "net_weight": "kg"}
+
 KEYS = ("accepted_correct", "accepted_equivalent", "accepted_wrong", "needs_review_correct", "needs_review_equivalent",
         "needs_review_wrong", "rejected_correct", "rejected_wrong", "missing")
 
@@ -51,7 +57,8 @@ def empty() -> dict:
     return {s: dict.fromkeys(KEYS, 0) for s in SCENARIOS}
 
 
-def decide(name: str, got: str | None, block: dict | None, page_flags, ref: str | None = None) -> dict[str, str]:
+def decide(name: str, got: str | None, block: dict | None, page_flags, ref: str | None = None,
+           column=()) -> dict[str, str]:
     """scenario -> decision ('accepted' | 'needs_review' | 'rejected' | 'missing') for one visible value; with `ref`
     (the printed value), a decision whose extracted value equals the printed value's canonical value but whose text
     differs gets the suffix '+equivalent'."""
@@ -61,8 +68,11 @@ def decide(name: str, got: str | None, block: dict | None, page_flags, ref: str 
     out = {}
     for s in SCENARIOS:
         kw = _kwargs(vtype, s)
+        ctx = None
+        if vtype in ("amount", "measure"):
+            ctx = {"column_values": list(column), "unit": FIELD_UNIT.get(base_name(name))}
         r = review(vtype, got, confidence=block.get("confidence"), quality_flags=block.get("quality_flags") or (),
-                   page_flags=page_flags or (), source_box=block.get("bbox"), **kw)
+                   page_flags=page_flags or (), source_box=block.get("bbox"), context=ctx, **kw)
         equivalent = (ref is not None and got != ref and r.extracted_value is not None
                       and validate(vtype, ref, **kw).value == r.extracted_value)
         out[s] = r.decision + ("+equivalent" if equivalent else "")
