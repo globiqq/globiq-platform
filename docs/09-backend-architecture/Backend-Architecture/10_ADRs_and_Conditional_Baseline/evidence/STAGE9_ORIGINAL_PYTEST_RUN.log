@@ -1,0 +1,5 @@
+.......................................x................................ [ 98%]
+.                                                                        [100%]
+=========================== short test summary info ============================
+XFAIL test_contract_artifacts.py::test_contract_cannot_prove_authorized_approval - Stage6 schema enforces syntax, NOT authoritative permission or trust semantics
+72 passed, 1 xfailed in 1.39s

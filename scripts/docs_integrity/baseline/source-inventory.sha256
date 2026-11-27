@@ -950,8 +950,8 @@ ca54c01c8e3a7d81b7d6c234ea14908c00dac07bdb98dda8e239d7327b8638be  4755  docs/08-
 # Provenance: entries hashed from the supplied folder; all 458 non-self entries match its
 #   00_GOVERNANCE/FILE_MANIFEST_SHA256.csv (sha256=a4273aed6242f1d2ed6a3e55ab52bf4e46bb8d57c48973e1f24146439937326a),
 #   and every entry below was verified equal to its committed Git blob.
-# Coverage: 456 committed original files. Not yet committed (held; excluded by the .gitignore
-#   rule *.log, pending an explicit founder decision): 09_Architecture_Validation_Evidence/evidence/pytest_run.log, 10_ADRs_and_Conditional_Baseline/evidence/STAGE9_ORIGINAL_PYTEST_RUN.log, 11_Detailed_Backend_Design/evidence/static_qa_execution.log
+# Coverage: 459 committed original files (459/459). The three evidence .log files are matched by the
+#   .gitignore rule *.log and were force-added by explicit founder approval (Option A, 2026-11-27).
 197a7c5fecc5db92b6d4454ab28794ab13a88f032b34e4e2405ee98ce0799525  2497  docs/09-backend-architecture/Backend-Architecture/00_GOVERNANCE/ARCHITECTURE_STAGE_INDEX.md
 7f6f0e8a057aeeb09f0c56c0a6c1594dbcf888c365b991b61002a9659b94b760  1175  docs/09-backend-architecture/Backend-Architecture/00_GOVERNANCE/CONSOLIDATION_QA_REPORT.md
 1fe5ec1f455e53c9e26fdbd42508869bc1b95c011e78d14f8c62534781e0c233  2569  docs/09-backend-architecture/Backend-Architecture/00_GOVERNANCE/DECISION_STATUS_AND_VALIDATION_GATES.md
@@ -1231,6 +1231,7 @@ a8a329b73db4217ea5b3739645572b552f1253996ecb65d8d3456f88c3ad576b  1528  docs/09-
 210aea97072ee29fabe39108cf00556e14f2c04e350021d9a93facf49a2485ff  730  docs/09-backend-architecture/Backend-Architecture/09_Architecture_Validation_Evidence/docs/17_OFFICIAL_REFERENCE_CHECK.md
 e424cee453af8a358cbe12032e53f3ce114d2a0a1b37519b64a68340de4d8541  579  docs/09-backend-architecture/Backend-Architecture/09_Architecture_Validation_Evidence/evidence/environment_versions.json
 29c71bdecc9efc222e114ad71a5bee317247823850b96b09dd042ffbf38f681a  8928  docs/09-backend-architecture/Backend-Architecture/09_Architecture_Validation_Evidence/evidence/pytest_results.xml
+746d5e87405656c924fb87aac176af12653523b7137051eac6911226dbe5a198  433  docs/09-backend-architecture/Backend-Architecture/09_Architecture_Validation_Evidence/evidence/pytest_run.log
 2041b98e8ab4f52bde591d9cd377e47f5725b68c8ff52c9eedd6f7cfb188e407  4993  docs/09-backend-architecture/Backend-Architecture/09_Architecture_Validation_Evidence/evidence/source_snapshot_sha256.csv
 cc1f14cdb925e35f2f645cbafe98e2e66c0a55e2f7eef91f11077850c9cabfd3  152  docs/09-backend-architecture/Backend-Architecture/09_Architecture_Validation_Evidence/inputs/stage6/contracts/examples/case_create.synthetic.json
 3c890a5ae1491ad28deaab978099a6eaff00b754e834ad465716ac255385ca08  527  docs/09-backend-architecture/Backend-Architecture/09_Architecture_Validation_Evidence/inputs/stage6/contracts/examples/catalog_item.synthetic.json
@@ -1305,6 +1306,7 @@ ec8d292bc4a8917eff2fef9db76735461513f5293bc8703b9145c1f232d673fb  1416  docs/09-
 b902ae737b9f1b23569f3efc6d8ae537e1195bfaa20d7b41f06b039259713019  1865  docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/docs/13_TRUST_SAFETY_INVARIANT_SUMMARY.md
 2158defd2df33b98d3658a4f042b77c902e431368818a53c5d542fc4a375726e  28762  docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/evidence/STAGE8_ORIGINAL_TEST_SOURCE.csv
 5b0b2b025f1299a2d602d5da10504f184833d5af9be74abd50f697793c0b1848  2170  docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/evidence/STAGE9_ORIGINAL_ADR_READINESS.csv
+746d5e87405656c924fb87aac176af12653523b7137051eac6911226dbe5a198  433  docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/evidence/STAGE9_ORIGINAL_PYTEST_RUN.log
 5a828cb75eedb16fe8cf33e5de239286da7d2accb9a9ff724364e368ed08a285  3743  docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/evidence/STAGE9_ORIGINAL_SPIKE_VERDICTS.csv
 4e0b2abe0d94c5c80faf7d3a7023fcef5cdfb9d59243d3360f28d963ec8d4f17  2939  docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/qa/validate_package.py
 2ceb647305ed96a81f812fcef7cbcd3f5d9b316beaeae1a667b0c1c766cbd6ce  2809  docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/ADR_SOURCE_CROSSWALK.csv
@@ -1347,6 +1349,7 @@ fe24fab2397e5e90f11ca9195abee497ffe550467389c6d4d2e4279b5e31ead3  2897  docs/09-
 c5744929b8fa67fff5b41278d280f2e33588a1b22c8ee21ca73db44899f2f7cf  2885  docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design/docs/17_STAGE12_HANDOFF.md
 d42f8bd8fcf7044a5d9ad5d8afa6577d7ab33c273db829dfb93efd9712aadc61  39398  docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design/docs/18_OPERATION_CONTRACT_CARDS.md
 b4e7fdd170ab999054733cbb22daa10810ca97c460e3f13e782be956bc24d6e1  2049  docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design/docs/19_PROGRESS_AND_CHANGE_CONTROL.md
+dc1992617b449ec84628a51f1937b03cf9a974d0ca02b4cf17461e9a00fa9c28  960  docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design/evidence/static_qa_execution.log
 ea9127af7013e3280f2ab9565cdbbd7e22dd6ce70dd9dde61a3f3b4ea19a2c97  36783  docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design/proposed_openapi.json
 d494a53dd897bfa57c56c3365e2f367a2d3a882e4655871b071719e59d9b659a  7904  docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design/registers/ENTITY_TO_PERSISTENCE.csv
 00a441818aa46370ca4444a7f8586e8858e4fbf455607fba737abdbf99e539dc  4416  docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design/registers/ERROR_MAPPING.csv
