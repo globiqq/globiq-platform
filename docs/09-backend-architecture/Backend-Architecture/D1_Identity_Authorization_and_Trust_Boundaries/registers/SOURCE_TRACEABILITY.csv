@@ -1,0 +1,16 @@
+﻿reference_id,source_bundle,exact_path_or_reference,supported_claim,source_status
+MVP-00,Globiq_MVP_Implementation_Roadmap_v1.0.zip,00_START_HERE_AR.md,"Team ownership, synthetic-first, 15 target families, browse-only, no implementation claims",source factual baseline
+MVP-SC01,Globiq_MVP_Implementation_Roadmap_v1.0.zip,shared/01_SHARED_SYSTEM_CONTEXT_EN.md,"Versioned documents, AI candidates, reviewer confirmation, qualified link/compare, status axes",source factual baseline
+MVP-ROADMAP,Globiq_MVP_Implementation_Roadmap_v1.0.zip,shared/02_IMPLEMENTATION_ROADMAP.md,Build stages and release gates for synthetic-first vertical slice,"working plan, not executed"
+MVP-INTEGRATION,Globiq_MVP_Implementation_Roadmap_v1.0.zip,shared/03_OWNERSHIP_AND_INTERFACES.md,"Backend owns protected business state; contracts candidate, browse-only catalog",candidate contract
+MVP-GATES,Globiq_MVP_Implementation_Roadmap_v1.0.zip,shared/05_ACCEPTANCE_AND_RELEASE_GATES.md,"Negative tests, release candidate vs pilot distinction",unexecuted tests
+MVP-TRACE,Globiq_MVP_Implementation_Roadmap_v1.0.zip,shared/06_DECISION_TRACE_AND_OPEN_ASSUMPTIONS.md,"Latest founder directions, superseded Search, no verified repo",source precedence
+SD02,Globiq_System_Design.zip,nested SD02/04_trust/TRUST_BOUNDARY_AND_RIGHTS_ANALYSIS.md,Independent identity/action/data/evidence rights; unknown holds affected operations,conceptual only
+SD04,Globiq_System_Design.zip,nested SD04/03_ownership/AUTHORITY_AND_RIGHTS_MODEL.md,Five owner distinctions and two permission gates,not approved for build
+SD05-EVIDENCE,Globiq_System_Design.zip,nested SD05/02_data/EVIDENCE_PASSPORT_AND_DERIVATIVE_RULES.md,"Lineage, source/issuer/uploader, derivation and evidence limits",candidate
+SD05-DATA,Globiq_System_Design.zip,nested SD05/02_data/DATA_OWNERSHIP_AND_LIFECYCLE.md,rights and lifecycle; historical preservation,candidate
+SD07,Globiq_System_Design.zip,nested SD07/03_security_controls/ADR_003_CANDIDATE_AUTHORIZATION_ENFORCEMENT.md,In-process vs external service vs gateway-only enforcement,not decided
+SD09,Globiq_System_Design.zip,nested SD09/07_gates_release/BUILD_READINESS_GATES.md,"Build readiness blocked, evidence/test gates remain",explicit gate status
+BACKEND-WORKFLOW,Backend-Architecture-Skill(1).zip,Backend-Architecture-Skill/01-core/architecture-workflow.md,Stages 0..13; architecture is iterative,skill guideline
+BACKEND-GATES,Backend-Architecture-Skill(1).zip,Backend-Architecture-Skill/04-checklists/architecture-quality-gates.md,Quality gates A–H with honest evidence status,skill guideline
+FOUNDER-D1,Current founder conversation,D1 decisions BE-D1-DEC-01..30,Explicitly accepted policies documented in decision register,accepted founder decisions
