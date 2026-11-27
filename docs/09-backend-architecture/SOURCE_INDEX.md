@@ -1,6 +1,6 @@
 # Backend Architecture — source navigation
 
-**Imported folder:** [`Backend-Architecture/`](Backend-Architecture/) — 459 original files in the supplied package; 456 committed (see [migration status](MIGRATION_STATUS.md)).
+**Imported folder:** [`Backend-Architecture/`](Backend-Architecture/) — 459 original files in the supplied package; all 459 committed (see [migration status](MIGRATION_STATUS.md)).
 **Master manifest (original):** [`00_GOVERNANCE/FILE_MANIFEST_SHA256.csv`](Backend-Architecture/00_GOVERNANCE/FILE_MANIFEST_SHA256.csv). It verifies 458 of 458 entries against the supplied folder.
 **Original package register:** [`00_GOVERNANCE/ORIGINAL_PACKAGE_REGISTER.csv`](Backend-Architecture/00_GOVERNANCE/ORIGINAL_PACKAGE_REGISTER.csv). It lists the ten stage ZIPs the package was consolidated from; those ZIPs are not stored in Git.
 
