@@ -1,0 +1,18 @@
+gate_id,gate,decision_owner,required_evidence,safe_default,planning_status
+AG-01,Final plan acceptance,Founder/Implementation Lead,SIGNED_AFTER_REVIEW,NO_AGENT_CODE_BEFORE_PLAN_SIGNOFF,OPEN
+AG-02,Pinned D1 + S04–S11 source index,Backend Lead + QA,"verified file hashes, status ledger and repo import PR",BLOCK_MISSING_SOURCE,OPEN
+AG-03,Protected merge control,Repo owner/DevOps,real branch review/rules verified or documented authorized manual gate,NO_DIRECT_MAIN_AGENT,OPEN
+AG-04,Framework A/B,Founder + QA + Backend,same-oracle Django/DRF vs FastAPI runtime evidence,DO_NOT_FREEZE_FRAMEWORK,OPEN
+AG-05,PostgreSQL tenant/role/transaction proof,Backend + QA + DevOps,"actual PostgreSQL integration, RLS and concurrency where chosen",NO_PRODUCT_DB_SECURITY_CLAIM,OPEN
+AG-06,Stage 9 architecture runtime validation,Founder + QA,"product tests, real integration failures resolved",NO_VALIDATED_ARCHITECTURE_ASSERTION,OPEN
+AG-07,Real customer / external provider rights,Rightsholder + authorized business/legal,"processing, egress, retention & disclosure approvals",SYNTHETIC_ONLY,BLOCKED
+AG-08,Finding closure/disposition authority,Founder/authorized domain owner,written authority & scoped acceptance tests,DISABLE_MUTATION,BLOCKED
+AG-09,Commercial rule publication authority,Founder/authorized domain owner,rule author/publisher signoff and tests,TEST_RULES_ONLY,BLOCKED
+AG-10,D1.31 automatic late evidence triage mechanics,Founder/domain authority,explicit qualified policy change and effect-time tests,NO_AUTONOMOUS_APPROVAL,BLOCKED
+AG-11,Emergency admin recovery independence,Two actual qualified people + founder,reviewed recovery protocol and separation evidence,NO_LIVE_RECOVERY,BLOCKED
+AG-12,Catalog trade data/source license,Rightsholder/domain owner,derivation/publication rights and verified truthful labels,MANUAL_SYNTHETIC_DEMO_ONLY,BLOCKED
+AG-13,Real pilot reviewer confidentiality,Founder/authorized rights owner,case access scope & privacy approval,NO_REAL_PILOT,BLOCKED
+AG-14,Additional document families,Founder/domain owner + QA,type-specific tests and subtype qualification,INVOICE_PL_ONLY_START,DEFERRED
+AG-15,Operational targets and measured costs,Founder + DevOps,"measured load, approved RPO/RTO/SLO/budget",NO_FABRICATED_COMMITMENT,OPEN
+AG-16,Independent human review availability,Backend Lead + QA,eligible reviewer and recorded branch PR approval,NO_SELF_APPROVAL,OPEN
+AG-17,Synthetic demo release acceptance,Founder + QA + DevOps,"P0 product tests, staged recovery, release review",NO_AUTO_RELEASE,OPEN
