@@ -1,0 +1,34 @@
+﻿from_module,to_module,dependency,reason,restriction
+BE-M03,BE-M01,ALLOWED PORT,ActiveMembership port,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M03,BE-M02,ALLOWED PORT,Authorize Case access,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M04,BE-M03,ALLOWED PORT,CaseRef lookup,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M04,BE-M02,ALLOWED PORT,Rights qualified intake,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M05,BE-M04,ALLOWED PORT,Version snapshot,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M05,BE-M02,ALLOWED PORT,Provider processing eligibility,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M06,BE-M04,ALLOWED PORT,Version + MakerSet evidence,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M06,BE-M05,ALLOWED PORT,Candidate snapshot,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M06,BE-M02,ALLOWED PORT,Review permission,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M06,BE-M10,ALLOWED PORT,Effective reliance gate,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M07,BE-M04,ALLOWED PORT,Exact versions,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M07,BE-M06,ALLOWED PORT,Qualified review references,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M07,BE-M02,ALLOWED PORT,Rights,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M07,BE-M10,ALLOWED PORT,Hold gate,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M08,BE-M07,ALLOWED PORT,Confirmed scope link,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M08,BE-M06,ALLOWED PORT,Versioned reviewed fields,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M08,BE-M02,ALLOWED PORT,Rule/source rights,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M08,BE-M10,ALLOWED PORT,Reliance gate,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M09,BE-M08,ALLOWED PORT,Immutable comparison run reference,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M09,BE-M02,ALLOWED PORT,Finding/disposition permissions,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M11,BE-M02,ALLOWED PORT,Release permission,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M01,BE-M12,ALLOWED PORT,Required audit contract,Read/command via owned port; no direct table mutations; dependency graph not final code imports
+BE-M05,BE-M06,FORBIDDEN DIRECT MUTATION/COUPLING,AI suggestions must not approve reviews,"Enforce with ports, tests, permission checks and review"
+BE-M05,BE-M08,FORBIDDEN DIRECT MUTATION/COUPLING,AI suggestion must not set final comparison outcome,"Enforce with ports, tests, permission checks and review"
+BE-M11,BE-M03,FORBIDDEN DIRECT MUTATION/COUPLING,Catalog browsing must not create mandatory case,"Enforce with ports, tests, permission checks and review"
+BE-M09,BE-M08,FORBIDDEN DIRECT MUTATION/COUPLING,Finding close must not rewrite comparison run,"Enforce with ports, tests, permission checks and review"
+BE-M01,BE-M06,FORBIDDEN DIRECT MUTATION/COUPLING,Admin grant must not imply reviewer approval,"Enforce with ports, tests, permission checks and review"
+BE-M03,BE-M11,FORBIDDEN DIRECT MUTATION/COUPLING,Case creation must not require catalog,"Enforce with ports, tests, permission checks and review"
+EXT-FE,BE-M04,FORBIDDEN DIRECT MUTATION/COUPLING,No direct raw object store/DB,"Enforce with ports, tests, permission checks and review"
+EXT-AI-DATA,BE-M06,FORBIDDEN DIRECT MUTATION/COUPLING,No protected ReviewEvent direct write,"Enforce with ports, tests, permission checks and review"
+EXT-AI-DATA,BE-M08,FORBIDDEN DIRECT MUTATION/COUPLING,No protected ComparisonRun direct write,"Enforce with ports, tests, permission checks and review"
+BE-M12,BE-M06,FORBIDDEN DIRECT MUTATION/COUPLING,Audit module must not make business approvals,"Enforce with ports, tests, permission checks and review"
+BE-M10,BE-M08,FORBIDDEN DIRECT MUTATION/COUPLING,Hold control must not mutate historical run,"Enforce with ports, tests, permission checks and review"

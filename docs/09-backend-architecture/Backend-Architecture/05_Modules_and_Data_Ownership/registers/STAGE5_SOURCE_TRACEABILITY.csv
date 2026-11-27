@@ -1,0 +1,16 @@
+﻿id,source,locator,meaning,evidence_class,used_for
+SRC-01,Stage4 package,/mnt/data/Globiq_Backend_S04_Domain_Data_Model_v0.1/registers/STAGE4_ENTITY_CATALOG.csv,"36 logical concepts, owner/source status",DIRECT FILE,E01–E36
+SRC-02,Stage4 ownership,Stage4/docs/10_DATA_OWNERSHIP_ACCESS_PATTERNS.md,"State vs real authority, queries",DIRECT FILE,M01–M12
+SRC-03,Stage4 relationships/invariants,Stage4/docs/04_RELATIONSHIPS_AND_CARDINALITIES.md and registers/STAGE4_INVARIANTS.csv,Exact version and scoped link,DIRECT FILE,R01–R33
+SRC-04,Stage2–3 drivers,Stage2–3/docs/02_STAGE2_REQUIREMENT_QUALITY_AND_DRIVERS.md,16 drivers and P0 threats,DIRECT FILE,Fit tests
+SRC-05,D1 conditional baseline,D1/docs/02_PERMISSION_MATRIX.md; 05_AUTHORIZATION_ADRS.md,30 founder-accepted policies and recommendations,DIRECT FILE,Authorization
+SRC-06,MVP shared context,Globiq_MVP_Implementation_Roadmap_v1.0.zip/shared/01_SHARED_SYSTEM_CONTEXT_EN.md,MVP scope and golden path,DIRECT ZIP,All
+SRC-07,MVP ownership,MVP Roadmap/shared/03_OWNERSHIP_AND_INTERFACES.md,"Founder backend, Ragab AI, Mostafa FE, Aya QA, Samar DevOps",DIRECT ZIP,Team
+SRC-08,MVP gates,MVP Roadmap/shared/05_ACCEPTANCE_AND_RELEASE_GATES.md,Synthetic vs pilot gates,DIRECT ZIP,Risks
+SRC-09,SD03 logical hypotheses,Globiq_System_Design.zip → SD03/04_evolution/MODULE_AND_DATA_BOUNDARY_HYPOTHESES.md,"DRAFT, no binding service decision",DIRECT NESTED ZIP,Boundaries
+SRC-10,SD04 module cards,Globiq_System_Design.zip → SD04/02_modules/MODULE_RESPONSIBILITY_CARDS.md,12 exploratory logical modules NOT approved,DIRECT NESTED ZIP,Boundaries
+SRC-11,SD04 ownership and consistency,Globiq_System_Design.zip → SD04/03_ownership/CONSISTENCY_FAILURE_AND_TRANSACTION_BOUNDARIES.md,Transaction and rights boundaries,DIRECT NESTED ZIP,Transaction
+SRC-12,Backend Skill Stage5,Backend-Architecture-Skill(1).zip → 01-core/architecture-workflow.md,Capability to behavior to responsibility,DIRECT ZIP,Stage5
+SRC-13,Backend Skill ownership,Backend Skill → 03-templates/responsibility-ownership-map.md,Multiple kinds of ownership,DIRECT ZIP,Matrices
+SRC-14,GitHub tree,globiqq/globiq-platform main @ a5a6f8caef088f29b29d09f69c780457b4127505,"Main scaffold no backend code, current branch not entire org",CONNECTOR OBSERVATION,Repo mapping
+SRC-15,Repo proposed ADR,github.com/globiqq/globiq-platform/blob/main/docs/00-governance/adr/0001-monorepo-modular-core.md,"Proposed, not approved deployment",CONNECTOR FILE,ADR

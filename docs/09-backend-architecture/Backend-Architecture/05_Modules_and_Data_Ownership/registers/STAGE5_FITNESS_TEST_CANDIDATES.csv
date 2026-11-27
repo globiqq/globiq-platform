@@ -1,0 +1,41 @@
+﻿id,test_case,module_owner,expected,priority,status
+C01,Deny direct review write from AI adapter,BE-M06,AI may return candidate only,P0,NOT RUN — design candidate
+C02,Deny frontend direct protected source/DB/AI writes,EXT-FE,All state through backend,P0,NOT RUN — design candidate
+C03,One active membership per User in MVP,BE-M01,Concurrent activation rejected,P0,NOT RUN — design candidate
+C04,No inherited document access from AdminGrant,BE-M01/BE-M02,Admin-only cannot read detailed result,P0,NOT RUN — design candidate
+C05,Viewer summary allowlist does not leak outcome/count/values,BE-M02,Lifecycle only with qualified rights,P0,NOT RUN — design candidate
+C06,Cross tenant query and list filter,BE-M02/owners,No private IDs/metadata leakage,P0,NOT RUN — design candidate
+C07,Original v1 byte immutable on v2,BE-M04,Independent DocumentVersion ID/history,P0,NOT RUN — design candidate
+C08,Maker attribution survives membership removal/rejoin,BE-M04/BE-M06,Person-level independence,P0,NOT RUN — design candidate
+C09,AI attempt mismatched version rejected,BE-M05,No contaminated candidates,P0,NOT RUN — design candidate
+C10,Evidence missing explicitly UNAVAILABLE,BE-M05,No invented page/snippet,P0,NOT RUN — design candidate
+C11,Reviewer is Maker => deny field review,BE-M06,Effect-time guard,P0,NOT RUN — design candidate
+C12,Independent correction of AI candidate stays review event,BE-M06,No mutation source bytes,P0,NOT RUN — design candidate
+C13,Review outcome does not inherit into v2,BE-M06,New version requires fresh review,P0,NOT RUN — design candidate
+C14,Reviewer maker either version cannot confirm link,BE-M07,Link denied,P0,NOT RUN — design candidate
+C15,Shared PO cannot confirm scope by itself,BE-M07,No false comparability,P0,NOT RUN — design candidate
+C16,Link id from different org/version rejected,BE-M07,No linking cross case or tenant,P0,NOT RUN — design candidate
+C17,Compare only explicit authorized intent,BE-M08,No automatic on upload,P0,NOT RUN — design candidate
+C18,Missing UOM/lot/rule => NOT_RUN or INCONCLUSIVE,BE-M08,No false MATCHED,P0,NOT RUN — design candidate
+C19,Request replay does not duplicate run,BE-M08,Idempotency,P0,NOT RUN — design candidate
+C20,New explicit recheck produces distinct immutable result,BE-M08,Historical run retained,P0,NOT RUN — design candidate
+C21,Finding closed with reason does not rewrite outcome,BE-M09,Finding/run separate,P0,NOT RUN — design candidate
+C22,Contributor cannot invent finding closure authority,BE-M09,TBD authority => deny consequential closure,P0,NOT RUN — design candidate
+C23,Material maker report triage vs automatic blanket hold,BE-M10,Qualified risk policy,P0,NOT RUN — design candidate
+C24,Verified system maker conflict immediate guard,BE-M10,Hold appropriate affected reliance,P0,NOT RUN — design candidate
+C25,Delayed propagation cannot bypass current hold,BE-M10,Effect-time authoritative gate,P0,NOT RUN — design candidate
+C26,Stale and hold independent,BE-M08/BE-M10,Separate axes,P0,NOT RUN — design candidate
+C27,Catalog list/detail works without case,BE-M11,Independent browse path,P0,NOT RUN — design candidate
+C28,Catalog has no Search API,BE-M11,Browse-only,P0,NOT RUN — design candidate
+C29,Catalog flags synthetic and never fake verified supply,BE-M11,No real supplier claim,P0,NOT RUN — design candidate
+C30,Unqualified source rights prevent catalog publish,BE-M11,Fail closed rights,P0,NOT RUN — design candidate
+C31,Audit failure prevents protected committed decision,BE-M12,Consistent commit,P0,NOT RUN — design candidate
+C32,Audit/metrics do not hold raw invoices unnecessarily,BE-M12,Sensitive data minimized,P0,NOT RUN — design candidate
+C33,No circular imports involving M06/M07/M08/M10,MODULE FITNESS,Port dependency direction,P1,NOT RUN — design candidate
+C34,No cross-module direct writes to another owner record,MODULE FITNESS,Owner boundary enforced,P0,NOT RUN — design candidate
+C35,Sourcing not imported by trade case creation,MODULE FITNESS,No mandatory dependency,P0,NOT RUN — design candidate
+C36,No service/framework selected from module diagram,REVIEW,No premature implementation,P1,NOT RUN — design candidate
+C37,Case comparison readable only in qualified projection,BE-M02/BE-M08,Rights checked for derived fields,P0,NOT RUN — design candidate
+C38,Revoked membership blocked at execution after pending job,BE-M01/BE-M02,No stale right,P0,NOT RUN — design candidate
+C39,No real customer data used in integration tests without permission,QA RELEASE,Synthetic fixtures only,P0,NOT RUN — design candidate
+C40,Receipt subtype not silently treated as payment receipt,BE-M05,Not yet qualified,P0,NOT RUN — design candidate

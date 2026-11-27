@@ -1,0 +1,34 @@
+﻿id,behavior,owner,collaborators,business_actor,rule,driver,status
+R01,Authenticate and resolve active membership,BE-M01,BE-M02,User signs in / API caller,Effect-time identity; active membership; no client-supplied role,BE-AD-01,DESIGN CANDIDATE
+R02,Invite/onboard organization members,BE-M01,BE-M02; BE-M12,Admin Grant holder,No self role; single active org; invitation scope,BE-AD-01,DESIGN CANDIDATE
+R03,Manage Admin Grant and secure recovery,BE-M01,BE-M02; BE-M12,Authorized qualified administrators / recovery humans,Protect last admin; 2 distinct qualified humans,BE-AD-07,DESIGN CANDIDATE
+R04,Evaluate action/resource/purpose rights,BE-M02,BE-M01,"Backend enforced, rights owner qualifies external right",Unknown rights => deny/hold; no grant by admin role alone,BE-AD-01,DESIGN CANDIDATE
+R05,Build rights-filtered read projections,BE-M02,BE-M03; BE-M04; BE-M08; BE-M09,Backend enforcement,Viewer lifecycle summary allowlist only; no source detail,BE-AD-01,DESIGN CANDIDATE
+R06,Create/private-list trade cases,BE-M03,BE-M01; BE-M02,Authorized Contributor/Reviewer for case creation,"No cross-tenant, no mandatory sourcing dependency",BE-AD-01,DESIGN CANDIDATE
+R07,Bind typed trade scope/party claims,BE-M03,BE-M02,Authorized Case actor,Scope refs not verified shipment global object,BE-AD-09,DESIGN CANDIDATE
+R08,Upload source and mint immutable version,BE-M04,BE-M01; BE-M02; BE-M03; BE-M12,Authorized uploader,"Hash, source-ref, maker attribution, audited version",BE-AD-03,DESIGN CANDIDATE
+R09,Maintain evidence references/locator integrity,BE-M04,BE-M02,"Uploader, qualified evidence reader",Evidence ref not download permission,BE-AD-03,DESIGN CANDIDATE
+R10,Submit provenance amendment,BE-M04,BE-M02; BE-M10,Authorized Contributor/Reviewer,Append submission; no auto mutation or hold on report alone,BE-AD-06,DESIGN CANDIDATE
+R11,Qualify family/subtype applicability,BE-M05,BE-M02; AI/Data; qualified domain owner TBD,Qualified domain/field policy owner TBD,Receipt subtype must be explicit; per-family gate,BE-AD-10,DESIGN CANDIDATE
+R12,Dispatch permitted extraction request,BE-M05,BE-M02; BE-M04; EXT-AI-DATA,Backend with source-specific rights,No unqualified provider sharing; bounded task,BE-AD-05,DESIGN CANDIDATE
+R13,Validate and store extraction candidates,BE-M05,BE-M04; BE-M12,"Ragab AI/Data produces, backend accepts/rejects",Exact version + evidence/unknown states; no approval,BE-AD-05,DESIGN CANDIDATE
+R14,Propose/correct field values in review,BE-M06,BE-M05; BE-M02; BE-M04,Qualified Reviewer (Contributor proposal may be possible),Source unchanged; preserve reviewer-attributed corrections,BE-AD-02,DESIGN CANDIDATE
+R15,Approve version-qualified field review,BE-M06,BE-M01; BE-M02; BE-M04; BE-M10; BE-M12,Independent qualified Reviewer,Maker set and rights rechecked at effect time,BE-AD-02,DESIGN CANDIDATE
+R16,Assess provenance evidence and requalification,BE-M06,BE-M04; BE-M10; BE-M02; BE-M12,Independent qualified Reviewer,No self resolution; qualified evidence revision,BE-AD-06,DESIGN CANDIDATE
+R17,Confirm exact version and scope link,BE-M07,BE-M04; BE-M06; BE-M02; BE-M10,Independent qualified Reviewer,Maker independence both versions; scope not PO-only,BE-AD-09,DESIGN CANDIDATE
+R18,Register candidate link suggestion,BE-M07,BE-M05 or human,AI or human proposes,No automatic confirmation,BE-AD-05,DESIGN CANDIDATE
+R19,Qualify comparison rule version,BE-M08,BE-M02; qualified domain policy owner TBD,Qualified rule authority TBD,No compliance claims; exact scope & units,BE-AD-09,DESIGN CANDIDATE
+R20,Accept explicit compare/re-check intent,BE-M08,BE-M01; BE-M02; BE-M07; BE-M10,Authorized Contributor/Reviewer,No auto recheck; idempotent intent,BE-AD-08,DESIGN CANDIDATE
+R21,Persist immutable comparison and statuses,BE-M08,BE-M07; BE-M10; BE-M12,Backend deterministic rule executor,Outcome != freshness != reliance,BE-AD-04,DESIGN CANDIDATE
+R22,Open/manage scoped finding,BE-M09,BE-M08; BE-M02,Backend derives finding; human disposition authority TBD,Finding not certified breach or compliance,BE-AD-04,DESIGN CANDIDATE
+R23,Record finding closure with reason,BE-M09,BE-M02; BE-M12,Finding disposition authorized actor TBD,Closure never rewrites ComparisonRun,BE-AD-04,DESIGN CANDIDATE
+R24,Risk triage and protective hold,BE-M10,BE-M04; BE-M06; BE-M07; BE-M08; BE-M12,System guard or independent triage reviewer (recommendation),"Holds scoped, not source of truth for original outcome",BE-AD-06,DESIGN CANDIDATE
+R25,Resolve hold and propagate dependency impact,BE-M10,BE-M04; BE-M06; BE-M07; BE-M08; BE-M12,Independent qualified Reviewer,New evidence/revision check; effect-time authoritative guard,BE-AD-06,DESIGN CANDIDATE
+R26,Publish synthetic catalog release,BE-M11,EXT-AI-DATA; BE-M02; BE-M12,AI/Data prepares; backend validates and publishes,Source qualified; synthetic labels always,BE-AD-11,DESIGN CANDIDATE
+R27,Serve catalog list/detail only,BE-M11,BE-M02,Backend serves; FE renders,"No search, no real supplier promises",BE-AD-11,DESIGN CANDIDATE
+R28,Write protected business audit evidence,BE-M12,All owners with commit policy,Executing backend module,No raw evidence logs; must not claim operational approval,BE-AD-13,DESIGN CANDIDATE
+R29,Instrument operational health without business authority,BE-M12,Samar/DevOps via observability,DevOps owns ops; backend emits safe signals,Logs metrics are derived protected data,BE-AD-13,DESIGN CANDIDATE
+R30,Present user-facing states,EXT-FE,BE-M01...BE-M11 protected API,Mostafa Frontend,Frontend does not authorize or infer legal outcomes,BE-AD-14,DESIGN CANDIDATE
+R31,Build OCR/extraction & tradeflow transforms,EXT-AI-DATA,BE-M05; BE-M11,Ragab AI/Data,Model candidates not approvals; licensed source lineage,BE-AD-05,DESIGN CANDIDATE
+R32,Execute release/e2e/security tests,EXT-QA,All modules,Aya QA,Passed only after actual execution,BE-AD-16,DESIGN CANDIDATE
+R33,Provision CI runtime secrets and incident response,EXT-DEVOPS,All modules,Samar DevOps,No bypass of business authorization,BE-AD-16,DESIGN CANDIDATE

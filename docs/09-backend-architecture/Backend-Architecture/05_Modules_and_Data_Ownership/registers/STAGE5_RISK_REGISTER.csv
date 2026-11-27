@@ -1,0 +1,19 @@
+﻿id,severity,risk,mitigation,owner,status
+S5-R01,HIGH,Real customer source/derivative/processors rights unqualified,No real document/provider processing; source-specific rights by actual authority,Founder + rights/privacy authority,OPEN real data
+S5-R02,HIGH,Org-wide Reviewer access conflicts with customer confidentiality,"Validate per-customer access policy pre-pilot, no blanket new rights",Founder + client data authority,OPEN real data
+S5-R03,HIGH,Recovery needs two actual independent qualified humans,No recovery superuser; staff/proof/runbook gate,Founder + security operations,OPEN real accounts
+S5-R04,HIGH,Unqualified rule owner and finding closure authority,Keep policy authority TBD; no compliance stamp or arbitrary closure,Founder + qualified domain reviewer,OPEN Stage6 before frozen contract
+S5-R05,HIGH,Owner bypass via cross-module persistence calls,Interface boundaries and code fitness; no direct foreign writes,Backend + QA,RECOMMENDED
+S5-R06,HIGH,Review auto-accepts candidate or new version,No AI approval; effect-time maker-set and version refs,Backend + Ragab + Aya,RECOMMENDED
+S5-R07,HIGH,Delayed holds/freshness wrongly shown current,Authoritative effect-time guard and version-specific checks,Backend + QA,RECOMMENDED
+S5-R08,HIGH,Rights check concentrated at UI or gateway only,Per resource/action/purpose and derivatives on backend,Backend + security,RECOMMENDED
+S5-R09,MEDIUM,Too many logical modules implemented as forced microservices,Group by capability first; measurement before deployment split,Backend + Samar,RECOMMENDED
+S5-R10,MEDIUM,Unqualified tradeflow dataset published as verified firm,"Fictional catalog, release validation/labels and provenance",Ragab + Backend + Aya,RECOMMENDED
+S5-R11,HIGH,Non-atomic protected command & audit divergence,Required decision audit commit consistent with state,Backend + Samar,RECOMMENDED
+S5-R12,HIGH,Reviewer both submits and assesses material self-interest,"Independent reviewer guard; escalate conflicts, define standard",Founder + security,OPEN policy detail
+S5-R13,MEDIUM,No executable app verified on current main,Keep spec-only; recheck branches/code at implementation,Backend,KNOWN main only
+S5-R14,MEDIUM,No workload/SLO data to justify separate deployments,Measure stage3 workload; no fixed p95/QPS/cost promise,Backend + Samar,OPEN measurements
+S5-R15,HIGH,Lineage evidence paths expose source data to Viewer/admin,Field-level disclosure and guarded evidence refs,Backend + QA,RECOMMENDED
+S5-R16,MEDIUM,Future 15 families default to fully qualified,Per family/subtype qualification; founder approves released subset if gate fails,Founder + Ragab + Aya,OPEN qualification
+S5-R17,MEDIUM,Scope references mistaken for verified global shipment/order,"Use typed claims and explicit link scope, avoid global shipment schema inference",Backend + domain reviewer,RECOMMENDED
+S5-R18,HIGH,Cross-organization data leak via async worker or cache,"Explicit scope in job and action, re-evaluate rights at effect, no unsafe cache",Backend + Samar + Aya,RECOMMENDED
