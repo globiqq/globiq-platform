@@ -138,13 +138,15 @@ Each ruling: what was decided — why — what it costs if wrong.
    could not be evaluated. — The dev package-count misread (`211` → `241`) is not caught by any rule.
 5. **No change to the blurry-page review rule** although it causes most of the review burden: it alone catches
    2 (dev) / 3 (old test) wrong values that no other signal separates. — Precision stays far below the target.
-6. **Sharpening gate on, agreement-for-fill off.** The gate is the v0.7 principle the task requires; it costs
-   0.57 points of critical exact on dev and was kept, reported, and switchable. The agreement rule cost real lines on
-   dev with no labelled evidence of benefit, so it is available but off. Ragab's samples were only observed,
-   after the defaults had been chosen. — If the gate is wrong for real blurred scans, critical accuracy on those
-   pages drops (their values still all go to review).
-7. **A fresh held-out set (seeds 21–23)** is the independent measurement for v0.9. The v0.8 held-out set (seeds
-   11–13) drove the CBM work, so its v0.9 result is reported but marked not independent. The old test split remains
-   diagnosis-used. — Same generator, same layout families 4–6: new values and damage, not new kinds of document.
+6. **Sharpening gate and agreement-for-fill built but off by default; short confident numbers are filled.** The
+   first frozen version had the gate on and a plain 3-character fill rule. Per-value reading diffs then showed both
+   cost real readings (unit prices, quantities and amounts on blurred dev pages; short package counts and quantities
+   on dev and held-out), which the task ranks first. Both were corrected and the configuration frozen again; Ragab's
+   samples were only observed. — With the gate off, fragment blocks on photographed pages are only reduced, not
+   removed; turning the gate on must be justified on labelled real photographs.
+7. **Held-out 3 (seeds 31–33) is the independent measurement for v0.9.** Held-out 1 (seeds 11–13) drove the CBM
+   work; held-out 2 (seeds 21–23) was seen with the first frozen version before the Stage 4 correction. Both are
+   reported and marked not independent; the old test split remains diagnosis-used. — Same generator, same layout
+   families 4–6: new values and damage, not new kinds of document.
 8. **The pass identifier is reported beside the response, not in it** (`ocr_trace.json`, no text): the handoff 0.1
    schema does not allow extra block fields, and changing the schema is an interface change for the NLP side.

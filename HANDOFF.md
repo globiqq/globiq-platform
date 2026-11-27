@@ -1,4 +1,4 @@
-# Handoff — Globiq OCR component, v0.8
+# Handoff — Globiq OCR component, v0.9
 
 This note is for the team member taking over the OCR component. It covers what the component is, what state it is in,
 how to check that your setup works, the rules the project follows, and what to work on next.
@@ -6,11 +6,11 @@ how to check that your setup works, the rules the project follows, and what to w
 | | |
 |---|---|
 | Component | OCR / CV for the Globiq Document Agent (text from page images only) |
-| Version | 0.8 — git tag `v0.8-trade-reliability` on branch `feat/trade-reliability` |
+| Version | 0.9 — git tag `v0.9-critical-reliability` on branch `feat/v0.9-critical-reliability` |
 | Interface | Ragab's handoff 0.1: `request.json` + PNG pages in, `response.json` out (`handoff_spec/`) |
 | Interface partner | Ragab (NLP / integration): renders PDFs, sends pages, consumes responses, does all field extraction |
 | Runs on | Windows and Linux, offline, CPU only, Python 3.11+, Tesseract 5.3+ (`eng`, `fra`, `osd`) |
-| Tests | 288 (Linux: all pass; Windows: expect 287 pass, 1 POSIX-only test skipped) |
+| Tests | 372 (Linux: all pass; Windows: expect 371 pass, 1 POSIX-only test skipped) |
 
 ## 1. What the component does — and does not do
 
@@ -48,6 +48,14 @@ Done and working:
   0.756 -> 0.917, critical exact 85.1% -> 91.4%, critical warning recall 97.2% (17 wrong values auto-accepted, 15 of
   them volumes like `1.54` read `154`). Details: `docs/RELIABILITY_RESULTS.md`, `docs/PRODUCTION_READINESS.md`.
   Tell Ragab: the rule text changed again, and `review()` is the call to use after extraction.
+- Critical reliability (v0.9): `review()` takes field context (`FieldContext`: unit, declared decimals or format
+  mask, the column's other values, the document's values) and cross-field arithmetic reasons
+  (`field_validation.consistency`: quantity x unit price = amount, sum = total). Lost decimal points (`168` for
+  `1.68`) and confident digit misreads on invoice lines now go to review; nothing is ever corrected. Fill no longer
+  adds isolated letter fragments; each block's OCR pass is recorded (`run --trace` -> `ocr_trace.json`, no text).
+  Held-out 3 (independent): silent errors 4 -> 1, no critical reading changed. Details:
+  `docs/CHANGES_v0.9.md`, `docs/RELIABILITY_RESULTS_v0.9.md`. Tell Ragab: pass `FieldContext` and run
+  `line_item_checks` before `review()`.
 - Windows support, with the generator fonts bundled so generated documents are identical on every machine.
 
 Not done or not proven: see section 6. Most important: **no real document has been evaluated**, so unattended
@@ -144,8 +152,8 @@ These come from the task brief, the handoff and team decisions. Keep them unless
 | # | Item | Why it matters | Notes |
 |---|---|---|---|
 | 0 | **Real-document test set (v0.8 verdict)** | No real document has ever been scored; production readiness cannot be shown without it. | See item 2 and `docs/PRODUCTION_READINESS.md` "Before production". Keep it apart from any tuning. |
-| 0b | **Decimal loss in measures** | 15 of 17 silent errors on held-out are volumes like `1.54` read `154` (well formed, high confidence). | NLP side: pass `decimals` for measures when the document's other values of that field have decimals; or a new text-shape check for a number without decimals in a column whose numbers have them. Tune on dev only. |
-| 0a | **Extra fragments on blurry photographed pages** | Ragab's 3 sample documents with a blurry page: blocks 36/72/59 (v0.7) -> 113/200/263 (v0.8), mostly flagged fragments from the dark surround amplified by sharpening and added by the fill step. | `docs/PRODUCTION_READINESS.md` gap 3b: gate the sharpened reading by the strength rule; require several confident characters for a filled line. Measure on real photos (dev set), not on the held-out split. Switches: `sharpen_blurry`, `fill_from_other_passes`. |
+| 0b | **Column totals for packing lists / B/Ls** | v0.9's one silent error on held-out 3 is a net weight `2,575.87` read `2,975.87`. Invoice lines have an arithmetic check; packing-list columns do not, because the synthetic printed totals are random. | Add Σ items = printed total for packages, weights, volumes; measure it on real documents. The decimal-loss item of v0.8 is done (v0.9 Stage 1). |
+| 0a | **Fragments on blurry photographed pages** | Ragab's samples: sharpening still produces many fragment blocks; v0.9 only stops isolated letters from being filled. `sharpen_gate=True` removed most fragments on 2 of 3 samples but lowered amount / quantity / unit-price reading on synthetic blurred pages, so it is off. | Decide `sharpen_gate` and `fill_require_agreement` on a labelled real photo development set (`docs/PRODUCTION_READINESS.md` gap 4). |
 | 0c | **Review burden** | 24% of critical values go to review (precision 26.6%), mostly correct values on blurry pages. | Only lower it with real blurred documents as evidence (`docs/REVIEW_DECISIONS.md`). |
 | 1 | **Agree field validation with Ragab, then close its open item** | v0.6 cut wrong critical values with no warning from 391 to 61 of 1,026 (test), but only if the NLP side calls `field_validation` with the field type, the line's `low_confidence` flag and the document's number convention. 10 wrong corrections remain on test; 7 are identifier space repairs on flagged lines. | Walk Ragab through `docs/FIELD_VALIDATION.md`. Then decide whether to stop identifier repairs on flagged lines (evidence came from the test split, so confirm on a fresh test set). Remaining silent errors are wrong digits in well-formed values: only a cross-check (line items vs total) can catch those. |
 | 1b | **Remaining `low_confidence` misses** | Test: 449 wrong lines (28.3%) still unflagged, mostly dropped words, case changes and wrong digits in well-formed numbers; 573 flags on correct lines. | Precision rules tried in v0.7 all hid real errors (`docs/LOW_CONFIDENCE.md` §2). Next levers need new evidence: real documents (risks in §4), or per-character confidences from Tesseract. Tune on validation only. |
@@ -161,8 +169,8 @@ row, not an interpreted table cell, as the handoff asks.
 
 ## 7. Repository facts
 
-- Branches: `feat/trade-reliability` (current, v0.8), `feat/low-confidence` (v0.7), `feat/field-validation` (v0.6), `feat/eval-reporting` (v0.5), `feat/handoff-0.1` (v0.4), `feat/ocr-component` (earlier).
-- Tags: `v0.2-fields` (field extraction, superseded), `v0.3-ocr-only`, `v0.4-eval-metrics`, `v0.5-eval-report`, `v0.6-field-validation`, `v0.7-low-confidence`, `v0.8-trade-reliability`.
+- Branches: `feat/v0.9-critical-reliability` (current, v0.9), `feat/trade-reliability` (v0.8), `feat/low-confidence` (v0.7), `feat/field-validation` (v0.6), `feat/eval-reporting` (v0.5), `feat/handoff-0.1` (v0.4), `feat/ocr-component` (earlier).
+- Tags: `v0.2-fields` (field extraction, superseded), `v0.3-ocr-only`, `v0.4-eval-metrics`, `v0.5-eval-report`, `v0.6-field-validation`, `v0.7-low-confidence`, `v0.8-trade-reliability`, `v0.9-frozen-config`, `v0.9-critical-reliability`.
 - `eval/` (the generated dataset, about 230 MB) is git-ignored; rebuild it with `evaluate --build eval/ocr`.
 - `reports/` holds the v0.8 reports for dev (validation), the old test split and the held-out split
   (`ocr_eval_<split>.*`, `reports/synthetic-<split>/`). The held-out data is rebuilt with

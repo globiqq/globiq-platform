@@ -1,72 +1,75 @@
-# Production readiness — Globiq OCR component v0.8
+# Production readiness — Globiq OCR component v0.9
 
 ## Verdict
 
-**Unattended production use is not justified.** There is no evidence from real documents: every result in this
-project comes from synthetic documents produced and damaged by our own code. Even on that data, v0.8 misses five of
-the seven engineering targets on the held-out split, including the two that matter most for trade documents
-(critical exact transcription 91.4% vs 99%; critical warning recall 97.2% vs 99%).
-
-What v0.8 can support today: **assisted use with mandatory human review**. OCR output goes to the NLP side;
-every critical value passes through `field_validation.review`; a person checks `needs_review` and `rejected`
-values against the page image. On the held-out set, 0.25% of auto-accepted critical values were wrong (17 of
-6,884). That rate is not known for real documents.
-
-## Evidence we have
-
-| question | evidence | strength |
+| Use | v0.9 | Why |
 |---|---|---|
-| Does v0.8 read synthetic trade documents better than v0.7? | Held-out split, scored once: line CER 2.63% → 1.00%, box F1 0.756 → 0.917, critical exact 85.1% → 91.4% (`docs/RELIABILITY_RESULTS.md`) | good, for this generator |
-| Is every change explained, tested and reversible? | `docs/RELIABILITY_AUDIT.md`; 288 tests; each change has a `Thresholds` switch | good |
-| Does the OCR return text as read, never corrected? | blocks hold one pass's reading; tests for fill, review and text-shape flags check text is unchanged | good |
-| Does the review layer avoid accepting wrong critical values? | held-out: 17 of 601 wrong values auto-accepted (97.2% caught) | moderate; one known gap (below) |
-| Robust to real scans, phone photos, fonts, languages, stamps? | **none** | **missing** |
-| Calibrated confidence? | Tesseract confidence is not a probability; thresholds chosen on synthetic dev | **missing** |
+| Controlled testing (team, pilots, labelled samples) | **Suitable** | Behaviour is explained, switchable and traceable; every critical value comes with a decision and its reasons |
+| Human-reviewed trade-document processing | **Suitable, with mandatory review of every `needs_review` and `rejected` critical value** | On the independent synthetic held-out set, 1 of 512 wrong critical values was auto-accepted; real-document error rates are unknown |
+| Partially automated processing (auto-accepting `accepted` values) | **Not justified** | Only synthetic evidence. The auto-accept rule has not been measured on a single real document |
+| Unattended production processing | **Not justified** | No real-document evidence; 5 of 7 engineering targets missed even on synthetic data |
+
+The deployment recommendation is unchanged from v0.8. A person reviews critical values until representative,
+labelled real documents support a different policy.
+
+## What v0.9 changed in the evidence (synthetic)
+
+| Held-out 3 (seeds 31–33, independent, scored once) | v0.8 | v0.9 |
+|---|---:|---:|
+| Wrong critical values auto-accepted (silent errors) | 4 | **1** |
+| Critical warning recall | 99.22% | 99.80% (511/512; Wilson 98.9–99.97%) |
+| Correct critical values sent to review | 1,580 | 1,583 |
+| Critical exact transcription | 91.87% | 91.87% |
+| Critical values whose OCR reading changed | — | 0 of 9,316 |
+| Line CER | 1.14% | 1.14% |
+
+On held-out 1 (seeds 11–13, not independent: it identified the CBM problem), silent errors went from 17 to 0. On
+held-out 2 (seeds 21–23, not independent: seen with the first frozen version), they went from 1 to 0. Full tables:
+`docs/RELIABILITY_RESULTS_v0.9.md`.
 
 ## Known gaps, most serious first
 
-1. **No real-document evaluation.** Ragab's sample inputs have no ground truth. Needed: at least a few hundred
-   labelled pages of real invoices, packing lists, B/Ls and POs (scans and phone photos) that were never used for
-   tuning, with exact field values. Until then, no number here describes production accuracy.
-2. **Silent decimal loss in measures.** 15 of the 17 silent errors on held-out are volumes like `1.54` read as
-   `154`: well formed, so neither the format check nor the line confidence objects. Mitigation for the NLP side
-   now: pass `decimals` for measures when the document's other values of the same field show decimals; treat a
-   value without decimals in such a column as `needs_review`. Not yet built or measured.
-3. **Blur.** Sharpening raised blurred-page critical accuracy from 31% to 72% on held-out, but 72% is far from
-   usable. Every critical value on a blurry page goes to review. Real blur (motion, defocus, compression) is not the
-   Gaussian blur of the synthetic set.
-3b. **Sharpening on photographed pages unlike the generator's.** On Ragab's three sample documents that have a blurry page
-   (photographs with a dark surround, no ground truth), v0.8 returns 113, 200 and 263 blocks where v0.7 returned
-   36, 72 and 59. The extra blocks are mostly short fragments in the dark border and textured areas, amplified by sharpening
-   and added by the fill step. 90% of the v0.8 blocks in these documents are flagged `low_confidence`, but there are
-   also 51 unflagged blocks against 29 in v0.7, and nobody knows whether their text is right. The synthetic `photo`
-   condition does not reproduce this. Mitigations to measure on real documents: use the sharpened reading only when
-   it reads more confident text than passes A/B (the v0.7 strength rule), and add a filled line only with several
-   confident characters. Switches available now: `Thresholds(sharpen_blurry=False)` and
-   `Thresholds(fill_from_other_passes=False)`.
-4. **Review burden.** 24% of critical values go to review (warning precision 26.6%). Most of these are
-   correct values on blurry pages. Lowering the burden means trusting sharpened readings, which has not been shown
-   to be safe.
-5. **Line-level `low_confidence`.** Recall 52% and precision 49% on held-out. It is useful as one signal but cannot
-   be relied on alone.
-6. **Layout.** Widely spaced fonts were split into words until the spacing term was added. That term was prompted by
-   the old test split and confirmed only on the held-out split, which has the same three layout families. Other
-   layouts (multi-column, rotated text, handwriting) are untested.
-7. **Space errors and HS-code dots** (family 5): extra or missing spaces are the most frequent remaining error.
-   They are mostly caught or harmless (same canonical value), but the transcription is not exact.
+1. **No real-document evaluation.** Every number comes from documents generated and damaged by this project's own
+   code. Needed: labelled real invoices, packing lists, B/Ls and POs (scans and phone photos), split into a real
+   development set (for thresholds) and a real test set that is never tuned on.
+2. **Confident digit misreads outside invoice lines.** The remaining held-out 3 silent error is a net weight
+   printed `2,575.87`, read `2,975.87`: a well-formed value in a well-formed column. Invoice lines are now protected
+   by quantity × unit price = amount. Packing-list and B/L columns have no such check, because the printed column
+   totals in the synthetic data are random and the check cannot be evaluated here. On real documents, a column-total
+   check (Σ items = printed total) should be the next safeguard.
+3. **Review burden.** About 22% of critical values go to review (warning precision about 24%). Most of them are
+   correct values on blurry pages, which the blurry-page rule sends to review (Stage 3 analysis). No other signal
+   currently separates the few wrong values on those pages. Lowering the burden needs a per-value multi-pass
+   agreement signal, measured on real blurred photographs.
+4. **Photographed pages.** On Ragab's samples, sharpening produces many fragment blocks. v0.9 stops isolated
+   letters from being filled, but the sharpened reading still dominates. `Thresholds(sharpen_gate=True)` removed
+   most fragments on two of the three samples, but it lowered amount, quantity and unit-price reading on synthetic
+   blurred pages, so it is off by default. Decide it on labelled real photographs.
+5. **Synthetic blur.** Critical accuracy on blurred pages is still far from usable (every value there goes to review).
+6. **Space errors, HS-code dots, IBAN look-alikes** remain the most frequent transcription errors. Most are caught
+   or harmless (same canonical value), but the transcription is not exact.
 
-## Operational facts (synthetic held-out, 2-core container)
+## Supporting a real-document workflow
 
-- Time per page: median 2.6 s, p95 5.1 s; blurry pages run 4 Tesseract passes instead of 2. Page timeout 60 s.
-- Peak memory: about 260 MB per worker.
-- Offline, CPU only, no new dependencies in v0.8. Document text is never logged or stored by the component.
+- `evaluate --source real` scores labelled real documents with the same metrics (`docs/EVALUATION_METRICS.md`).
+- Keep two real sets: a development set for thresholds (`ACCEPT_CONFIDENCE`, `REVIEW_PAGE_FLAGS`, the sharpening
+  and fill switches), and a test set scored once per version.
+- `run --trace` records which OCR pass read each block, so review corrections can be tied to the pass and
+  preprocessing that produced them.
+- For the NLP side, pass `FieldContext` with the column's values, the unit and any declared format. Run
+  `consistency.line_item_checks` on invoice lines before calling `review()`.
+
+## Operational facts (synthetic held-out 3, 2-core container)
+
+- Time per page: median 2.8 s, p95 5.4 s. Blurry pages run 4 Tesseract passes. Page timeout 60 s.
+- Peak memory: about 260 MB per worker. Offline, CPU only, no new dependencies in v0.9.
+- Document text is never logged; `ocr_trace.json` holds block ids and pass names only.
 
 ## Before production, in order
 
-1. Collect and label a real-document test set (scans and photos, all four document types), kept apart from any tuning.
-2. Run `evaluate --source real` on it. Re-check `ACCEPT_CONFIDENCE`, `REVIEW_PAGE_FLAGS` and the sharpening settings
-   on a separate real development set, not on the test set.
-3. Close gap 2 (measure decimals) on the NLP side and measure it.
-4. Define the review workflow: who checks `needs_review` / `rejected` values, against which image region
-   (`source_box`), and how the corrections are recorded for later measurement.
-5. Agree a go/no-go threshold with the team, based on the real-document silent-error rate and its interval.
+1. Collect and label the real development and test sets.
+2. Re-check the review policy and the sharpening and fill switches on the real development set.
+3. Add a column-total check for packages, weights and volumes, and measure it on real documents.
+4. Define the review workflow: who checks values, against which image region (`source_box`), and how the corrections
+   are recorded for later measurement.
+5. Agree a go/no-go threshold based on the real-document silent-error rate and its interval.

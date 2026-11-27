@@ -1,6 +1,6 @@
 # Globiq OCR component
 
-**Version 0.8** · OCR only · handoff interface 0.1 · offline, CPU only · Windows and Linux
+**Version 0.9** · OCR only · handoff interface 0.1 · offline, CPU only · Windows and Linux
 
 Reads the text on page images for the Globiq Document Agent and returns it in Ragab's handoff format
 (`ocr_response/0.1`). For each requested page it returns:
@@ -30,8 +30,9 @@ those belong to Ragab's side (NLP / integration).
 | [`docs/RELIABILITY_AUDIT.md`](docs/RELIABILITY_AUDIT.md) | v0.8 audit: root causes, changes, expected benefit and regression risk |
 | [`docs/RELIABILITY_RESULTS.md`](docs/RELIABILITY_RESULTS.md) | v0.7 vs v0.8 on dev, old test and held-out splits; per field, document type, condition; error analysis |
 | [`docs/PRODUCTION_READINESS.md`](docs/PRODUCTION_READINESS.md) | What the evidence supports, known gaps, what is needed before production |
+| [`docs/RELIABILITY_RESULTS_v0.9.md`](docs/RELIABILITY_RESULTS_v0.9.md) | v0.8 vs v0.9 on dev, old test and three held-out sets; per field; reading diffs; test report; architecture confirmation |
 | [`docs/implementation_rulings.md`](docs/implementation_rulings.md) | Decisions taken where the specification was silent |
-| [`docs/CHANGES_v0.8.md`](docs/CHANGES_v0.8.md), [`v0.7`](docs/CHANGES_v0.7.md), [`v0.6`](docs/CHANGES_v0.6.md), [`v0.5`](docs/CHANGES_v0.5.md), [`v0.4`](docs/CHANGES_v0.4.md), [`v0.3`](docs/CHANGES_v0.3.md) | What changed in each version |
+| [`docs/CHANGES_v0.9.md`](docs/CHANGES_v0.9.md), [`v0.8`](docs/CHANGES_v0.8.md), [`v0.7`](docs/CHANGES_v0.7.md), [`v0.6`](docs/CHANGES_v0.6.md), [`v0.5`](docs/CHANGES_v0.5.md), [`v0.4`](docs/CHANGES_v0.4.md), [`v0.3`](docs/CHANGES_v0.3.md) | What changed in each version |
 | [`handoff_spec/`](handoff_spec/) | Ragab's interface package (unchanged): specification, schemas, validator, samples |
 | [`reports/synthetic-holdout/ocr_evaluation_report.md`](reports/synthetic-holdout/ocr_evaluation_report.md) | Held-out evaluation report (synthetic data, scored once); detailed version in `reports/ocr_eval_holdout.md` |
 
@@ -173,20 +174,20 @@ file) are scored like synthetic pages; pages with `"items": null`, or documents 
 processing time and failure rate.
 
 **All current numbers are synthetic-data results.** They are not real-world accuracy figures, and they do not
-justify unattended production use (`docs/PRODUCTION_READINESS.md`). v0.8 on the held-out split, scored once
-(`reports/synthetic-holdout/ocr_evaluation_report.md`; v0.7 vs v0.8 on every split: `docs/RELIABILITY_RESULTS.md`):
+justify unattended production use (`docs/PRODUCTION_READINESS.md`). v0.9 on held-out 3, the independent held-out set,
+scored once (v0.8 vs v0.9 on every split: `docs/RELIABILITY_RESULTS_v0.9.md`):
 
 | Metric | Value |
 |---|---|
-| CER / character accuracy | 0.99% / 99.28% (of 256,030 characters) |
-| WER, raw / normalized | 4.78% / 4.57% (of 42,370 words) |
-| Exact lines / exact pages | 94.62% (17,669 / 18,673) / 28.10% (120 / 427) |
-| Detection precision / recall / F1 (IoU ≥ 0.5) | 95.40% / 88.25% / 91.69% |
-| Critical values copied exactly (visible) / critical CER | 91.40% (8,368 / 9,155) / 2.00% |
-| Critical values: accepted / needs review / rejected / missing | 6,884 / 1,977 / 219 / 75 (of 9,155) |
-| Wrong critical values auto-accepted / accuracy of accepted values | 17 of 601 wrong values / 99.75% |
-| Wrong lines flagged `low_confidence` (recall / precision) | 52.49% (527 / 1,004) / 48.93% |
-| Seconds per page: median / p95 | 2.56 / 5.11 (loaded 2-core container) |
+| CER / character accuracy | 1.13% / 99.16% (of 255,134 characters) |
+| WER, raw / normalized | 4.90% / 4.68% (of 42,354 words) |
+| Exact lines / exact pages | 94.89% (17,847 / 18,808) / 29.67% (127 / 428) |
+| Detection precision / recall / F1 (IoU ≥ 0.5) | 95.81% / 88.39% / 91.95% |
+| Critical values copied exactly (visible) / critical CER | 91.87% (8,559 / 9,316) / 2.19% |
+| Critical values: accepted / needs review / rejected / missing | 7,101 / 1,907 / 187 / 121 (of 9,316) |
+| Wrong critical values auto-accepted / accuracy of accepted values | 1 of 512 wrong values / 99.99% |
+| Wrong lines flagged `low_confidence` (recall / precision) | 55.25% (531 / 961) / 50.19% |
+| Seconds per page: median / p95 | 2.79 / 5.4 (loaded 2-core container) |
 
 Metric definitions: [`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md).
 
@@ -238,6 +239,17 @@ auto-accepted. See [`docs/REVIEW_DECISIONS.md`](docs/REVIEW_DECISIONS.md).
 from globiq_ocr.field_validation import review_block_value
 r = review_block_value("amount", "1,234.56", block, page, decimal_separator=".", decimals=2)
 r.decision, r.reasons, r.source_box
+```
+
+v0.9: pass what the document says about the field. Context is evidence for review, never a correction:
+
+```python
+from globiq_ocr.field_validation import FieldContext, review
+from globiq_ocr.field_validation.consistency import line_item_checks
+review("measure", "168", context=FieldContext(unit="m3", column_values=["15.58", "13.54", "9.37"])).decision
+# 'needs_review' (decimals_differ_from_column); '168' is never turned into '1.68'
+line_item_checks([{"quantity": "5,971", "unit_price": "12.40", "amount": "69,080.40"}], decimal_separator=".")
+# [{'quantity': ('line_arithmetic_mismatch',), ...}] -> pass as FieldContext(consistency_reasons=...)
 ```
 
 ## Security in brief
