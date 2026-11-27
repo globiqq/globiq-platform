@@ -1,0 +1,42 @@
+﻿operation_id,operation,owner_module,source_seams,primary_wp,supporting_wps,milestone,original_gate_or_status,implementation_gate,test_ref,implementation_disposition,note
+O01,CreateOrganization,M01,S01,WP-M2-03,,M2,bootstrap policy,CONDITIONAL_IMPLEMENTATION,S11-OP-O01,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O02,IssueInvitation,M01,S01,WP-M2-03,,M2,accepted D1,CONDITIONAL_IMPLEMENTATION,S11-OP-O02,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O03,AcceptInvitation,M01,S01,WP-M2-03,,M2,accepted D1,CONDITIONAL_IMPLEMENTATION,S11-OP-O03,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O04,ChangeNonAdminRole,M01,S01,WP-M2-03,,M2,accepted D1,CONDITIONAL_IMPLEMENTATION,S11-OP-O04,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O05,SuspendOrRemoveMember,M01,S01,WP-M2-03,,M2,accepted D1,CONDITIONAL_IMPLEMENTATION,S11-OP-O05,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O06,ProposeRecoveryPlan,M01,S15,WP-G-02,,G,real authority GATE,BLOCKED_REAL_AUTHORITY,S11-OP-O06,BLOCKED_POLICY_OR_SCOPE,Logical operation is not automatically a public HTTP endpoint.
+O07,VerifyRecoveryPlan,M01,S15,WP-G-02,,G,real authority GATE,BLOCKED_REAL_AUTHORITY,S11-OP-O07,BLOCKED_POLICY_OR_SCOPE,Logical operation is not automatically a public HTTP endpoint.
+O08,ApproveAndExecuteRecoveryPlan,M01,S15,WP-G-02,,G,real authority GATE,BLOCKED_REAL_AUTHORITY,S11-OP-O08,BLOCKED_POLICY_OR_SCOPE,Logical operation is not automatically a public HTTP endpoint.
+O09,CreateTradeCase,M03,S01,WP-M3-01,,M3,case create role TBD,CONDITIONAL_IMPLEMENTATION,S11-OP-O09,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O10,ListTradeCases,M03,S13,WP-M3-01,,M3,read projection role-qualified,CONDITIONAL_IMPLEMENTATION,S11-OP-O10,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O11,GetTradeCase,M03,S13,WP-M3-01,,M3,read projection role-qualified,CONDITIONAL_IMPLEMENTATION,S11-OP-O11,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O12,InitiateDocumentUpload,M04,S02,WP-M3-02,,M3,synthetic/approved source rights,CONDITIONAL_IMPLEMENTATION,S11-OP-O12,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O13,CommitDocumentVersion,M04,"S02,S16",WP-M3-02,,M3,accepted version invariant,CONDITIONAL_IMPLEMENTATION,S11-OP-O13,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O14,GetDocumentVersion,M04,S13,WP-M3-04,,M3,field/source rights TBD,CONDITIONAL_IMPLEMENTATION,S11-OP-O14,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O15,ReadEvidenceArtifact,M04,S13,WP-M5-01,,M5,separate rights GATE,CONDITIONAL_IMPLEMENTATION,S11-OP-O15,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O16,RequestExtraction,M05,S03,WP-M3-05,WP-M5-02,M3,permitted synthetic input only,CONDITIONAL_IMPLEMENTATION,S11-OP-O16,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O17,GetExtractionAttempt,M05,"S03,S13",WP-M3-05,WP-M5-02,M3,limited statuses,CONDITIONAL_IMPLEMENTATION,S11-OP-O17,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O18,SubmitExtractionResult,M05,S04,WP-M3-05,WP-M5-02;WP-M5-03,M3,non-authoritative candidate,CONDITIONAL_IMPLEMENTATION,S11-OP-O18,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O19,ListFieldCandidates,M05,S13,WP-M3-05,WP-M5-03,M3,field rights TBD,CONDITIONAL_IMPLEMENTATION,S11-OP-O19,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O20,ProposeFieldCorrection,M06,S05,WP-M3-06,,M3,D1-candidate correction,CONDITIONAL_IMPLEMENTATION,S11-OP-O20,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O21,ConfirmFieldReview,M06,S05,WP-M3-06,,M3,accepted D1,CONDITIONAL_IMPLEMENTATION,S11-OP-O21,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O22,ConfirmVersionScopeLink,M07,S06,WP-M3-07,,M3,accepted D1,CONDITIONAL_IMPLEMENTATION,S11-OP-O22,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O23,RequestComparison,M08,S07,WP-M3-08,,M3,qualified rule owner GATE,SYNTHETIC_ONLY_RULE_GATED,S11-OP-O23,SYNTHETIC_ONLY_OR_RIGHTS_GATED,Logical operation is not automatically a public HTTP endpoint.
+O24,RequestExplicitRecheck,M08,"S07,S16",WP-M4-02,,M4,accepted D1,CONDITIONAL_IMPLEMENTATION,S11-OP-O24,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O25,GetComparisonDetail,M08,S13,WP-M3-10,,M3,rights-filtered detailed,CONDITIONAL_IMPLEMENTATION,S11-OP-O25,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O26,GetComparisonLifecycleSummary,M08,S13,WP-M3-10,,M3,accepted D1 minimal only,CONDITIONAL_IMPLEMENTATION,S11-OP-O26,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O27,RecordFindingFromRun,M09,S08,WP-M3-09,,M3,accepted finding separation,CONDITIONAL_IMPLEMENTATION,S11-OP-O27,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O28,GetFinding,M09,S13,WP-M3-09,,M3,rights and role filtered,CONDITIONAL_IMPLEMENTATION,S11-OP-O28,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O29,ProposeFindingDisposition,M09,S09,WP-G-01,,G,founder GATE,BLOCKED_POLICY,S11-OP-O29,BLOCKED_POLICY_OR_SCOPE,Logical operation is not automatically a public HTTP endpoint.
+O30,RecordFindingDisposition,M09,S09,WP-G-01,,G,founder GATE BLOCKED,BLOCKED_POLICY,S11-OP-O30,BLOCKED_POLICY_OR_SCOPE,Logical operation is not automatically a public HTTP endpoint.
+O31,SubmitProvenanceAmendment,M04,S10,WP-M4-03,,M4,accepted D1,CONDITIONAL_IMPLEMENTATION,S11-OP-O31,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O32,RecordTriageAssessment,M10,"S10,S11",WP-M4-04,WP-G-06,M4,recommended deterministic+human,DESIGN_ONLY_UNTIL_D1_31_MECHANICS_APPROVED,S11-OP-O32,SYNTHETIC_ONLY_OR_RIGHTS_GATED,Logical operation is not automatically a public HTTP endpoint.
+O33,ActivateProtectiveHold,M10,S11,WP-M4-05,WP-G-06,M4,D1.31 RECOMMENDED,POLICY_GUARD_REQUIRED,S11-OP-O33,SYNTHETIC_ONLY_OR_RIGHTS_GATED,Logical operation is not automatically a public HTTP endpoint.
+O34,ResolveQualificationHold,M10,S11,WP-M4-05,,M4,accepted D1.28,POLICY_GUARD_REQUIRED,S11-OP-O34,SYNTHETIC_ONLY_OR_RIGHTS_GATED,Logical operation is not automatically a public HTTP endpoint.
+O35,EvaluateCurrentReliance,M10,S11,WP-M3-11,WP-M4-05,M3,accepted trust invariant,CONDITIONAL_IMPLEMENTATION,S11-OP-O35,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O36,AssessComparisonFreshness,M08,S16,WP-M4-01,,M4,accepted D1 v2,CONDITIONAL_IMPLEMENTATION,S11-OP-O36,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O37,SubmitSyntheticCatalogRelease,M11,S12,WP-M5-05,,M5,source rights and dataset GATE,CONDITIONAL_IMPLEMENTATION,S11-OP-O37,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.
+O38,QualifyAndPublishCatalogRelease,M11,S12,WP-M5-06,WP-G-05,M5,source rights GATE,RIGHTS_GATED_PUBLISH,S11-OP-O38,SYNTHETIC_ONLY_OR_RIGHTS_GATED,Logical operation is not automatically a public HTTP endpoint.
+O39,BrowseSyntheticCatalog,M11,"S12,S13",WP-M5-07,,M5,publication scope GATE,AFTER_QUALIFIED_CATALOG,S11-OP-O39,SYNTHETIC_ONLY_OR_RIGHTS_GATED,Logical operation is not automatically a public HTTP endpoint.
+O40,GetSyntheticCatalogItem,M11,"S12,S13",WP-M5-07,,M5,publication scope GATE,AFTER_QUALIFIED_CATALOG,S11-OP-O40,SYNTHETIC_ONLY_OR_RIGHTS_GATED,Logical operation is not automatically a public HTTP endpoint.
+O41,RecordRequiredDecisionAudit,M12,S14,WP-M2-05,,M2,accepted D1/S4,CONDITIONAL_IMPLEMENTATION,S11-OP-O41,PLANNED_CANDIDATE,Logical operation is not automatically a public HTTP endpoint.

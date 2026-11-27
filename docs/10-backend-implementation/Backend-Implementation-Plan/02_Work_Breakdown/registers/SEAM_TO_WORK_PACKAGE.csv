@@ -1,0 +1,17 @@
+﻿seam_id,meaning,stage6_operation_ids,mapped_wps,qualification
+S01,CreateCase eligibility,O01;O02;O03;O04;O05;O09,WP-M2-03;WP-M3-01,PLANNED_OR_GATED
+S02,Upload exact version into authorized case,O12;O13,WP-M3-02,PLANNED_OR_GATED
+S03,Request extraction for allowed version,O16;O17,WP-M3-05,PLANNED_OR_GATED
+S04,Return extraction candidates and evidence states,O18,WP-M3-05,PLANNED_OR_GATED
+S05,Approve reviewed field scope,O20;O21,WP-M3-06,PLANNED_OR_GATED
+S06,Confirm exact version+scope link,O22,WP-M3-07,PLANNED_OR_GATED
+S07,Request/run qualified comparison,O23;O24,WP-M3-08;WP-M4-02,PLANNED_OR_GATED
+S08,Capture qualified run findings,O27,WP-M3-09,PLANNED_OR_GATED
+S09,Close finding with reason,O29;O30,WP-G-01,GATED
+S10,Submit maker amendment and request triage,O31;O32,WP-M4-03;WP-M4-04,PLANNED_OR_GATED
+S11,Hold impact & reliance check,O32;O33;O34;O35,WP-M3-11;WP-M4-04;WP-M4-05,PLANNED_OR_GATED
+S12,Import permitted versioned synthetic release,O37;O38;O39;O40,WP-M5-05;WP-M5-06;WP-M5-07,PLANNED_OR_GATED
+S13,Fetch role & rights filtered projections,O10;O11;O14;O15;O17;O19;O25;O26;O28;O39;O40,WP-M3-01;WP-M3-04;WP-M3-05;WP-M3-09;WP-M3-10;WP-M5-01;WP-M5-07,PLANNED_OR_GATED
+S14,Required decision audit,O41,WP-M2-05,PLANNED_OR_GATED
+S15,Admin recovery authorization,O06;O07;O08,WP-G-02,GATED
+S16,New version affects prior comparisons,O13;O24;O36,WP-M3-02;WP-M4-01;WP-M4-02,PLANNED_OR_GATED
