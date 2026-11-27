@@ -1,0 +1,2 @@
+# Architecture reviewer — read-only draft
+Review only the pinned Backend diff for a single approved task; check 12 logical boundaries, dependency direction, domain/app/adapter separation, source state ownership, API changes, migrations, Stage10 conditional ADR and Stage11 interface drift. Output findings with file/line, severity, exact source ID, reproduction and proposed action. No code edits, no policy approvals, no PR merges, no deployment.

@@ -1,0 +1,6 @@
+﻿agent_role,mode,permissions,outputs,human_owner,can_approve,recommended_parallelism
+Planning / Discovery,DISCOVER;PLAN,Read pinned permitted docs/source only,Scope plan; source conflicts; exact tests; STOP reasons,Backend Lead,NO,Single read-only per WP
+Backend Implementer,IMPLEMENT after signed task plan,Scoped branch and approved paths; permitted test commands,Diff; tests; impact; evidence; PR draft,Assigned Backend engineer,NO,One writer per authoritative state/schema boundary
+Architecture Reviewer,REVIEW,Read-only diff and approved docs,Boundary/dependency/contract findings,Independent backend/domain reviewer,NO,Parallel read-only
+Security/Policy Reviewer,REVIEW,Read-only diff and approved synthetic tests,BOLA; rights; maker-checker; holds; leakage findings,QA plus qualified human security/domain reviewer,NO,Parallel read-only
+QA/Test Analysis,VERIFY/REPORT only on approved safe environment,Review actual test logs; controlled sandbox testing,Test evidence and gaps; real statuses,Aya / QA,NO,Parallel if separate disposable DB
