@@ -1,0 +1,10 @@
+flowchart TB
+ A[Stage6/7/8 candidate design] --> B[Real Stage6 schema artifact tests]
+ B --> C[Locally authored synthetic reference API and SQLite tests]
+ C --> D{Actual Globiq backend available?}
+ D -->|No| E[BLOCKED: product integration security concurrency]
+ D -->|Yes| F[Execute real P0 tests]
+ F --> G[PostgreSQL object storage worker DR load]
+ G --> H{P0 and policy gates passed?}
+ H -->|No| E
+ H -->|Yes| I[Stage10 qualified ADR baseline]

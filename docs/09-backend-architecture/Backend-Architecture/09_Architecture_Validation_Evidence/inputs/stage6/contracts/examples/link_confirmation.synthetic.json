@@ -1,0 +1,26 @@
+{
+  "invoice_document_version_id": "dv-syn-inv-v1",
+  "packing_list_document_version_id": "dv-syn-pl-v1",
+  "scope": {
+    "shipment_ref": "ship-syn-A",
+    "lot_refs": [
+      "LOT-SYN-A"
+    ]
+  },
+  "line_mapping": [
+    {
+      "invoice_line_ref": "inv-line-1",
+      "packing_line_refs": [
+        "pl-line-2"
+      ]
+    }
+  ],
+  "review_event_refs": [
+    "review-syn-1",
+    "review-syn-2"
+  ],
+  "expected_review_revision": "review-r2",
+  "expected_provenance_revision": "prov-r3",
+  "intent_id": "intent-syn-link-1",
+  "idempotency_key": "idem-syn-link-1"
+}

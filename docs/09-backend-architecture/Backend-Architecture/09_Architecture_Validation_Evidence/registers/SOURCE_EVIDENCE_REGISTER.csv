@@ -1,0 +1,12 @@
+id,source,path_or_id,usage
+S6,Stage6 API & integration contracts,/mnt/data/Globiq_Backend_S06_Interactions_API_Contracts_v0.1/contracts/schemas,13 source JSON schemas + 13 synthetic example fixtures; Stage9 byte-for-byte snapshot
+S7,Stage7 technology assessment,/mnt/data/Globiq_Backend_S07_Candidate_Architecture_Technology_v0.1/registers/VALIDATION_SPIKES.csv,SP-01 to SP-09 exit criteria
+S7,Stage7 technology matrix,/mnt/data/Globiq_Backend_S07_Candidate_Architecture_Technology_v0.1/registers/TECHNOLOGY_DECISION_MATRIX.csv,23 alternative entries; all proposed
+S8,Stage8 failure/security matrix,/mnt/data/Globiq_Backend_S08_Reliability_Security_Operations_v0.1/registers/STAGE8_FAILURE_OPERATION_MATRIX.csv,41 operations
+S8,Stage8 security test matrix,/mnt/data/Globiq_Backend_S08_Reliability_Security_Operations_v0.1/registers/STAGE8_TEST_CASES.csv,80 design-only cases
+S8,Stage8 seam failures,/mnt/data/Globiq_Backend_S08_Reliability_Security_Operations_v0.1/registers/STAGE8_SEAM_FAILURE_MATRIX.csv,16 seams
+S8,Stage8 handoff,/mnt/data/Globiq_Backend_S08_Reliability_Security_Operations_v0.1/docs/19_QUALITY_GATE_AND_STAGE9_HANDOFF.md,"candidate gates, not runtime passes"
+D1,D1 conditional policy baseline,Globiq_Backend_D1_Conditional_Baseline_v0.1.zip,D1.01-30 founder-accepted; D1.31 recommendation only
+GIT,GitHub main remote tree,globiqq/globiq-platform @ a5a6f8caef088f29b29d09f69c780457b4127505,2026-11-25; main app directories contain READMEs only; other branches not assessed
+GIT-BRANCH,Additional inspected GitHub branch,globiqq/globiq-platform @ chore/repository-foundation-v0.2 / tree 4905679802cd7bbc9fc8f43cc530514f46a2ca4d,2026-11-25; apps/services also README/scaffold only; local uncommitted work unknown
+SKILL,Backend Architecture Skill,Backend-Architecture-Skill/01-core/architecture-workflow.md,"Stage9 requires scenario validation, not paper signoff"

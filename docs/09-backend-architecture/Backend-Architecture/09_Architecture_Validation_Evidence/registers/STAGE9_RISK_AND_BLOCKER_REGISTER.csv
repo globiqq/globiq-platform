@@ -1,0 +1,15 @@
+id,severity,risk,impact,required_action,owner,status
+R09-01,CRITICAL,No current implemented backend on inspected main,Cannot assess actual authorization/API transaction behavior,Stage9 runtime gate fails; perform real vertical slice,Founder / Backend,OPEN
+R09-02,HIGH,Django/DRF not available for fair test,Framework comparison would be biased,Run same implementation and tests with both frameworks,Backend / QA,OPEN
+R09-03,CRITICAL,PostgreSQL/RLS not tested,Cross-tenant safety uncertain under pooling/bypass,Real PostgreSQL multi-role RLS tests,Backend / DevOps / QA,OPEN
+R09-04,HIGH,Reference role model simplified,Could conceal D1 operational/Admin separation bugs,Port full permission matrix into product integration tests,Backend / QA,OPEN
+R09-05,HIGH,No actual object storage / expired signed URL verification,Revocation and byte access behavior unknown,Object storage/Proxy drill,DevOps / QA,OPEN
+R09-06,HIGH,Job crash semantics not tested under multiple processes,Potential duplicate/missing processing,Kill worker mid-claim/commit with real transport,Backend / AI / DevOps,OPEN
+R09-07,CRITICAL,No actual DB+PDF+audit+hold coordinated restore,Restored state might requalify unsafe decisions,Isolated DR rehearsal plus digest reconciliation,DevOps / QA,OPEN
+R09-08,HIGH,No OCR provider results on permitted fixture dataset,No accuracy/cost/lineage evidence,Run AI evaluation with versioned synthetic data,AI / QA,OPEN
+R09-09,HIGH,No representative p95/p99 and saturation measurements,"Cannot select sizing, concurrency or SLO",Performance workload and budget measurement,Backend / QA / DevOps,OPEN
+R09-10,HIGH,No approved real-document processing rights,Real pilot/provider egress forbidden,Founder/rightsholder release gate,Founder / Rights Owner,OPEN
+R09-11,HIGH,Finding closure/rule publishing authority unresolved,Business logic mutation cannot be enabled,Secure policy decision with expert and founder,Founder / Trade Expert,OPEN
+R09-12,HIGH,Prototype header used as fictitious identity input,Not secure authentication; unsafe to deploy demo prototype,Production authentication/session/CSRF/tenant checks,Backend / QA,OPEN
+R09-13,MEDIUM,AI schema validation cannot prove human approval,May confuse syntactic validation with authority,"Add executable maker-checker, policy tests on actual API",Backend / QA,OPEN
+R09-14,HIGH,No monitoring or RPO/RTO validation,No evidence incident recovery meets objectives,"SLO, audit, backup and recovery exercise",DevOps / Founder,OPEN

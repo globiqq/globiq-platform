@@ -1,0 +1,11 @@
+{
+  "document_version_id": "dv-syn-inv-v1",
+  "amendment_type": "ADD_KNOWN_PREPARER",
+  "claimed_person_ref": "person-syn-mona",
+  "evidence_refs": [
+    "ev-syn-4"
+  ],
+  "expected_provenance_revision": "prov-r3",
+  "intent_id": "intent-syn-amend-1",
+  "idempotency_key": "idem-syn-amend-1"
+}

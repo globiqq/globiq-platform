@@ -1,0 +1,20 @@
+{
+  "document_version_id": "dv-syn-inv-v1",
+  "review_scope": {
+    "lot_refs": [
+      "LOT-SYN-A"
+    ],
+    "field_keys": [
+      "quantity",
+      "uom"
+    ]
+  },
+  "approved_candidate_refs": [
+    "fc-syn-quantity",
+    "fc-syn-uom"
+  ],
+  "expected_provenance_revision": "prov-r3",
+  "expected_review_revision": "review-r2",
+  "intent_id": "intent-syn-review-1",
+  "idempotency_key": "idem-syn-review-1"
+}

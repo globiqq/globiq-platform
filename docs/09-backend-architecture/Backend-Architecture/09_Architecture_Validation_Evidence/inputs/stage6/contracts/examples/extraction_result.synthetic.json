@@ -1,0 +1,34 @@
+{
+  "attempt_id": "att-syn-1",
+  "document_version_id": "dv-syn-inv-v1",
+  "processing_status": "COMPLETED",
+  "pipeline_version": "mock-syn-v0",
+  "field_candidates": [
+    {
+      "field_key": "quantity",
+      "value_state": "PRESENT",
+      "raw_value": "100 cartons",
+      "normalized_value": 100,
+      "uom": "carton",
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_MOCK_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "invoice_number",
+      "value_state": "AMBIGUOUS",
+      "raw_value": null,
+      "normalized_value": null,
+      "uom": null,
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "NO_RELIABLE_SOURCE",
+        "page": null,
+        "snippet": null
+      }
+    }
+  ]
+}

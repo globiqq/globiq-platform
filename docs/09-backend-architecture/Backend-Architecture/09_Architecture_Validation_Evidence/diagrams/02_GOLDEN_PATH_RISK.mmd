@@ -1,0 +1,12 @@
+flowchart TB
+ A[DocumentVersion v1] --> B[AI FieldCandidates]
+ B --> C[Independent ReviewEvent]
+ C --> D[Exact version/scope Link]
+ D --> E[Explicit Comparison]
+ E --> F[Historical Outcome + separate Freshness + Reliance]
+ A --> G[New version v2]
+ G --> H[Dependent previous result becomes STALE]
+ I[New Provenance Evidence] --> J[Scoped Protective Hold]
+ J --> F
+ H --> K[Fresh review, link and explicit re-check]
+ J --> K
