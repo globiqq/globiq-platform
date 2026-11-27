@@ -14,6 +14,7 @@ Documentation must preserve source precedence, evidence status and traceability.
 | `07-operations/` | Deployment, monitoring and operational controls |
 | [`08-mvp-implementation/`](08-mvp-implementation/README.md) | MVP Implementation Roadmap v1.0 (working plan), role handoffs and release gates |
 | [`09-backend-architecture/`](09-backend-architecture/README.md) | Backend Architecture package v0.1 (conditional; not production validated) |
+| [`10-backend-implementation/`](10-backend-implementation/README.md) | Backend Implementation Plan v1.0 (final planning candidate; founder acceptance pending; not implemented) |
 | `90-legacy-baselines/` | Historical immutable approved-to-share material |
 
 ## Source indexes
@@ -26,7 +27,8 @@ Documentation must preserve source precedence, evidence status and traceability.
 | AI Architecture | [SOURCE_INDEX](04-ai-architecture/SOURCE_INDEX.md) | [MIGRATION_STATUS](04-ai-architecture/MIGRATION_STATUS.md) |
 | MVP Implementation | [SOURCE_INDEX](08-mvp-implementation/SOURCE_INDEX.md) | [MIGRATION_STATUS](08-mvp-implementation/MIGRATION_STATUS.md) |
 | Backend Architecture | [SOURCE_INDEX](09-backend-architecture/SOURCE_INDEX.md) | [MIGRATION_STATUS](09-backend-architecture/MIGRATION_STATUS.md) |
+| Backend Implementation Plan | [SOURCE_INDEX](10-backend-implementation/SOURCE_INDEX.md) | [MIGRATION_STATUS](10-backend-implementation/MIGRATION_STATUS.md) |
 
-**Migration status:** the first five documentation areas were imported with their original versions and statuses preserved and merged into `main` through PR #1. Backend Architecture is imported on `chore/repository-foundation-v0.2`; all 459 of its original files are committed. It is not yet pushed or merged, and it remains `CONSOLIDATED / CONDITIONAL / NOT PRODUCTION VALIDATED`. See the [source register](00-governance/source-register.md), the historical [migration closeout (2026-11-23)](00-governance/source-migration-closeout-2026-11-23.md) and the [post-push verification record (2026-11-24)](00-governance/documentation-post-push-verification-2026-11-24.md).
+**Migration status:** the first five documentation areas were imported with their original versions and statuses preserved and merged into `main` through PR #1. Backend Architecture (all 459 original files) was merged into `main` through PR #2 and remains `CONSOLIDATED / CONDITIONAL / NOT PRODUCTION VALIDATED`. The Backend Implementation Plan v1.0 (all 161 original files) is imported on `chore/repository-foundation-v0.2` and is not yet pushed or merged. It is a final planning candidate with founder acceptance pending, and it is not implemented. See the [source register](00-governance/source-register.md), the historical [migration closeout (2026-11-23)](00-governance/source-migration-closeout-2026-11-23.md) and the [post-push verification record (2026-11-24)](00-governance/documentation-post-push-verification-2026-11-24.md).
 
 An imported file is not an approval. Confidentiality, licensing, engineering readiness and formal approval gates remain open. Prioritize inventory, versions and SHA-256 provenance; never silently overwrite historical decisions.

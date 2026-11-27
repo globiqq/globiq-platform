@@ -1,0 +1,48 @@
+# Backend Implementation Plan
+
+Source-preserved import of the **Globiq Backend Implementation Plan v1.0** (final planning candidate, 2026-11-27). The original folder is stored unchanged in [`Backend-Implementation-Plan/`](Backend-Implementation-Plan/README.md), with the same folder name, file names and internal paths.
+
+**Status:** Imported Documentation / Final Planning Candidate v1.0 / **Founder Acceptance Pending** / **Not Implemented**
+
+- [Source navigation and reading order](SOURCE_INDEX.md)
+- [Migration status](MIGRATION_STATUS.md)
+- [Founder approval record (original, unsigned, decision PENDING)](Backend-Implementation-Plan/00_GOVERNANCE/FOUNDER_APPROVAL_RECORD.md)
+
+## Purpose and scope
+
+The package plans how the Backend could be built from the [Backend Architecture](../09-backend-architecture/README.md) baseline. Its scope is **Backend only**:
+- core domain, API surface, and server-side tenant, role and right enforcement;
+- persistence, transactional and audit integrity;
+- document workflow, job and storage adapters;
+- synthetic catalog browse/read;
+- test/CI and backend operational readiness.
+
+It depends on the Backend Architecture package, which remains `CONSOLIDATED / CONDITIONAL / NOT PRODUCTION VALIDATED`.
+
+## Planning structure (as recorded in the source)
+
+| Item | Recorded in source |
+| --- | --- |
+| Work Packages | **53** proposed executable Backend WPs across milestones **M0–M7**, plus **9** authority- or scope-gated WPs |
+| Dependencies | **134** graph edges (124 main path + 10 to gated backlog), no cycles |
+| Coverage | 41/41 logical operations, 32/32 invariants, 12/12 modules, 16/16 seams, 11/11 canonical ADRs, 103/103 Stage 11 test candidates |
+| Quality | **16** planned Quality Gates and **24** future governance test scenarios |
+| Estimates | Delivery dates, SLO/RTO/RPO, cost and framework selection are **TBD** |
+
+These are **planning artifacts**. None of them counts as executed product tests, runtime validation, implementation, approval or deployment.
+
+## Open decisions and approval gates
+
+- **Founder acceptance:** `FOUNDER_APPROVAL_RECORD.md` is an unsigned template. The decision is **PENDING**, and the proposed first Work Package, WP-M0-01, is **not authorized**. Importing this documentation does not start M0.
+- **Architecture gates carried forward:**
+  - framework selection is still open, and the Stage 10 ADRs remain proposed or recommended;
+  - D1.31 is a recommendation only, while D1.01–D1.30 are founder-accepted within their documented scope;
+  - Stage 9 product runtime acceptance is not met;
+  - the Stage 11 SQL and OpenAPI are design artifacts only.
+- **Policy-gated operations:** real customer data and provider use, Finding disposition, emergency admin recovery and commercial-rule publishing need explicit authority. The 9 gated Work Packages stay blocked until that authority exists.
+
+## Planning vs execution
+
+- **Agent material:** the package contains Claude Code agent policies, task templates, CI templates and a `CLAUDE.md` review draft. These are **documentation only**. Nothing was copied to the repository root, and no agent, permission, hook, MCP server or workflow was activated.
+- **`tools/check_plan.py`:** a static planning check, imported as a document. It was not run as part of this import.
+- **What implementation would require:** founder acceptance, a per-task `READY`/`IMPLEMENT` authorization, real code and product tests, and independent human review.
