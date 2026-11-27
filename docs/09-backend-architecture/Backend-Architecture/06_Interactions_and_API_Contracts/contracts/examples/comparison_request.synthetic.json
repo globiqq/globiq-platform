@@ -1,0 +1,8 @@
+{
+  "version_scope_link_id": "link-syn-1",
+  "comparison_rule_id": "demo_quantity_lot",
+  "rule_version": "demo-v0.1-not-qualified-for-trade",
+  "intent_id": "intent-syn-comp-1",
+  "idempotency_key": "idem-syn-comp-1",
+  "expected_link_revision": "link-r2"
+}

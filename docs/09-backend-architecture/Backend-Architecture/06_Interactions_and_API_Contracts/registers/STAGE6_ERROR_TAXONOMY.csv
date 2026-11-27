@@ -1,0 +1,21 @@
+﻿code,meaning,class,safe_client_semantics,priority
+AUTH_REQUIRED,No qualified principal/session,AUTH,No private resource information; client may reauthenticate,P0
+AUTHZ_DENIED,Current role/action/resource/purpose denied,SECURITY,Generic denied; never imply resource exists,P0
+RESOURCE_NOT_FOUND,Resource not visible in authorized scope,SECURITY,Same safe message for hidden/absent IDs where appropriate,P0
+MEMBERSHIP_INACTIVE,Membership suspended/removed/security blocked,SECURITY,No protected read/write,P0
+SOURCE_NOT_PERMITTED,Data rights unsupported/revoked/unknown,RIGHTS,No provider processing/disclosure; hold safe scope,P0
+VALIDATION_FAILED,Malformed/unsupported data type,INPUT,"Safe field paths, no raw sensitive values",P0
+VERSION_CONFLICT,Expected revision stale,CONCURRENCY,Re-fetch authorized current revision; no blind retry,P0
+IDEMPOTENCY_KEY_REUSED,Same key with different request/scope,CONCURRENCY,Reject; no duplicate action,P0
+REVIEW_REQUIRED,Qualified exact-version field review missing,DOMAIN,Do not represent as matching,P0
+PROVENANCE_UNQUALIFIED,Maker/independence could not be qualified,DOMAIN,Hold affected review/link,P0
+LINK_NOT_CONFIRMED,No valid exact-version/scope link,DOMAIN,No comparison,P0
+RULE_NOT_QUALIFIED,Unapproved rule/profile/subtype,DOMAIN,Return NOT_RUN where appropriate,P0
+INSUFFICIENT_EVIDENCE,Evidence or scope cannot support result,DOMAIN,INCONCLUSIVE where qualified comparison attempted,P0
+QUALIFICATION_HELD,Authoritative hold/reliance restriction,STATE,No new protected positive effect,P0
+EXTRACTION_FAILED,OCR/extraction attempt failed,EXTERNAL,Attempt status FAILED separate from review,P0
+DEPENDENCY_UNKNOWN,Remote/job result uncertain or lineage incomplete,RELIABILITY,Reconcile; never claim failed or qualified,P0
+CATALOG_UNAVAILABLE,No qualified/publishable catalog release,DOMAIN,No synthetic supplier claims invented,P0
+EVIDENCE_UNAVAILABLE,Source locator absent/unreliable,DATA,Explicit unavailable reason; no fabricated page,P0
+RATE_LIMITED,Budget exceeded,RELIABILITY,Backoff per policy; preserve safe status,P1
+UNSUPPORTED_CAPABILITY,Family/subtype/search not within qualified MVP,SCOPE,"Clear not-supported, not generic success",P0

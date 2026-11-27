@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/catalog_item.schema.json",
+  "title": "catalog_item",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "synthetic_supplier_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "synthetic_supplier_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "synthetic_product_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supplier_location_country": {
+      "type": "string",
+      "minLength": 1
+    },
+    "goods_origin_country": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "origin_data_status": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "UNKNOWN",
+        "SOURCE_QUALIFIED"
+      ]
+    },
+    "is_synthetic": {
+      "type": "boolean",
+      "const": true
+    },
+    "verified_supplier": {
+      "type": "boolean",
+      "const": false
+    },
+    "trade_derivation_status": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "NOT_PERFORMED",
+        "SOURCE_DERIVED_QUALIFIED"
+      ]
+    },
+    "public_claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalog_release_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "synthetic_supplier_id",
+    "synthetic_supplier_name",
+    "synthetic_product_id",
+    "product_name",
+    "supplier_location_country",
+    "goods_origin_country",
+    "origin_data_status",
+    "is_synthetic",
+    "verified_supplier",
+    "trade_derivation_status",
+    "public_claim",
+    "catalog_release_id"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "origin_data_status": {
+            "const": "UNKNOWN"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "goods_origin_country": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

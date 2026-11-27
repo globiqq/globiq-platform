@@ -1,0 +1,13 @@
+﻿decision_id,decision,status,review_trigger
+S6-ADR-01,Semantic contracts before physical protocol,RECOMMENDED,Stage7 technology review
+S6-ADR-02,Owner ports avoid cross-module table writes,RECOMMENDED,Stage11 persistence review
+S6-ADR-03,Explicit allowlist for Viewer response,RECOMMENDED_ALIGNED_WITH_D1,FE/rights owner review
+S6-ADR-04,Idempotency+Unknown outcome reconciliation,RECOMMENDED,Runtime contract test
+S6-ADR-05,AI candidates non-authoritative,RECOMMENDED_ALIGNED_WITH_MVP,AI+Backend handshake
+S6-ADR-06,Authoritative hold check at effect time,RECOMMENDED_ALIGNED_WITH_D1,Stage7/11 consistency design
+S6-ADR-07,Distinct domain state axes/errors,RECOMMENDED_ALIGNED_WITH_D1,FE review
+S6-ADR-08,"Historical result preserved, no auto rerun",ACCEPTED_D1_POLICY,Implementation tests
+S6-ADR-09,Catalog release quarantine/qualify before browse,RECOMMENDED,Catalog rights gate
+S6-ADR-10,No closure or rule publishing without business authority,GATED,Founder+qualified trade owner
+S6-ADR-11,No external bank/customs/agentic contracts,ALIGNED_WITH_MVP_SCOPE,MVP change control
+S6-ADR-12,Static fixture schema QA ≠ runtime tests,RECOMMENDED,QA executed test reports
