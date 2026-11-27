@@ -1,0 +1,11 @@
+flowchart TD
+FE[Untrusted Browser] -->|Authorized intent| BE[Modular Backend Core]
+BE -->|ACID domain + audit + outbox candidate| PG[(Relational DB)]
+BE -->|Private staged bytes| OBJ[(Private Object Storage)]
+PG -->|Committed job intent| DISP[Dispatcher / Lease]
+DISP -->|Scoped identity + rights recheck| AI[AI OCR Worker]
+AI -->|Candidates only| BE
+BE -->|Independent human review| REV[Reviewer]
+REV -->|Versioned Review and Link| BE
+PG -. Current holds / rights / revisions .-> BE
+OBJ -. Exact digest verification .-> BE

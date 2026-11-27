@@ -1,0 +1,9 @@
+﻿id,title,status,rejected_alternative,required_evidence,reopen_trigger
+S8-ADR-01,Fail-closed protected effects and scoped degradation,PROPOSED,Permit with stale cached auth,SP-06 authorization outage/hold race; no unrelated blanket outage,Real availability data demonstrating alternative safe authoritative policy replication
+S8-ADR-02,Intent-bound idempotency and durable job/outbox candidate,PROPOSED,Blind retries and synchronous heavy OCR,SP-04 commit/ACK crash; same-key different payload; provider unknown,Measured volume/backpressure shows need for broker-specific solution
+S8-ADR-03,"Private immutable source, staged upload and digest reconciliation",PROPOSED,Public object URLs or unscoped direct access,"SP-03 revoke download, malware fixture, DB/blob restore mismatch",Approved provider with better revocation model or data-right constraints
+S8-ADR-04,Redacted telemetry and mandatory audit separation,PROPOSED,Debug logs as transaction audit,"Leak scan, audit gap fault injection, correlate incidents",New retention/PII standards or provable logging privacy change
+S8-ADR-05,Multi-component backup and verified restore drills,PROPOSED,PostgreSQL dump alone,"SP-08 DB+blob+audit restore, hash and state assertions",Approved recovery targets or new managed storage recovery guarantees
+S8-ADR-06,Bounded retry and tenant-fair resource budgets,PROPOSED,Unlimited immediate retries,SP-07 overload fairness and SP-09 costs,Measured growth requires separate worker pools/queue
+S8-ADR-07,No emergency authorization bypass,PROPOSED,Incident root-role override,BG-05 named distinct operators; adversarial recovery tests,Approved independent recovery protocol after human oversight
+S8-ADR-08,Synthetic-first protected delivery gates,PROPOSED,Enable real file/provider by environment flag,BG-01 rights evidence and P0 security/restore tests,Approved explicit scope after founder/rights signoff

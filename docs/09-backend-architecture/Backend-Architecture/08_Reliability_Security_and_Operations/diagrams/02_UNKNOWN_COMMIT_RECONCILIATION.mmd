@@ -1,0 +1,12 @@
+flowchart TD
+A[Client Compare intent K] --> B{Authorization + current rights/holds qualified?}
+B -->|No| Z[DENY / HOLD; audit]
+B -->|Yes| C[Atomic DB: result + intent + audit]
+C --> D{Response arrives?}
+D -->|Yes| E[Return result C1]
+D -->|No / timeout| F[Client outcome UNKNOWN]
+F --> G[Retry exact K + exact payload]
+G --> H{Committed intent found?}
+H -->|Yes| E
+H -->|Not yet or DB unavailable| I[Reconcile/hold; no blind repeat]
+H -->|Same key new payload| Z2[KEY_REUSED reject]

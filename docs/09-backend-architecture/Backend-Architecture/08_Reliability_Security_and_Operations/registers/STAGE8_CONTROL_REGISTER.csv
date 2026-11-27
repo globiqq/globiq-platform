@@ -1,0 +1,17 @@
+﻿id,control,type,threat_id,owner,validation_gate,test_family,design_status,execution_status
+C01,Tenant + object authz,PREVENT,TH-01,Backend,SP-02/SP-06,STAGE8-TEST-SEC,PROPOSED,NOT_RUN
+C02,Viewer allowlist DTO,PREVENT,TH-02,Backend + FE,Stage6 schema/S8 negative tests,STAGE8-TEST-SEC,PROPOSED,NOT_RUN
+C03,Stable person Maker–Checker guard,PREVENT,TH-03,Backend,SP-06,STAGE8-TEST-REVIEW,PROPOSED,NOT_RUN
+C04,Authoritative hold effect-time guard,PREVENT,TH-04,Backend,SP-06,STAGE8-TEST-HOLD,PROPOSED,NOT_RUN
+C05,Private blob delivery + revocation,PREVENT,TH-05,Backend + DevOps,SP-03,STAGE8-TEST-STORAGE,PROPOSED,NOT_RUN
+C06,Untrusted PDF/AI isolation,PREVENT,TH-06,Ragab + Backend,SP-05,STAGE8-TEST-AI,PROPOSED,NOT_RUN
+C07,Rights & provider egress allowlist,PREVENT,TH-07,Backend + Rights Owner,BG-01,STAGE8-TEST-SEC,PROPOSED,NOT_RUN
+C08,Job attempt version/digest binding,PREVENT,TH-08,Backend + Ragab,SP-04,STAGE8-TEST-JOB,PROPOSED,NOT_RUN
+C09,Atomic required audit,PREVENT/DETECT,TH-09,Backend,SP-02/SP-06,STAGE8-TEST-DB,PROPOSED,NOT_RUN
+C10,Secret management + redaction,PREVENT/DETECT,TH-10,Samar,Stage9 P0,STAGE8-TEST-OBS,PROPOSED,NOT_RUN
+C11,Upload quarantine and parser limits,PREVENT,TH-11,Backend + Samar,SP-03,STAGE8-TEST-STORAGE,PROPOSED,NOT_RUN
+C12,Intent idempotency + CSRF/session,PREVENT,TH-12,Backend,SP-01/SP-04,STAGE8-TEST-DB,PROPOSED,NOT_RUN
+C13,Per tenant cost limits/fair scheduling,PREVENT,TH-13,Backend + Samar,SP-07/SP-09,STAGE8-TEST-LOAD,PROPOSED,NOT_RUN
+C14,Encrypted multi-part restore + digests,RECOVER,TH-14,Samar + QA,SP-08,STAGE8-TEST-RESTORE,PROPOSED,NOT_RUN
+C15,Versioned qualified synthetic catalog,PREVENT,TH-15,Ragab + Backend,SP-07,STAGE8-TEST-CAT,PROPOSED,NOT_RUN
+C16,Two actual independent recovery principals,PREVENT,TH-16,Founder + Org Authority,BG-05,STAGE8-TEST-REC,PROPOSED,NOT_RUN

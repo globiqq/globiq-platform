@@ -1,0 +1,17 @@
+﻿id,decision,status,basis,approval_or_validation_gate,owner
+S8-REC-01,Fail closed consequential operations when auth/rights/Holds/audit unknown,PROPOSED,"D1, Stage7-G1/G6",SP-06,Backend/Aya
+S8-REC-02,Idempotency key scoped to actor/org/operation/version/payload,PROPOSED,Stage6 O21/O23/O33,SP-04,Backend/Aya
+S8-REC-03,Current effect-time auth check across async boundaries,PROPOSED,"D1, SD07 queued revocation",SP-06,Backend/Aya
+S8-REC-04,Use durable intent/outbox and idempotent worker candidate,PROPOSED,Stage7 SP-04,SP-04,Backend/Ragab/Samar
+S8-REC-05,Protect original sources with private storage/checksum staging,PROPOSED,Stage7 SP-03,SP-03,Backend/Samar
+S8-REC-06,Preserve separate historical outcome/freshness/reliance states,PROPOSED,D1.21-30,SP-06,Backend/Aya
+S8-REC-07,Treat AI and uploaded files as untrusted/no business privilege,PROPOSED,SD07 TC-01/Stage6,SP-05,Ragab/Aya
+S8-REC-08,No real-doc provider egress without real rights,BLOCKED_EXTERNAL,D1/Stage7 BG-01,BG-01,Founder/rights owner
+S8-REC-09,Audit transaction coherently with protected mutation,PROPOSED,D1/Stage7 SP-02,SP-02,Backend/Aya
+S8-REC-10,No generic admin bypass in incidents/recovery,PROPOSED,D1.12-19,BG-05,Founder/org authority
+S8-REC-11,Redacted logs/metrics separate from decision audit,PROPOSED,Stage7/SD07,Stage9,Samar/Backend
+S8-REC-12,Multi-component restore of DB+object+audit+intents,PROPOSED,Stage7 AR-13,SP-08,Samar/Aya
+S8-REC-13,Bounded retry/jitter/concurrency/tenant fairness,PROPOSED,Backend Skill/Stage7,SP-07/SP-09,Backend/Samar
+S8-REC-14,Numeric SLO/RPO/RTO/retention/region not invented,OPEN,Stage2-3/SD07,Founder operational gate,Founder/Samar
+S8-REC-15,Blocked unapproved Rule/Finding closure mutations,BLOCKED_POLICY,Stage6 O30/Stage7 BG-03/04,BG-03/BG-04,Founder/domain owner
+S8-REC-16,Real customer reviewer access model pending customer decision,OPEN,D1.10/Stage7 BG-02,BG-02,Founder/customer

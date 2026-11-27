@@ -1,0 +1,14 @@
+flowchart TD
+E[New Maker Provenance Evidence] --> T[Independent triage / deterministic guard candidate]
+T --> H[Authoritative Hold on affected Review]
+H --> L[Dependent exact version Link reliance held]
+L --> C[Comparison current reliance held]
+C -. immutable outcome stays .-> O[Historic Comparison Outcome]
+H --> R[Independent Requalification]
+R --> N[Fresh review/link if conflict confirmed]
+N --> X[Explicit new comparison intent]
+DB[(DB backup)] --> V[Isolated restore + lineage validator]
+OBJ[(Object backup)] --> V
+V --> Q{All source digests + audit + holds valid?}
+Q -->|Yes| OP[Conditional authorized resume]
+Q -->|No| BH[Integrity Hold + incident]
