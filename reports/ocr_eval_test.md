@@ -19,24 +19,24 @@ Unit: one generated document per type × layout family × seed, damaged once per
 | rot90 | 36 | 38 | 38 | 1,880 | 0 | 1,748 |
 | rot180 | 36 | 38 | 38 | 1,880 | 0 | 1,748 |
 | noise_jpeg | 36 | 38 | 38 | 1,880 | 0 | 1,748 |
-| shadow_low_contrast | 36 | 38 | 38 | 1,880 | 0 | 1,752 |
-| stamp | 36 | 38 | 38 | 1,702 | 178 | 1,830 |
+| shadow_low_contrast | 36 | 38 | 38 | 1,880 | 0 | 1,750 |
+| stamp | 36 | 38 | 38 | 1,702 | 178 | 1,823 |
 | crop_edge | 36 | 38 | 38 | 1,686 | 194 | 1,637 |
-| photo | 36 | 38 | 38 | 1,880 | 0 | 1,701 |
+| photo | 36 | 38 | 38 | 1,880 | 0 | 1,700 |
 
 ## 2. Text recognition
 
 | Metric | Unit | Value (numerator / denominator) |
 |---|---|---|
-| Line CER, whitespace collapsed (**primary**) | characters | 0.9% (2,401 / 251,973) |
-| Line CER, whitespace removed | characters | 0.9% (2,003 / 228,568) |
-| Line CER, legacy definition (previous reports; inconsistent: the denominator leaves out the spaces between strings that the numerator can count) | characters | 1.0% (2,401 / 250,410) |
-| Reading-order CER (whole page) | characters | 2.1% (5,599 / 270,300) |
-| Reading-order WER, raw (backward compatible) | words | 5.4% (2,276 / 42,150) |
-| Reading-order WER, normalized | words | 5.2% (2,189 / 42,150) |
+| Line CER, whitespace collapsed (**primary**) | characters | 0.9% (2,398 / 251,973) |
+| Line CER, whitespace removed | characters | 0.9% (2,000 / 228,568) |
+| Line CER, legacy definition (previous reports; inconsistent: the denominator leaves out the spaces between strings that the numerator can count) | characters | 1.0% (2,398 / 250,410) |
+| Reading-order CER (whole page) | characters | 2.1% (5,555 / 270,300) |
+| Reading-order WER, raw (backward compatible) | words | 5.4% (2,264 / 42,150) |
+| Reading-order WER, normalized | words | 5.2% (2,178 / 42,150) |
 | Blocks read exactly right | blocks | 95.3% (17,659 / 18,534) |
 | Printed strings attributed to a returned line (center rule) | items | 99.0% (20,097 / 20,308) |
-| Lines with no printed text under them | blocks | 34 |
+| Lines with no printed text under them | blocks | 31 |
 
 Normalized WER applies exactly these operations to both texts, and nothing else:
 
@@ -56,10 +56,10 @@ Digits, decimal and thousands separators, currency codes and symbols, case and s
 | rot90 | 0.4% (92 / 23,344) | 3.0% (118 / 3,904) | 2.9% (115 / 3,904) | 96.9% (1,692 / 1,747) |
 | rot180 | 0.4% (92 / 23,344) | 3.0% (118 / 3,904) | 2.9% (115 / 3,904) | 96.9% (1,692 / 1,747) |
 | noise_jpeg | 0.4% (92 / 23,343) | 2.0% (78 / 3,904) | 1.9% (73 / 3,904) | 97.7% (1,706 / 1,747) |
-| shadow_low_contrast | 0.5% (107 / 23,343) | 3.0% (118 / 3,904) | 2.9% (114 / 3,904) | 97.1% (1,697 / 1,748) |
-| stamp | 0.7% (143 / 20,136) | 14.3% (485 / 3,385) | 14.1% (476 / 3,385) | 96.9% (1,531 / 1,580) |
+| shadow_low_contrast | 0.4% (105 / 23,343) | 3.0% (116 / 3,904) | 2.9% (112 / 3,904) | 97.1% (1,697 / 1,748) |
+| stamp | 0.7% (143 / 20,136) | 14.1% (476 / 3,385) | 13.8% (467 / 3,385) | 96.9% (1,531 / 1,580) |
 | crop_edge | 0.6% (133 / 21,551) | 6.5% (235 / 3,629) | 6.4% (232 / 3,629) | 96.7% (1,524 / 1,576) |
-| photo | 1.5% (350 / 23,353) | 5.3% (207 / 3,904) | 5.3% (206 / 3,904) | 93.6% (1,589 / 1,697) |
+| photo | 1.5% (349 / 23,353) | 5.3% (206 / 3,904) | 5.3% (206 / 3,904) | 93.6% (1,589 / 1,697) |
 
 ## 3. Bounding-box detection
 
@@ -67,15 +67,15 @@ Unit: boxes. Ground truth = printed strings (not occluded or cut); prediction = 
 
 | Metric | Value |
 |---|---|
-| Precision (matched blocks / blocks) | 95.0% (17,845 / 18,779) |
+| Precision (matched blocks / blocks) | 95.1% (17,845 / 18,770) |
 | Recall (matched strings / strings) | 87.9% (17,845 / 20,308) |
-| F1 | 0.9131 |
+| F1 | 0.9133 |
 | IoU of matched pairs: mean / median / p10 / min | 0.8149 / 0.7914 / 0.7062 / 0.5002 (n = 17,845) |
 | Strings covered ≥ 50% by some block | 98.9% (20,076 / 20,308) |
 | Unmatched strings: inside a merged block / partly overlapped / missed | 2,226 / 26 / 211 (total 2,463) |
-| Unmatched blocks: merged / duplicate / partial / spurious | 663 / 0 / 60 / 211 (total 934) |
+| Unmatched blocks: merged / duplicate / partial / spurious | 663 / 0 / 58 / 204 (total 925) |
 | Merged blocks · strings inside them | 1,083 · 2,648 |
-| Blocks ignored (over occluded / cut strings only) · blocks without a bbox | 95 · 0 |
+| Blocks ignored (over occluded / cut strings only) · blocks without a bbox | 94 · 0 |
 | Legacy 'IoU ≥ 0.5' figure (single-string blocks only — **not** detection accuracy) | 99.9% (17,425 / 17,448) |
 
 | Condition | Precision | Recall | F1 | Merged blocks |
@@ -87,10 +87,10 @@ Unit: boxes. Ground truth = printed strings (not occluded or cut); prediction = 
 | rot90 | 97.0% (1,695 / 1,748) | 90.2% (1,695 / 1,880) | 0.9344 | 85 |
 | rot180 | 97.0% (1,695 / 1,748) | 90.2% (1,695 / 1,880) | 0.9344 | 85 |
 | noise_jpeg | 97.0% (1,696 / 1,748) | 90.2% (1,696 / 1,880) | 0.935 | 84 |
-| shadow_low_contrast | 96.9% (1,697 / 1,752) | 90.3% (1,697 / 1,880) | 0.9345 | 84 |
-| stamp | 86.2% (1,529 / 1,773) | 89.8% (1,529 / 1,702) | 0.88 | 78 |
+| shadow_low_contrast | 97.0% (1,697 / 1,750) | 90.3% (1,697 / 1,880) | 0.935 | 84 |
+| stamp | 86.5% (1,529 / 1,767) | 89.8% (1,529 / 1,702) | 0.8815 | 78 |
 | crop_edge | 95.7% (1,530 / 1,599) | 90.8% (1,530 / 1,686) | 0.9315 | 76 |
-| photo | 95.9% (1,632 / 1,701) | 86.8% (1,632 / 1,880) | 0.9115 | 103 |
+| photo | 96.0% (1,632 / 1,700) | 86.8% (1,632 / 1,880) | 0.9117 | 103 |
 
 ## 4. Warning (`low_confidence`) detection
 
@@ -99,7 +99,7 @@ Positive class = the output is wrong. TP = wrong and flagged, FP = right and fla
 | Unit | TP | FP | FN | TN | Precision | Recall | F1 | False-negative rate |
 |---|---|---|---|---|---|---|---|---|
 | Blocks over printed text | 466 | 457 | 409 | 17,202 | 50.5% (466 / 923) | 53.3% (466 / 875) | 0.5184 | 46.7% (409 / 875) |
-| … plus blocks with no printed text under them (counted as wrong) | 482 | 457 | 427 | 17,202 | 51.3% (482 / 939) | 53.0% (482 / 909) | 0.5217 | 47.0% (427 / 909) |
+| … plus blocks with no printed text under them (counted as wrong) | 482 | 457 | 424 | 17,202 | 51.3% (482 / 939) | 53.2% (482 / 906) | 0.5225 | 46.8% (424 / 906) |
 | Critical field values (see section 5) | 329 | 360 | 332 | 8,064 | 47.8% (329 / 689) | 49.8% (329 / 661) | 0.4874 | 50.2% (332 / 661) |
 
 Per condition. Two different units, kept apart: the **page flag** is the page-level flag the damage should raise (unit: pages); the **block warning recall** is the share of wrong blocks that carry `low_confidence` (unit: wrong blocks).
@@ -224,10 +224,10 @@ Page flags (unit: pages of each condition; count / pages):
 
 - Unit: document: mean seconds per page of one document (its process_request time / its page count). **Per-page latency was not measured**; a slow page inside a multi-page document is averaged with its other pages.
 - Timed section: process_request: request validation, PNG decoding, preprocessing, OCR, quality checks, response validation. Not timed: PDF rendering and damage (build step), writing JSON.
-- Documents: 396 (418 pages). Median 2.563 s · p95 (nearest rank) 4.887 s · max 5.965 s · page-weighted mean 2.849 s.
+- Documents: 396 (418 pages). Median 2.811 s · p95 (nearest rank) 5.307 s · max 6.67 s · page-weighted mean 3.138 s.
 - Parallelism: 2 worker processes, OMP_THREAD_LIMIT=1. Render resolution 150 DPI (low_res pages: 100 DPI).
-- Source of the timings: saved run (rescore: timings copied from the run that produced the responses). Hardware: not recorded for the run that produced these responses (sandbox: 2-core Intel Xeon 2.1 GHz).
-- Peak memory per worker: 262.1 MB.
+- Source of the timings: this run. Hardware: Linux-6.18.44-fc-v880-x86_64-with-glibc2.39, 2 logical CPUs, processor 'x86_64', Python 3.13.18.
+- Peak memory per worker: 257.9 MB.
 
 ## 8. Dataset limitations and dev/test independence
 

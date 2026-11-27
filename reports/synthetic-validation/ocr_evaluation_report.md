@@ -21,15 +21,15 @@ Unit and denominator are shown for every rate. Definitions: docs/EVALUATION_METR
 
 | metric | value | numerator / denominator | unit |
 |---|---:|---:|---|
-| CER (line, whitespace collapsed) | 1.21% | 3,130 / 258,588 | characters |
-| Character accuracy | 99.11% | 256,287 / 258,588 | characters |
-| WER (raw) | 2.80% | 1,185 / 42,333 | words |
-| WER (normalized) | 2.75% | 1,163 / 42,333 | words |
-| Exact line accuracy | 98.14% | 18,954 / 19,313 | lines |
-| Exact page accuracy | 47.90% | 205 / 428 | pages |
-| Detection precision | 97.81% | 19,202 / 19,632 | boxes |
-| Detection recall | 98.17% | 19,202 / 19,560 | boxes |
-| Detection F1 | 97.99% |  | boxes |
+| CER (line, whitespace collapsed) | 1.21% | 3,120 / 258,588 | characters |
+| Character accuracy | 99.11% | 256,285 / 258,588 | characters |
+| WER (raw) | 2.74% | 1,162 / 42,333 | words |
+| WER (normalized) | 2.70% | 1,145 / 42,333 | words |
+| Exact line accuracy | 98.14% | 18,953 / 19,312 | lines |
+| Exact page accuracy | 48.36% | 207 / 428 | pages |
+| Detection precision | 97.89% | 19,201 / 19,614 | boxes |
+| Detection recall | 98.16% | 19,201 / 19,560 | boxes |
+| Detection F1 | 98.02% |  | boxes |
 | Critical field accuracy | 96.11% | 8,910 / 9,271 | field values |
 | Critical CER | 0.47% | 304 / 64,475 | characters |
 | Critical accuracy after field validation | 96.54% | 8,950 / 9,271 | field values |
@@ -41,15 +41,15 @@ One-to-one matching of OCR line boxes to printed strings at IoU >= 0.5.
 | | Value | Detail |
 |---|---:|---|
 | Printed strings (ground truth) | 19,560 |  |
-| OCR line boxes | 19,632 | 141 more ignored (over stamped/cut text only) |
-| Matched | 19,202 |  |
-| Missing text (not detected at all) | 132 |  |
+| OCR line boxes | 19,614 | 137 more ignored (over stamped/cut text only) |
+| Matched | 19,201 |  |
+| Missing text (not detected at all) | 133 |  |
 | Strings inside a merged line box | 178 | in 92 merged boxes |
 | Strings only partly boxed | 48 |  |
 | Fragmented strings (split over 2+ boxes) | 71 | 178 boxes |
-| Extra boxes over no printed text | 210 |  |
+| Extra boxes over no printed text | 193 |  |
 | Duplicate / partial boxes | 0 / 157 |  |
-| Mean IoU of matched boxes | 0.804 | n = 19,202 |
+| Mean IoU of matched boxes | 0.804 | n = 19,201 |
 
 ## Critical field analysis
 
@@ -133,24 +133,24 @@ Same value, other format: the transcription differs from the print but the extra
 
 |  | convention known | no hints |
 |---|---:|---:|
-| Accepted, correct | 7,283 | 6,704 |
+| Accepted, correct | 7,274 | 6,697 |
 | Accepted, same value, other format | 0 | 0 |
 | Accepted, WRONG VALUE (silent error) | 1 | 1 |
 | Needs review, wrong (caught) | 59 | 77 |
-| Needs review, correct (review burden) | 1,627 | 2,206 |
+| Needs review, correct (review burden) | 1,636 | 2,213 |
 | Needs review, same value, other format | 15 | 9 |
 | Rejected, wrong (caught) | 29 | 17 |
 | Rejected, correct (false rejection) | 0 | 0 |
 | Missing (no OCR line over the value) | 52 | 52 |
 | Critical warning recall (wrong values) | 98.88% (88 / 89) [93.91%, 99.80%] | 98.95% (94 / 95) [94.28%, 99.81%] |
 |   same, counting format differences as wrong | 99.04% (103 / 104) [94.75%, 99.83%] | 99.04% (103 / 104) [94.75%, 99.83%] |
-| Critical warning precision | 5.09% (88 / 1,730) [4.15%, 6.23%] | 4.07% (94 / 2,309) [3.34%, 4.96%] |
-| Accuracy of accepted values | 99.99% (7,283 / 7,284) [99.92%, 100.00%] | 99.99% (6,704 / 6,705) [99.92%, 100.00%] |
-| Auto-accept rate | 80.34% (7,284 / 9,066) [79.51%, 81.15%] | 73.96% (6,705 / 9,066) [73.04%, 74.85%] |
+| Critical warning precision | 5.06% (88 / 1,739) [4.13%, 6.19%] | 4.06% (94 / 2,316) [3.33%, 4.94%] |
+| Accuracy of accepted values | 99.99% (7,274 / 7,275) [99.92%, 100.00%] | 99.99% (6,697 / 6,698) [99.92%, 100.00%] |
+| Auto-accept rate | 80.24% (7,275 / 9,066) [79.41%, 81.05%] | 73.88% (6,698 / 9,066) [72.97%, 74.77%] |
 
 | field | category | visible | accepted ok | accepted WRONG | caught | review burden | missing | warn recall | accepted acc. |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| amount | amount | 906 | 729 | 0 | 1 | 176 | 0 | 100.00% | 100.00% |
+| amount | amount | 906 | 725 | 0 | 1 | 180 | 0 | 100.00% | 100.00% |
 | bl_number | identifier | 99 | 81 | 0 | 1 | 17 | 0 | 100.00% | 100.00% |
 | cbm | quantity | 931 | 735 | 0 | 14 | 182 | 0 | 100.00% | 100.00% |
 | container_number | identifier | 99 | 81 | 0 | 3 | 15 | 0 | 100.00% | 100.00% |
@@ -163,13 +163,35 @@ Same value, other format: the transcription differs from the print but the extra
 | net_weight | quantity | 522 | 424 | 0 | 1 | 96 | 1 | 100.00% | 100.00% |
 | package_count | quantity | 1,016 | 805 | 1 | 5 | 178 | 26 | 83.33% | 99.88% |
 | po_number | identifier | 286 | 232 | 0 | 0 | 54 | 0 | N/A | 100.00% |
-| quantity | quantity | 1,368 | 1,097 | 0 | 7 | 236 | 20 | 100.00% | 100.00% |
+| quantity | quantity | 1,368 | 1,093 | 0 | 7 | 240 | 20 | 100.00% | 100.00% |
 | seal_number | identifier | 99 | 79 | 0 | 4 | 16 | 0 | 100.00% | 100.00% |
 | shipped_on_board_date | date | 93 | 75 | 0 | 0 | 18 | 0 | N/A | 100.00% |
 | supplier_tax_id | identifier | 55 | 45 | 0 | 0 | 10 | 0 | N/A | 100.00% |
 | swift | identifier | 55 | 45 | 0 | 0 | 10 | 0 | N/A | 100.00% |
 | total_value | amount | 196 | 160 | 0 | 1 | 35 | 0 | 100.00% | 100.00% |
-| unit_price | amount | 947 | 765 | 0 | 17 | 162 | 3 | 100.00% | 100.00% |
+| unit_price | amount | 947 | 764 | 0 | 17 | 163 | 3 | 100.00% | 100.00% |
+
+## Why critical values went to review (convention known)
+
+Per reason: wrong and correct values it sent to review or rejected; 'only' = values it alone sent. A rule whose 'only correct' count is large and 'only wrong' small is where the review burden comes from; removing it would let its 'only wrong' values through unreviewed.
+
+| reason | wrong values | correct values | only reason: wrong | only reason: correct |
+|---|---:|---:|---:|---:|
+| page_blurry | 44 | 1,598 | 2 | 1,471 |
+| line_low_confidence | 67 | 153 | 5 | 36 |
+| confidence_below_threshold | 50 | 70 | 0 | 0 |
+| line_arithmetic_mismatch | 16 | 29 | 0 | 9 |
+| lookalike_checksum_confirmed | 24 | 0 | 10 | 0 |
+| decimals_differ_from_column | 12 | 0 | 0 | 0 |
+| wrong_decimals | 10 | 0 | 0 | 0 |
+| bad_characters | 9 | 0 | 0 | 0 |
+| bad_format | 5 | 0 | 0 | 0 |
+| repair_needs_review | 3 | 0 | 0 | 0 |
+| line_occluded | 0 | 2 | 0 | 1 |
+| whitespace_around_separator | 1 | 0 | 0 | 0 |
+| unexpected_whitespace | 1 | 0 | 0 | 0 |
+| total_mismatch | 0 | 1 | 0 | 0 |
+| checksum_failed | 1 | 0 | 0 | 0 |
 
 ## 95% intervals (document-level bootstrap)
 
@@ -177,13 +199,13 @@ Whole documents resampled with replacement, 1,000 times, fixed seed. Sampling va
 
 | metric | estimate | 95% interval | documents |
 |---|---:|---:|---:|
-| CER (line) | 1.21% | 0.91% – 1.50% | 396 |
-| WER (normalized) | 2.75% | 2.29% – 3.21% | 396 |
+| CER (line) | 1.21% | 0.91% – 1.49% | 396 |
+| WER (normalized) | 2.70% | 2.24% – 3.16% | 396 |
 | Exact line accuracy | 98.14% | 97.83% – 98.45% | 396 |
-| Detection F1 | 97.99% | 97.60% – 98.37% | 396 |
+| Detection F1 | 98.03% | 97.63% – 98.42% | 396 |
 | Critical exact transcription | 98.28% | 97.84% – 98.69% | 396 |
 | Critical warning recall (review decisions) | 98.88% | 96.00% – 100.00% | 396 |
-| Critical warning precision (review decisions) | 5.09% | 3.66% – 6.70% | 396 |
+| Critical warning precision (review decisions) | 5.06% | 3.63% – 6.66% | 396 |
 | Accuracy of accepted critical values | 99.99% | 99.96% – 100.00% | 396 |
 
 ## Layout quality
@@ -192,8 +214,8 @@ Reading order: pairs of consecutive printed strings (visual row order) held by d
 
 | | Value | Detail |
 |---|---:|---|
-| Reading order (consecutive strings in order) | 99.99% | 18,884 / 18,886 |
-| Table cells read as their own exact block | 96.49% | 9,683 / 10,035 |
+| Reading order (consecutive strings in order) | 99.99% | 18,883 / 18,885 |
+| Table cells read as their own exact block | 96.48% | 9,682 / 10,035 |
 
 ## Confidence warning effectiveness (low_confidence)
 
@@ -201,7 +223,7 @@ Positive = the output is wrong. TP wrong+flagged, FP right+flagged, FN wrong+unf
 
 | unit | TP | FP | FN | TN | precision | recall | F1 | miss rate |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| lines | 170 | 390 | 189 | 18,564 | 30.36% | 47.35% | 37.00% | 52.65% |
+| lines | 170 | 390 | 189 | 18,563 | 30.36% | 47.35% | 37.00% | 52.65% |
 | critical values | 70 | 150 | 34 | 8,760 | 31.82% | 67.31% | 43.21% | 32.69% |
 
 ## Performance by document type
@@ -212,10 +234,10 @@ Best: purchase_order; worst: bill_of_lading (ranked by line CER, whitespace coll
 
 | type | docs | pages | CER | WER | exact lines | det P / R / F1 | critical | s/page | failed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| bill_of_lading | 99 | 132 | 2.58% | 2.86% | 97.15% | 95.6 / 97.8 / 96.7 | 96.43% | 2.67 | 0 |
-| commercial_invoice | 99 | 99 | 0.90% | 2.93% | 98.00% | 98.7 / 98.4 / 98.6 | 97.02% | 2.76 | 0 |
-| packing_list | 99 | 99 | 0.66% | 2.25% | 98.57% | 98.7 / 98.5 / 98.6 | 95.34% | 2.75 | 0 |
-| purchase_order | 99 | 99 | 0.42% | 3.10% | 98.76% | 98.2 / 98.0 / 98.1 | 95.84% | 2.86 | 0 |
+| bill_of_lading | 99 | 132 | 2.58% | 2.82% | 97.15% | 95.7 / 97.8 / 96.7 | 96.43% | 3.46 | 0 |
+| commercial_invoice | 99 | 99 | 0.90% | 2.86% | 98.00% | 98.8 / 98.4 / 98.6 | 97.02% | 3.40 | 0 |
+| packing_list | 99 | 99 | 0.65% | 2.17% | 98.57% | 98.8 / 98.5 / 98.6 | 95.34% | 4.02 | 0 |
+| purchase_order | 99 | 99 | 0.41% | 3.08% | 98.76% | 98.3 / 98.0 / 98.1 | 95.84% | 3.62 | 0 |
 
 ## Image quality: damage applied by the generator
 
@@ -223,17 +245,17 @@ Each document is damaged once per condition, so every row covers the same docume
 
 | condition | docs | pages | CER | WER | exact lines | det P / R / F1 | critical | s/page | failed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| clean | 36 | 39 | 0.86% | 0.25% | 99.17% | 99.0 / 99.5 / 99.2 | 99.41% | 2.32 | 0 |
-| blur | 36 | 39 | 4.88% | 8.66% | 91.93% | 96.9 / 86.8 / 91.5 | 90.75% | 4.39 | 0 |
-| low_res | 36 | 39 | 0.36% | 0.74% | 98.67% | 99.8 / 99.6 / 99.7 | 99.41% | 1.75 | 0 |
-| skew | 36 | 39 | 0.43% | 0.38% | 99.12% | 99.5 / 99.6 / 99.6 | 99.29% | 2.52 | 0 |
-| rot90 | 36 | 39 | 0.74% | 0.25% | 99.17% | 99.0 / 99.5 / 99.2 | 99.41% | 2.83 | 0 |
-| rot180 | 36 | 39 | 0.86% | 0.25% | 99.17% | 99.0 / 99.5 / 99.2 | 99.41% | 3.03 | 0 |
-| noise_jpeg | 36 | 39 | 0.78% | 0.56% | 98.56% | 99.0 / 99.5 / 99.2 | 98.93% | 2.62 | 0 |
-| shadow_low_contrast | 36 | 39 | 1.02% | 0.79% | 98.29% | 98.7 / 99.5 / 99.1 | 97.63% | 2.16 | 0 |
-| stamp | 36 | 39 | 1.39% | 9.09% | 98.74% | 90.1 / 99.5 / 94.5 | 93.34% | 2.28 | 0 |
-| crop_edge | 36 | 39 | 0.97% | 8.55% | 99.05% | 96.8 / 99.4 / 98.1 | 81.38% | 2.02 | 0 |
-| photo | 36 | 39 | 1.00% | 2.52% | 97.20% | 98.1 / 97.7 / 97.9 | 98.22% | 4.36 | 0 |
+| clean | 36 | 39 | 0.86% | 0.25% | 99.17% | 99.0 / 99.5 / 99.2 | 99.41% | 3.04 | 0 |
+| blur | 36 | 39 | 4.89% | 8.69% | 91.92% | 96.9 / 86.7 / 91.5 | 90.75% | 5.90 | 0 |
+| low_res | 36 | 39 | 0.36% | 0.74% | 98.67% | 99.8 / 99.6 / 99.7 | 99.41% | 2.37 | 0 |
+| skew | 36 | 39 | 0.43% | 0.38% | 99.12% | 99.5 / 99.6 / 99.6 | 99.29% | 3.25 | 0 |
+| rot90 | 36 | 39 | 0.74% | 0.25% | 99.17% | 99.0 / 99.5 / 99.2 | 99.41% | 3.62 | 0 |
+| rot180 | 36 | 39 | 0.86% | 0.25% | 99.17% | 99.0 / 99.5 / 99.2 | 99.41% | 3.83 | 0 |
+| noise_jpeg | 36 | 39 | 0.78% | 0.56% | 98.56% | 99.0 / 99.5 / 99.2 | 98.93% | 3.33 | 0 |
+| shadow_low_contrast | 36 | 39 | 1.01% | 0.76% | 98.29% | 98.8 / 99.5 / 99.1 | 97.63% | 2.87 | 0 |
+| stamp | 36 | 39 | 1.35% | 8.52% | 98.74% | 90.7 / 99.5 / 94.9 | 93.34% | 3.09 | 0 |
+| crop_edge | 36 | 39 | 0.97% | 8.53% | 99.05% | 96.9 / 99.4 / 98.1 | 81.38% | 2.63 | 0 |
+| photo | 36 | 39 | 0.99% | 2.47% | 97.20% | 98.2 / 97.7 / 98.0 | 98.22% | 5.83 | 0 |
 
 ## Image quality: flags raised by the OCR pipeline
 
@@ -242,20 +264,20 @@ Pages grouped by the quality flags the pipeline itself set (a page can carry sev
 | page flag | docs | pages | CER | WER | exact lines | det P / R / F1 | critical | s/page | failed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | rotated | 72 | 78 | 0.80% | 0.25% | 99.17% | 99.0 / 99.5 / 99.2 | 99.41% | N/A | 0 |
-| skewed | 75 | 81 | 0.70% | 1.43% | 98.19% | 98.8 / 98.7 / 98.8 | 98.78% | N/A | 0 |
-| blurry | 72 | 75 | 2.95% | 5.59% | 94.75% | 97.6 / 92.3 / 94.9 | 94.51% | N/A | 0 |
-| low_contrast | 60 | 63 | 1.68% | 2.39% | 97.13% | 98.4 / 98.6 / 98.5 | 97.72% | N/A | 0 |
-| cropped_edge | 28 | 28 | 1.27% | 11.18% | 98.98% | 95.8 / 99.3 / 97.5 | 77.58% | N/A | 0 |
-| occluded | 36 | 39 | 1.39% | 9.09% | 98.74% | 90.1 / 99.5 / 94.5 | 93.34% | N/A | 0 |
+| skewed | 75 | 81 | 0.70% | 1.40% | 98.19% | 98.9 / 98.7 / 98.8 | 98.78% | N/A | 0 |
+| blurry | 72 | 75 | 2.95% | 5.58% | 94.75% | 97.6 / 92.3 / 94.9 | 94.51% | N/A | 0 |
+| low_contrast | 60 | 63 | 1.67% | 2.34% | 97.13% | 98.5 / 98.6 / 98.6 | 97.72% | N/A | 0 |
+| cropped_edge | 28 | 28 | 1.27% | 11.15% | 98.98% | 95.9 / 99.3 / 97.6 | 77.58% | N/A | 0 |
+| occluded | 36 | 39 | 1.35% | 8.52% | 98.74% | 90.7 / 99.5 / 94.9 | 93.34% | N/A | 0 |
 | none | 117 | 129 | 0.63% | 0.57% | 98.80% | 99.3 / 99.6 / 99.4 | 98.97% | N/A | 0 |
 
 ## Character confusion analysis
 
-Character alignment of every line: 256,287 correct, 270 substitutions, 2,031 deletions, 829 insertions. ∅ = no character (deletion or insertion), ␠ = space.
+Character alignment of every line: 256,285 correct, 270 substitutions, 2,033 deletions, 817 insertions. ∅ = no character (deletion or insertion), ␠ = space.
 
 | actual -> predicted | count | % of errors | % of substitutions |
 |---|---:|---:|---:|
-| ␠ -> ∅ | 264 | 8.4% | - |
+| ␠ -> ∅ | 264 | 8.5% | - |
 | a -> ∅ | 122 | 3.9% | - |
 | I -> 1 | 80 | 2.6% | 29.6% |
 | t -> ∅ | 76 | 2.4% | - |
@@ -264,7 +286,7 @@ Character alignment of every line: 256,287 correct, 270 substitutions, 2,031 del
 | T -> ∅ | 67 | 2.1% | - |
 | P -> ∅ | 65 | 2.1% | - |
 | e -> ∅ | 65 | 2.1% | - |
-| : -> ∅ | 64 | 2.0% | - |
+| : -> ∅ | 64 | 2.1% | - |
 | C -> ∅ | 56 | 1.8% | - |
 | l -> ∅ | 56 | 1.8% | - |
 | , -> ∅ | 52 | 1.7% | - |
@@ -294,14 +316,14 @@ Timed: request validation, PNG decoding, preprocessing, OCR, quality checks, res
 
 | | Value | Detail |
 |---|---:|---|
-| Average time per page | 2.75 s | page-weighted mean |
-| Median time per page | 2.51 s | median of per-document means |
-| Maximum time per page | 5.50 s | largest per-document mean |
+| Average time per page | 3.61 s | page-weighted mean |
+| Median time per page | 3.02 s | median of per-document means |
+| Maximum time per page | 12.10 s | largest per-document mean |
 | Successful page rate | 99.33% | 447 / 450 |
 | Failed page rate | 0.67% | 3 / 450 |
 | Skipped documents | 0 |  |
-| Timing source |  | saved run (rescore: timings copied from the run that produced the responses) |
-| Hardware |  | not recorded for the run that produced these timings |
+| Timing source |  | this run |
+| Hardware |  | Linux-6.18.44-fc-v880-x86_64-with-glibc2.39, 2 logical CPUs, Python 3.13.18 |
 
 ## Not available
 

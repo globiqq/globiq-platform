@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>OCR evaluation report: synthetic-holdout</title><style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1150px;margin:2rem auto;padding:0 1rem;
+color:#1f2328;line-height:1.45}h1{font-size:1.6rem;border-bottom:2px solid #d0d7de;padding-bottom:.4rem}
+h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #d0d7de;padding-bottom:.25rem}
+table{border-collapse:collapse;margin:.6rem 0 1rem;font-size:.86rem}th,td{border:1px solid #d0d7de;padding:.25rem .55rem}
+th{background:#f6f8fa;text-align:left}td.r{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:#57606a;font-size:.9rem;margin:.3rem 0}.banner{background:#fff8c5;border:1px solid #d4a72c;padding:.6rem .8rem;
+border-radius:6px}img{max-width:100%;border:1px solid #d0d7de;border-radius:6px;margin:.5rem 0}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:1rem}code{background:#f6f8fa;padding:0 .2rem}</style></head><body><h1>OCR evaluation report: synthetic-holdout</h1>
+<h2>Dataset</h2>
+<p class='banner'>SYNTHETIC documents generated for this evaluation. Ground truth is exact by construction. These are not real-world accuracy figures.</p>
+<p class='note'>holdout = held-out split (layout families 4-6, seeds 11-13); built for v0.8, scored once with the frozen configuration, never used to choose anything</p>
+<table><tr><th></th><th>Value</th><th>Detail</th></tr>
+<tr><td>Dataset</td><td class='r'>synthetic-holdout</td><td></td></tr>
+<tr><td>Documents scored</td><td class='r'>396</td><td>396 regular, 0 seeded test cases; 396 selected</td></tr>
+<tr><td>Skipped documents</td><td class='r'>0</td><td></td></tr>
+<tr><td>Pages processed</td><td class='r'>429</td><td>428 scored for accuracy (regular documents); 0 without ground truth</td></tr>
+<tr><td>Failed pages</td><td class='r'>0</td><td>0 expected (seeded corrupt files), 0 unexpected</td></tr>
+<tr><td>Document types</td><td class='r'>4</td><td>bill_of_lading, commercial_invoice, packing_list, purchase_order</td></tr>
+</table>
+<h2>Overall OCR metrics</h2>
+<p class='note'>Unit and denominator are shown for every rate. Definitions: docs/EVALUATION_METRICS.md, section 9.</p>
+<table><tr><th>metric</th><th>value</th><th>numerator / denominator</th><th>unit</th></tr>
+<tr><td class=''>CER (line, whitespace collapsed)</td><td class='r'>1.13%</td><td class='r'>2,886 / 255,134</td><td class=''>characters</td></tr>
+<tr><td class=''>Character accuracy</td><td class='r'>99.16%</td><td class='r'>252,992 / 255,134</td><td class=''>characters</td></tr>
+<tr><td class=''>WER (raw)</td><td class='r'>4.90%</td><td class='r'>2,075 / 42,354</td><td class=''>words</td></tr>
+<tr><td class=''>WER (normalized)</td><td class='r'>4.68%</td><td class='r'>1,983 / 42,354</td><td class=''>words</td></tr>
+<tr><td class=''>Exact line accuracy</td><td class='r'>94.89%</td><td class='r'>17,847 / 18,808</td><td class=''>lines</td></tr>
+<tr><td class=''>Exact page accuracy</td><td class='r'>29.67%</td><td class='r'>127 / 428</td><td class=''>pages</td></tr>
+<tr><td class=''>Detection precision</td><td class='r'>95.81%</td><td class='r'>18,126 / 18,918</td><td class=''>boxes</td></tr>
+<tr><td class=''>Detection recall</td><td class='r'>88.39%</td><td class='r'>18,126 / 20,508</td><td class=''>boxes</td></tr>
+<tr><td class=''>Detection F1</td><td class='r'>91.95%</td><td class='r'></td><td class=''>boxes</td></tr>
+<tr><td class=''>Critical field accuracy</td><td class='r'>88.85%</td><td class='r'>8,559 / 9,633</td><td class=''>field values</td></tr>
+<tr><td class=''>Critical CER</td><td class='r'>2.19%</td><td class='r'>1,450 / 66,293</td><td class=''>characters</td></tr>
+<tr><td class=''>Critical accuracy after field validation</td><td class='r'>92.39%</td><td class='r'>8,900 / 9,633</td><td class=''>field values</td></tr>
+</table>
+<h2>Text detection</h2>
+<p class='note'>One-to-one matching of OCR line boxes to printed strings at IoU &gt;= 0.5.</p>
+<table><tr><th></th><th>Value</th><th>Detail</th></tr>
+<tr><td>Printed strings (ground truth)</td><td class='r'>20,508</td><td></td></tr>
+<tr><td>OCR line boxes</td><td class='r'>18,918</td><td>171 more ignored (over stamped/cut text only)</td></tr>
+<tr><td>Matched</td><td class='r'>18,126</td><td></td></tr>
+<tr><td>Missing text (not detected at all)</td><td class='r'>240</td><td></td></tr>
+<tr><td>Strings inside a merged line box</td><td class='r'>2,121</td><td>in 995 merged boxes</td></tr>
+<tr><td>Strings only partly boxed</td><td class='r'>21</td><td></td></tr>
+<tr><td>Fragmented strings (split over 2+ boxes)</td><td class='r'>36</td><td>76 boxes</td></tr>
+<tr><td>Extra boxes over no printed text</td><td class='r'>68</td><td></td></tr>
+<tr><td>Duplicate / partial boxes</td><td class='r'>0 / 62</td><td></td></tr>
+<tr><td>Mean IoU of matched boxes</td><td class='r'>0.816</td><td>n = 18,126</td></tr>
+</table>
+<h2>Critical field analysis</h2>
+<p class='note'>Critical values: identifiers (invoice, PO, B/L, container, seal, IBAN, SWIFT, tax ID, HS code, item code), amounts, quantities, dates, currency. Correct = copied exactly; a high confidence never makes a value correct.</p>
+<p class='note'>Under handoff 0.1 the OCR returns lines, not fields: this measures transcription of printed values, not field extraction.</p>
+<table><tr><th></th><th>Value</th><th>Detail</th></tr>
+<tr><td>Critical fields tested</td><td class='r'>9,633</td><td></td></tr>
+<tr><td>Exact matches</td><td class='r'>8,559</td><td>88.85%</td></tr>
+<tr><td>Incorrect values</td><td class='r'>636</td><td>234 differ only by spaces</td></tr>
+<tr><td>Missing (no OCR line over the value)</td><td class='r'>121</td><td></td></tr>
+<tr><td>Not visible (stamped or cut)</td><td class='r'>317</td><td></td></tr>
+<tr><td>Incorrect values flagged low_confidence</td><td class='r'>321</td><td>50.47%</td></tr>
+<tr><td>Incorrect values NOT flagged</td><td class='r'>315</td><td>193 differ by more than spaces</td></tr>
+</table>
+<table><tr><th>category</th><th>n</th><th>correct</th><th>wrong</th><th>missing</th><th>hidden</th><th>exact</th><th>CER</th><th>flagged</th><th>unflagged</th></tr>
+<tr><td class=''>amount</td><td class='r'>2,002</td><td class='r'>1,638</td><td class='r'>228</td><td class='r'>10</td><td class='r'>126</td><td class='r'>81.82%</td><td class='r'>2.51%</td><td class='r'>91</td><td class='r'>137</td></tr>
+<tr><td class=''>currency</td><td class='r'>198</td><td class='r'>191</td><td class='r'>2</td><td class='r'>5</td><td class='r'>0</td><td class='r'>96.46%</td><td class='r'>3.54%</td><td class='r'>0</td><td class='r'>2</td></tr>
+<tr><td class=''>date</td><td class='r'>99</td><td class='r'>98</td><td class='r'>1</td><td class='r'>0</td><td class='r'>0</td><td class='r'>98.99%</td><td class='r'>0.10%</td><td class='r'>1</td><td class='r'>0</td></tr>
+<tr><td class=''>identifier</td><td class='r'>1,947</td><td class='r'>1,745</td><td class='r'>176</td><td class='r'>8</td><td class='r'>18</td><td class='r'>89.63%</td><td class='r'>1.76%</td><td class='r'>101</td><td class='r'>75</td></tr>
+<tr><td class=''>quantity</td><td class='r'>5,387</td><td class='r'>4,887</td><td class='r'>229</td><td class='r'>98</td><td class='r'>173</td><td class='r'>90.72%</td><td class='r'>2.38%</td><td class='r'>128</td><td class='r'>101</td></tr>
+</table>
+<table><tr><th>field</th><th>category</th><th>n</th><th>exact</th><th>wrong</th><th>unflagged</th></tr>
+<tr><td class=''>bl_number</td><td class=''>identifier</td><td class='r'>99</td><td class='r'>92.93%</td><td class='r'>6</td><td class='r'>1</td></tr>
+<tr><td class=''>container_number</td><td class=''>identifier</td><td class='r'>99</td><td class='r'>83.84%</td><td class='r'>14</td><td class='r'>5</td></tr>
+<tr><td class=''>currency</td><td class=''>currency</td><td class='r'>198</td><td class='r'>96.46%</td><td class='r'>2</td><td class='r'>2</td></tr>
+<tr><td class=''>hs_code</td><td class=''>identifier</td><td class='r'>429</td><td class='r'>83.22%</td><td class='r'>64</td><td class='r'>42</td></tr>
+<tr><td class=''>iban</td><td class=''>identifier</td><td class='r'>66</td><td class='r'>80.30%</td><td class='r'>13</td><td class='r'>3</td></tr>
+<tr><td class=''>invoice_number</td><td class=''>identifier</td><td class='r'>231</td><td class='r'>93.07%</td><td class='r'>15</td><td class='r'>2</td></tr>
+<tr><td class=''>po_number</td><td class=''>identifier</td><td class='r'>352</td><td class='r'>96.88%</td><td class='r'>10</td><td class='r'>0</td></tr>
+<tr><td class=''>shipped_on_board_date</td><td class=''>date</td><td class='r'>99</td><td class='r'>98.99%</td><td class='r'>1</td><td class='r'>0</td></tr>
+<tr><td class=''>total_value</td><td class=''>amount</td><td class='r'>198</td><td class='r'>86.87%</td><td class='r'>26</td><td class='r'>9</td></tr>
+</table>
+<table><tr><th>condition</th><th>field</th><th>printed</th><th>OCR</th></tr>
+<tr><td class=''>clean</td><td class=''>gross_weight#2</td><td class=''>1,727.11</td><td class=''>1727.11</td></tr>
+<tr><td class=''>blur</td><td class=''>amount#0</td><td class=''>1,462.50</td><td class=''>146250</td></tr>
+<tr><td class=''>low_res</td><td class=''>cbm#2</td><td class=''>11.36</td><td class=''>1136</td></tr>
+<tr><td class=''>skew</td><td class=''>container_number</td><td class=''>TGHU1409238</td><td class=''>T@HU1409238</td></tr>
+<tr><td class=''>rot90</td><td class=''>gross_weight#2</td><td class=''>1,727.11</td><td class=''>1727.11</td></tr>
+<tr><td class=''>rot180</td><td class=''>gross_weight#2</td><td class=''>1,727.11</td><td class=''>1727.11</td></tr>
+<tr><td class=''>noise_jpeg</td><td class=''>amount#0</td><td class=''>1,462.50</td><td class=''>1462.50</td></tr>
+<tr><td class=''>shadow_low_contrast</td><td class=''>gross_weight#2</td><td class=''>1,727.11</td><td class=''>1727.11</td></tr>
+<tr><td class=''>stamp</td><td class=''>hs_code#0</td><td class=''>1397.85.62</td><td class=''>1397.85 62</td></tr>
+<tr><td class=''>crop_edge</td><td class=''>hs_code#0</td><td class=''>1397.85.62</td><td class=''>1397.85 62</td></tr>
+<tr><td class=''>photo</td><td class=''>amount#1</td><td class=''>68,931.44</td><td class=''>68,93L44</td></tr>
+<tr><td class=''>clean</td><td class=''>hs_code#0</td><td class=''>1397.85.62</td><td class=''>1397.85 62</td></tr>
+</table>
+<h2>Critical field validation (post-OCR, by field type)</h2>
+<p class='note'>globiq_ocr.field_validation run on each critical value with its field type and the line&#x27;s low_confidence flag, as the NLP side would after extracting the field. The OCR response is unchanged.</p>
+<p class='note'>Look-alike characters are corrected only when a checksum confirms it (IBAN, container number); separator repairs only on lines not flagged low_confidence; everything else is a suggestion.</p>
+<p class='note'>no hints = field type only. convention = the document uses &#x27;.&#x27; as decimal point and 2 decimals for money (inferable from its other amounts). Details: docs/FIELD_VALIDATION.md.</p>
+<table><tr><th></th><th>no hints</th><th>convention known</th></tr>
+<tr><td class=''>Correct after validation</td><td class='r'>86.48% (8,331 / 9,633)</td><td class='r'>92.39% (8,900 / 9,633)</td></tr>
+<tr><td class=''>  accepted as read (OCR exact)</td><td class='r'>8,017</td><td class='r'>8,559</td></tr>
+<tr><td class=''>  same value, different format</td><td class='r'>115</td><td class='r'>124</td></tr>
+<tr><td class=''>  corrected to the right value</td><td class='r'>199</td><td class='r'>217</td></tr>
+<tr><td class=''>Wrong corrections</td><td class='r'>1</td><td class='r'>1</td></tr>
+<tr><td class=''>Wrong value accepted unchanged</td><td class='r'>159</td><td class='r'>107</td></tr>
+<tr><td class=''>Wrong value rejected for review</td><td class='r'>125</td><td class='r'>187</td></tr>
+<tr><td class=''>Correct value rejected (false alarm)</td><td class='r'>584</td><td class='r'>0</td></tr>
+<tr><td class=''>Missing / not visible</td><td class='r'>116 / 317</td><td class='r'>121 / 317</td></tr>
+<tr><td class=''>Accepted values that are wrong</td><td class='r'>1.88% (160 / 8,491)</td><td class='r'>1.20% (108 / 9,008)</td></tr>
+<tr><td class=''>Values sent to review</td><td class='r'>7.71% (709 / 9,200)</td><td class='r'>2.03% (187 / 9,195)</td></tr>
+<tr><td class=''>Wrong values neither flagged nor rejected</td><td class='r'>10.68% (64 / 599)</td><td class='r'>6.29% (40 / 636)</td></tr>
+</table>
+<h2>Critical value review decisions (accepted / needs review / rejected)</h2>
+<p class='note'>field_validation.review on each visible critical value as OCR read it at its printed position, with the covering line&#x27;s confidence and flags and the page&#x27;s flags. A format check alone never accepts a value.</p>
+<p class='note'>Same value, other format: the transcription differs from the print but the extracted canonical value equals the printed value (&#x27;8911 46 92&#x27; for &#x27;8911.46.92&#x27;). Warning recall = wrong values not accepted / wrong values. Brackets: Wilson 95% interval (values on one page are not independent; see the bootstrap intervals for headline numbers). Details: docs/REVIEW_DECISIONS.md.</p>
+<table><tr><th></th><th>convention known</th><th>no hints</th></tr>
+<tr><td class=''>Accepted, correct</td><td class='r'>7,045</td><td class='r'>6,606</td></tr>
+<tr><td class=''>Accepted, same value, other format</td><td class='r'>55</td><td class='r'>55</td></tr>
+<tr><td class=''>Accepted, WRONG VALUE (silent error)</td><td class='r'>1</td><td class='r'>1</td></tr>
+<tr><td class=''>Needs review, wrong (caught)</td><td class='r'>324</td><td class='r'>394</td></tr>
+<tr><td class=''>Needs review, correct (review burden)</td><td class='r'>1,514</td><td class='r'>1,953</td></tr>
+<tr><td class=''>Needs review, same value, other format</td><td class='r'>69</td><td class='r'>60</td></tr>
+<tr><td class=''>Rejected, wrong (caught)</td><td class='r'>187</td><td class='r'>126</td></tr>
+<tr><td class=''>Rejected, correct (false rejection)</td><td class='r'>0</td><td class='r'>0</td></tr>
+<tr><td class=''>Missing (no OCR line over the value)</td><td class='r'>121</td><td class='r'>121</td></tr>
+<tr><td class=''>Critical warning recall (wrong values)</td><td class='r'>99.80% (511 / 512) [98.90%, 99.97%]</td><td class='r'>99.81% (520 / 521) [98.92%, 99.97%]</td></tr>
+<tr><td class=''>  same, counting format differences as wrong</td><td class='r'>91.19% (580 / 636) [88.74%, 93.16%]</td><td class='r'>91.19% (580 / 636) [88.74%, 93.16%]</td></tr>
+<tr><td class=''>Critical warning precision</td><td class='r'>24.40% (511 / 2,094) [22.61%, 26.29%]</td><td class='r'>20.53% (520 / 2,533) [19.00%, 22.15%]</td></tr>
+<tr><td class=''>Accuracy of accepted values</td><td class='r'>99.99% (7,100 / 7,101) [99.92%, 100.00%]</td><td class='r'>99.98% (6,661 / 6,662) [99.92%, 100.00%]</td></tr>
+<tr><td class=''>Auto-accept rate</td><td class='r'>76.22% (7,101 / 9,316) [75.35%, 77.08%]</td><td class='r'>71.51% (6,662 / 9,316) [70.59%, 72.42%]</td></tr>
+</table>
+<table><tr><th>field</th><th>category</th><th>visible</th><th>accepted ok</th><th>accepted WRONG</th><th>caught</th><th>review burden</th><th>missing</th><th>warn recall</th><th>accepted acc.</th></tr>
+<tr><td class=''>amount</td><td class=''>amount</td><td class='r'>824</td><td class='r'>601</td><td class='r'>0</td><td class='r'>77</td><td class='r'>139</td><td class='r'>3</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>bl_number</td><td class=''>identifier</td><td class='r'>99</td><td class='r'>80</td><td class='r'>0</td><td class='r'>6</td><td class='r'>12</td><td class='r'>1</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>cbm</td><td class=''>quantity</td><td class='r'>1,038</td><td class='r'>807</td><td class='r'>0</td><td class='r'>51</td><td class='r'>156</td><td class='r'>24</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>container_number</td><td class=''>identifier</td><td class='r'>99</td><td class='r'>71</td><td class='r'>0</td><td class='r'>12</td><td class='r'>12</td><td class='r'>2</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>currency</td><td class=''>currency</td><td class='r'>198</td><td class='r'>162</td><td class='r'>0</td><td class='r'>2</td><td class='r'>29</td><td class='r'>5</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>gross_weight</td><td class=''>quantity</td><td class='r'>1,145</td><td class='r'>864</td><td class='r'>0</td><td class='r'>48</td><td class='r'>202</td><td class='r'>8</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>hs_code</td><td class=''>identifier</td><td class='r'>425</td><td class='r'>301</td><td class='r'>0</td><td class='r'>9</td><td class='r'>56</td><td class='r'>4</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>iban</td><td class=''>identifier</td><td class='r'>66</td><td class='r'>43</td><td class='r'>0</td><td class='r'>4</td><td class='r'>10</td><td class='r'>0</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>invoice_number</td><td class=''>identifier</td><td class='r'>230</td><td class='r'>183</td><td class='r'>0</td><td class='r'>15</td><td class='r'>32</td><td class='r'>0</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>item_code</td><td class=''>identifier</td><td class='r'>417</td><td class='r'>283</td><td class='r'>0</td><td class='r'>52</td><td class='r'>82</td><td class='r'>0</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>net_weight</td><td class=''>quantity</td><td class='r'>592</td><td class='r'>448</td><td class='r'>1</td><td class='r'>24</td><td class='r'>102</td><td class='r'>0</td><td class='r'>96.00%</td><td class='r'>99.78%</td></tr>
+<tr><td class=''>package_count</td><td class=''>quantity</td><td class='r'>1,112</td><td class='r'>886</td><td class='r'>0</td><td class='r'>20</td><td class='r'>182</td><td class='r'>19</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>po_number</td><td class=''>identifier</td><td class='r'>351</td><td class='r'>284</td><td class='r'>0</td><td class='r'>10</td><td class='r'>57</td><td class='r'>0</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>quantity</td><td class=''>quantity</td><td class='r'>1,327</td><td class='r'>1,022</td><td class='r'>0</td><td class='r'>31</td><td class='r'>218</td><td class='r'>47</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>seal_number</td><td class=''>identifier</td><td class='r'>99</td><td class='r'>81</td><td class='r'>0</td><td class='r'>0</td><td class='r'>17</td><td class='r'>1</td><td class='r'>N/A</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>shipped_on_board_date</td><td class=''>date</td><td class='r'>99</td><td class='r'>81</td><td class='r'>0</td><td class='r'>1</td><td class='r'>17</td><td class='r'>0</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>supplier_tax_id</td><td class=''>identifier</td><td class='r'>77</td><td class='r'>63</td><td class='r'>0</td><td class='r'>2</td><td class='r'>12</td><td class='r'>0</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>swift</td><td class=''>identifier</td><td class='r'>66</td><td class='r'>54</td><td class='r'>0</td><td class='r'>0</td><td class='r'>12</td><td class='r'>0</td><td class='r'>N/A</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>total_value</td><td class=''>amount</td><td class='r'>198</td><td class='r'>136</td><td class='r'>0</td><td class='r'>26</td><td class='r'>36</td><td class='r'>0</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+<tr><td class=''>unit_price</td><td class=''>amount</td><td class='r'>854</td><td class='r'>595</td><td class='r'>0</td><td class='r'>121</td><td class='r'>131</td><td class='r'>7</td><td class='r'>100.00%</td><td class='r'>100.00%</td></tr>
+</table>
+<h2>Why critical values went to review (convention known)</h2>
+<p class='note'>Per reason: wrong and correct values it sent to review or rejected; &#x27;only&#x27; = values it alone sent. A rule whose &#x27;only correct&#x27; count is large and &#x27;only wrong&#x27; small is where the review burden comes from; removing it would let its &#x27;only wrong&#x27; values through unreviewed.</p>
+<table><tr><th>reason</th><th>wrong values</th><th>correct values</th><th>only reason: wrong</th><th>only reason: correct</th></tr>
+<tr><td class=''>page_blurry</td><td class='r'>218</td><td class='r'>1,416</td><td class='r'>6</td><td class='r'>1,148</td></tr>
+<tr><td class=''>line_low_confidence</td><td class='r'>272</td><td class='r'>397</td><td class='r'>3</td><td class='r'>100</td></tr>
+<tr><td class=''>confidence_below_threshold</td><td class='r'>228</td><td class='r'>209</td><td class='r'>0</td><td class='r'>0</td></tr>
+<tr><td class=''>separator_repaired</td><td class='r'>135</td><td class='r'>0</td><td class='r'>129</td><td class='r'>0</td></tr>
+<tr><td class=''>repair_needs_review</td><td class='r'>69</td><td class='r'>0</td><td class='r'>0</td><td class='r'>0</td></tr>
+<tr><td class=''>whitespace_around_separator</td><td class='r'>69</td><td class='r'>0</td><td class='r'>21</td><td class='r'>0</td></tr>
+<tr><td class=''>line_arithmetic_mismatch</td><td class='r'>20</td><td class='r'>40</td><td class='r'>0</td><td class='r'>3</td></tr>
+<tr><td class=''>wrong_decimals</td><td class='r'>49</td><td class='r'>0</td><td class='r'>1</td><td class='r'>0</td></tr>
+<tr><td class=''>decimals_differ_from_column</td><td class='r'>35</td><td class='r'>4</td><td class='r'>3</td><td class='r'>0</td></tr>
+<tr><td class=''>bad_characters</td><td class='r'>37</td><td class='r'>0</td><td class='r'>0</td><td class='r'>0</td></tr>
+<tr><td class=''>decimal_convention_unknown</td><td class='r'>27</td><td class='r'>0</td><td class='r'>0</td><td class='r'>0</td></tr>
+<tr><td class=''>bad_format</td><td class='r'>19</td><td class='r'>0</td><td class='r'>3</td><td class='r'>0</td></tr>
+<tr><td class=''>line_occluded</td><td class='r'>6</td><td class='r'>9</td><td class='r'>0</td><td class='r'>1</td></tr>
+<tr><td class=''>lookalike_checksum_confirmed</td><td class='r'>14</td><td class='r'>0</td><td class='r'>1</td><td class='r'>0</td></tr>
+<tr><td class=''>unexpected_whitespace</td><td class='r'>10</td><td class='r'>0</td><td class='r'>0</td><td class='r'>0</td></tr>
+<tr><td class=''>total_mismatch</td><td class='r'>0</td><td class='r'>4</td><td class='r'>0</td><td class='r'>0</td></tr>
+<tr><td class=''>unknown_currency</td><td class='r'>2</td><td class='r'>0</td><td class='r'>0</td><td class='r'>0</td></tr>
+<tr><td class=''>wrong_length</td><td class='r'>1</td><td class='r'>0</td><td class='r'>0</td><td class='r'>0</td></tr>
+</table>
+<h2>95% intervals (document-level bootstrap)</h2>
+<p class='note'>Whole documents resampled with replacement, 1,000 times, fixed seed. Sampling variation inside this dataset only; says nothing about documents unlike these.</p>
+<table><tr><th>metric</th><th>estimate</th><th>95% interval</th><th>documents</th></tr>
+<tr><td class=''>CER (line)</td><td class='r'>1.14%</td><td class='r'>0.88% – 1.42%</td><td class='r'>396</td></tr>
+<tr><td class=''>WER (normalized)</td><td class='r'>4.68%</td><td class='r'>4.04% – 5.32%</td><td class='r'>396</td></tr>
+<tr><td class=''>Exact line accuracy</td><td class='r'>94.89%</td><td class='r'>94.21% – 95.52%</td><td class='r'>396</td></tr>
+<tr><td class=''>Detection F1</td><td class='r'>91.95%</td><td class='r'>90.83% – 93.03%</td><td class='r'>396</td></tr>
+<tr><td class=''>Critical exact transcription</td><td class='r'>91.87%</td><td class='r'>90.24% – 93.23%</td><td class='r'>396</td></tr>
+<tr><td class=''>Critical warning recall (review decisions)</td><td class='r'>99.80%</td><td class='r'>99.31% – 100.00%</td><td class='r'>396</td></tr>
+<tr><td class=''>Critical warning precision (review decisions)</td><td class='r'>24.40%</td><td class='r'>20.51% – 29.12%</td><td class='r'>396</td></tr>
+<tr><td class=''>Accuracy of accepted critical values</td><td class='r'>99.99%</td><td class='r'>99.96% – 100.00%</td><td class='r'>396</td></tr>
+</table>
+<h2>Layout quality</h2>
+<p class='note'>Reading order: pairs of consecutive printed strings (visual row order) held by different OCR blocks; correct when the blocks come in the same order. Table cells: line-item values (unit price, amount, HS code, item code, ...) whose covering block is exactly the cell&#x27;s text.</p>
+<table><tr><th></th><th>Value</th><th>Detail</th></tr>
+<tr><td>Reading order (consecutive strings in order)</td><td class='r'>99.97%</td><td>18,378 / 18,383</td></tr>
+<tr><td>Table cells read as their own exact block</td><td class='r'>74.34%</td><td>7,499 / 10,088</td></tr>
+</table>
+<h2>Confidence warning effectiveness (low_confidence)</h2>
+<p class='note'>Positive = the output is wrong. TP wrong+flagged, FP right+flagged, FN wrong+unflagged, TN right+unflagged.</p>
+<table><tr><th>unit</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>precision</th><th>recall</th><th>F1</th><th>miss rate</th></tr>
+<tr><td class=''>lines</td><td class='r'>531</td><td class='r'>527</td><td class='r'>430</td><td class='r'>17,320</td><td class='r'>50.19%</td><td class='r'>55.25%</td><td class='r'>52.60%</td><td class='r'>44.75%</td></tr>
+<tr><td class=''>critical values</td><td class='r'>321</td><td class='r'>348</td><td class='r'>315</td><td class='r'>8,211</td><td class='r'>47.98%</td><td class='r'>50.47%</td><td class='r'>49.19%</td><td class='r'>49.53%</td></tr>
+</table>
+<h2>Performance by document type</h2>
+<p class='note'>Types discovered from the dataset metadata. s/page = page-weighted mean of per-document times.</p>
+<p class='note'>Best: bill_of_lading; worst: purchase_order (ranked by line CER, whitespace collapsed (lower is better)).</p>
+<table><tr><th>type</th><th>docs</th><th>pages</th><th>CER</th><th>WER</th><th>exact lines</th><th>det P / R / F1</th><th>critical</th><th>s/page</th><th>failed</th></tr>
+<tr><td class=''>bill_of_lading</td><td class='r'>99</td><td class='r'>132</td><td class='r'>0.86%</td><td class='r'>2.75%</td><td class='r'>95.97%</td><td class='r'>98.8 / 96.6 / 97.7</td><td class='r'>92.45%</td><td class='r'>3.07</td><td class='r'>0</td></tr>
+<tr><td class=''>commercial_invoice</td><td class='r'>99</td><td class='r'>99</td><td class='r'>0.95%</td><td class='r'>6.07%</td><td class='r'>93.97%</td><td class='r'>95.1 / 87.8 / 91.3</td><td class='r'>86.81%</td><td class='r'>3.14</td><td class='r'>0</td></tr>
+<tr><td class=''>packing_list</td><td class='r'>99</td><td class='r'>99</td><td class='r'>1.16%</td><td class='r'>4.55%</td><td class='r'>95.35%</td><td class='r'>94.3 / 85.9 / 90.0</td><td class='r'>89.23%</td><td class='r'>3.08</td><td class='r'>0</td></tr>
+<tr><td class=''>purchase_order</td><td class='r'>99</td><td class='r'>99</td><td class='r'>1.61%</td><td class='r'>6.84%</td><td class='r'>94.09%</td><td class='r'>94.7 / 83.2 / 88.6</td><td class='r'>86.90%</td><td class='r'>3.10</td><td class='r'>0</td></tr>
+</table>
+<h2>Image quality: damage applied by the generator</h2>
+<p class='note'>Each document is damaged once per condition, so every row covers the same documents.</p>
+<table><tr><th>condition</th><th>docs</th><th>pages</th><th>CER</th><th>WER</th><th>exact lines</th><th>det P / R / F1</th><th>critical</th><th>s/page</th><th>failed</th></tr>
+<tr><td class=''>clean</td><td class='r'>36</td><td class='r'>39</td><td class='r'>0.37%</td><td class='r'>2.87%</td><td class='r'>96.52%</td><td class='r'>97.1 / 90.8 / 93.8</td><td class='r'>94.63%</td><td class='r'>2.56</td><td class='r'>0</td></tr>
+<tr><td class=''>blur</td><td class='r'>36</td><td class='r'>39</td><td class='r'>6.20%</td><td class='r'>15.17%</td><td class='r'>79.45%</td><td class='r'>88.3 / 68.8 / 77.3</td><td class='r'>69.18%</td><td class='r'>5.13</td><td class='r'>0</td></tr>
+<tr><td class=''>low_res</td><td class='r'>36</td><td class='r'>39</td><td class='r'>0.62%</td><td class='r'>2.53%</td><td class='r'>96.78%</td><td class='r'>96.9 / 90.2 / 93.4</td><td class='r'>95.43%</td><td class='r'>2.27</td><td class='r'>0</td></tr>
+<tr><td class=''>skew</td><td class='r'>36</td><td class='r'>39</td><td class='r'>0.26%</td><td class='r'>2.25%</td><td class='r'>97.08%</td><td class='r'>96.8 / 90.5 / 93.5</td><td class='r'>95.55%</td><td class='r'>2.72</td><td class='r'>0</td></tr>
+<tr><td class=''>rot90</td><td class='r'>36</td><td class='r'>39</td><td class='r'>0.37%</td><td class='r'>2.87%</td><td class='r'>96.52%</td><td class='r'>97.1 / 90.8 / 93.8</td><td class='r'>94.63%</td><td class='r'>3.12</td><td class='r'>0</td></tr>
+<tr><td class=''>rot180</td><td class='r'>36</td><td class='r'>39</td><td class='r'>0.37%</td><td class='r'>2.87%</td><td class='r'>96.52%</td><td class='r'>97.1 / 90.8 / 93.8</td><td class='r'>94.63%</td><td class='r'>3.29</td><td class='r'>0</td></tr>
+<tr><td class=''>noise_jpeg</td><td class='r'>36</td><td class='r'>39</td><td class='r'>0.41%</td><td class='r'>2.02%</td><td class='r'>96.80%</td><td class='r'>96.9 / 90.8 / 93.7</td><td class='r'>96.12%</td><td class='r'>2.85</td><td class='r'>0</td></tr>
+<tr><td class=''>shadow_low_contrast</td><td class='r'>36</td><td class='r'>39</td><td class='r'>0.44%</td><td class='r'>2.74%</td><td class='r'>96.69%</td><td class='r'>97.0 / 90.8 / 93.8</td><td class='r'>94.52%</td><td class='r'>2.40</td><td class='r'>0</td></tr>
+<tr><td class=''>stamp</td><td class='r'>36</td><td class='r'>39</td><td class='r'>1.29%</td><td class='r'>10.57%</td><td class='r'>95.70%</td><td class='r'>93.3 / 91.8 / 92.5</td><td class='r'>76.17%</td><td class='r'>2.64</td><td class='r'>0</td></tr>
+<tr><td class=''>crop_edge</td><td class='r'>36</td><td class='r'>39</td><td class='r'>0.55%</td><td class='r'>6.02%</td><td class='r'>96.33%</td><td class='r'>96.4 / 91.1 / 93.7</td><td class='r'>78.77%</td><td class='r'>2.24</td><td class='r'>0</td></tr>
+<tr><td class=''>photo</td><td class='r'>36</td><td class='r'>39</td><td class='r'>1.48%</td><td class='r'>4.63%</td><td class='r'>92.79%</td><td class='r'>95.8 / 86.5 / 90.9</td><td class='r'>87.67%</td><td class='r'>4.84</td><td class='r'>0</td></tr>
+</table>
+<h2>Image quality: flags raised by the OCR pipeline</h2>
+<p class='note'>Pages grouped by the quality flags the pipeline itself set (a page can carry several). &#x27;none&#x27; = no page flag. Time per flag is not separable (N/A).</p>
+<table><tr><th>page flag</th><th>docs</th><th>pages</th><th>CER</th><th>WER</th><th>exact lines</th><th>det P / R / F1</th><th>critical</th><th>s/page</th><th>failed</th></tr>
+<tr><td class=''>rotated</td><td class='r'>72</td><td class='r'>78</td><td class='r'>0.37%</td><td class='r'>2.87%</td><td class='r'>96.52%</td><td class='r'>97.1 / 90.8 / 93.8</td><td class='r'>94.63%</td><td class='r'>N/A</td><td class='r'>0</td></tr>
+<tr><td class=''>skewed</td><td class='r'>72</td><td class='r'>78</td><td class='r'>0.87%</td><td class='r'>3.44%</td><td class='r'>94.97%</td><td class='r'>96.3 / 88.5 / 92.2</td><td class='r'>91.61%</td><td class='r'>N/A</td><td class='r'>0</td></tr>
+<tr><td class=''>blurry</td><td class='r'>72</td><td class='r'>78</td><td class='r'>3.85%</td><td class='r'>9.90%</td><td class='r'>86.67%</td><td class='r'>92.3 / 77.6 / 84.3</td><td class='r'>78.42%</td><td class='r'>N/A</td><td class='r'>0</td></tr>
+<tr><td class=''>low_contrast</td><td class='r'>41</td><td class='r'>44</td><td class='r'>0.49%</td><td class='r'>3.09%</td><td class='r'>96.03%</td><td class='r'>95.8 / 88.1 / 91.8</td><td class='r'>94.41%</td><td class='r'>N/A</td><td class='r'>0</td></tr>
+<tr><td class=''>cropped_edge</td><td class='r'>21</td><td class='r'>21</td><td class='r'>0.39%</td><td class='r'>8.26%</td><td class='r'>96.64%</td><td class='r'>95.2 / 90.8 / 93.0</td><td class='r'>71.97%</td><td class='r'>N/A</td><td class='r'>0</td></tr>
+<tr><td class=''>occluded</td><td class='r'>36</td><td class='r'>39</td><td class='r'>1.29%</td><td class='r'>10.57%</td><td class='r'>95.70%</td><td class='r'>93.3 / 91.8 / 92.5</td><td class='r'>76.17%</td><td class='r'>N/A</td><td class='r'>0</td></tr>
+<tr><td class=''>unreadable_region</td><td class='r'>2</td><td class='r'>2</td><td class='r'>1.99%</td><td class='r'>5.43%</td><td class='r'>97.50%</td><td class='r'>100.0 / 93.0 / 96.4</td><td class='r'>91.80%</td><td class='r'>N/A</td><td class='r'>0</td></tr>
+<tr><td class=''>none</td><td class='r'>121</td><td class='r'>133</td><td class='r'>0.48%</td><td class='r'>2.52%</td><td class='r'>96.59%</td><td class='r'>97.0 / 90.6 / 93.7</td><td class='r'>94.91%</td><td class='r'>N/A</td><td class='r'>0</td></tr>
+</table>
+<h2>Character confusion analysis</h2>
+<p class='note'>Character alignment of every line: 252,992 correct, 589 substitutions, 1,553 deletions, 744 insertions. ∅ = no character (deletion or insertion), ␠ = space.</p>
+<table><tr><th>actual -&gt; predicted</th><th>count</th><th>% of errors</th><th>% of substitutions</th></tr>
+<tr><td class=''>∅ -&gt; ␠</td><td class='r'>368</td><td class='r'>12.8%</td><td class='r'>-</td></tr>
+<tr><td class=''>. -&gt; ∅</td><td class='r'>190</td><td class='r'>6.6%</td><td class='r'>-</td></tr>
+<tr><td class=''>, -&gt; ∅</td><td class='r'>111</td><td class='r'>3.9%</td><td class='r'>-</td></tr>
+<tr><td class=''>. -&gt; ␠</td><td class='r'>106</td><td class='r'>3.7%</td><td class='r'>18.0%</td></tr>
+<tr><td class=''>1 -&gt; ∅</td><td class='r'>90</td><td class='r'>3.1%</td><td class='r'>-</td></tr>
+<tr><td class=''>3 -&gt; ∅</td><td class='r'>88</td><td class='r'>3.0%</td><td class='r'>-</td></tr>
+<tr><td class=''>␠ -&gt; ∅</td><td class='r'>57</td><td class='r'>2.0%</td><td class='r'>-</td></tr>
+<tr><td class=''>2 -&gt; ∅</td><td class='r'>54</td><td class='r'>1.9%</td><td class='r'>-</td></tr>
+<tr><td class=''>5 -&gt; ∅</td><td class='r'>49</td><td class='r'>1.7%</td><td class='r'>-</td></tr>
+<tr><td class=''>C -&gt; ∅</td><td class='r'>49</td><td class='r'>1.7%</td><td class='r'>-</td></tr>
+<tr><td class=''>8 -&gt; ∅</td><td class='r'>48</td><td class='r'>1.7%</td><td class='r'>-</td></tr>
+<tr><td class=''>: -&gt; ∅</td><td class='r'>47</td><td class='r'>1.6%</td><td class='r'>-</td></tr>
+<tr><td class=''>M -&gt; ∅</td><td class='r'>47</td><td class='r'>1.6%</td><td class='r'>-</td></tr>
+<tr><td class=''>o -&gt; ∅</td><td class='r'>46</td><td class='r'>1.6%</td><td class='r'>-</td></tr>
+<tr><td class=''>r -&gt; ∅</td><td class='r'>46</td><td class='r'>1.6%</td><td class='r'>-</td></tr>
+<tr><td class=''>P -&gt; ∅</td><td class='r'>41</td><td class='r'>1.4%</td><td class='r'>-</td></tr>
+<tr><td class=''>e -&gt; ∅</td><td class='r'>41</td><td class='r'>1.4%</td><td class='r'>-</td></tr>
+<tr><td class=''>6 -&gt; ∅</td><td class='r'>39</td><td class='r'>1.4%</td><td class='r'>-</td></tr>
+<tr><td class=''>0 -&gt; ∅</td><td class='r'>37</td><td class='r'>1.3%</td><td class='r'>-</td></tr>
+<tr><td class=''>4 -&gt; ∅</td><td class='r'>37</td><td class='r'>1.3%</td><td class='r'>-</td></tr>
+</table>
+<table><tr><th>look-alike pair</th><th>one way</th><th>other way</th></tr>
+<tr><td class=''>O/0</td><td class='r'>O-&gt;0 14</td><td class='r'>0-&gt;O 24</td></tr>
+<tr><td class=''>I/1</td><td class='r'>I-&gt;1 28</td><td class='r'>1-&gt;I 13</td></tr>
+<tr><td class=''>l/1</td><td class='r'>l-&gt;1 0</td><td class='r'>1-&gt;l 14</td></tr>
+<tr><td class=''>S/5</td><td class='r'>S-&gt;5 0</td><td class='r'>5-&gt;S 10</td></tr>
+<tr><td class=''>B/8</td><td class='r'>B-&gt;8 0</td><td class='r'>8-&gt;B 2</td></tr>
+<tr><td class=''>,/.</td><td class='r'>,-&gt;. 2</td><td class='r'>.-&gt;, 0</td></tr>
+</table>
+<h2>Reliability</h2>
+<p class='note'>Times are per document (process_request time / its pages); per-page latency is not measured (see N/A).</p>
+<p class='note'>Timed: request validation, PNG decoding, preprocessing, OCR, quality checks, response validation.</p>
+<table><tr><th></th><th>Value</th><th>Detail</th></tr>
+<tr><td>Average time per page</td><td class='r'>3.10 s</td><td>page-weighted mean</td></tr>
+<tr><td>Median time per page</td><td class='r'>2.79 s</td><td>median of per-document means</td></tr>
+<tr><td>Maximum time per page</td><td class='r'>6.77 s</td><td>largest per-document mean</td></tr>
+<tr><td>Successful page rate</td><td class='r'>100.00%</td><td>429 / 429</td></tr>
+<tr><td>Failed page rate</td><td class='r'>0.00%</td><td>0 / 429</td></tr>
+<tr><td>Skipped documents</td><td class='r'>0</td><td></td></tr>
+<tr><td>Timing source</td><td class='r'></td><td>this run</td></tr>
+<tr><td>Hardware</td><td class='r'></td><td>Linux-6.18.44-fc-v880-x86_64-with-glibc2.39, 2 logical CPUs, Python 3.13.18</td></tr>
+</table>
+<h2>Not available</h2>
+<p class='note'>Per-page processing time (max, p95 per page): process_request handles a whole document; only its total time is measured. Times are reported per document (mean seconds per page); for one-page documents this equals the page time.</p>
+<p class='note'>OCR accuracy before vs after preprocessing: the pipeline has no switch to run OCR without its preprocessing; adding one would change the OCR logic, which is out of scope. A valid comparison needs that switch and a fresh OCR run.</p>
+<p class='note'>Real-document accuracy: this run evaluates synthetic documents only; no figure here is a real-world accuracy.</p>
+<p class='note'>Document date as a critical field: only shipped_on_board_date is labelled as a date field in the generator truth.</p>
+<h2>Charts</h2><p class='note'>charts disabled (--no-charts)</p><div class='charts'>
+</div></body></html>
