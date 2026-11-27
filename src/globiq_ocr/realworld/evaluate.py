@@ -221,13 +221,14 @@ def score_document(mdoc: dict, gtdoc: GTDocument, response: dict | None, trace: 
     for f, j, got, how, rp, tp, sep, by_id, blocks, rec in located:
         b = blocks[j] if j is not None else None
         v = {"doc_id": mdoc["doc_id"], "doc_type": gtdoc.doc_type, "field_id": f.id, "page": f.page, "name": f.name,
-             "key": f.key, "category": f.category, "critical": f.critical, "status": f.status, "gt": f.text,
+             "key": f.key, "category": f.category, "critical": f.critical, "validator_type": f.validator_type,
+             "status": f.status, "gt": f.text,
              "alternatives": list(f.alternatives), "got": got, "located_by": how, "language": f.language,
              "quality": rec["quality"], "preprocessing": rec["preprocessing"],
              "block_id": b["block_id"] if b else None, "block_bbox": b["bbox"] if b else None,
              "confidence": b.get("confidence") if b else None, "line_flags": b.get("quality_flags", []) if b else [],
              "page_flags": rec["quality_flags"], "ocr_pass": by_id.get(b["block_id"]) if b else None,
-             "unit": f.unit, "decimals": f.decimals}
+             "unit": f.unit, "decimals": f.decimals, **_layout(f, j, blocks, gtdoc, gp_lines(gtdoc, f.page))}
         if f.status == "visible":
             v["correct"] = got == f.text if got is not None else False
             v["whitespace_only"] = got is not None and got != f.text and got.replace(" ", "") == f.text.replace(" ", "")
@@ -259,6 +260,32 @@ def score_document(mdoc: dict, gtdoc: GTDocument, response: dict | None, trace: 
             summary["unreadable"]["accepted"] += v["decision"] == "accepted"
         values.append(v)
     out.update(pages=pages, values=values, summary=summary)
+    return out
+
+
+def gp_lines(gtdoc: GTDocument, n: int) -> list:
+    return gtdoc.pages[n].lines if n in gtdoc.pages else []
+
+
+def _layout(f, j, blocks, gtdoc: GTDocument, lines: list) -> dict:
+    """Layout facts for error classification: how many OCR blocks share the value's box (fragmentation), how many
+    other annotated values / lines sit in the value's block (merged cells), and the block-to-line box overlap."""
+    if not f.bbox:
+        return {"blocks_on_value": None, "other_values_in_block": None, "lines_in_block": None, "line_box_iou": None}
+    on_value = sum(1 for b in blocks if b.get("bbox") and _inter(f.bbox, b["bbox"]) >= 0.2 * (_area(f.bbox) or 1))
+    out = {"blocks_on_value": on_value, "other_values_in_block": None, "lines_in_block": None, "line_box_iou": None}
+    if j is None:
+        return out
+    bb = blocks[j]["bbox"]
+    centre_in = lambda b: bb[0] <= (b[0] + b[2]) / 2 <= bb[2] and bb[1] <= (b[1] + b[3]) / 2 <= bb[3]
+    out["other_values_in_block"] = sum(1 for g in gtdoc.fields if g is not f and g.page == f.page and g.bbox
+                                       and g.status != "not_present" and centre_in(g.bbox))
+    if lines:
+        out["lines_in_block"] = sum(1 for ln in lines if centre_in(ln["bbox"]))
+        tgt = next((ln for ln in lines if ln["id"] == f.line_id), None)
+        if tgt is not None:
+            i = _inter(tgt["bbox"], bb)
+            out["line_box_iou"] = round(i / (_area(tgt["bbox"]) + _area(bb) - i), 3)
     return out
 
 
