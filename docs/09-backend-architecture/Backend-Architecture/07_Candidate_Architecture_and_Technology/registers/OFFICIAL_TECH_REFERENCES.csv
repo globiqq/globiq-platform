@@ -1,0 +1,12 @@
+﻿id,topic,url,used_for,evidence_class,reviewed_on
+TR-01,Django transactions,https://docs.djangoproject.com/en/5.2/topics/db/transactions/,atomic / on_commit caveat,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25
+TR-02,Django migrations,https://docs.djangoproject.com/en/5.2/topics/migrations/,schema migrations,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25
+TR-03,Django REST permissions,https://www.django-rest-framework.org/api-guide/permissions/,object permissions hooks,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25
+TR-04,FastAPI SQL,https://fastapi.tiangolo.com/tutorial/sql-databases/,SQL ORM integration,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25
+TR-05,FastAPI background tasks,https://fastapi.tiangolo.com/tutorial/background-tasks/,heavy tasks caveat,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25
+TR-06,PostgreSQL RLS,https://www.postgresql.org/docs/current/ddl-rowsecurity.html,row security caveats,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25
+TR-07,Celery tasks,https://docs.celeryq.dev/en/stable/userguide/tasks.html,retry and idempotency,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25
+TR-08,AWS S3 presigned URLs,https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html,temporary capability,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25
+TR-09,OWASP API1,https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/,BOLA,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25
+TR-10,OWASP API3,https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/,BOPLA,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25
+TR-11,AWS queue fail-fast,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp04.html,bounded queue guidance,OFFICIAL_EXTERNAL_BACKGROUND,2026-11-25

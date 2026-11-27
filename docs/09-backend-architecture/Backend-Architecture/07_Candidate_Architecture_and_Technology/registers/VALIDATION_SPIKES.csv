@@ -1,0 +1,10 @@
+﻿id,name,scope,owners,priority,exit_evidence,status
+SP-01,Framework / Vertical Slice,Django/DRF vs FastAPI,"Founder/Backend, Aya",P0,P0 authz/version/hold/rights test suite executed; maintainability evidence,NOT_EXECUTED
+SP-02,Relational Persistence & RLS,PostgreSQL cross-tenant FK/RLS/pooling and transaction,"Backend, Aya, Samar",P0,Concurrency and pooled identity isolation tests executed,NOT_EXECUTED
+SP-03,Private Blob & Revocation,Source object storage upload/hash/scan and revoked URL,"Backend, Aya, Samar",P0,Unauthorized bytes cannot be retrieved after policy restrictions within verified design,NOT_EXECUTED
+SP-04,Job Durability & Crash Recovery,Transactional outbox / lease worker vs broker,"Backend, Ragab, Samar",P0,Crash/duplicate/retry/unknown outcome tested and traced,NOT_EXECUTED
+SP-05,AI Proposal Contract,Mock and permitted provider extraction quality lineage,"Ragab, Aya",P0,Correct evidence/unknown semantics; no auto-approval,NOT_EXECUTED
+SP-06,Policy & Revocation,Effect-time maker/hold/viewer tenant checks,"Backend, Aya",P0,BOLA/BOPLA and revoked rights tests executed,NOT_EXECUTED
+SP-07,Read Latency / Synthetic Catalog,Protected read and browse release pagination,"Backend, Mostafa, Aya",P1,Measured percentile and bounded queries,NOT_EXECUTED
+SP-08,Restoration Drill,DB/object/audit/hold lineage backup restore,"Samar, Aya",P0,Restored fixture yields identical audit/version trace,NOT_EXECUTED
+SP-09,Cost and Review Efficiency,Provider attempts and reviewer minutes,"Founder, Ragab, Aya",P1,Cost per qualified case based on measured input,NOT_EXECUTED

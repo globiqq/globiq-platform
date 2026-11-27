@@ -1,0 +1,10 @@
+flowchart LR
+  V[DocumentVersion] --> E[Extraction Candidates]
+  V --> R[Independent Review]
+  R --> L[Version & Scope Link]
+  L --> C[ComparisonRun Immutable]
+  C --> F[Finding separate disposition]
+  EV[New Maker Evidence] --> HOLD[Authoritative Hold]
+  HOLD -. guards current reliance .-> R
+  HOLD -. guards current reliance .-> L
+  HOLD -. guards current reliance .-> C

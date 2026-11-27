@@ -1,0 +1,9 @@
+flowchart TD
+  UP[Authorized Version Commit] --> TX[DB TX: Version + Intent + Audit]
+  TX --> LEDGER[Durable Outbox/Job Ledger]
+  LEDGER --> DISP[Idempotent Dispatcher]
+  DISP --> W[Worker / Adapter]
+  W -->|Attempt ID/version/digest| CAND[Candidate Intake Validation]
+  CAND -->|human review only| R[Reviewer Decision]
+  W -->|timeout/429| RETRY[Bounded Retry + Reconcile]
+  RETRY --> DISP

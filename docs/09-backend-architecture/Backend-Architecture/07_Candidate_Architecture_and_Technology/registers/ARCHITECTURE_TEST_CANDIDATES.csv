@@ -1,0 +1,51 @@
+﻿test_id,category,scenario,expected_design_behavior,kind,owner,source
+S7-AT-001,TENANT,Cross-org case ID,deny protected object existence,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-002,TENANT,Joined cross-org document evidence,no row leakage,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-003,TENANT,Cross-org aggregate COUNT,no unauthorized cardinality,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-004,FIELD,Viewer detail URL,deny,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-005,FIELD,Viewer lifecycle DTO with outcome,no field serialized,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-006,FIELD,Admin-only document read,deny,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-007,FIELD,Evidence opened via comparison ref,requires independent evidence authorization,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-008,AUTH,Revoked role between read and commit,abort effect,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-009,AUTH,Suspended membership and cached session,deny new effect,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-010,AUTH,Maker same person as reviewer with changed membership,deny,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-011,REVIEW,Reviewer self-approves source version,deny,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-012,LINK,Link confirmer was maker of either version,deny,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-013,LINK,Shared PO but no scope eligibility,do not confirm,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-014,VERSION,Invoice v2 does not inherit v1 Review,new independent review required,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-015,VERSION,Delayed AI result for v1 arrives after v2,no v2 overwrite,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-016,VERSION,Historical outcome preserved on stale transition,unchanged,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-017,COMPARISON,Request repeat with same idempotency key,same intent/result,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-018,COMPARISON,Explicit recheck with new key,distinct run,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-019,COMPARISON,Missing qualified comparison rule,"NOT_RUN, no false MATCHED",CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-020,COMPARISON,Unsupported UOM / unit mapping,INCONCLUSIVE or NOT_RUN,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-021,HOLD,Provenance amendment activates authoritative hold,dependent current reliance blocked,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-022,HOLD,Worker delayed updating projection,effect-time check still denies,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-023,HOLD,Disproved conflict with another independent hold active,only qualified hold can resolve,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-024,HOLD,Conflicted assessor resolves own review,deny,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-025,HOLD,Evidence revised during resolution commit,revision conflict,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-026,JOB,Outbox DB commit succeeds; broker send fails,intent remains recoverable,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-027,JOB,Duplicate job delivery,one effect after deduplication,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-028,JOB,Worker killed before ack,retry/reconcile safe,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-029,JOB,External model timeout with unknown completion,reconcile attempt; no fake completed,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-030,JOB,429 provider rate limit,bounded retry and backpressure,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-031,JOB,Worker receives malicious prompt in PDF,no backend authority from content,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-032,JOB,Input digest mismatch,reject result,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-033,OBJECT,Signed URL reused after role revoke,threat model + blocked/limited access proof,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-034,OBJECT,Unscanned PDF download,blocked,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-035,OBJECT,Blob hash mismatch,no version activation,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-036,OBJECT,Customer PDF leaves approved boundary,blocked without rights,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-037,AUDIT,Required audit write fails,protected change not committed,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-038,AUDIT,Audit logs contain raw PDF text,test fails,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-039,RESTORE,DB restored but blob missing,restore validation fails,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-040,RESTORE,Old historical ReviewEvent lost,restore validation fails,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-041,CATALOG,Manual fake fixture presented as real tradeflow-derived,rejected,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-042,CATALOG,Unapproved release published,denied,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-043,CATALOG,Search endpoint unexpectedly added,scope audit fails,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-044,RULE,AI suggestion directly publishes rule,blocked,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-045,RULE,Finding closure attempted with unknown authority,blocked,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-046,PERF,OCR saturates interactive API,isolation capacity spike,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-047,PERF,Burst uploads exceed retry budget,bounded backlog and graceful failure,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-048,SECURITY,DB superuser bypasses RLS unexpectedly,test fails and DB privilege design revised,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-049,SECURITY,Pooled connection retains previous tenant session variable,"test fails, reset/transaction scope required",CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture
+S7-AT-050,SECURITY,Invalidated object link cached globally,test fails,CANDIDATE/NOT_EXECUTED,Backend+QA; add AI/DevOps when boundary involves them,D1/S04/S05/S06/Stage7 architecture

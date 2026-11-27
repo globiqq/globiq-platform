@@ -1,0 +1,9 @@
+flowchart TD
+  FE[Frontend / Browser] --> EDGE[HTTPS JSON Backend Boundary]
+  EDGE --> CORE[Modular Backend Core: BE-M01..M12 logical]
+  CORE --> DB[(PostgreSQL candidate)]
+  CORE --> OBJ[(Private Object Store candidate)]
+  CORE --> OUT[(Outbox/Jobs candidate)]
+  OUT --> WRK[AI/OCR Worker process optional]
+  WRK -->|Candidates only| CORE
+  DATA[AI/Data catalog release] -->|Rights qualified| CORE
