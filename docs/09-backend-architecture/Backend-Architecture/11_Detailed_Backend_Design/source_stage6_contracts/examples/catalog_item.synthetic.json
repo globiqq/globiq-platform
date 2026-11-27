@@ -1,0 +1,14 @@
+{
+  "synthetic_supplier_id": "syn-supplier-001",
+  "synthetic_supplier_name": "Illustrative Delta Exporter (fictional)",
+  "synthetic_product_id": "syn-product-001",
+  "product_name": "Illustrative oranges",
+  "supplier_location_country": "EG",
+  "goods_origin_country": null,
+  "origin_data_status": "UNKNOWN",
+  "is_synthetic": true,
+  "verified_supplier": false,
+  "trade_derivation_status": "NOT_PERFORMED",
+  "public_claim": "Demo only — not a real supplier or offer",
+  "catalog_release_id": "manual-demo-fixture-r1"
+}

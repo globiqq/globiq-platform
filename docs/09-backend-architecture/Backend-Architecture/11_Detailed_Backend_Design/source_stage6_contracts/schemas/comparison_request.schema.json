@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/comparison_request.schema.json",
+  "title": "comparison_request",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version_scope_link_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "comparison_rule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rule_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_link_revision": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "version_scope_link_id",
+    "comparison_rule_id",
+    "rule_version",
+    "intent_id",
+    "idempotency_key",
+    "expected_link_revision"
+  ]
+}

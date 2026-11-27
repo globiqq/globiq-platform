@@ -1,0 +1,33 @@
+﻿stage4_invariant,meaning,owner,stage5_test_candidate,status,source
+S4-I01,One ACTIVE organization per User (MVP),BE-M01,C03,COVERED IN DESIGN — NOT EXECUTED,D1
+S4-I02,REMOVED membership terminal,BE-M01,C08,COVERED IN DESIGN — NOT EXECUTED,D1
+S4-I03,Admin grant distinct from operational role,BE-M01/BE-M02,C04,COVERED IN DESIGN — NOT EXECUTED,D1
+S4-I04,At least one protected Admin path,BE-M01,C03+C04 (add race test Stage6),COVERED IN DESIGN — NOT EXECUTED,D1
+S4-I05,Org/resource/action/rights gates,BE-M02,C06+C37,COVERED IN DESIGN — NOT EXECUTED,D1/SD07
+S4-I06,Original DocumentVersion immutable,BE-M04,C07,COVERED IN DESIGN — NOT EXECUTED,MVP-SC
+S4-I07,Source version provenance traceable,BE-M04,C08,COVERED IN DESIGN — NOT EXECUTED,D1/SD05
+S4-I08,AI output never equals approved field,BE-M05/BE-M06,C01+C09,COVERED IN DESIGN — NOT EXECUTED,MVP-SC
+S4-I09,Review scoped to exact version and independent human,BE-M06,C11+C12,COVERED IN DESIGN — NOT EXECUTED,D1-21/26
+S4-I10,Link exact two versions + scoped relationship,BE-M07,C14+C16,COVERED IN DESIGN — NOT EXECUTED,D1-22
+S4-I11,Same Case/PO not sufficient for link,BE-M07,C15,COVERED IN DESIGN — NOT EXECUTED,MVP-SC
+S4-I12,Comparisons explicit and rule/input qualified,BE-M08,C17+C18,COVERED IN DESIGN — NOT EXECUTED,D1-23/MVP-SC
+S4-I13,New version never inherits review/link,BE-M04/BE-M06/BE-M07,C13+C20,COVERED IN DESIGN — NOT EXECUTED,MVP-SC
+S4-I14,Comparison Outcome vs Freshness vs Reliance distinct,BE-M08/BE-M10,C26,COVERED IN DESIGN — NOT EXECUTED,D1-27
+S4-I15,Finding disposition cannot modify comparison outcome,BE-M09,C21,COVERED IN DESIGN — NOT EXECUTED,MVP-SC
+S4-I16,Viewer summary lifecycle only if rights qualify,BE-M02,C05,COVERED IN DESIGN — NOT EXECUTED,D1-24/25
+S4-I17,Rights are action/derivative/purpose-scoped,BE-M02,C37+C38,COVERED IN DESIGN — NOT EXECUTED,SD05/SD02
+S4-I18,Evidence amendments append not overwrite,BE-M04,C23+C08,COVERED IN DESIGN — NOT EXECUTED,D1-28/29
+S4-I19,Protective hold limited and authoritative,BE-M10,C23+C24,COVERED IN DESIGN — NOT EXECUTED,D1-27/30; D1-31 proposed
+S4-I20,Hold propagation is dependency-aware,BE-M10,C25,COVERED IN DESIGN — NOT EXECUTED,D1-27
+S4-I21,Evidence locator UNAVAILABLE is first-class,BE-M05/BE-M04,C10,COVERED IN DESIGN — NOT EXECUTED,MVP-SC
+S4-I22,No permission of source implies derived rights,BE-M02,C37,COVERED IN DESIGN — NOT EXECUTED,SD05
+S4-I23,Catalog never treated as real offer,BE-M11,C29,COVERED IN DESIGN — NOT EXECUTED,MVP-SC
+S4-I24,Catalog source claim separated from fictional scenario values,BE-M11/EXT-AI-DATA,C29+C30,COVERED IN DESIGN — NOT EXECUTED,MVP-SC
+S4-I25,No Search/Chatbot/Autonomous action in MVP,MVP SCOPE / all modules,C28+C35,COVERED IN DESIGN — NOT EXECUTED,MVP-TRACE
+S4-I26,Receipt subtype explicit,BE-M05,C40,COVERED IN DESIGN — NOT EXECUTED,MVP-SC
+S4-I27,All 15 families targets not all released,BE-M05 / founder release policy,C40 (more family tests in Stage6),COVERED IN DESIGN — NOT EXECUTED,MVP-AG
+S4-I28,Audit and decision coupled when consequential,BE-M12 + affected owner,C31,COVERED IN DESIGN — NOT EXECUTED,D1/Skill
+S4-I29,Identity challenge not based only on membership ID,BE-M01/BE-M06,C08,COVERED IN DESIGN — NOT EXECUTED,D1
+S4-I30,Source and record retention not invented,BE-M04/BE-M02 / rights owner,C39 (retention policy remains OPEN),COVERED IN DESIGN — NOT EXECUTED,SD05
+S4-I31,No unauthorized cross-case or cross-tenant evidence dereference,BE-M02/BE-M04,C06+C37,COVERED IN DESIGN — NOT EXECUTED,D1/SD07
+S4-I32,No automatic external acceptance inference,BE-M08/BE-M09,C18+C21,COVERED IN DESIGN — NOT EXECUTED,BA09/SD02

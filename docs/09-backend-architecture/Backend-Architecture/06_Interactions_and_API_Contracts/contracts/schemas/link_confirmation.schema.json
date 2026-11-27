@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/link_confirmation.schema.json",
+  "title": "link_confirmation",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "invoice_document_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packing_list_document_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shipment_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lot_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "shipment_ref",
+        "lot_refs"
+      ]
+    },
+    "line_mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "invoice_line_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "packing_line_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "invoice_line_ref",
+          "packing_line_refs"
+        ]
+      },
+      "minItems": 1
+    },
+    "review_event_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "expected_review_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_provenance_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "invoice_document_version_id",
+    "packing_list_document_version_id",
+    "scope",
+    "line_mapping",
+    "review_event_refs",
+    "expected_review_revision",
+    "expected_provenance_revision",
+    "intent_id",
+    "idempotency_key"
+  ]
+}

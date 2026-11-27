@@ -1,0 +1,9 @@
+﻿adr_id,title,proposed_direction,hard_gates,status,owner_approval,validation_trigger
+S7-ADR-01,Domain-modular core,Prefer core monolith with BE-M01..12 logical ownership and ports; add separate worker if measured,"G1,G2,G3,G5",PROPOSED,PENDING,"SP-01/SP-02; changes in team topology, confidentiality or scale"
+S7-ADR-02,Relational authoritative state,PostgreSQL shared tenant-scoped relational DB candidate; RLS only if independently tested defense in depth,"G1,G2,G3,G5",PROPOSED,PENDING,SP-02; client isolation/legal or query scaling evidence
+S7-ADR-03,Framework shortlist,"Django+DRF leading provisional candidate, FastAPI challenger; no language lock","G1,G2,G5",PROPOSED,PENDING,"SP-01; measured team familiarity, maintainability, contract test"
+S7-ADR-04,Protected API boundary,HTTPS JSON externally and in-process module ports; explicit rights-filtered DTOs,"G1,G4,G6",PROPOSED,PENDING,SP-01/SP-06; other clients or transport needs
+S7-ADR-05,Document job dispatch,Durable DB-backed intent/outbox + leased worker first; conditional Celery/managed queue after measured evidence,"G3,G5,G6",PROPOSED,PENDING,"SP-04; backlog, provider 429, restart and ops costs"
+S7-ADR-06,Private source storage,Private immutable object storage adapter with DB metadata and purpose/rights gate; signed URLs not instant revoke,"G1,G3,G6",PROPOSED,PENDING,SP-03; source rights/provider region
+S7-ADR-07,Versioned deterministic comparison,Use bounded deterministic rule versions; AI candidates only; no rules approval/closure without qualified authority,"G2,G3,G4,G7",PROPOSED,PENDING,SP-05 + founder/specialist gate
+S7-ADR-08,No premature infrastructure,"No search engine, generic cache, event stream, workflow engine, K8s/multi-region absent evidence","G7,G8",PROPOSED,PENDING,"Stage8/9 load observations, validated new scope"

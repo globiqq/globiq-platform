@@ -21,6 +21,7 @@ PROTECTED_ROOTS = (
     'docs/03-system-design/unpacked-phase-archives/',
     'docs/04-ai-architecture/source-package/',
     'docs/08-mvp-implementation/source-package/',
+    'docs/09-backend-architecture/Backend-Architecture/',
 )
 
 

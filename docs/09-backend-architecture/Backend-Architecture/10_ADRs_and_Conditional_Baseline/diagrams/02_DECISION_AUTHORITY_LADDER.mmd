@@ -1,0 +1,7 @@
+flowchart TD
+  A[Founder accepted D1 policy: 30] --> B[Conditional Stage4-8 design]
+  B --> C[Stage9 reference or static evidence]
+  C --> D{Product tests and policy gates pass?}
+  D -->|No| E[Stage10 proposed baseline only]
+  D -->|Yes with competent signoff| F[Accepted ADR + validated scoped baseline]
+  E --> G[Stage11 conditional design + product validation backlog]

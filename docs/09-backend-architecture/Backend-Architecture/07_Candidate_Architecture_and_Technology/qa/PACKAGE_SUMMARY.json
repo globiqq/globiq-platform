@@ -1,0 +1,21 @@
+{
+  "package": "Globiq_Backend_S07_Candidate_Architecture_Technology_v0.1",
+  "date": "2026-11-25",
+  "scope": "Synthetic-only; no real customer/provider egress",
+  "status": "PREPARED_CONDITIONAL",
+  "source_counts": {
+    "modules": 12,
+    "seams": 16,
+    "drivers": 16
+  },
+  "artifact_counts": {
+    "framework_options": 3,
+    "architecture_comparison_rows": 23,
+    "risk_register": 14,
+    "spikes": 9,
+    "test_candidates": 50,
+    "proposed_adrs": 8
+  },
+  "runtime_tests_executed": 0,
+  "builder_mode": "package design, not implementation"
+}

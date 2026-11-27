@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/case_create.schema.json",
+  "title": "case_create",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "intent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "TRADE_DOCUMENT_REVIEW"
+      ]
+    }
+  },
+  "required": [
+    "intent_id",
+    "idempotency_key",
+    "case_title",
+    "purpose"
+  ]
+}

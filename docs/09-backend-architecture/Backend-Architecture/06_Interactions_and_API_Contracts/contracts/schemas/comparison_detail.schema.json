@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/comparison_detail.schema.json",
+  "title": "comparison_detail",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "representation": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "DETAILED_COMPARISON"
+      ]
+    },
+    "comparison_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "link_confirmation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lot_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "lot_ref"
+      ]
+    },
+    "comparison_outcome": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "NOT_RUN",
+        "INCONCLUSIVE",
+        "MATCHED",
+        "POTENTIAL_DISCREPANCY"
+      ]
+    },
+    "freshness": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "UNKNOWN"
+      ]
+    },
+    "current_reliance": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "QUALIFIED",
+        "HELD",
+        "UNKNOWN"
+      ]
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "invoice_value": {
+            "type": "number"
+          },
+          "packing_list_value": {
+            "type": "number"
+          },
+          "uom": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "field",
+          "invoice_value",
+          "packing_list_value",
+          "uom"
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "representation",
+    "comparison_id",
+    "source_versions",
+    "link_confirmation_id",
+    "scope",
+    "comparison_outcome",
+    "freshness",
+    "current_reliance",
+    "differences"
+  ]
+}

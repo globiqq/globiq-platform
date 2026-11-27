@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "REVIEW_REQUIRED",
+    "message": "Qualified review of this version is required.",
+    "request_id": "req-syn-1"
+  }
+}

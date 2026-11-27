@@ -1,0 +1,30 @@
+﻿from,to,cardinality,optionality,meaning,historical_behavior,status,source
+User,Membership,0..N over time,User may have no membership,At most one ACTIVE organization per user in current MVP,History retained across removed/rejoin,Accepted D1,D1-01/19
+Organization,Membership,0..N,At least one Admin protection applies,A membership belongs to exactly one Organization,Removed history retained,Accepted D1,D1-02/12
+Membership,AdminGrant,0..N historical; at most active validity per grant policy,Optional,Grant separate from operational role,Revoke event preserved,Accepted D1,D1-06/17
+Organization,TradeCase,0..N,TradeCase belongs to one Organization in MVP,Private tenant boundary,Case history remains,MVP candidate,MVP-SC
+TradeCase,Document,0..N,Case may be empty or evolving,One logical Document linked to one Case in MVP; do not infer cross-case sharing,Retain associations; reversion new DocumentVersion,Candidate,MVP-SC
+Document,DocumentVersion,1..N after first upload,No version before first upload candidate,Each version exactly one Document; source immutable,v1 preserved on v2,Accepted semantics,MVP-SC
+DocumentVersion,MakerContribution,1..N at least uploader,Unknown preparers can block qualification,"Each contribution version-scoped, person identity linked via qualified evidence","Append amendment, no silent replace",D1 accepted,D1-21/26/29
+DocumentVersion,EvidenceArtifact,1..N refs if source stored,May have unavailable locator not invented,Version ties to source evidence and content fingerprint,Old evidence retained under rights rules,Candidate,SD05
+DocumentVersion,ExtractionAttempt,0..N,No extraction before permission,Attempt refers to exact version/adapter,New attempts never change source version,Candidate,MVP-IF
+ExtractionAttempt,FieldCandidate,0..N,Extraction can fail or return unknown,"Candidate typed, state and evidence; never reviewer approval",New candidate collection not rewrite accepted review,Accepted semantics,MVP-SC
+DocumentVersion,ReviewEvent,0..N,Unreviewed normal,Review event for exact version/field set with independent checker,Append-only and qualified current reliance separate,Accepted semantics,D1-09/21
+ReviewEvent,EvidenceArtifact,0..N references,Evidence may be explicitly unavailable,Decision stores what evidence/coverage was reviewed,Historical references preserved,Candidate,SD05
+TradeCase,VersionScopeLink,0..N,Optional until confirmed,Same case and two exact versions but same case alone insufficient,Supersession and hold no history rewrite,Accepted semantics,D1-22/MVP-SC
+VersionScopeLink,DocumentVersion,exactly 2 for initial Invoice↔PL link,Both mandatory,"Ordered typed endpoints, same case, scoped lot/lines",New version needs new link,MVP slice constraint,MVP-SC
+VersionScopeLink,ReviewEvent,1..N qualified support refs,Precise cardinality by field coverage unresolved,Records dependent reviewer decisions for two versions,Do not retroactively rebind old link,Candidate,MVP-SC/D1-27
+TradeCase,ComparisonRequest,0..N,No compare until user requests,Explicit request by Contributor/Reviewer,Retries dedupe vs new re-check distinct,Accepted policy,D1-23
+ComparisonRequest,ComparisonRun,0..1 logically for one idempotent intent,May be rejected/NOT_RUN,Separate retry key vs fresh intent,"Outcome immutable, new run for recheck",Candidate,MVP-SC/D1
+ComparisonRun,VersionScopeLink,exactly 1 confirmed link per first-slice comparison,Must be qualified at execution,Includes exact link version/revision and rule snapshot,Old run still bound to old link,MVP slice candidate,MVP-SC
+ComparisonRun,ComparisonRuleVersion,"1..N rules, scope qualified",Requires at least one appropriate qualified rule to execute,Only actual applied rule versions listed,Old run never silently migrated,Candidate,MVP-SC
+ComparisonRun,Finding,0..N,MATCHED may have zero findings,Finding tied to exact run and field/scope,Disposition separate from immutable outcome,Accepted semantics,MVP-SC
+Finding,FindingDispositionEvent,0..N,Open unless disposition event,Closure requires reason/actor/rights per forthcoming policy,Historical disposition preserved,Candidate,MVP-SC
+DocumentVersion,ProvenanceAmendment,0..N,No amendments required for clean source,"Amendments change assessment, not document bytes",Old assessments preserved,Accepted D1,D1-26..29
+ProvenanceAmendment,QualificationHold,0..N,Not every submission triggers Hold,"Hold decision based on materiality/system guards, not submit alone",Lift records reason not history rewrite,Accepted D1,D1-27/30
+QualificationHold,ReviewEvent/VersionScopeLink/ComparisonRun,0..N dependent references,Only affected reliance can be held,"Dependency graph, not blanket Case shutdown",Preserve all historical records,Candidate,D1-27
+TradeFlowDatasetVersion,TradeFlowObservation,0..N,Dataset can be unqualified/empty,Country→product→country lineage with period and rights,Immutable dataset version,Candidate,MVP-SC
+SyntheticCatalogRelease,FictionalSupplierCard,0..N,Draft release may be empty,Cards synthetic and release-scoped,Old version retained per approved policy,Candidate,MVP-SC
+SyntheticCatalogRelease,FictionalProductCard,0..N,Draft release may be empty,Product cards fictional/release-scoped; may point to supplier card,New release not rewrite old claims,Candidate,MVP-SC
+SyntheticCatalogRelease,TradeFlowDatasetVersion,1..N source refs candidate,Qualified source required for derived claims,Source lineage with separated invented values,Version links preserved,Candidate,MVP-AG
+TradeCase,SyntheticCatalogRelease,NONE required,No mandatory use,RJ-02 independent from RJ-01; optional future explicit transfer only,No implicit sync,Accepted scope,MVP-SC/SD02

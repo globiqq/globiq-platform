@@ -1,0 +1,33 @@
+﻿id,invariant,enforcement_candidate,consistency_boundary,failure_behavior,test_id,source
+S4-I01,One ACTIVE organization per User (MVP),Membership writes must serialize/uniquely enforce active state,Membership transition,Reject competing activation; audit,S4-T01,D1
+S4-I02,REMOVED membership terminal,No reactivation of same membership ID,Membership lifecycle,New membership through onboarding/recovery,S4-T02,D1
+S4-I03,Admin grant distinct from operational role,No implicit Reviewer/Document access; no self role edit,Authorization decision,Deny + auditable reason,S4-T03,D1
+S4-I04,At least one protected Admin path,Last admin cannot be routinely removed; restricted recovery 2 people,Membership/Admin transactions,Block + restricted path,S4-T04,D1
+S4-I05,Org/resource/action/rights gates,Never use client tenant/role header as authority,Every protected command/read,Deny or hold affected action,S4-T05,D1/SD07
+S4-I06,Original DocumentVersion immutable,New source bytes require new version identity,Document intake,Reject in-place overwrite,S4-T06,MVP-SC
+S4-I07,Source version provenance traceable,Uploader and qualified makers distinct from issuer/rights owner,Version creation and amendments,Hold if independence unprovable,S4-T07,D1/SD05
+S4-I08,AI output never equals approved field,FieldCandidate immutable proposal/explicit uncertainty,Candidate ingestion,Reject auto-approval,S4-T08,MVP-SC
+S4-I09,Review scoped to exact version and independent human,Reviewer not version maker; changed role/membership no loophole,ReviewEvent commit,Deny or hold,S4-T09,D1-21/26
+S4-I10,Link exact two versions + scoped relationship,"Independent confirmer from makers of both, supported reviews and evidence",Link confirmation commit,Reject unqualified link,S4-T10,D1-22
+S4-I11,Same Case/PO not sufficient for link,Require shipment/lot/line mapping qualification,Link & comparison,NOT_RUN/HOLD,S4-T11,MVP-SC
+S4-I12,Comparisons explicit and rule/input qualified,Contributor or Reviewer requests; rule + UOM + rights + link,Comparison execution,NOT_RUN or qualified outcome,S4-T12,D1-23/MVP-SC
+S4-I13,New version never inherits review/link,Historic v1 stays; v2 review and link explicitly renewed,Version event,Mark affected old result STALE; no auto-run,S4-T13,MVP-SC
+S4-I14,Comparison Outcome vs Freshness vs Reliance distinct,HOLD does not rewrite MATCHED; STALE not generic hold,Comparison history + read,"Block current reliance, preserve history",S4-T14,D1-27
+S4-I15,Finding disposition cannot modify comparison outcome,CLOSED_WITH_REASON keeps source outcome,Finding transition,Reject mutation,S4-T15,MVP-SC
+S4-I16,Viewer summary lifecycle only if rights qualify,Never include finding counts/values/outcome/evidence,Result read projection,Deny/omit protected fields,S4-T16,D1-24/25
+S4-I17,Rights are action/derivative/purpose-scoped,Read != extract != train != disclose; UNKNOWN not allow,Every sensitive operation,Hold/deny affected operation,S4-T17,SD05/SD02
+S4-I18,Evidence amendments append not overwrite,Contributor/Reviewer submit; independent Reviewer qualifies,Provenance assessment,No silent history replacement,S4-T18,D1-28/29
+S4-I19,Protective hold limited and authoritative,"Triage evidence before human hold, trusted deterministic guard",Hold activation/effect-time,Block affected current reliance,S4-T19,D1-27/30; D1-31 proposed
+S4-I20,Hold propagation is dependency-aware,Other independent cases should not be blanket locked,Impact assessment,Reconcile incomplete graph; safe scope,S4-T20,D1-27
+S4-I21,Evidence locator UNAVAILABLE is first-class,No fabricated page/coordinates/confidence,Candidate/evidence store,Return unknown and explicit provenance,S4-T21,MVP-SC
+S4-I22,No permission of source implies derived rights,Catalog/summary/alerts preserve license limits,Derivation/publication,Do not disclose unqualified derived data,S4-T22,SD05
+S4-I23,Catalog never treated as real offer,"Fictional firms and visible DEMO label, no stock/price claim",Catalog publication and read,Reject misleading publication,S4-T23,MVP-SC
+S4-I24,Catalog source claim separated from fictional scenario values,Country trade flow not equivalent to origin or actual supplier,Catalog build/release,Unknown origin retained; audit transformation,S4-T24,MVP-SC
+S4-I25,No Search/Chatbot/Autonomous action in MVP,Browse list/details only; no automatic external effects,MVP capability boundary,Reject unsupported API/actions,S4-T25,MVP-TRACE
+S4-I26,Receipt subtype explicit,Unqualified subtype cannot run specialized rules,Document family classification,NOT_YET_QUALIFIED,S4-T26,MVP-SC
+S4-I27,All 15 families targets not all released,Only qualified families/subtypes allowed,Family release register,Explicit capability gate,S4-T27,MVP-AG
+S4-I28,Audit and decision coupled when consequential,Attempted protected action must not commit without required audit,Review/Link/Hold/Recovery,Rollback or reconcile unknown outcome,S4-T28,D1/Skill
+S4-I29,Identity challenge not based only on membership ID,Person identity continuity for maker-checker & recovery approvals,Review/Recovery,No two-account bypass when same person known,S4-T29,D1
+S4-I30,Source and record retention not invented,"Rights, deletion, expiry, legal hold are separate competent policies",Data lifecycle,Escalate before real-data use,S4-T30,SD05
+S4-I31,No unauthorized cross-case or cross-tenant evidence dereference,Resolve references under effective actor/purpose/rights,All evidence/read/derived URLs,Deny; no existence leakage,S4-T31,D1/SD07
+S4-I32,No automatic external acceptance inference,Sent != delivered != accepted; review != customs acceptance,Trade claim/disposition,Represent unknown precisely,S4-T32,BA09/SD02

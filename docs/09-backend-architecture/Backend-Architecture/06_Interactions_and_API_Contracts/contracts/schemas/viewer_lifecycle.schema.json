@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/viewer_lifecycle.schema.json",
+  "title": "viewer_lifecycle",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "representation": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "LIFECYCLE_SUMMARY"
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "execution_state": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "NOT_STARTED",
+            "PENDING",
+            "RUNNING",
+            "COMPLETED",
+            "UNKNOWN"
+          ]
+        },
+        "freshness": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "CURRENT",
+            "STALE",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "execution_state",
+        "freshness"
+      ]
+    }
+  },
+  "required": [
+    "representation",
+    "comparison"
+  ]
+}

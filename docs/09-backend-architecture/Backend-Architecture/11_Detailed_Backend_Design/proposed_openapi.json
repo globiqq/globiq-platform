@@ -1,0 +1,1216 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Globiq Backend Stage11 CONDITIONAL design subset",
+    "version": "0.1.0-candidate",
+    "description": "Non-deployable API sketch. No framework/auth provider selection; not a deployed endpoint spec. Server-side D1 authorization mandatory for every operation."
+  },
+  "x-status": "PROPOSED_NON_DEPLOYABLE",
+  "servers": [
+    {
+      "url": "https://example.invalid",
+      "description": "Non-routable documentation placeholder"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "UnselectedAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Illustrative only; actual session/OIDC mechanism NOT selected. NEVER trust body claims or this OAS scheme alone."
+      }
+    },
+    "schemas": {
+      "MinimalViewerSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "representation",
+          "comparison"
+        ],
+        "properties": {
+          "representation": {
+            "const": "LIFECYCLE_SUMMARY"
+          },
+          "comparison": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "execution_state",
+              "freshness"
+            ],
+            "properties": {
+              "execution_state": {
+                "type": "string"
+              },
+              "freshness": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "IntentAccepted": {
+        "type": "object",
+        "required": [
+          "intent_ref",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "intent_ref": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "PENDING",
+              "UNKNOWN"
+            ]
+          }
+        }
+      },
+      "SafeError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "request_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/trade-cases": {
+      "post": {
+        "operationId": "O09_CreateTradeCase",
+        "summary": "CreateTradeCase — Stage11 Candidate",
+        "description": "Private case in trusted tenant; Contributor/Reviewer create role tentative. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M03"
+        ],
+        "x-source-operation": "O09",
+        "x-contract-status": "PROPOSED_SCOPE_GATED",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          },
+          "202": {
+            "description": "Durably accepted intent only where asynchronous operation applies, NOT approval"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Placeholder: review source Stage6 schema; freeze after authority and framework choice."
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "O10_ListTradeCases",
+        "summary": "ListTradeCases — Stage11 Candidate",
+        "description": "Only permitted visible cases; Tenant-scoped cursor pagination. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M03"
+        ],
+        "x-source-operation": "O10",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          }
+        }
+      }
+    },
+    "/api/v1/trade-cases/{case_id}": {
+      "get": {
+        "operationId": "O11_GetTradeCase",
+        "summary": "GetTradeCase — Stage11 Candidate",
+        "description": "Authorized case projection; Resource-specific rights. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M03"
+        ],
+        "x-source-operation": "O11",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          }
+        }
+      }
+    },
+    "/api/v1/trade-cases/{case_id}/document-uploads": {
+      "post": {
+        "operationId": "O12_InitiateDocumentUpload",
+        "summary": "InitiateDocumentUpload — Stage11 Candidate",
+        "description": "Scoped upload intent; Rights checked before staging. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M04"
+        ],
+        "x-source-operation": "O12",
+        "x-contract-status": "PUBLIC_SYNTHETIC_ONLY",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          },
+          "202": {
+            "description": "Durably accepted intent only where asynchronous operation applies, NOT approval"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Placeholder: review source Stage6 schema; freeze after authority and framework choice."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/document-uploads/{upload_intent_id}/commit": {
+      "post": {
+        "operationId": "O13_CommitDocumentVersion",
+        "summary": "CommitDocumentVersion — Stage11 Candidate",
+        "description": "New immutable version+maker+audit; Atomic version + maker + audit. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M04"
+        ],
+        "x-source-operation": "O13",
+        "x-contract-status": "PUBLIC_SYNTHETIC_ONLY",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "upload_intent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          },
+          "202": {
+            "description": "Durably accepted intent only where asynchronous operation applies, NOT approval"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Placeholder: review source Stage6 schema; freeze after authority and framework choice."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/document-versions/{version_id}": {
+      "get": {
+        "operationId": "O14_GetDocumentVersion",
+        "summary": "GetDocumentVersion — Stage11 Candidate",
+        "description": "Rights-filtered metadata only; Metadata projection only. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M04"
+        ],
+        "x-source-operation": "O14",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          }
+        }
+      }
+    },
+    "/api/v1/document-versions/{version_id}/extraction-attempts": {
+      "post": {
+        "operationId": "O16_RequestExtraction",
+        "summary": "RequestExtraction — Stage11 Candidate",
+        "description": "New attempt tied to version; Durable intent; rights recheck. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M05"
+        ],
+        "x-source-operation": "O16",
+        "x-contract-status": "PUBLIC_SYNTHETIC_ONLY",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          },
+          "202": {
+            "description": "Durably accepted intent only where asynchronous operation applies, NOT approval"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Placeholder: review source Stage6 schema; freeze after authority and framework choice."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/extraction-attempts/{attempt_id}": {
+      "get": {
+        "operationId": "O17_GetExtractionAttempt",
+        "summary": "GetExtractionAttempt — Stage11 Candidate",
+        "description": "Status separate from review; No raw provider errors to FE. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M05"
+        ],
+        "x-source-operation": "O17",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          }
+        }
+      }
+    },
+    "/api/v1/document-versions/{version_id}/field-candidates": {
+      "get": {
+        "operationId": "O19_ListFieldCandidates",
+        "summary": "ListFieldCandidates — Stage11 Candidate",
+        "description": "Permitted evidence-aware candidate DTO; Field source rights. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M05"
+        ],
+        "x-source-operation": "O19",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          }
+        }
+      }
+    },
+    "/api/v1/document-versions/{version_id}/field-corrections": {
+      "post": {
+        "operationId": "O20_ProposeFieldCorrection",
+        "summary": "ProposeFieldCorrection — Stage11 Candidate",
+        "description": "Correction proposal only; Proposal != review. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M06"
+        ],
+        "x-source-operation": "O20",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          },
+          "202": {
+            "description": "Durably accepted intent only where asynchronous operation applies, NOT approval"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Placeholder: review source Stage6 schema; freeze after authority and framework choice."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/document-versions/{version_id}/reviews": {
+      "post": {
+        "operationId": "O21_ConfirmFieldReview",
+        "summary": "ConfirmFieldReview — Stage11 Candidate",
+        "description": "Append-only qualified review; Independent Reviewer + revision. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M06"
+        ],
+        "x-source-operation": "O21",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          },
+          "202": {
+            "description": "Durably accepted intent only where asynchronous operation applies, NOT approval"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Placeholder: review source Stage6 schema; freeze after authority and framework choice."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trade-cases/{case_id}/version-scope-links": {
+      "post": {
+        "operationId": "O22_ConfirmVersionScopeLink",
+        "summary": "ConfirmVersionScopeLink — Stage11 Candidate",
+        "description": "Exact pair and scoped link; Independent from both makers. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M07"
+        ],
+        "x-source-operation": "O22",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          },
+          "202": {
+            "description": "Durably accepted intent only where asynchronous operation applies, NOT approval"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Placeholder: review source Stage6 schema; freeze after authority and framework choice."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trade-cases/{case_id}/comparison-requests": {
+      "post": {
+        "operationId": "O23_RequestComparison",
+        "summary": "RequestComparison — Stage11 Candidate",
+        "description": "Explicit intent and scoped outcome; No qualified rule => NOT_RUN. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M08"
+        ],
+        "x-source-operation": "O23",
+        "x-contract-status": "PUBLIC_RULE_GATED",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          },
+          "202": {
+            "description": "Durably accepted intent only where asynchronous operation applies, NOT approval"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Placeholder: review source Stage6 schema; freeze after authority and framework choice."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/comparison-runs/{run_id}/rechecks": {
+      "post": {
+        "operationId": "O24_RequestExplicitRecheck",
+        "summary": "RequestExplicitRecheck — Stage11 Candidate",
+        "description": "Distinct new comparison intent; Fresh intent and eligible new snapshot. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M08"
+        ],
+        "x-source-operation": "O24",
+        "x-contract-status": "PUBLIC_RULE_GATED",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          },
+          "202": {
+            "description": "Durably accepted intent only where asynchronous operation applies, NOT approval"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Placeholder: review source Stage6 schema; freeze after authority and framework choice."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/comparison-runs/{run_id}": {
+      "get": {
+        "operationId": "O25_GetComparisonDetail",
+        "summary": "GetComparisonDetail — Stage11 Candidate",
+        "description": "Qualified detailed projection; Contributor/Reviewer detail projection. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M08"
+        ],
+        "x-source-operation": "O25",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          }
+        }
+      }
+    },
+    "/api/v1/comparison-runs/{run_id}/lifecycle-summary": {
+      "get": {
+        "operationId": "O26_GetComparisonLifecycleSummary",
+        "summary": "GetComparisonLifecycleSummary — Stage11 Candidate",
+        "description": "Lifecycle/freshness-only projection; Dedicated Viewer DTO. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M08"
+        ],
+        "x-source-operation": "O26",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MinimalViewerSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          }
+        }
+      }
+    },
+    "/api/v1/findings/{finding_id}": {
+      "get": {
+        "operationId": "O28_GetFinding",
+        "summary": "GetFinding — Stage11 Candidate",
+        "description": "Finding detail if qualified; Restricted detail. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M09"
+        ],
+        "x-source-operation": "O28",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "finding_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          }
+        }
+      }
+    },
+    "/api/v1/document-versions/{version_id}/provenance-amendments": {
+      "post": {
+        "operationId": "O31_SubmitProvenanceAmendment",
+        "summary": "SubmitProvenanceAmendment — Stage11 Candidate",
+        "description": "Submitted claim, no silent maker rewrite; No direct maker qualification. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M04"
+        ],
+        "x-source-operation": "O31",
+        "x-contract-status": "PUBLIC_CONDITIONAL",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          },
+          "202": {
+            "description": "Durably accepted intent only where asynchronous operation applies, NOT approval"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Placeholder: review source Stage6 schema; freeze after authority and framework choice."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/demo/catalog": {
+      "get": {
+        "operationId": "O39_BrowseSyntheticCatalog",
+        "summary": "BrowseSyntheticCatalog — Stage11 Candidate",
+        "description": "Read-only demo list, no search; No search; qualified immutable release only. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M11"
+        ],
+        "x-source-operation": "O39",
+        "x-contract-status": "PUBLIC_AFTER_RELEASE",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          }
+        }
+      }
+    },
+    "/api/v1/demo/catalog/items/{item_id}": {
+      "get": {
+        "operationId": "O40_GetSyntheticCatalogItem",
+        "summary": "GetSyntheticCatalogItem — Stage11 Candidate",
+        "description": "Demo detail for qualified release; No real supplier assertions. D1 rights/tenant/role/hold checked server-side.",
+        "tags": [
+          "M11"
+        ],
+        "x-source-operation": "O40",
+        "x-contract-status": "PUBLIC_AFTER_RELEASE",
+        "x-secure-authorizer-required": true,
+        "security": [
+          {
+            "UnselectedAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success subject to effect-time authorization and committed state. No commercial certification."
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Authorization denied safely"
+          },
+          "409": {
+            "description": "Business/version/hold conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable / not qualified"
+          }
+        }
+      }
+    }
+  }
+}

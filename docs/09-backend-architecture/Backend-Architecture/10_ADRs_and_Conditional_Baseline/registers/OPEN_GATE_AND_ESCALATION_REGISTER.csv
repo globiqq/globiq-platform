@@ -1,0 +1,13 @@
+﻿id,priority,decision_or_evidence,qualified_owner,safe_default,when_must_escalate,status
+G10-01,P0,Real-customer document and external AI/data egress rights,Founder + rights holder + qualified privacy/security counsel if needed,BLOCK_REAL_DATA,Before any real document upload or provider access,OPEN
+G10-02,P0,Reviewer org-wide confidentiality with real customers,Founder + affected customer representative / privacy competent owner,SYNTHETIC_ONLY,Before real customer pilot,OPEN
+G10-03,P0,Rule publisher/qualification authority,Founder + competent trade expert,DISABLE_REAL_RULE_PUBLICATION,Before first commercially relied-on comparison rule,OPEN
+G10-04,P0,Finding closer/closure reason authority,Founder + competent trade expert,DISABLE_FINDING_DISPOSITION,Before closure workflow is enabled,OPEN
+G10-05,P0,Two independent identified emergency recovery operators,Founder + represented-org authority + two verified humans,BLOCK_REAL_RECOVERY_EXECUTION,Before recovery can be operated,OPEN
+G10-06,P0,Actual backend vertical slice and Stage8 P0 security suite,Backend + Aya QA,NO_ARCHITECTURE_ACCEPTANCE,Stage9 acceptance,OPEN
+G10-07,P0,"Framework A/B (Django/DRF vs FastAPI), PostgreSQL tenant tests",Backend + QA + DevOps,NO_FINAL_TECH_LOCK,Before Stage11 physical implementation lock,OPEN
+G10-08,P0,"Object storage security, signed URL revocation, integrated restore",Backend + QA + DevOps,NO_REAL_FILE_RELEASE,Before data-bearing rollout,OPEN
+G10-09,P1,OCR quality/source evidence and crash-resilient processing,Ragab AI + Backend + QA,CANDIDATES_ONLY_NO_QUALIFIED_COMPARISON,Before operational AI claim,OPEN
+G10-10,P1,"Load, concurrency, SLO, RTO/RPO and budget",Founder + DevOps + QA,MEASURES_TBD,Before availability promises/sizing,OPEN
+G10-11,P0,Browse-only fictional catalogue provenance and publication rights,Founder + Dataset rightsholder + AI/Data,NO_PUBLIC_UNQUALIFIED_CATALOG,Before any public catalog release,OPEN
+G10-12,P0,Business/customer scope signoff for non-synthetic exports,Founder + recipient/source rights holder,BLOCK_EXPORT_DISCLOSURE,Before external export or derivative sharing,OPEN

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/hold_resolution.schema.json",
+  "title": "hold_resolution",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "hold_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessment_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "DISPROVED",
+        "CONFIRMED",
+        "UNRESOLVED"
+      ]
+    },
+    "resolution_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_hold_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_evidence_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "hold_id",
+    "assessment_ref",
+    "resolution",
+    "resolution_reason",
+    "expected_hold_revision",
+    "expected_evidence_revision",
+    "intent_id",
+    "idempotency_key"
+  ]
+}

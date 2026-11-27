@@ -1,0 +1,25 @@
+{
+  "attempt_id": "att-syn-1",
+  "document_version_id": "dv-syn-inv-v1",
+  "document_type": "COMMERCIAL_INVOICE",
+  "purpose": "DOCUMENT_EXTRACTION",
+  "requested_fields": [
+    "supplier_name",
+    "buyer_name",
+    "invoice_number",
+    "po_number",
+    "total_value",
+    "currency",
+    "incoterms",
+    "item_description",
+    "quantity",
+    "uom",
+    "net_weight",
+    "gross_weight"
+  ],
+  "family_profile_revision": "profile-syn-inv-r1",
+  "content_access": "BACKEND_AUTHORIZED_SCOPED_REFERENCE",
+  "content_ref": "synthetic-content-ref-1",
+  "input_digest": "sha256:synthetic-fixture-not-real-file",
+  "rights_evaluation_ref": "rights-syn-1"
+}

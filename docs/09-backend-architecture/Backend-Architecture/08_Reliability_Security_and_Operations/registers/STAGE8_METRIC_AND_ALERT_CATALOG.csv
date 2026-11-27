@@ -1,0 +1,17 @@
+﻿id,signal,owner,safe_dimensions,alert_condition,severity_candidate,runbook,numeric_threshold,implemented
+M01,api_route_latency,Backend+DevOps,"route-template,status-class","p50/p95/p99, no target",P1,RB01,TBD_BY_OWNER,NO
+M02,authorization_denied,Backend,"operation,reason-class",unexpected denial patterns,P0 if exposure,RB06,TBD_BY_OWNER,NO
+M03,protected_command_transition,Backend,"command-class,outcome",unknown and failed effects,P1,RB03,TBD_BY_OWNER,NO
+M04,mandatory_audit_failure,Backend+DevOps,operation-class,any observed mandatory audit failure for committed mutation,P0,RB03,TBD_BY_OWNER,NO
+M05,hold_projection_age,Backend,projection-class,lag > approved tolerance; effect guard never stale,P0 if bypass,RB04,TBD_BY_OWNER,NO
+M06,upload_failure_and_bytes,Backend+DevOps,reason-class,error trend/quota,P1,RB05,TBD_BY_OWNER,NO
+M07,object_integrity_mismatch,Backend+DevOps,object-class,mismatch on protected version,P0,RB05,TBD_BY_OWNER,NO
+M08,oldest_job_age,Ragab+Samar,job-class,above agreed age threshold TBD,P1,RB02,TBD_BY_OWNER,NO
+M09,expired_lease_and_retry,Backend+Ragab,attempt-class,retry storm or stuck job,P1,RB02,TBD_BY_OWNER,NO
+M10,ocr_provider_429_unknown,Ragab,provider-class/status,quota or remote outcome unknown,P1,RB02,TBD_BY_OWNER,NO
+M11,invalid_ai_schema,Ragab+QA,pipeline-revision,schema drift/unsafe payload,P1,RB02,TBD_BY_OWNER,NO
+M12,comparison_not_run_or_inconclusive,Backend,rule-class,"qualified coverage indicator, not uptime",P2,RB04,TBD_BY_OWNER,NO
+M13,current_reliance_held_stale,Backend,state-class,operational review backlog restricted,P2,RB04,TBD_BY_OWNER,NO
+M14,catalog_release_failure,Backend+Ragab,release-state,unqualified release or rollback,P1,RB08,TBD_BY_OWNER,NO
+M15,backup_age_and_restore_mismatch,Samar+QA,environment,unverified backup/drill/integrity,P0 if failed restore,RB07,TBD_BY_OWNER,NO
+M16,cost_per_qualified_case,Founder+Ragab,cost-class,numerator/denominator valid after measurement,P2,RB02,TBD_BY_OWNER,NO

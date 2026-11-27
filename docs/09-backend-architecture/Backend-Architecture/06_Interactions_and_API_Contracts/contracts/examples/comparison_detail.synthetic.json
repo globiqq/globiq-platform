@@ -1,0 +1,23 @@
+{
+  "representation": "DETAILED_COMPARISON",
+  "comparison_id": "cmp-syn-1",
+  "source_versions": [
+    "dv-syn-inv-v1",
+    "dv-syn-pl-v1"
+  ],
+  "link_confirmation_id": "link-syn-1",
+  "scope": {
+    "lot_ref": "LOT-SYN-A"
+  },
+  "comparison_outcome": "POTENTIAL_DISCREPANCY",
+  "freshness": "CURRENT",
+  "current_reliance": "QUALIFIED",
+  "differences": [
+    {
+      "field": "quantity",
+      "invoice_value": 100,
+      "packing_list_value": 110,
+      "uom": "carton"
+    }
+  ]
+}

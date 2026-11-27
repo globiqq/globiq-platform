@@ -1,0 +1,17 @@
+﻿seam_id,meaning,source_owner,counterparty,fault_injection,required_oracle,runtime_status
+S01,CreateCase eligibility,BE-M03,BE-M01/BE-M02,Membership revoke between CreateCase check and commit,Effect-time active role+tenant authority denies stale request,NOT_RUN
+S02,Attach immutable version,BE-M04,BE-M03/BE-M02,"Blob persisted, Version commit fails","No visible version, orphan reconcile + exact checksum",NOT_RUN
+S03,Request permitted extraction,BE-M05,BE-M04/BE-M02,Rights revoked after extraction intent queued,No scoped object/provider processing at dispatch,NOT_RUN
+S04,Return candidates and evidence,EXT-AI-DATA,BE-M05,Duplicated/wrong-attempt extraction callback,Reject wrong version/digest; AI never approves,NOT_RUN
+S05,Approve reviewed fields,BE-M06,BE-M04/BE-M05/BE-M02/BE-M10,Maker contributes before approval in another session,Review event blocked by current provenance/hold,NOT_RUN
+S06,Confirm exact version-scope link,BE-M07,BE-M06/BE-M04/BE-M10,Link confirmer is maker of PackingList v1,No approved version/scope link,NOT_RUN
+S07,Run qualified comparison,BE-M08,BE-M07/BE-M06/BE-M02/BE-M10,Compare and active Hold race,No qualified new run; old result unchanged,NOT_RUN
+S08,Record findings,BE-M09,BE-M08,Finding record delivered twice,No duplicate fact per comparison/rule intent,NOT_RUN
+S09,Close finding with reason,BE-M09,BE-M02/BE-M12,Admin attempts Finding closure without policy,Denied; no status change,NOT_RUN
+S10,Submit maker amendment and triage,BE-M04,BE-M10,Malicious duplicate provenance submission,"Audit claim without changing Maker set, dedup and triage",NOT_RUN
+S11,Protective hold/current reliance,BE-M10,BE-M06/BE-M07/BE-M08,Hold projection lag under high concurrency,All protected effects check authoritative hold,NOT_RUN
+S12,Qualified synthetic release import,BE-M11,EXT-AI-DATA/BE-M02,Catalog release with unqualified fictional origin,No public misleading supplier; rollback/hold,NOT_RUN
+S13,Rights-filtered projections,EXT-FE,BE-M02 + owner,Viewer accesses detailed compare JSON,No outcome/count/raw evidence fields; tenant filtered,NOT_RUN
+S14,Mandatory decision audit,ALL,BE-M12,Protected mutation audit table unavailable,No committed side effect without durable mandatory audit,NOT_RUN
+S15,Secure recovery authority,BE-M01,BE-M12/BE-M02,Same human as recovery verifier and approver,No recovery execution,NOT_RUN
+S16,New version effects on freshness,BE-M04,BE-M08/BE-M10,Invoice v2 introduced during old v1 compare,"v1 run historical, freshness STALE, no implicit recheck",NOT_RUN

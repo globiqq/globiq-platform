@@ -1,0 +1,15 @@
+﻿id,severity,risk,mitigation,gate_or_spike,owner,status
+AR-01,High,Unreviewed framework selection despite no backend executable,Django vs FastAPI executable spike; no final lock,SP-01,Founder/Backend + Aya,OPEN
+AR-02,Critical,Cross-org / field leak in joined queries and DTOs,App-level strict tenant/resource rights; RLS only after tests,SP-02/SP-06,Backend/QA,OPEN
+AR-03,High,Hidden duplicate writes to review/link/hold,Single owners and import boundary checks,SP-01,Backend,OPEN
+AR-04,High,OCR request blocks interactive core or retries cause duplication,"Durable job intent, optional separate worker, at least once idempotency",SP-04,Backend/Ragab/Samar,OPEN
+AR-05,Critical,Private PDF leaked via signed URL after revocation,Proxy/lease threat model and verification,SP-03,Backend/Samar/QA,OPEN
+AR-06,Critical,Provenance Hold delayed in async projections,Authoritative effect-time guard and audit consistency,SP-06,Backend/QA,OPEN
+AR-07,High,Misleading platform claims (AI verified supplier/compliance),Synthetic-only catalog and deterministic rule gate,SP-05,Founder/Ragab,OPEN
+AR-08,High,Cost and capacity not grounded in workload,Measure 18 WL items and human review cost,SP-09,Founder/Samar,OPEN
+AR-09,Critical,Real data processed without permissions,Data rights hold; no provider egress,BG-01,Rights holder,BLOCKED_REAL_DATA
+AR-10,High,Recovery shortcut bypasses dual-human rule,No emergency recovery execution until operators/proof,BG-05,Founder/Rights authority,BLOCKED_RECOVERY
+AR-11,High,Bad retry assumption publishes duplicate ComparisonRun,Intent-bound idempotency and reconcile UNKNOWN,SP-04/SP-06,Backend/QA,OPEN
+AR-12,High,Scope creep adding search/agent/transactions,Strict MVP scope and ADR decision reviews,Stage10,Founder,MONITOR
+AR-13,High,Backup DB without source PDFs or audit lineage,Restore drill verifies relational+blob reference reconstruction,SP-08,Samar/QA,OPEN
+AR-14,High,Rule author or Finding closer invented by framework design,Keep mutations blocked; founder+qualified expert gate,BG-03/BG-04,Founder/Domain owner,BLOCKED_MUTATIONS

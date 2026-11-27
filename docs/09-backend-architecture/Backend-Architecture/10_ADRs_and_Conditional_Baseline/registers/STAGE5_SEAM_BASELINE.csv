@@ -1,0 +1,17 @@
+﻿seam_id,initiator,provider_or_consumer,business_meaning,consistency,failure_guard,physical_transport,integration_test
+S01,BE-M03,BE-M01/BE-M02,CreateCase eligibility,Synchronous qualification before case state commit,Denied/no cross-tenant case leak,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S02,BE-M04,BE-M03/BE-M02,Upload exact version into authorized case,Synchronous case/source/rights checks; content storage path separately controlled,No original overwrite; no uploaded file meaning authenticity,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S03,BE-M05,BE-M04/BE-M02,Request extraction for allowed version,Async eligible candidate; no mechanism selected,No external processing on unknown rights; attempt failed/unknown,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S04,EXT-AI-DATA,BE-M05,Return extraction candidates and evidence states,Correlated version/request and pipeline revision,Reject stale/mismatched/unsafe payload,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S05,BE-M06,BE-M04/BE-M05/BE-M02/BE-M10,Approve reviewed field scope,"Effect-time rights, maker revision and hold gate","HOLD or DENY, never silent inherited approval",NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S06,BE-M07,BE-M06/BE-M04/BE-M10,Confirm exact version+scope link,Two version reviewer checks and scoped confirmation,No confirmed link on shared PO alone,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S07,BE-M08,BE-M07/BE-M06/BE-M02/BE-M10,Request/run qualified comparison,Explicit intent; immutable input snapshot and rule revision,NOT_RUN/INCONCLUSIVE vs MATCHED; idempotent retry,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S08,BE-M09,BE-M08,Capture qualified run findings,Within protected result creation or consistent follow-on,No False Finding/Run mutation,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S09,BE-M09,BE-M02/BE-M12,Close finding with reason,Qualified actor TBD; history preserved,Never rewrite comparison outcome,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S10,BE-M04,BE-M10,Submit maker amendment and request triage,Append claim then qualified triage; NO auto hold on submission,Abuse/cross tenant denied,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S11,BE-M10,BE-M06/BE-M07/BE-M08,Hold impact & reliance check,Authoritative guarded reads at effect time,No reliance during delayed projection,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S12,BE-M11,EXT-AI-DATA/BE-M02,Import permitted versioned synthetic release,Release snapshot validated before publish,Synthetic/real data contamination => reject,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S13,EXT-FE,BE-M02 + data owner,Fetch role & rights filtered projections,Allowlist Viewer summary; field-by-field,Prevent detail/ID/enumeration leaks,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S14,All protected module commands,BE-M12,Required decision audit,Commit consistency boundary; no mechanism chosen,Fail protected commit on required audit failure,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S15,BE-M01,BE-M12/BE-M02,Admin recovery authorization,Independent two-person recovery and immutable plan,No universal admin bypass,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT
+S16,BE-M04,BE-M08/BE-M10,New version affects prior comparisons,Freshness derived safely from version refs; projection can reconcile,No auto recheck; no false CURRENT,NOT_FINALIZED,NOT_EXECUTED_ON_PRODUCT

@@ -1,0 +1,42 @@
+﻿operation_id,operation,source_owner,kind,seams,priority,auth_guard,failure_oracle,runtime_validation,contract_authority
+O01,CreateOrganization,M01,COMMAND,S01,P0,"Founder bootstrap, uniqueness, audit","Org+AdminGrant+Contributor exactly once, audit",NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O02,IssueInvitation,M01,COMMAND,S01,P0,"Admin authority, target eligibility",Single scoped invitation token/audit,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O03,AcceptInvitation,M01,COMMAND,S01,P0,"Token, person, concurrency, active org",Exactly one ACTIVE Membership,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O04,ChangeNonAdminRole,M01,COMMAND,S01,P0,Not self/admin target; effect time,No unauthorized grant and no self change,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O05,SuspendOrRemoveMember,M01,COMMAND,S01,P0,No last-admin; removed terminal,Last admin retained and revoked job held,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O06,ProposeRecoveryPlan,M01,COMMAND,S15,P1,Organization authority and actor identity,No executable plan without proof,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O07,VerifyRecoveryPlan,M01,DECISION,S15,P1,"Distinct actual person, evidence",Two distinct verified humans,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O08,ApproveAndExecuteRecoveryPlan,M01,COMMAND,S15,P1,"No universal bypass, revision, audit",No admin bypass or duplicate grant,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O09,CreateTradeCase,M03,COMMAND,S01,P0,"Active role, rights, purpose",No case in unauthorized tenant,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O10,ListTradeCases,M03,QUERY,S13,P0,Rights and tenant at read,Org B invisible incl count,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O11,GetTradeCase,M03,QUERY,S13,P0,Do not reveal other tenant,No object existence disclosure,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O12,InitiateDocumentUpload,M04,COMMAND,S02,P0,"Rights, file type, size, purpose",No upload session for forbidden source,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O13,CommitDocumentVersion,M04,COMMAND,"S02,S16",P0,"Exact file ref/digest, org/case, roles",No orphan exposed as committed version,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O14,GetDocumentVersion,M04,QUERY,S13,P0,Separate evidence/file download grant,No protected version metadata disclosure,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O15,ReadEvidenceArtifact,M04,QUERY,S13,P1,Source/purpose/recipient authorization,Revoked principal cannot fetch object,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O16,RequestExtraction,M05,COMMAND,S03,P0,Rights before provider processing,Committed intent discoverable,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O17,GetExtractionAttempt,M05,QUERY,"S03,S13",P0,Tenant/rights projection,Never leak other tenant attempt,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O18,SubmitExtractionResult,M05,PROPOSAL,S04,P0,"Worker identity, attempt/version, evidence",One candidate result on exact source,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O19,ListFieldCandidates,M05,QUERY,S13,P0,No approval by AI status,Source-attributable only,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O20,ProposeFieldCorrection,M06,COMMAND,S05,P0,No original mutation,No overwrite of new reviewed value,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O21,ConfirmFieldReview,M06,COMMAND,S05,P0,"Maker set, exact version, rights, holds",No self-approval,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O22,ConfirmVersionScopeLink,M07,COMMAND,S06,P0,"Independent of both, review refs, mapping",No unqualified confirmed link,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O23,RequestComparison,M08,COMMAND,S07,P0,Exact link/rule/unit/rights/hold,Exactly one C per intent,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O24,RequestExplicitRecheck,M08,COMMAND,"S07,S16",P0,New version and link qualified,Stale old result immutable,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O25,GetComparisonDetail,M08,QUERY,S13,P0,Fields/evidence rights; hold not hidden,No detail for unauthorized user,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O26,GetComparisonLifecycleSummary,M08,QUERY,S13,P0,No outcome/counts/values/ids,No outcome/count/source identifiers,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O27,RecordFindingFromRun,M09,FACT,S08,P0,No comparison outcome mutation,One qualified finding per intended rule identity,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O28,GetFinding,M09,QUERY,S13,P0,No evidence rights inheritance,No unauthorized finding content,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O29,ProposeFindingDisposition,M09,COMMAND,S09,P1,No implied authority to close,Finding original status not auto-closed,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O30,RecordFindingDisposition,M09,COMMAND,S09,P1,Role/rights unresolved; deny for now,No unauthorized closure,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O31,SubmitProvenanceAmendment,M04,COMMAND,S10,P0,Version and evidence rights; audit,Qualified set unchanged pending assessment,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O32,RecordTriageAssessment,M10,DECISION,"S10,S11",P1,Cannot adjudicate own conflict,No self-clearance,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O33,ActivateProtectiveHold,M10,COMMAND,S11,P0,"Server-derived scope, version checks",Affected compare denied even with lag,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O34,ResolveQualificationHold,M10,COMMAND,S11,P1,"Actor independent, rights, revisions",No stale or blanket hold release,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O35,EvaluateCurrentReliance,M10,DECISION,S11,P0,Authoritative holds at effect time,Current hold always enforced,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O36,AssessComparisonFreshness,M08,DERIVATION,S16,P0,No auto re-check; no outcome rewrite,Outcome unchanged; stale flagged,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O37,SubmitSyntheticCatalogRelease,M11,PROPOSAL,S12,P0,Fixture vs trade-derived distinction,No real supplier claims,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O38,QualifyAndPublishCatalogRelease,M11,COMMAND,S12,P0,No real supplier/offer claims,No mixed release or unqualified publication,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O39,BrowseSyntheticCatalog,M11,QUERY,"S12,S13",P0,"Synthetic labels, source rights",No invented supplier/trade claims,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O40,GetSyntheticCatalogItem,M11,QUERY,"S12,S13",P0,No verified supplier claims,Consistent fictional item origin,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC
+O41,RecordRequiredDecisionAudit,M12,FACT,S14,P0,No raw docs in audit,No committed protected effect without audit,NOT_TESTED_ON_GLOBIQ_BACKEND,CANDIDATE_NOT_ENDPOINT_SPEC

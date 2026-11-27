@@ -1,0 +1,17 @@
+adr,title,source,stage9_readiness,review_gate,product_approved
+S7-ADR-01,Domain-modular core,S7,PROPOSED_NOT_VERIFIED,"SP-01/SP-02; changes in team topology, confidentiality or scale",NO
+S7-ADR-02,Relational authoritative state,S7,PROPOSED_NOT_VERIFIED,SP-02; client isolation/legal or query scaling evidence,NO
+S7-ADR-03,Framework shortlist,S7,PROPOSED_NOT_VERIFIED,"SP-01; measured team familiarity, maintainability, contract test",NO
+S7-ADR-04,Protected API boundary,S7,PROPOSED_NOT_VERIFIED,SP-01/SP-06; other clients or transport needs,NO
+S7-ADR-05,Document job dispatch,S7,PROPOSED_NOT_VERIFIED,"SP-04; backlog, provider 429, restart and ops costs",NO
+S7-ADR-06,Private source storage,S7,PROPOSED_NOT_VERIFIED,SP-03; source rights/provider region,NO
+S7-ADR-07,Versioned deterministic comparison,S7,PROPOSED_NOT_VERIFIED,SP-05 + founder/specialist gate,NO
+S7-ADR-08,No premature infrastructure,S7,PROPOSED_NOT_VERIFIED,"Stage8/9 load observations, validated new scope",NO
+S8-ADR-01,Fail-closed protected effects and scoped degradation,S8,PROPOSED_NOT_VERIFIED,SP-06 authorization outage/hold race; no unrelated blanket outage,NO
+S8-ADR-02,Intent-bound idempotency and durable job/outbox candidate,S8,PROPOSED_NOT_VERIFIED,SP-04 commit/ACK crash; same-key different payload; provider unknown,NO
+S8-ADR-03,"Private immutable source, staged upload and digest reconciliation",S8,PROPOSED_NOT_VERIFIED,"SP-03 revoke download, malware fixture, DB/blob restore mismatch",NO
+S8-ADR-04,Redacted telemetry and mandatory audit separation,S8,PROPOSED_NOT_VERIFIED,"Leak scan, audit gap fault injection, correlate incidents",NO
+S8-ADR-05,Multi-component backup and verified restore drills,S8,PROPOSED_NOT_VERIFIED,"SP-08 DB+blob+audit restore, hash and state assertions",NO
+S8-ADR-06,Bounded retry and tenant-fair resource budgets,S8,PROPOSED_NOT_VERIFIED,SP-07 overload fairness and SP-09 costs,NO
+S8-ADR-07,No emergency authorization bypass,S8,PROPOSED_NOT_VERIFIED,BG-05 named distinct operators; adversarial recovery tests,NO
+S8-ADR-08,Synthetic-first protected delivery gates,S8,PROPOSED_NOT_VERIFIED,BG-01 rights evidence and P0 security/restore tests,NO

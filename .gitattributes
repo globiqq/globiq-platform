@@ -21,6 +21,7 @@
 /docs/03-system-design/unpacked-phase-archives/** -text
 /docs/04-ai-architecture/source-package/** -text
 /docs/08-mvp-implementation/source-package/** -text
+/docs/09-backend-architecture/Backend-Architecture/** -text
 # BA original stage baselines live under source-package/source_baselines/;
 # matched explicitly so a relocation keeps protection.
 **/source_baselines/** -text

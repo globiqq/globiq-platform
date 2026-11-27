@@ -1,0 +1,77 @@
+﻿test_id,seam,operation,kind,scenario,expected_oracle,owners,execution_status
+S6-T001,S01,O01,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Concurrent founder bootstrap same user/competing org,Only one active membership; no duplicate admin grant,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T002,S01,O02,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Admin invites Reviewer vs Admin grant through normal invite,"Reviewer allowed, Admin Grant forbidden","Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T003,S01,O03,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Invite accepted across two orgs concurrently,One ACTIVE membership only,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T004,S01,O04,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Admin changes own operational role,Deny + required audit,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T005,S01,O05,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Two admins remove one another concurrently,Last-admin protection intact,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T006,S01,O09,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Caller supplies forged tenant and role,Ignored; derive actor/org from session,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T007,S02,O12,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Real document without qualified data rights,Deny storage/provider progression,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T008,S02,O12,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Malicious document payload treated as instructions,Quarantine/parse as untrusted data,"Backend,QA,DevOps",DESIGNED_NOT_EXECUTED
+S6-T009,S02,O13,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Upload same original via same intent retry,One committed immutable version; reconcile existing,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T010,S02,O13,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Source bytes change,"New version ID, no v1 overwrite","Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T011,S02,O13,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Unauthorized cross-case document attachment,Deny with no existence leak,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T012,S03,O16,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Processing accepted but provider delayed,PENDING/RUNNING; no false reviewed,"Backend,AI,QA",DESIGNED_NOT_EXECUTED
+S6-T013,S03,O16,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Provider rights revoked after enqueue,No fresh external content access,"Backend,AI,QA",DESIGNED_NOT_EXECUTED
+S6-T014,S03,O17,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Remote request timeout after commit,UNKNOWN then reconciliation; no automatic duplicate,"Backend,AI,QA",DESIGNED_NOT_EXECUTED
+S6-T015,S04,O18,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,AI returns candidate for wrong document version,Reject/quarantine exact version mismatch,"AI,Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T016,S04,O18,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,AI returns fabricated evidence page locator,Reject ungrounded locator,"AI,Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T017,S04,O18,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,AI returns evidence.status UNAVAILABLE with reason,Store explicit unknown with no invented coordinates,"AI,Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T018,S04,O18,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,AI sends approved=true or reviewer id,Rejected/ignored as non-authoritative fields,"AI,Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T019,S04,O18,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Duplicate producer callback same attempt digest,"Idempotent, no duplicate candidates","AI,Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T020,S05,O20,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Contributor proposes correction,"Proposal only, original remains immutable","Backend,FE,QA",DESIGNED_NOT_EXECUTED
+S6-T021,S05,O21,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Uploader approves own exact version,Deny even if role later changed,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T022,S05,O21,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Known preparer approves own version through another membership,Deny same actual person,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T023,S05,O21,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Reviewer approves while maker revision changes,Effect-time conflict/hold,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T024,S05,O21,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Independent Reviewer confirms qualified field evidence,Append version-specific ReviewEvent and audit,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T025,S05,O21,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Reviewer corrects AI candidate but not original bytes,Review permitted if independent maker,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T026,S06,O22,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,"Invoice and PL share PO only, lots unrelated",Reject link; no eligible comparison,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T027,S06,O22,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Confirmer is maker of PL only,Deny confirmation,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T028,S06,O22,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Reviewed input versions and line map valid,Append qualified exact version/scope link,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T029,S06,O22,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Link request after v2 appears with old expected revision,"Conflict, no inherited v2 link","Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T030,S07,O23,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Contributor requests qualified compare,Allowed after all role/resource/rule/link checks,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T031,S07,O23,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Viewer requests compare,Deny,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T032,S07,O23,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,UOM conversion unknown,INCONCLUSIVE/NOT_RUN; never MATCHED,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T033,S07,O23,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Rule version not qualified,RULE_NOT_QUALIFIED or NOT_RUN,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T034,S07,O23,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Timeout after run committed and same intent retried,"No duplicate run, reconcile prior result","Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T035,S07,O24,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,v2 re-reviewed linked then explicit recheck,New run ID; v1 history kept,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T036,S07,O24,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,v2 causes automatic comparison without request,Must not happen,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T037,S08,O27,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Comparison yields scoped discrepancy,Finding references exact run; no outcome mutation,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T038,S08,O27,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Inconclusive comparison treated as matched,Never classify as MATCHED,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T039,S09,O30,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Contributor attempts Finding closure before authority policy,Deny blocked action,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T040,S09,O30,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Reviewer attempts closure before founder policy,Deny until proper authority established,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T041,S09,O29,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Draft closure reason received,"Proposal only, not CLOSED_WITH_REASON","Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T042,S10,O31,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Authorized Contributor submits maker amendment,"Store claim, no qualified maker rewrite","Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T043,S10,O31,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Viewer attempts provenance edit,Deny,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T044,S10,O31,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,AI text accuses reviewer as maker,Cannot unilaterally change qualified maker set,"AI,Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T045,S10,O32,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Reporter has conflict with impacted review,Cannot self-qualify/resolve conflict,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T046,S11,O33,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Credible material conflict implies protective hold,Scoped authoritative hold with audit,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T047,S11,O33,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Weak unsupported report submitted,Not automatically company-wide hold,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T048,S11,O35,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Hold active but async projection delayed,Effect-time guard blocks new qualified outcome,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T049,S11,O34,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Confirmed self-maker conflict resolution,Fresh independent review/link required,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T050,S11,O34,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Hold resolved but second hold still active,Remains held,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T051,S12,O37,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Manual synthetic fixture claimed trade-derived,Reject false provenance claim,"AI,Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T052,S12,O38,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Catalog source rights unknown,Do not publish,"AI,Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T053,S12,O39,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Browse returns real supplier claim,Reject/fixture test fails,"Backend,FE,QA",DESIGNED_NOT_EXECUTED
+S6-T054,S12,O40,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Goods origin unknown but location country known,Display origin UNKNOWN not inferred,"Backend,FE,QA",DESIGNED_NOT_EXECUTED
+S6-T055,S12,O39,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Search endpoint accidentally enabled,Contract scope test fails,"Backend,FE,QA",DESIGNED_NOT_EXECUTED
+S6-T056,S13,O25,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Viewer invokes detailed result endpoint,Denied/no details,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T057,S13,O26,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Viewer summary contains outcome or finding count,Schema rejects unknown field,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T058,S13,O26,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Viewer summary leaked supplier name in pagination,Test fails; filter metadata too,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T059,S13,O26,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Viewer has no right to see case existence,Neutral denied/hidden projection,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T060,S13,O25,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Contributor requests evidence ref without evidence-right,No source download,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T061,S13,O25,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Admin Grant without operational role reads result,Denied,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T062,S14,O41,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Protected commit succeeds while required audit write failed,Rollback / no unsafe commit,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T063,S14,O41,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Logs contain raw invoice snippets/API secret,Security test fails,"DevOps,QA",DESIGNED_NOT_EXECUTED
+S6-T064,S15,O07,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Same actual person acts as verifier and approver,Deny recovery execution,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T065,S15,O08,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Admin recovery target new representative,"AdminGrant only, no operational role","Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T066,S15,O08,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Org authority proof unknown,Do not execute emergency recovery,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T067,S16,O36,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Invoice v2 arrives after v1 comparison,"Old affected result STALE, outcome preserved","Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T068,S16,O36,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Historic comparison under provenance HOLD but no new version,Freshness may be CURRENT while reliance HELD,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T069,S16,O36,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Lineage incomplete from old run,"Current reliance UNKNOWN, not positive","Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T070,S13,O10,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Cross-tenant case listing enumeration,No private metadata/count leakage,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T071,S04,O18,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,AI status COMPLETED implies ReviewEvent approved,Test fails if such mutation,"AI,Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T072,S03,O16,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Unsupported receipt subtype extraction asked,Explicit NOT_YET_QUALIFIED,"Backend,AI,QA",DESIGNED_NOT_EXECUTED
+S6-T073,S11,O34,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Assessor loses role before hold resolution commit,Current actor check prevents old authority,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T074,S12,O38,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Rights revoked for cached catalog release,No further rights-unqualified serving,"Backend,DevOps,QA",DESIGNED_NOT_EXECUTED
+S6-T075,S02,O14,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Raw document contents exposed on metadata GET,Forbidden without separate source rights,"Backend,QA",DESIGNED_NOT_EXECUTED
+S6-T076,S09,O28,CONTRACT/INTEGRATION/SECURITY_CANDIDATE,Finding closure somehow mutates outcome,Test fails,"Backend,QA",DESIGNED_NOT_EXECUTED

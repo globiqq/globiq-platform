@@ -1,0 +1,27 @@
+PASS 41 operations
+PASS 32 invariant mappings
+PASS 12 module ports
+PASS 36 entity strategies
+PASS 16 source seams
+PASS 11 proposed source ADRs
+PASS all owners exist
+PASS seam references valid
+PASS blocked actions have no public route
+PASS no AI human approval route
+PASS viewer separate GET
+PASS runtime test plan complete — 103 tests NOT_RUN
+PASS OpenAPI non-deployable mark
+PASS OpenAPI excludes blocked mutations
+PASS OpenAPI auth required on all defined operations
+PASS Stage6 schemas count
+PASS Stage6 fixture count
+PASS source schema example pairs validate — 13 valid pairs
+PASS viewer outcome field rejects
+PASS viewer supplier field rejects
+PASS AI approval field rejects
+PASS SQL candidate marked not executed
+PASS SQL partial membership index included
+PASS SQL audit/holds separate
+PASS SQL script ends at transaction boundary
+PASS port typing syntax valid
+STATIC_QA_SUMMARY {'passed': 26, 'failed': 0, 'scope': 'NOT_PRODUCT_RUNTIME_VALIDATION'}

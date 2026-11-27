@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/catalog_release.schema.json",
+  "title": "catalog_release",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "catalog_release_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "derivation_method_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_rights_status": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "QUALIFIED",
+        "UNKNOWN",
+        "REVOKED"
+      ]
+    },
+    "dataset_kind": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "MANUALLY_AUTHORED_SYNTHETIC_FIXTURE",
+        "TRADE_DERIVED_SYNTHETIC_CANDIDATE"
+      ]
+    },
+    "is_synthetic": {
+      "type": "boolean",
+      "const": true
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "catalog_item.schema.json"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "catalog_release_id",
+    "dataset_version",
+    "derivation_method_version",
+    "source_rights_status",
+    "dataset_kind",
+    "is_synthetic",
+    "items"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "dataset_kind": {
+            "const": "MANUALLY_AUTHORED_SYNTHETIC_FIXTURE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "trade_derivation_status": {
+                  "const": "NOT_PERFORMED"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

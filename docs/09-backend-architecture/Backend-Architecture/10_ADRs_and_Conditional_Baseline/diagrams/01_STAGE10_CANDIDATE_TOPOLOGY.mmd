@@ -1,0 +1,10 @@
+flowchart TB
+  FE[Frontend] -->|Authorized HTTP/JSON candidate| API[Domain Modular Core]
+  API --> M1[Identity / Rights]
+  API --> M2[Documents / Cases / Reviews / Links / Compare / Holdings]
+  API --> M3[Audit / Fictional Catalog]
+  M2 --> DB[(PostgreSQL candidate)]
+  M2 --> BLOBS[(Private object storage candidate)]
+  API --> JOB[Durable job candidate]
+  JOB --> AI[Worker / permitted AI adapter]
+  AI -->|Candidate fields only| API

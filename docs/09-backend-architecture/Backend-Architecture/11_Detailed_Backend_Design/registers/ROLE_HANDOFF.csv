@@ -1,0 +1,7 @@
+﻿owner,work,signoff,status
+BE/Founder,"Backend architecture, database/authorization and coordination",NOT_RECORDED,CANDIDATE_HANDOFF
+AI/Ragab,Extraction worker/candidate schema/fixtures and source evidence,NOT_RECORDED,CANDIDATE_HANDOFF
+Frontend/Mostafa,"Contract consumers, viewer-safe rendering, no implicit approval",NOT_RECORDED,CANDIDATE_HANDOFF
+QA/Aya,P0 denial/concurrency/failure tests and reproducible evidence,NOT_RECORDED,CANDIDATE_HANDOFF
+DevOps/Samar,"Postgres/test storage, CI, secrets, telemetry, crash/restore drills",NOT_RECORDED,CANDIDATE_HANDOFF
+Trade/Rights Authority,Rule/finding/data rights/source scope decisions when required,NOT_RECORDED,CANDIDATE_HANDOFF

@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-25",
+  "python": "3.13.5",
+  "platform": "Linux 6.18.57",
+  "packages": {
+    "pytest": "9.0.2",
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0",
+    "fastapi": "0.128.2",
+    "httpx": "0.28.1",
+    "pydantic": "2.13.5",
+    "sqlalchemy": "2.0.50"
+  },
+  "scope": "local synthetic reference execution only",
+  "repo_main_tree_sha": "a5a6f8caef088f29b29d09f69c780457b4127505",
+  "repo_additional_branch_tree_sha": "4905679802cd7bbc9fc8f43cc530514f46a2ca4d",
+  "pytest_passed": 72,
+  "pytest_expected_xfail": 1,
+  "product_runtime_tests_executed": 0
+}

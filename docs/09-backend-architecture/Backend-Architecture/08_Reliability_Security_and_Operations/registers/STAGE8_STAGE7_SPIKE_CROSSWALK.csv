@@ -1,0 +1,10 @@
+﻿spike,source_scope,owner,priority,stage8_evidence,executed
+SP-01,Django/DRF vs FastAPI,"Founder/Backend, Aya",P0,Prepared design/test candidate; execution must attach result,NO
+SP-02,PostgreSQL cross-tenant FK/RLS/pooling and transaction,"Backend, Aya, Samar",P0,Prepared design/test candidate; execution must attach result,NO
+SP-03,Source object storage upload/hash/scan and revoked URL,"Backend, Aya, Samar",P0,Prepared design/test candidate; execution must attach result,NO
+SP-04,Transactional outbox / lease worker vs broker,"Backend, Ragab, Samar",P0,Prepared design/test candidate; execution must attach result,NO
+SP-05,Mock and permitted provider extraction quality lineage,"Ragab, Aya",P0,Prepared design/test candidate; execution must attach result,NO
+SP-06,Effect-time maker/hold/viewer tenant checks,"Backend, Aya",P0,Prepared design/test candidate; execution must attach result,NO
+SP-07,Protected read and browse release pagination,"Backend, Mostafa, Aya",P1,Prepared design/test candidate; execution must attach result,NO
+SP-08,DB/object/audit/hold lineage backup restore,"Samar, Aya",P0,Prepared design/test candidate; execution must attach result,NO
+SP-09,Provider attempts and reviewer minutes,"Founder, Ragab, Aya",P1,Prepared design/test candidate; execution must attach result,NO

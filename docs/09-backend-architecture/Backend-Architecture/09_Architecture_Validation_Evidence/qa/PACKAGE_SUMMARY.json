@@ -1,0 +1,18 @@
+{
+  "source_stage6_schema_files": 13,
+  "source_stage6_example_files": 13,
+  "stage7_spikes": 9,
+  "stage8_test_crosswalk": 80,
+  "stage6_operations": 41,
+  "stage6_seams": 16,
+  "drivers_stage7": 16,
+  "adr_readiness": 16,
+  "executed_tests_total": 73,
+  "executed_tests_pass": 72,
+  "executed_tests_expected_xfail": 1,
+  "executed_tests_failed": 0,
+  "source_sha256_byte_identical": true,
+  "product_runtime_tests_executed": 0,
+  "spikes_fully_passed": 0,
+  "gate_conclusion": "CONDITIONAL_PREPARED; STAGE9_RUNTIME_GATE_NOT_MET"
+}

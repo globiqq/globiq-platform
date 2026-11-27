@@ -1,0 +1,17 @@
+﻿id,decision,status,source,review_at,accountable_role
+S5-E01,"Group capabilities into platform, trade_execution and sourcing conceptual namespaces; 12 logical responsibility candidates do not imply 12 services",RECOMMENDED,D1; S4; SD04; repo ADR-0001,Revisit Stage7,Backend architect
+S5-E02,Single authoritative state owner per Stage4 logical concept; separate actual business authority from database owner,RECOMMENDED,Skill Stage5; S4; SD04,Revisit Stage11,Backend architect
+S5-E03,"Keep protected business state inside backend; FE/AI adapters never write approved reviews, links or comparison outcomes",RECOMMENDED,MVP SC-01/INTEGRATION-01,Contract freeze Stage6,Backend + AI + FE
+S5-E04,Separate reviewer Provenance Assessment from evidence claim intake; hold ownership from review and result history,RECOMMENDED,D1.26–30; S4,Stage6/11,Backend + security
+S5-E05,"Authorization and source/derivative rights are shared required checks, but are not proof of source legal ownership",RECOMMENDED,D1; SD04; SD05,Before real data,Founder + rights authority
+S5-E06,"Use immutable reference contracts for field review, scoped link, comparison run and finding closure",RECOMMENDED,MVP; S4,Stage6,Backend
+S5-E07,Prevent direct cross-module table/entity write access even if one DB is later selected,RECOMMENDED,Skill Stage5; SD03,Stage7/11,Backend
+S5-E08,Keep OCR/extraction worker topology and provider selectable; backend owns candidate acceptance and processing gate,RECOMMENDED,MVP; SD05; S23,Stage7/8,Backend + Ragab
+S5-E09,Source trade-flow datasets remain AI/Data authored; backend catalog publication owns only validated synthetic releases and serving,RECOMMENDED,MVP; S4,Stage6,Backend + Ragab
+S5-E10,Never make browsing sourcing catalog a prerequisite for trade-document intake,RECOMMENDED,MVP; S4,Stage6,Backend + Mostafa
+S5-E11,Keep consequence-sensitive guards authoritative at effect time; derived projection updates may lag without bypass,RECOMMENDED,D1.27–30; S4,Stage8,Backend + QA
+S5-E12,Use cross-cutting audit port with atomic required audit relative to protected decisions; logging not business truth,RECOMMENDED,D1; SD08,Stage8/11,Backend + Samar
+S5-E13,Define ownership of selected finding closure actor and rule qualification as OPEN instead of inventing authority,OPEN BUSINESS POLICY,S4; MVP,Before Stage6 contract freeze,Founder + qualified domain authority
+S5-E14,Do not select physical DB/ORM/broker/microservices/framework from logical boundaries alone,DEFERRED TECH,Skill Stage7; Repo ADR-0001,Stage7,Backend architect
+S5-E15,"Formal module owners review responsibility matrix before implementation; current ownership is role-level, not human signoff",REVIEW GATE,MVP INTEGRATION-01; Skill Stage5,Stage6/10,Founder + Ragab + Mostafa + Aya + Samar
+S5-E16,"No external exchange, Agentic Workflow, supplier onboarding, Search or compliance certifications in MVP capability modules",RECOMMENDED,MVP SC-01,Scope change only,Founder

@@ -1,0 +1,6 @@
+{
+  "intent_id": "intent-syn-case-1",
+  "idempotency_key": "idem-syn-case-1",
+  "case_title": "Demo shipment A",
+  "purpose": "TRADE_DOCUMENT_REVIEW"
+}

@@ -1,0 +1,11 @@
+flowchart LR
+  V[DocumentVersion] --> R[ReviewEvent]
+  R --> L[Exact Version Scope Link]
+  L --> C[ComparisonRun Outcome]
+  V --> P[Provenance Amendment]
+  P --> H[QualificationHold]
+  H -. impacts current reliance .-> R
+  H -. impacts current reliance .-> L
+  H -. impacts current reliance .-> C
+  V -. new version may mark .-> S[STALE freshness]
+  C --> F[Separate Finding / Disposition]

@@ -1,0 +1,17 @@
+﻿id,severity,risk,owner,candidate_mitigation,gate,status
+S8-R01,Critical,Tenant/property leak via broken resource checks,Backend/QA,Object+field negative tests and response redaction,P0,OPEN
+S8-R02,Critical,Authorization/Hold source outage leads to stale allow,Backend/QA,Authoritative effect guard; deny unknown,P0,OPEN
+S8-R03,High,Blind retries duplicate historic reviews/comparisons,Backend,Idempotency canonical digest and reconcile,P0,OPEN
+S8-R04,High,Worker crash loses or repeats extraction,Backend/Ragab,"Durable intent/outbox, leases and dedup",P0,OPEN
+S8-R05,Critical,PDF leaked via old signed URL after revoke,Backend/Samar,Choose tested proxy/expiry model,P0,OPEN
+S8-R06,High,DB backup cannot restore original PDFs,Samar/Aya,Restore drill DB+blobs+audit+jobs,P0,OPEN
+S8-R07,High,Audit missing despite committed decision,Backend/Aya,"Atomic audit, fail-closed and verifier",P0,OPEN
+S8-R08,High,Provider timeout causes duplicate cost/execution,Ragab/Samar,"Remote reconciliation, spend cap",P0,OPEN
+S8-R09,High,Unbounded retry storm starves legitimate tenants,Samar/Backend,Budget/quota/fair scheduling and telemetry,P1,OPEN
+S8-R10,Critical,Real customer data sent to unapproved AI provider,Founder/Rights Owner,No real external egress until rights approved,BG-01,BLOCKED_REAL
+S8-R11,High,Recovery actor not independently qualified,Founder/Org Authority,Two distinct humans; immutable plan,BG-05,BLOCKED_RECOVERY
+S8-R12,High,Missing trade rule/closer authority becomes unsafe allow,Founder/Trade Expert,Block mutation until decisions,BG-03/04,BLOCKED_POLICY
+S8-R13,High,Operational dashboard exposes PII/secret,Samar/QA,Telemetry schema allowlists and scrubbing tests,P1,OPEN
+S8-R14,High,RPO/RTO/retention invented or unachievable,Founder/Samar,Measured restore and approved targets,SP-08,TBD
+S8-R15,High,Incorrect catalog release labels demo as verified,Ragab/Backend,Versioned qualified release and rollback,SP-07,OPEN
+S8-R16,High,AI prompt injection triggers privileged tool behavior,Ragab/QA,"No AI tool authority, untrusted source isolation",SP-05,OPEN

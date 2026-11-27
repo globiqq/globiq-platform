@@ -1,0 +1,19 @@
+﻿Metric_ID,Metric,Unit,Definition,Owner,Current_Value,Note
+WL-01,organizations_total,count,Active organizations in synthetic demo/test cohort,Founder/Product,UNKNOWN,No real pilot count approved
+WL-02,members_per_org,users/org,Registered vs active vs simultaneous must be separate,Founder,UNKNOWN,Founder-only vs two-person vs multi-member
+WL-03,daily_active_users,users/day,Actual users invoking API in defined day,Founder/Frontend,UNKNOWN,Not equal total registered
+WL-04,peak_concurrent_requests,in-flight requests,At the same instant; request and job concurrency separate,Backend/Samar,UNKNOWN,Needed for queuing and DB pool
+WL-05,cases_created_per_day,cases/day,Scoped to Document Intelligence,Founder/Product,UNKNOWN,Do not use 20 shipments/month pricing thought experiment as a forecast
+WL-06,documents_per_case,versions/case,Include replacements and rescans separately,Founder/Ragab,UNKNOWN,First slice types Invoice and Packing List
+WL-07,pages_per_document,pages/version,"p50 p95 p99 and max, by type",Ragab/Aya,UNKNOWN,Direct cost+latency driver
+WL-08,file_bytes_per_version,bytes/version,p50 p95 p99 by MIME/category,Backend/Samar,UNKNOWN,Reject/degrade thresholds not approved
+WL-09,extraction_jobs_per_version,jobs/version,"Failures/retries, optional classification stages",Ragab/Backend,UNKNOWN,No chosen worker/protocol
+WL-10,peak_upload_factor,ratio,Peak versus daily average within declared time window,Founder/Samar,UNKNOWN,Do not invent peak factor
+WL-11,ai_provider_limit,requests/min / tokens/pages,When/if an external provider is approved,Ragab/Rights Owner,UNKNOWN,No external processing approved for real docs
+WL-12,comparison_runs_per_case,runs/case,Initial compare + explicit re-check after eligible change,Backend/Founder,UNKNOWN,No automatic re-check
+WL-13,viewer_reads_per_case,reads/case,Summary reads separated from detailed reads,Mostafa/Backend,UNKNOWN,Need projection security
+WL-14,catalog_records,records/version,Permitted synthetic browse dataset size,Ragab,UNKNOWN,No derived real trade dataset proven
+WL-15,catalog_page_size,records/page,Requested vs enforced backend pagination,Frontend/Backend,TBD,No search
+WL-16,document_retention_window,days,"Versions, evidence, audit, backups separately",Rights Owner/Founder,UNKNOWN,Not guessed from general policy
+WL-17,human_review_effort,minutes/qualified_case,"Includes correction, reconciliation, false alerts",Founder/Aya,UNKNOWN,Independent benchmark needed
+WL-18,processing_cost_components,currency/qualified_case,"Compute, storage, OCR, network, telemetry, review effort",Founder/Samar/Ragab,UNKNOWN,No priced unit economics

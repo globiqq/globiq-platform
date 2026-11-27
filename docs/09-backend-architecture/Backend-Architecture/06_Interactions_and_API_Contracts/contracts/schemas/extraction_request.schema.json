@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/extraction_request.schema.json",
+  "title": "extraction_request",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_type": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "COMMERCIAL_INVOICE",
+        "PACKING_LIST"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "DOCUMENT_EXTRACTION"
+      ]
+    },
+    "requested_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "family_profile_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "content_access": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "BACKEND_AUTHORIZED_SCOPED_REFERENCE"
+      ]
+    },
+    "content_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_digest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rights_evaluation_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "attempt_id",
+    "document_version_id",
+    "document_type",
+    "purpose",
+    "requested_fields",
+    "family_profile_revision",
+    "content_access",
+    "content_ref",
+    "input_digest",
+    "rights_evaluation_ref"
+  ]
+}
