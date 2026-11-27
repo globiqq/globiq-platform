@@ -1,0 +1,33 @@
+﻿id,invariant,enforcer,candidate_enforcement,test_oracle,source_test,runtime_status,source
+S4-I01,One ACTIVE organization per User (MVP),BE-M01,DB constraint/transaction + application guard,Reject competing activation; audit,S4-T01,NOT_RUN_ON_PRODUCT,Stage4 S4-I01
+S4-I02,REMOVED membership terminal,BE-M01,DB constraint/transaction + application guard,New membership through onboarding/recovery,S4-T02,NOT_RUN_ON_PRODUCT,Stage4 S4-I02
+S4-I03,Admin grant distinct from operational role,BE-M01,application policy + DB FK/revision as applicable,Deny + auditable reason,S4-T03,NOT_RUN_ON_PRODUCT,Stage4 S4-I03
+S4-I04,At least one protected Admin path,BE-M01,application policy + DB FK/revision as applicable,Block + restricted path,S4-T04,NOT_RUN_ON_PRODUCT,Stage4 S4-I04
+S4-I05,Org/resource/action/rights gates,BE-M02,application policy + DB FK/revision as applicable,Deny or hold affected action,S4-T05,NOT_RUN_ON_PRODUCT,Stage4 S4-I05
+S4-I06,Original DocumentVersion immutable,BE-M04,DB constraint/transaction + application guard,Reject in-place overwrite,S4-T06,NOT_RUN_ON_PRODUCT,Stage4 S4-I06
+S4-I07,Source version provenance traceable,BE-M04,application policy + DB FK/revision as applicable,Hold if independence unprovable,S4-T07,NOT_RUN_ON_PRODUCT,Stage4 S4-I07
+S4-I08,AI output never equals approved field,BE-M05,application policy + DB FK/revision as applicable,Reject auto-approval,S4-T08,NOT_RUN_ON_PRODUCT,Stage4 S4-I08
+S4-I09,Review scoped to exact version and independent human,BE-M06,application policy + DB FK/revision as applicable,Deny or hold,S4-T09,NOT_RUN_ON_PRODUCT,Stage4 S4-I09
+S4-I10,Link exact two versions + scoped relationship,BE-M07,application policy + DB FK/revision as applicable,Reject unqualified link,S4-T10,NOT_RUN_ON_PRODUCT,Stage4 S4-I10
+S4-I11,Same Case/PO not sufficient for link,BE-M07,application policy + DB FK/revision as applicable,NOT_RUN/HOLD,S4-T11,NOT_RUN_ON_PRODUCT,Stage4 S4-I11
+S4-I12,Comparisons explicit and rule/input qualified,BE-M08,application policy + DB FK/revision as applicable,NOT_RUN or qualified outcome,S4-T12,NOT_RUN_ON_PRODUCT,Stage4 S4-I12
+S4-I13,New version never inherits review/link,BE-M08,application policy + DB FK/revision as applicable,Mark affected old result STALE; no auto-run,S4-T13,NOT_RUN_ON_PRODUCT,Stage4 S4-I13
+S4-I14,Comparison Outcome vs Freshness vs Reliance distinct,BE-M10,application policy + DB FK/revision as applicable,"Block current reliance, preserve history",S4-T14,NOT_RUN_ON_PRODUCT,Stage4 S4-I14
+S4-I15,Finding disposition cannot modify comparison outcome,BE-M09,application policy + DB FK/revision as applicable,Reject mutation,S4-T15,NOT_RUN_ON_PRODUCT,Stage4 S4-I15
+S4-I16,Viewer summary lifecycle only if rights qualify,BE-M02,application policy + DB FK/revision as applicable,Deny/omit protected fields,S4-T16,NOT_RUN_ON_PRODUCT,Stage4 S4-I16
+S4-I17,Rights are action/derivative/purpose-scoped,BE-M02,application policy + DB FK/revision as applicable,Hold/deny affected operation,S4-T17,NOT_RUN_ON_PRODUCT,Stage4 S4-I17
+S4-I18,Evidence amendments append not overwrite,BE-M10,application policy + DB FK/revision as applicable,No silent history replacement,S4-T18,NOT_RUN_ON_PRODUCT,Stage4 S4-I18
+S4-I19,Protective hold limited and authoritative,BE-M10,application policy + DB FK/revision as applicable,Block affected current reliance,S4-T19,NOT_RUN_ON_PRODUCT,Stage4 S4-I19
+S4-I20,Hold propagation is dependency-aware,BE-M10,application policy + DB FK/revision as applicable,Reconcile incomplete graph; safe scope,S4-T20,NOT_RUN_ON_PRODUCT,Stage4 S4-I20
+S4-I21,Evidence locator UNAVAILABLE is first-class,BE-M05,application policy + DB FK/revision as applicable,Return unknown and explicit provenance,S4-T21,NOT_RUN_ON_PRODUCT,Stage4 S4-I21
+S4-I22,No permission of source implies derived rights,BE-M02,application policy + DB FK/revision as applicable,Do not disclose unqualified derived data,S4-T22,NOT_RUN_ON_PRODUCT,Stage4 S4-I22
+S4-I23,Catalog never treated as real offer,BE-M11,application policy + DB FK/revision as applicable,Reject misleading publication,S4-T23,NOT_RUN_ON_PRODUCT,Stage4 S4-I23
+S4-I24,Catalog source claim separated from fictional scenario values,BE-M11,application policy + DB FK/revision as applicable,Unknown origin retained; audit transformation,S4-T24,NOT_RUN_ON_PRODUCT,Stage4 S4-I24
+S4-I25,No Search/Chatbot/Autonomous action in MVP,BE-M11,application policy + DB FK/revision as applicable,Reject unsupported API/actions,S4-T25,NOT_RUN_ON_PRODUCT,Stage4 S4-I25
+S4-I26,Receipt subtype explicit,BE-M05,application policy + DB FK/revision as applicable,NOT_YET_QUALIFIED,S4-T26,NOT_RUN_ON_PRODUCT,Stage4 S4-I26
+S4-I27,All 15 families targets not all released,BE-M05,application policy + DB FK/revision as applicable,Explicit capability gate,S4-T27,NOT_RUN_ON_PRODUCT,Stage4 S4-I27
+S4-I28,Audit and decision coupled when consequential,BE-M12,DB constraint/transaction + application guard,Rollback or reconcile unknown outcome,S4-T28,NOT_RUN_ON_PRODUCT,Stage4 S4-I28
+S4-I29,Identity challenge not based only on membership ID,BE-M01,application policy + DB FK/revision as applicable,No two-account bypass when same person known,S4-T29,NOT_RUN_ON_PRODUCT,Stage4 S4-I29
+S4-I30,Source and record retention not invented,BE-M06,application policy + DB FK/revision as applicable,Escalate before real-data use,S4-T30,NOT_RUN_ON_PRODUCT,Stage4 S4-I30
+S4-I31,No unauthorized cross-case or cross-tenant evidence dereference,BE-M02,application policy + DB FK/revision as applicable,Deny; no existence leakage,S4-T31,NOT_RUN_ON_PRODUCT,Stage4 S4-I31
+S4-I32,No automatic external acceptance inference,BE-M06,application policy + DB FK/revision as applicable,Represent unknown precisely,S4-T32,NOT_RUN_ON_PRODUCT,Stage4 S4-I32

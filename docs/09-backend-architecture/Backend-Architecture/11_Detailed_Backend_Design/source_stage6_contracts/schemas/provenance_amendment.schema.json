@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/provenance_amendment.schema.json",
+  "title": "provenance_amendment",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "document_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "amendment_type": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "ADD_KNOWN_PREPARER",
+        "CORRECT_MAKER_REFERENCE",
+        "REPORT_MAKER_CONFLICT"
+      ]
+    },
+    "claimed_person_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "expected_provenance_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "document_version_id",
+    "amendment_type",
+    "claimed_person_ref",
+    "evidence_refs",
+    "expected_provenance_revision",
+    "intent_id",
+    "idempotency_key"
+  ]
+}

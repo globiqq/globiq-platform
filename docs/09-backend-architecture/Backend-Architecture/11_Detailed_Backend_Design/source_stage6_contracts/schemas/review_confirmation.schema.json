@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/conditional/stage6/v0.1/review_confirmation.schema.json",
+  "title": "review_confirmation",
+  "description": "Candidate contract for synthetic MVP only; no endpoint/production approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "document_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lot_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "field_keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "lot_refs",
+        "field_keys"
+      ]
+    },
+    "approved_candidate_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "expected_provenance_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_review_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "document_version_id",
+    "review_scope",
+    "approved_candidate_refs",
+    "expected_provenance_revision",
+    "expected_review_revision",
+    "intent_id",
+    "idempotency_key"
+  ]
+}

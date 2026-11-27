@@ -1,0 +1,10 @@
+{
+  "hold_id": "hold-syn-1",
+  "assessment_ref": "assessment-syn-2",
+  "resolution": "CONFIRMED",
+  "resolution_reason": "Documented qualified maker conflict; new independent review is required.",
+  "expected_hold_revision": "hold-r2",
+  "expected_evidence_revision": "evidence-r4",
+  "intent_id": "intent-syn-resolution-1",
+  "idempotency_key": "idem-syn-resolution-1"
+}
