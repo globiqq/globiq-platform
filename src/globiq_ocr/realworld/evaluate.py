@@ -36,20 +36,25 @@ CONVENTION_SEPARATOR = {"US": ".", "EU": ","}
 
 # --- OCR -------------------------------------------------------------------------------------------------------------
 
-def request_for(doc: dict) -> dict:
-    """Handoff-0.1 request for a registered document. The id is opaque (derived from the checksum), as required."""
-    return {"schema_version": "ocr_request/0.1",
-            "document_id": "d_" + hashlib.sha256(doc["sha256"].encode()).hexdigest()[:12],
-            "languages": [doc.get("language") or "en"],
-            "pages": [{"page_number": p["page"], "image_file": p["image"], "rotation_applied_deg": 0,
-                       "image": {"format": "png", "width": p["width"], "height": p["height"], "dpi": p["dpi"]}}
-                      for p in doc["pages"]]}
+def request_for(doc: dict, language_hint: bool = False) -> dict:
+    """Handoff-0.1 request for a registered document. The id is opaque (derived from the checksum), as required.
+
+    No language hint by default: production requests carry none, so OCR runs with its default languages. The
+    annotated language is metadata for the breakdowns; `language_hint=True` sends it (an experiment, recorded)."""
+    req = {"schema_version": "ocr_request/0.1",
+           "document_id": "d_" + hashlib.sha256(doc["sha256"].encode()).hexdigest()[:12],
+           "pages": [{"page_number": p["page"], "image_file": p["image"], "rotation_applied_deg": 0,
+                      "image": {"format": "png", "width": p["width"], "height": p["height"], "dpi": p["dpi"]}}
+                     for p in doc["pages"]]}
+    if language_hint:
+        req["languages"] = [doc.get("language") or "en"]
+    return req
 
 
-def run_ocr(root: Path, doc: dict, out_dir: Path, th: Thresholds, limits: Limits) -> dict:
+def run_ocr(root: Path, doc: dict, out_dir: Path, th: Thresholds, limits: Limits, language_hint: bool = False) -> dict:
     from ..handoff import process_request
     out_dir.mkdir(parents=True, exist_ok=True)
-    req = request_for(doc)
+    req = request_for(doc, language_hint)
     (out_dir / "request.json").write_text(json.dumps(req, indent=1), encoding="utf-8")
     trace: dict = {}
     t0 = time.perf_counter()
@@ -132,13 +137,34 @@ def _nearest_substring(value: str, block: dict, box) -> str:
     return min(pool, key=lambda c: (c[1], c[2], c[3]))[4]
 
 
+def _visible(ln: dict) -> bool:
+    return ln.get("status", "visible") == "visible"
+
+
+def _items(lines: list) -> list[dict]:
+    """score_page items from annotated lines.
+
+    Reading order is the order of the lines in the annotation: annotators list lines as a reader reads the upright
+    page, which also holds when the image is rotated or skewed (image positions alone would give the wrong order).
+    score_page takes order only from `upright_px`, so each line gets a placeholder upright box on its own row, in
+    annotation order. Unreadable lines are passed as hidden items: OCR text over them is neither credited nor
+    penalised, as for strings under a stamp in the synthetic evaluation."""
+    out = []
+    for k, ln in enumerate(lines):
+        it = {"text": ln.get("text") or "", "box_px": ln["bbox"], "upright_px": [k, 10 * k, k + 1, 10 * k + 5]}
+        if not _visible(ln):
+            it["occluded"] = True
+        out.append(it)
+    return out
+
+
 def _aligned(field, block: dict, lines: list) -> str | None:
-    """Reading of the value by alignment with the annotated line(s) inside the block; None if not applicable."""
-    target = next((ln for ln in lines if ln["id"] == field.line_id), None)
+    """Reading of the value by alignment with the annotated line(s) inside the block, joined in annotation (reading)
+    order; None if not applicable."""
+    target = next((ln for ln in lines if ln["id"] == field.line_id and _visible(ln)), None)
     if target is None or _inter(target["bbox"], block["bbox"]) < 0.5 * _area(target["bbox"]):
         return None
-    inside = sorted((ln for ln in lines if _inter(ln["bbox"], block["bbox"]) >= 0.5 * _area(ln["bbox"])),
-                    key=lambda ln: ln["bbox"][0])
+    inside = [ln for ln in lines if _visible(ln) and _inter(ln["bbox"], block["bbox"]) >= 0.5 * _area(ln["bbox"])]
     ref, start = "", None
     for ln in inside:
         if ref:
@@ -186,9 +212,8 @@ def score_document(mdoc: dict, gtdoc: GTDocument, response: dict | None, trace: 
         rec = {"page": n, "status": (rp or {}).get("status", "missing"), "quality": gp.quality,
                "quality_flags": (rp or {}).get("quality_flags", []), "preprocessing": _preprocessing(tp),
                "blocks": len(blocks), "text": None}
-        if rp and gp.lines:
-            items = [{"text": ln["text"], "box_px": ln["bbox"]} for ln in gp.lines]
-            s = score_page(rp, items)
+        if rp and any(_visible(ln) for ln in gp.lines):  # text metrics need visible text to compare with
+            s = score_page(rp, _items(gp.lines))
             rec["text"] = {k: s.get(k) for k in ("errors", "ref_chars", "exact", "scored_blocks", "detection",
                                                  "reading_order")}
             rec["text"]["words"] = (s.get("text") or {}).get("order_words_normalized")
@@ -441,8 +466,10 @@ def _git(*args) -> str | None:
 
 
 def run_record(run_id: str, split: str, dataset: dict, gt_hash: str, engine_version: str | None,
-               th: Thresholds = Thresholds(), limits: Limits = Limits(), reused_from: str | None = None) -> dict:
-    return {"run_id": run_id, "split": split, "git_commit": _git("rev-parse", "HEAD"),
+               th: Thresholds = Thresholds(), limits: Limits = Limits(), reused_from: str | None = None,
+               language_hint: bool = False) -> dict:
+    return {"run_id": run_id, "split": split, "dataset_source": dataset.get("source", "real"),
+            "git_commit": _git("rev-parse", "HEAD"), "language_hint_sent": language_hint,
             "git_dirty": bool(_git("status", "--porcelain")), "thresholds": asdict(th), "limits": asdict(limits),
             "dataset_name": dataset.get("name"), "dataset_version": dataset.get("version"),
             "manifest_sha256": manifest_hash(dataset), "ground_truth_sha256": gt_hash,
@@ -452,7 +479,7 @@ def run_record(run_id: str, split: str, dataset: dict, gt_hash: str, engine_vers
 
 
 def evaluate(root: Path, split: str, run_id: str, th: Thresholds = Thresholds(), limits: Limits = Limits(),
-             reuse_predictions: str | None = None) -> dict:
+             reuse_predictions: str | None = None, language_hint: bool = False) -> dict:
     """Run OCR on every document of `split` (or reuse the predictions of an earlier run), score, write the results."""
     root = Path(root)
     m = load_dataset(root)  # stops if an original changed
@@ -492,7 +519,7 @@ def evaluate(root: Path, split: str, run_id: str, th: Thresholds = Thresholds(),
             resp = json.loads((pdir / "response.json").read_text()) if (pdir / "response.json").exists() else None
             trace = json.loads((pdir / "ocr_trace.json").read_text()) if (pdir / "ocr_trace.json").exists() else None
         else:
-            o = run_ocr(root, doc, pdir, th, limits)
+            o = run_ocr(root, doc, pdir, th, limits, language_hint)
             if "error" in o:
                 results.append({"doc_id": doc["doc_id"], "skipped": o["error"]})
                 continue
@@ -501,7 +528,8 @@ def evaluate(root: Path, split: str, run_id: str, th: Thresholds = Thresholds(),
         if resp is not None:
             engine_version = engine_version or (resp.get("engine") or {}).get("version")
         results.append(score_document(doc, gtdoc, resp, trace))
-    out = {"run": run_record(run_id, split, m, gt_digest.hexdigest(), engine_version, th, limits, reuse_predictions),
+    out = {"run": run_record(run_id, split, m, gt_digest.hexdigest(), engine_version, th, limits, reuse_predictions,
+                             language_hint),
            "summary": aggregate(results), "documents": results,
            "seconds_per_page": {"median": round(float(np.median(timings)), 2), "p95": round(float(np.percentile(timings, 95)), 2)}
            if timings else None}

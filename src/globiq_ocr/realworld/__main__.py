@@ -5,6 +5,7 @@
     python -m globiq_ocr.realworld validate DATASET
     python -m globiq_ocr.realworld evaluate DATASET --split dev|heldout|all --run-id ID [--reuse-predictions RUN]
     python -m globiq_ocr.realworld compare A/evaluation.json B/evaluation.json [--labels v0.9 new] [-o OUT.md]
+    python -m globiq_ocr.realworld selfcheck eval/ocr DEST --split dev [--seeds 1,2]   (SYNTHETIC tooling check)
 """
 from __future__ import annotations
 
@@ -51,6 +52,11 @@ def main(argv=None) -> int:
     p = sub.add_parser("evaluate"); p.add_argument("root", type=Path)
     p.add_argument("--split", required=True, choices=ds.SPLITS + ("all",)); p.add_argument("--run-id", required=True)
     p.add_argument("--reuse-predictions")
+    p.add_argument("--language-hint", action="store_true",
+                   help="send the annotated document language to OCR (production requests carry none)")
+    p = sub.add_parser("selfcheck", help="check the evaluator on SYNTHETIC documents (not real-world evidence)")
+    p.add_argument("src", type=Path); p.add_argument("root", type=Path)
+    p.add_argument("--split", default="dev"); p.add_argument("--seeds")
     p = sub.add_parser("compare"); p.add_argument("a", type=Path); p.add_argument("b", type=Path)
     p.add_argument("--labels", nargs=2, default=["baseline", "new"]); p.add_argument("-o", "--output", type=Path)
     a = ap.parse_args(argv)
@@ -66,10 +72,18 @@ def main(argv=None) -> int:
         return _validate(a.root)
     elif a.cmd == "evaluate":
         from .evaluate import evaluate
-        out = evaluate(a.root, a.split, a.run_id, reuse_predictions=a.reuse_predictions)
+        out = evaluate(a.root, a.split, a.run_id, reuse_predictions=a.reuse_predictions,
+                       language_hint=a.language_hint)
         s = out["summary"]
         print(f"run {a.run_id}: {s['documents']['scored']} documents scored, {len(s['documents']['skipped'])} skipped; "
               f"report: {a.root / 'runs' / a.run_id / 'results' / 'evaluation.md'}")
+    elif a.cmd == "selfcheck":
+        from .synthetic_check import run_selfcheck
+        seeds = {int(x) for x in a.seeds.split(",")} if a.seeds else None
+        out = run_selfcheck(a.src, a.root, split=a.split, select=(lambda m: m["seed"] in seeds) if seeds else None)
+        x = out["agreement"]
+        print(f"SYNTHETIC tooling check ({out['label']}): same reading {x['same_reading']}/{x['compared']}, "
+              f"same decision {x['same_decision']}/{x['compared']}; see {a.root / 'selfcheck.md'}")
     elif a.cmd == "compare":
         from .compare import compare
         md = compare(json.loads(a.a.read_text(encoding="utf-8")), json.loads(a.b.read_text(encoding="utf-8")), *a.labels)

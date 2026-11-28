@@ -53,13 +53,20 @@ def _write_manifest(root: Path, m: dict) -> None:
     os.replace(tmp, _manifest_path(root))
 
 
-def init_dataset(root: Path, name: str, version: str) -> dict:
+SOURCES = ("real", "synthetic")
+
+
+def init_dataset(root: Path, name: str, version: str, source: str = "real") -> dict:
+    """`source`: 'real' for real documents; 'synthetic' only for checking the evaluator itself (every report of a
+    synthetic dataset says so)."""
     root = Path(root)
+    if source not in SOURCES:
+        raise ValueError(f"source must be one of {SOURCES}")
     if _manifest_path(root).exists():
         raise DatasetError(f"{root} already holds a dataset")
     for sub in ("originals", "pages", "ground_truth", "runs"):
         (root / sub).mkdir(parents=True, exist_ok=True)
-    m = {"schema_version": MANIFEST_VERSION, "name": name, "version": version,
+    m = {"schema_version": MANIFEST_VERSION, "name": name, "version": version, "source": source,
          "created": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"), "documents": []}
     _write_manifest(root, m)
     return m
@@ -147,6 +154,7 @@ def load_dataset(root: Path, verify: bool = True) -> dict:
     m = json.loads(_manifest_path(root).read_text(encoding="utf-8"))
     if m.get("schema_version") != MANIFEST_VERSION:
         raise DatasetError(f"unsupported manifest version {m.get('schema_version')!r}")
+    m.setdefault("source", "real")
     if verify:
         for d in m["documents"]:
             p = root / d["original"]

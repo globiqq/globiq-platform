@@ -176,3 +176,40 @@ def test_loose_hand_drawn_box_still_finds_its_line():
     # the box is taller and wider than the printed value; its centre is inside the OCR line
     r = score([F("f1", "cbm", "15.58", [170, 195, 300, 240], row=0)], [block(0, "CBM 15.58", [82, 206, 251, 230])])
     assert r["values"][0]["got"] == "15.58"
+
+
+def test_request_carries_no_language_hint_by_default():
+    # Production requests (Ragab's samples) carry no hint, so OCR uses its default languages (eng+fra). The
+    # annotated document language is metadata for the breakdowns; sending it would evaluate a different setup.
+    doc = {"sha256": "ab" * 32, "language": "en",
+           "pages": [{"page": 1, "image": "pages/x/p0001.png", "width": 10, "height": 10, "dpi": 300}]}
+    assert "languages" not in ev.request_for(doc)
+    assert ev.request_for(doc, language_hint=True)["languages"] == ["en"]
+
+
+def test_lines_are_read_in_annotation_order_not_by_position():
+    # Page turned upside down: in image pixels the first value of the line lies to the right of the second.
+    # Annotators list lines in reading order; the evaluator must use that order, not the x position.
+    lines = [{"id": "a", "text": "14.70", "bbox": [800, 500, 900, 530]},
+             {"id": "b", "text": "132,681.43", "bbox": [100, 500, 300, 530]}]
+    fields = [F("f1", "cbm", "14.70", [800, 500, 900, 530], row=0, line_id="a"),
+              F("f2", "net_weight", "132,681.43", [100, 500, 300, 530], row=0, line_id="b")]
+    r = score(fields, [block(0, "14.70 132,681.43", [90, 495, 910, 535])], lines)
+    got = {v["name"]: v["got"] for v in r["values"]}
+    assert got == {"cbm": "14.70", "net_weight": "132,681.43"}
+    assert r["pages"][0]["text"]["errors"] == 0
+
+
+def test_text_under_an_unreadable_line_is_neither_credited_nor_penalised():
+    lines = [{"id": "a", "text": "Invoice No: INV-1", "bbox": [100, 100, 500, 130]},
+             {"id": "s", "status": "unreadable", "bbox": [600, 300, 900, 360]}]
+    blocks = [block(0, "Invoice No: INV-1", [98, 98, 502, 132]), block(1, "PAID 12 MAR", [598, 298, 902, 362])]
+    r = score([F("f1", "invoice_number", "INV-1", [330, 100, 500, 130], line_id="a")], blocks, lines)
+    t = r["pages"][0]["text"]
+    assert t["errors"] == 0 and t["ref_chars"] == len("Invoice No: INV-1")
+
+
+def test_page_with_only_unreadable_lines_has_no_text_metrics():
+    lines = [{"id": "s", "status": "unreadable", "bbox": [600, 300, 900, 360]}]
+    r = score([], [block(0, "PAID 12 MAR", [598, 298, 902, 362])], lines)
+    assert r["pages"][0]["text"] is None

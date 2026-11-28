@@ -114,3 +114,11 @@ def test_large_photo_can_be_downscaled_into_a_derived_page_only(root, tmp_path):
     assert Image.open(root / doc["pages"][0]["image"]).size == (3000, 2000)
     assert (root / doc["original"]).read_bytes() == src.read_bytes()
     assert doc["pages"][0]["downscaled_from"] == [6000, 4000]
+
+
+def test_dataset_source_defaults_to_real_and_can_be_marked_synthetic(tmp_path, root):
+    assert ds.load_dataset(root)["source"] == "real"
+    m = ds.init_dataset(tmp_path / "syn", "check", "0.1", source="synthetic")
+    assert m["source"] == "synthetic" and ds.load_dataset(tmp_path / "syn")["source"] == "synthetic"
+    with pytest.raises(ValueError):
+        ds.init_dataset(tmp_path / "bad", "x", "0.1", source="mixed")

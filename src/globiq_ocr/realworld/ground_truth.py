@@ -16,6 +16,7 @@ from .dataset import DOC_TYPES
 
 GT_VERSION = "globiq_gt/1.0"
 STATUSES = ("visible", "unreadable", "not_present", "ambiguous")
+LINE_STATUSES = ("visible", "unreadable")
 DATE_FIELDS = ("invoice_date", "issue_date", "date", "shipped_on_board_date", "expiry_date")
 # The critical fields of the v1.0 specification (any of the date fields counts as "Date").
 CRITICAL_FIELDS = ("invoice_number", "currency", "quantity", "unit_price", "amount", "total_value", "net_weight",
@@ -26,7 +27,7 @@ TEXT_FIELDS = ("supplier_name", "buyer_name", "consignee", "shipper", "notify_pa
                "manufacturer", "issuing_authority", "package_type", "payment_terms", "carrier", "destination")
 QUALITY_TAGS = ("clean_scan", "low_res_scan", "digital_pdf", "photo", "blurry", "rotated", "skewed", "low_contrast",
                 "shadow", "stamp", "signature", "handwriting", "overlapping_text", "multi_column", "table", "crumpled",
-                "fax", "colour_background", "watermark")
+                "fax", "colour_background", "watermark", "noise", "cropped")
 
 
 def field_types(name: str) -> tuple[str | None, str, bool]:
@@ -140,7 +141,7 @@ def validate_gt(raw: dict, manifest_doc: dict) -> Report:
         if ann.get("verified_on") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(ann["verified_on"])):
             E("annotation.verified_on must be YYYY-MM-DD")
     sizes = {p["page"]: (p["width"], p["height"]) for p in manifest_doc["pages"]}
-    lines: dict[tuple, str] = {}
+    lines: dict[tuple, tuple] = {}  # (page, line id) -> (status, text)
     for p in raw.get("pages") or []:
         n = p.get("page")
         if n not in sizes:
@@ -155,12 +156,15 @@ def validate_gt(raw: dict, manifest_doc: dict) -> Report:
             if not lid or lid in seen:
                 E(f"page {n}: line ids must be present and unique ({lid!r})")
             seen.add(lid)
-            if not isinstance(ln.get("text"), str) or not ln["text"].strip():
+            lst = ln.get("status", "visible")
+            if lst not in LINE_STATUSES:
+                E(f"page {n} line {lid}: status must be one of {LINE_STATUSES}")
+            elif lst == "visible" and (not isinstance(ln.get("text"), str) or not ln["text"].strip()):
                 E(f"page {n} line {lid}: text is required")
             prob = _bbox_problem(ln.get("bbox"), *sizes[n])
             if prob:
                 E(f"page {n} line {lid}: {prob}")
-            lines[(n, lid)] = ln.get("text") or ""
+            lines[(n, lid)] = (lst, ln.get("text") or "")
     ids = set()
     for f in raw.get("fields") or []:
         fid, n, name, st = f.get("id"), f.get("page"), f.get("name"), f.get("status")
@@ -198,7 +202,9 @@ def validate_gt(raw: dict, manifest_doc: dict) -> Report:
         if f.get("line_id") is not None:
             if (n, f["line_id"]) not in lines:
                 E(f"{where}: line_id {f['line_id']!r} is not a line of page {n}")
-            elif st == "visible" and text not in lines[(n, f["line_id"])]:
+            elif st in ("visible", "ambiguous") and lines[(n, f["line_id"])][0] == "unreadable":
+                E(f"{where}: a {st} value cannot be on unreadable line {f['line_id']}")
+            elif st == "visible" and text not in lines[(n, f["line_id"])][1]:
                 E(f"{where}: text {text!r} is not in line {f['line_id']}")
         if f.get("decimals") is not None:
             if not isinstance(f["decimals"], int) or f["decimals"] < 0:

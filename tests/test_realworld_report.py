@@ -7,7 +7,7 @@ from PIL import Image
 
 from globiq_ocr.realworld import evaluate as ev
 from globiq_ocr.realworld.compare import compare
-from globiq_ocr.realworld.report import write_reports
+from globiq_ocr.realworld.report import markdown, write_reports
 
 from test_realworld_eval import F, block, score
 
@@ -76,3 +76,13 @@ def test_command_line_end_to_end(tmp_path, capsys):
     assert (root / "runs" / "c1" / "results" / "evaluation.md").exists()
     assert main(["compare", str(root / "runs" / "c1" / "results" / "evaluation.json"),
                  str(root / "runs" / "c1" / "results" / "evaluation.json")]) == 0
+
+
+def test_synthetic_runs_are_labelled_as_not_real_world_evidence():
+    out = _out(BLOCKS_V09, FIELDS)
+    assert "SYNTHETIC" not in markdown(out)
+    out["run"]["dataset_source"] = "synthetic"
+    md = markdown(out)
+    assert "SYNTHETIC" in md.split("## Run record")[0] and "not real-world evidence" in md
+    other = _out(BLOCKS_V09, FIELDS)
+    assert "SYNTHETIC" in compare(out, other)

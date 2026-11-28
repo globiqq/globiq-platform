@@ -10,6 +10,10 @@ from pathlib import Path
 from .errors import CATEGORIES, error_records
 
 
+SYNTHETIC_BANNER = ("SYNTHETIC DATASET: generated documents in the real-document format, used only to check the "
+                    "evaluation tooling. These numbers are not real-world evidence.")
+
+
 def _pct(r) -> str:
     if not r or r.get("rate") is None:
         return "n/a"
@@ -62,9 +66,11 @@ def markdown(out: dict) -> str:
     run, s = out["run"], out["summary"]
     crit = s["fields"]["critical"]
     d = crit["decisions"]
-    L = [f"# Real-document evaluation — run `{run['run_id']}` ({run['split']})", "",
-         "Results on the documents listed in this dataset only. They describe this dataset, not documents unlike it.", "",
-         "## Run record", ""]
+    L = [f"# Real-document evaluation — run `{run['run_id']}` ({run['split']})", ""]
+    if run.get("dataset_source", "real") != "real":
+        L += [f"> **{SYNTHETIC_BANNER}**", ""]
+    L += ["Results on the documents listed in this dataset only. They describe this dataset, not documents unlike it.",
+          "", "## Run record", ""]
     L += _table(["", ""], [[k, f"`{v}`" if k in ("git_commit", "manifest_sha256", "ground_truth_sha256") else v]
                            for k, v in run.items() if k not in ("thresholds", "limits")])
     L += ["", "Configuration: `" + json.dumps(run["thresholds"]) + "`", "",

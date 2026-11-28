@@ -100,3 +100,19 @@ def test_critical_field_list_matches_the_specification():
     assert set(gt.CRITICAL_FIELDS) >= {"invoice_number", "invoice_date", "currency", "quantity", "unit_price", "amount",
                                        "total_value", "net_weight", "gross_weight", "cbm", "hs_code",
                                        "container_number", "iban"}
+
+
+def test_unreadable_line_needs_a_box_but_no_text():
+    doc = copy.deepcopy(GOOD)
+    doc["pages"][0]["lines"].append({"id": "l3", "status": "unreadable", "bbox": [900, 450, 990, 480]})
+    doc["fields"][2]["line_id"] = "l3"
+    assert check(doc).errors == []
+    doc["pages"][0]["lines"][2]["status"] = "smudged"
+    assert any("status must be" in e for e in check(doc).errors)
+
+
+def test_visible_field_cannot_sit_on_an_unreadable_line():
+    doc = copy.deepcopy(GOOD)
+    doc["pages"][0]["lines"][1] = {"id": "l2", "status": "unreadable", "bbox": [900, 400, 980, 430]}
+    doc["fields"][1]["line_id"] = "l2"
+    assert any("unreadable line" in e for e in check(doc).errors)

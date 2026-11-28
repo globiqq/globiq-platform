@@ -61,6 +61,9 @@ def changed_readings(a: dict, b: dict) -> list[tuple]:
 def compare(a: dict, b: dict, label_a: str = "baseline", label_b: str = "new") -> str:
     L = [f"# Comparison: {label_a} vs {label_b}", ""]
     ra, rb = a["run"], b["run"]
+    if any(r.get("dataset_source", "real") != "real" for r in (ra, rb)):
+        L += ["> **SYNTHETIC DATASET: at least one run used generated documents. This comparison checks the tooling; "
+              "it is not real-world evidence.**", ""]
     if ra.get("manifest_sha256") != rb.get("manifest_sha256") or ra.get("ground_truth_sha256") != rb.get("ground_truth_sha256"):
         L += ["**Warning: not the same dataset or ground truth** (manifest or annotation hashes differ); the numbers "
               "below are not directly comparable.", ""]
