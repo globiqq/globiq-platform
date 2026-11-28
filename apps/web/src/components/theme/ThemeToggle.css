@@ -1,0 +1,72 @@
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  transition:
+    background-color 0.3s var(--ease-soft),
+    color 0.7s var(--ease-soft);
+}
+
+.theme-toggle:hover {
+  background: var(--bg-soft);
+}
+
+.theme-toggle__svg {
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.theme-toggle__disc,
+.theme-toggle__cut,
+.theme-toggle__rays {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition:
+    transform 0.7s var(--ease-out),
+    opacity 0.5s var(--ease-soft);
+}
+
+.theme-toggle__rays {
+  opacity: 0;
+  transform: rotate(-70deg) scale(0.4);
+}
+
+/* Light mode: a sun, ready to switch to night */
+.theme-toggle.is-light .theme-toggle__svg {
+  transform: rotate(0);
+}
+
+.theme-toggle.is-light .theme-toggle__disc {
+  transform: scale(0.58);
+}
+
+.theme-toggle.is-light .theme-toggle__cut {
+  transform: translate(12px, -12px);
+}
+
+.theme-toggle.is-light .theme-toggle__rays {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.theme-toggle.is-light:hover .theme-toggle__rays {
+  transform: rotate(18deg) scale(1);
+}
+
+/* Dark mode: a champagne moon */
+.theme-toggle.is-dark {
+  color: var(--gold);
+}
+
+.theme-toggle.is-dark .theme-toggle__svg {
+  transform: rotate(-20deg);
+}
