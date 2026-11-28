@@ -130,3 +130,11 @@ def test_json_schema_accepts_the_example_and_rejects_a_visible_value_without_tex
         jsonschema.validate(bad, schema)
     sk = gt.skeleton(MANIFEST_DOC)
     jsonschema.validate(sk, schema)
+
+
+def test_verifier_should_be_a_second_person():
+    doc = copy.deepcopy(GOOD)
+    doc["annotation"]["verified_by"] = doc["annotation"]["annotator"]
+    rep = check(doc)
+    assert rep.verified and any("second person" in w for w in rep.warnings)
+    assert not any("second person" in w for w in check(GOOD).warnings)

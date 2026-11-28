@@ -140,6 +140,9 @@ def validate_gt(raw: dict, manifest_doc: dict) -> Report:
                 E(f"a verified annotation needs annotation.{k}")
         if ann.get("verified_on") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(ann["verified_on"])):
             E("annotation.verified_on must be YYYY-MM-DD")
+        who = [str(ann.get(k) or "").strip().lower() for k in ("annotator", "verified_by")]
+        if who[0] and who[0] == who[1]:
+            W("annotation: verified by the annotator; a second person should check every critical value")
     sizes = {p["page"]: (p["width"], p["height"]) for p in manifest_doc["pages"]}
     lines: dict[tuple, tuple] = {}  # (page, line id) -> (status, text)
     for p in raw.get("pages") or []:
