@@ -1,5 +1,5 @@
-# Globiq initial review routing.
-# Proposed administrative fallback ONLY. Replace with agreed domain teams after
-# accounts/teams are invited and source ownership is approved.
-# CODEOWNERS does not enforce approvals without compatible branch rules.
+# Globiq review routing: every path goes to the single Backend maintainer.
+# Routing only. This repository is private on GitHub Free, where branch protection
+# and rulesets are unavailable, so code-owner approval is NOT enforced.
+# See CONTRIBUTING.md ("Development workflow (solo maintainer)").
 * @mohamedayman12oo54-cmd

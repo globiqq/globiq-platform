@@ -8,13 +8,23 @@ Globiq is a private, early-stage engineering repository. These are **proposed te
 3. If a rule or architecture is only a conditional baseline or proposal, label the work accordingly. Do not implement sensitive or legal/commercial decisions without appropriate approval.
 4. Confirm that all input datasets, trade documents and third-party code are legitimately usable and shareable.
 
-## Development workflow
-- Branch from `main` into a short-lived branch: `feat/<topic>`, `fix/<topic>`, `test/<topic>`, `docs/<topic>`, or `chore/<topic>`.
-- Keep commits narrow and descriptive, using Conventional Commit prefixes such as `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, or `chore:`.
-- Prefer a draft PR while requirements, interfaces, evidence or decisions are unsettled.
-- Link associated issues, requirements, decisions and evidence. Complete the [PR template](.github/PULL_REQUEST_TEMPLATE.md).
-- The person authoring a PR should seek another authorized reviewer when available; self-review is not independent approval.
-- Do not merge until the required human review and **actually configured** checks are satisfied. Never claim a skipped or unimplemented test has passed.
+## Development workflow (solo maintainer)
+The Backend currently has a single maintainer, who works with Claude Code. Every change follows these steps:
+
+1. **One branch per task, from an up-to-date `main`:** `feat/`, `fix/`, `test/`, `docs/`, `ci/` or `chore/<wp-id-or-topic>`. Nobody pushes directly to `main`, and history on `main` is never rewritten.
+2. **A few meaningful, cohesive commits.** Use Conventional Commit prefixes (`feat:`, `fix:`, `test:`, `docs:`, `ci:`, `refactor:`, `chore:`). Avoid both trivial micro-commits and one oversized commit.
+3. **A Draft PR into `main`.** Complete the [PR template](.github/PULL_REQUEST_TEMPLATE.md), and link the WP, sources, decisions and evidence.
+4. **Green CI on the final head commit.** If a later commit is pushed, the earlier green run no longer counts.
+5. **Owner review recorded in the PR.** See the review rules below.
+6. **Human-controlled merge.** The maintainer merges with a **merge commit**; squash and rebase merges are disabled. The branch is then deleted. Claude Code never merges.
+
+Never claim a skipped or unimplemented check has passed.
+
+### Review rules
+- **Ordinary R0 documentation changes.** These are docs, planning and source-of-truth records that touch nothing in the next bullet. The maintainer's dated self-review, as a PR comment, is the standard review. Independent review (GQ-12) is recorded honestly as **NOT_PERFORMED**, not as passed. No per-PR waiver is needed.
+- **Changes to CI, permissions, agent settings or merge controls.** This covers `.github/workflows/`, `scripts/docs_integrity/`, `CODEOWNERS`, `.claude/`, `CLAUDE.md` and repository or Actions settings. These need **explicit owner verification** in the PR: state what was exercised and what was observed, for example that a check was run and seen to fail on bad input, that a deny rule was seen to block, or that a setting was confirmed via the API. A plain "looks good" is not enough.
+- **All other work (R1 and above).** The Backend Implementation Plan's existing safety gates apply unchanged. These include P0 negative tests, the maker-checker and tenant gates, and the GQ-12 wording. How a solo maintainer satisfies them is decided **per task, based on risk**, when that work is authorized. This document neither relaxes those gates nor adds a blanket blocker.
+- An AI review is assistive only and never counts as a human review.
 
 ## Design boundaries
 - Keep supplier sourcing (RJ-01) independent from trade execution (RJ-02). Any handoff is explicit, authorized, and optional.
@@ -31,13 +41,15 @@ Globiq is a private, early-stage engineering repository. These are **proposed te
 - Mark `Not run`, `Not implemented`, or `N/A` honestly in PR descriptions. The scaffold has no runnable application or application test suite yet.
 
 ## Continuous integration
-- The only CI workflow is **Docs integrity** ([`.github/workflows/docs-integrity.yml`](.github/workflows/docs-integrity.yml), job `docs-integrity`). It runs on pull requests and pushes to `main`. The repository owner reported a successful run on commit `47cfec1`.
+- The only CI workflow is **Docs integrity** ([`.github/workflows/docs-integrity.yml`](.github/workflows/docs-integrity.yml), job `docs-integrity`). It runs on pull requests and on pushes to `main`.
 - It checks documentation and repository hygiene only:
   - original-source integrity against the SHA-256 inventory;
   - embedded source manifests;
+  - Backend source-of-truth pins and decision statuses;
   - relative Markdown links;
   - a credential pattern scan;
-  - large-file and archive restrictions.
+  - large-file and archive restrictions;
+  - on pushes to `main` only, a **main-guard** step that fails if the new `main` head is not a pull-request merge commit.
 
   Details and coverage limits are in [scripts/docs_integrity/README.md](scripts/docs_integrity/README.md).
 - It does **not** build, test or validate application functionality, AI accuracy, security controls or the MVP. A green run means byte preservation and hygiene only. It is not evidence of implementation, test success, build approval or production readiness.
@@ -56,12 +68,26 @@ Globiq is a private, early-stage engineering repository. These are **proposed te
 - Import project documentation only after checking confidentiality, ownership, license, authenticity, duplicate versions and SHA-256 integrity.
 
 ## Ownership and GitHub setup
-`.github/CODEOWNERS` initially uses one administrative account as a **temporary review routing fallback**. Domain-based team ownership is still proposed and must be agreed with the founder, mapped to real GitHub identities and reviewed before activation. The presence of CODEOWNERS does not by itself enforce approval rules; confirm plan/branch policies in repository settings.
+`.github/CODEOWNERS` routes every review request to the single maintainer. It is **routing only and enforces nothing**. Domain-based team ownership is still a proposal.
 
-**Current state:**
-- Branch protection and rulesets for `main` are **deferred** and not yet configured, so the `docs-integrity` check and reviews are not enforced.
-- The repository foundation pull request has **not** received an independent review. Self-review is not independent approval.
-- Merging still requires explicit founder authorization.
+**What GitHub can enforce.** The repository is private on a GitHub Free organization, so branch protection and rulesets are **not available**; the API returns 403. As a result, GitHub does not technically block a direct push to `main`, a merge without green CI, or a merge without review. In their place, WP-M0-02 sets up the controls below. The repository settings are applied manually by the maintainer and verified in the WP-M0-02 execution record, in [`docs/10-backend-implementation/source-of-truth/`](docs/10-backend-implementation/source-of-truth/README.md).
+
+| Control | Type |
+| --- | --- |
+| Merge commits only; head branches deleted on merge; auto-merge off (repository settings) | Enforced by GitHub |
+| Only GitHub-owned Actions, pinned to a full commit SHA (Actions settings) | Enforced by GitHub |
+| Workflow token read-only and unable to approve PRs | Enforced by GitHub |
+| `main-guard` CI step: a push to `main` that is not a PR merge commit turns `main` red | Detective: visible, but does not prevent the push |
+| `.claude/settings.json` deny rules and `CLAUDE.md` | Agent guardrails only. They are not a security boundary, and other tools or people can bypass them. |
+| The workflow and merge-gate checklist in this file and the PR template | Manual gate, applied by the maintainer |
+
+**Known accepted gap.** Two other accounts currently have admin access to this repository, and nothing technical stops an admin from pushing to `main`. This is recorded as an accepted risk in the [approval ledger](docs/10-backend-implementation/source-of-truth/APPROVAL_LEDGER.md). Revisit it when the team joins Backend work.
+
+**Upgrade path, not adopted.** On a paid GitHub plan, add a ruleset on `main` with these settings:
+- require a pull request, with **0 required approvals** so a solo maintainer can still merge;
+- require the `docs-integrity` status check;
+- block force pushes;
+- block branch deletion.
 
 ## Definition of done (adapt to the change)
 - Scope and relevant business/technical decisions linked.
