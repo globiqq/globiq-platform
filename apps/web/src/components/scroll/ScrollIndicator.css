@@ -1,0 +1,55 @@
+/* The site's own scroll bar: floats on top, takes no space. */
+
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  width: 16px;
+}
+
+.scroll-rail[hidden] {
+  display: none;
+}
+
+.scroll-rail__thumb {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  width: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--maroon-bright), var(--maroon-deep));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    opacity 0.45s var(--ease-soft),
+    width 0.25s var(--ease-out),
+    right 0.25s var(--ease-out);
+}
+
+/* Visible while scrolling, near the edge, or dragging */
+.scroll-rail.is-active .scroll-rail__thumb,
+.scroll-rail:hover .scroll-rail__thumb {
+  opacity: 0.85;
+}
+
+.scroll-rail:hover .scroll-rail__thumb,
+.scroll-rail.is-dragging .scroll-rail__thumb {
+  right: 3px;
+  width: 8px;
+  opacity: 1;
+}
+
+.scroll-rail.is-dragging .scroll-rail__thumb {
+  cursor: grabbing;
+}
+
+/* Phones and tablets already overlay their own bar */
+@media (pointer: coarse) {
+  .scroll-rail {
+    display: none;
+  }
+}
