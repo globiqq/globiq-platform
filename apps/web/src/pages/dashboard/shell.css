@@ -1,0 +1,533 @@
+/* ============================================================
+   Dashboard shell: the fixed side menu and the top bar.
+   One design for every dashboard page.
+
+   Side menu
+   ---------
+   It is a copy of the supplied side-menu design (710 x 2156 units).
+   Every size is written as `calc(N * var(--u))`, where one unit `--u`
+   is the largest size at which the whole design still fits the menu,
+   so the menu always fills the full screen height with the same
+   proportions and spacing. Vertical positions are percentages of the
+   height. The menu never scrolls: only the right part moves.
+
+   Top bar
+   -------
+   Page name, tabs, then the small tools (bell, mode, language, user).
+   ============================================================ */
+
+/* ---------- Icons on every dashboard page (not the side menu) ---------- */
+
+/* icons never get squeezed by their row (the global rule gives every svg max-width: 100%) */
+.db svg:not(.db-line):not(.db-bars):not(.db-globe) {
+  flex-shrink: 0;
+  max-width: none;
+}
+
+.db svg:not(.db-line):not(.db-bars):not(.db-globe):not(.db-donut svg):not(.db-menu__link svg) {
+  stroke-width: 2;
+}
+
+/* ---------- Side menu ---------- */
+
+.db-side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: var(--db-side-w);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  container-type: size;
+  background: linear-gradient(180deg, #6a071f 0%, #6d0820 55%, #760c23 100%);
+  color: #fff7e8;
+  user-select: none;
+}
+
+.db--fit .db-side {
+  position: relative;
+  inset: auto;
+  flex: none;
+  height: 100%;
+}
+
+.db-side__inner {
+  --u: min(calc(100cqw / 710), calc(100cqh / 2156));
+
+  position: absolute;
+  inset: 0;
+}
+
+.db-side__art {
+  position: absolute;
+  inset: auto 0 0;
+  aspect-ratio: 709 / 534;
+  background: url('./sidebar-art.png') center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.db-brand {
+  position: absolute;
+  top: calc(76 * 100% / 2156);
+  left: calc(38 * var(--u));
+  display: block;
+  width: calc(636 * var(--u));
+  height: calc(232 * var(--u));
+}
+
+.db-brand__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.db-side__rule {
+  position: absolute;
+  left: calc(47 * var(--u));
+  width: calc(615 * var(--u));
+  height: max(1px, calc(2 * var(--u)));
+  background: #e6c7aa;
+  pointer-events: none;
+}
+
+.db-side__rule--top {
+  top: calc(373 * 100% / 2156);
+}
+
+.db-side__rule--bottom {
+  top: calc(1619 * 100% / 2156);
+}
+
+.db-menu {
+  position: absolute;
+  inset: 0;
+}
+
+.db-menu__link {
+  position: absolute;
+  left: calc(19 * var(--u));
+  top: calc(var(--y) * 100% / 2156 - 61 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(58 * var(--u));
+  width: calc(671 * var(--u));
+  height: calc(122 * var(--u));
+  padding-left: calc(50 * var(--u));
+  border-radius: calc(52 * var(--u));
+  color: #fff7e8;
+  font-family: 'Roboto Condensed', 'Inter', system-ui, sans-serif;
+  font-size: calc(50.8 * var(--u));
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.db-menu__link:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.db-menu__link:focus-visible {
+  outline: 2px solid #eccb93;
+  outline-offset: -2px;
+}
+
+.db .db-menu__link svg {
+  flex: none;
+  width: calc(62 * var(--u));
+  height: calc(62 * var(--u));
+  stroke-width: 1.6;
+}
+
+.db-menu__label {
+  flex: none;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+
+.db-menu__label small {
+  display: block;
+  font-size: inherit;
+}
+
+.db-menu__link.is-active {
+  background: linear-gradient(90deg, #fbebdd 0%, #f8e4d5 70%, #f4dccb 100%);
+  box-shadow:
+    0 calc(8 * var(--u)) calc(26 * var(--u)) rgba(30, 0, 8, 0.32),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  color: #6a0a1f;
+  font-weight: 600;
+}
+
+.db-menu__count,
+.db-menu__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  margin-left: calc(-22 * var(--u));
+  background: #747a3f;
+  color: #fff;
+  font-size: calc(36 * var(--u));
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.db-menu__count {
+  width: calc(57 * var(--u));
+  height: calc(57 * var(--u));
+  border-radius: 50%;
+}
+
+.db-menu__badge {
+  height: calc(48 * var(--u));
+  padding: 0 calc(22 * var(--u));
+  border-radius: 999px;
+  font-size: calc(34 * var(--u));
+  font-weight: 600;
+}
+
+.db-scrim {
+  display: none;
+}
+
+/* ---------- Top bar ---------- */
+
+.db-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  height: 64px;
+  min-height: 64px;
+  padding: 0 20px 0 28px;
+  border-bottom: 1px solid rgba(220, 205, 195, 0.45);
+  background: rgba(250, 245, 241, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.db-top__menu {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--db-line);
+  border-radius: 11px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.db-top__title {
+  flex: none;
+  margin: 0;
+  color: var(--db-maroon);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.db-top__rule {
+  flex: none;
+  width: 1.5px;
+  height: 28px;
+  background: #d9cdc4;
+}
+
+.db-tabs {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fffdfb;
+  box-shadow:
+    0 4px 14px rgba(90, 40, 30, 0.07),
+    0 0 0 1px rgba(234, 223, 210, 0.9);
+}
+
+.db-tabs__tab {
+  position: relative;
+  flex: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  color: var(--db-ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.db-tabs__tab + .db-tabs__tab::before {
+  content: '';
+  position: absolute;
+  top: 28%;
+  bottom: 28%;
+  left: 0;
+  width: 1px;
+  background: #e5dbd2;
+}
+
+.db-tabs__tab:hover {
+  background: #f6ede5;
+}
+
+.db-tabs__tab.is-active {
+  background: linear-gradient(135deg, #9b1530 0%, #6c0214 100%);
+  box-shadow: 0 4px 10px rgba(110, 4, 24, 0.28);
+  color: #fff;
+}
+
+.db-tabs__tab.is-active::before,
+.db-tabs__tab.is-active + .db-tabs__tab::before {
+  display: none;
+}
+
+/* groups with many tabs (Settings has seven): a little tighter, still all visible */
+.db-tabs--many .db-tabs__tab {
+  padding-inline: 11px;
+  font-size: 14.5px;
+}
+
+.db-top__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.db-icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--db-maroon);
+  transition: background-color 0.25s;
+}
+
+.db-icon-btn:hover {
+  background: #f3e8df;
+}
+
+.db .db-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.db-icon-btn__dot {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--db-bg);
+  border-radius: 50%;
+  background: #d61f3a;
+}
+
+.db-mode {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 56px;
+  height: 26px;
+  padding: 1px;
+  border: 1px solid #dac1b5;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #456018, #69792f 58%, #f9eee9 58%);
+  box-shadow: 0 2px 4px rgba(79, 35, 28, 0.19);
+}
+
+.db-mode > span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  height: 100%;
+  color: #fff7df;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.db-mode > span + span {
+  border-radius: 50%;
+  background: #fffaf5;
+  box-shadow: -2px 0 4px rgba(59, 42, 23, 0.25);
+}
+
+.db-mode > span + span::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: -3px 2px 0 0 #bb8525;
+  transform: translate(2px, -1px);
+}
+
+.db-lang {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 4px;
+  border: 0;
+  background: none;
+  color: var(--db-ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.db .db-lang svg:first-child {
+  width: 19px;
+  height: 19px;
+}
+
+.db .db-lang svg:last-child {
+  width: 13px;
+  height: 13px;
+}
+
+.db-user {
+  position: relative;
+}
+
+.db-user__button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 2px 2px 3px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.db-user__button .db-avatar--lg {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+}
+
+.db-user__text strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.db-user__text small {
+  display: block;
+  color: var(--db-muted);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.db .db-user__chevron {
+  width: 14px;
+  height: 14px;
+  transition: rotate 0.3s var(--db-ease);
+}
+
+.db-user__chevron.is-open {
+  rotate: 180deg;
+}
+
+/* ---------- Smaller screens: the side menu becomes a drawer ---------- */
+
+@media (max-width: 1099px) {
+  .db {
+    --db-side-w: min(300px, 82vw);
+  }
+
+  .db-side {
+    transform: translateX(-100%);
+    transition: transform 0.4s var(--db-ease);
+  }
+
+  .db.is-menu-open .db-side {
+    transform: none;
+    box-shadow: 20px 0 60px rgba(30, 0, 6, 0.4);
+  }
+
+  .db-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    display: block;
+    border: 0;
+    background: rgba(30, 10, 10, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .db.is-menu-open .db-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .db-main {
+    margin-left: 0;
+  }
+
+  .db-top {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    height: auto;
+    padding: 10px 16px;
+  }
+
+  .db-top__menu {
+    display: grid;
+  }
+
+  .db-top__title {
+    font-size: 19px;
+  }
+
+  .db-top__title + .db-top__rule {
+    display: none;
+  }
+
+  .db-tabs {
+    order: 5;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .db-tabs__tab {
+    flex: 1 0 auto;
+    text-align: center;
+  }
+}
+
+@media (max-width: 700px) {
+  .db-user__text,
+  .db-top__tools .db-top__rule,
+  .db-lang span {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .db-mode {
+    display: none;
+  }
+}
