@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.8 (OCR only, handoff interface 0.1; v0.8: table-cell line splitting, sharpened passes on blurry pages, review decisions for critical values) |
+| Version | 1.0 (OCR only, handoff interface 0.1; v0.8: table-cell line splitting, sharpened passes on blurry pages, review decisions for critical values; v0.9: field context and line arithmetic in review; v1.0: real-document evaluation workflow, no OCR or review change — `docs/CHANGES_v1.0.md`) |
 | Date | 2026-11-26 |
 | Owner | Asmaa (OCR/CV) |
 | Interface partner | Ragab (NLP / integration) |

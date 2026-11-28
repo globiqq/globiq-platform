@@ -150,3 +150,36 @@ Each ruling: what was decided — why — what it costs if wrong.
    families 4–6: new values and damage, not new kinds of document.
 8. **The pass identifier is reported beside the response, not in it** (`ocr_trace.json`, no text): the handoff 0.1
    schema does not allow extra block fields, and changing the schema is an interface change for the NLP side.
+
+## v1.0 — real-world validation rulings
+
+1. **No real data, so no real numbers.** The only materials available were UI mock-ups, Ragab's synthetic samples
+   without ground truth, and the requested-fields guide, and there was no network. v1.0 builds and checks the
+   infrastructure and reports real-world validation as pending. — Cost if wrong: none to the system. The baseline
+   run waits for the dataset.
+2. **No OCR or review change in v1.0.** The specification requires a real-world baseline first. The truncation
+   finding (accepted readings at cropped edges and under stamps) is therefore reported, with a measured candidate
+   rule, not implemented. — Cost if wrong: the pilot depends on the process rule in `PRODUCTION_READINESS.md`
+   (check every critical value on pages flagged `cropped_edge` or `occluded`) until the rule has been tested.
+3. **Critical fields follow the v1.0 list,** with any date field counting as "Date". Other validated fields
+   (`package_count`, `po_number`, `bl_number`, …) are still evaluated and reported per field. — Synthetic critical
+   exact differs from v0.9's figure (90.97% vs 91.87% on held-out 3) only because the set of fields differs.
+4. **Requests carry no language hint by default,** as in production (Ragab's samples carry none), so OCR uses
+   English + French. The annotated language is breakdown metadata; `--language-hint` sends it and is recorded. —
+   An evaluation with hints would measure a configuration production does not use.
+5. **Reading order is the order of the annotated lines,** not image geometry: annotators read the upright page,
+   while images may be rotated, skewed or photographed. — Annotators must list lines in reading order. The guide and
+   the schema say so.
+6. **Review inputs never depend on annotation status.** Column and line context use every located OCR reading,
+   including cells a person could not read, because in production nobody knows which those are. — In a few cases a
+   correct value goes to review because a stamped neighbour's OCR text breaks the line arithmetic (10 on synthetic
+   data).
+7. **Synthetic hidden strings map to `unreadable`.** A string covered by a stamp or cut by a crop in the generator
+   truth becomes an unreadable value or line, because a person could not read it fully. — Some covered strings may
+   have been partly legible (24 complete accepted readings on dev). They count as accepted readings with nothing to
+   verify against, not as errors.
+8. **Held-out 3 was used once, for the evaluator self-check.** It checked that the real-document evaluator scores
+   v0.9's saved responses the way the synthetic evaluator does. The ordering defect it revealed (upside-down lines)
+   was an evaluator bug: fixing it made the two evaluators agree, and changed no OCR, threshold or review rule. —
+   Held-out 3 is now also known for its truncation failures. Future OCR or review changes need a fresh synthetic
+   held-out set, and above all the real one.

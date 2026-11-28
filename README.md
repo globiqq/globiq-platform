@@ -1,6 +1,9 @@
 # Globiq OCR component
 
-**Version 0.9** · OCR only · handoff interface 0.1 · offline, CPU only · Windows and Linux
+**Version 1.0** · OCR only · handoff interface 0.1 · offline, CPU only · Windows and Linux
+
+> v1.0 adds a real-document evaluation workflow. OCR and review behaviour are unchanged from v0.9.
+> **Real-world validation is pending:** no real document with verified ground truth has been evaluated yet.
 
 Reads the text on page images for the Globiq Document Agent and returns it in Ragab's handoff format
 (`ocr_response/0.1`). For each requested page it returns:
@@ -29,10 +32,14 @@ those belong to Ragab's side (NLP / integration).
 | [`docs/REVIEW_DECISIONS.md`](docs/REVIEW_DECISIONS.md) | `review()`: accepted / needs review / rejected for critical values, and how the policy was chosen |
 | [`docs/RELIABILITY_AUDIT.md`](docs/RELIABILITY_AUDIT.md) | v0.8 audit: root causes, changes, expected benefit and regression risk |
 | [`docs/RELIABILITY_RESULTS.md`](docs/RELIABILITY_RESULTS.md) | v0.7 vs v0.8 on dev, old test and held-out splits; per field, document type, condition; error analysis |
-| [`docs/PRODUCTION_READINESS.md`](docs/PRODUCTION_READINESS.md) | What the evidence supports, known gaps, what is needed before production |
+| [`docs/PRODUCTION_READINESS.md`](docs/PRODUCTION_READINESS.md) | Readiness for controlled testing, human-reviewed processing and unattended production: evidence, risks, failure scenarios, recommendation |
+| [`docs/REAL_WORLD_DATASET_GUIDE.md`](docs/REAL_WORLD_DATASET_GUIDE.md) | How to collect, register, annotate and evaluate real trade documents; split rules; reproducibility |
+| [`docs/GROUND_TRUTH_SCHEMA.md`](docs/GROUND_TRUTH_SCHEMA.md) | The annotation format `globiq_gt/1.0` (with [`ground_truth.schema.json`](docs/ground_truth.schema.json)) |
+| [`docs/REAL_WORLD_EVALUATION_RESULTS.md`](docs/REAL_WORLD_EVALUATION_RESULTS.md) | v1.0 results: real-world validation pending; tooling checks on synthetic data; v0.9 vs v1.0 |
+| [`docs/CRITICAL_ERROR_ANALYSIS.md`](docs/CRITICAL_ERROR_ANALYSIS.md) | Error classification, per-error records, the most dangerous remaining silent errors |
 | [`docs/RELIABILITY_RESULTS_v0.9.md`](docs/RELIABILITY_RESULTS_v0.9.md) | v0.8 vs v0.9 on dev, old test and three held-out sets; per field; reading diffs; test report; architecture confirmation |
 | [`docs/implementation_rulings.md`](docs/implementation_rulings.md) | Decisions taken where the specification was silent |
-| [`docs/CHANGES_v0.9.md`](docs/CHANGES_v0.9.md), [`v0.8`](docs/CHANGES_v0.8.md), [`v0.7`](docs/CHANGES_v0.7.md), [`v0.6`](docs/CHANGES_v0.6.md), [`v0.5`](docs/CHANGES_v0.5.md), [`v0.4`](docs/CHANGES_v0.4.md), [`v0.3`](docs/CHANGES_v0.3.md) | What changed in each version |
+| [`docs/CHANGES_v1.0.md`](docs/CHANGES_v1.0.md), [`v0.9`](docs/CHANGES_v0.9.md), [`v0.8`](docs/CHANGES_v0.8.md), [`v0.7`](docs/CHANGES_v0.7.md), [`v0.6`](docs/CHANGES_v0.6.md), [`v0.5`](docs/CHANGES_v0.5.md), [`v0.4`](docs/CHANGES_v0.4.md), [`v0.3`](docs/CHANGES_v0.3.md) | What changed in each version |
 | [`handoff_spec/`](handoff_spec/) | Ragab's interface package (unchanged): specification, schemas, validator, samples |
 | [`reports/synthetic-holdout/ocr_evaluation_report.md`](reports/synthetic-holdout/ocr_evaluation_report.md) | Held-out evaluation report (synthetic data, scored once); detailed version in `reports/ocr_eval_holdout.md` |
 
@@ -169,9 +176,21 @@ writes, in `reports/<source>-<split>/` (for example `reports/synthetic-test/`):
 The previous files (`reports/ocr_eval_<split>.md/.json`, `reports/ocr_scores_<split>.json`) are still written. A run
 overwrites earlier reports for the same split; copy them first if you want to compare.
 
-**Real documents:** add them to the manifest with `"source": "real"`. Pages with ground truth (`items` in the truth
-file) are scored like synthetic pages; pages with `"items": null`, or documents without a truth file, count only for
-processing time and failure rate.
+**Real documents (v1.0):** use the real-document workflow. It registers originals read-only, takes annotations in
+`globiq_gt/1.0`, writes predictions, results and error analysis per run, and compares versions. See
+`docs/REAL_WORLD_DATASET_GUIDE.md`:
+
+```powershell
+python -m globiq_ocr.realworld init D:\globiq-data\rw --name globiq-realworld --version 0.1
+python -m globiq_ocr.realworld add D:\globiq-data\rw invoice.pdf --doc-type commercial_invoice --split dev --language en --quality digital_pdf
+python -m globiq_ocr.realworld validate D:\globiq-data\rw
+python -m globiq_ocr.realworld evaluate D:\globiq-data\rw --split dev --run-id dev-001
+python -m globiq_ocr.realworld compare RUN_A\results\evaluation.json RUN_B\results\evaluation.json --labels v0.9 v1.1
+python -m globiq_ocr.realworld selfcheck eval\ocr eval\selfcheck_dev --split dev     # SYNTHETIC tooling check only
+```
+
+The older path, a manifest entry with `"source": "real"` and generator-style truth `items`, still works with
+`evaluate --source real`. It has no field annotations or verification status.
 
 **All current numbers are synthetic-data results.** They are not real-world accuracy figures, and they do not
 justify unattended production use (`docs/PRODUCTION_READINESS.md`). v0.9 on held-out 3, the independent held-out set,
