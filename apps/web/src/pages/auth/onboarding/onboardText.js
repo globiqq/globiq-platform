@@ -1,0 +1,321 @@
+// ------------------------------------------------------------
+// Text of the onboarding pages (after sign up) in every language.
+// Same languages as the auth pages (authI18n.js). "\n" is a line break.
+// ------------------------------------------------------------
+
+export const ONB_TEXT = {
+  en: {
+    tagline: 'Global Trade. Simplified.',
+    signIn: 'Sign in',
+    steps: ['Basic Information', 'Verify Email', 'Company Setup', 'Complete Profile'],
+    stepsLabel: 'Progress',
+    continue: 'Continue',
+    optional: '(optional)',
+    pleaseFill: 'Please fill in this field.',
+    pleaseChoose: 'Please choose an option.',
+    emailInvalid: 'Please enter a valid email address.',
+    phoneInvalid: 'Please enter a valid phone number.',
+    failed: 'Something went wrong. Please try again.',
+
+    verify: {
+      titleA: 'Verify your',
+      titleB: 'email address',
+      subtitle: "We've sent a 6-digit verification code to your email.",
+      noEmail: 'your email',
+      codeLabel: 'Verification code',
+      digit: 'Digit {n} of 6',
+      checking: 'Checking the code...',
+      verified: 'Email verified',
+      wrong: 'That code is not correct. Please check it and try again.',
+      noCode: "Didn't receive the code?",
+      resendIn: 'Resend code in {time}',
+      resendNow: 'Resend code',
+      resent: 'A new code is on its way.',
+      demoHint: 'Demo mode: the code is {code}.',
+      submit: 'Verify Email',
+      back: 'Back to Basic Information',
+    },
+
+    setup: {
+      titleA: 'Company',
+      titleB: 'Setup',
+      subtitle: "Let's set up your company on Globiq.",
+      createTitle: 'Create a New Company',
+      createText: 'Register your company and set up your trade profile.',
+      joinTitle: 'Join an Existing Company',
+      joinText: "Get access to your company's Globiq workspace.",
+      choose: 'Choose how you want to continue',
+      back: 'Back to Verify Email',
+    },
+
+    choice: {
+      createTitle: 'Create a New Company',
+      createText: 'Set up a new company profile on Globiq.',
+      joinTitle: 'Join an Existing Company',
+      joinText: 'Use an invitation to join your company.',
+    },
+
+    create: {
+      titleA: 'Create your',
+      titleB: 'company',
+      subtitle: 'Set up your company profile to continue on Globiq.',
+      name: 'Company name',
+      namePh: 'Enter company name',
+      type: 'Company type',
+      typePh: 'Select company type',
+      country: 'Country/Region',
+      countryPh: 'Select country or region',
+      industry: 'Industry',
+      industryPh: 'Select industry',
+      email: 'Company email',
+      emailPh: 'Enter company email',
+      phone: 'Phone number',
+      phonePh: 'Enter phone number',
+      website: 'Company website',
+      websitePh: 'Enter website (e.g. www.company.com)',
+      size: 'Company size',
+      sizePh: 'Select company size',
+      back: 'Back to Company Setup',
+    },
+
+    join: {
+      titleA: 'Join an existing',
+      titleB: 'company',
+      subtitle: 'Use your company invitation or workspace code to request access.',
+      code: 'Invitation code',
+      codePh: 'Enter invitation or workspace code',
+      company: 'Company / Workspace name',
+      companyPh: 'Enter company or workspace name',
+      email: 'Work email',
+      emailPh: 'Enter your work email',
+      team: 'Department or Team',
+      teamPh: 'Select department or team',
+      note: 'Note',
+      notePh: 'Add a note to your request (e.g., your role, purpose, or additional details)',
+      submit: 'Request access',
+      back: 'Back to Company Setup',
+    },
+
+    profile: {
+      titleA: 'Complete your',
+      titleB: 'profile',
+      subtitle: 'Add your details to personalize your Globiq workspace.',
+      name: 'Full name',
+      namePh: 'Enter your full name',
+      job: 'Job title',
+      jobPh: 'Enter your job title',
+      phone: 'Phone number',
+      phonePh: 'Enter phone number',
+      department: 'Department',
+      departmentPh: 'Select department',
+      market: 'Preferred market / trade focus',
+      marketPh: 'Select market / trade focus',
+      language: 'Preferred language',
+      languagePh: 'Select preferred language',
+      photo: 'Profile photo',
+      upload: 'Upload photo',
+      uploadHint: 'JPG, PNG up to 5 MB',
+      photoTooBig: 'The photo is larger than 5 MB.',
+      photoType: 'Please choose a JPG or PNG picture.',
+      photoInfo: 'A profile photo helps your team recognize you across Globiq.',
+      submit: 'Complete profile',
+      back: 'Back to Company Setup',
+    },
+
+    done: {
+      titleA: 'You are',
+      titleB: 'all set',
+      subtitle: 'Your Globiq workspace is ready. Start exploring global trade tools.',
+      cards: ['Supplier\nDiscovery', 'Document\nReview', 'Trade\nIntelligence'],
+      dashboard: 'Go to dashboard',
+      later: 'Invite your team later',
+    },
+
+    companyTypes: ['Exporter', 'Importer', 'Manufacturer', 'Trading company', 'Logistics provider', 'Other'],
+    industries: [
+      'Agriculture & Food',
+      'Textiles & Apparel',
+      'Chemicals',
+      'Machinery & Equipment',
+      'Electronics',
+      'Construction Materials',
+      'Automotive',
+      'Logistics & Shipping',
+      'Other',
+    ],
+    sizes: ['1-10 employees', '11-50 employees', '51-200 employees', '201-500 employees', '500+ employees'],
+    departments: ['Management', 'Sales', 'Procurement', 'Logistics', 'Finance', 'Legal & Compliance', 'IT', 'Other'],
+    markets: ['Middle East', 'Africa', 'Europe', 'Asia', 'North America', 'South America', 'Oceania', 'Global'],
+  },
+
+  ar: {
+    tagline: 'التجارة العالمية. ببساطة.',
+    signIn: 'تسجيل الدخول',
+    steps: ['البيانات الأساسية', 'تأكيد البريد', 'إعداد الشركة', 'إكمال الملف'],
+    stepsLabel: 'التقدّم',
+    continue: 'متابعة',
+    optional: '(اختياري)',
+    pleaseFill: 'من فضلك املأ هذا الحقل.',
+    pleaseChoose: 'من فضلك اختر أحد الخيارات.',
+    emailInvalid: 'من فضلك أدخل بريداً إلكترونياً صحيحاً.',
+    phoneInvalid: 'من فضلك أدخل رقم هاتف صحيحاً.',
+    failed: 'حدث خطأ ما. حاول مرة أخرى.',
+
+    verify: {
+      titleA: 'أكّد',
+      titleB: 'بريدك الإلكتروني',
+      subtitle: 'أرسلنا رمز تحقق من 6 أرقام إلى بريدك الإلكتروني.',
+      noEmail: 'بريدك الإلكتروني',
+      codeLabel: 'رمز التحقق',
+      digit: 'الرقم {n} من 6',
+      checking: 'جاري التحقق من الرمز...',
+      verified: 'تم تأكيد البريد',
+      wrong: 'الرمز غير صحيح. تأكد منه وحاول مرة أخرى.',
+      noCode: 'لم يصلك الرمز؟',
+      resendIn: 'إعادة الإرسال بعد {time}',
+      resendNow: 'إعادة إرسال الرمز',
+      resent: 'تم إرسال رمز جديد.',
+      demoHint: 'وضع التجربة: الرمز هو {code}.',
+      submit: 'تأكيد البريد',
+      back: 'العودة إلى البيانات الأساسية',
+    },
+
+    setup: {
+      titleA: 'إعداد',
+      titleB: 'الشركة',
+      subtitle: 'لنُعدّ شركتك على Globiq.',
+      createTitle: 'إنشاء شركة جديدة',
+      createText: 'سجّل شركتك وأعدّ ملفها التجاري.',
+      joinTitle: 'الانضمام إلى شركة قائمة',
+      joinText: 'احصل على وصول إلى مساحة عمل شركتك في Globiq.',
+      choose: 'اختر كيف تريد المتابعة',
+      back: 'العودة إلى تأكيد البريد',
+    },
+
+    choice: {
+      createTitle: 'إنشاء شركة جديدة',
+      createText: 'أنشئ ملف شركة جديداً على Globiq.',
+      joinTitle: 'الانضمام إلى شركة قائمة',
+      joinText: 'استخدم دعوة للانضمام إلى شركتك.',
+    },
+
+    create: {
+      titleA: 'أنشئ',
+      titleB: 'شركتك',
+      subtitle: 'أعدّ ملف شركتك للمتابعة على Globiq.',
+      name: 'اسم الشركة',
+      namePh: 'أدخل اسم الشركة',
+      type: 'نوع الشركة',
+      typePh: 'اختر نوع الشركة',
+      country: 'الدولة/المنطقة',
+      countryPh: 'اختر الدولة أو المنطقة',
+      industry: 'المجال',
+      industryPh: 'اختر المجال',
+      email: 'بريد الشركة',
+      emailPh: 'أدخل بريد الشركة',
+      phone: 'رقم الهاتف',
+      phonePh: 'أدخل رقم الهاتف',
+      website: 'موقع الشركة',
+      websitePh: 'أدخل الموقع (مثال: www.company.com)',
+      size: 'حجم الشركة',
+      sizePh: 'اختر حجم الشركة',
+      back: 'العودة إلى إعداد الشركة',
+    },
+
+    join: {
+      titleA: 'انضم إلى',
+      titleB: 'شركة قائمة',
+      subtitle: 'استخدم دعوة الشركة أو رمز مساحة العمل لطلب الوصول.',
+      code: 'رمز الدعوة',
+      codePh: 'أدخل رمز الدعوة أو مساحة العمل',
+      company: 'اسم الشركة / مساحة العمل',
+      companyPh: 'أدخل اسم الشركة أو مساحة العمل',
+      email: 'بريد العمل',
+      emailPh: 'أدخل بريد العمل',
+      team: 'القسم أو الفريق',
+      teamPh: 'اختر القسم أو الفريق',
+      note: 'ملاحظة',
+      notePh: 'أضف ملاحظة لطلبك (مثل دورك أو الغرض أو تفاصيل أخرى)',
+      submit: 'طلب الوصول',
+      back: 'العودة إلى إعداد الشركة',
+    },
+
+    profile: {
+      titleA: 'أكمل',
+      titleB: 'ملفك الشخصي',
+      subtitle: 'أضف بياناتك لتخصيص مساحة عملك في Globiq.',
+      name: 'الاسم الكامل',
+      namePh: 'أدخل اسمك الكامل',
+      job: 'المسمى الوظيفي',
+      jobPh: 'أدخل مسماك الوظيفي',
+      phone: 'رقم الهاتف',
+      phonePh: 'أدخل رقم الهاتف',
+      department: 'القسم',
+      departmentPh: 'اختر القسم',
+      market: 'السوق المفضّل / مجال التجارة',
+      marketPh: 'اختر السوق / مجال التجارة',
+      language: 'اللغة المفضّلة',
+      languagePh: 'اختر اللغة المفضّلة',
+      photo: 'الصورة الشخصية',
+      upload: 'رفع صورة',
+      uploadHint: 'JPG أو PNG حتى 5 ميجابايت',
+      photoTooBig: 'الصورة أكبر من 5 ميجابايت.',
+      photoType: 'من فضلك اختر صورة JPG أو PNG.',
+      photoInfo: 'الصورة الشخصية تساعد فريقك على التعرف عليك في Globiq.',
+      submit: 'إكمال الملف',
+      back: 'العودة إلى إعداد الشركة',
+    },
+
+    done: {
+      titleA: 'كل شيء',
+      titleB: 'جاهز',
+      subtitle: 'مساحة عملك في Globiq جاهزة. ابدأ استكشاف أدوات التجارة العالمية.',
+      cards: ['اكتشاف\nالموردين', 'مراجعة\nالمستندات', 'ذكاء\nالتجارة'],
+      dashboard: 'الذهاب إلى لوحة التحكم',
+      later: 'ادعُ فريقك لاحقاً',
+    },
+
+    companyTypes: ['مصدّر', 'مستورد', 'مصنّع', 'شركة تجارية', 'مزوّد خدمات لوجستية', 'أخرى'],
+    industries: [
+      'الزراعة والغذاء',
+      'النسيج والملابس',
+      'الكيماويات',
+      'الآلات والمعدات',
+      'الإلكترونيات',
+      'مواد البناء',
+      'السيارات',
+      'الخدمات اللوجستية والشحن',
+      'أخرى',
+    ],
+    sizes: ['1-10 موظفين', '11-50 موظفاً', '51-200 موظف', '201-500 موظف', 'أكثر من 500 موظف'],
+    departments: ['الإدارة', 'المبيعات', 'المشتريات', 'اللوجستيات', 'المالية', 'الشؤون القانونية والامتثال', 'تقنية المعلومات', 'أخرى'],
+    markets: ['الشرق الأوسط', 'أفريقيا', 'أوروبا', 'آسيا', 'أمريكا الشمالية', 'أمريكا الجنوبية', 'أوقيانوسيا', 'عالمي'],
+  },
+}
+
+// Country and language names come from the browser, already translated.
+export const COUNTRY_CODES = [
+  'EG', 'SA', 'AE', 'QA', 'KW', 'BH', 'OM', 'JO', 'LB', 'IQ', 'MA', 'TN', 'DZ', 'LY', 'SD',
+  'TR', 'US', 'CA', 'MX', 'BR', 'AR', 'CL', 'CO', 'PE', 'GB', 'DE', 'FR', 'IT', 'ES', 'NL',
+  'BE', 'CH', 'SE', 'PL', 'GR', 'RU', 'UA', 'CN', 'IN', 'JP', 'KR', 'SG', 'MY', 'ID', 'TH',
+  'VN', 'PK', 'BD', 'AU', 'NZ', 'ZA', 'NG', 'KE', 'ET', 'GH', 'TZ',
+]
+
+export const LANGUAGE_CODES = ['en', 'ar', 'fr', 'es', 'de', 'zh', 'tr', 'ru', 'pt', 'it']
+
+export function namesFor(lang, type, codes) {
+  let display = null
+
+  try {
+    display = new Intl.DisplayNames([lang], { type })
+  } catch (error) {
+    display = null
+  }
+
+  const list = codes.map((code) => ({
+    value: code,
+    label: (display && display.of(code)) || code,
+  }))
+
+  return list.sort((a, b) => a.label.localeCompare(b.label, lang))
+}
