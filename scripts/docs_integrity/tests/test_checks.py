@@ -24,6 +24,7 @@ import check_files  # noqa: E402
 import check_links  # noqa: E402
 import check_secrets  # noqa: E402
 import check_source_inventory  # noqa: E402
+import check_source_pins  # noqa: E402
 
 SRC = 'docs/04-ai-architecture/source-package/'
 ATTRS = f'/{SRC}** -text\n*.zip binary\n'
@@ -235,6 +236,95 @@ class FileGuardTests(Base):
         r = self.make({'docs/big.bin': b'\0' * (check_files.MAX_BYTES + 1)})
         failures, _ = r.run(check_files)
         self.assertTrue(any('larger than' in f for f in failures), failures)
+
+
+class SourcePinTests(Base):
+    MAN = b'path,sha256\nREADME.md,0\n'
+    ZIP = 'Stage_v0.1.zip'
+    ZIP_SHA = 'ab' * 32
+    DEC_PINS = ('D-1,docs/arch/DEC.csv,id,status,ACCEPTED,,complete\n'
+                'D-1,docs/arch/DEC.csv,id,status,RECOMMENDED,,complete\n'
+                'D-2,docs/arch/DEC.csv,id,status,RECOMMENDED,,complete\n')
+    GATE_PIN = 'GATE-FW,docs/arch/GATES.md,,,OPEN,**framework selection OPEN**,selected\n'
+
+    def files(self, register=None, decisions=None, decision_pins=None):
+        pin_dir = check_source_pins.PIN_DIR
+        if register is None:
+            register = f'zip,sha256\n{self.ZIP},{self.ZIP_SHA}\n'.encode()
+        if decisions is None:
+            decisions = b'id,status\nD-1,ACCEPTED\nD-1,RECOMMENDED\nD-2,RECOMMENDED\n'
+        if decision_pins is None:
+            decision_pins = self.DEC_PINS + self.GATE_PIN
+        head = ('key,title,version,repo_path,manifest_path,manifest_sha256,upstream_zip,'
+                'upstream_zip_sha256,zip_registers,import_merge,status_source,status_as_recorded\n')
+        rows = ''.join(
+            f'{k},T,v0.1,docs/arch/S1,docs/arch/S1/FILE_MANIFEST_SHA256.csv,{sha(self.MAN)},'
+            f'{self.ZIP},{self.ZIP_SHA},docs/arch/REG.csv,abc,docs/arch/INDEX.md,**PREPARED**\n'
+            for k in check_source_pins.REQUIRED_KEYS)
+        dec_head = 'decision_id,source_path,id_field,status_field,status_as_recorded,evidence,coverage\n'
+        return {
+            'docs/arch/S1/FILE_MANIFEST_SHA256.csv': self.MAN,
+            'docs/arch/REG.csv': register,
+            'docs/arch/INDEX.md': b'| S1 | **PREPARED** |\n',
+            'docs/arch/DEC.csv': decisions,
+            'docs/arch/GATES.md': b'- **framework selection OPEN** until spikes.\n',
+            pin_dir + 'SOURCE_PINS.csv': (head + rows).encode(),
+            pin_dir + 'DECISION_STATUS_PINS.csv': (dec_head + decision_pins).encode(),
+        }
+
+    def fails_with(self, r, text):
+        failures, _ = r.run(check_source_pins)
+        self.assertTrue(any(text in f for f in failures), failures)
+
+    def test_consistent_pins_pass_including_duplicate_source_ids(self):
+        failures, summary = self.make(self.files()).run(check_source_pins)
+        self.assertEqual(failures, [])
+        self.assertTrue(any('duplicated source IDs pinned as recorded: 1' in s for s in summary), summary)
+
+    def test_manifest_hash_mismatch_fails(self):
+        r = self.make(self.files())
+        r.stage('docs/arch/S1/FILE_MANIFEST_SHA256.csv', b'changed\n')
+        self.fails_with(r, 'manifest SHA-256 differs from pin')
+
+    def test_status_change_in_source_fails(self):
+        r = self.make(self.files())
+        r.stage('docs/arch/DEC.csv', b'id,status\nD-1,ACCEPTED\nD-1,RECOMMENDED\nD-2,ACCEPTED\n')
+        self.fails_with(r, "D-2: status ['RECOMMENDED'] differs from source ['ACCEPTED']")
+
+    def test_collapsed_duplicate_fails(self):
+        pins = ('D-1,docs/arch/DEC.csv,id,status,ACCEPTED,,complete\n'
+                'D-2,docs/arch/DEC.csv,id,status,RECOMMENDED,,complete\n')
+        self.fails_with(self.make(self.files(decision_pins=pins)), 'D-1: status')
+
+    def test_missing_and_unpinned_decisions_fail(self):
+        r = self.make(self.files(decisions=b'id,status\nD-1,ACCEPTED\nD-1,RECOMMENDED\nD-3,RECOMMENDED\n'))
+        failures, _ = r.run(check_source_pins)
+        self.assertTrue(any('D-2: pinned decision not found' in f for f in failures), failures)
+        self.assertTrue(any('D-3: present in docs/arch/DEC.csv but not pinned' in f for f in failures), failures)
+
+    def test_missing_source_file_fails(self):
+        r = self.make(self.files())
+        r.git('rm', '-q', '--cached', 'docs/arch/GATES.md')
+        self.fails_with(r, 'GATE-FW: status source not tracked')
+
+    def test_conflicting_zip_register_fails(self):
+        reg = f'zip,sha256\n{self.ZIP},{self.ZIP_SHA}\n{self.ZIP},{"cd" * 32}\n'.encode()
+        self.fails_with(self.make(self.files(register=reg)), f'conflicting SHA-256 for {self.ZIP}')
+
+    def test_uncorroborated_zip_hash_fails(self):
+        reg = f'zip,sha256\nOther_{self.ZIP},{self.ZIP_SHA}\n'.encode()
+        self.fails_with(self.make(self.files(register=reg)), 'does not record')
+
+    def test_evidence_only_pin_cannot_record_approval(self):
+        pins = self.DEC_PINS + self.GATE_PIN.replace(',OPEN,', ',ACCEPTED,')
+        self.fails_with(self.make(self.files(decision_pins=pins)), 'may not record an approving status')
+
+    def test_required_key_missing_fails(self):
+        files = self.files()
+        path = check_source_pins.SOURCE_PINS
+        kept = [ln for ln in files[path].split(b'\n') if not ln.startswith(b's06,')]
+        files[path] = b'\n'.join(kept)
+        self.fails_with(self.make(files), 'required source key not pinned: s06')
 
 
 if __name__ == '__main__':

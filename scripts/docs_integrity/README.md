@@ -11,6 +11,7 @@ required.
 | --- | --- | --- |
 | Source inventory | `check_source_inventory.py` | Any of the 1,552 inventoried original source files changes or disappears (932 from stages 01–23, 459 from the Backend Architecture package, 161 from the Backend Implementation Plan v1.0). Also fails when an unlisted file appears in a protected source tree, or `.gitattributes` stops disabling line-ending conversion for a source file. |
 | Embedded manifests | `check_embedded_manifests.py` | A SHA-256 recorded inside an original package manifest no longer matches the stored file, or a verified count changes. Also fails when a new manifest-like file is not configured. |
+| Source pins | `check_source_pins.py` | A pin in [`docs/10-backend-implementation/source-of-truth/`](../../docs/10-backend-implementation/source-of-truth/README.md) no longer matches the stored originals (WP-M0-01). This covers: a missing pinned file; a manifest SHA-256 mismatch; an upstream ZIP hash that a listed register contradicts or does not record; a decision status that differs from its original register; a D1 or S10 decision without a pin; a required source key (`d1`, `s04`, `s06`, `s10`, `s11`) that is absent; and an evidence-only pin that records an approving status. |
 | Links | `check_links.py` | A relative Markdown link is newly broken, or a known break's occurrence count changes. Also fails when a baseline entry no longer occurs. |
 | Credentials | `check_secrets.py` | Credential patterns are found in tracked text or in ZIP/Office members, unless covered by an exact reviewed exception. Matched values are never printed. |
 | Files | `check_files.py` | A file exceeds 5 MiB, or an archive is added, unless it is an inventoried historical artifact with the exact SHA-256. |
@@ -21,6 +22,7 @@ Run everything locally from the repository root:
 python3 -m unittest discover -s scripts/docs_integrity/tests -v
 python3 scripts/docs_integrity/check_source_inventory.py
 python3 scripts/docs_integrity/check_embedded_manifests.py
+python3 scripts/docs_integrity/check_source_pins.py
 python3 scripts/docs_integrity/check_links.py
 python3 scripts/docs_integrity/check_secrets.py
 python3 scripts/docs_integrity/check_files.py
