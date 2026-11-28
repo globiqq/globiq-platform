@@ -1,0 +1,844 @@
+/* ============================================================
+   Shared by the sign-in / sign-up screens and the onboarding pages.
+   Loaded AFTER auth.css and onboarding.css, so it can refine them:
+     1. the day / night button
+     2. bigger fields
+     3. small animations of the forms
+     4. NIGHT MODE of all of them
+
+   Night mode follows the same switch as the rest of the site
+   ([data-theme='dark'] on <html>, remembered between visits).
+   ============================================================ */
+
+/* ---------- 1. Day / night button ---------- */
+
+.au-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 14dp;
+}
+
+.au-theme {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 53dp;
+  height: 53dp;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 3dp 14dp rgba(35, 30, 25, 0.1),
+    0 0 0 1dp rgba(35, 30, 25, 0.04);
+  transition: transform 0.35s var(--a-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.au-theme:hover {
+  transform: scale(1.07);
+}
+
+.au-theme .theme-toggle {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.au-theme .theme-toggle__svg {
+  width: 28dp;
+  height: 28dp;
+}
+
+.auth--signup .au-theme {
+  width: 46dp;
+  height: 46dp;
+}
+
+.onb .onb-header__tools {
+  gap: 22dp;
+}
+
+@media (max-width: 1099px) {
+  .au-topbar,
+  .auth--forgot .au-topbar,
+  .auth--signup .au-topbar {
+    gap: 6dp;
+    padding-inline: 14dp;
+  }
+
+  .au-topbar__left {
+    gap: 6dp;
+  }
+
+  .au-topbar .au-lang__button,
+  .auth--signup .au-topbar .au-lang__button {
+    gap: 6dp;
+    padding: 0 10dp;
+  }
+
+  .au-topbar__button {
+    gap: 6dp;
+    padding: 0 12dp;
+    font-size: 13.500dp;
+  }
+
+  .au-topbar__link {
+    font-size: 14dp;
+  }
+
+  .au-theme,
+  .auth--signup .au-theme {
+    width: 40dp;
+    height: 40dp;
+  }
+
+  .au-theme .theme-toggle__svg {
+    width: 22dp;
+    height: 22dp;
+  }
+
+  .onb .onb-header__tools {
+    gap: 8dp;
+  }
+}
+
+/* ---------- 2. Bigger fields (desktop; phones keep their own sizes) ---------- */
+
+@media (min-width: 1100px) {
+  .auth--signin {
+    --field-h: 62dp;
+    --field-size: 19.6dp;
+  }
+
+  .auth--reset {
+    --field-h: 62dp;
+    --field-size: 20.6dp;
+  }
+
+  .auth--signup {
+    --field-h: 55dp;
+    --field-size: 19.8dp;
+  }
+
+  .onb .onb-form--create,
+  .onb .onb-form--join,
+  .onb .onb-form--profile {
+    --field-h: 58dp;
+    --field-size: 19.6dp;
+    --label-size: 18.6dp;
+  }
+
+  /* the pages with many fields: a little less air around, so they still fit a window */
+  .onb .onb-form--create {
+    --art-h: 92dp;
+  }
+
+  .onb .onb-form--join {
+    --art-h: 98dp;
+  }
+
+  .onb .onb-form--profile {
+    --art-h: 100dp;
+  }
+
+  .onb .onb-main {
+    padding: 14dp 0 26dp;
+  }
+
+  .onb .onb-card {
+    padding-block: 20dp 18dp;
+  }
+
+  .onb .onb-grid {
+    gap: 10dp 32dp;
+    margin-top: 12dp;
+  }
+
+  .onb .onb-choices {
+    margin-top: 16dp;
+  }
+
+  .onb .onb-form--create .onb-btn,
+  .onb .onb-form--join .onb-btn,
+  .onb .onb-form--profile .onb-btn {
+    --btn-mt: 18dp;
+  }
+
+  .onb .onb-back--plain {
+    margin-top: 14dp;
+    padding-top: 12dp;
+  }
+
+  .onb .onb-field__icon svg {
+    width: 27dp;
+    height: 27dp;
+  }
+
+  .onb .onb-field__icon {
+    margin-inline-start: 18dp;
+  }
+
+  .onb .onb-field__chevron {
+    width: 24dp;
+    height: 24dp;
+  }
+
+  .onb .onb-field__error {
+    font-size: 16.5dp;
+  }
+
+  .onb .onb-otp__cell {
+    width: 80dp;
+    height: 80dp;
+  }
+
+  .onb .onb-otp {
+    --pitch: 99dp;
+  }
+
+  .onb .onb-otp__box {
+    font-size: 47dp;
+  }
+}
+
+/* ---------- 3. Small animations of the forms ---------- */
+
+/* sign in / sign up / reset: the fields arrive one after the other */
+.au-form__fields > .au-field {
+  animation: auth-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(360ms + var(--fi, 0) * 90ms);
+}
+
+.au-form__fields > .au-field:nth-child(1) { --fi: 0; }
+.au-form__fields > .au-field:nth-child(2) { --fi: 1; }
+.au-form__fields > .au-field:nth-child(3) { --fi: 2; }
+.au-form__fields > .au-field:nth-child(4) { --fi: 3; }
+
+.au-field__box {
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.au-field__box:focus-within {
+  transform: translateY(-2dp);
+}
+
+.au-field__icon {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s;
+}
+
+.au-field__box:focus-within .au-field__icon {
+  color: var(--a-maroon);
+  transform: scale(1.14);
+}
+
+.au-field--error .au-field__box {
+  animation: auth-nudge 0.4s ease;
+}
+
+@keyframes auth-nudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  30% {
+    translate: -5dp 0;
+  }
+
+  60% {
+    translate: 5dp 0;
+  }
+}
+
+.au-btn-main:active {
+  transform: scale(0.99);
+}
+
+/* onboarding pages */
+.onb .onb-grid > .onb-field {
+  animation: onb-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(300ms + var(--fi, 0) * 70ms);
+}
+
+.onb .onb-grid > .onb-field:nth-child(1) { --fi: 0; }
+.onb .onb-grid > .onb-field:nth-child(2) { --fi: 1; }
+.onb .onb-grid > .onb-field:nth-child(3) { --fi: 2; }
+.onb .onb-grid > .onb-field:nth-child(4) { --fi: 3; }
+.onb .onb-grid > .onb-field:nth-child(5) { --fi: 4; }
+.onb .onb-grid > .onb-field:nth-child(6) { --fi: 5; }
+.onb .onb-grid > .onb-field:nth-child(7) { --fi: 6; }
+.onb .onb-grid > .onb-field:nth-child(8) { --fi: 7; }
+
+.onb .onb-field__box {
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.onb .onb-field__box:focus-within {
+  transform: translateY(-2dp);
+}
+
+.onb .onb-field__icon {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s;
+}
+
+.onb .onb-field__box:focus-within .onb-field__icon {
+  color: var(--a-green);
+  transform: scale(1.14);
+}
+
+.onb .onb-field__label {
+  transition: color 0.2s;
+}
+
+.onb .onb-field:focus-within .onb-field__label {
+  color: var(--a-green);
+}
+
+.onb .onb-field__chevron {
+  transition: rotate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.onb .onb-field__box:focus-within .onb-field__chevron {
+  rotate: 180deg;
+}
+
+.onb .onb-choice.is-selected {
+  animation: onb-card-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes onb-card-pop {
+  0% {
+    scale: 0.97;
+  }
+
+  60% {
+    scale: 1.025;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+.onb .onb-upload__icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.onb .onb-upload:hover .onb-upload__icon {
+  transform: translateY(-3dp) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-form__fields > .au-field,
+  .onb .onb-grid > .onb-field,
+  .onb .onb-choice.is-selected {
+    animation: none;
+  }
+
+  .au-field__box,
+  .onb .onb-field__box,
+  .au-field__icon,
+  .onb .onb-field__icon {
+    transition: none;
+  }
+}
+
+/* When the form loads, a light sweeps once over every field (they look like they "come online") */
+.au-field__box,
+.onb .onb-field__box {
+  overflow: hidden;
+}
+
+.au-field__box::after,
+.onb .onb-field__box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 32%, rgba(255, 255, 255, 0.75) 50%, transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  translate: -110% 0;
+  animation: form-sheen 1.15s ease calc(560ms + var(--fi, 0) * 90ms) 1 both;
+}
+
+[dir='rtl'] .au-field__box::after,
+[dir='rtl'] .onb .onb-field__box::after {
+  scale: -1 1;
+}
+
+@keyframes form-sheen {
+  0% {
+    opacity: 1;
+    translate: -110% 0;
+  }
+
+  100% {
+    opacity: 0;
+    translate: 110% 0;
+  }
+}
+
+/* the faint map and port picture of the onboarding pages keep their size too */
+.onb .onb-bg__map {
+  width: 405px;
+  top: 138px;
+}
+
+.onb .onb-bg__port {
+  width: 395px;
+  top: 443px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-field__box::after,
+  .onb .onb-field__box::after {
+    animation: none;
+  }
+}
+
+/* ---------- 4. Night mode ---------- */
+
+[data-theme='dark'] .auth {
+  color-scheme: dark;
+
+  --a-green: #a0b88a;
+  --a-green-deep: #a2cc72;
+  --a-maroon: #e497a6;
+  --a-maroon-btn: #b32648;
+  --a-maroon-hover: #c83a59;
+  --a-ink: #f7f1ea;
+  --a-muted: #c8c5c0;
+  --a-placeholder: #9a969a;
+  --a-panel: #1c1d20;
+  --a-field: #26272b;
+  --a-line: #45434a;
+  --a-tint: #25291f;
+  --a-tint-line: #2b3d33;
+
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, #2a1a20 0%, rgba(42, 26, 32, 0) 70%),
+    linear-gradient(180deg, #101214 0%, #141316 100%);
+}
+
+/* The picture has its own night version (same scene, deep navy sky) */
+[data-theme='dark'] .au-brand--signin .au-brand__bg {
+  background-image: url('/auth/bg-signin-night.webp') !important;
+}
+
+[data-theme='dark'] .au-brand--forgot .au-brand__bg {
+  background-image: url('/auth/bg-forgot-night.webp') !important;
+}
+
+[data-theme='dark'] .au-brand--reset .au-brand__bg {
+  background-image: url('/auth/bg-reset-night.webp') !important;
+}
+
+[data-theme='dark'] .au-brand--signup .au-brand__bg {
+  background-image: url('/auth/bg-signup-night.webp') !important;
+}
+
+[data-theme='dark'] .au-brand {
+  background: #0e0f11;
+}
+
+[data-theme='dark'] .au-brand__logo img {
+  filter: brightness(2.1) saturate(1.15) drop-shadow(0 0 14dp rgba(220, 230, 255, 0.3));
+}
+
+[data-theme='dark'] .au-shell {
+  box-shadow:
+    0 2dp 6dp rgba(0, 0, 0, 0.4),
+    0 24dp 60dp rgba(0, 0, 0, 0.55),
+    0 60dp 120dp rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='dark'] .au-topbar__divider {
+  background: #45434a;
+}
+
+[data-theme='dark'] .au-theme,
+[data-theme='dark'] .au-lang__button,
+[data-theme='dark'] .au-btn-social {
+  background: #2a2b2f;
+  box-shadow:
+    0 3dp 14dp rgba(0, 0, 0, 0.4),
+    0 0 0 1dp rgba(170, 155, 140, 0.16);
+}
+
+[data-theme='dark'] .au-btn-social:hover {
+  box-shadow:
+    0 8dp 20dp rgba(0, 0, 0, 0.5),
+    0 0 0 1dp rgba(170, 155, 140, 0.26);
+}
+
+[data-theme='dark'] .au-lang__menu {
+  background: #2a2b2f;
+  box-shadow:
+    0 14dp 34dp rgba(0, 0, 0, 0.55),
+    0 0 0 1dp rgba(170, 155, 140, 0.18);
+}
+
+[data-theme='dark'] .au-lang__menu button:hover,
+[data-theme='dark'] .au-lang__menu button[aria-selected='true'] {
+  background: #35343a;
+}
+
+[data-theme='dark'] .au-topbar__button:hover {
+  color: #101214;
+}
+
+[data-theme='dark'] .au-field__box::before {
+  background: #45434a;
+}
+
+[data-theme='dark'] .au-field__box:hover {
+  border-color: #5a575e;
+}
+
+[data-theme='dark'] .au-field__box:focus-within {
+  box-shadow: 0 0 0 4dp rgba(160, 184, 138, 0.16);
+}
+
+[data-theme='dark'] .au-field--error .au-field__box {
+  box-shadow: 0 0 0 4dp rgba(228, 151, 166, 0.14);
+}
+
+[data-theme='dark'] .au-field__toggle:hover {
+  background: rgba(160, 184, 138, 0.12);
+}
+
+[data-theme='dark'] .au-note--success {
+  background: #262b22;
+}
+
+[data-theme='dark'] .au-note--error {
+  background: #3a1a26;
+  color: #ffd9e0;
+}
+
+[data-theme='dark'] .au-check__box {
+  border-color: #7a767d;
+  color: #101214;
+}
+
+[data-theme='dark'] .au-divider::before,
+[data-theme='dark'] .au-divider::after {
+  background: #45434a;
+}
+
+[data-theme='dark'] .au-form__switch--ruled {
+  border-top-color: #45434a;
+}
+
+[data-theme='dark'] .au-rules li + li::before {
+  background: #45434a;
+}
+
+[data-theme='dark'] .au-rules svg {
+  color: #5f5b62;
+}
+
+[data-theme='dark'] .au-rules li.au-is-met svg {
+  color: var(--a-green);
+}
+
+/* ----- onboarding pages ----- */
+
+[data-theme='dark'] .onb {
+  color-scheme: dark;
+
+  --a-green: #a0b88a;
+  --a-maroon: #e497a6;
+  --a-maroon-hover: #c83a59;
+  --a-ink: #f7f1ea;
+  --a-muted: #c8c5c0;
+
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 38%, #2a1a20 0%, rgba(42, 26, 32, 0) 70%),
+    linear-gradient(180deg, #101214 0%, #141316 100%);
+}
+
+[data-theme='dark'] .onb-header {
+  border-bottom-color: rgba(170, 155, 140, 0.14);
+  background: rgba(22, 21, 24, 0.86);
+}
+
+[data-theme='dark'] .onb-brand img {
+  filter: brightness(1.5) saturate(0.85);
+}
+
+[data-theme='dark'] .onb-brand__line {
+  background: #c94a63;
+}
+
+[data-theme='dark'] .onb-bg img {
+  filter: brightness(0.45) saturate(0.8);
+}
+
+[data-theme='dark'] .onb-signin:hover {
+  background: #b32648;
+  color: #fff;
+}
+
+[data-theme='dark'] .onb-card {
+  border-color: rgba(170, 155, 140, 0.16);
+  background: rgba(35, 37, 40, 0.97);
+  box-shadow:
+    0 2dp 6dp rgba(0, 0, 0, 0.4),
+    0 18dp 50dp rgba(0, 0, 0, 0.55);
+}
+
+[data-theme='dark'] .onb-step__dot {
+  border-color: #4a484e;
+  background: #26272b;
+  color: #e3ddd5;
+}
+
+[data-theme='dark'] .onb-step.is-active .onb-step__dot,
+[data-theme='dark'] .onb-step.is-done .onb-step__dot {
+  border-color: #c8334f;
+  background: #c8334f;
+  color: #fff;
+}
+
+[data-theme='dark'] .onb-step.is-active .onb-step__dot {
+  box-shadow: 0 0 0 6dp rgba(228, 151, 166, 0.16);
+}
+
+[data-theme='dark'] .onb-step__line {
+  background: #45434a;
+}
+
+[data-theme='dark'] .onb-step__line::after {
+  background: #c8334f;
+}
+
+[data-theme='dark'] .onb-field__box {
+  border-color: #45434a;
+  background: #26272b;
+}
+
+[data-theme='dark'] .onb-field__box:hover {
+  border-color: #5a575e;
+}
+
+[data-theme='dark'] .onb-field__box:focus-within {
+  border-color: var(--a-green);
+  box-shadow: 0 0 0 3.5dp rgba(160, 184, 138, 0.16);
+}
+
+[data-theme='dark'] .onb-field.is-error .onb-field__box {
+  border-color: var(--a-maroon);
+  box-shadow: 0 0 0 3.5dp rgba(228, 151, 166, 0.14);
+}
+
+[data-theme='dark'] .onb-field__icon,
+[data-theme='dark'] .onb-field__chevron {
+  color: #b0aca8;
+}
+
+[data-theme='dark'] .onb-field__input::placeholder,
+[data-theme='dark'] select.onb-field__input.is-empty {
+  color: #9a969a;
+}
+
+[data-theme='dark'] select.onb-field__input option {
+  background: #26272b;
+  color: #f7f1ea;
+}
+
+[data-theme='dark'] .onb-choice {
+  border-color: #45434a;
+  background: #26272b;
+}
+
+[data-theme='dark'] .onb-choice:hover {
+  box-shadow: 0 8dp 20dp rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .onb-choice.is-selected {
+  border-color: #7d9666;
+  background: #262b22;
+}
+
+[data-theme='dark'] .onb-choice__radio {
+  border-color: #6e6a70;
+  background: #26272b;
+}
+
+[data-theme='dark'] .onb-choice.is-selected .onb-choice__radio {
+  border-color: #7d9666;
+}
+
+[data-theme='dark'] .onb-btn {
+  background: #b32648;
+}
+
+[data-theme='dark'] .onb-btn:hover {
+  background: #c83a59;
+}
+
+[data-theme='dark'] .onb-back {
+  border-top-color: #45434a;
+}
+
+[data-theme='dark'] .onb-email-chip {
+  background: #2e2226;
+}
+
+[data-theme='dark'] .onb-otp__box {
+  border-color: #45434a;
+  background: #26272b;
+  color: var(--a-green);
+}
+
+[data-theme='dark'] .onb-otp__box:focus {
+  box-shadow: 0 0 0 4dp rgba(160, 184, 138, 0.16);
+}
+
+[data-theme='dark'] .onb-otp__box.is-filled {
+  border-color: #6d8459;
+  background: #25291f;
+}
+
+[data-theme='dark'] .onb-otp.is-checking .onb-otp__box {
+  background: #25291f;
+}
+
+[data-theme='dark'] .onb-otp.is-wrong .onb-otp__box {
+  border-color: #e497a6;
+  background: #3a1a26;
+  color: #e497a6;
+}
+
+[data-theme='dark'] .onb-otp__track {
+  stroke: rgba(160, 184, 138, 0.2);
+}
+
+[data-theme='dark'] .onb-otp__ok {
+  color: #101214;
+}
+
+[data-theme='dark'] .onb-demo {
+  background: #262b22;
+}
+
+[data-theme='dark'] .onb-upload {
+  border-color: #5a575e;
+  background: #26272b;
+}
+
+[data-theme='dark'] .onb-upload:hover {
+  border-color: #e497a6;
+  background: #2c2a2e;
+}
+
+[data-theme='dark'] .onb-upload__icon {
+  background: #2e2226;
+}
+
+[data-theme='dark'] .onb-photo__divider {
+  background: #45434a;
+}
+
+[data-theme='dark'] .onb-photo__info svg {
+  background: #35343a;
+  color: #d3cec8;
+}
+
+[data-theme='dark'] .onb-feature {
+  border-color: #45434a;
+  background: #26272b;
+}
+
+[data-theme='dark'] .onb-feature:hover {
+  box-shadow: 0 10dp 24dp rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .au-field__box::after,
+[data-theme='dark'] .onb .onb-field__box::after {
+  background: linear-gradient(100deg, transparent 32%, rgba(160, 184, 138, 0.2) 50%, transparent 68%);
+}
+
+
+/* ---------- Night palette, one calm system ----------
+   text: warm cream      accent: soft rose (links, titles' second word)
+   support: muted sage (small labels, ticks)      buttons: deep burgundy
+   surfaces: ink navy, stepped lighter for cards and fields             */
+
+[data-theme='dark'] .au-form__title-a,
+[data-theme='dark'] .onb-title__a,
+[data-theme='dark'] .au-brand__title-a {
+  color: #f7f1ea;
+}
+
+[data-theme='dark'] .au-form__title-b,
+[data-theme='dark'] .onb-title__b,
+[data-theme='dark'] .au-brand__title-b {
+  color: #e7c9a2;
+}
+
+[data-theme='dark'] .au-form__eyebrow,
+[data-theme='dark'] .au-form__eyebrow span {
+  color: #e7c9a2;
+}
+
+[data-theme='dark'] .au-brand__feature strong {
+  color: #e7c9a2;
+}
+
+[data-theme='dark'] .au-brand__lead,
+[data-theme='dark'] .au-brand__feature small {
+  color: #e6e8f2;
+}
+
+/* the white icon tiles of the picture become soft glass */
+[data-theme='dark'] .au-brand__feature-icon {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1dp rgba(255, 255, 255, 0.2);
+  color: #f7f1ea;
+}
+
+[data-theme='dark'] .au-brand__feature-icon svg {
+  color: #f7f1ea;
+}
+
+/* onboarding picture (illustration) sits on a calm plate */
+[data-theme='dark'] .onb-art {
+  filter: brightness(1.12) saturate(0.9);
+}
+
+[data-theme='dark'] .onb-brand__tagline {
+  color: #ddd6cc;
+}
+
+[data-theme='dark'] .onb-signin {
+  border-color: #e497a6;
+}
+
+/* onboarding header: the logo sits on a soft cream chip, so its dark colours stay readable */
+[data-theme='dark'] .onb-brand img {
+  padding: 6dp 14dp;
+  border-radius: 14dp;
+  background: #f7f1ea;
+  filter: none;
+  height: 62dp;
+}
+
+[data-theme='dark'] .onb-art circle[fill^='url'] {
+  fill: #2e2a2c;
+}
+
+/* Obsidian Harbor: the night picture loses its blue cast and gets the warm harbour tone */
+[data-theme='dark'] .au-brand__bg {
+  filter: saturate(0.8) sepia(0.28) hue-rotate(-14deg) brightness(0.9) contrast(1.06);
+}
