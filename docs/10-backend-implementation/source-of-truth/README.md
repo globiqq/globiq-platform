@@ -11,6 +11,7 @@ This folder pins the Backend Architecture and Backend Implementation Plan source
 | [`APPROVAL_LEDGER.md`](APPROVAL_LEDGER.md) | Append-only record of approval events and their scope, starting with WP-M0-01. |
 | [`WP-M0-01_EXECUTION_RECORD.md`](WP-M0-01_EXECUTION_RECORD.md) | The planning packet converted into a scoped task, with allowed paths, commands and evidence. |
 | [`WP-M0-02_EXECUTION_RECORD.md`](WP-M0-02_EXECUTION_RECORD.md) | WP-M0-02 (branch and review governance): GitHub state before and after, guardrail tests and oracle evidence. |
+| [`WP-M0-03_EXECUTION_RECORD.md`](WP-M0-03_EXECUTION_RECORD.md) | WP-M0-03 (Backend test and contract harness): scope, dependency review, fixture qualification, harness runs, and what waits for the product. |
 
 ## Resolving a citation
 

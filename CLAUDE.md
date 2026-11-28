@@ -24,6 +24,9 @@ python3 scripts/docs_integrity/check_source_pins.py
 python3 scripts/docs_integrity/check_links.py
 python3 scripts/docs_integrity/check_secrets.py
 python3 scripts/docs_integrity/check_files.py
+.venv/bin/python tests/harness/run.py   # after installing tests/harness/requirements.lock (see its README)
 ```
+
+A harness exit of `2` (`BLOCKED_ENV`) is not a pass. Never change `requirements.lock` without the maintainer's review.
 
 Never commit secrets, `.env` files or real customer documents.
