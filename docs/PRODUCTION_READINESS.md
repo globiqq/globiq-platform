@@ -20,7 +20,7 @@ below about error rates comes from synthetic documents and says so.
 | Real-document evaluation workflow, tests and reports | Yes | `REAL_WORLD_DATASET_GUIDE.md`, `GROUND_TRUTH_SCHEMA.md`, `src/globiq_ocr/realworld/` (79 tests) |
 | New evaluator agrees with the synthetic evaluator on the same responses | Yes, synthetic | Same reading on 100% of 18,382 values; text metrics identical (`REAL_WORLD_EVALUATION_RESULTS.md` §2) |
 | v1.0 OCR output identical to v0.9 | Yes, synthetic | 132/132 documents, 6,479/6,479 blocks (§3); 0 readings changed (§4) |
-| Synthetic held-out 3 (independent for v0.9), through the new evaluator | Yes, synthetic | Critical exact 90.97%; 1 silent error on visible values; 17 accepted readings of values a person could not read (15 wrong); warning recall 99.76%; 23% of critical values to review |
+| Synthetic held-out 3 (independent for v0.9), through the new evaluator | Yes, synthetic | Critical exact 90.97%; 1 silent error on visible values; 17 accepted readings of values a person could not read (14 truncated); warning recall 99.76%; 23% of critical values to review |
 | Processing time | Yes, synthetic | Median 2.8 s per page, p95 5.4 s (2-core container) |
 
 ## 1. Controlled testing
@@ -65,7 +65,7 @@ shipment record.
 **Remaining risks.**
 
 - **Truncation at the page edge or under a stamp.** On synthetic held-out 3, review accepted 17 readings of
-  values a person could not read; 15 were wrong (`475,412.22` → `475,412`, `83.81` → `83.8`). The pages carry
+  values a person could not read; 14 were truncated numbers (`475,412.22` → `475,412`, `54.16` → `54.1`). The pages carry
   `cropped_edge` or `occluded` flags, but those flags do not trigger review.
 - **Confident digit misreads** in columns with no arithmetic check, such as packing-list weights, volumes and
   packages.
@@ -85,7 +85,7 @@ shipment record.
 
 - A cropped photo of an invoice: the amount column loses its last digits. `475,412` is accepted and passed to the
   NLP side as the line amount.
-- A stamp over the unit-price column: `83.81` becomes `83.8` and is accepted.
+- A stamp over the unit-price column: `54.16` becomes `54.1` and is accepted.
 - A packing list with one confident misread digit in a weight: well-formed, inside the column's range, accepted.
 
 **Recommendation. Ready for a supervised pilot on real documents, under these rules:**
@@ -113,7 +113,7 @@ a real held-out set, and an agreed limit for it.
 **Known limitations.**
 
 - Even on synthetic data, 5 of 7 engineering targets were missed in v0.9.
-- Wrong values are still accepted: 1 visible plus 15 truncated values on held-out 3.
+- Wrong values are still accepted: 1 visible plus 14 truncated values on held-out 3.
 
 **Critical failure scenarios.**
 

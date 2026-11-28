@@ -132,7 +132,7 @@ format counts every reading that review accepts where a person could not read th
 
 On held-out 3 there are **17 such accepted readings**:
 
-- 14 are truncated numbers, such as `475,412.22` read as `475,412` at a cropped edge, or `83.81` read as `83.8`
+- 14 are truncated numbers, such as `475,412.22` read as `475,412` at a cropped edge, or `54.16` read as `54.1`
   under a stamp;
 - 1 has its separators changed;
 - 2 are complete.
@@ -151,7 +151,7 @@ This is the most dangerous silent failure found in v1.0.
 | Critical exact (v1.0 critical list, 7,095 visible values) | 90.97% (document bootstrap 89.0–92.7%) |
 | Warning recall / precision | 99.76% (421/422) / 25.76% |
 | Silent critical errors (visible values) | 1: net weight `2,575.87` read as `2,975.87` |
-| Accepted readings of values marked unreadable | 17 (15 of them wrong) |
+| Accepted readings of values marked unreadable | 17 (14 truncated, 1 separators changed, 2 complete) |
 | Documents needing review / critical fields needing review | 59.85% / 23.03% |
 | False-positive review rate (correct among values sent to review) | 74.24% |
 

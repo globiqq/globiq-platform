@@ -82,21 +82,22 @@ valid. OCR reads what is visible, and review accepts it:
 | `475,412.22` | `475,412` | amount, cropped edge | accepted |
 | `550,246.70` | `550,246` | amount, cropped edge | accepted |
 | `7,699.02` | `7,699.0` | gross weight, cropped edge | accepted |
-| `83.81` | `83.8` | unit price, under a stamp | accepted |
+| `54.16` | `54.1` | unit price, under a stamp | accepted |
 | `15.58` | `15.5` | CBM, cropped edge (dev) | accepted |
 | `10.51` | `0.51` | CBM, under a stamp (dev) | accepted |
 
 | Readings of values a person could not read, where OCR returned text | Held-out 3 | Dev |
 |---|---:|---:|
 | Accepted | 17 | 35 |
-| … truncated or otherwise wrong | 15 | 11 |
+| … truncated or otherwise wrong | 14 | 11 |
+| … same digits, separators changed | 1 | 0 |
 | … complete, but nothing to verify against | 2 | 24 |
 | Sent to review or rejected | 121 | 67 |
 
 Why v0.9's numbers missed this:
 
 - The synthetic evaluator excluded hidden values from every decision metric. Its "1 silent error" on held-out 3
-  therefore did not include these 15.
+  therefore did not include these 14 truncated values.
 - The real-document format counts them, because an annotator marks such a value `unreadable`.
 
 Why review accepts them:
