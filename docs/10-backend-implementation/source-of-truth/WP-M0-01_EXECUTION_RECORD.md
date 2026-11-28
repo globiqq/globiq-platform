@@ -56,3 +56,15 @@ This section is appended after the post-PR update and changes nothing above it. 
 | Owner final self-review | **PENDING** (L-007). To be performed by Mohamed Ayman against the PR #4 reviewer checklist, on a final head with green CI. |
 | Task acceptance | **NOT_GRANTED**. L-008 is a separate later decision. |
 | Not started | WP-M0-02 and every later Work Package; W-001 does not cover them |
+
+## Closeout — 2026-11-28
+
+This section is appended and changes nothing above it. It supersedes the "Task acceptance: NOT_GRANTED" and "Owner final self-review: PENDING" entries.
+
+| Field | Value |
+|---|---|
+| Owner final self-review | Completed on `bd5825f` (CI run [46108383447](https://github.com/globiqq/globiq-platform/actions/runs/46108383447): success). See [PR #4 comment 7234200720](https://github.com/globiqq/globiq-platform/pull/4#issuecomment-7234200720), 2026-11-28 04:41:44 UTC. |
+| Independent human review (GQ-12) | **NOT_PERFORMED**. Queued for retrospective review under the W-001 retest. |
+| Acceptance authority/decision | **ACCEPTED_UNDER_W-001 (independent review NOT_PERFORMED)**. Ledger event [L-008](APPROVAL_LEDGER.md), by Mohamed Ayman (Founder / Backend Lead). |
+| Merge | Not performed. It is a separate owner action, subject to successful CI on the commit that records L-008. Merging PR #4 ends W-001. |
+| Not authorized | WP-M0-02 and every later WP. Plan v1.0 founder acceptance stays PENDING. |
