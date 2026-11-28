@@ -25,6 +25,8 @@ OPENAPI = f'{ARCH}/11_Detailed_Backend_Design/proposed_openapi.json'
 PRODUCT_TESTS = f'{PLAN}/02_Work_Breakdown/registers/TEST_TO_WORK_PACKAGE.csv'
 LEDGER = 'docs/10-backend-implementation/source-of-truth/APPROVAL_LEDGER.md'
 FIXTURES = 'tests/harness/FIXTURES.csv'
+INVOICE_PL = 'tests/fixtures/synthetic/invoice_pl'
+INVOICE_PL_INVENTORY = f'{INVOICE_PL}/FIXTURE_INVENTORY.csv'
 
 ROOT = gitdata.repo_root(HERE)
 _index = None
