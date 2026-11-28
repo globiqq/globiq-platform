@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import Icon from '../../../components/common/Icon.jsx'
 import { Toast, WsHead, WsPanel } from '../workspace/wsParts.jsx'
@@ -17,31 +17,21 @@ const TIMEOUTS = ['15 Minutes', '30 Minutes', '1 Hour', '4 Hours']
 export default function SettingsSecurity() {
   const [sec, setSec] = usePersist('globiq-security', SECURITY_DEFAULT)
   const [sessions, setSessions] = useState(SESSIONS)
-  const [reveal, setReveal] = useState(false)
-  const [changing, setChanging] = useState(false)
-  const [pw, setPw] = useState({ current: '', next: '', confirm: '' })
-  const [errors, setErrors] = useState({})
   const [fullLog, setFullLog] = useState(false)
   const [toast, setToast] = useState('')
+
+  // Purge plaintext password values stored by older versions of this demo.
+  // Browser storage is never an authentication authority.
+  useEffect(() => {
+    if (Object.prototype.hasOwnProperty.call(sec, 'password') && sec.password !== undefined) {
+      setSec({ password: undefined })
+    }
+  }, [sec, setSec])
 
   const note = (message) => setToast(message)
   const toggle = (key, label) => (value) => {
     setSec({ [key]: value })
     note(`${label} ${value ? 'enabled' : 'disabled'}.`)
-  }
-
-  const submitPassword = (event) => {
-    event.preventDefault()
-    const next = {}
-    if (pw.current !== sec.password) next.current = 'Current password is not correct'
-    if (pw.next.length < 8 || !/\d/.test(pw.next) || !/[A-Za-z]/.test(pw.next)) next.next = 'Use at least 8 characters with letters and a number'
-    if (pw.confirm !== pw.next) next.confirm = 'Passwords do not match'
-    setErrors(next)
-    if (Object.keys(next).length) return
-    setSec({ password: pw.next, changed: 'Just now' })
-    setPw({ current: '', next: '', confirm: '' })
-    setChanging(false)
-    note('Password changed.')
   }
 
   const signOut = (id) => {
@@ -57,48 +47,17 @@ export default function SettingsSecurity() {
 
       <div className="ws-body">
         <div className="sc-grid">
-          <WsPanel icon="lock" title="Password Management" sub="Update your password regularly to keep your account secure." delay={0.08} className="sc-password">
-            {changing ? (
-              <form className="sc-pwform" onSubmit={submitPassword} noValidate>
-                {[
-                  ['current', 'Current password'],
-                  ['next', 'New password'],
-                  ['confirm', 'Confirm new password'],
-                ].map(([key, label]) => (
-                  <label key={key} className={errors[key] ? 'has-error' : ''}>
-                    <span>{label}</span>
-                    <input type="password" autoComplete={key === 'current' ? 'current-password' : 'new-password'} value={pw[key]} onChange={(event) => (setPw({ ...pw, [key]: event.target.value }), setErrors({ ...errors, [key]: undefined }))} />
-                    {errors[key] && <em className="ws-error">{errors[key]}</em>}
-                  </label>
-                ))}
-                <span className="sc-pwform__actions">
-                  <button type="button" className="pf-btn" onClick={() => (setChanging(false), setErrors({}))}>
-                    Cancel
-                  </button>
-                  <button type="submit" className="sc-change">
-                    Update Password
-                  </button>
-                </span>
-              </form>
-            ) : (
-              <>
-                <span className="sc-label">Password</span>
-                <div className="sc-pwrow">
-                  <span className="sc-pwfield">
-                    <span>{reveal ? sec.password : '•'.repeat(sec.password.length + 2)}</span>
-                    <button type="button" aria-label={reveal ? 'Hide password' : 'Show password'} aria-pressed={reveal} onClick={() => setReveal(!reveal)}>
-                      <Icon name="eye" size={22} strokeWidth={1.6} />
-                    </button>
-                  </span>
-                  <button type="button" className="sc-change" onClick={() => setChanging(true)}>
-                    Change Password
-                  </button>
-                </div>
-                <p className="sc-changed">
-                  <Icon name="checkCircle" size={26} strokeWidth={1.8} /> Last changed: {sec.changed}
-                </p>
-              </>
-            )}
+          <WsPanel icon="lock" title="Password Management" sub="Password changes require backend authentication and are unavailable in this demo." delay={0.08} className="sc-password">
+            <span className="sc-label">Password</span>
+            <div className="sc-pwrow">
+              <span className="sc-pwfield">Password not available in this preview</span>
+              <button type="button" className="sc-change" disabled title="Requires secure backend authentication">
+                Change Password
+              </button>
+            </div>
+            <p className="sc-changed">
+              <Icon name="shieldCheck" size={24} strokeWidth={1.8} /> Demo only — no password is stored, displayed, or changed on this page.
+            </p>
           </WsPanel>
 
           <WsPanel icon="shieldCheck" title="Two-Factor Authentication (2FA)" sub="Add an extra layer of security to your account." delay={0.12} className="sc-2fa">
