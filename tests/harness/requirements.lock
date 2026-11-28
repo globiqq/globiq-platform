@@ -1,0 +1,21 @@
+# Backend harness dependencies (WP-M0-03). Exact versions, installed with:
+#   python3 -m venv .venv
+#   .venv/bin/pip install --require-hashes --no-deps --only-binary :all: -r tests/harness/requirements.lock
+# Hashes are the SHA-256 of the PyPI wheels: Linux cp312 (CI, ubuntu-24.04) and
+# Windows cp313 (local) for the one compiled package, rpds-py.
+# Licenses: MIT, except typing_extensions (PSF-2.0). Review evidence is in
+# docs/10-backend-implementation/source-of-truth/WP-M0-03_EXECUTION_RECORD.md.
+# Changing a version or hash is a dependency change: it needs owner review.
+jsonschema==4.26.0 \
+    --hash=sha256:d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce
+referencing==0.37.0 \
+    --hash=sha256:381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231
+jsonschema-specifications==2025.9.1 \
+    --hash=sha256:98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe
+attrs==26.1.0 \
+    --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
+rpds-py==2026.9.1 \
+    --hash=sha256:addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab \
+    --hash=sha256:3e93b2cd69a9830be33e03945cd7cda940a0a8bfcfbff41d6144f0cb0d3d8bd9
+typing-extensions==4.16.0 ; python_version < "3.13" \
+    --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
