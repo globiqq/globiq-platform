@@ -28,7 +28,10 @@ import product_status  # noqa: E402
 import reporting  # noqa: E402
 import sources  # noqa: E402
 
-DEPENDENCIES = ('jsonschema', 'referencing', 'jsonschema-specifications', 'attrs', 'rpds-py')
+# Every package in requirements.lock. typing-extensions is pinned for Python < 3.13 only.
+DEPENDENCIES = ('jsonschema', 'referencing', 'jsonschema-specifications', 'attrs', 'rpds-py',
+                'typing-extensions')
+CONDITIONAL = {'typing-extensions': (3, 13)}   # package: first Python version that does not need it
 
 
 def run_module(suite_name, module_name, needs=()):
@@ -93,7 +96,9 @@ def metadata():
         try:
             deps[d] = importlib.metadata.version(d)
         except importlib.metadata.PackageNotFoundError:
-            deps[d] = 'NOT_INSTALLED'
+            floor = CONDITIONAL.get(d)
+            deps[d] = (f'NOT_REQUIRED (Python >= {floor[0]}.{floor[1]})'
+                       if floor and sys.version_info[:2] >= floor else 'NOT_INSTALLED')
     return {
         'utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'commit': sources.git('rev-parse', 'HEAD') or 'UNKNOWN',

@@ -4,6 +4,7 @@ Standard library only, so these run even when the contract dependencies are
 missing. Each case builds a deliberately bad test class inside the test method
 (so the loader never collects it) and checks that the reporter refuses it.
 """
+import re
 import unittest
 
 import product_status
@@ -197,6 +198,14 @@ class ProductStatus(unittest.TestCase):
     @p1
     def test_neg_empty_register_is_a_violation(self):
         self.assertTrue(product_status.status(rows=[])[1])
+
+
+class DependencyReport(unittest.TestCase):
+    def test_report_lists_every_locked_package(self):
+        lock = sources.read('tests/harness/requirements.lock').decode('utf-8')
+        locked = sorted(m.group(1).lower() for m in
+                        (re.match(r'^([A-Za-z0-9][A-Za-z0-9._-]*)==', line) for line in lock.splitlines()) if m)
+        self.assertEqual(sorted(run.DEPENDENCIES), locked)
 
 
 class Determinism(unittest.TestCase):

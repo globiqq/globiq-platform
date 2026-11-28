@@ -94,7 +94,7 @@ The self-tests also cover these cases in-process:
 
 ## GitHub CI
 
-**NOT_RUN.** The branch has not been pushed. The `backend-harness` workflow is new and has not yet run on GitHub. Python 3.12 on `ubuntu-24.04` and the Linux wheel install are verified only when CI first runs. If either fails, the job fails as `BLOCKED_ENV`.
+*Superseded: see [Closeout](#closeout--2026-11-28) for the verified runs.* At the time of `5b1f4a8`: **NOT_RUN.** The branch has not been pushed. The `backend-harness` workflow is new and has not yet run on GitHub. Python 3.12 on `ubuntu-24.04` and the Linux wheel install are verified only when CI first runs. If either fails, the job fails as `BLOCKED_ENV`.
 
 ## What waits for the actual Backend (M1/M2+)
 
@@ -116,6 +116,8 @@ The self-tests also cover these cases in-process:
 
 ## Status
 
+As of `5b1f4a8`. For the final state, see Closeout.
+
 | Item | Status |
 | --- | --- |
 | Product passed / failed / skipped | **NOT_RUN** |
@@ -126,3 +128,46 @@ The self-tests also cover these cases in-process:
 | Independent review (GQ-12) | **NOT_PERFORMED** |
 | Task acceptance | **PENDING** |
 | Synthetic demo release decision | SEPARATE / NOT_GRANTED |
+
+## Closeout — 2026-11-28
+
+**PR.** [Draft PR #14](https://github.com/globiqq/globiq-platform/pull/14), from `test/wp-m0-03-harness` into `main`. It was pushed with the four commits above unchanged. Before pushing, `main` had moved to `68b2da2` (PRs #12 and #13, frontend images only):
+- None of the files changed on `main` is changed on this branch.
+- `git merge-tree` reported a clean merge.
+- A scratch merge passed all docs-integrity checks and the 29 self-tests.
+- The harness gave the same counts on that merge.
+
+**GitHub CI on `5b1f4a8`** (`pull_request` event; the tested merge ref was `92d76c5`, merging with `main` `68b2da2`):
+
+| Workflow | Run | Result |
+| --- | --- | --- |
+| `backend-harness` | [46182328376](https://github.com/globiqq/globiq-platform/actions/runs/46182328376) | **success**.<br>Python 3.12.3 on `ubuntu-24.04`. All six pinned wheels installed with hash checking, and the `BLOCKED_ENV` step was skipped.<br>Harness log: self-tests 20 PASS; contract 58 PASS / 1 XFAIL; product NOT_RUN (103 `DESIGNED_NOT_RUN`).<br>Overall `REFERENCE_CHECKS_PASSED; PRODUCT_NOT_RUN`, exit 0. The fixture digest `f70b0ded…7912bc` matches the Windows runs. |
+| `docs-integrity` | [46182328311](https://github.com/globiqq/globiq-platform/actions/runs/46182328311) | **success**. Every check passed; `main-guard` was skipped, as designed for PRs. |
+
+**Result breakdown accepted by the owner:**
+- **58 PASS:** static checks of candidate contracts (`EXECUTED_REFERENCE_ONLY`).
+- **1 XFAIL:** strict; it documents that a schema cannot prove authority.
+- **103 NOT_RUN:** the product tests; no product exists.
+- None of these is a product, security or release pass.
+
+**Owner verification and acceptance.** [PR #14 comment 7244869128](https://github.com/globiqq/globiq-platform/pull/14#issuecomment-7244869128) (2026-11-28 19:52:34 UTC) is the owner verification required by the L-014 review path. Acceptance is recorded as [L-016](APPROVAL_LEDGER.md): **ACCEPTED_ON_OWNER_VERIFICATION (independent review NOT_PERFORMED)**, subject to successful CI on the closeout commit. GQ-12 stays **NOT_PERFORMED**.
+
+**Reporting fix in the closeout commit.**
+- **Problem:** the report's dependency line in `run.py` omitted `typing-extensions`, which is pinned in `requirements.lock` for Python < 3.13.
+- **Fix:** the report now lists every locked package. On Python ≥ 3.13, `typing-extensions` shows as `NOT_REQUIRED (Python >= 3.13)` rather than `NOT_INSTALLED`.
+- **New self-test:** `test_report_lists_every_locked_package` fails if the report and the lock file ever disagree. The self-tests now total **21 PASS**.
+- **Unchanged:** contract and product results.
+
+**Records correction.** The [GitHub CI](#github-ci) section and the [Status](#status) table above describe the state at `5b1f4a8`, and are kept as historical evidence. This section supersedes them.
+
+**Final state:**
+
+| Item | Status |
+| --- | --- |
+| Product passed / failed / skipped | **NOT_RUN** |
+| Owner verification | **COMPLETED** (PR #14 comment 7244869128) |
+| Independent review (GQ-12) | **NOT_PERFORMED** |
+| Task acceptance | **ACCEPTED_ON_OWNER_VERIFICATION (independent review NOT_PERFORMED)** (L-016) |
+| `S10-ADR-04`, framework selection, Plan v1.0 acceptance | Unchanged: `RECOMMENDED_UNVALIDATED`, **OPEN**, **PENDING** |
+| Merge | **Not performed.** A maintainer action by merge commit, after green CI on the closeout commit. |
+| WP-M0-04 | **Not started; not authorized** |
