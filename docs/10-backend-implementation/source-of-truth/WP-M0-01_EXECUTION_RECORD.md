@@ -29,3 +29,18 @@ This record turns the [WP-M0-01 planning packet](../Backend-Implementation-Plan/
 **Carried-forward observations:**
 - The plan's [`10_GITHUB_IMPORT_AND_BRANCH_PLAN.md`](../Backend-Implementation-Plan/04_Final_Handoff/10_GITHUB_IMPORT_AND_BRANCH_PLAN.md) records `main.protected=false` at planning time. Verifying that is WP-M0-02's job.
 - Stale "not yet pushed" wording about the plan import was corrected in the navigation pages, because the import was merged in PR #3.
+
+## Post-PR verification update — 2026-11-28
+
+This section is appended after the PR was opened. The table above is the original pre-PR evidence and is left unchanged. Where they differ, the facts below supersede its "PR: **not opened**" and "has **not yet run on GitHub**" entries.
+
+| Field | Value |
+|---|---|
+| PR | [globiqq/globiq-platform#4](https://github.com/globiqq/globiq-platform/pull/4): **Draft**, open, not merged, base `main` at `8805d7c` |
+| Verified head commit | `1ca6c2a0047d01d224fa70825e0a2f12793fb3d3`, branch `docs/wp-m0-01-source-pins` |
+| GitHub CI | Workflow "Docs integrity", run [46106602516](https://github.com/globiqq/globiq-platform/actions/runs/46106602516), event `pull_request`, job `docs-integrity` on `ubuntu-24.04`.<br>2026-11-28 04:14:31–04:14:50 UTC; conclusion **success**.<br>All steps passed, including "Self-test integrity checkers" and "Backend source-of-truth pins (WP-M0-01)". |
+| Coverage of that run | The run covers the three WP-M0-01 commits (`8549f57`, `1819640`, `1ca6c2a`). The commit that adds this section creates a new PR head, which gets its own CI run. |
+| Owner check | The accountable owner (Mohamed Ayman) reviewed the changes and confirmed CI passed. As the authorizing owner of this task, this does **not** count as the independent review required by GQ-12. |
+| Independent human review (GQ-12) | **PENDING**. No review has been submitted and no reviewer requested yet. |
+| Task acceptance | **NOT_GRANTED** |
+| Not started | WP-M0-02 and every later Work Package |
