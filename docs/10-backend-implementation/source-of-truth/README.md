@@ -1,0 +1,56 @@
+# Backend source of truth — pinned index (WP-M0-01)
+
+This folder pins the Backend Architecture and Backend Implementation Plan sources that Backend work may cite. It records path, version, hash and recorded decision status for each one, so a task reader can resolve a citation without guessing. It is a repo-authored overlay: the originals stay byte-identical in their protected trees, and nothing here changes their status.
+
+**Status:** produced under [WP-M0-01](../Backend-Implementation-Plan/04_Final_Handoff/task_packets/WP-M0-01.md) with a task-scoped go-ahead only. Founder acceptance of the plan is still **PENDING**, and independent review is **PENDING**. See the [approval ledger](APPROVAL_LEDGER.md) and the [execution record](WP-M0-01_EXECUTION_RECORD.md).
+
+| File | What it pins |
+| --- | --- |
+| [`SOURCE_PINS.csv`](SOURCE_PINS.csv) | One row per source package or stage: repository path, version, SHA-256 of its original file manifest, upstream ZIP name and SHA-256, the registers that corroborate that hash, import merge commit, and the status recorded by the source. |
+| [`DECISION_STATUS_PINS.csv`](DECISION_STATUS_PINS.csv) | The status of each decision as the source records it: all D1 decisions (`BE-D1-*`), all canonical ADRs (`S10-ADR-*`), WP-M0-01's planning status, the plan's founder-acceptance state, and the open architecture gates. |
+| [`APPROVAL_LEDGER.md`](APPROVAL_LEDGER.md) | Append-only record of approval events and their scope, starting with WP-M0-01. |
+| [`WP-M0-01_EXECUTION_RECORD.md`](WP-M0-01_EXECUTION_RECORD.md) | The planning packet converted into a scoped task, with allowed paths, commands and evidence. |
+
+## Resolving a citation
+
+1. **Source** (for example, "S06" or "D1"): find its `key` in `SOURCE_PINS.csv`. `repo_path` is the folder and `version` is the source version.
+   - `manifest_sha256` pins the stage's original `FILE_MANIFEST_SHA256.csv`.
+   - The docs-integrity CI verifies every entry in that manifest against the stored files, so the manifest hash transitively pins every file in the stage.
+2. **Decision** (for example, `BE-D1-DEC-12` or `S10-ADR-11`): find the `decision_id` in `DECISION_STATUS_PINS.csv`. `status_as_recorded` is copied verbatim from `source_path`.
+3. **Upstream archive:** `upstream_zip_sha256` is the hash of the package the source was consolidated from. `zip_registers` lists every register in the repository that records that hash. The ZIPs themselves are not stored in Git.
+
+## STOP rules
+
+Missing or conflicting source means **STOP**, never an assumed approval. Specifically:
+
+- If a cited source, decision ID or status is not pinned here, the task is `BLOCKED_SOURCE`. Add a pin in a reviewed PR first.
+- If a pin disagrees with its original, the original wins. The check fails and the task stops until a human reconciles the difference.
+- If two originals disagree with each other, both rows are recorded verbatim and the task stops. Known case: `BE-D1-DEC-31` appears twice in the D1 register, as `**RECOMMENDED**` and as `RECOMMENDED`. It is already logged as `S10-SRC-01` in `10_ADRs_and_Conditional_Baseline/registers/SOURCE_QUALITY_ISSUES.csv`. Both rows say *recommended*, and neither is founder-accepted.
+
+## Precedence and status rules
+
+- **This overlay never promotes a status.** A decision becomes `ACCEPTED` only in its original register, through the change process the source defines. After that, this pin is updated in the same reviewed PR.
+- The pins agree with the originals at the time of pinning:
+  - D1.01–D1.30 are `ACCEPTED` within their documented scope;
+  - D1.31 and `BE-D1-E-*` are recommendations;
+  - all `S10-ADR-*` are recommended, gated or deferred;
+  - framework selection is `OPEN`;
+  - the Stage 9 product runtime gate is `OPEN`;
+  - Stage 11 SQL/OpenAPI are design-only.
+- A green check proves consistency between this index and the stored originals. It does **not** prove approval, implementation, test success or production readiness.
+
+## Enforcement
+
+[`scripts/docs_integrity/check_source_pins.py`](../../../scripts/docs_integrity/check_source_pins.py) runs in the `docs-integrity` workflow. It reads committed blobs from the Git index and fails on any of these:
+- a missing pinned file or folder;
+- a manifest hash mismatch;
+- a ZIP hash that a register contradicts, or that no register corroborates;
+- a recorded status that differs from its original;
+- a D1 or S10 decision that has no pin;
+- a missing required source key (`d1`, `s04`, `s06`, `s10`, `s11`).
+
+Rows backed by Markdown sources (gates and approval records) are checked by an exact evidence phrase. Such rows may not record an approving status.
+
+## Upstream ZIP verification outside CI
+
+On 2026-11-28 the supplied `Backend-Architecture.zip` was hashed locally to `345bf688…3495ca75`, and `Backend-Implementation-Plan.zip` to `1f866ef1…0c9f6496`. Both match their pins. CI cannot repeat this check because the ZIPs are not stored in Git.
