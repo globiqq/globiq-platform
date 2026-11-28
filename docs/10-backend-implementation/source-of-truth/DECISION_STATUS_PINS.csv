@@ -1,0 +1,67 @@
+decision_id,source_path,id_field,status_field,status_as_recorded,evidence,coverage
+BE-D1-DEC-01,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-02,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-03,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-04,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-05,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-06,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-07,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-08,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-09,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-10,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-11,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-12,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-13,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-14,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-15,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-16,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-17,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-18,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-19,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-20,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-21,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-22,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-23,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-24,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-25,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-26,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-27,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-28,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-29,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-30,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,ACCEPTED,,complete
+BE-D1-DEC-31,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,**RECOMMENDED**,,complete
+BE-D1-E-01,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-02,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-03,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-04,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-05,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-06,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-07,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-08,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-09,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-10,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-11,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-12,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-E-13,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+BE-D1-DEC-31,docs/09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv,decision_id,status,RECOMMENDED,,complete
+S10-ADR-01,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,RECOMMENDED_UNVALIDATED,,complete
+S10-ADR-02,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,DEFERRED_TECH_SELECTION,,complete
+S10-ADR-03,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,RECOMMENDED_UNVALIDATED,,complete
+S10-ADR-04,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,RECOMMENDED_UNVALIDATED,,complete
+S10-ADR-05,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,RECOMMENDED_UNVALIDATED,,complete
+S10-ADR-06,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,RECOMMENDED_UNVALIDATED,,complete
+S10-ADR-07,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,RECOMMENDED_POLICY_GATED,,complete
+S10-ADR-08,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,RECOMMENDED_POLICY_GATED,,complete
+S10-ADR-09,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,RECOMMENDED_UNVALIDATED,,complete
+S10-ADR-10,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,RECOMMENDED_UNVALIDATED,,complete
+S10-ADR-11,docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv,id,status,RECOMMENDED_SCOPE_GATED,,complete
+WP-M0-01,docs/10-backend-implementation/Backend-Implementation-Plan/04_Final_Handoff/registers/WORK_PACKAGE_ACCEPTANCE_LEDGER.csv,wp_id,approval,PENDING_FOUNDER_REVIEW,,selected
+WP-M0-01,docs/10-backend-implementation/Backend-Implementation-Plan/04_Final_Handoff/registers/WORK_PACKAGE_ACCEPTANCE_LEDGER.csv,wp_id,execution_state,PLANNED_NOT_STARTED,,selected
+WP-M0-01,docs/10-backend-implementation/Backend-Implementation-Plan/04_Final_Handoff/registers/EXECUTION_ORDER.csv,wp_id,gate_status,CONDITIONAL_IMPLEMENTATION,,selected
+WP-M0-01,docs/10-backend-implementation/Backend-Implementation-Plan/04_Final_Handoff/registers/EXECUTION_ORDER.csv,wp_id,execution_state,PLANNED_NOT_AUTHORIZED,,selected
+WP-M0-01,docs/10-backend-implementation/Backend-Implementation-Plan/04_Final_Handoff/task_packets/WP-M0-01.md,,,NOT_AUTHORIZED,**Planning packet only; status: PLANNED — NOT AUTHORIZED TO IMPLEMENT.**,selected
+PLAN-V1-FOUNDER-ACCEPTANCE,docs/10-backend-implementation/Backend-Implementation-Plan/00_GOVERNANCE/FOUNDER_APPROVAL_RECORD.md,,,PENDING,- Decision selected: **PENDING**,selected
+GATE-FRAMEWORK-SELECTION,docs/09-backend-architecture/Backend-Architecture/00_GOVERNANCE/DECISION_STATUS_AND_VALIDATION_GATES.md,,,OPEN,**framework selection OPEN**,selected
+GATE-STAGE9-PRODUCT-RUNTIME,docs/09-backend-architecture/Backend-Architecture/00_GOVERNANCE/ARCHITECTURE_STAGE_INDEX.md,,,OPEN,**PARTIAL EVIDENCE; product runtime gate OPEN**,selected
+GATE-S11-SQL-API,docs/09-backend-architecture/Backend-Architecture/00_GOVERNANCE/ARCHITECTURE_STAGE_INDEX.md,,,DESIGN_ONLY,**PREPARED CONDITIONAL; SQL/API not production executed**,selected
+GATE-S11-SQL-NOT-APPLIED,docs/09-backend-architecture/Backend-Architecture/00_GOVERNANCE/DECISION_STATUS_AND_VALIDATION_GATES.md,,,DESIGN_ONLY,The candidate SQL schema has **not** been applied to a running PostgreSQL instance.,selected

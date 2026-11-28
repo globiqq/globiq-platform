@@ -43,6 +43,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 scripts/docs_integrity/check_embedded_manifests.py
 
+      - name: Backend source-of-truth pins (WP-M0-01)
+        if: ${{ !cancelled() }}
+        run: python3 scripts/docs_integrity/check_source_pins.py
+
       - name: Relative Markdown links (known breaks baselined individually)
         if: ${{ !cancelled() }}
         run: python3 scripts/docs_integrity/check_links.py

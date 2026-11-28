@@ -6,6 +6,7 @@ Globiq records the source, exact version, evidence/decision status, accountable 
 - [Source register](source-register.md) — source inventory and current migration status.
 - [Migration closeout 2026-11-23](source-migration-closeout-2026-11-23.md) — historical post-migration commit map, hash verification and recorded deviations for Discovery, BA and SD.
 - [Post-push verification 2026-11-24](documentation-post-push-verification-2026-11-24.md) — current verified state of all 23 documentation stages, including AI Architecture and MVP Implementation, and the open gates.
+- [Backend source-of-truth pins](../10-backend-implementation/source-of-truth/README.md) — pinned Backend sources, recorded decision statuses and the WP-M0-01 approval ledger.
 - [Decision status policy](decision-status.md) — proposed vocabulary and approval rules.
 - [Architecture decisions](adr/README.md) — ADR index, template, and proposed monorepo decision.
 - [Traceability](traceability/README.md) — source → requirement → architecture → tests, preserving unknowns.

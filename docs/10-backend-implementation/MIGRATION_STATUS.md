@@ -1,6 +1,6 @@
 # Backend Implementation Plan — migration status
 
-**Imported:** 2026-11-27 on branch `chore/repository-foundation-v0.2`, after the branch was fast-forwarded to `main` (`020bee7`, the PR #2 merge). The local migration is complete but **not yet pushed or merged** at the time of writing; verify the remote state before relying on it.
+**Imported:** 2026-11-27 on branch `chore/repository-foundation-v0.2`, after the branch was fast-forwarded to `main` (`020bee7`, the PR #2 merge). The local migration is complete but **not yet pushed or merged** at the time of writing; verify the remote state before relying on it. **Update (2026-11-28):** merged into `main` through PR #3 (merge commit `8805d7c`).
 
 **Source:** folder `Backend-Implementation-Plan`, v1.0 final planning candidate (2026-11-27).
 - **Size:** 161 original files, 706,442 bytes, with no archives, symlinks or files ignored by `.gitignore`.
