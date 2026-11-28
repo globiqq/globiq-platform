@@ -103,6 +103,8 @@ def markdown(out: dict) -> str:
         ["critical fields needing review", _pct(r["critical_fields_needing_review"])],
         ["false-positive review rate (correct among values sent to review)", _pct(r["false_positive_review_rate"])],
         ["incorrect values not sent to review", r["incorrect_values_not_sent_to_review"]],
+        ["accepted readings of values marked unreadable (a person could not read them; nothing to verify against)",
+         s["unreadable"]["accepted"]],
         ["correct values sent to review", r["correct_values_sent_to_review"]]])
     why = crit["reasons"]
     L += ["", "## Why values went to review", ""] + (_table(

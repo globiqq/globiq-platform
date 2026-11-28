@@ -25,6 +25,7 @@ CATEGORIES = {
     "incorrect_currency": "currency symbol or code differs",
     "incorrect_date": "a date field read wrongly (with its character-level categories)",
     "merged_cells": "the value's OCR block also holds other annotated values",
+    "broken_reading_order": "the value's parts were all read, in the wrong order ('MSCU 1234567' -> '1234567 MSCU')",
     "fragmented": "the value's box is split over two or more OCR blocks",
     "incorrect_bbox": "the OCR block box overlaps the annotated line box by less than IoU 0.5",
     "text_where_annotator_could_not_read": "OCR returned text where the annotator marked the value unreadable",
@@ -50,6 +51,8 @@ def classify(v: dict) -> list[str]:
     cats: list[str] = []
     if gt.replace(" ", "") == got.replace(" ", ""):
         cats.append("whitespace")
+    elif len(gt.split()) > 1 and sorted(gt.split()) == sorted(got.split()):
+        cats.append("broken_reading_order")
     else:
         if CURRENCY.findall(gt) != CURRENCY.findall(got):
             cats.append("incorrect_currency")

@@ -76,3 +76,8 @@ def test_unreadable_value_accepted_from_ocr_is_recorded():
     v = V(None, "2,575.87", name="gross_weight", vtype="measure", status="unreadable", correct=None)
     recs = error_records([v])
     assert recs[0]["categories"] == ["text_where_annotator_could_not_read"] and recs[0]["silent"]
+
+
+def test_parts_in_the_wrong_order_are_broken_reading_order():
+    cats = classify(V("MSCU 1234567", "1234567 MSCU", name="container_number", vtype="container"))
+    assert cats[0] == "broken_reading_order" and "incorrect_digit" not in cats

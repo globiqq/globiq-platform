@@ -116,3 +116,17 @@ def test_visible_field_cannot_sit_on_an_unreadable_line():
     doc["pages"][0]["lines"][1] = {"id": "l2", "status": "unreadable", "bbox": [900, 400, 980, 430]}
     doc["fields"][1]["line_id"] = "l2"
     assert any("unreadable line" in e for e in check(doc).errors)
+
+
+def test_json_schema_accepts_the_example_and_rejects_a_visible_value_without_text():
+    jsonschema = pytest.importorskip("jsonschema")
+    import json
+    from pathlib import Path
+    schema = json.loads((Path(__file__).parents[1] / "docs" / "ground_truth.schema.json").read_text())
+    jsonschema.validate(GOOD, schema)
+    bad = copy.deepcopy(GOOD)
+    bad["fields"][0]["text"] = None
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(bad, schema)
+    sk = gt.skeleton(MANIFEST_DOC)
+    jsonschema.validate(sk, schema)

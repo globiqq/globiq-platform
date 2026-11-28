@@ -86,3 +86,9 @@ def test_synthetic_runs_are_labelled_as_not_real_world_evidence():
     assert "SYNTHETIC" in md.split("## Run record")[0] and "not real-world evidence" in md
     other = _out(BLOCKS_V09, FIELDS)
     assert "SYNTHETIC" in compare(out, other)
+
+
+def test_review_workflow_shows_accepted_readings_of_unreadable_values():
+    md = markdown(_out(BLOCKS_V09, FIELDS))
+    section = md.split("## Review workflow")[1].split("##")[0]
+    assert "accepted readings of values marked unreadable" in section
