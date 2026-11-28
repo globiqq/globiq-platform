@@ -1,0 +1,20 @@
+.page__main--offset {
+  padding-top: var(--header-height);
+}
+
+/* Soft fade when moving between pages */
+.page-enter {
+  animation: page-enter 0.6s var(--ease-out) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
