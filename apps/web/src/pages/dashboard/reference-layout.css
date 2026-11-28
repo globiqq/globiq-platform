@@ -1,0 +1,66 @@
+.db.db--fit .db-main .db-page[data-design='workspace'] { --design-row-offset:-8.7px; --design-body-scale:1.047; }
+.db.db--fit .db-main .db-page[data-design='workspace-new'] { --design-row-offset:-25.6px; --design-body-scale:1.005; }
+.db.db--fit .db-main .db-page[data-design='workspace-case-id'] { --design-row-offset:-3.6px; --design-body-scale:0.977; }
+.db.db--fit .db-main .db-page[data-design='workspace-case-id-edit'] { --design-row-offset:-9.6px; --design-body-scale:0.969; }
+.db.db--fit .db-main .db-page[data-design='workspace-case-id-documents'] { --design-row-offset:-2.6px; --design-body-scale:1.05; }
+.db.db--fit .db-main .db-page[data-design='workspace-case-id-activity'] { --design-row-offset:-15.6px; --design-body-scale:0.915; }
+.db.db--fit .db-main .db-page[data-design='workspace-company'] { --design-row-offset:-12.7px; --design-body-scale:0.903; }
+.db.db--fit .db-main .db-page[data-design='workspace-company-edit'] { --design-row-offset:-17.6px; --design-body-scale:0.906; }
+.db.db--fit .db-main .db-page[data-design='search-company'] { --design-row-offset:-17px; --design-body-scale:0.8; }
+.db.db--fit .db-main .db-page[data-design='search-results'] { --design-row-offset:-10px; --design-body-scale:0.8; }
+.db.db--fit .db-main .db-page[data-design='search'] { --design-row-offset:26px; --design-body-scale:0.823; }
+.db.db--fit .db-main .db-page[data-design='search-compare'] { --design-row-offset:26px; --design-body-scale:0.837; }
+.db.db--fit .db-main .db-page[data-design='sentinelx'] { --design-row-offset:11px; --design-body-scale:0.902; }
+.db.db--fit .db-main .db-page[data-design='sentinelx-alerts'] { --design-row-offset:-11px; --design-body-scale:0.893; }
+.db.db--fit .db-main .db-page[data-design='sentinelx-details'] { --design-row-offset:-9px; --design-body-scale:0.925; }
+.db.db--fit .db-main .db-page[data-design='sentinelx-integrity'] { --design-row-offset:-4px; --design-body-scale:0.969; }
+.db.db--fit .db-main .db-page[data-design='sentinelx-activity'] { --design-row-offset:-7px; --design-body-scale:1.05; }
+.db.db--fit .db-main .db-page[data-design='sentinelx-policies'] { --design-row-offset:19px; --design-body-scale:0.964; }
+.db.db--fit .db-main .db-page[data-design='activity'] { --design-row-offset:1px; --design-body-scale:0.945; }
+.db.db--fit .db-main .db-page[data-design='insights'] { --design-row-offset:0px; --design-body-scale:0.803; }
+.db.db--fit .db-main .db-page[data-design='overview'] { --design-row-offset:1px; --design-body-scale:0.869; }
+.db.db--fit .db-main .db-page[data-design='tasks'] { --design-row-offset:-1px; --design-body-scale:0.929; }
+.db.db--fit .db-main .db-page[data-design='settings'] { --design-row-offset:-2.8px; --design-body-scale:0.946; }
+.db.db--fit .db-main .db-page[data-design='settings-profile'] { --design-row-offset:-0.4px; --design-body-scale:0.944; }
+.db.db--fit .db-main .db-page[data-design='settings-security'] { --design-row-offset:-2.8px; --design-body-scale:0.985; }
+.db.db--fit .db-main .db-page[data-design='settings-language'] { --design-row-offset:-1.8px; --design-body-scale:1.05; }
+.db.db--fit .db-main .db-page[data-design='settings-workspace'] { --design-row-offset:-12.9px; --design-body-scale:0.869; }
+.db.db--fit .db-main .db-page[data-design='settings-integrations'] { --design-row-offset:-0.6px; --design-body-scale:0.887; }
+.db.db--fit .db-main .db-page[data-design='notifications'] { --design-row-offset:1px; --design-body-scale:0.992; }
+.db.db--fit .db-main .db-page[data-design='notifications-view-id'] { --design-row-offset:3px; --design-body-scale:1.05; }
+.db.db--fit .db-main .db-page[data-design='notifications-messages'] { --design-row-offset:8px; --design-body-scale:1.006; }
+.db.db--fit .db-main .db-page[data-design='notifications-messages-thread-id'] { --design-row-offset:8px; --design-body-scale:1.006; }
+.db.db--fit .db-main .db-page[data-design='notifications-messages-new'] { --design-row-offset:12px; --design-body-scale:0.99; }
+.db.db--fit .db-main .db-page[data-design='notifications-preferences'] { --design-row-offset:7px; --design-body-scale:1.015; }
+.db.db--fit .db-main .db-page[data-design='notifications-history'] { --design-row-offset:8px; --design-body-scale:0.918; }
+.db.db--fit .db-main .db-page[data-design='notifications-rules'] { --design-row-offset:7px; --design-body-scale:0.972; }
+.db.db--fit .db-main .db-page[data-design='team'] { --design-row-offset:8px; --design-body-scale:0.96; }
+.db.db--fit .db-main .db-page[data-design='team-invite'] { --design-row-offset:10px; --design-body-scale:1.02; }
+.db.db--fit .db-main .db-page[data-design='team-member-id'] { --design-row-offset:8px; --design-body-scale:1.05; }
+.db.db--fit .db-main .db-page[data-design='team-requests'] { --design-row-offset:9px; --design-body-scale:0.869; }
+.db.db--fit .db-main .db-page[data-design='team-requests-id'] { --design-row-offset:6.1px; --design-body-scale:0.892; }
+.db.db--fit .db-main .db-page[data-design='team-roles'] { --design-row-offset:8px; --design-body-scale:0.937; }
+.db.db--fit .db-main .db-page[data-design='team-roles-id-edit'] { --design-row-offset:0px; --design-body-scale:0.944; }
+.db.db--fit .db-main .db-page[data-design='team-teams'] { --design-row-offset:10px; --design-body-scale:0.969; }
+.db.db--fit .db-main .db-page[data-design='team-audit'] { --design-row-offset:12px; --design-body-scale:0.811; }
+.db.db--fit .db-main .db-page[data-design='documents-library'] { --design-row-offset:18px; --design-body-scale:1.05; }
+.db.db--fit .db-main .db-page[data-design='documents-history'] { --design-row-offset:51px; --design-body-scale:0.875; }
+.db.db--fit .db-main .db-page[data-design='documents'] { --design-row-offset:50px; --design-body-scale:0.942; }
+.db.db--fit .db-main .db-page[data-design='documents-processing'] { --design-row-offset:15px; --design-body-scale:0.951; }
+.db.db--fit .db-main .db-page[data-design='documents-validation'] { --design-row-offset:-11px; --design-body-scale:0.8; }
+.db.db--fit .db-main .db-page[data-design='help'] { --design-row-offset:0.1px; --design-body-scale:1.005; }
+.db.db--fit .db-main .db-page[data-design='help-contact'] { --design-row-offset:-1.5px; --design-body-scale:1.014; }
+.db.db--fit .db-main .db-page[data-design='help-center'] { --design-row-offset:-0.2px; --design-body-scale:1.05; }
+.db.db--fit .db-main .db-page[data-design='help-knowledge'] { --design-row-offset:-0.1px; --design-body-scale:1.05; }
+.db.db--fit .db-main .db-page[data-design='help-tickets'] { --design-row-offset:-0px; --design-body-scale:1.05; }
+.db.db--fit .db-main .db-page[data-design='help-tickets-id'] { --design-row-offset:-18.4px; --design-body-scale:1.036; }
+.db.db--fit .db-main .db-page[data-design] > .db-head {
+  margin-bottom:calc(var(--design-row-offset, 0px) + var(--design-header-gap, 0px));
+}
+.db.db--fit .db-main .db-page[data-design] > :is(.ws-body,.sx-grid,.sx-tablecard,.cp-grid,.sr-results,.cmp-layout,.db-grid,.dc-grid) {
+  zoom:var(--design-body-scale,1);
+}
+.db.db--fit .db-main .db-page[data-design='team-requests-id'] .tm-rrow .tm-card h3,
+.db.db--fit .db-main .db-page[data-design='team-requests-id'] .tm-rhead h3 {margin-block:0 5px}
+.db.db--fit .db-main .db-page[data-design='team-requests-id'] .tm-rrow .tm-card {padding-block:9px}
+.db.db--fit .db-main .db-page[data-design='team-audit'] tbody td {padding-block:6px}
