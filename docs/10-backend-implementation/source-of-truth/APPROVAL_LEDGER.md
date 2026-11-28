@@ -10,8 +10,10 @@ The original planning records stay unchanged and authoritative for their own con
 | --- | --- |
 | Backend Implementation Plan v1.0, founder acceptance | **PENDING**: the record is unsigned |
 | WP-M0-01, task authorization | **GRANTED, task-scoped and docs-only** (L-002) |
-| WP-M0-01, independent human review (GQ-12) | **PENDING** |
-| WP-M0-01, task acceptance | **NOT_GRANTED** |
+| WP-M0-01, independent human review (GQ-12) | **NOT_PERFORMED**: no second eligible reviewer exists; the review path is owner self-review under W-001 (L-006, L-007) |
+| Waiver W-001 (solo-maintainer review, WP-M0-01 / PR #4 only) | **ACTIVE**: expires when PR #4 is merged or on 2026-12-15, whichever comes first |
+| WP-M0-01, owner final self-review | **PENDING** (L-007) |
+| WP-M0-01, task acceptance | **NOT_GRANTED**: a separate later decision (L-008), after the owner's final review and successful CI |
 | WP-M0-02 and every later Work Package | **NOT AUTHORIZED** |
 | D1.01–D1.30 | `ACCEPTED`, as recorded in the D1 source (not re-approved here) |
 | D1.31, `BE-D1-E-*`, `S10-ADR-01…11` | Not accepted: recommended, gated or deferred as recorded |
@@ -26,3 +28,18 @@ The original planning records stay unchanged and authoritative for their own con
 | L-003 | 2026-11-28 | WP-M0-01 independent human review (GQ-12) | **PENDING** | Proposed reviewer role: Aya / QA, plus founder architecture review | — | The author cannot self-approve, and an AI review does not count. If no eligible reviewer is available, the task is `BLOCKED_REVIEWER`. |
 | L-004 | 2026-11-28 | D1 decisions `BE-D1-DEC-01…30` | `ACCEPTED` as recorded: carried forward, not re-approved | Founder (D1 source owner) | [`DECISION_REGISTER.csv`](../../09-backend-architecture/Backend-Architecture/D1_Identity_Authorization_and_Trust_Boundaries/registers/DECISION_REGISTER.csv) | Accepted within D1's documented scope only. `BE-D1-DEC-31` is recorded twice, and both rows are `RECOMMENDED`; source issue `S10-SRC-01` is still open. |
 | L-005 | 2026-11-28 | Canonical ADRs `S10-ADR-01…11` | **Not accepted**: recommended, policy- or scope-gated, or deferred (`S10-ADR-02`, framework) as recorded | — | [`CANONICAL_ADR_REGISTER.csv`](../../09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/registers/CANONICAL_ADR_REGISTER.csv) | Promotion requires a named approver and dated sign-off in the source, followed by a pin update in the same PR. |
+| L-006 | 2026-11-28 | Waiver W-001: solo-maintainer review for WP-M0-01 / PR #4 | **GRANTED**: time-limited waiver for this PR only (terms below) | Mohamed Ayman (Founder / Backend Lead; sole Backend maintainer and reviewer) | Explicit instruction in a recorded Claude Code session, 2026-11-28. This is an instruction, not a signature. Basis: `14_WP_OWNER_AND_SCOPE_RULES.md` (`R0-DOCS`: "still integrity review"), `09_CHANGE_CONTROL_AND_POLICY_EXCEPTIONS.md` (Exceptions) and `QUALITY_GATE_REGISTER.csv` GQ-12 ("self-approved critical PR => block"). | Does **not** mark independent review as performed or passed. Does not grant task acceptance, plan acceptance or merge. Supersedes L-003's proposed-reviewer path for PR #4 only. |
+| L-007 | 2026-11-28 | WP-M0-01 review status under W-001 | GQ-12 independent human review: **NOT_PERFORMED**. Owner final self-review: **PENDING**. | Mohamed Ayman (owner; not independent) | [PR #4](https://github.com/globiqq/globiq-platform/pull/4). The owner's earlier check of the changes and CI is recorded in the execution record. | Task acceptance (L-008) stays a separate decision after the owner's final review and a successful CI run on the final PR head. |
+
+## Waivers
+
+| Field | W-001: Solo-maintainer review for WP-M0-01 / PR #4 |
+| --- | --- |
+| Granted | L-006, 2026-11-28, by Mohamed Ayman (Founder / Backend Lead) |
+| Reason | There is no second eligible Backend reviewer. |
+| Covers | **Only** WP-M0-01, delivered in [PR #4](https://github.com/globiqq/globiq-platform/pull/4). No other task or PR, including WP-M0-02. |
+| Expiry | When PR #4 is merged, or on **2026-12-15**, whichever comes first. It cannot be extended by editing this row; a new waiver needs a new ledger event. |
+| Conditions (all required) | 1. No file in a protected original tree changes (the source-inventory check is green).<br>2. No decision status is promoted (the source-pins check is green).<br>3. All docs-integrity checks are green on the final PR head.<br>4. No product code, auth, tenant or rights logic, migrations, dependencies, secrets or external egress.<br>5. CI changes are additive only: no check is removed, skipped or loosened.<br>6. The owner performs and records a dated final self-review against the PR checklist. AI review is assistive only. |
+| Recording rule | GQ-12 is recorded as **NOT_PERFORMED**, never as PASSED or "waived = passed". If WP-M0-01 is accepted, that acceptance must cite W-001 and state that independent review was NOT_PERFORMED. |
+| Never covers | R1–R4 tasks, any WP-G gate, D1 policy or ADR status changes, the founder approval record, branch protection or CODEOWNERS, maker-checker (GQ-05), cross-tenant, real data, or anything change control forbids waiving. |
+| Retest | When an eligible independent reviewer becomes available, PR #4 is queued for retrospective review. |

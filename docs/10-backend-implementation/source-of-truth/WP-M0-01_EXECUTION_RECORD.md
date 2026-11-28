@@ -44,3 +44,15 @@ This section is appended after the PR was opened. The table above is the origina
 | Independent human review (GQ-12) | **PENDING**. No review has been submitted and no reviewer requested yet. |
 | Task acceptance | **NOT_GRANTED** |
 | Not started | WP-M0-02 and every later Work Package |
+
+## Review path update under W-001 — 2026-11-28
+
+This section is appended after the post-PR update and changes nothing above it. It supersedes the "Independent human review (GQ-12): PENDING" entries and the proposed reviewer (Aya / QA). This applies to PR #4 only.
+
+| Field | Value |
+|---|---|
+| Waiver | [W-001](APPROVAL_LEDGER.md#waivers), granted in L-006. Solo-maintainer review for WP-M0-01 / PR #4 **only**. Expires when PR #4 is merged or on 2026-12-15, whichever comes first. |
+| Independent human review (GQ-12) | **NOT_PERFORMED**. No second eligible reviewer exists. This is not a pass and not a waived pass. |
+| Owner final self-review | **PENDING** (L-007). To be performed by Mohamed Ayman against the PR #4 reviewer checklist, on a final head with green CI. |
+| Task acceptance | **NOT_GRANTED**. L-008 is a separate later decision. |
+| Not started | WP-M0-02 and every later Work Package; W-001 does not cover them |
