@@ -1,31 +1,15 @@
-# GitHub collaboration governance
+# GitHub collaboration setup
 
-The proposed governance scaffold in this branch includes:
+| File | Purpose |
+| --- | --- |
+| [CODEOWNERS](CODEOWNERS) | Routes review requests to the single Backend maintainer. **Routing only; enforces nothing.** |
+| [Pull request template](PULL_REQUEST_TEMPLATE.md) | Scope, source status, security/data/AI impact, real test evidence and the **merge gate** checklist. |
+| [Bug report](ISSUE_TEMPLATE/bug_report.md) and [engineering change](ISSUE_TEMPLATE/engineering_change.md) templates | Issue intake. |
+| [Docs integrity workflow](workflows/docs-integrity.yml) | Job `docs-integrity`, run on PRs and on pushes to `main`. Token is `contents: read`; no secrets. Covers documentation integrity and hygiene, plus the `main-guard` step on pushes to `main`. See [scripts/docs_integrity/README.md](../scripts/docs_integrity/README.md). |
 
-- [CODEOWNERS](CODEOWNERS): temporary administrative review routing for the connected repository owner; domain teams not yet configured.
-- [Pull request template](PULL_REQUEST_TEMPLATE.md): scope, source status, architecture, security/data/AI impact and real test evidence.
-- [Bug report template](ISSUE_TEMPLATE/bug_report.md) and [engineering-change template](ISSUE_TEMPLATE/engineering_change.md).
-- [Contributor guidance](../CONTRIBUTING.md) and [security policy](../SECURITY.md).
-- [Docs integrity workflow](workflows/docs-integrity.yml) (job `docs-integrity`, `contents: read`, no secrets). It runs on pull requests and pushes to `main`. The repository owner reported a successful run on commit `47cfec1`. It checks:
-  - documentation source integrity against the SHA-256 inventory;
-  - embedded source manifests;
-  - relative Markdown links;
-  - credential patterns;
-  - file-size and archive restrictions.
+The workflow, the review rules and the list of controls GitHub actually enforces are in [CONTRIBUTING.md](../CONTRIBUTING.md#development-workflow-solo-maintainer).
 
-  See [scripts/docs_integrity/README.md](../scripts/docs_integrity/README.md). It does **not** build or test application functionality, AI behaviour or the MVP, and a passing run is not evidence of implementation, build approval or production readiness.
-
-**Not configured (deferred):**
-
-- branch protection/rulesets;
-- required status checks, which means `docs-integrity` is not yet enforced;
-- required reviewer enforcement;
-- repository secrets;
-- deploy permissions;
-- automatic CODEOWNERS review enforcement.
-
-Verify account plan features separately. CODEOWNERS on a draft branch is not the same as an active enforced review policy.
-
-**Review status:** this repository foundation PR has **not** received an independent review.
-
-Do not merge this draft PR until the founder reviews and authorizes the repository foundation.
+**Plan limits:**
+- The repository is private on GitHub Free, so **branch protection, rulesets and required status checks are not available**. CODEOWNERS approval is not enforced.
+- Merges are human-controlled, using the manual merge gate in the PR template.
+- A green `docs-integrity` run shows documentation integrity and hygiene only. It is not evidence of implementation, test success or production readiness.

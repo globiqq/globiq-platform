@@ -36,4 +36,14 @@ State only checks that **actually ran**; list skipped/unavailable ones.
 - [ ] I verified no passwords, access tokens, unauthorized customer documents or restricted datasets are added.
 - [ ] I am not representing proposed architecture, draft rules or synthetic tests as production-validated.
 
+## Merge gate (maintainer, before merging)
+GitHub Free cannot enforce these items, so the maintainer checks them by hand. See [CONTRIBUTING.md](../CONTRIBUTING.md#development-workflow-solo-maintainer).
+- [ ] `docs-integrity` is green on the **final** head commit.
+- [ ] A dated owner review comment is on this PR:
+  - for an ordinary R0 docs change, a self-review, with GQ-12 recorded as NOT_PERFORMED;
+  - for a change to CI, permissions, agent settings or merge controls, an explicit verification stating what was exercised and what was observed;
+  - for R1 and above, the review required by the task's own risk decision.
+- [ ] The WP ledger and execution record are updated, if this PR delivers a Work Package.
+- [ ] The PR is merged with a **merge commit** by the maintainer, never by an agent.
+
 > This PR template is a review aid; unchecked boxes do not themselves enforce merge restrictions.

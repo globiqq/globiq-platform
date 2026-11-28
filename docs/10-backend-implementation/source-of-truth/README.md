@@ -10,6 +10,7 @@ This folder pins the Backend Architecture and Backend Implementation Plan source
 | [`DECISION_STATUS_PINS.csv`](DECISION_STATUS_PINS.csv) | The status of each decision as the source records it: all D1 decisions (`BE-D1-*`), all canonical ADRs (`S10-ADR-*`), WP-M0-01's planning status, the plan's founder-acceptance state, and the open architecture gates. |
 | [`APPROVAL_LEDGER.md`](APPROVAL_LEDGER.md) | Append-only record of approval events and their scope, starting with WP-M0-01. |
 | [`WP-M0-01_EXECUTION_RECORD.md`](WP-M0-01_EXECUTION_RECORD.md) | The planning packet converted into a scoped task, with allowed paths, commands and evidence. |
+| [`WP-M0-02_EXECUTION_RECORD.md`](WP-M0-02_EXECUTION_RECORD.md) | WP-M0-02 (branch and review governance): GitHub state before and after, guardrail tests and oracle evidence. |
 
 ## Resolving a citation
 

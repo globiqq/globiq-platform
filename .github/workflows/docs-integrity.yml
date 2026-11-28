@@ -58,3 +58,19 @@ jobs:
       - name: Large files and archives
         if: ${{ !cancelled() }}
         run: python3 scripts/docs_integrity/check_files.py
+
+      # Detective control (WP-M0-02). GitHub Free cannot protect `main`, so on
+      # every push to `main` this step fails unless the new head is a
+      # pull-request merge commit. It makes a direct push visible; it cannot
+      # prevent one.
+      - name: Main guard (push to main must be a PR merge commit)
+        if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          parents=$(git cat-file -p HEAD | grep -c '^parent ' || true)
+          subject=$(git log -1 --format=%s HEAD)
+          echo "main head $(git rev-parse --short HEAD): parents=${parents}"
+          if [ "${parents}" -lt 2 ] || ! printf '%s\n' "${subject}" | grep -q '^Merge pull request #'; then
+            echo "::error::main head is not a pull-request merge commit; a direct push to main may have occurred."
+            exit 1
+          fi
+          echo "main head is a pull-request merge commit"
