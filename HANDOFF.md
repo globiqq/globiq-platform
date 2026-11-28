@@ -6,7 +6,7 @@ how to check that your setup works, the rules the project follows, and what to w
 | | |
 |---|---|
 | Component | OCR / CV for the Globiq Document Agent (text from page images only) |
-| Version | 1.0 — git tag `v1.0-real-world-eval` on branch `feat/v1.0-real-world-eval` (OCR and review behaviour = v0.9) |
+| Version | 1.0 — git tag `v1.0-handoff` (clean handoff; same code as `v1.0-real-world-eval`) on branch `feat/v1.0-real-world-eval`. OCR and review behaviour = v0.9 |
 | Interface | Ragab's handoff 0.1: `request.json` + PNG pages in, `response.json` out (`handoff_spec/`) |
 | Interface partner | Ragab (NLP / integration): renders PDFs, sends pages, consumes responses, does all field extraction |
 | Runs on | Windows and Linux, offline, CPU only, Python 3.11+, Tesseract 5.3+ (`eng`, `fra`, `osd`) |
@@ -200,7 +200,7 @@ row, not an interpreted table cell, as the handoff asks.
 ## 7. Repository facts
 
 - Branches: `feat/v1.0-real-world-eval` (current, v1.0), `feat/v0.9-critical-reliability` (v0.9), `feat/trade-reliability` (v0.8), `feat/low-confidence` (v0.7), `feat/field-validation` (v0.6), `feat/eval-reporting` (v0.5), `feat/handoff-0.1` (v0.4), `feat/ocr-component` (earlier).
-- Tags: `v0.2-fields` (field extraction, superseded), `v0.3-ocr-only`, `v0.4-eval-metrics`, `v0.5-eval-report`, `v0.6-field-validation`, `v0.7-low-confidence`, `v0.8-trade-reliability`, `v0.9-frozen-config`, `v0.9-critical-reliability`, `v1.0-real-world-eval`.
+- Tags: `v0.2-fields` (field extraction, superseded), `v0.3-ocr-only`, `v0.4-eval-metrics`, `v0.5-eval-report`, `v0.6-field-validation`, `v0.7-low-confidence`, `v0.8-trade-reliability`, `v0.9-frozen-config`, `v0.9-critical-reliability`, `v1.0-real-world-eval`, `v1.0-handoff` (current).
 - `eval/` (the generated dataset, about 230 MB) is git-ignored; rebuild it with `evaluate --build eval/ocr`.
 - `reports/synthetic-<split>/` holds the v0.9 synthetic reports for dev (validation), the old test split and
   held-out 3 (the independent held-out set): Markdown, JSON and CSVs. v1.0 behaves identically, so they are also
