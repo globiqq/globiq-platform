@@ -17,6 +17,7 @@
 3. [Founder approval record](Backend-Implementation-Plan/00_GOVERNANCE/FOUNDER_APPROVAL_RECORD.md) (unsigned; decision **PENDING**)
 4. [Master execution plan](Backend-Implementation-Plan/04_Final_Handoff/02_MASTER_EXECUTION_PLAN.md), then the remaining Stage 12.4 handoff documents
 5. The preserved source stages below, for detail and authority
+6. [Source-of-truth pins](source-of-truth/README.md): pinned paths, hashes and recorded decision statuses for Backend work (WP-M0-01, repo-authored)
 
 ## Structure
 

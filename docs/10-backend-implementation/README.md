@@ -6,6 +6,7 @@ Source-preserved import of the **Globiq Backend Implementation Plan v1.0** (fina
 
 - [Source navigation and reading order](SOURCE_INDEX.md)
 - [Migration status](MIGRATION_STATUS.md)
+- [Source-of-truth pins and approval ledger (WP-M0-01)](source-of-truth/README.md)
 - [Founder approval record (original, unsigned, decision PENDING)](Backend-Implementation-Plan/00_GOVERNANCE/FOUNDER_APPROVAL_RECORD.md)
 
 ## Purpose and scope

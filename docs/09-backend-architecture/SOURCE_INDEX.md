@@ -28,6 +28,6 @@
 | 09 | [`09_Architecture_Validation_Evidence/`](Backend-Architecture/09_Architecture_Validation_Evidence/) | Partial evidence on reference/contract code only; product runtime gate OPEN |
 | 10 | [`10_ADRs_and_Conditional_Baseline/`](Backend-Architecture/10_ADRs_and_Conditional_Baseline/) | Prepared conditional; ADRs not accepted |
 | 11 | [`11_Detailed_Backend_Design/`](Backend-Architecture/11_Detailed_Backend_Design/) | Prepared conditional; SQL/API not executed in production |
-| 12 | Not included | Implementation Plan: separate deliverable, not imported |
+| 12 | Not included in this package | Implementation Plan: separate deliverable, imported separately as [`docs/10-backend-implementation/`](../10-backend-implementation/README.md) |
 
 Duplicate-content copies across stages (36 groups, e.g. Stage 06 contract examples reused in Stages 09 and 11) are kept exactly as delivered.
