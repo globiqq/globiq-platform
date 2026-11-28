@@ -1,0 +1,514 @@
+/* ============================================================
+   Site header
+   Two floating pills (navigation + tools) with the logo between.
+   The header floats over the hero, so it uses negative margin.
+   ============================================================ */
+
+:root {
+  --header-height: 96px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--header-height);
+  margin-bottom: calc(var(--header-height) * -1);
+  pointer-events: none;
+}
+
+.site-header__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: min(1320px, 97%);
+  height: var(--header-height);
+  margin-inline: auto;
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+/* ---------- Pills ---------- */
+
+.pill {
+  display: flex;
+  align-items: center;
+  height: 54px;
+  padding: 0 10px;
+  border: 1px solid var(--header-pill-border);
+  border-radius: var(--radius-pill);
+  background: var(--header-pill-bg);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+.pill--nav {
+  justify-self: start;
+}
+
+.pill--tools {
+  justify-self: end;
+  gap: 8px;
+  padding-inline: 12px;
+}
+
+/* ---------- Main navigation ---------- */
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  transition:
+    background-color 0.25s var(--ease-soft),
+    color 0.25s var(--ease-soft);
+}
+
+.nav-link:hover {
+  background: var(--bg-soft);
+}
+
+.nav-link.is-active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 6px 14px rgba(110, 4, 24, 0.3);
+}
+
+.nav-link__chevron {
+  flex: none;
+  margin-right: -2px;
+  stroke-width: 2.2;
+  color: var(--heading-maroon);
+  transition:
+    transform 0.25s var(--ease-out),
+    color 0.25s var(--ease-soft);
+}
+
+.nav-link.is-active .nav-link__chevron {
+  color: currentColor;
+}
+
+.has-menu:hover .nav-link__chevron,
+.has-menu:focus-within .nav-link__chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Drop-down menu ---------- */
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  z-index: 5;
+  min-width: 230px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg-elevated) 72%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: var(--shadow-lg);
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.25s var(--ease-soft),
+    transform 0.25s var(--ease-out),
+    visibility 0.25s;
+}
+
+/* Invisible bridge so the menu doesn't close while the mouse travels */
+[data-theme='dark'] .nav-menu {
+  border-color: rgba(170, 155, 140, 0.2);
+}
+
+.nav-menu::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.has-menu:hover > .nav-menu,
+.has-menu:focus-within > .nav-menu,
+.nav-menu--open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.nav-menu__link {
+  display: block;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: background-color 0.2s;
+}
+
+.nav-menu__link:hover {
+  background: var(--bg-tint-green);
+}
+
+.nav-menu__link.is-selected {
+  color: var(--heading-maroon);
+  font-weight: 600;
+}
+
+.nav-menu__link.is-disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* ---------- Logo ---------- */
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-inline: 6px;
+}
+
+.site-header__divider {
+  width: 1px;
+  height: 46px;
+  background: var(--border-strong);
+}
+
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  line-height: 1;
+}
+
+.logo-mark-wrap {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.logo-mark {
+  display: block;
+  height: auto;
+  transition:
+    transform 0.5s var(--ease-out),
+    opacity 1s var(--ease-soft);
+}
+
+.logo-mark--night {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+[data-theme='dark'] .logo-mark--night {
+  opacity: 1;
+}
+
+[data-theme='dark'] .logo-mark--day {
+  opacity: 0;
+}
+
+.site-header__brand:hover .logo-mark-wrap {
+  transform: scale(1.06);
+}
+
+.logo-mark-wrap {
+  transition: transform 0.5s var(--ease-out);
+}
+
+/* ---------- Tools pill ---------- */
+
+.nav-list--tools .nav-menu {
+  left: auto;
+  right: 0;
+}
+
+.pill--tools .nav-link {
+  padding-inline: 12px;
+}
+
+.lang {
+  position: relative;
+}
+
+.lang__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.lang__button:hover {
+  background: var(--bg-soft);
+}
+
+.lang__menu {
+  left: auto;
+  right: 0;
+  min-width: 160px;
+}
+
+/* ---------- Mobile controls ---------- */
+
+.site-header__mobile {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  justify-self: end;
+}
+
+.menu-button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--header-pill-border);
+  border-radius: 50%;
+  background: var(--header-pill-bg);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+.mobile-menu {
+  position: absolute;
+  top: calc(var(--header-height) - 6px);
+  right: 2%;
+  left: 2%;
+  display: none;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition:
+    opacity 0.3s var(--ease-soft),
+    transform 0.3s var(--ease-out);
+}
+
+.mobile-menu.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.mobile-menu__list {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-menu__link {
+  display: block;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.mobile-menu__link.is-active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.mobile-menu__actions {
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1320px) {
+  .site-header__bar {
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding-inline: 10px;
+    font-size: 0.82rem;
+  }
+
+  .pill {
+    height: 50px;
+    padding-inline: 6px;
+  }
+
+  .pill--tools {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 1150px) {
+  .tools__explore {
+    display: none;
+  }
+}
+
+@media (max-width: 1060px) {
+  .site-header__bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .pill--nav,
+  .pill--tools,
+  .site-header__divider {
+    display: none;
+  }
+
+  .site-header__brand {
+    justify-self: start;
+    padding-left: 10px;
+  }
+
+  .site-header__mobile {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+}
+
+/* ============================================================
+   Navbar refinement (supplied design): taller white pills, bolder
+   dark labels, a gradient "Home" pill, green outline Explore Trade
+   and a gradient Sign In button.
+   ============================================================ */
+
+.pill {
+  height: 60px;
+  padding: 0 7px;
+  border-color: rgba(240, 230, 222, 0.9);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 10px 28px rgba(90, 40, 30, 0.1),
+    0 2px 6px rgba(90, 40, 30, 0.05);
+}
+
+.pill--tools {
+  gap: 10px;
+  padding-inline: 8px;
+}
+
+.nav-link {
+  padding: 11px 19px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #1f1a1c;
+}
+
+.nav-link__chevron {
+  color: #1f1a1c;
+}
+
+.nav-link.is-active {
+  background: linear-gradient(180deg, #c3102f 0%, #8a0820 100%);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(160, 10, 40, 0.32);
+}
+
+.pill--tools .tools__explore {
+  min-height: 44px;
+  padding-inline: 20px;
+  border-width: 1.6px;
+  border-color: #1f7a26;
+  background: #fff;
+  color: #1f7a26;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pill--tools .tools__explore:hover {
+  background: #eef6ea;
+}
+
+.pill--tools .tools__signin {
+  min-height: 44px;
+  padding-inline: 22px;
+  background: linear-gradient(180deg, #c3102f 0%, #8a0820 100%);
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(160, 10, 40, 0.3);
+}
+
+.lang__button {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f1a1c;
+}
+
+.site-header__divider {
+  height: 58px;
+  background: #e2d8d0;
+}
+
+.site-header__brand {
+  gap: 34px;
+}
+
+@media (max-width: 1360px) {
+  .nav-link {
+    padding-inline: 13px;
+    font-size: 0.94rem;
+  }
+
+  .pill--tools .tools__explore,
+  .pill--tools .tools__signin {
+    padding-inline: 16px;
+    font-size: 0.94rem;
+  }
+
+  .site-header__brand {
+    gap: 18px;
+  }
+}
+
+.site-header__bar {
+  width: min(1480px, 97%);
+}
+
+/* icons inside the pills never shrink */
+.site-header svg {
+  flex-shrink: 0;
+  max-width: none;
+}
