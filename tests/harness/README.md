@@ -10,7 +10,7 @@ python3 -m venv .venv
 .venv/bin/python tests/harness/run.py            # add --json report.json or --verbose
 ```
 
-On Windows, use `.venv\Scripts\python`. CI runs the same commands in the `backend-harness` workflow (`.github/workflows/backend-harness.yml`).
+On Windows, use `.venv\Scripts\python`. CI runs the same commands in the [`backend-harness`](../../.github/workflows/backend-harness.yml) workflow.
 
 Inputs are read from the **Git index**, not the working tree, as with the docs-integrity checks. Run `git add` on changed inputs before running the harness.
 

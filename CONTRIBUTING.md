@@ -41,8 +41,15 @@ Never claim a skipped or unimplemented check has passed.
 - Mark `Not run`, `Not implemented`, or `N/A` honestly in PR descriptions. The scaffold has no runnable application or application test suite yet.
 
 ## Continuous integration
-- The only CI workflow is **Docs integrity** ([`.github/workflows/docs-integrity.yml`](.github/workflows/docs-integrity.yml), job `docs-integrity`). It runs on pull requests and on pushes to `main`.
-- It checks documentation and repository hygiene only:
+Two workflows run on pull requests and on pushes to `main`. GitHub Free cannot make either one a required check, so the merge gate checks both by hand.
+
+- **Backend harness** ([`.github/workflows/backend-harness.yml`](.github/workflows/backend-harness.yml), job `backend-harness`; WP-M0-03):
+  - Runs [`tests/harness/run.py`](tests/harness/README.md) with hash-pinned dependencies.
+  - Checks the harness self-tests, plus the Stage 6 candidate contracts and fixtures and the Stage 11 OpenAPI draft, all statically.
+  - Enforces the negative-test convention.
+  - Reports the 103 planned product tests as **NOT_RUN**.
+  - A green run is `EXECUTED_REFERENCE_ONLY` evidence, never a product pass. A missing dependency is `BLOCKED_ENV` and fails the job.
+- **Docs integrity** ([`.github/workflows/docs-integrity.yml`](.github/workflows/docs-integrity.yml), job `docs-integrity`) checks documentation and repository hygiene only:
   - original-source integrity against the SHA-256 inventory;
   - embedded source manifests;
   - Backend source-of-truth pins and decision statuses;
@@ -52,7 +59,7 @@ Never claim a skipped or unimplemented check has passed.
   - on pushes to `main` only, a **main-guard** step that fails if the new `main` head is not a pull-request merge commit.
 
   Details and coverage limits are in [scripts/docs_integrity/README.md](scripts/docs_integrity/README.md).
-- It does **not** build, test or validate application functionality, AI accuracy, security controls or the MVP. A green run means byte preservation and hygiene only. It is not evidence of implementation, test success, build approval or production readiness.
+- Neither workflow builds, tests or validates application functionality, AI accuracy, security controls or the MVP. A green run means byte preservation, hygiene and static contract checks only. It is not evidence of implementation, test success, build approval or production readiness.
 - If a change touches an original source file, the check fails unless an approved governance decision updates the file and its inventory entry together. Never edit baselines just to make the check pass.
 
 ## Privacy and security
@@ -85,7 +92,7 @@ Never claim a skipped or unimplemented check has passed.
 
 **Upgrade path, not adopted.** On a paid GitHub plan, add a ruleset on `main` with these settings:
 - require a pull request, with **0 required approvals** so a solo maintainer can still merge;
-- require the `docs-integrity` status check;
+- require the `docs-integrity` and `backend-harness` status checks;
 - block force pushes;
 - block branch deletion.
 

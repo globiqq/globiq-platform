@@ -1,0 +1,54 @@
+name: Backend harness
+
+# WP-M0-03: framework-agnostic test and contract harness. A green run is
+# EXECUTED_REFERENCE_ONLY evidence (static checks of candidate contracts plus
+# harness self-tests). Product tests are reported NOT_RUN until a Backend
+# product exists. See tests/harness/README.md.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-harness-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-harness:
+    name: backend-harness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        # actions/checkout v4.2.2, pinned to the full commit SHA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install pinned dependencies (hash-checked, wheels only)
+        id: install
+        run: |
+          python3 --version
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check --no-input \
+            --require-hashes --no-deps --only-binary :all: -r tests/harness/requirements.lock
+
+      - name: Report BLOCKED_ENV if dependencies could not be installed
+        if: ${{ failure() && steps.install.outcome == 'failure' }}
+        run: |
+          echo "::error::BLOCKED_ENV: pinned harness dependencies could not be installed; no suite ran. This is not a pass."
+          exit 1
+
+      - name: Run harness (contract suite; product reported NOT_RUN)
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" tests/harness/run.py --json "$RUNNER_TEMP/harness-report.json"
+
+      - name: Print machine-readable report
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: cat "$RUNNER_TEMP/harness-report.json" || echo "no report written"

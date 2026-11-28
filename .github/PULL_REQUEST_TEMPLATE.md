@@ -38,7 +38,7 @@ State only checks that **actually ran**; list skipped/unavailable ones.
 
 ## Merge gate (maintainer, before merging)
 GitHub Free cannot enforce these items, so the maintainer checks them by hand. See [CONTRIBUTING.md](../CONTRIBUTING.md#development-workflow-solo-maintainer).
-- [ ] `docs-integrity` is green on the **final** head commit.
+- [ ] `docs-integrity` and `backend-harness` are green on the **final** head commit.
 - [ ] A dated owner review comment is on this PR:
   - for an ordinary R0 docs change, a self-review, with GQ-12 recorded as NOT_PERFORMED;
   - for a change to CI, permissions, agent settings or merge controls, an explicit verification stating what was exercised and what was observed;
