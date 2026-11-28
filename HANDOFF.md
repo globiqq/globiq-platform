@@ -46,7 +46,7 @@ Done and working:
   `field_validation.review()` gives **accepted / needs_review / rejected** for each critical value with raw value,
   extracted value, reasons, confidence and source box. Held-out split (scored once): line CER 2.63% -> 1.00%, box F1
   0.756 -> 0.917, critical exact 85.1% -> 91.4%, critical warning recall 97.2% (17 wrong values auto-accepted, 15 of
-  them volumes like `1.54` read `154`). Details: `docs/RELIABILITY_RESULTS.md`, `docs/PRODUCTION_READINESS.md`.
+  them volumes like `1.54` read `154`). Details: git tag `v0.8-trade-reliability` (`docs/RELIABILITY_RESULTS.md`).
   Tell Ragab: the rule text changed again, and `review()` is the call to use after extraction.
 - Critical reliability (v0.9): `review()` takes field context (`FieldContext`: unit, declared decimals or format
   mask, the column's other values, the document's values) and cross-field arithmetic reasons
@@ -166,10 +166,15 @@ These come from the task brief, the handoff and team decisions. Keep them unless
 1. Branch from `feat/v1.0-real-world-eval`.
 2. Write or update a test first, then change the code.
 3. `python -m pytest -q` must pass.
-4. If the OCR behaviour changed: run the dev split, compare `reports/ocr_eval_dev.md` with the previous version, then
-   run the test split once and commit both reports.
+4. If the OCR or review behaviour changed:
+   - run the dev split and compare `reports/synthetic-validation/ocr_evaluation_report.md` with the previous version;
+   - run the real development set (`docs/REAL_WORLD_DATASET_GUIDE.md`) and compare runs with
+     `python -m globiq_ocr.realworld compare`;
+   - score held-out sets once, and commit the synthetic reports (Markdown, JSON, CSVs; not the large
+     `ocr_scores_*.json` files).
 5. If only scoring changed: `--rescore` both splits (no OCR run needed).
-6. Add an entry to a new `docs/CHANGES_v0.8.md` and update the results in the spec (section 8) and the README.
+6. Add a new `docs/CHANGES_v1.1.md` (or the next version) and update the README, `HANDOFF.md` and
+   `docs/PRODUCTION_READINESS.md`.
 
 ## 6. Open work, in priority order
 
@@ -197,9 +202,13 @@ row, not an interpreted table cell, as the handoff asks.
 - Branches: `feat/v1.0-real-world-eval` (current, v1.0), `feat/v0.9-critical-reliability` (v0.9), `feat/trade-reliability` (v0.8), `feat/low-confidence` (v0.7), `feat/field-validation` (v0.6), `feat/eval-reporting` (v0.5), `feat/handoff-0.1` (v0.4), `feat/ocr-component` (earlier).
 - Tags: `v0.2-fields` (field extraction, superseded), `v0.3-ocr-only`, `v0.4-eval-metrics`, `v0.5-eval-report`, `v0.6-field-validation`, `v0.7-low-confidence`, `v0.8-trade-reliability`, `v0.9-frozen-config`, `v0.9-critical-reliability`, `v1.0-real-world-eval`.
 - `eval/` (the generated dataset, about 230 MB) is git-ignored; rebuild it with `evaluate --build eval/ocr`.
-- `reports/` holds the v0.8 reports for dev (validation), the old test split and the held-out split
-  (`ocr_eval_<split>.*`, `reports/synthetic-<split>/`). The held-out data is rebuilt with
-  `python -m globiq_ocr.cli evaluate --build eval/ocr_holdout --split holdout`.
+- `reports/synthetic-<split>/` holds the v0.9 synthetic reports for dev (validation), the old test split and
+  held-out 3 (the independent held-out set): Markdown, JSON and CSVs. v1.0 behaves identically, so they are also
+  the v1.0 synthetic results. Held-out 3 is rebuilt with
+  `python -m globiq_ocr.cli evaluate --build eval/ocr_holdout3 --split holdout --seeds 31,32,33`.
+- Older reports and change logs (v0.3–v0.8), the v0.8 audit, held-out 1 and 2 reports, and the large raw score
+  files are no longer in the working tree. They are in the git history (`git show <tag>:<path>`), and an
+  evaluation run writes the score files again.
 - `reports/realworld_selfcheck/` holds the v1.0 SYNTHETIC self-check reports (dev, held-out 3, v0.9 vs v1.0
   comparison). They check the tooling and are not real-world results.
 - Real datasets live outside the repository: they contain confidential document data, and so do their run

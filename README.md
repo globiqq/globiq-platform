@@ -30,8 +30,6 @@ those belong to Ragab's side (NLP / integration).
 | [`docs/FIELD_VALIDATION.md`](docs/FIELD_VALIDATION.md) | Field-type validation of critical values for the NLP side: API, rules, measured effect |
 | [`docs/LOW_CONFIDENCE.md`](docs/LOW_CONFIDENCE.md) | The `low_confidence` rule: checks, evidence, results, risks on real documents |
 | [`docs/REVIEW_DECISIONS.md`](docs/REVIEW_DECISIONS.md) | `review()`: accepted / needs review / rejected for critical values, and how the policy was chosen |
-| [`docs/RELIABILITY_AUDIT.md`](docs/RELIABILITY_AUDIT.md) | v0.8 audit: root causes, changes, expected benefit and regression risk |
-| [`docs/RELIABILITY_RESULTS.md`](docs/RELIABILITY_RESULTS.md) | v0.7 vs v0.8 on dev, old test and held-out splits; per field, document type, condition; error analysis |
 | [`docs/PRODUCTION_READINESS.md`](docs/PRODUCTION_READINESS.md) | Readiness for controlled testing, human-reviewed processing and unattended production: evidence, risks, failure scenarios, recommendation |
 | [`docs/REAL_WORLD_DATASET_GUIDE.md`](docs/REAL_WORLD_DATASET_GUIDE.md) | How to collect, register, annotate and evaluate real trade documents; split rules; reproducibility |
 | [`docs/GROUND_TRUTH_SCHEMA.md`](docs/GROUND_TRUTH_SCHEMA.md) | The annotation format `globiq_gt/1.0` (with [`ground_truth.schema.json`](docs/ground_truth.schema.json)) |
@@ -39,9 +37,10 @@ those belong to Ragab's side (NLP / integration).
 | [`docs/CRITICAL_ERROR_ANALYSIS.md`](docs/CRITICAL_ERROR_ANALYSIS.md) | Error classification, per-error records, the most dangerous remaining silent errors |
 | [`docs/RELIABILITY_RESULTS_v0.9.md`](docs/RELIABILITY_RESULTS_v0.9.md) | v0.8 vs v0.9 on dev, old test and three held-out sets; per field; reading diffs; test report; architecture confirmation |
 | [`docs/implementation_rulings.md`](docs/implementation_rulings.md) | Decisions taken where the specification was silent |
-| [`docs/CHANGES_v1.0.md`](docs/CHANGES_v1.0.md), [`v0.9`](docs/CHANGES_v0.9.md), [`v0.8`](docs/CHANGES_v0.8.md), [`v0.7`](docs/CHANGES_v0.7.md), [`v0.6`](docs/CHANGES_v0.6.md), [`v0.5`](docs/CHANGES_v0.5.md), [`v0.4`](docs/CHANGES_v0.4.md), [`v0.3`](docs/CHANGES_v0.3.md) | What changed in each version |
+| [`docs/CHANGES_v1.0.md`](docs/CHANGES_v1.0.md), [`docs/CHANGES_v0.9.md`](docs/CHANGES_v0.9.md) | What changed in the last two versions. Earlier change logs and reports are in the git history (one tag per version; `HANDOFF.md` §2 summarizes each version) |
 | [`handoff_spec/`](handoff_spec/) | Ragab's interface package (unchanged): specification, schemas, validator, samples |
-| [`reports/synthetic-holdout/ocr_evaluation_report.md`](reports/synthetic-holdout/ocr_evaluation_report.md) | Held-out evaluation report (synthetic data, scored once); detailed version in `reports/ocr_eval_holdout.md` |
+| [`reports/synthetic-holdout3/ocr_evaluation_report.md`](reports/synthetic-holdout3/ocr_evaluation_report.md) | v0.9 report on held-out 3, the independent synthetic held-out set, scored once (dev and old test: `reports/synthetic-validation/`, `reports/synthetic-test/`) |
+| [`reports/realworld_selfcheck/`](reports/realworld_selfcheck/) | v1.0 SYNTHETIC self-check of the real-document tooling (not real-world results) |
 
 ## Requirements
 
@@ -173,8 +172,9 @@ writes, in `reports/<source>-<split>/` (for example `reports/synthetic-test/`):
 | `per_document.csv` | One row per document, skipped documents included with the reason |
 | `charts/*.png` | CER and WER by document type, quality conditions, precision vs recall, confusion heatmap, time distribution (needs `pip install matplotlib`; optional) |
 
-The previous files (`reports/ocr_eval_<split>.md/.json`, `reports/ocr_scores_<split>.json`) are still written. A run
-overwrites earlier reports for the same split; copy them first if you want to compare.
+The previous files (`reports/ocr_eval_<split>.md/.json`, `reports/ocr_scores_<split>.json`) are still written, but
+are not shipped in the repository (they are large and duplicate the report above). A run overwrites earlier reports
+for the same split; copy them first if you want to compare.
 
 **Real documents (v1.0):** use the real-document workflow. It registers originals read-only, takes annotations in
 `globiq_gt/1.0`, writes predictions, results and error analysis per run, and compares versions. See
@@ -232,8 +232,10 @@ globiq-ocr/
   tests/                unit and end-to-end tests (pytest)
   fonts/                generator fonts, licences, SHA256SUMS
   handoff_spec/         Ragab's package, unchanged, plus incoming/ responses for his 10 samples
-  reports/              latest evaluation reports (dev, test)
-  docs/                 specification, metric definitions, rulings, change logs
+  reports/              v0.9 synthetic reports (dev, old test, held-out 3; Markdown, JSON, CSV) and the v1.0
+                        synthetic self-check
+  tools/                analysis scripts referenced from the docs
+  docs/                 specification, metric definitions, rulings, v1.0 real-document workflow, change logs
 ```
 
 ## Field validation (for the NLP side)

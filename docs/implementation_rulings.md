@@ -90,7 +90,7 @@ Choices made in the metric revision where the audit request left one open. None 
 Each ruling: what was decided — why — what it costs if wrong.
 
 1. **No approval gate between the audit and the changes.** The task said "do not stop"; the audit
-   (`docs/RELIABILITY_AUDIT.md`) states the expected benefit and regression risk of every change before it was
+   (`docs/RELIABILITY_AUDIT.md`, now in the git history at tag `v0.8-trade-reliability`) states the expected benefit and regression risk of every change before it was
    made, and the user was sent a progress summary. — Cost if wrong: the user would have preferred a different scope.
 2. **Sharpened passes only on pages assessed `blurry`.** On dev the flag fired on 75/78 blur/photo pages and on no
    other page. — A real page wrongly assessed blurry is read from a sharpened copy (more noise); a blurred page not

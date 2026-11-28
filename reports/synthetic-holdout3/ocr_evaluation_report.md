@@ -4,7 +4,7 @@
 
 > SYNTHETIC documents generated for this evaluation. Ground truth is exact by construction. These are not real-world accuracy figures.
 
-> holdout = held-out split (layout families 4-6, seeds 11-13); built for v0.8, scored once with the frozen configuration, never used to choose anything
+> holdout = held-out 3 (layout families 4-6, seeds 31-33); built for v0.9, scored once with the frozen configuration, never used to choose anything [note corrected by hand: the generator prints the held-out 1 text for every held-out set]
 
 | | Value | Detail |
 |---|---:|---|

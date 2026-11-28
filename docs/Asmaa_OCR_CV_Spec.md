@@ -201,12 +201,13 @@ Commands: section 11.
 
 ## 8. Measured results
 
-> **v0.8:** the tables in this section are the v0.7 results. v0.8 results on the dev, old test and new held-out
-> splits, with v0.7 rescored the same way, are in `docs/RELIABILITY_RESULTS.md`; the v0.8 pipeline changes are in
-> `docs/CHANGES_v0.8.md` and `docs/RELIABILITY_AUDIT.md`.
+> **Current results:** the tables in this section are the v0.7 results, kept for the design record. Current
+> synthetic results are in `docs/RELIABILITY_RESULTS_v0.9.md` (v0.9 = v1.0 behaviour). The real-document workflow is
+> in `docs/REAL_WORLD_DATASET_GUIDE.md`. The v0.8 results and audit are in the git history (tag
+> `v0.8-trade-reliability`).
 
-All numbers come from the final code, on 2 CPU cores, Tesseract 5.3.4 fast models. Full reports:
-`reports/ocr_eval_dev.md` and `reports/ocr_eval_test.md`. These are measured on generated documents (D3); they are not
+All numbers come from the v0.7 code, on 2 CPU cores, Tesseract 5.3.4 fast models (reports at tag
+`v0.7-low-confidence`). These are measured on generated documents (D3); they are not
 a promise of accuracy on real documents.
 
 ### 8.1 Overall
@@ -390,7 +391,7 @@ globiq-ocr/
   fonts/                fonts used by the document generator, with licences and SHA256SUMS
   tests/                unit and end-to-end tests
   handoff_spec/         Ragab's package, unchanged, plus incoming/ responses for his 10 samples
-  reports/              ocr_eval_dev.md/json, ocr_eval_test.md/json (+ per-document scores)
+  reports/              synthetic-<split>/ evaluation reports, realworld_selfcheck/ (v1.0)
   docs/                 this spec, EVALUATION_METRICS.md, implementation rulings, change logs
 ```
 
@@ -405,7 +406,7 @@ python3 handoff_spec/ocr_handoff_validator.py --request outgoing/d_xxx/request.j
 PYTHONPATH=src python3 -m globiq_ocr.cli evaluate --build eval/ocr
 PYTHONPATH=src python3 -m globiq_ocr.cli evaluate --data eval/ocr --split validation   # = dev, families 1-3
 PYTHONPATH=src python3 -m globiq_ocr.cli evaluate --data eval/ocr --split test         # held out
-# reports: reports/synthetic-<split>/ocr_evaluation_report.{txt,md,html,json} + CSVs + charts
+# reports: reports/synthetic-<split>/ocr_evaluation_report.{txt,md,html,json} + CSVs + charts (shipped: md, json, CSVs)
 # tests
 PYTHONPATH=src python3 -m pytest tests -q
 ```
@@ -423,8 +424,9 @@ PYTHONPATH=src python3 -m pytest tests -q
 
 ## 13. Change history
 
-- v0.6 → v0.7: `docs/CHANGES_v0.7.md` (text-shape checks in `low_confidence`; text unchanged).
-- v0.5 → v0.6: `docs/CHANGES_v0.6.md` (field validation for critical values; OCR unchanged).
-- v0.4 → v0.5: `docs/CHANGES_v0.5.md` (evaluation report; OCR unchanged).
-- v0.3 → v0.4: `docs/CHANGES_v0.4.md` (evaluation metrics corrected, Windows support).
-- v0.2 → v0.3: `docs/CHANGES_v0.3.md` (OCR only, handoff 0.1).
+- v0.9 → v1.0: `docs/CHANGES_v1.0.md` (real-document evaluation workflow; OCR and review unchanged).
+- v0.8 → v0.9: `docs/CHANGES_v0.9.md` (field context and line arithmetic in review).
+- v0.2 → v0.8: change logs in the git history at each version tag (`v0.3-ocr-only` … `v0.8-trade-reliability`):
+  OCR only and handoff 0.1 (v0.3), corrected metrics and Windows (v0.4), evaluation report (v0.5), field validation
+  (v0.6), text-shape checks in `low_confidence` (v0.7), table-cell splitting, sharpened passes and review decisions
+  (v0.8).
