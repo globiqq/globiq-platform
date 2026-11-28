@@ -238,10 +238,11 @@ def score_document(mdoc: dict, gtdoc: GTDocument, response: dict | None, trace: 
     for f in gtdoc.fields:
         if f.status == "not_present":
             summary["not_present"] += 1
-    # column and line context from what OCR read (never from the ground truth)
+    # column and line context from what OCR read, for every located value whatever its annotation status: in
+    # production nobody knows which cells a person could read, so the status must not change the decision inputs
     readings: dict[tuple, dict] = {}
     for f, j, got, how, *_ in located:
-        if got is not None and f.status != "unreadable":
+        if got is not None:
             readings.setdefault((f.page, f.table), {})[f.key] = got
     for f, j, got, how, rp, tp, sep, by_id, blocks, rec in located:
         b = blocks[j] if j is not None else None

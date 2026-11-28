@@ -213,3 +213,19 @@ def test_page_with_only_unreadable_lines_has_no_text_metrics():
     lines = [{"id": "s", "status": "unreadable", "bbox": [600, 300, 900, 360]}]
     r = score([], [block(0, "PAID 12 MAR", [598, 298, 902, 362])], lines)
     assert r["pages"][0]["text"] is None
+
+
+def test_review_context_does_not_depend_on_annotation_status():
+    # The NLP side sees every OCR reading; whether an annotator could read a cell is unknown in production, so an
+    # unreadable cell's OCR text is column context for its neighbours exactly as a readable cell's is.
+    blocks = [block(0, "15.58", [898, 298, 982, 332]), block(1, "12.31", [898, 398, 982, 432]),
+              block(2, "1354", [898, 498, 982, 532])]
+    first = F("f1", "cbm", "15.58", [900, 300, 980, 330], row=0)
+    third = F("f3", "cbm", "13.54", [900, 500, 980, 530], row=2)
+    readable = score([first, F("f2", "cbm", "12.31", [900, 400, 980, 430], row=1), third], blocks)
+    unreadable = score([first, F("f2", "cbm", None, [900, 400, 980, 430], row=1, status="unreadable"), third],
+                       blocks)
+    a = next(v for v in readable["values"] if v["key"] == "cbm#2")
+    b = next(v for v in unreadable["values"] if v["key"] == "cbm#2")
+    assert "decimals_differ_from_column" in a["reasons"]
+    assert (b["decision"], b["reasons"]) == (a["decision"], a["reasons"])
