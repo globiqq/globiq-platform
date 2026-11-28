@@ -1,0 +1,134 @@
+.ask-bar-wrap {
+  width: min(660px, 100%);
+  margin-top: 22px;
+}
+
+.ask-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-pill);
+
+  /* Frosted glass: the scene shows softly through the bar */
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.22) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow:
+    0 12px 32px rgba(90, 40, 20, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    box-shadow 0.3s var(--ease-soft),
+    border-color 0.3s var(--ease-soft),
+    background 0.3s var(--ease-soft);
+}
+
+[data-theme='dark'] .ask-bar {
+  border-color: rgba(231, 201, 162, 0.42);
+  background: linear-gradient(135deg, rgba(46, 45, 48, 0.88) 0%, rgba(30, 29, 32, 0.9) 100%);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(247, 241, 234, 0.1);
+}
+
+.ask-bar:focus-within {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.38) 100%);
+}
+
+[data-theme='dark'] .ask-bar:focus-within {
+  background:
+    linear-gradient(135deg, rgba(54, 52, 56, 0.92) 0%, rgba(36, 35, 38, 0.94) 100%);
+}
+
+.ask-bar:focus-within {
+  border-color: var(--maroon-bright);
+  box-shadow:
+    0 12px 32px rgba(90, 40, 20, 0.16),
+    0 0 0 4px rgba(159, 18, 46, 0.14);
+}
+
+.ask-bar__icon {
+  flex: none;
+  color: var(--green-mid);
+}
+
+.ask-bar__input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 4px;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.ask-bar__input::placeholder {
+  color: color-mix(in srgb, var(--text) 62%, transparent);
+}
+
+.ask-bar__send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--btn-primary-bg);
+  color: #fff;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.ask-bar__send:hover {
+  transform: scale(1.08) rotate(-8deg);
+}
+
+.ask-bar-wrap {
+  position: relative;
+  z-index: 4; /* above the buttons below, so the notice is never hidden */
+}
+
+/* The message appears over the bar itself (glass), then fades away.
+   It floats, so nothing around it moves or gets covered. */
+.ask-bar__notice {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 250, 240, 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 12px 32px rgba(90, 40, 20, 0.18);
+  color: var(--heading-green);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  animation: ask-notice 0.35s var(--ease-out);
+}
+
+[data-theme='dark'] .ask-bar__notice {
+  border-color: rgba(231, 201, 162, 0.35);
+  background: rgba(36, 35, 38, 0.92);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  color: #e7c9a2;
+}
+
+@keyframes ask-notice {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+[data-theme='dark'] .ask-bar__icon {
+  color: var(--gold);
+}

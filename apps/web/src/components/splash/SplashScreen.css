@@ -1,0 +1,369 @@
+/* The splash always uses the logo's own cream background,
+   in light and in dark mode. */
+.splash {
+  --splash-bg: #fef9f2;
+  --splash-maroon-top: #7a0e20;
+  --splash-maroon-bottom: #4a0a14;
+
+  /* One logo unit. The logo artwork is 950 units wide. */
+  --w: min(780px, 92vw, calc((100vh - 36px) * 950 / 930));
+  --u: calc(var(--w) / 950);
+
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--splash-bg);
+  will-change: opacity;
+  transition: opacity var(--t-exit-duration) ease;
+}
+
+.splash.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash__logo {
+  transition: transform var(--t-exit-duration) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.splash.is-leaving .splash__logo {
+  transform: scale(1.05);
+}
+
+/* ---------- Atmosphere: soft light and a slow camera move ---------- */
+
+.splash__light {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 44%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 249, 238, 0.5) 45%, transparent 75%),
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(232, 200, 140, 0.35) 0%, transparent 70%);
+  opacity: 0;
+  animation: splash-light var(--t-atmos-duration) cubic-bezier(0.25, 0.6, 0.3, 1) both;
+  pointer-events: none;
+}
+
+.splash__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(122, 14, 32, 0.1) 100%);
+  opacity: 0;
+  animation: splash-vignette 3.2s ease 0.3s both;
+  pointer-events: none;
+}
+
+.splash__camera {
+  animation: splash-dolly 5.2s cubic-bezier(0.2, 0.55, 0.25, 1) both;
+}
+
+@keyframes splash-light {
+  0% { opacity: 0; scale: 0.7; }
+  45% { opacity: 1; }
+  100% { opacity: 0.55; scale: 1.1; }
+}
+
+@keyframes splash-vignette {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* the camera drifts forward while everything arrives */
+@keyframes splash-dolly {
+  from { scale: 1.1; translate: 0 2%; }
+  to { scale: 1; translate: 0 0; }
+}
+
+.splash__logo {
+  position: relative;
+  width: var(--w);
+}
+
+/* ---------- Typed welcome text (sits where "Glopiq" sits) ---------- */
+
+.splash__text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(285 * var(--u));
+  margin-top: calc(-6 * var(--u));
+}
+
+.splash__welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  white-space: nowrap;
+  font-family: 'Fraunces', var(--font-heading), serif;
+  font-weight: 700;
+  font-optical-sizing: auto;
+  line-height: 1;
+}
+
+/* "WELCOME TO": small, wide-spaced, between two gold lines that draw outwards */
+.splash__kicker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: calc(27 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #a1792f;
+  margin-inline-end: -0.34em;
+}
+
+.splash__kicker::before,
+.splash__kicker::after {
+  content: '';
+  width: calc(96 * var(--u));
+  height: 2px;
+  background: linear-gradient(90deg, rgba(185, 140, 74, 0), #c99f5e);
+  transform: scaleX(0);
+  animation: splash-line 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--t-text-start) both;
+}
+
+.splash__kicker::before {
+  margin-inline-end: calc(26 * var(--u));
+  transform-origin: right center;
+}
+
+.splash__kicker::after {
+  margin-inline-start: calc(26 * var(--u));
+  transform-origin: left center;
+  background: linear-gradient(90deg, #c99f5e, rgba(185, 140, 74, 0));
+}
+
+@keyframes splash-line {
+  to { transform: scaleX(1); }
+}
+
+.splash__kchar {
+  display: inline-block;
+  opacity: 0;
+  animation: splash-kchar 0.8s cubic-bezier(0.16, 1, 0.3, 1)
+    calc(var(--t-text-start) + var(--k) * 0.045s) both;
+}
+
+@keyframes splash-kchar {
+  from { opacity: 0; transform: translateY(0.6em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* "Globiq": big, each letter rises out of its own mask */
+.splash__brandword {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(158 * var(--u));
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+/* a clipping box with room for the tail of the g and q, so nothing shows before it moves */
+.splash__mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.1em 0.025em 0.3em;
+  margin: -0.1em -0.025em -0.3em;
+}
+
+/* Every letter has the logo's maroon, a little deeper at the bottom.
+   A gold band slides through it once the whole name is there. */
+.splash__char {
+  display: inline-block;
+  background: linear-gradient(
+    100deg,
+    var(--splash-maroon-top) 0%,
+    var(--splash-maroon-bottom) 40%,
+    #e3bf7a 50%,
+    var(--splash-maroon-bottom) 60%,
+    var(--splash-maroon-top) 100%
+  );
+  background-size: 340% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation:
+    splash-rise var(--t-text-duration) cubic-bezier(0.16, 1, 0.3, 1)
+      calc(var(--t-brand-start) + var(--i) * var(--t-brand-stagger)) both,
+    splash-glint 1s ease-in-out
+      calc(var(--t-brand-start) + var(--last) * var(--t-brand-stagger) + var(--t-text-duration) * 0.7 + var(--i) * 0.06s) both;
+}
+
+/* ---------- Tagline with its gold lines ---------- */
+
+.splash__tagline {
+  display: block;
+  width: calc(950 * var(--u));
+  margin-top: calc(-8 * var(--u));
+  opacity: 0;
+  animation: splash-tagline 0.9s ease var(--t-tagline-start) both;
+  user-select: none;
+}
+
+@keyframes splash-tagline {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scaleX(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleX(1);
+  }
+}
+
+/* ---------- Skip ---------- */
+
+.splash__skip {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 8px 18px;
+  border: 1px solid rgba(110, 13, 30, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #6b5a58;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.splash__skip:hover {
+  color: #7a0e20;
+  border-color: #7a0e20;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes splash-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(108%) scale(0.92);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splash-glint {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash__tagline {
+    animation-delay: 0s;
+    animation-duration: 0.01s;
+  }
+}
+
+/* ---------- Night mode: the same intro on a deep navy stage ---------- */
+
+[data-theme='dark'] .splash {
+  --splash-bg: #0e0f11;
+  --splash-maroon-top: #f1d3d9;
+  --splash-maroon-bottom: #dca3b0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 42%, #1a2447 0%, rgba(26, 36, 71, 0) 72%),
+    linear-gradient(180deg, #0e0f11 0%, #171218 100%);
+}
+
+[data-theme='dark'] .splash__light {
+  background:
+    radial-gradient(ellipse 50% 42% at 50% 44%, rgba(231, 201, 162, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(179, 38, 72, 0.16) 0%, transparent 70%);
+}
+
+[data-theme='dark'] .splash__vignette {
+  background: radial-gradient(ellipse at 50% 46%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+[data-theme='dark'] .splash__kicker {
+  color: #e7c9a2;
+}
+
+[data-theme='dark'] .splash__tagline {
+  filter: brightness(1.9) saturate(0.8);
+}
+
+[data-theme='dark'] .splash__skip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #c9cfe2;
+}
+
+[data-theme='dark'] .splash__skip:hover {
+  color: #fff;
+  border-color: #e497a6;
+}
+
+/* stars in the night sky, twinkling slowly */
+[data-theme='dark'] .splash::before,
+[data-theme='dark'] .splash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 72%, #dfe6ff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 34% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 86%, #dfe6ff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 63% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 74% 64%, #dfe6ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 86% 26%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 80%, #dfe6ff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 6% 52%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 44%, #dfe6ff 50%, transparent 51%);
+  animation: splash-twinkle 3.6s ease-in-out infinite alternate;
+}
+
+[data-theme='dark'] .splash::after {
+  transform: translate(3.3%, 7%) scale(1.1);
+  opacity: 0.6;
+  animation-delay: -1.8s;
+}
+
+@keyframes splash-twinkle {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* "Welcome to" in moonlit silver-gold, the brand name in soft rose with a silver glint */
+[data-theme='dark'] .splash__char {
+  background-image: linear-gradient(
+    100deg,
+    #f6dde3 0%,
+    #e2a7b4 40%,
+    #ffffff 50%,
+    #e2a7b4 60%,
+    #f6dde3 100%
+  );
+  filter: drop-shadow(0 0 18px rgba(226, 167, 180, 0.28));
+}

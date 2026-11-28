@@ -1,0 +1,216 @@
+/* ------------------------------------------------------------
+   Emblem layers. All times come from splashTimeline.js
+   (through CSS variables on .splash).
+
+   Only transform and opacity are animated (no blur filters), so the
+   intro stays smooth: everything runs on the graphics card.
+   ------------------------------------------------------------ */
+
+.emblem {
+  position: relative;
+  width: calc(832 * var(--u));
+  height: calc(584 * var(--u));
+  margin-left: calc(50 * var(--u));
+}
+
+.emblem__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  user-select: none;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  animation-fill-mode: both;
+}
+
+/* ---------- Globe: first. It spins out of the light ---------- */
+
+.emblem__globe-canvas {
+  position: absolute;
+  aspect-ratio: 1;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.emblem__globe-canvas canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.emblem__globe {
+  /* the centre of the globe inside its box */
+  transform-origin: 50.4% 52.4%;
+  animation: emblem-globe var(--t-globe-duration) cubic-bezier(0.2, 0.8, 0.2, 1) var(--t-globe-start) both;
+}
+
+@keyframes emblem-globe {
+  0% {
+    opacity: 0.01;
+    transform: scale(0.4);
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Warm light that blooms from the middle of the globe */
+.emblem__glow {
+  position: absolute;
+  left: 57.1%;
+  top: 42.3%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 200, 140, 0.75) 0%, rgba(232, 200, 140, 0.25) 38%, transparent 68%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  will-change: transform, opacity;
+  animation: emblem-glow 1.8s cubic-bezier(0.2, 0.7, 0.3, 1) var(--t-globe-start) both;
+}
+
+@keyframes emblem-glow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+}
+
+/* Two light rings that expand from the globe */
+.emblem__ring {
+  position: absolute;
+  left: 57.1%;
+  top: 42.3%;
+  width: 53%;
+  aspect-ratio: 1;
+  border: 2px solid rgba(201, 160, 96, 0.7);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  will-change: transform, opacity;
+  animation: emblem-ring 1.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.emblem__ring--1 {
+  animation-delay: var(--t-globe-start);
+}
+
+.emblem__ring--2 {
+  animation-delay: calc(var(--t-globe-start) + 0.3s);
+}
+
+@keyframes emblem-ring {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.9);
+  }
+}
+
+/* ---------- Truck, ship, plane and the line ----------
+   Their movement, the smoke and the light effects are driven by
+   splashFx.js (one loop for all of them, so the smoke starts exactly
+   where the plane is). Here they only get their place in the stack. */
+
+.emblem__swoosh {
+  z-index: 0;
+  will-change: clip-path;
+}
+
+.emblem__ship {
+  z-index: 2;
+  transform-origin: 38.5% 80%;
+}
+
+.emblem__truck {
+  z-index: 3;
+  transform-origin: 73.9% 80%;
+}
+
+.emblem__plane {
+  z-index: 5;
+  transform-origin: 38.5% 29.5%;
+}
+
+.emblem__fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.emblem__fx--back {
+  z-index: 1;
+}
+
+.emblem__fx--front {
+  z-index: 6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem__layer,
+  .emblem__globe-canvas,
+  .emblem__glow,
+  .emblem__ring {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+
+  .emblem__ring,
+  .emblem__fx {
+    display: none;
+  }
+}
+
+/* ---------- Night ---------- */
+[data-theme='dark'] .emblem__glow {
+  background: radial-gradient(circle, rgba(231, 201, 162, 0.5) 0%, rgba(231, 201, 162, 0.16) 38%, transparent 68%);
+}
+
+[data-theme='dark'] .emblem__ring {
+  border-color: rgba(231, 201, 162, 0.55);
+}
+
+/* a soft moonlit plate stays behind the finished logo, so its dark colours read on the night sky */
+[data-theme='dark'] .emblem::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 118%;
+  aspect-ratio: 1.35;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(231, 201, 162, 0.16) 0%, rgba(179, 38, 72, 0.08) 45%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: emblem-moonlight 2.4s ease var(--t-globe-start) both;
+}
+
+@keyframes emblem-moonlight {
+  from {
+    opacity: 0;
+  }
+}

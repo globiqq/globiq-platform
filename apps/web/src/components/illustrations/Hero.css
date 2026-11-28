@@ -1,0 +1,708 @@
+/* ============================================================
+   Hero section
+   Layers (back to front):
+     sky -> stars -> sun/moon -> clouds -> scene -> text -> curve
+   ============================================================ */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(560px, 50vw, 660px);
+  padding-top: var(--header-height);
+}
+
+.hero--tall {
+  min-height: clamp(660px, 58vw, 760px);
+}
+
+/* ---------- Sky ---------- */
+
+.hero__sky {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  background:
+    radial-gradient(ellipse at 50% 85%, var(--sky-glow), transparent 60%),
+    radial-gradient(ellipse at 50% 100%, var(--horizon-haze), transparent 70%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bottom) 100%);
+  transition: background 0.8s var(--ease-soft);
+}
+
+/* ---------- Sun and moon swap ---------- */
+
+.hero__celestial {
+  position: absolute;
+  top: 16%;
+  right: 12%;
+  z-index: -4;
+  width: clamp(70px, 9vw, 120px);
+  aspect-ratio: 1;
+}
+
+.hero__sun,
+.hero__moon {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 1.1s var(--ease-out);
+}
+
+.hero__sun {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7d6 0%, #ffd98a 45%, rgba(255, 200, 120, 0) 72%);
+  opacity: var(--sun-opacity);
+  transform: translateY(calc((1 - var(--sun-opacity)) * 60px));
+  animation: hero-sun-pulse 6s ease-in-out infinite;
+}
+
+.hero__moon {
+  width: 100%;
+  height: 100%;
+  opacity: var(--moon-opacity);
+  transform: translateY(calc((1 - var(--moon-opacity)) * 70px));
+}
+
+/* Soft light around the moon */
+.hero__halo {
+  position: absolute;
+  inset: -90%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 228, 255, 0.34) 0%, rgba(160, 170, 240, 0.12) 38%, transparent 66%);
+  opacity: var(--moon-opacity);
+  transform: translateY(calc((1 - var(--moon-opacity)) * 70px));
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 1.1s var(--ease-out);
+  pointer-events: none;
+}
+
+/* ---------- Stars (night only) ---------- */
+
+.hero__stars {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  opacity: var(--stars-opacity);
+  transition: opacity 1s var(--ease-soft);
+}
+
+.hero__star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff8e0;
+  box-shadow: 0 0 8px rgba(255, 248, 224, 0.85);
+  animation: hero-twinkle 3.2s ease-in-out infinite;
+}
+
+/* ---------- Clouds ---------- */
+
+.hero__clouds {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__cloud {
+  position: absolute;
+  width: 380px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--cloud);
+  filter: blur(22px);
+  animation: hero-drift 60s linear infinite;
+}
+
+.hero__cloud--1 {
+  top: 14%;
+  left: -20%;
+}
+
+.hero__cloud--2 {
+  top: 34%;
+  left: -40%;
+  width: 460px;
+  animation-duration: 85s;
+  animation-delay: -30s;
+}
+
+.hero__cloud--3 {
+  top: 8%;
+  left: -10%;
+  width: 320px;
+  animation-duration: 70s;
+  animation-delay: -50s;
+}
+
+/* ---------- Scene ---------- */
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+}
+
+.float-bob {
+  animation: hero-bob 4.5s ease-in-out infinite alternate;
+}
+
+.float-slow {
+  animation: hero-float 7s ease-in-out infinite alternate;
+}
+
+/* ---------- Text ---------- */
+
+.hero__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 30px 150px;
+  text-align: center;
+}
+
+.hero--left .hero__content {
+  align-items: flex-start;
+  max-width: 600px;
+  margin-left: max(4%, calc((100% - var(--container)) / 2));
+  margin-right: auto;
+  text-align: left;
+}
+
+.hero--left {
+  min-height: clamp(520px, 44vw, 600px);
+}
+
+.hero__content > * {
+  animation: hero-rise 0.9s var(--ease-out) both;
+}
+
+.hero__content > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.hero__content > *:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.hero__content > *:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.hero__content > *:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 7px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tint-gold);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--heading-green);
+}
+
+.hero__title {
+  max-width: 980px;
+  font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+  text-shadow: 0 2px 18px rgba(255, 250, 240, 0.55);
+}
+
+[data-theme='dark'] .hero__title {
+  text-shadow:
+    0 1px 2px rgba(10, 9, 10, 0.6),
+    0 6px 26px rgba(10, 9, 10, 0.5);
+}
+
+[data-theme='dark'] .hero__text {
+  color: #e6dfd5;
+  text-shadow: 0 1px 10px rgba(10, 9, 10, 0.7);
+}
+
+.hero__title--maroon {
+  color: var(--heading-maroon);
+}
+
+.hero__title--green {
+  color: var(--heading-green);
+}
+
+/* Night: a warm cream title reads cleanly on the deep blue sky */
+[data-theme='dark'] .hero__title--maroon,
+[data-theme='dark'] .hero__title--green {
+  color: var(--text);
+}
+
+.hero__text {
+  max-width: 640px;
+  margin-top: 16px;
+  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+  color: var(--text);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.hero--left .hero__actions {
+  justify-content: flex-start;
+}
+
+@media (min-width: 1100px) {
+  .hero--left .hero__actions {
+    flex-wrap: nowrap;
+    width: max-content;
+    max-width: none;
+  }
+}
+
+/* ---------- Bottom curve ---------- */
+
+.hero__curve {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  height: clamp(60px, 8vw, 110px);
+  pointer-events: none;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(160vw);
+  }
+}
+
+@keyframes hero-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes hero-sun-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes hero-bob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes hero-float {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(-18px, -8px);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 700px) {
+  .hero__content {
+    padding-bottom: 120px;
+  }
+
+  .hero--left .hero__content {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+
+  .hero__celestial {
+    right: 6%;
+  }
+}
+
+/* Hand-drawn underline below a highlighted word in the hero title */
+.hero__underline {
+  display: block;
+  width: min(220px, 60%);
+  height: 14px;
+  margin: 4px auto 0;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.hero--left .hero__underline {
+  margin-inline: 0;
+}
+
+/* Soft glow behind centered text so the scene never fights with it */
+[data-theme='dark'] .hero--center .hero__content::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(14, 12, 14, 0.5) 0%,
+    rgba(14, 12, 14, 0.34) 45%,
+    transparent 72%
+  );
+}
+
+.hero--center .hero__content::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -10px -6% 90px;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--sky-glow) 88%, transparent) 0%,
+    color-mix(in srgb, var(--sky-glow) 70%, transparent) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+/* ============================================================
+   Photo heroes
+   The hero is exactly one screen tall, with the whole picture
+   behind the text. A day and a night picture sit on top of each
+   other and cross-fade when the theme changes.
+   ============================================================ */
+
+.hero--photo,
+.hero--cutout {
+  display: flex;
+  flex-direction: column;
+
+  /* Exactly one screen: the whole hero is visible when the page opens. */
+  height: 100vh;
+  height: 100svh;
+  min-height: 500px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.hero--cutout.hero--short {
+  height: calc(100svh - 150px);
+  min-height: 420px;
+}
+
+.hero--photo .hero__content,
+.hero--cutout .hero__content {
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+  width: min(var(--container), 92%);
+}
+
+/* The text is sized by the height of the screen, so it always fits
+   above the scene, on short laptop screens as well as tall monitors. */
+.hero--photo .hero__content {
+  padding-block: 8px clamp(70px, 29svh, 300px);
+}
+
+.hero--cutout .hero__content {
+  padding-block: 8px clamp(50px, 14svh, 140px);
+}
+
+/* The text column stays in the clear part of the hero, left of the ship */
+.hero--cutout.hero--left .hero__content {
+  max-width: none;
+  width: min(var(--container), 92%);
+  margin-inline: auto;
+}
+
+.hero--cutout.hero--left .hero__content > * {
+  max-width: min(100%, 520px);
+}
+
+.hero--cutout.hero--left .hero__text {
+  max-width: min(100%, 440px);
+  text-shadow: 0 0 14px var(--bg), 0 0 6px var(--bg);
+}
+
+.hero--cutout.hero--left .hero__title {
+  max-width: min(100%, 560px);
+  font-size: clamp(1.75rem, min(4.2vw, 6.2svh), 3.4rem);
+}
+
+[data-theme='dark'] .hero--cutout.hero--left .hero__text {
+  text-shadow: 0 1px 10px rgba(10, 9, 10, 0.85);
+}
+
+.hero--photo .hero__title,
+.hero--cutout .hero__title {
+  font-size: clamp(1.75rem, min(4.8vw, 6.6svh), 3.6rem);
+}
+
+.hero--photo .hero__tag,
+.hero--cutout .hero__tag {
+  margin-bottom: clamp(6px, 1.5svh, 14px);
+}
+
+.hero--photo .hero__text,
+.hero--cutout .hero__text {
+  margin-top: clamp(8px, 1.8svh, 16px);
+  font-size: clamp(0.9rem, min(1.5vw, 2.2svh), 1.1rem);
+}
+
+.hero--photo .hero__actions,
+.hero--cutout .hero__actions {
+  margin-top: clamp(12px, 2.8svh, 26px);
+}
+
+.hero--photo .ask-bar-wrap {
+  margin-top: clamp(12px, 2.6svh, 22px);
+}
+
+.hero--photo .hero__underline {
+  height: clamp(8px, 1.6svh, 14px);
+}
+
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  display: block;
+  transition: opacity 1.1s var(--ease-soft);
+}
+
+.hero__photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  /* keep the picture crisp while the page scrolls or animates */
+  image-rendering: auto;
+  backface-visibility: hidden;
+}
+
+.hero__photo--night {
+  opacity: 0;
+}
+
+[data-theme='dark'] .hero__photo--night {
+  opacity: 1;
+}
+
+/* The photo already has its own sun, clouds and sky */
+.hero--photo .hero__sun {
+  display: none;
+}
+
+.hero--photo .hero__celestial {
+  z-index: -3;
+}
+
+/* Stars sit above the night picture but below the details */
+.hero--photo .hero__stars {
+  z-index: -4;
+}
+
+/* The wave at the bottom is part of the photo; hide the live one */
+.hero--photo .hero__curve {
+  display: none;
+}
+
+/* ---------- Photo on the right with curved edge ---------- */
+
+.hero--cutout .hero__sky,
+.hero--cutout .hero__sun {
+  display: none;
+}
+
+.hero__cutout {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -3;
+  display: block;
+  width: min(66%, 1200px);
+  height: auto;
+  transition: opacity 1.1s var(--ease-soft);
+}
+
+.hero__cutout-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero__cutout--night {
+  opacity: 0;
+}
+
+[data-theme='dark'] .hero__cutout--night {
+  opacity: 1;
+}
+
+/* The day picture steps aside at night, so its pale cut-out edge cannot show */
+[data-theme='dark'] .hero__cutout--day {
+  opacity: 0;
+}
+
+.hero__ribbons {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: -3;
+  width: min(34%, 520px);
+  height: auto;
+}
+
+@media (max-width: 860px) {
+  .hero--cutout .hero__cutout {
+    width: 100%;
+    opacity: 0.35;
+  }
+
+  .hero--cutout .hero__cutout--night {
+    opacity: 0;
+  }
+
+  [data-theme='dark'] .hero--cutout .hero__cutout--night {
+    opacity: 0.35;
+  }
+
+  [data-theme='dark'] .hero--cutout .hero__cutout--day {
+    opacity: 0;
+  }
+
+  .hero--photo .hero__photo-img {
+    object-position: 50% bottom;
+  }
+}
+
+
+/* Two-colour titles ("Globiq" maroon, "Privacy Policy" green) and the row of small facts */
+.hero__title .t-green {
+  color: var(--heading-green);
+}
+
+.hero__title .t-maroon {
+  color: var(--heading-maroon);
+}
+
+[data-theme='dark'] .hero__title .t-maroon {
+  color: var(--text);
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: inherit;
+  gap: 14px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.hero__meta svg {
+  color: var(--maroon);
+}
+
+.hero__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__meta i {
+  width: 1px;
+  height: 18px;
+  background: var(--border-strong);
+}
+
+/* At night the day picture steps aside completely (no pale picture under the night one) */
+[data-theme='dark'] .hero__photo--day {
+  opacity: 0;
+}
+
+/* ---------- Night: calmer side pictures ---------- */
+[data-theme='dark'] .hero__ribbons {
+  opacity: 0.5;
+  filter: saturate(0.6) brightness(0.8);
+}
+
+[data-theme='dark'] .hero__cutout--night {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 97%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 20%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 97%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 20%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* The night pictures are already graded (warm, matte) - no CSS filter on top of them */
+
+/* The night pictures carry their own stars, clouds and glow: nothing is drawn over them */
+[data-theme='dark'] .hero--photo .hero__stars,
+[data-theme='dark'] .hero--photo .hero__celestial {
+  display: none;
+}
+
+[data-theme='dark'] .hero__title .t-maroon,
+[data-theme='dark'] .hero__title--maroon,
+[data-theme='dark'] .hero__title--green {
+  color: #f7f1ea;
+}
+
+[data-theme='dark'] .hero__title .t-green {
+  color: #e7c9a2;
+}
+
+[data-theme='dark'] .hero__tag {
+  background: rgba(40, 38, 36, 0.75);
+  border: 1px solid rgba(231, 201, 162, 0.3);
+  color: #e7c9a2;
+}
