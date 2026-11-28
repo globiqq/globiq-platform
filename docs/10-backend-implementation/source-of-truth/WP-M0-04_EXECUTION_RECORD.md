@@ -75,7 +75,7 @@ This record turns the [WP-M0-04 planning packet](../Backend-Implementation-Plan/
 
 ## GitHub CI
 
-**NOT_RUN.** The branch is local only, and no push is authorized yet. No workflow change is needed: `backend-harness` runs `run.py`, which now includes the `fixtures` suite.
+*Superseded: see [Closeout](#closeout--2026-11-29) for the verified runs.* At the time of `4417a38`: **NOT_RUN.** The branch is local only, and no push is authorized yet. No workflow change is needed: `backend-harness` runs `run.py`, which now includes the `fixtures` suite.
 
 ## What waits for later work
 
@@ -91,6 +91,8 @@ This record turns the [WP-M0-04 planning packet](../Backend-Implementation-Plan/
 
 ## Status
 
+As of `4417a38`. For the final state, see Closeout.
+
 | Item | Status |
 | --- | --- |
 | Product passed / failed / skipped | **NOT_RUN** |
@@ -98,3 +100,59 @@ This record turns the [WP-M0-04 planning packet](../Backend-Implementation-Plan/
 | Independent review (GQ-12) | **NOT_PERFORMED** |
 | Task acceptance | **PENDING** |
 | `S10-ADR-07`, `S10-ADR-11`, Plan v1.0 acceptance | Unchanged: `RECOMMENDED_POLICY_GATED`, `RECOMMENDED_SCOPE_GATED`, **PENDING** |
+
+## Closeout — 2026-11-29
+
+**PR.** [Draft PR #19](https://github.com/globiqq/globiq-platform/pull/19), from `test/wp-m0-04-synthetic-fixtures` into `main`. It was pushed with the three commits above unchanged.
+
+**First CI run** (head `4417a38`; the merge ref was tested against `main` `6e400c9`):
+
+| Workflow | Run | Result |
+| --- | --- | --- |
+| `backend-harness` | 46200578203 | success: `fixtures` 74 PASS |
+| `docs-integrity` | 46200578276 | **failure**, not caused by this branch. The credential scan flagged a `password:` value in `apps/web/src/pages/dashboard/support/settingsData.js:26`, added to `main` by frontend PR #17. `main`'s own `docs-integrity` runs on the #17 and #18 merges failed the same way. The scan of `main` alone gave the identical finding (fingerprint `422d4c50…`). No exception was added and no frontend file was edited. |
+
+**Fix and branch update.**
+- Frontend PR #20 removed the plaintext value on `main` (`73ac104`), and both workflows went green on `main`.
+- The branch was updated by **merging** `main` into it: merge commit `d36036b`, pushed as a fast-forward with no rebase or force-push. The three WP-M0-04 commits are preserved.
+- There were no conflicts, and no WP-M0-04 file changed.
+- At `d36036b`, all six docs-integrity checks (including the credential scan), the 29 self-tests and the harness passed locally.
+
+**GitHub CI on head `d36036b`** (`pull_request`; the tested merge ref was `9961985`, against `main` `73ac104`):
+
+| Workflow | Run | Result |
+| --- | --- | --- |
+| `docs-integrity` | [46202412271](https://github.com/globiqq/globiq-platform/actions/runs/46202412271) | **success**. Every check passed; `main-guard` was skipped, as designed for PRs. |
+| `backend-harness` | [46202412372](https://github.com/globiqq/globiq-platform/actions/runs/46202412372) | **success**. Python 3.12.3, `ubuntu-24.04`.<br>Harness log: self-tests 21 PASS; contract 58 PASS / 1 XFAIL; fixtures **74 PASS**; product NOT_RUN (103 `DESIGNED_NOT_RUN`).<br>Overall `REFERENCE_CHECKS_PASSED; PRODUCT_NOT_RUN`, exit 0. |
+
+**Owner verification and acceptance.** [PR #19 comment 7247593763](https://github.com/globiqq/globiq-platform/pull/19#issuecomment-7247593763) (2026-11-28 23:41:02 UTC) is the owner verification required by the L-017 review path. Acceptance is recorded as [L-020](APPROVAL_LEDGER.md): **ACCEPTED_ON_OWNER_VERIFICATION (independent review NOT_PERFORMED)**, subject to successful CI on the closeout commit.
+
+**Scope accepted:**
+- 74 fixture checks PASS;
+- 58 contract checks PASS, plus 1 strict XFAIL;
+- 103 product tests NOT_RUN;
+- demo comparison outcomes that are test-only and not qualified for trade decisions.
+
+**Unchanged by closeout:** fixtures, inventory, scenarios, oracle and harness code. This commit changes only the ledger and this record.
+
+**Records correction.** The [GitHub CI](#github-ci) section and the [Status](#status) table above describe the state at `4417a38`, and are kept as historical evidence. This section supersedes them.
+
+**Open items carried forward:**
+- the AI/Data handoff of the fixtures;
+- the demo rule covers quantity only;
+- the fixture profile choices (Packing List `NOT_APPLICABLE` fields; the PV-05 extraction-unavailable case) are test-only and not qualified family profiles;
+- the frontend value removed by PR #20 remains in Git history, so rotate it if it was ever real;
+- PRs #17 and #18 were merged with failing checks, which is the accepted admin risk L-012 occurring in practice.
+
+**Final state:**
+
+| Item | Status |
+| --- | --- |
+| Product passed / failed / skipped | **NOT_RUN** |
+| Owner verification | **COMPLETED** (PR #19 comment 7247593763) |
+| Independent review (GQ-12) | **NOT_PERFORMED** |
+| Task acceptance | **ACCEPTED_ON_OWNER_VERIFICATION (independent review NOT_PERFORMED)** (L-020) |
+| Catalog source | **NOT_QUALIFIED** (L-019) |
+| `S10-ADR-07`, `S10-ADR-11`, Plan v1.0 acceptance | Unchanged: `RECOMMENDED_POLICY_GATED`, `RECOMMENDED_SCOPE_GATED`, **PENDING** |
+| Merge | **Not performed.** A maintainer action by merge commit, after green CI on the closeout commit. |
+| WP-M0-05 | **Not started; not authorized** |
