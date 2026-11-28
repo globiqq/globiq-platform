@@ -1,0 +1,86 @@
+{
+  "fixture_id": "PV-01",
+  "is_synthetic": true,
+  "label": "DEMO: fictional synthetic fixture. Not a real document, party, shipment or extraction.",
+  "document_type": "PACKING_LIST",
+  "family_profile_revision": "profile-syn-pl-r1",
+  "document_version_id": "dv-syn-pv-01",
+  "version": 1,
+  "supersedes_document_version_id": null,
+  "lot_ref": "LOT-SYN-A",
+  "source_file": "NONE_NO_PDF_OR_IMAGE",
+  "fields": {
+    "supplier_name": {
+      "state": "PRESENT",
+      "raw_value": "Illustrative Delta Exporter (fictional)",
+      "normalized_value": "Illustrative Delta Exporter (fictional)",
+      "uom": null
+    },
+    "buyer_name": {
+      "state": "PRESENT",
+      "raw_value": "Illustrative Harbour Importer (fictional)",
+      "normalized_value": "Illustrative Harbour Importer (fictional)",
+      "uom": null
+    },
+    "invoice_number": {
+      "state": "PRESENT",
+      "raw_value": "SYN-INV-0001",
+      "normalized_value": "SYN-INV-0001",
+      "uom": null
+    },
+    "po_number": {
+      "state": "PRESENT",
+      "raw_value": "SYN-PO-0001",
+      "normalized_value": "SYN-PO-0001",
+      "uom": null
+    },
+    "total_value": {
+      "state": "NOT_APPLICABLE",
+      "raw_value": null,
+      "normalized_value": null,
+      "uom": null
+    },
+    "currency": {
+      "state": "NOT_APPLICABLE",
+      "raw_value": null,
+      "normalized_value": null,
+      "uom": null
+    },
+    "incoterms": {
+      "state": "NOT_APPLICABLE",
+      "raw_value": null,
+      "normalized_value": null,
+      "uom": null
+    },
+    "item_description": {
+      "state": "PRESENT",
+      "raw_value": "Illustrative oranges, fresh",
+      "normalized_value": "Illustrative oranges, fresh",
+      "uom": null
+    },
+    "quantity": {
+      "state": "PRESENT",
+      "raw_value": "100 cartons",
+      "normalized_value": 100,
+      "uom": "carton"
+    },
+    "uom": {
+      "state": "PRESENT",
+      "raw_value": "cartons",
+      "normalized_value": "carton",
+      "uom": null
+    },
+    "net_weight": {
+      "state": "PRESENT",
+      "raw_value": "1,000 kg",
+      "normalized_value": 1000,
+      "uom": "kg"
+    },
+    "gross_weight": {
+      "state": "PRESENT",
+      "raw_value": "1,080 kg",
+      "normalized_value": 1080,
+      "uom": "kg"
+    }
+  }
+}

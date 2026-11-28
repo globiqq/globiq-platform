@@ -121,6 +121,7 @@ def main(argv=None):
     suites = [
         run_module('harness-selftest', 'test_harness'),
         run_module('contract', 'test_contracts', needs=('jsonschema', 'referencing')),
+        run_module('fixtures', 'test_fixtures', needs=('jsonschema', 'referencing')),
         product_suite(),
     ]
     label, code = overall(suites)

@@ -1,0 +1,164 @@
+{
+  "attempt_id": "att-syn-demo-iv-02",
+  "document_version_id": "dv-syn-iv-02",
+  "processing_status": "COMPLETED",
+  "pipeline_version": "none-fixture-expectation-v0",
+  "field_candidates": [
+    {
+      "field_key": "supplier_name",
+      "value_state": "PRESENT",
+      "raw_value": "Illustrative Delta Exporter (fictional)",
+      "normalized_value": "Illustrative Delta Exporter (fictional)",
+      "uom": null,
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "buyer_name",
+      "value_state": "PRESENT",
+      "raw_value": "Illustrative Harbour Importer (fictional)",
+      "normalized_value": "Illustrative Harbour Importer (fictional)",
+      "uom": null,
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "invoice_number",
+      "value_state": "PRESENT",
+      "raw_value": "SYN-INV-0001",
+      "normalized_value": "SYN-INV-0001",
+      "uom": null,
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "po_number",
+      "value_state": "PRESENT",
+      "raw_value": "SYN-PO-0001",
+      "normalized_value": "SYN-PO-0001",
+      "uom": null,
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "total_value",
+      "value_state": "PRESENT",
+      "raw_value": "USD 2,450.00",
+      "normalized_value": 2450,
+      "uom": null,
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "currency",
+      "value_state": "PRESENT",
+      "raw_value": "USD",
+      "normalized_value": "USD",
+      "uom": null,
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "incoterms",
+      "value_state": "PRESENT",
+      "raw_value": "FOB",
+      "normalized_value": "FOB",
+      "uom": null,
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "item_description",
+      "value_state": "PRESENT",
+      "raw_value": "Illustrative oranges, fresh",
+      "normalized_value": "Illustrative oranges, fresh",
+      "uom": null,
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "quantity",
+      "value_state": "PRESENT",
+      "raw_value": "100 cartons",
+      "normalized_value": 100,
+      "uom": "carton",
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "uom",
+      "value_state": "PRESENT",
+      "raw_value": "cartons",
+      "normalized_value": "carton",
+      "uom": null,
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "net_weight",
+      "value_state": "PRESENT",
+      "raw_value": "1,000 kg",
+      "normalized_value": 1000,
+      "uom": "kg",
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    },
+    {
+      "field_key": "gross_weight",
+      "value_state": "PRESENT",
+      "raw_value": "1,080 kg",
+      "normalized_value": 1080,
+      "uom": "kg",
+      "evidence": {
+        "status": "UNAVAILABLE",
+        "reason": "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+        "page": null,
+        "snippet": null
+      }
+    }
+  ]
+}

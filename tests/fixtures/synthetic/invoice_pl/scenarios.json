@@ -1,0 +1,163 @@
+{
+  "label": "DEMO: fictional synthetic fixture. Not a real document, party, shipment or extraction.",
+  "outcome_semantics": {
+    "MATCHED": "demo rule: both quantities PRESENT, same lot and UOM, equal values",
+    "POTENTIAL_DISCREPANCY": "demo rule: both PRESENT, same lot and UOM, values differ",
+    "INCONCLUSIVE": "demo rule ran on PRESENT values but cannot conclude (incompatible UOM, no qualified conversion)",
+    "NOT_RUN": "inputs not eligible for the demo rule (a quantity is not PRESENT, or lots differ)",
+    "freshness": "CURRENT, or STALE once a compared version is superseded; never changes the outcome",
+    "current_reliance": "always UNKNOWN: no human review or link confirmation exists for fixtures"
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "source_ref": "Stage 4 12_SYNTHETIC_WALKTHROUGHS.md W1",
+      "invoice": "IV-01",
+      "packing_list": "PV-01",
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "rule_status": "DEMO_TEST_ONLY_NOT_QUALIFIED_FOR_TRADE",
+      "review_status": "NOT_PERFORMED",
+      "link_status": "NOT_CONFIRMED",
+      "extraction_basis": "FIXTURE_EXPECTATION_NOT_REAL_EXTRACTION",
+      "expected": {
+        "representation": "DETAILED_COMPARISON",
+        "comparison_id": "cmp-syn-demo-s1",
+        "source_versions": [
+          "dv-syn-iv-01",
+          "dv-syn-pv-01"
+        ],
+        "link_confirmation_id": "link-syn-demo-s1-not-confirmed",
+        "scope": {
+          "lot_ref": "LOT-SYN-A"
+        },
+        "comparison_outcome": "MATCHED",
+        "freshness": "CURRENT",
+        "current_reliance": "UNKNOWN",
+        "differences": []
+      }
+    },
+    {
+      "id": "S2",
+      "source_ref": "Stage 4 12_SYNTHETIC_WALKTHROUGHS.md W3",
+      "invoice": "IV-03",
+      "packing_list": "PV-03",
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "rule_status": "DEMO_TEST_ONLY_NOT_QUALIFIED_FOR_TRADE",
+      "review_status": "NOT_PERFORMED",
+      "link_status": "NOT_CONFIRMED",
+      "extraction_basis": "FIXTURE_EXPECTATION_NOT_REAL_EXTRACTION",
+      "expected": {
+        "representation": "DETAILED_COMPARISON",
+        "comparison_id": "cmp-syn-demo-s2",
+        "source_versions": [
+          "dv-syn-iv-03",
+          "dv-syn-pv-03"
+        ],
+        "link_confirmation_id": "link-syn-demo-s2-not-confirmed",
+        "scope": {
+          "lot_ref": "LOT-SYN-A"
+        },
+        "comparison_outcome": "POTENTIAL_DISCREPANCY",
+        "freshness": "CURRENT",
+        "current_reliance": "UNKNOWN",
+        "differences": [
+          {
+            "field": "quantity",
+            "invoice_value": 100,
+            "packing_list_value": 110,
+            "uom": "carton"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S3",
+      "source_ref": "Stage 4 12_SYNTHETIC_WALKTHROUGHS.md W2",
+      "invoice": "IV-01",
+      "packing_list": "PV-01",
+      "superseded_by": "IV-02",
+      "prior_scenario": "S1",
+      "auto_rerun": false,
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "rule_status": "DEMO_TEST_ONLY_NOT_QUALIFIED_FOR_TRADE",
+      "review_status": "NOT_PERFORMED",
+      "link_status": "NOT_CONFIRMED",
+      "extraction_basis": "FIXTURE_EXPECTATION_NOT_REAL_EXTRACTION",
+      "expected": {
+        "representation": "DETAILED_COMPARISON",
+        "comparison_id": "cmp-syn-demo-s1",
+        "source_versions": [
+          "dv-syn-iv-01",
+          "dv-syn-pv-01"
+        ],
+        "link_confirmation_id": "link-syn-demo-s1-not-confirmed",
+        "scope": {
+          "lot_ref": "LOT-SYN-A"
+        },
+        "comparison_outcome": "MATCHED",
+        "freshness": "STALE",
+        "current_reliance": "UNKNOWN",
+        "differences": []
+      }
+    },
+    {
+      "id": "S4",
+      "source_ref": "Stage 4 12_SYNTHETIC_WALKTHROUGHS.md W4",
+      "invoice": "IV-04",
+      "packing_list": "PV-04",
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "rule_status": "DEMO_TEST_ONLY_NOT_QUALIFIED_FOR_TRADE",
+      "review_status": "NOT_PERFORMED",
+      "link_status": "NOT_CONFIRMED",
+      "extraction_basis": "FIXTURE_EXPECTATION_NOT_REAL_EXTRACTION",
+      "expected": {
+        "representation": "DETAILED_COMPARISON",
+        "comparison_id": "cmp-syn-demo-s4",
+        "source_versions": [
+          "dv-syn-iv-04",
+          "dv-syn-pv-04"
+        ],
+        "link_confirmation_id": "link-syn-demo-s4-not-confirmed",
+        "scope": {
+          "lot_ref": "LOT-SYN-A"
+        },
+        "comparison_outcome": "INCONCLUSIVE",
+        "freshness": "CURRENT",
+        "current_reliance": "UNKNOWN",
+        "differences": []
+      }
+    },
+    {
+      "id": "S5",
+      "source_ref": "Stage 6 06_BACKEND_AI_DOCUMENT_PROCESSOR.md (value states; absence is not a discrepancy)",
+      "invoice": "IV-05",
+      "packing_list": "PV-05",
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "rule_status": "DEMO_TEST_ONLY_NOT_QUALIFIED_FOR_TRADE",
+      "review_status": "NOT_PERFORMED",
+      "link_status": "NOT_CONFIRMED",
+      "extraction_basis": "FIXTURE_EXPECTATION_NOT_REAL_EXTRACTION",
+      "expected": {
+        "representation": "DETAILED_COMPARISON",
+        "comparison_id": "cmp-syn-demo-s5",
+        "source_versions": [
+          "dv-syn-iv-05",
+          "dv-syn-pv-05"
+        ],
+        "link_confirmation_id": "link-syn-demo-s5-not-confirmed",
+        "scope": {
+          "lot_ref": "LOT-SYN-A"
+        },
+        "comparison_outcome": "NOT_RUN",
+        "freshness": "CURRENT",
+        "current_reliance": "UNKNOWN",
+        "differences": []
+      }
+    }
+  ]
+}
