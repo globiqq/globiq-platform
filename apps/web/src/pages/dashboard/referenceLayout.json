@@ -1,0 +1,1256 @@
+{
+  "activity": {
+    "width": 1586,
+    "rail": 278,
+    "top": 87,
+    "rows": [
+      16.94,
+      22.88,
+      28.23,
+      33.47,
+      38.51,
+      43.55,
+      48.79,
+      56.45,
+      61.39
+    ],
+    "art": "activity",
+    "bottom": 34.98,
+    "colors": [
+      "#670d1e",
+      "#5d101d"
+    ]
+  },
+  "insights": {
+    "width": 1586,
+    "rail": 278,
+    "top": 87,
+    "rows": [
+      16.94,
+      22.88,
+      28.23,
+      33.47,
+      38.51,
+      43.55,
+      48.59,
+      56.45,
+      61.39
+    ],
+    "art": "insights",
+    "bottom": 34.98,
+    "colors": [
+      "#6a0c1e",
+      "#630e1b"
+    ]
+  },
+  "": {
+    "width": 1586,
+    "rail": 278,
+    "top": 87,
+    "rows": [
+      16.94,
+      22.88,
+      28.23,
+      33.47,
+      38.61,
+      43.55,
+      48.59,
+      56.45,
+      61.39
+    ],
+    "art": "overview",
+    "bottom": 34.98,
+    "colors": [
+      "#680d1d",
+      "#610f1c"
+    ]
+  },
+  "tasks": {
+    "width": 1586,
+    "rail": 278,
+    "top": 87,
+    "rows": [
+      16.94,
+      22.88,
+      28.23,
+      33.47,
+      38.51,
+      43.55,
+      48.59,
+      56.45,
+      61.39
+    ],
+    "art": "tasks",
+    "bottom": 34.98,
+    "colors": [
+      "#660c1f",
+      "#5f0f1d"
+    ]
+  },
+  "documents/library": {
+    "width": 1672,
+    "rail": 283,
+    "top": 84,
+    "rows": [
+      17.0,
+      22.74,
+      29.01,
+      35.49,
+      41.55,
+      46.97,
+      52.82,
+      61.53,
+      67.06
+    ],
+    "art": "documents-library",
+    "bottom": 29.12,
+    "colors": [
+      "#5f0917",
+      "#5a0a16"
+    ]
+  },
+  "documents/history": {
+    "width": 1672,
+    "rail": 292,
+    "top": 83,
+    "rows": [
+      15.94,
+      21.68,
+      28.48,
+      35.49,
+      41.13,
+      46.55,
+      52.28,
+      60.79,
+      66.31
+    ],
+    "art": "documents-history",
+    "bottom": 29.86,
+    "colors": [
+      "#640b1b",
+      "#610e1b"
+    ]
+  },
+  "documents": {
+    "width": 1671,
+    "rail": 292,
+    "top": 82,
+    "rows": [
+      17.53,
+      22.74,
+      28.8,
+      35.39,
+      41.02,
+      46.33,
+      51.86,
+      60.57,
+      65.99
+    ],
+    "art": "documents",
+    "bottom": 30.18,
+    "colors": [
+      "#6b071b",
+      "#670919"
+    ]
+  },
+  "documents/processing": {
+    "width": 1672,
+    "rail": 278,
+    "top": 74,
+    "rows": [
+      16.15,
+      21.68,
+      27.63,
+      33.79,
+      39.11,
+      44.31,
+      49.73,
+      57.6,
+      62.59
+    ],
+    "art": "documents-processing",
+    "bottom": 33.58,
+    "colors": [
+      "#670e1d",
+      "#620f1b"
+    ]
+  },
+  "documents/validation": {
+    "width": 1672,
+    "rail": 261,
+    "top": 78,
+    "rows": [
+      16.26,
+      21.68,
+      27.63,
+      33.58,
+      38.89,
+      44.21,
+      49.63,
+      57.6,
+      62.7
+    ],
+    "art": "documents-validation",
+    "bottom": 33.48,
+    "colors": [
+      "#680a1b",
+      "#640e1b"
+    ]
+  },
+  "notifications": {
+    "width": 1672,
+    "rail": 292,
+    "top": 79,
+    "rows": [
+      18.7,
+      24.65,
+      30.82,
+      36.77,
+      42.4,
+      48.03,
+      53.99,
+      62.59,
+      68.23
+    ],
+    "art": "notifications",
+    "bottom": 27.95,
+    "colors": [
+      "#680f1f",
+      "#650f1d"
+    ]
+  },
+  "notifications/view/:id": {
+    "width": 1672,
+    "rail": 272,
+    "top": 73,
+    "rows": [
+      16.37,
+      22.1,
+      27.74,
+      33.16,
+      38.26,
+      43.57,
+      49.1,
+      57.28,
+      62.27
+    ],
+    "art": "notifications-view-id",
+    "bottom": 33.9,
+    "colors": [
+      "#66091b",
+      "#630918"
+    ]
+  },
+  "notifications/messages": {
+    "width": 1672,
+    "rail": 273,
+    "top": 72,
+    "rows": [
+      17.0,
+      22.74,
+      28.16,
+      33.69,
+      38.89,
+      44.21,
+      49.73,
+      57.7,
+      62.91
+    ],
+    "art": "notifications-messages",
+    "bottom": 33.26,
+    "colors": [
+      "#690b1b",
+      "#6a0c1b"
+    ]
+  },
+  "notifications/messages/thread/:id": {
+    "width": 1672,
+    "rail": 279,
+    "top": 72,
+    "rows": [
+      17.0,
+      22.74,
+      28.27,
+      33.37,
+      39.11,
+      44.63,
+      50.27,
+      58.66,
+      63.97
+    ],
+    "art": "notifications-messages-thread-id",
+    "bottom": 32.2,
+    "colors": [
+      "#6a0a1a",
+      "#690c1a"
+    ]
+  },
+  "notifications/messages/new": {
+    "width": 1672,
+    "rail": 265,
+    "top": 69,
+    "rows": [
+      16.37,
+      22.0,
+      27.52,
+      32.73,
+      37.94,
+      43.36,
+      48.78,
+      56.54,
+      61.42
+    ],
+    "art": "notifications-messages-new",
+    "bottom": 34.75,
+    "colors": [
+      "#6e0c1c",
+      "#6a0b1a"
+    ]
+  },
+  "notifications/preferences": {
+    "width": 1672,
+    "rail": 277,
+    "top": 73,
+    "rows": [
+      17.22,
+      22.85,
+      28.37,
+      33.79,
+      38.89,
+      44.21,
+      49.63,
+      57.6,
+      62.7
+    ],
+    "art": "notifications-preferences",
+    "bottom": 33.48,
+    "colors": [
+      "#690b1c",
+      "#660d1a"
+    ]
+  },
+  "notifications/history": {
+    "width": 1672,
+    "rail": 271,
+    "top": 72,
+    "rows": [
+      16.15,
+      21.68,
+      27.1,
+      32.31,
+      37.41,
+      42.72,
+      48.03,
+      56.0,
+      61.0
+    ],
+    "art": "notifications-history",
+    "bottom": 35.18,
+    "colors": [
+      "#680d1e",
+      "#670e1e"
+    ]
+  },
+  "notifications/rules": {
+    "width": 1672,
+    "rail": 278,
+    "top": 74,
+    "rows": [
+      17.0,
+      22.64,
+      28.16,
+      33.58,
+      38.89,
+      44.42,
+      49.95,
+      57.81,
+      63.12
+    ],
+    "art": "notifications-rules",
+    "bottom": 33.05,
+    "colors": [
+      "#6c0a1c",
+      "#6b0e1c"
+    ]
+  },
+  "settings": {
+    "width": 1672,
+    "rail": 292,
+    "top": 82,
+    "rows": [
+      18.7,
+      24.65,
+      30.82,
+      36.77,
+      42.3,
+      47.82,
+      53.77,
+      60.89,
+      68.01
+    ],
+    "art": "settings",
+    "bottom": 28.16,
+    "colors": [
+      "#6c0c1c",
+      "#6a0c1a"
+    ]
+  },
+  "settings/profile": {
+    "width": 1672,
+    "rail": 292,
+    "top": 83,
+    "rows": [
+      18.7,
+      24.65,
+      30.82,
+      36.77,
+      42.3,
+      47.82,
+      53.67,
+      60.47,
+      68.01
+    ],
+    "art": "settings-profile",
+    "bottom": 28.16,
+    "colors": [
+      "#6c0c1d",
+      "#680c19"
+    ]
+  },
+  "settings/security": {
+    "width": 1672,
+    "rail": 287,
+    "top": 83,
+    "rows": [
+      18.7,
+      24.34,
+      30.39,
+      36.24,
+      41.76,
+      47.18,
+      53.13,
+      59.94,
+      66.63
+    ],
+    "art": "settings-security",
+    "bottom": 29.54,
+    "colors": [
+      "#6a0c1c",
+      "#660c1a"
+    ]
+  },
+  "settings/language": {
+    "width": 1672,
+    "rail": 293,
+    "top": 83,
+    "rows": [
+      18.7,
+      24.55,
+      30.82,
+      36.77,
+      42.3,
+      47.82,
+      53.99,
+      60.68,
+      68.01
+    ],
+    "art": "settings-language",
+    "bottom": 28.16,
+    "colors": [
+      "#6c0b1c",
+      "#6f101e"
+    ]
+  },
+  "settings/workspace": {
+    "width": 1672,
+    "rail": 292,
+    "top": 83,
+    "rows": [
+      18.7,
+      24.65,
+      30.82,
+      36.34,
+      42.4,
+      47.82,
+      53.99,
+      60.26,
+      67.8
+    ],
+    "art": "settings-workspace",
+    "bottom": 28.37,
+    "colors": [
+      "#6e0b1e",
+      "#6b0c19"
+    ]
+  },
+  "settings/integrations": {
+    "width": 1672,
+    "rail": 292,
+    "top": 83,
+    "rows": [
+      18.7,
+      24.44,
+      30.61,
+      36.77,
+      42.3,
+      48.03,
+      54.09,
+      62.06,
+      68.12
+    ],
+    "art": "settings-integrations",
+    "bottom": 28.06,
+    "colors": [
+      "#6b0c1d",
+      "#670919"
+    ]
+  },
+  "help": {
+    "width": 1672,
+    "rail": 293,
+    "top": 83,
+    "rows": [
+      18.7,
+      24.65,
+      30.82,
+      36.77,
+      42.3,
+      47.82,
+      53.88,
+      62.49,
+      68.44
+    ],
+    "art": "help",
+    "bottom": 27.74,
+    "colors": [
+      "#6a091b",
+      "#670a18"
+    ]
+  },
+  "help/contact": {
+    "width": 1672,
+    "rail": 293,
+    "top": 81,
+    "rows": [
+      18.7,
+      24.65,
+      30.82,
+      36.77,
+      42.3,
+      47.82,
+      53.56,
+      62.59,
+      69.08
+    ],
+    "art": "help-contact",
+    "bottom": 27.1,
+    "colors": [
+      "#6e0f1f",
+      "#731320"
+    ]
+  },
+  "help/center": {
+    "width": 1671,
+    "rail": 292,
+    "top": 80,
+    "rows": [
+      18.7,
+      24.55,
+      30.82,
+      36.77,
+      42.3,
+      47.72,
+      53.56,
+      62.59,
+      68.86
+    ],
+    "art": "help-center",
+    "bottom": 27.31,
+    "colors": [
+      "#6d0a1c",
+      "#6f0b1c"
+    ]
+  },
+  "help/knowledge": {
+    "width": 1672,
+    "rail": 293,
+    "top": 79,
+    "rows": [
+      18.7,
+      24.65,
+      30.82,
+      36.34,
+      42.4,
+      47.82,
+      53.56,
+      62.59,
+      69.08
+    ],
+    "art": "help-knowledge",
+    "bottom": 27.1,
+    "colors": [
+      "#6d0c1d",
+      "#6e0e1d"
+    ]
+  },
+  "help/article/:id": {
+    "width": 1671,
+    "rail": 292,
+    "top": 80,
+    "rows": [
+      18.7,
+      24.65,
+      30.82,
+      36.77,
+      42.3,
+      47.82,
+      53.56,
+      62.59,
+      69.08
+    ],
+    "art": "help-article-id",
+    "bottom": 27.1,
+    "colors": [
+      "#690919",
+      "#6b0b1a"
+    ]
+  },
+  "help/tickets": {
+    "width": 1672,
+    "rail": 292,
+    "top": 81,
+    "rows": [
+      18.7,
+      24.65,
+      30.92,
+      36.77,
+      42.4,
+      47.82,
+      53.56,
+      62.59,
+      69.08
+    ],
+    "art": "help-tickets",
+    "bottom": 27.1,
+    "colors": [
+      "#6b0c1d",
+      "#6a0c1b"
+    ]
+  },
+  "help/tickets/:id": {
+    "width": 1672,
+    "rail": 287,
+    "top": 79,
+    "rows": [
+      18.7,
+      24.65,
+      30.82,
+      36.77,
+      42.3,
+      47.61,
+      53.35,
+      62.49,
+      68.97
+    ],
+    "art": "help-tickets-id",
+    "bottom": 27.21,
+    "colors": [
+      "#700517",
+      "#680716"
+    ]
+  },
+  "search/company": {
+    "width": 1586,
+    "rail": 269,
+    "top": 72,
+    "rows": [
+      15.52,
+      21.77,
+      27.82,
+      33.27,
+      38.61,
+      43.55,
+      48.69,
+      56.25,
+      61.09
+    ],
+    "art": "search-company",
+    "bottom": 35.28,
+    "colors": [
+      "#660e1e",
+      "#630f1b"
+    ]
+  },
+  "search/results": {
+    "width": 1586,
+    "rail": 269,
+    "top": 74,
+    "rows": [
+      14.92,
+      21.17,
+      27.02,
+      31.85,
+      36.69,
+      40.93,
+      45.36,
+      52.02,
+      56.05
+    ],
+    "art": "search-results",
+    "bottom": 40.32,
+    "colors": [
+      "#620a1b",
+      "#610c1a"
+    ]
+  },
+  "search": {
+    "width": 1586,
+    "rail": 269,
+    "top": 80,
+    "rows": [
+      15.52,
+      21.77,
+      27.72,
+      33.27,
+      38.61,
+      43.55,
+      48.79,
+      56.25,
+      61.09
+    ],
+    "art": "search",
+    "bottom": 35.28,
+    "colors": [
+      "#670e1e",
+      "#620f1a"
+    ]
+  },
+  "search/compare": {
+    "width": 1586,
+    "rail": 269,
+    "top": 79,
+    "rows": [
+      15.42,
+      21.77,
+      27.82,
+      33.37,
+      38.61,
+      43.55,
+      48.69,
+      56.25,
+      61.09
+    ],
+    "art": "search-compare",
+    "bottom": 35.28,
+    "colors": [
+      "#640d1d",
+      "#630f1d"
+    ]
+  },
+  "workspace": {
+    "width": 1672,
+    "rail": 288,
+    "top": 82,
+    "rows": [
+      17.64,
+      23.27,
+      29.12,
+      35.81,
+      42.08,
+      47.18,
+      52.5,
+      60.57,
+      65.89
+    ],
+    "art": "workspace",
+    "bottom": 30.29,
+    "colors": [
+      "#6c051a",
+      "#640414"
+    ]
+  },
+  "workspace/new": {
+    "width": 1672,
+    "rail": 283,
+    "top": 69,
+    "rows": [
+      17.32,
+      23.17,
+      28.69,
+      34.96,
+      40.81,
+      45.91,
+      51.43,
+      59.94,
+      65.25
+    ],
+    "art": "workspace-new",
+    "bottom": 30.92,
+    "colors": [
+      "#6d081c",
+      "#6a0a1a"
+    ]
+  },
+  "workspace/case/:id": {
+    "width": 1671,
+    "rail": 285,
+    "top": 76,
+    "rows": [
+      17.43,
+      22.95,
+      28.59,
+      35.07,
+      40.91,
+      45.91,
+      51.12,
+      59.19,
+      64.61
+    ],
+    "art": "workspace-case-id",
+    "bottom": 31.56,
+    "colors": [
+      "#700a1d",
+      "#720d1c"
+    ]
+  },
+  "workspace/case/:id/edit": {
+    "width": 1671,
+    "rail": 283,
+    "top": 73,
+    "rows": [
+      17.43,
+      22.95,
+      28.69,
+      35.07,
+      41.02,
+      45.91,
+      51.12,
+      59.3,
+      64.61
+    ],
+    "art": "workspace-case-id-edit",
+    "bottom": 31.56,
+    "colors": [
+      "#6f091c",
+      "#6c091a"
+    ]
+  },
+  "workspace/case/:id/documents": {
+    "width": 1671,
+    "rail": 291,
+    "top": 73,
+    "rows": [
+      17.43,
+      23.17,
+      28.69,
+      35.07,
+      41.02,
+      46.01,
+      51.33,
+      59.4,
+      64.61
+    ],
+    "art": "workspace-case-id-documents",
+    "bottom": 31.56,
+    "colors": [
+      "#760c1e",
+      "#730b1b"
+    ]
+  },
+  "workspace/case/:id/activity": {
+    "width": 1672,
+    "rail": 288,
+    "top": 80,
+    "rows": [
+      18.07,
+      23.59,
+      29.54,
+      35.71,
+      41.55,
+      46.87,
+      52.6,
+      61.42,
+      66.74
+    ],
+    "art": "workspace-case-id-activity",
+    "bottom": 29.44,
+    "colors": [
+      "#6e081a",
+      "#6a0918"
+    ]
+  },
+  "workspace/company": {
+    "width": 1672,
+    "rail": 293,
+    "top": 85,
+    "rows": [
+      18.07,
+      23.91,
+      29.97,
+      36.24,
+      42.08,
+      47.29,
+      52.5,
+      60.36,
+      65.67
+    ],
+    "art": "workspace-company",
+    "bottom": 30.5,
+    "colors": [
+      "#700b1c",
+      "#720c1b"
+    ]
+  },
+  "workspace/company/edit": {
+    "width": 1672,
+    "rail": 284,
+    "top": 73,
+    "rows": [
+      17.43,
+      22.95,
+      28.59,
+      34.86,
+      40.81,
+      45.91,
+      51.22,
+      59.3,
+      64.61
+    ],
+    "art": "workspace-company-edit",
+    "bottom": 31.56,
+    "colors": [
+      "#700e1e",
+      "#6e0d1c"
+    ]
+  },
+  "team": {
+    "width": 1672,
+    "rail": 273,
+    "top": 66,
+    "rows": [
+      17.22,
+      22.95,
+      28.48,
+      34.01,
+      39.74,
+      44.85,
+      50.05,
+      57.81,
+      62.91
+    ],
+    "art": "team",
+    "bottom": 33.26,
+    "colors": [
+      "#6a0a1a",
+      "#6b0819"
+    ]
+  },
+  "team/invite": {
+    "width": 1672,
+    "rail": 273,
+    "top": 66,
+    "rows": [
+      17.22,
+      22.95,
+      28.48,
+      34.01,
+      40.38,
+      45.16,
+      50.16,
+      57.81,
+      62.91
+    ],
+    "art": "team-invite",
+    "bottom": 33.26,
+    "colors": [
+      "#680919",
+      "#6a0a18"
+    ]
+  },
+  "team/member/:id": {
+    "width": 1672,
+    "rail": 273,
+    "top": 66,
+    "rows": [
+      17.22,
+      22.95,
+      28.59,
+      34.01,
+      40.6,
+      45.7,
+      50.16,
+      57.81,
+      62.91
+    ],
+    "art": "team-member-id",
+    "bottom": 33.26,
+    "colors": [
+      "#690a1a",
+      "#6a0a18"
+    ]
+  },
+  "team/requests": {
+    "width": 1672,
+    "rail": 273,
+    "top": 66,
+    "rows": [
+      17.22,
+      22.95,
+      28.48,
+      34.01,
+      40.38,
+      45.16,
+      50.05,
+      57.81,
+      62.81
+    ],
+    "art": "team-requests",
+    "bottom": 33.37,
+    "colors": [
+      "#680a1a",
+      "#680918"
+    ]
+  },
+  "team/requests/:id": {
+    "width": 1672,
+    "rail": 273,
+    "top": 65,
+    "rows": [
+      17.11,
+      22.95,
+      28.48,
+      34.01,
+      40.17,
+      45.27,
+      50.05,
+      57.81,
+      62.81
+    ],
+    "art": "team-requests-id",
+    "bottom": 33.37,
+    "colors": [
+      "#690a1b",
+      "#690a18"
+    ]
+  },
+  "team/roles": {
+    "width": 1672,
+    "rail": 273,
+    "top": 66,
+    "rows": [
+      17.22,
+      22.95,
+      28.48,
+      34.01,
+      40.17,
+      45.27,
+      50.05,
+      57.7,
+      62.81
+    ],
+    "art": "team-roles",
+    "bottom": 33.37,
+    "colors": [
+      "#6d091b",
+      "#6c0818"
+    ]
+  },
+  "team/roles/:id/edit": {
+    "width": 1672,
+    "rail": 273,
+    "top": 66,
+    "rows": [
+      17.22,
+      22.95,
+      28.48,
+      34.01,
+      40.38,
+      45.27,
+      50.05,
+      57.81,
+      62.81
+    ],
+    "art": "team-roles-id-edit",
+    "bottom": 33.37,
+    "colors": [
+      "#6a0819",
+      "#670817"
+    ]
+  },
+  "team/teams": {
+    "width": 1672,
+    "rail": 273,
+    "top": 66,
+    "rows": [
+      17.22,
+      22.95,
+      28.59,
+      34.01,
+      39.96,
+      44.85,
+      50.16,
+      57.81,
+      62.91
+    ],
+    "art": "team-teams",
+    "bottom": 33.26,
+    "colors": [
+      "#6a0818",
+      "#690819"
+    ]
+  },
+  "team/audit": {
+    "width": 1672,
+    "rail": 273,
+    "top": 62,
+    "rows": [
+      17.11,
+      22.95,
+      28.48,
+      34.01,
+      40.6,
+      45.8,
+      50.37,
+      57.81,
+      62.91
+    ],
+    "art": "team-audit",
+    "bottom": 33.26,
+    "colors": [
+      "#6a0a1a",
+      "#680817"
+    ]
+  },
+  "sentinelx": {
+    "width": 1672,
+    "rail": 273,
+    "top": 67,
+    "rows": [
+      17.22,
+      22.95,
+      28.48,
+      34.01,
+      39.11,
+      44.42,
+      49.95,
+      57.49,
+      62.7
+    ],
+    "art": "sentinelx",
+    "bottom": 33.48,
+    "colors": [
+      "#6e0718",
+      "#6d0718"
+    ]
+  },
+  "sentinelx/alerts": {
+    "width": 1672,
+    "rail": 272,
+    "top": 65,
+    "rows": [
+      17.11,
+      22.85,
+      28.48,
+      33.79,
+      39.11,
+      44.63,
+      50.37,
+      57.49,
+      62.7
+    ],
+    "art": "sentinelx-alerts",
+    "bottom": 33.48,
+    "colors": [
+      "#6e0719",
+      "#6d0717"
+    ]
+  },
+  "sentinelx/details": {
+    "width": 1672,
+    "rail": 272,
+    "top": 67,
+    "rows": [
+      17.11,
+      22.74,
+      28.48,
+      33.9,
+      39.11,
+      44.42,
+      50.16,
+      57.7,
+      62.81
+    ],
+    "art": "sentinelx-details",
+    "bottom": 33.37,
+    "colors": [
+      "#6a0719",
+      "#710615"
+    ]
+  },
+  "sentinelx/integrity": {
+    "width": 1672,
+    "rail": 278,
+    "top": 69,
+    "rows": [
+      16.68,
+      22.0,
+      27.31,
+      32.52,
+      37.83,
+      43.15,
+      49.31,
+      57.81,
+      62.7
+    ],
+    "art": "sentinelx-integrity",
+    "bottom": 33.48,
+    "colors": [
+      "#6a0516",
+      "#6b0916"
+    ]
+  },
+  "sentinelx/activity": {
+    "width": 1672,
+    "rail": 273,
+    "top": 66,
+    "rows": [
+      17.0,
+      22.85,
+      28.48,
+      34.01,
+      39.11,
+      44.21,
+      49.95,
+      57.28,
+      62.7
+    ],
+    "art": "sentinelx-activity",
+    "bottom": 33.48,
+    "colors": [
+      "#6e0719",
+      "#6d0718"
+    ]
+  },
+  "sentinelx/policies": {
+    "width": 1672,
+    "rail": 260,
+    "top": 69,
+    "rows": [
+      16.05,
+      21.68,
+      27.42,
+      33.37,
+      38.89,
+      44.53,
+      50.16,
+      56.96,
+      62.7
+    ],
+    "art": "sentinelx-policies",
+    "bottom": 33.48,
+    "colors": [
+      "#680516",
+      "#680817"
+    ]
+  }
+}
