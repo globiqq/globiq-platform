@@ -1,0 +1,293 @@
+// ------------------------------------------------------------
+// Text of the auth pages in every language.
+// Add a language by adding a key here (the dropdown lists them all).
+// "\n" inside a value is a line break.
+// ------------------------------------------------------------
+
+export const AUTH_TEXT = {
+  en: {
+    dir: 'ltr',
+    langName: 'English',
+    chooseLanguage: 'Choose language',
+    homeLabel: 'Globiq home',
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+
+    // Top bar
+    newTo: 'New to Globiq?',
+    createAccount: 'Create an account',
+    backToSignIn: 'Back to Sign In',
+    alreadyHave: 'Already have an account?',
+    signInLink: 'Sign In',
+
+    // Sign in
+    signin: {
+      eyebrow: 'Welcome back',
+      titleA: 'Sign in to your',
+      titleB: 'Globiq account',
+      subtitle: 'Your global trade journey continues here.',
+      email: 'Email address',
+      password: 'Password',
+      keep: 'Keep me signed in',
+      forgot: 'Forgot password?',
+      submit: 'Sign In',
+      or: 'Or continue with',
+      google: 'Continue with Google',
+      microsoft: 'Continue with Microsoft',
+      noAccount: "Don't have an account?",
+      signUp: 'Sign up',
+      brand: {
+        titleA: 'Connecting Businesses.',
+        titleB: 'Simplifying Global Trade.',
+        lead: 'We connect global buyers and exporters and make\ninternational trade easier through smarter sourcing,\nsupplier discovery, and trade document validation.',
+        features: [
+          { title: 'Importers', text: 'Find reliable suppliers' },
+          { title: 'Exporters', text: 'Reach global markets' },
+          { title: 'Global Trade', text: 'More opportunities' },
+        ],
+      },
+    },
+
+    // Forgot password
+    forgot: {
+      eyebrow: 'Forgot password',
+      titleA: 'Reset Your',
+      titleB: 'Globiq Password',
+      subtitle: "Enter your work email and we'll send you a password reset link.",
+      email: 'Work email',
+      info: "We'll email you a secure link to reset your password.\nThe link will be valid for 15 minutes.",
+      sent: 'We sent a secure reset link to {email}. It will be valid for 15 minutes.',
+      submit: 'Send Reset Link',
+      submitAgain: 'Send Link Again',
+      remembered: 'Remembered your password?',
+      signIn: 'Sign In',
+      brand: {
+        titleA: 'Reset Your',
+        titleB: 'Password',
+        lead: "No worries! We'll help you get back to\nyour Globiq account quickly and securely.",
+        features: [
+          { title: 'Secure\n& Safe' },
+          { title: 'Quick\nVerification' },
+          { title: 'Get Back\nto Work' },
+        ],
+      },
+    },
+
+    // Set a new password
+    reset: {
+      eyebrow: 'Set new password',
+      titleA: 'Set Your',
+      titleB: 'New Password',
+      subtitle: 'Choose a secure password for your Globiq account.',
+      password: 'New password',
+      confirm: 'Confirm password',
+      hint: 'Use at least 12 characters with a letter and a number.',
+      ruleUpper: 'Uppercase (A–Z)',
+      ruleNumber: 'Number (0–9)',
+      ruleLength: 'Minimum length (12+)',
+      submit: 'Set Password',
+      remembered: 'Remembered your password?',
+      signIn: 'Sign In',
+      brand: {
+        titleA: 'Strengthen Your',
+        titleB: 'Globiq Account',
+        lead: 'Set a secure new password to keep your\naccount safe and continue your global trade journey.',
+        features: [
+          { title: 'Secure', text: 'Keep your account\nprotected' },
+          { title: 'Simple', text: 'Set it up\nin seconds' },
+          { title: 'Continue', text: 'Get back to\nyour trade operations' },
+        ],
+      },
+    },
+
+    // Create account
+    signup: {
+      eyebrow: 'Create account',
+      titleA: 'Create Your',
+      titleB: 'Globiq Account',
+      subtitle: 'Join Globiq and start your global trade journey.',
+      fullName: 'Full name',
+      email: 'Work email',
+      password: 'Password',
+      confirm: 'Confirm password',
+      hint: 'Use at least 12 characters with a letter and a number.',
+      agreeBefore: 'I agree to the',
+      terms: 'Terms of Service',
+      and: 'and',
+      privacy: 'Privacy Policy',
+      submit: 'Create Account',
+      or: 'Or sign up with',
+      google: 'Continue with Google',
+      microsoft: 'Continue with Microsoft',
+      brand: {
+        titleA: 'Join Globiq Today.',
+        titleB: 'Expand Your Global Trade.',
+        lead: 'Create your Globiq account to access trusted\nsuppliers, manage trade documents, and make\nsmarter global trade decisions.',
+        features: [
+          { title: 'Trusted Suppliers', text: 'Connect worldwide' },
+          { title: 'Trade Management', text: 'Organize with ease' },
+          { title: 'Market Insights', text: 'Make data-driven\ndecisions.' },
+        ],
+      },
+    },
+
+    // Messages
+    msg: {
+      emailRequired: 'Please enter your email address.',
+      emailInvalid: 'Please enter a valid email address.',
+      passwordRequired: 'Please enter your password.',
+      nameRequired: 'Please enter your full name.',
+      passwordRules: 'Use at least 12 characters with a letter and a number.',
+      passwordUpper: 'Add at least one uppercase letter (A–Z).',
+      confirmRequired: 'Please confirm your password.',
+      passwordMatch: 'The two passwords do not match.',
+      termsRequired: 'Please accept the Terms of Service and Privacy Policy.',
+      demoSignIn: 'The sign-in form works, but it is not connected to the server yet.',
+      accountCreated: 'Your account was created. Please sign in to continue.',
+      passwordUpdated: 'Your password was updated. Please sign in with the new password.',
+      socialSoon: 'Social sign-in is not connected yet.',
+      failed: 'Something went wrong. Please try again.',
+    },
+  },
+
+  ar: {
+    dir: 'rtl',
+    langName: 'العربية',
+    chooseLanguage: 'اختر اللغة',
+    homeLabel: 'الصفحة الرئيسية لـ Globiq',
+    showPassword: 'إظهار كلمة المرور',
+    hidePassword: 'إخفاء كلمة المرور',
+
+    newTo: 'جديد على Globiq؟',
+    createAccount: 'إنشاء حساب',
+    backToSignIn: 'العودة لتسجيل الدخول',
+    alreadyHave: 'لديك حساب بالفعل؟',
+    signInLink: 'تسجيل الدخول',
+
+    signin: {
+      eyebrow: 'أهلاً بعودتك',
+      titleA: 'سجّل الدخول إلى',
+      titleB: 'حسابك في Globiq',
+      subtitle: 'رحلتك في التجارة العالمية تكمل من هنا.',
+      email: 'البريد الإلكتروني',
+      password: 'كلمة المرور',
+      keep: 'ابقني مسجّلاً',
+      forgot: 'نسيت كلمة المرور؟',
+      submit: 'تسجيل الدخول',
+      or: 'أو المتابعة عبر',
+      google: 'المتابعة عبر Google',
+      microsoft: 'المتابعة عبر Microsoft',
+      noAccount: 'ليس لديك حساب؟',
+      signUp: 'إنشاء حساب',
+      brand: {
+        titleA: 'نربط الأعمال.',
+        titleB: 'نبسّط التجارة العالمية.',
+        lead: 'نربط المشترين والمصدّرين حول العالم ونجعل التجارة الدولية أسهل عبر توريد أذكى واكتشاف الموردين والتحقق من مستندات التجارة.',
+        features: [
+          { title: 'المستوردون', text: 'اعثر على موردين موثوقين' },
+          { title: 'المصدّرون', text: 'اوصل إلى أسواق عالمية' },
+          { title: 'التجارة العالمية', text: 'فرص أكثر' },
+        ],
+      },
+    },
+
+    forgot: {
+      eyebrow: 'نسيت كلمة المرور',
+      titleA: 'أعد تعيين',
+      titleB: 'كلمة مرور Globiq',
+      subtitle: 'أدخل بريدك الإلكتروني للعمل وسنرسل لك رابطاً لإعادة تعيين كلمة المرور.',
+      email: 'البريد الإلكتروني للعمل',
+      info: 'سنرسل إليك رابطاً آمناً لإعادة تعيين كلمة المرور.\nالرابط صالح لمدة 15 دقيقة.',
+      sent: 'أرسلنا رابطاً آمناً إلى {email}. الرابط صالح لمدة 15 دقيقة.',
+      submit: 'إرسال رابط إعادة التعيين',
+      submitAgain: 'إرسال الرابط مرة أخرى',
+      remembered: 'تذكّرت كلمة المرور؟',
+      signIn: 'تسجيل الدخول',
+      brand: {
+        titleA: 'أعد تعيين',
+        titleB: 'كلمة المرور',
+        lead: 'لا تقلق! سنساعدك على العودة إلى حسابك في Globiq بسرعة وأمان.',
+        features: [
+          { title: 'آمن\nوموثوق' },
+          { title: 'تحقق\nسريع' },
+          { title: 'عُد\nإلى عملك' },
+        ],
+      },
+    },
+
+    reset: {
+      eyebrow: 'تعيين كلمة مرور جديدة',
+      titleA: 'عيّن',
+      titleB: 'كلمة مرور جديدة',
+      subtitle: 'اختر كلمة مرور آمنة لحسابك في Globiq.',
+      password: 'كلمة المرور الجديدة',
+      confirm: 'تأكيد كلمة المرور',
+      hint: 'استخدم 12 حرفاً على الأقل تشمل حرفاً ورقماً.',
+      ruleUpper: 'حرف كبير (A–Z)',
+      ruleNumber: 'رقم (0–9)',
+      ruleLength: 'الحد الأدنى (12+)',
+      submit: 'تعيين كلمة المرور',
+      remembered: 'تذكّرت كلمة المرور؟',
+      signIn: 'تسجيل الدخول',
+      brand: {
+        titleA: 'قوِّ',
+        titleB: 'حسابك في Globiq',
+        lead: 'عيّن كلمة مرور جديدة وآمنة لتحافظ على حسابك وتواصل رحلتك في التجارة العالمية.',
+        features: [
+          { title: 'آمن', text: 'حافظ على\nحسابك محمياً' },
+          { title: 'بسيط', text: 'جهّزها\nفي ثوانٍ' },
+          { title: 'تابع', text: 'ارجع إلى\nعمليات التجارة' },
+        ],
+      },
+    },
+
+    signup: {
+      eyebrow: 'إنشاء حساب',
+      titleA: 'أنشئ',
+      titleB: 'حسابك في Globiq',
+      subtitle: 'انضم إلى Globiq وابدأ رحلتك في التجارة العالمية.',
+      fullName: 'الاسم الكامل',
+      email: 'البريد الإلكتروني للعمل',
+      password: 'كلمة المرور',
+      confirm: 'تأكيد كلمة المرور',
+      hint: 'استخدم 12 حرفاً على الأقل تشمل حرفاً ورقماً.',
+      agreeBefore: 'أوافق على',
+      terms: 'شروط الخدمة',
+      and: 'و',
+      privacy: 'سياسة الخصوصية',
+      submit: 'إنشاء الحساب',
+      or: 'أو سجّل عبر',
+      google: 'المتابعة عبر Google',
+      microsoft: 'المتابعة عبر Microsoft',
+      brand: {
+        titleA: 'انضم إلى Globiq اليوم.',
+        titleB: 'وسّع تجارتك العالمية.',
+        lead: 'أنشئ حسابك في Globiq للوصول إلى موردين موثوقين وإدارة مستندات التجارة واتخاذ قرارات أذكى.',
+        features: [
+          { title: 'موردون موثوقون', text: 'تواصل حول العالم' },
+          { title: 'إدارة التجارة', text: 'نظّم بسهولة' },
+          { title: 'رؤى السوق', text: 'قرارات مبنية\nعلى البيانات' },
+        ],
+      },
+    },
+
+    msg: {
+      emailRequired: 'من فضلك أدخل بريدك الإلكتروني.',
+      emailInvalid: 'من فضلك أدخل بريداً إلكترونياً صحيحاً.',
+      passwordRequired: 'من فضلك أدخل كلمة المرور.',
+      nameRequired: 'من فضلك أدخل اسمك الكامل.',
+      passwordRules: 'استخدم 12 حرفاً على الأقل تشمل حرفاً ورقماً.',
+      passwordUpper: 'أضف حرفاً كبيراً واحداً على الأقل (A–Z).',
+      confirmRequired: 'من فضلك أكّد كلمة المرور.',
+      passwordMatch: 'كلمتا المرور غير متطابقتين.',
+      termsRequired: 'من فضلك وافق على شروط الخدمة وسياسة الخصوصية.',
+      demoSignIn: 'نموذج تسجيل الدخول يعمل، لكنه غير متصل بالخادم بعد.',
+      accountCreated: 'تم إنشاء حسابك. سجّل الدخول للمتابعة.',
+      passwordUpdated: 'تم تحديث كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.',
+      socialSoon: 'تسجيل الدخول عبر الحسابات الاجتماعية غير متاح بعد.',
+      failed: 'حدث خطأ ما. حاول مرة أخرى.',
+    },
+  },
+}
+
+export const AUTH_LANGS = Object.keys(AUTH_TEXT)

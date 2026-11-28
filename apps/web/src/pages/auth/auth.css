@@ -1,0 +1,1981 @@
+/* ============================================================
+   Auth screens: Sign In, Create Account, Forgot / Set password.
+
+   Sizes use "dp" = one pixel of the supplied design (1672 x 941).
+   vite.config.js turns 22dp into calc(22 * var(--u)), and --u is
+   the size of one design pixel for the current window, so the whole
+   screen keeps its proportions on every desktop size.
+   ============================================================ */
+
+.auth {
+  /* One design pixel */
+  /* the card is a little smaller than the window, so the fixed world map shows around it */
+  --u: calc(min(calc(100vw / 1672), calc(100vh / 941)) * 1);
+
+  /* Colours sampled from the supplied designs */
+  --a-green: #174c0e;
+  --a-green-deep: #123d0b;
+  --a-maroon: #7c0819;
+  --a-maroon-btn: #7c0719;
+  --a-maroon-hover: #650615;
+  --a-ink: #141b2c;
+  --a-muted: #5d5d5e;
+  --a-placeholder: #696969;
+  --a-panel: #fbf9f7;
+  --a-field: #fdfbfa;
+  --a-line: #d6d3d0;
+  --a-tint: #f1f0e3;
+  --a-tint-line: #e5e4d3;
+
+  --a-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --a-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
+  --a-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  /* the table the map lies on (the map is drawn over it, see TradeMap.jsx) */
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, #fffdf9 0%, rgba(255, 253, 249, 0) 70%),
+    linear-gradient(180deg, #f4ede5 0%, #e9dfd4 100%);
+  color: var(--a-ink);
+  font-family: var(--a-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.auth *,
+.auth *::before,
+.auth *::after {
+  box-sizing: border-box;
+}
+
+/* :where() keeps these resets weaker than every class rule below */
+:where(.auth) :is(h1, h2, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.auth) ul {
+  list-style: none;
+}
+
+.auth svg {
+  display: block;
+  max-width: none;
+}
+
+.auth button {
+  font-family: inherit;
+}
+
+.auth a,
+.auth button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.auth :focus-visible {
+  outline: 2px solid var(--a-maroon);
+  outline-offset: 3px;
+  border-radius: 6dp;
+}
+
+/* ------------------------------------------------------------
+   Per-page measurements (everything in dp)
+   ------------------------------------------------------------ */
+
+/* Sign In (design 1) */
+.auth--signin {
+
+  --form-mt: 42dp;
+  --form-w: 599dp;
+  --eyebrow-size: 22dp;
+  --title-size: 57.4dp;
+  --title-lh: 58dp;
+  --sub-size: 24.2dp;
+  --field-h: 58dp;
+  --field-size: 18.3dp;
+  --btn-h: 64dp;
+  --btn-size: 26dp;
+  --opts-size: 17.8dp;
+  --small-size: 18.5dp;
+  --switch-size: 20.4dp;
+  --social-h: 60dp;
+  --social-size: 17.2dp;
+
+  --m-title: 29.5dp;
+  --m-sub: 11.5dp;
+  --m-fields: 33dp;
+  --m-gap: 13dp;
+  --m-opts: 25dp;
+  --m-btn: 28dp;
+  --m-div: 23dp;
+  --m-social: 19dp;
+  --m-switch: 37dp;
+  --top-size: 18.3dp;
+  --title-b-scale: 1.045;
+  --eyebrow-ls: 0.1em;
+}
+
+/* Forgot password (design 2) */
+.auth--forgot {
+
+  --form-mt: 58dp;
+  --form-w: 676dp;
+  --eyebrow-size: 24dp;
+  --title-size: 52.7dp;
+  --title-lh: 60dp;
+  --sub-size: 27dp;
+  --sub-lh: 35dp;
+  --field-h: 66dp;
+  --field-size: 25.8dp;
+  --btn-h: 72dp;
+  --btn-size: 30.5dp;
+  --switch-size: 22.6dp;
+  --note-h: 84dp;
+  --note-size: 22dp;
+
+  --m-title: 32dp;
+  --m-sub: 20dp;
+  --m-fields: 40dp;
+  --m-gap: 13dp;
+  --m-note: 36dp;
+  --m-btn: 48dp;
+  --m-ruled: 53dp;
+  --m-ruled-text: 36dp;
+  --top-size: 21dp;
+  --title-b-scale: 1;
+  --eyebrow-ls: 0.3em;
+}
+
+/* Set new password (design 3) */
+.auth--reset {
+
+  --form-mt: 43dp;
+  --form-w: 615dp;
+  --eyebrow-size: 20.5dp;
+  --title-size: 61.6dp;
+  --title-lh: 57dp;
+  --sub-size: 21.6dp;
+  --field-h: 58dp;
+  --field-size: 19.5dp;
+  --btn-h: 63dp;
+  --btn-size: 26.4dp;
+  --switch-size: 19.9dp;
+  --note-h: 54dp;
+  --note-size: 19.8dp;
+  --rules-size: 16.2dp;
+
+  --m-title: 30dp;
+  --m-sub: 11dp;
+  --m-fields: 34dp;
+  --m-gap: 15dp;
+  --m-note: 25dp;
+  --m-rules: 19dp;
+  --m-btn: 41dp;
+  --m-ruled: 24dp;
+  --m-ruled-text: 19dp;
+  --top-size: 18.3dp;
+  --title-b-scale: 1.01;
+  --eyebrow-ls: 0.215em;
+}
+
+/* Create account (design 4) */
+.auth--signup {
+
+  --form-mt: 31dp;
+  --form-w: 600dp;
+  --eyebrow-size: 21dp;
+  --title-size: 57.4dp;
+  --title-lh: 53dp;
+  --sub-size: 22dp;
+  --field-h: 50dp;
+  --field-size: 18.4dp;
+  --btn-h: 64dp;
+  --btn-size: 25dp;
+  --small-size: 19.8dp;
+  --note-h: 50dp;
+  --note-size: 18.4dp;
+  --social-h: 59dp;
+  --social-size: 17.2dp;
+
+  --m-title: 22dp;
+  --m-sub: 14dp;
+  --m-fields: 20dp;
+  --m-gap: 11dp;
+  --m-note: 16dp;
+  --m-agree: 19dp;
+  --m-btn: 27dp;
+  --m-div: 23dp;
+  --m-social: 18dp;
+  --top-size: 16.9dp;
+  --title-b-scale: 1;
+  --eyebrow-ls: 0.233em;
+  --divider-size: 18.3dp;
+}
+
+/* ============================================================
+   LEFT SIDE: sky, port, map, text
+   ============================================================ */
+
+.au-brand {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  /* Sky above the picture when the window is taller than the design */
+  background: var(--sky, #b9d3ec);
+}
+
+/* The writing area has the size of the design (948 x 941), bottom aligned.
+   Picture, glow and text all live inside it, so they always stay together. */
+.au-brand__stage {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--pw);
+  height: 941dp;
+  translate: -50% 0;
+}
+
+/* The picture is wider than the stage (mirrored edges) so wide windows look natural */
+.au-brand__bg {
+  position: absolute;
+  top: 0;
+  left: -240dp;
+  width: calc(var(--pw) + 480dp);
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70dp);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 70dp);
+  animation: auth-settle 1.8s var(--a-ease) both;
+}
+
+.au-brand--signin {
+  --pw: 948dp;
+  --sky: linear-gradient(90deg, #aac7e3, #b7d1e9 33%, #c3d8ee 50%, #aac8e3 83%, #96bcdb);
+  --cx: 497dp;
+  --title-top: 330dp;
+  --title-fs: 52.7dp;
+  --title-lh-b: 52dp;
+  --lead-top: 485dp;
+  --lead-w: 700dp;
+  --lead-fs: 21.5dp;
+  --lead-lh: 24dp;
+  --feat-left: 169dp;
+  --feat-top: 573dp;
+  --feat-cols: 212dp 212dp 212dp;
+  --logo-x: 295dp;
+  --logo-y: 168dp;
+  --logo-w: 420dp;
+  --logo-h: 158dp;
+  --title-a-dx: -9dp;
+  --title-b-dx: 3dp;
+  --title-b-scale: 0.987;
+}
+
+.au-brand--forgot {
+  --pw: 867dp;
+  --sky: linear-gradient(90deg, #b8d4f0, #cfe3f6 33%, #c9e0f6 50%, #bad7f2 83%, #93c0e4);
+  --cx: 441dp;
+  --title-top: 237.5dp;
+  --title-fs: 74.4dp;
+  --title-lh-b: 72dp;
+  --lead-top: 402dp;
+  --lead-w: 700dp;
+  --lead-fs: 26.5dp;
+  --lead-lh: 34dp;
+  --feat-left: 122dp;
+  --feat-top: 495dp;
+  --feat-cols: 213dp 213dp 213dp;
+  --logo-x: 262dp;
+  --logo-y: 94dp;
+  --logo-w: 358dp;
+  --logo-h: 130dp;
+  --title-a-dx: -2dp;
+  --title-b-dx: -1dp;
+  --title-b-scale: 1.21;
+}
+
+.au-brand--reset {
+  --pw: 946dp;
+  --sky: linear-gradient(90deg, #aecce9, #b5d1ec 33%, #bdd6ef 50%, #a9c9e7 83%, #adcde9);
+  --cx: 490dp;
+  --title-top: 322dp;
+  --title-fs: 60.4dp;
+  --title-lh-b: 62dp;
+  --lead-top: 463dp;
+  --lead-w: 700dp;
+  --lead-fs: 24.2dp;
+  --lead-lh: 29dp;
+  --feat-left: 183dp;
+  --feat-top: 547dp;
+  --feat-cols: 200dp 192dp 228dp;
+  --logo-x: 295dp;
+  --logo-y: 168dp;
+  --logo-w: 420dp;
+  --logo-h: 158dp;
+  --title-a-dx: -10dp;
+  --title-b-dx: -8dp;
+  --title-b-scale: 1.135;
+  --lead-dx: -10dp;
+}
+
+.au-brand--signup {
+  --pw: 946dp;
+  --sky: linear-gradient(90deg, #a8c7e8, #b7d2ee 33%, #c0d8f2 50%, #a6c8e9 83%, #92bce1);
+  --cx: 497dp;
+  --title-top: 335.5dp;
+  --title-fs: 57.1dp;
+  --title-lh-b: 54dp;
+  --lead-top: 490dp;
+  --lead-w: 700dp;
+  --lead-fs: 21.4dp;
+  --lead-lh: 25dp;
+  --feat-left: 150dp;
+  --feat-top: 578dp;
+  --feat-cols: 233dp 232dp 230dp;
+  --logo-x: 295dp;
+  --logo-y: 168dp;
+  --logo-w: 420dp;
+  --logo-h: 158dp;
+  --title-a-dx: -5dp;
+  --title-b-dx: 0dp;
+  --title-b-scale: 0.867;
+  --lead-dx: -5dp;
+}
+
+/* ---------- Soft pulse around the glowing cities ---------- */
+
+.au-brand__pulses {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pw);
+  height: 360dp;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.au-brand__pulse {
+  fill: none;
+  stroke: rgba(255, 214, 140, 0.95);
+  stroke-width: 2.500;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: auth-ring 2.800s ease-out infinite;
+}
+
+/* ---------- Logo (part of the picture; this is its click area) ---------- */
+
+.au-brand__logo {
+  position: absolute;
+  left: var(--logo-x);
+  top: var(--logo-y);
+  width: var(--logo-w);
+  height: var(--logo-h);
+  display: block;
+}
+
+.au-brand__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  user-select: none;
+}
+
+/* ---------- Headline ---------- */
+
+.au-brand__title {
+  position: absolute;
+  top: var(--title-top);
+  left: calc(var(--cx) - 400dp);
+  width: 800dp;
+  font-family: var(--a-serif);
+  font-size: var(--title-fs);
+  font-weight: 800;
+  line-height: var(--title-lh-b);
+  letter-spacing: -0.005em;
+  text-align: center;
+}
+
+.au-brand__title span {
+  display: block;
+  animation: auth-rise 0.9s var(--a-ease) both;
+}
+
+.au-brand__title-a {
+  translate: var(--title-a-dx, 0) 0;
+  color: var(--a-green);
+  animation-delay: 0.2s;
+}
+
+.au-brand__title-b {
+  translate: var(--title-b-dx, 0) 0;
+  font-size: calc(var(--title-fs) * var(--title-b-scale, 1));
+  color: var(--a-maroon);
+  animation-delay: 0.3s;
+}
+
+.au-brand__lead {
+  position: absolute;
+  top: var(--lead-top);
+  left: calc(var(--cx) + var(--lead-dx, 0dp) - var(--lead-w) / 2);
+  width: var(--lead-w);
+  font-size: var(--lead-fs);
+  line-height: var(--lead-lh);
+  font-weight: 400;
+  text-align: center;
+  color: var(--a-ink);
+  white-space: pre-line;
+  animation: auth-rise 0.9s var(--a-ease) 0.4s both;
+}
+
+/* ---------- Three highlights ---------- */
+
+.au-brand__features {
+  position: absolute;
+  top: var(--feat-top);
+  left: var(--feat-left);
+  display: grid;
+  grid-template-columns: var(--feat-cols);
+}
+
+.au-brand__feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: auth-rise 0.9s var(--a-ease) both;
+}
+
+.au-brand__feature:nth-child(1) {
+  animation-delay: 0.5s;
+}
+
+.au-brand__feature:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.au-brand__feature:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.au-brand__feature + .au-brand__feature::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 19dp;
+  width: 1.500dp;
+  height: 93dp;
+  background: rgba(40, 45, 55, 0.5);
+}
+
+.au-brand__feature-icon {
+  display: grid;
+  place-items: center;
+  color: var(--a-green);
+}
+
+.au-brand__feature strong {
+  display: block;
+  font-weight: 600;
+  color: var(--a-maroon);
+  white-space: nowrap;
+}
+
+.au-brand__feature small {
+  display: block;
+  color: var(--a-ink);
+  white-space: nowrap;
+}
+
+/* Sign in and Create account: icon on a white tile, one-line titles */
+.au-brand--signin .au-brand__feature-icon,
+.au-brand--signup .au-brand__feature-icon,
+.au-brand--forgot .au-brand__feature-icon {
+  width: 66dp;
+  height: 63dp;
+  border-radius: 15dp;
+  background: #fff;
+  box-shadow:
+    0 4dp 14dp rgba(30, 40, 60, 0.12),
+    0 0 0 1dp rgba(30, 40, 60, 0.04);
+}
+
+.au-brand--signin .au-brand__feature-icon svg {
+  width: 46dp;
+  height: 46dp;
+}
+
+.au-brand--forgot .au-brand__feature-icon svg {
+  width: 42dp;
+  height: 42dp;
+}
+
+.au-brand--signup .au-brand__feature-icon {
+  width: 60dp;
+  height: 58dp;
+  border-radius: 13dp;
+}
+
+.au-brand--signup .au-brand__feature-icon svg {
+  width: 40dp;
+  height: 40dp;
+}
+
+.au-brand--signin .au-brand__feature strong,
+.au-brand--forgot .au-brand__feature strong {
+  margin-top: 2dp;
+  font-size: 23dp;
+  line-height: 26dp;
+}
+
+.au-brand--signin .au-brand__feature small {
+  margin-top: 0;
+  font-size: 15.300dp;
+  line-height: 20dp;
+}
+
+.au-brand--signup .au-brand__feature strong {
+  margin-top: 10dp;
+  font-size: 19.8dp;
+  line-height: 26dp;
+}
+
+.au-brand--signup .au-brand__feature small {
+  margin-top: 4dp;
+  font-size: 15.1dp;
+  line-height: 18dp;
+}
+
+.au-brand--signup .au-brand__feature + .au-brand__feature::before {
+  top: 17dp;
+  height: 90dp;
+}
+
+/* Forgot password: tiles with two-line titles */
+.au-brand--forgot .au-brand__feature strong {
+  margin-top: 8dp;
+  font-size: 22dp;
+  line-height: 25dp;
+  font-weight: 600;
+}
+
+.au-brand--forgot .au-brand__feature + .au-brand__feature::before {
+  top: 20dp;
+  height: 97dp;
+}
+
+/* Set new password: bare outline icons */
+.au-brand--reset .au-brand__feature-icon svg {
+  width: 44dp;
+  height: 44dp;
+}
+
+.au-brand--reset .au-brand__feature strong {
+  margin-top: 5dp;
+  font-size: 24dp;
+  line-height: 30dp;
+}
+
+.au-brand--reset .au-brand__feature small {
+  margin-top: 5dp;
+  font-size: 17dp;
+  line-height: 21dp;
+}
+
+.au-brand--reset .au-brand__feature + .au-brand__feature::before {
+  top: 9dp;
+  height: 101dp;
+}
+
+/* ============================================================
+   RIGHT SIDE: top bar and form
+   ============================================================ */
+
+.au-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  /* the picture and the form are two equal halves of ONE block */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: calc(1672 * var(--u));
+  height: calc(941 * var(--u));
+  overflow: hidden;
+  border-radius: 30dp;
+  background: var(--a-panel);
+  box-shadow:
+    0 2dp 6dp rgba(60, 40, 30, 0.1),
+    0 24dp 60dp rgba(60, 40, 30, 0.22),
+    0 60dp 120dp rgba(60, 40, 30, 0.18);
+  animation: auth-shell-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes auth-shell-in {
+  from {
+    opacity: 0;
+    translate: 0 24dp;
+    scale: 0.985;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.auth__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--a-panel);
+}
+
+/* ---------- World map behind the form (see TradeMap.jsx) ---------- */
+
+/* The whole window; the card hides most of it, so the map shows around the card */
+.au-map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The map lies on a table seen from above and in front */
+/* The map lies on a table seen from above and in front */
+.au-map__table {
+  /* A fixed size in real pixels (not in dp): when the window gets smaller the card
+     shrinks but the map keeps its size, so only its edges are cut off. */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(1800px, 108vw);
+  height: max(1000px, 108vh);
+  transform-origin: 50% 55%;
+  transform: translate(-50%, -50%) perspective(1500px) rotateX(calc(30deg + var(--tilt-x, 0deg))) rotateY(var(--tilt-y, 0deg)) scale(1.08);
+  will-change: transform;
+}
+
+.au-map__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.au-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 33dp;
+  padding-top: 58dp;
+  min-height: 110dp;
+  animation: auth-fade 0.8s ease 0.1s both;
+}
+
+.auth--forgot .au-topbar {
+  gap: 76dp;
+  padding-top: 50dp;
+  min-height: 104dp;
+  padding-inline-start: 38dp;
+}
+
+.auth--signup .au-topbar {
+  gap: 34dp;
+  padding-top: 26dp;
+  min-height: 72dp;
+}
+
+.au-topbar__divider {
+  width: 1.500dp;
+  height: 27dp;
+  background: #d3cfca;
+}
+
+.au-topbar__text {
+  font-size: var(--top-size);
+  font-weight: 500;
+  color: var(--a-ink);
+  white-space: nowrap;
+}
+
+a.topbar__text:hover {
+  color: var(--a-maroon);
+}
+
+.au-topbar__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14dp;
+  height: 53dp;
+  padding: 0 21dp 0 23dp;
+  border: 1.600dp solid var(--a-green);
+  border-radius: 999dp;
+  font-size: var(--top-size);
+  font-weight: 600;
+  color: var(--a-green);
+  white-space: nowrap;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.au-topbar__button:hover {
+  background: var(--a-green);
+  color: #fff;
+}
+
+.au-topbar__button .au-arrow {
+  width: 25dp;
+  height: 25dp;
+}
+
+.au-topbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8dp;
+  margin-inline-start: -13dp;
+  font-size: calc(var(--top-size) * 1.08);
+  font-weight: 700;
+  color: var(--a-green);
+  white-space: nowrap;
+}
+
+.au-topbar__link .au-arrow {
+  width: 22dp;
+  height: 22dp;
+}
+
+.au-topbar__link:hover {
+  color: var(--a-maroon);
+}
+
+/* ---------- Language ---------- */
+
+.au-lang {
+  position: relative;
+}
+
+.au-lang__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 11dp;
+  height: 53dp;
+  padding: 0 18dp 0 16dp;
+  border: 0;
+  border-radius: 999dp;
+  background: #fff;
+  box-shadow:
+    0 3dp 14dp rgba(35, 30, 25, 0.1),
+    0 0 0 1dp rgba(35, 30, 25, 0.04);
+  font-size: var(--top-size);
+  font-weight: 500;
+  color: var(--a-ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.auth--signup .au-lang__button {
+  height: 46dp;
+  gap: 11dp;
+}
+
+.au-lang__globe {
+  width: 28dp;
+  height: 28dp;
+  color: var(--a-green);
+}
+
+.auth--signup .au-lang__globe {
+  width: 27dp;
+  height: 27dp;
+}
+
+.au-lang__chevron {
+  width: 20dp;
+  height: 20dp;
+  transition: rotate 0.25s var(--a-ease);
+}
+
+.au-lang__chevron.au-is-open {
+  rotate: 180deg;
+}
+
+.au-lang__menu {
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 0;
+  top: calc(100% + 8dp);
+  min-width: 100%;
+  padding: 6dp;
+  background: #fff;
+  border-radius: 18dp;
+  box-shadow:
+    0 14dp 34dp rgba(35, 30, 25, 0.16),
+    0 0 0 1dp rgba(35, 30, 25, 0.05);
+  animation: auth-pop 0.2s var(--a-ease) both;
+}
+
+.au-lang__menu button {
+  width: 100%;
+  padding: 10dp 16dp;
+  border: 0;
+  border-radius: 12dp;
+  background: none;
+  font-size: 19dp;
+  text-align: start;
+  color: var(--a-ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.au-lang__menu button:hover,
+.au-lang__menu button[aria-selected='true'] {
+  background: #f1efe8;
+}
+
+/* ============================================================
+   FORM
+   ============================================================ */
+
+.auth__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 0;
+}
+
+.au-form {
+  width: var(--form-w);
+  max-width: 100%;
+  margin-top: var(--form-mt);
+}
+
+.au-form > * {
+  animation: auth-rise 0.95s var(--a-ease) both;
+  animation-delay: calc(240ms + var(--i, 0) * 70ms);
+}
+
+.au-form > *:nth-child(1) { --i: 0; }
+.au-form > *:nth-child(2) { --i: 1; }
+.au-form > *:nth-child(3) { --i: 2; }
+.au-form > *:nth-child(4) { --i: 3; }
+.au-form > *:nth-child(5) { --i: 4; }
+.au-form > *:nth-child(6) { --i: 5; }
+.au-form > *:nth-child(7) { --i: 6; }
+.au-form > *:nth-child(8) { --i: 7; }
+.au-form > *:nth-child(9) { --i: 8; }
+.au-form > *:nth-child(10) { --i: 9; }
+.au-form > *:nth-child(11) { --i: 10; }
+.au-form > *:nth-child(12) { --i: 11; }
+
+/* ---------- Heading ---------- */
+
+.au-form__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22dp;
+  height: 24dp;
+  font-size: var(--eyebrow-size);
+  font-weight: 700;
+  letter-spacing: var(--eyebrow-ls, 0.3em);
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--a-green);
+}
+
+.au-form__eyebrow::before,
+.au-form__eyebrow::after {
+  content: '';
+  width: 112dp;
+  height: 1.800dp;
+  background: var(--a-green);
+}
+
+.au-form__eyebrow span {
+  margin-inline-end: calc(var(--eyebrow-ls, 0.3em) * -1);
+}
+
+.au-form__title {
+  margin-top: var(--m-title);
+  font-family: var(--a-serif);
+  font-size: var(--title-size);
+  font-weight: 800;
+  line-height: var(--title-lh);
+  letter-spacing: -0.005em;
+  text-align: center;
+}
+
+.au-form__title span {
+  display: block;
+}
+
+.au-form__title--inline {
+  white-space: nowrap;
+}
+
+.au-form__title--inline span {
+  display: inline;
+}
+
+.au-form__title-a {
+  color: var(--a-green);
+}
+
+.au-form__title-b {
+  font-size: calc(var(--title-size) * var(--title-b-scale, 1));
+  color: var(--a-maroon);
+}
+
+.au-form__subtitle {
+  margin-top: var(--m-sub);
+  font-size: var(--sub-size);
+  line-height: var(--sub-lh, 31dp);
+  font-weight: 400;
+  text-align: center;
+  color: var(--a-ink);
+  text-wrap: balance;
+}
+
+.auth--forgot .au-form__subtitle {
+  max-width: 620dp;
+  margin-inline: auto;
+  text-wrap: wrap;
+}
+
+/* ---------- Fields ---------- */
+
+.au-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--m-gap);
+  margin-top: var(--m-fields);
+}
+
+.au-field__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--field-h);
+  background: var(--a-field);
+  border: 1.500dp solid var(--a-line);
+  border-radius: 999dp;
+  cursor: text;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.au-field__box:hover {
+  border-color: #c4c0bb;
+}
+
+.au-field__box:focus-within {
+  border-color: var(--a-green);
+  box-shadow: 0 0 0 4dp rgba(36, 89, 31, 0.12);
+}
+
+.au-field--error .au-field__box {
+  border-color: var(--a-maroon);
+  box-shadow: 0 0 0 4dp rgba(123, 10, 31, 0.08);
+}
+
+.au-field__icon {
+  position: absolute;
+  inset-inline-start: 25dp;
+  display: grid;
+  color: var(--a-green);
+  pointer-events: none;
+}
+
+.au-field__icon svg {
+  width: 30dp;
+  height: 30dp;
+}
+
+.au-field__box::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 73dp;
+  top: 50%;
+  width: 1.500dp;
+  height: 30dp;
+  translate: 0 -50%;
+  background: #e5e2de;
+}
+
+.au-field__input {
+  width: 100%;
+  height: 100%;
+  padding-inline: 88dp 66dp;
+  border: 0;
+  border-radius: 999dp;
+  background: transparent;
+  font-size: var(--field-size);
+  font-weight: 400;
+  color: var(--a-ink);
+  outline: 0;
+}
+
+.au-field__input::placeholder {
+  color: var(--a-placeholder);
+  opacity: 1;
+}
+
+/* Browsers colour auto-filled fields; keep ours calm */
+.au-field__input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px var(--a-field) inset;
+  -webkit-text-fill-color: var(--a-ink);
+}
+
+.au-field__toggle {
+  position: absolute;
+  inset-inline-end: 22dp;
+  display: grid;
+  place-items: center;
+  width: 38dp;
+  height: 38dp;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--a-green);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.au-field__toggle:hover {
+  background: rgba(36, 89, 31, 0.08);
+}
+
+.au-field__toggle svg {
+  width: 30dp;
+  height: 30dp;
+}
+
+.au-field__error {
+  margin: 8dp 0 0;
+  padding-inline: 26dp;
+  font-size: 15.500dp;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--a-maroon);
+  animation: auth-fade 0.25s ease both;
+}
+
+/* ---------- Hint / message box ---------- */
+
+.au-note {
+  display: flex;
+  align-items: center;
+  gap: 18dp;
+  min-height: var(--note-h, 54dp);
+  margin-top: var(--m-note, 18dp);
+  padding: 8dp 26dp;
+  border-radius: 14dp;
+  background: var(--a-tint);
+  font-size: var(--note-size, 19.500dp);
+  line-height: 1.38;
+  color: var(--a-ink);
+}
+
+.au-note p {
+  flex: 1;
+  min-width: 0;
+}
+
+.au-note__icon {
+  flex: none;
+  width: 30dp;
+  height: 30dp;
+  color: var(--a-green);
+}
+
+.au-note--success {
+  background: #e7f0dc;
+}
+
+.au-note--error {
+  background: #f8e8ea;
+  color: #5c0716;
+}
+
+.au-note--error .au-note__icon {
+  color: var(--a-maroon);
+}
+
+.auth--signin .au-note,
+.auth--signup .au-note--error,
+.auth--signup .au-note--success {
+  min-height: 0;
+  font-size: 17dp;
+}
+
+.auth--signin .au-note__icon,
+.auth--signup .au-note--error .au-note__icon {
+  width: 26dp;
+  height: 26dp;
+}
+
+.auth--signin .au-form__subtitle + .au-note {
+  margin-top: 22dp;
+  margin-bottom: -10dp;
+}
+
+.auth--signin .au-form__options + .au-note {
+  margin-top: 18dp;
+  margin-bottom: -6dp;
+}
+
+.auth--signup .au-agree + .au-note {
+  margin-top: 16dp;
+  margin-bottom: -8dp;
+}
+
+/* ---------- Check boxes ---------- */
+
+.au-form__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16dp;
+  margin-top: var(--m-opts);
+  font-size: var(--opts-size);
+}
+
+.au-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 15dp;
+  cursor: pointer;
+  user-select: none;
+}
+
+.au-check input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.au-check__box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 23dp;
+  height: 23dp;
+  border: 1.800dp solid #5f6264;
+  border-radius: 5dp;
+  background: var(--a-field);
+  color: #fff;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.au-check__box svg {
+  width: 15dp;
+  height: 15dp;
+  scale: 0.4;
+  opacity: 0;
+  transition:
+    scale 0.2s var(--a-ease),
+    opacity 0.2s;
+}
+
+.au-check input:checked + .au-check__box {
+  background: var(--a-green);
+  border-color: var(--a-green);
+}
+
+.au-check input:checked + .au-check__box svg {
+  scale: 1;
+  opacity: 1;
+}
+
+.au-check input:focus-visible + .au-check__box {
+  outline: 2px solid var(--a-maroon);
+  outline-offset: 3px;
+}
+
+.au-form__forgot {
+  font-weight: 600;
+  color: var(--a-maroon);
+}
+
+.au-form__forgot:hover {
+  text-decoration: underline;
+}
+
+/* Create account: terms row */
+.au-agree {
+  margin-top: var(--m-agree);
+  font-size: var(--small-size);
+}
+
+.au-agree .au-check {
+  align-items: center;
+}
+
+.au-agree__link {
+  color: var(--a-maroon);
+  text-decoration: underline;
+  text-underline-offset: 3dp;
+}
+
+.au-agree__link:hover {
+  color: var(--a-maroon-hover);
+}
+
+.au-agree--error .au-check__box {
+  border-color: var(--a-maroon);
+}
+
+.au-agree .au-field__error {
+  padding-inline: 38dp 0;
+  margin-top: 6dp;
+}
+
+/* ---------- Password rules (Set new password) ---------- */
+
+.au-rules {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--m-rules);
+  font-size: var(--rules-size);
+  color: var(--a-ink);
+}
+
+.au-rules li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9dp;
+  white-space: nowrap;
+}
+
+.au-rules li + li {
+  margin-inline-start: 40dp;
+}
+
+.au-rules li + li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -21dp;
+  top: 50%;
+  width: 1.500dp;
+  height: 26dp;
+  translate: 0 -50%;
+  background: #ddd9d4;
+}
+
+.au-rules svg {
+  width: 24dp;
+  height: 24dp;
+  color: #aeaaa4;
+  transition: color 0.25s;
+}
+
+.au-rules li.au-is-met svg {
+  color: var(--a-green);
+}
+
+/* ---------- Main button ---------- */
+
+.au-btn-main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14dp;
+  width: 100%;
+  height: var(--btn-h);
+  margin-top: var(--m-btn);
+  border: 0;
+  border-radius: 999dp;
+  background: var(--a-maroon-btn);
+  font-size: var(--btn-size);
+  font-weight: 500;
+  color: #fff;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s var(--a-ease),
+    box-shadow 0.2s;
+}
+
+.au-btn-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+  translate: -120% 0;
+  animation: auth-sheen 1.1s ease 1.1s 1 both;
+  pointer-events: none;
+}
+
+.au-btn-main:hover {
+  background: var(--a-maroon-hover);
+  box-shadow: 0 8dp 22dp rgba(123, 7, 25, 0.28);
+}
+
+.au-btn-main:active {
+  transform: scale(0.992);
+}
+
+.au-btn-main:disabled {
+  opacity: 0.8;
+  cursor: progress;
+}
+
+.au-btn-main .au-arrow {
+  width: 28dp;
+  height: 28dp;
+  transition: translate 0.25s var(--a-ease);
+}
+
+.au-btn-main:hover .au-arrow {
+  translate: 5dp 0;
+}
+
+.au-btn-main__spinner {
+  width: 24dp;
+  height: 24dp;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: auth-spin 0.7s linear infinite;
+}
+
+/* ---------- "Or continue with" and social buttons ---------- */
+
+.au-divider {
+  display: flex;
+  align-items: center;
+  gap: 24dp;
+  margin-top: var(--m-div);
+  font-size: var(--divider-size, var(--small-size));
+  line-height: 24dp;
+  color: var(--a-ink);
+}
+
+.au-divider::before,
+.au-divider::after {
+  content: '';
+  flex: 1;
+  height: 1.500dp;
+  background: #cfd0d0;
+}
+
+.au-social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 21dp;
+  margin-top: var(--m-social);
+}
+
+.au-btn-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16dp;
+  height: var(--social-h);
+  padding: 0 14dp;
+  border: 0;
+  border-radius: 999dp;
+  background: #fff;
+  box-shadow:
+    0 3dp 12dp rgba(40, 30, 20, 0.1),
+    0 0 0 1dp rgba(40, 30, 20, 0.04);
+  font-size: var(--social-size);
+  font-weight: 500;
+  color: var(--a-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--a-ease),
+    box-shadow 0.2s;
+}
+
+.au-btn-social:hover {
+  transform: translateY(-2dp);
+  box-shadow:
+    0 8dp 20dp rgba(40, 30, 20, 0.14),
+    0 0 0 1dp rgba(40, 30, 20, 0.05);
+}
+
+.au-btn-social svg {
+  flex: none;
+  width: 31dp;
+  height: 31dp;
+}
+
+/* ---------- Bottom line ("Don't have an account? Sign up") ---------- */
+
+.au-form__switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18dp;
+  margin-top: var(--m-switch, 30dp);
+  font-size: var(--switch-size);
+  line-height: 30dp;
+  color: var(--a-ink);
+}
+
+.au-form__switch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11dp;
+  font-weight: 700;
+  color: var(--a-green);
+}
+
+.au-form__switch-link .au-arrow {
+  width: 26dp;
+  height: 26dp;
+  transition: translate 0.25s var(--a-ease);
+}
+
+.au-form__switch-link:hover {
+  color: var(--a-maroon);
+}
+
+.au-form__switch-link:hover .au-arrow {
+  translate: 4dp 0;
+}
+
+.au-form__switch--ruled {
+  margin-top: var(--m-ruled);
+  padding-top: var(--m-ruled-text);
+  border-top: 1.500dp solid #e7e3df;
+}
+
+/* Arabic letters are heavier and taller than Latin ones */
+[dir='rtl'] .au-brand__title-a {
+  font-size: calc(var(--title-fs) * 1);
+}
+
+[dir='rtl'] .au-brand__title-b {
+  font-size: calc(var(--title-fs) * var(--title-b-scale, 1) * 1);
+}
+
+[dir='rtl'] .au-brand__lead {
+  line-height: calc(var(--lead-lh) * 1.3);
+  font-size: calc(var(--lead-fs) * 0.94);
+}
+
+[dir='rtl'] .au-form__subtitle {
+  line-height: 1.55;
+}
+
+/* Arrows point the other way in right-to-left languages */
+[dir='rtl'] .au-arrow {
+  scale: -1 1;
+}
+
+[dir='rtl'] .au-btn-main:hover .au-arrow,
+[dir='rtl'] .au-form__switch-link:hover .au-arrow {
+  translate: -5dp 0;
+}
+
+[dir='rtl'] .au-form__eyebrow,
+[dir='rtl'] .au-form__eyebrow span {
+  letter-spacing: 0;
+  margin-inline-end: 0;
+}
+
+[dir='rtl'] .au-brand__title,
+[dir='rtl'] .au-form__title {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+[dir='rtl'] .au-brand__title {
+  line-height: 1.3;
+}
+
+/* ============================================================
+   PLANE ANIMATION LAYER
+   ============================================================ */
+
+.auth__fx {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  pointer-events: none;
+}
+
+.auth__fx.au-is-on {
+  display: block;
+  pointer-events: auto;
+  cursor: progress;
+}
+
+/* The canvas is drawn at half size and stretched: smoke is soft anyway */
+.auth__fx-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.auth__fx-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform: translate(-9999px, -9999px);
+  transform-origin: 50% 50%;
+  will-change: transform;
+  filter: drop-shadow(0 14px 14px rgba(70, 20, 30, 0.28));
+  user-select: none;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16dp);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes auth-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes auth-settle {
+  from {
+    scale: 1.08;
+    opacity: 0.6;
+  }
+
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes auth-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes auth-sheen {
+  to {
+    translate: 120% 0;
+  }
+}
+
+@keyframes auth-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes auth-pulse {
+  0%,
+  100% {
+    scale: 0.88;
+    opacity: 0.85;
+  }
+
+  50% {
+    scale: 1.16;
+    opacity: 1;
+  }
+}
+
+@keyframes auth-ring {
+  0% {
+    scale: 0.7;
+    opacity: 0.85;
+  }
+
+  100% {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+
+@keyframes auth-spark {
+  from {
+    stroke-dashoffset: 7;
+  }
+
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* ============================================================
+   PHONES AND TABLETS (single column)
+   ============================================================ */
+
+@media (max-width: 1099px) {
+  .auth,
+  .auth.auth--signin,
+  .auth.auth--forgot,
+  .auth.auth--reset,
+  .auth.auth--signup {
+    /* One design pixel on a phone: 1px at 390px wide */
+    --u: clamp(0.84px, calc(100vw / 390), 1.25px);
+
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+    overflow-x: clip;
+    background: var(--a-panel);
+
+    --form-mt: 26dp;
+    --form-w: min(100%, 600px);
+    --eyebrow-size: 13dp;
+    --title-size: 34dp;
+    --title-lh: 40dp;
+    --sub-size: 15.500dp;
+    --sub-lh: 22dp;
+    --field-h: 54dp;
+    --field-size: 16dp;
+    --btn-h: 56dp;
+    --btn-size: 18dp;
+    --opts-size: 14.500dp;
+    --small-size: 14dp;
+    --switch-size: 15dp;
+    --social-h: 52dp;
+    --social-size: 14.500dp;
+    --note-h: 0dp;
+    --note-size: 14dp;
+    --rules-size: 13.500dp;
+
+    --m-title: 18dp;
+    --m-sub: 10dp;
+    --m-fields: 24dp;
+    --m-gap: 12dp;
+    --m-opts: 20dp;
+    --m-btn: 22dp;
+    --m-div: 22dp;
+    --m-social: 16dp;
+    --m-switch: 26dp;
+    --m-note: 14dp;
+    --m-rules: 16dp;
+    --m-agree: 18dp;
+    --m-ruled: 24dp;
+    --m-ruled-text: 20dp;
+  }
+
+  .au-shell {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .au-map {
+    display: none;
+  }
+
+  /* Top picture shrinks to a banner: the stage keeps its design size and is scaled down */
+  .au-brand,
+  .au-brand.au-brand--signin,
+  .au-brand.au-brand--forgot,
+  .au-brand.au-brand--reset,
+  .au-brand.au-brand--signup {
+    height: 204dp;
+  }
+
+  .au-brand__stage {
+    top: 0;
+    bottom: auto;
+    scale: 0.5;
+    transform-origin: 50% 0;
+  }
+
+  /* keep the picture's own proportions; fade its (mirrored) outer parts into the sky */
+  .au-brand__bg {
+    -webkit-mask-image: linear-gradient(90deg, transparent 215dp, #000 375dp, #000 calc(100% - 375dp), transparent calc(100% - 215dp));
+    mask-image: linear-gradient(90deg, transparent 215dp, #000 375dp, #000 calc(100% - 375dp), transparent calc(100% - 215dp));
+  }
+
+  .au-brand__title,
+  .au-brand__lead,
+  .au-brand__features {
+    display: none;
+  }
+
+  .auth__panel {
+    z-index: 2;
+    margin-top: -34dp;
+    padding-bottom: 36dp;
+    border-radius: 30dp 30dp 0 0;
+    box-shadow: 0 -10dp 30dp rgba(30, 40, 60, 0.12);
+  }
+
+  .au-topbar,
+  .auth--forgot .au-topbar,
+  .auth--signup .au-topbar {
+    justify-content: space-between;
+    gap: 12dp;
+    min-height: 0;
+    padding: 20dp 20dp 0;
+  }
+
+  .au-topbar__divider,
+  .au-topbar__text:not(.au-topbar__text--link) {
+    display: none;
+  }
+
+  .au-topbar__text,
+  .auth--signup .au-topbar__text {
+    font-size: 15dp;
+  }
+
+  .au-topbar__button {
+    height: 42dp;
+    gap: 8dp;
+    padding: 0 16dp;
+    font-size: 14.500dp;
+  }
+
+  .au-topbar__button .au-arrow,
+  .au-topbar__link .au-arrow {
+    width: 18dp;
+    height: 18dp;
+  }
+
+  .au-topbar__link {
+    margin: 0;
+    font-size: 15.500dp;
+  }
+
+  .au-lang__button,
+  .auth--signup .au-lang__button {
+    height: 42dp;
+    gap: 9dp;
+    padding: 0 14dp 0 12dp;
+    font-size: 14.500dp;
+  }
+
+  .au-lang__globe,
+  .auth--signup .au-lang__globe {
+    width: 22dp;
+    height: 22dp;
+  }
+
+  .au-lang__chevron {
+    width: 17dp;
+    height: 17dp;
+  }
+
+  .au-lang__menu button {
+    font-size: 15dp;
+  }
+
+  .au-form {
+    padding-inline: 22dp;
+  }
+
+
+  .au-form__eyebrow {
+    gap: 12dp;
+    height: 20dp;
+  }
+
+  .au-form__eyebrow::before,
+  .au-form__eyebrow::after {
+    width: 38dp;
+  }
+
+  .au-form__title--inline {
+    white-space: normal;
+  }
+
+  .au-form__title--inline span {
+    display: block;
+  }
+
+  .au-field__icon {
+    inset-inline-start: 18dp;
+  }
+
+  .au-field__icon svg,
+  .au-field__toggle svg {
+    width: 24dp;
+    height: 24dp;
+  }
+
+  .au-field__box::before {
+    inset-inline-start: 54dp;
+    height: 24dp;
+  }
+
+  .au-field__input {
+    padding-inline: 66dp 54dp;
+  }
+
+  .au-field__toggle {
+    inset-inline-end: 12dp;
+    width: 36dp;
+    height: 36dp;
+  }
+
+  .au-field__error {
+    font-size: 13dp;
+    padding-inline: 18dp;
+  }
+
+  .au-note {
+    gap: 12dp;
+    padding: 12dp 16dp;
+    border-radius: 12dp;
+  }
+
+  .au-note__icon,
+  .auth--signin .au-note__icon,
+  .auth--signup .au-note--error .au-note__icon {
+    width: 22dp;
+    height: 22dp;
+  }
+
+  .auth--signin .au-note,
+  .auth--signup .au-note--error,
+  .auth--signup .au-note--success {
+    font-size: 14dp;
+  }
+
+  .au-check {
+    gap: 11dp;
+  }
+
+  .au-check__box {
+    width: 21dp;
+    height: 21dp;
+  }
+
+  .au-check__box svg {
+    width: 13dp;
+    height: 13dp;
+  }
+
+  .au-agree .au-field__error {
+    padding-inline: 32dp 0;
+  }
+
+  .au-rules {
+    flex-wrap: wrap;
+    row-gap: 10dp;
+    justify-content: flex-start;
+    column-gap: 18dp;
+  }
+
+  .au-rules li + li {
+    margin-inline-start: 0;
+  }
+
+  .au-rules li + li::before {
+    display: none;
+  }
+
+  .auth--reset .au-topbar__button {
+    display: none;
+  }
+
+  .au-rules li {
+    gap: 7dp;
+  }
+
+  .au-rules svg {
+    width: 17dp;
+    height: 17dp;
+  }
+
+  .au-btn-main {
+    gap: 10dp;
+  }
+
+  .au-btn-main .au-arrow {
+    width: 22dp;
+    height: 22dp;
+  }
+
+  .au-divider {
+    gap: 14dp;
+    line-height: 20dp;
+  }
+
+  .au-social {
+    grid-template-columns: 1fr;
+    gap: 12dp;
+  }
+
+  .au-btn-social {
+    gap: 12dp;
+  }
+
+  .au-btn-social svg {
+    width: 24dp;
+    height: 24dp;
+  }
+
+  .au-form__switch {
+    flex-wrap: wrap;
+    gap: 8dp 12dp;
+    line-height: 22dp;
+  }
+
+  .au-form__switch-link .au-arrow {
+    width: 20dp;
+    height: 20dp;
+  }
+
+  .au-form__switch--ruled {
+    padding-top: 22dp;
+  }
+}
+
+@media (max-width: 1099px) and (max-height: 520px) {
+  .au-brand {
+    height: 180dp;
+  }
+}

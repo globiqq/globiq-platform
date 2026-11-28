@@ -1,0 +1,95 @@
+/* ------------------------------------------------------------
+   Page-to-page loader
+   Total time: 2.4s (--rl-ms, same as LOADER_MS in the component). Everything runs on opacity / transform,
+   plus one small clip for the colour fill.
+   ------------------------------------------------------------ */
+
+.route-loader {
+  --rl-ms: 2.4s;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  pointer-events: none;
+  animation: rl-overlay var(--rl-ms) cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.route-loader__logo {
+  position: relative;
+  width: clamp(150px, 20vw, 230px);
+  animation: rl-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.route-loader__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+/* Day and night copies of the same picture */
+.rl-night {
+  display: none;
+}
+
+[data-theme='dark'] .rl-day {
+  display: none;
+}
+
+[data-theme='dark'] .rl-night {
+  display: block;
+}
+
+/* The word starts grey ... */
+.route-loader__grey {
+  filter: grayscale(1);
+  opacity: 0.28;
+}
+
+/* ... and its own colours are revealed from left to right */
+.route-loader__fill {
+  will-change: clip-path;
+  animation: rl-fill calc(var(--rl-ms) * 0.8) cubic-bezier(0.45, 0.05, 0.3, 1) 0.15s both;
+}
+
+@keyframes rl-overlay {
+  0% {
+    opacity: 0;
+  }
+
+  4% {
+    opacity: 1;
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rl-pop {
+  from {
+    transform: scale(0.94);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes rl-fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
