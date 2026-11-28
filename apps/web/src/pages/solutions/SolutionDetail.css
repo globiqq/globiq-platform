@@ -1,0 +1,37 @@
+.impact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.impact__benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.impact__benefits .card {
+  padding: 16px;
+}
+
+.impact__benefits .tile__title {
+  font-size: 1.05rem;
+}
+
+@media (max-width: 900px) {
+  .impact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .impact__benefits {
+    grid-template-columns: 1fr;
+  }
+}
+
+.impact__benefits--stack {
+  grid-template-columns: 1fr;
+  align-content: start;
+}

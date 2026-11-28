@@ -1,0 +1,474 @@
+/* ---------- Layout ---------- */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  align-items: start;
+  gap: 24px;
+  scroll-margin-top: 110px;
+}
+
+.contact-side {
+  display: grid;
+  gap: 20px;
+}
+
+.panel {
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-md);
+}
+
+.panel--green {
+  background: var(--bg-tint-green);
+  scroll-margin-top: 110px;
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+  font-size: 1.65rem;
+  color: var(--heading-maroon);
+}
+
+.panel__title--small {
+  font-size: 1.2rem;
+  color: var(--heading-green);
+}
+
+.panel__subtitle {
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.panel__button {
+  width: 100%;
+}
+
+/* ---------- Form ---------- */
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.field label span[aria-hidden='true'] {
+  color: var(--maroon-bright);
+}
+
+.field__optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text-muted);
+  transition:
+    border-color 0.25s var(--ease-soft),
+    box-shadow 0.25s var(--ease-soft);
+}
+
+.input:focus-within {
+  border-color: var(--maroon-bright);
+  box-shadow: 0 0 0 4px rgba(159, 18, 46, 0.12);
+}
+
+.field.has-error .input {
+  border-color: #c0392b;
+}
+
+.input input,
+.input select,
+.input textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+}
+
+.input select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.input select option {
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+.input--area {
+  align-items: flex-start;
+  padding-top: 13px;
+  padding-bottom: 28px;
+}
+
+.input--area svg {
+  margin-top: 2px;
+}
+
+.input textarea {
+  padding: 0;
+  resize: vertical;
+  min-height: 90px;
+  font-family: inherit;
+}
+
+.input__counter {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.field__error {
+  font-size: 0.82rem;
+  color: #c0392b;
+}
+
+[data-theme='dark'] .field__error,
+[data-theme='dark'] .newsletter__message--error {
+  color: #ff8a7a;
+}
+
+.contact-form__submit {
+  width: 100%;
+}
+
+/* Success / info message that replaces the form */
+.form-done {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 30px 10px;
+  text-align: center;
+  color: var(--green-mid);
+  animation: form-done 0.5s var(--ease-out);
+}
+
+.form-done h3 {
+  color: var(--heading-maroon);
+}
+
+.form-done p {
+  max-width: 420px;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+@keyframes form-done {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ---------- Contact channels ---------- */
+
+.channels {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-tint-green);
+}
+
+.channel__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  color: var(--green-mid);
+}
+
+.channel strong,
+.channel a,
+.channel span span {
+  display: block;
+  line-height: 1.35;
+}
+
+.channel strong {
+  font-size: 0.95rem;
+  color: var(--heading-green);
+}
+
+.channel a {
+  font-weight: 600;
+  color: var(--heading-maroon);
+}
+
+.channel a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-form__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ---------- Layout like the design: information on the left, the form on the right ---------- */
+
+.contact-grid {
+  grid-template-columns: minmax(300px, 0.78fr) 1.55fr;
+}
+
+.panel--flush {
+  padding: 22px 24px;
+}
+
+.panel__title--send {
+  color: var(--heading-green);
+  font-size: 1.55rem;
+}
+
+.panel__title--send svg {
+  color: var(--green-mid);
+}
+
+.panel__subtitle {
+  font-size: 0.92rem;
+}
+
+.channels {
+  gap: 0;
+}
+
+.channel {
+  gap: 16px;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.channel:last-child {
+  border-bottom: 0;
+}
+
+.channel__icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm, 0 4px 12px rgba(0, 0, 0, 0.06));
+  color: var(--maroon);
+}
+
+.channel:nth-child(2) .channel__icon {
+  color: var(--green-mid);
+}
+
+.channel__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.channel .channel__text strong {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--heading-maroon);
+}
+
+.channel .channel__text a {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.channel .channel__text small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.channel .channel__go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-tint-gold, rgba(179, 38, 72, 0.08));
+  color: var(--maroon-bright);
+}
+
+.panel--map {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  overflow: hidden;
+}
+
+.panel--map::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 52%;
+  background:
+    linear-gradient(115deg, transparent 0 38%, var(--border) 38% 39.2%, transparent 39.2% 100%),
+    linear-gradient(62deg, transparent 0 52%, var(--border) 52% 53.2%, transparent 53.2% 100%),
+    linear-gradient(8deg, transparent 0 44%, var(--border) 44% 45%, transparent 45% 100%),
+    linear-gradient(95deg, transparent 0 70%, var(--border) 70% 71%, transparent 71% 100%);
+  opacity: 0.8;
+  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent);
+  mask-image: linear-gradient(to left, #000 20%, transparent);
+  pointer-events: none;
+}
+
+.location {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.location__pin {
+  color: var(--maroon);
+}
+
+.location__title,
+.hours__title {
+  margin-bottom: 2px;
+  font-size: 1.15rem;
+  color: var(--heading-maroon);
+}
+
+.location p {
+  margin-bottom: 10px;
+}
+
+.hours {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.hours__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.hours__title svg {
+  color: var(--maroon);
+}
+
+.hours__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 6px 0;
+  font-size: 0.92rem;
+}
+
+.hours__row + .hours__row {
+  border-top: 1px solid var(--border);
+}
+
+.hours__row span:first-child {
+  font-weight: 600;
+}
+
+/* ---------- Fields in the design: soft green outline, green icons ---------- */
+
+.input {
+  border-color: rgba(77, 115, 38, 0.45);
+  background: var(--bg-elevated);
+  color: var(--green-mid);
+}
+
+.input input::placeholder,
+.input textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.contact-form__submit {
+  margin-top: 4px;
+}
+
+[data-theme='dark'] .input {
+  border-color: rgba(160, 184, 138, 0.32);
+  background: #1b1d1f;
+  color: var(--green);
+}
+
+[data-theme='dark'] .input:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(231, 201, 162, 0.16);
+}
+
+[data-theme='dark'] .panel {
+  background: linear-gradient(180deg, #25272a 0%, #1f2123 100%);
+  border-color: #3a393e;
+}
+
+[data-theme='dark'] .channel__icon {
+  background: #1b1d1f;
+  color: var(--gold);
+}
+
+[data-theme='dark'] .channel:nth-child(2) .channel__icon {
+  color: var(--green);
+}
+
+[data-theme='dark'] .panel__title--send,
+[data-theme='dark'] .panel__title--send svg {
+  color: var(--gold);
+}
