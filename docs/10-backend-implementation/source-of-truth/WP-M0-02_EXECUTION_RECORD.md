@@ -8,7 +8,7 @@ This record turns the [WP-M0-02 planning packet](../Backend-Implementation-Plan/
 | Packet objective | Verify branch protection, or a documented human merge control; CODEOWNERS, PR template and permissions; no direct writes to `main`. |
 | Base commit | `main` at `2a0b133` (the PR #4 merge) |
 | Branch / commits | `docs/wp-m0-02-review-governance`:<br>`db7dccb` (workflow docs and merge gate)<br>`40b14ae` (`main-guard` and Claude Code guardrails)<br>then this ledger and record commit. PR: Draft, see the PR. |
-| Allowed paths | `CONTRIBUTING.md`, `.github/{README.md,PULL_REQUEST_TEMPLATE.md,CODEOWNERS}`, `.github/workflows/docs-integrity.yml` (one added step), `.claude/settings.json`, `CLAUDE.md`, `docs/10-backend-implementation/source-of-truth/{APPROVAL_LEDGER.md,WP-M0-02_EXECUTION_RECORD.md}` |
+| Allowed paths | `CONTRIBUTING.md`, `.github/{README.md,PULL_REQUEST_TEMPLATE.md,CODEOWNERS}`, `.github/workflows/docs-integrity.yml` (one added step), `.claude/settings.json`, `CLAUDE.md`, `docs/10-backend-implementation/source-of-truth/{APPROVAL_LEDGER.md,WP-M0-02_EXECUTION_RECORD.md,README.md}`. `README.md` gained one table row linking this record; that path was omitted here originally and corrected at closeout. |
 | Owner / reviewer | Mohamed Ayman (Founder / Backend Lead, sole maintainer). Agent: Claude Code. Review path under R-001: this PR changes CI, agent settings and merge controls, so it needs **explicit owner verification**. Independent review (GQ-12): **NOT_PERFORMED**. |
 | Fixtures and data | None. No customer, provider or product data. |
 
@@ -91,4 +91,19 @@ Org-level Actions policy endpoints returned `403` ("must be an org admin"). The 
 | Owner verification (R-001) | **PENDING** |
 | Independent review (GQ-12) | **NOT_PERFORMED** |
 | Task acceptance | **NOT_GRANTED** |
+| Not started | WP-M0-03 and later |
+
+## Closeout — 2026-11-28
+
+This section is appended. It supersedes the "Pending" and "PENDING" entries and the "Task acceptance: NOT_GRANTED" entry in the Status table above.
+
+| Field | Value |
+|---|---|
+| Owner verification (R-001, CI and merge-control change) | **Completed.** See the maintainer's [PR #5 comment 7242638232](https://github.com/globiqq/globiq-platform/pull/5#issuecomment-7242638232), 2026-11-28 16:57:04 UTC. It covers the Git workflow, the CI changes, the Claude Code guardrails and the recorded GitHub settings, and accepts the documented GitHub Free limitations and the manual merge-control approach. |
+| GitHub CI before closeout | [Run 46113585197](https://github.com/globiqq/globiq-platform/actions/runs/46113585197) on `8ed1037`: **success**. `main-guard` was skipped, as designed, on a `pull_request` event. |
+| Verification against latest `main` | `main` at `6cf110c` now includes PR #6 (frontend foundation, merge `9f44d2a`) and PR #7 (public assets). Findings:<br>- No file overlaps with this branch.<br>- `git merge-tree` onto `6cf110c` is clean.<br>- On a local scratch merge commit (not pushed), all six integrity checks and the 29 self-tests pass: 1,552 originals byte-identical; 13 source pins and 66 decision pins match; 2,072 manifest entries verified, 0 mismatches.<br>- The last four `main` heads (`6cf110c`, `9f44d2a`, `2a0b133`, `8805d7c`) are all two-parent "Merge pull request #" commits, so they would pass `main-guard`. |
+| Independent human review (GQ-12) | **NOT_PERFORMED** |
+| Task acceptance | **ACCEPTED_UNDER_R-001 (independent review NOT_PERFORMED)**, ledger event [L-013](APPROVAL_LEDGER.md). It is subject to successful CI on the commit that records it. |
+| Records correction | The allowed-paths row above now includes `source-of-truth/README.md`. |
+| Merge | Not performed. It is a maintainer action, by merge commit. Merging is the first real run of `main-guard`; confirm the push run on `main` is green. |
 | Not started | WP-M0-03 and later |
