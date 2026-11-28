@@ -60,6 +60,27 @@ For protected originals, the hard control remains the CI `source-inventory` chec
 
 The verification result is appended below when done.
 
+### Verification result: 2026-11-28 05:44:18 UTC (read-only GitHub API)
+
+The maintainer applied the settings in the GitHub UI. The agent changed no setting.
+
+| Setting (API field) | Expected | Observed | Result |
+|---|---|---|---|
+| `allow_merge_commit` | `true` | `true` | ✅ |
+| `allow_squash_merge` | `false` | `false` | ✅ |
+| `allow_rebase_merge` | `false` | `false` | ✅ |
+| `allow_auto_merge` | `false` | `false` | ✅ |
+| `delete_branch_on_merge` | `true` | `true` | ✅ |
+| Actions `allowed_actions` | `selected` | `selected` | ✅ |
+| Selected actions: `github_owned_allowed` / `verified_allowed` / `patterns_allowed` | `true` / `false` / `[]` | `true` / `false` / `[]` | ✅ |
+| Actions `sha_pinning_required` | `true` | `true` | ✅ |
+| Workflow token `default_workflow_permissions` | `read` | `read` | ✅ |
+| `can_approve_pull_request_reviews` | `false` | `false` | ✅ |
+| Branch protection / rulesets on `main` | unavailable | `403` (GitHub Free) | Unchanged, as expected |
+| Collaborators | unchanged (L-012) | three admins, as before | Unchanged, as expected |
+
+Org-level Actions policy endpoints returned `403` ("must be an org admin"). The agent's credential cannot read the org policy, so the values above are the repository's effective settings as the repository API reports them.
+
 ## Status
 
 | Field | Value |
