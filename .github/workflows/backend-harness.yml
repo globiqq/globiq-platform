@@ -52,3 +52,42 @@ jobs:
       - name: Print machine-readable report
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: cat "$RUNNER_TEMP/harness-report.json" || echo "no report written"
+
+  # WP-M0-05: disposable PostgreSQL lifecycle (create, smoke, drop). No schema
+  # or migrations (WP-M2-01). Not product or PostgreSQL behaviour evidence.
+  test-db-lifecycle:
+    name: test-db-lifecycle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        # Official postgres 17.11, pinned to its multi-arch index digest (ledger L-021).
+        # Job-local and disposable; trust auth on the runner loopback, so no password exists.
+        image: postgres:17.11@sha256:ff87138949ad9a46f32ff23bd6852b52ce024a13dffe9b4087be98292cdd3b4f
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      GLOBIQ_ENV: ci-synthetic
+    steps:
+      - name: Check out repository
+        # actions/checkout v4.2.2, pinned to the full commit SHA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Show tool versions
+        run: |
+          python3 --version
+          psql --version
+          pg_isready --version
+
+      - name: Test database lifecycle (create, smoke, drop)
+        run: python3 scripts/dev/devenv.py testdb lifecycle --run-id "${{ github.run_id }}_${{ github.run_attempt }}"

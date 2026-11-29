@@ -49,6 +49,7 @@ Two workflows run on pull requests and on pushes to `main`. GitHub Free cannot m
   - Enforces the negative-test convention.
   - Reports the 103 planned product tests as **NOT_RUN**.
   - A green run is `EXECUTED_REFERENCE_ONLY` evidence, never a product pass. A missing dependency is `BLOCKED_ENV` and fails the job.
+  - The same workflow has a second job, `test-db-lifecycle` (WP-M0-05). It creates, smoke-tests and drops a disposable database on a job-local, digest-pinned `postgres` service, with no password, schema or migrations. It is not PostgreSQL or product evidence. See [infra/local/README.md](infra/local/README.md).
 - **Docs integrity** ([`.github/workflows/docs-integrity.yml`](.github/workflows/docs-integrity.yml), job `docs-integrity`) checks documentation and repository hygiene only:
   - original-source integrity against the SHA-256 inventory;
   - embedded source manifests;
@@ -92,7 +93,7 @@ Two workflows run on pull requests and on pushes to `main`. GitHub Free cannot m
 
 **Upgrade path, not adopted.** On a paid GitHub plan, add a ruleset on `main` with these settings:
 - require a pull request, with **0 required approvals** so a solo maintainer can still merge;
-- require the `docs-integrity` and `backend-harness` status checks;
+- require the `docs-integrity`, `backend-harness` and `test-db-lifecycle` status checks;
 - block force pushes;
 - block branch deletion.
 
