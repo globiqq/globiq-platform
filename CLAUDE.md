@@ -27,6 +27,6 @@ python3 scripts/docs_integrity/check_files.py
 .venv/bin/python tests/harness/run.py   # after installing tests/harness/requirements.lock (see its README)
 ```
 
-A harness exit of `2` (`BLOCKED_ENV`) is not a pass. Never change `requirements.lock` without the maintainer's review.
+`python3 scripts/dev/devenv.py smoke` runs the checks and the harness in one step (see `infra/local/README.md`). A harness, smoke or test-db exit of `2` (`BLOCKED_ENV`) is not a pass. Never read or create a real `.env`. Never change `requirements.lock` without the maintainer's review.
 
 Never commit secrets, `.env` files or real customer documents.
