@@ -1,6 +1,6 @@
-# M0 exit record — EXIT PENDING (FLV-8 exit proposed)
+# M0 exit record — EXITED_ON_FOUNDER_VERIFICATION
 
-> **Status:** Plan v1.0 is **ACCEPTED** (L-023), and Plan v1.1 Amendment A1, Founder-Led Verification, is **APPROVED** (L-024). **M0 milestone exit is PENDING.** An exit under FLV-8 is proposed in [section 7](#7-flv-8-milestone-verification-proposed-not-recorded). It is recorded only after the Founder's dated approval comment. Sections 1–6 record the earlier v1.0 assessment as history. GQ-12 stays **NOT_PERFORMED**, the 103 product tests stay **NOT_RUN**, AG-16 stays **OPEN** as a fact, and WP-M1-01 is **NOT AUTHORIZED**.
+> **Status:** **M0 is `EXITED_ON_FOUNDER_VERIFICATION (independent review NOT_PERFORMED)`** under Plan v1.1 FLV-8, effective 2026-11-29 04:30:01 UTC and not retroactive (**L-025**). The criteria are in [section 7](#7-flv-8-milestone-verification), and the approval is under Closeout. Sections 1–6 record the earlier v1.0 assessment as history. GQ-12 stays **NOT_PERFORMED**, the 103 product tests stay **NOT_RUN**, AG-16 stays **OPEN** as a fact, and the entry-order deviation stays recorded and unauthorized. WP-M1-01 is **NOT AUTHORIZED**.
 
 | Field | Value |
 | --- | --- |
@@ -109,7 +109,9 @@ Until one of these is completed, M0 is **`EXIT_PENDING`: technical evidence comp
 - AG-07 to AG-13: BLOCKED as recorded. AG-14: DEFERRED. AG-15 and AG-17: OPEN.
 - `FOUNDER_APPROVAL_RECORD.md` and the protected registers keep their original values by design. The ledger is where the actual state lives.
 
-## 7. FLV-8 milestone verification (PROPOSED, not recorded)
+## 7. FLV-8 milestone verification
+
+*Proposed in commit `fdc8299`; approved and recorded as L-025 (see Closeout). The text below is unchanged from the proposal.*
 
 Under Plan v1.1 Amendment A1 (L-024), FLV-8 replaces the "independent review" exit requirement with a Founder milestone verification record and a ledger exit event. Every other M0 exit and NO-GO criterion still applies. Sections 1–6 above stay as the history of the v1.0 assessment. This section reassesses M0 under v1.1, on the evidence verified on 2026-11-29.
 
@@ -206,3 +208,18 @@ Path B of section 4 was taken. Plan v1.1 Governance Amendment A1 (Founder-Led Ve
 - **M0 milestone exit stays PENDING** until that decision is recorded.
 - GQ-12 stays **NOT_PERFORMED** for all M0 work, and AG-16 stays **OPEN** as a fact.
 - WP-M1-01 stays **NOT AUTHORIZED**.
+
+### 2026-11-29: M0 exit approved (L-025)
+
+The Founder approved the FLV-8 exit in [PR #25 comment 7250688614](https://github.com/globiqq/globiq-platform/pull/25#issuecomment-7250688614), 2026-11-29 04:30:01 UTC. The comment was verified against the proposal: it names `main` `0b3867117ed58f2a240c1af423c07218409646a0`, runs 46223890673 and 46223890706, and the decision label, and it restates every condition in 7.4.
+
+| Subject | Status |
+| --- | --- |
+| **M0 milestone exit** | **EXITED_ON_FOUNDER_VERIFICATION (independent review NOT_PERFORMED)** (L-025), effective 2026-11-29 04:30:01 UTC, not retroactive |
+| WP-M0-01 … WP-M0-05 | Accepted and merged, as recorded (L-008, L-013, L-016, L-020, L-022) |
+| GQ-12 | **NOT_PERFORMED** for all M0 work |
+| Product tests | **103 NOT_RUN**; all M0 evidence is `EXECUTED_REFERENCE_ONLY` |
+| AG-16 | **OPEN** as a fact; not a mandatory gate under v1.1 |
+| Entry-order deviation | Recorded; **not** retroactively authorized, waived or cured |
+| Carried items (7.5), C-1 to C-6 | **Open** |
+| WP-M1-01 | **NOT AUTHORIZED**. No framework is selected, no D1 or ADR status changed, no deployment is permitted. |
