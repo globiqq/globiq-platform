@@ -49,3 +49,4 @@ verify	docs/10-backend-implementation/Backend-Implementation-Plan/01_Strategy/FI
 verify	docs/10-backend-implementation/Backend-Implementation-Plan/02_Work_Breakdown/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/Backend-Implementation-Plan/02_Work_Breakdown	21	paths relative to stage folder
 verify	docs/10-backend-implementation/Backend-Implementation-Plan/03_Agents_Team_Quality/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/Backend-Implementation-Plan/03_Agents_Team_Quality	34	paths relative to stage folder
 verify	docs/10-backend-implementation/Backend-Implementation-Plan/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/Backend-Implementation-Plan	160	paths relative to package root
+verify	docs/10-backend-implementation/plan-amendments/v1.1/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/plan-amendments/v1.1	2	Plan v1.1 amendment overlay; paths relative to folder
