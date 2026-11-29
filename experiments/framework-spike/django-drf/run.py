@@ -291,7 +291,8 @@ def main(argv=None):
         counts[row['result']] = counts.get(row['result'], 0) + 1
     report['counts'] = counts
     versions = ', '.join(f'{k} {report[k]}' for k in ('python', 'django', 'drf', 'psycopg', 'postgresql') if k in report)
-    print(f'{versions}\nCommit {report["commit"]}\n{report.get("state", "FAILED")}: {counts} (exit {code})')
+    print(f'{versions}\nChecked-out commit {report["commit"]}; branch head {report["branch_head"]}')
+    print(f'{report.get("state", "FAILED")}: {counts} (exit {code})')
     print('Candidate reference evidence only; not a product, security or release pass. Product tests: NOT_RUN.')
     if args.json:
         with open(args.json, 'w', encoding='utf-8', newline='\n') as f:

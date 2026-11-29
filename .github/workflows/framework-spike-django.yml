@@ -50,6 +50,8 @@ jobs:
           --health-retries 12
     env:
       GLOBIQ_ENV: ci-synthetic
+      # On a pull request the checkout is GitHub's merge commit, so record the branch head too.
+      WPM102_BRANCH_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Check out repository
         # actions/checkout v4.2.2, pinned to the full commit SHA
