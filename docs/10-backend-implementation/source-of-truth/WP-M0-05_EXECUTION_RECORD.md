@@ -18,4 +18,100 @@ This record turns the [WP-M0-05 planning packet](../Backend-Implementation-Plan/
 | Product tests | **NOT_RUN** |
 | Task acceptance | **PENDING** |
 
-Evidence is added below once it has been produced.
+## What was built
+
+- **[`scripts/dev/devenv.py`](../../../scripts/dev/devenv.py)**, standard library only, with these commands:
+  - `bootstrap`: Python 3.12–3.13 and `git` checks, config validation, `.venv` with the hash-pinned harness lock, and `.devenv/environment.json`;
+  - `smoke [--with-db]`;
+  - `testdb {lifecycle,up,smoke,down}`;
+  - `teardown [--yes]`;
+  - `check-config`.
+- **[`infra/local/synthetic.env.example`](../../../infra/local/synthetic.env.example)**: safety flags only, with no password, token or URL. The [README](../../../infra/local/README.md) covers the pinned tools, the commands, the lifecycle, the guards and what waits.
+- **`environment` suite** in the existing harness ([`tests/harness/test_environment.py`](../../../tests/harness/test_environment.py)). It uses the standard library only, fake process runners and throwaway Git repositories; no database is needed.
+- **`test-db-lifecycle` job** in `backend-harness.yml`: `postgres:17.11@sha256:ff871389…2cdd3b4f`, `trust` auth on `127.0.0.1:5432`, `GLOBIQ_ENV=ci-synthetic`, and run id `<run_id>_<run_attempt>`.
+- **`.gitignore`:** adds `.devenv/`.
+
+## Pinned and recorded versions (local bootstrap, fresh clone, 2026-11-29)
+
+| Item | Value |
+| --- | --- |
+| Python (bootstrap and venv) | 3.13.2. Supported range 3.12–3.13; CI uses the runner's 3.12.x. |
+| pip | 24.3.1 (recorded, not pinned) |
+| git | 2.54.0.windows.1 (recorded) |
+| Harness dependencies | Exactly as locked: `jsonschema` 4.26.0, `referencing` 0.37.0, `jsonschema-specifications` 2025.9.1, `attrs` 26.1.0, `rpds-py` 2026.9.1 (`typing-extensions` is not needed on 3.13) |
+| `requirements.lock` SHA-256 (LF) | `1762206d7c6438474d9d39e9c2795218e0048683dd4ec73f93c5f51c034d1037` |
+| Synthetic config SHA-256 | `1f549897dcf0ccd0df4db6d01bb081115eac7672664c4fe70d54dfc43fb8970f` |
+| `psql` locally | `UNAVAILABLE`: no PostgreSQL client is installed |
+| PostgreSQL image (CI) | `postgres:17.11@sha256:ff87138949ad9a46f32ff23bd6852b52ce024a13dffe9b4087be98292cdd3b4f`. Resolved 2026-11-29 from the Docker Hub registry; tag last updated 2026-11-06; the multi-architecture index includes linux/amd64. `17.12` (3 days old) was rejected under the two-week rule. |
+
+`environment.json` records the pip version only, with no local install path.
+
+## Verification runs (2026-11-29, Windows 10, local)
+
+| Check | Result |
+| --- | --- |
+| **Positive oracle: fresh-clone bootstrap** | A fresh clone of the branch, with no `.venv` or `.devenv`: `bootstrap` **exit 0**. The versions above were recorded, and no external, customer or provider data was used. The only network access was the hash-checked PyPI wheel download. |
+| `smoke`, twice | Both **exit 0**, with **identical** output: config OK, six docs-integrity checks OK, harness `REFERENCE_CHECKS_PASSED; PRODUCT_NOT_RUN`. |
+| `testdb lifecycle` | **Exit 2, `BLOCKED_ENV`** (`psql` and `pg_isready` not installed). It is reported as "this is not a pass". |
+| `smoke --with-db` | **Exit 2, `BLOCKED_ENV`**: the overall result is not a pass. |
+| `teardown` | Dry run: 5 paths listed, nothing deleted. `--yes`: `.venv/`, `.devenv/` and `__pycache__/` removed. `git status` is clean afterwards, so no tracked file was touched. |
+| Harness at `d6f60cf` | Self-tests 21 PASS; contract 58 PASS / 1 XFAIL; fixtures 74 PASS; **environment 24 PASS / 1 SKIP**; product NOT_RUN (103). Exit 0. |
+| Docs integrity | All six checks and 29 self-tests pass on `8f69310`, `4de4586` and `d6f60cf`. |
+| Protected trees | No changes from `7962db9` to `d6f60cf`. |
+| Latest `main` | `7962db9`; the branch contains it. |
+
+**The one skip** is `test_neg_symlinks_refused`. It is a `@p1` test, skipped with `BLOCKED_ENV` because this Windows account cannot create symlinks. It runs on Linux CI. Symlink refusal is in the teardown code either way.
+
+**A Windows note from verification.** In the long scratch-clone path, one `git status` listed 17 deep protected files as modified, with "Filename too long". Re-checking with `core.longpaths=true`, and in a second pristine clone, showed **no changes**. It was a path-length artifact of the scratch location, not a change made by teardown.
+
+**Negative proofs.** Each mutation was staged in the scratch clone only, then reset. Every one gave **exit 1**:
+
+| Mutation | Command(s) | Caught by |
+| --- | --- | --- |
+| Config egress `ENABLED` | `check-config`, harness | "value 'ENABLED' is not allowed"; `test_example_config_is_valid` |
+| Config tenant access `ALLOW` | `check-config`, harness | "value 'ALLOW' is not allowed"; `test_example_config_is_valid` |
+| `GLOBIQ_TEST_DB_PASSWORD` key added | `check-config` | "secret-like key is not allowed" |
+| `GLOBIQ_TEST_DB_HOST=db.example.com` (env override) | `testdb lifecycle` | refused before any tool runs |
+| `GLOBIQ_ENV=production` (env override) | `smoke` | "production or real-data marker is not allowed"; smoke FAILED |
+| Test-DB prefix `app_` | `testdb down` | "value 'app_' is not allowed" |
+| A tracked file inside ignored `.devenv/` | `teardown --yes` | `REFUSED .devenv (contains tracked files)`; the file was kept |
+| Code: tenant check loosened to `DENY\|ALLOW` | harness | P0 `test_neg_permissive_tenant_access_rejected` |
+| Code: `PG*` env no longer stripped | harness | P0 `test_neg_no_password_reaches_psql` |
+| Code: no drop after a failed step | harness | P0 `test_neg_failure_after_create_still_drops_database` |
+| Code: missing `psql` treated as a pass | harness | P0 `test_neg_missing_client_is_blocked_env_not_pass` |
+
+**A defect found and fixed before push.** The first version of `test_neg_no_password_reaches_psql` used `assertNotIn` on the environment dictionary. On failure, that would have printed every environment variable into the log. The check is now boolean only, and the mutation was re-proved: "PGPASSWORD reached the psql environment", with nothing else printed.
+
+## GitHub CI
+
+**NOT_RUN.** The branch is local only, and no push is authorized yet. The `test-db-lifecycle` job has never run, so none of these is verified yet:
+- the service start;
+- the `127.0.0.1:5432` port binding;
+- the health check;
+- the runner's `psql` and `pg_isready`;
+- the real create, smoke and drop.
+
+If the service or client is missing, the job fails as `BLOCKED_ENV`, never as a pass.
+
+## What waits
+
+| Item | Status |
+| --- | --- |
+| Application settings loading, framework, app server and health-endpoint smoke, lint/format/type tools | **M1** |
+| Schema, migrations, tenant and FK constraints, RLS, concurrency on real PostgreSQL | **WP-M2-01** (the Stage 11 SQL stays design-only) |
+| Local PostgreSQL or Docker | Not installed. The local DB lifecycle stays `BLOCKED_ENV`; installing is optional. |
+| Object storage, broker or worker emulators; docker-compose or devcontainer | Later, if the architecture needs them |
+| A secrets manager and real credentials | Never in this repository |
+| Restore and recovery drills (`S10-ADR-10`) | Later operations work |
+| DevOps (Samar) handoff | Open item |
+
+## Status
+
+| Item | Status |
+| --- | --- |
+| Product passed / failed / skipped | **NOT_RUN** |
+| Test-database lifecycle | Locally **BLOCKED_ENV**; CI **NOT_RUN** until the push |
+| Owner verification (L-021 review path) | **PENDING**, on the PR once pushed |
+| Independent review (GQ-12) | **NOT_PERFORMED** |
+| Task acceptance | **PENDING** |
+| `S10-ADR-03`, `S10-ADR-10`, Plan v1.0 acceptance | Unchanged: `RECOMMENDED_UNVALIDATED`, `RECOMMENDED_UNVALIDATED`, **PENDING** |
