@@ -7,7 +7,8 @@ Source-preserved import of the **Globiq Backend Implementation Plan v1.0** (fina
 - [Source navigation and reading order](SOURCE_INDEX.md)
 - [Migration status](MIGRATION_STATUS.md)
 - [Source-of-truth pins and approval ledger (WP-M0-01)](source-of-truth/README.md)
-- [Founder approval record (original, unsigned, decision PENDING)](Backend-Implementation-Plan/00_GOVERNANCE/FOUNDER_APPROVAL_RECORD.md)
+- [Founder approval record (original, unsigned, decision PENDING)](Backend-Implementation-Plan/00_GOVERNANCE/FOUNDER_APPROVAL_RECORD.md). Plan v1.0 was accepted on 2026-11-29 in the [approval ledger](source-of-truth/APPROVAL_LEDGER.md) (L-023).
+- [Plan v1.1 Governance Amendment A1: Founder-Led Verification (PROPOSED, not approved)](plan-amendments/v1.1/GOVERNANCE_AMENDMENT.md)
 
 ## Purpose and scope
 
