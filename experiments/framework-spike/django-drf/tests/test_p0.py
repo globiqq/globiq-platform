@@ -177,10 +177,11 @@ class P0Tests(CandidateTestCase):
                               'AND review_id <> %s', (data['historical_review'],)), [(1,)])
 
     def test_p0_facts_cannot_change_while_a_decision_is_open(self):
-        """Pause a decision after its checks, then try to change each fact from another connection."""
+        """Pause a decision after its checks and before its first write, then try to change each fact."""
         data = self.base()
         client = self.client_for(data['actor'])
-        self.trigger('wpm102_pause', 'TRIGGER wpm102_pause_t BEFORE INSERT ON reference_auditevent FOR EACH ROW',
+        # Before the review insert nothing has been written yet: only the explicit row locks protect the facts.
+        self.trigger('wpm102_pause', 'TRIGGER wpm102_pause_t BEFORE INSERT ON reference_reviewevent FOR EACH ROW',
                      f'PERFORM pg_advisory_xact_lock({PAUSE_LOCK}); RETURN NEW;')
         writes = {
             'revoke membership': "UPDATE reference_membership SET status = 'ENDED'",

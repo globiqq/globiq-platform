@@ -244,6 +244,7 @@ def main(argv=None):
     parser.add_argument('--skip-migration-check', action='store_true')
     args = parser.parse_args(argv)
     report = {'wp': 'WP-M1-02', 'candidate': 'Django/DRF', 'commit': commit(),
+              'branch_head': os.environ.get('WPM102_BRANCH_HEAD') or 'not provided',
               'utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
               'python': platform.python_version(), 'command': 'run.py ' + ' '.join(argv or sys.argv[1:])}
     server, code = None, OK

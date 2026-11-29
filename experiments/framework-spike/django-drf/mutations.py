@@ -55,6 +55,10 @@ MUTATIONS = [
     ('M6 tenant filter removed', SERVICES,
      'Document.objects.select_for_update().filter(pk=document_id, organization_id=org_id)',
      'Document.objects.select_for_update().filter(pk=document_id)', ['test_eo_05']),
+    ('M7 document row lock removed', SERVICES,
+     'Document.objects.select_for_update().filter(pk=document_id, organization_id=org_id)',
+     'Document.objects.filter(pk=document_id, organization_id=org_id)',
+     ['test_p0_facts_cannot_change_while_a_decision_is_open']),
 ]
 
 

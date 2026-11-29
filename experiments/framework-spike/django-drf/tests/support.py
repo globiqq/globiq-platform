@@ -251,7 +251,7 @@ class CandidateTestCase(LiveServerTestCase):
         self.fail(f'expected {count} backends waiting on a lock, saw {seen}')
 
     def trigger(self, name, timing, function_body):
-        """Install a test-only trigger on the audit table; it is removed when the test ends."""
+        """Install a test-only trigger; it is removed when the test ends."""
         execute(f'CREATE FUNCTION {name}() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN {function_body} END $$')
         execute(f'CREATE {timing} EXECUTE FUNCTION {name}()')
         self.addCleanup(execute, f'DROP FUNCTION IF EXISTS {name}() CASCADE')
