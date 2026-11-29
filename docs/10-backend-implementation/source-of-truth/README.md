@@ -13,6 +13,7 @@ This folder pins the Backend Architecture and Backend Implementation Plan source
 | [`WP-M0-02_EXECUTION_RECORD.md`](WP-M0-02_EXECUTION_RECORD.md) | WP-M0-02 (branch and review governance): GitHub state before and after, guardrail tests and oracle evidence. |
 | [`WP-M0-03_EXECUTION_RECORD.md`](WP-M0-03_EXECUTION_RECORD.md) | WP-M0-03 (Backend test and contract harness): scope, dependency review, fixture qualification, harness runs, and what waits for the product. |
 | [`WP-M0-04_EXECUTION_RECORD.md`](WP-M0-04_EXECUTION_RECORD.md) | WP-M0-04 (synthetic fixtures and reference oracles): scope, fixture and catalog qualification, the test-only demo rule, harness runs, and what waits for later work. |
+| [`WP-M0-05_EXECUTION_RECORD.md`](WP-M0-05_EXECUTION_RECORD.md) | WP-M0-05 (reproducible local and integration environments): scope, pinned tools and image, synthetic configuration, test-database lifecycle, runs, and what waits for M1 and M2. |
 
 ## Resolving a citation
 
