@@ -126,3 +126,12 @@ The Founder's [PR #23 comment 7249768023](https://github.com/globiqq/globiq-plat
 | W-002 | **NOT GRANTED** (withdrawn) |
 | GQ-12 / AG-16 | **NOT_PERFORMED** / **OPEN** |
 | WP-M1-01 | **NOT AUTHORIZED** |
+
+### 2026-11-29: path B approved (Plan v1.1, L-024)
+
+Path B of section 4 was taken. Plan v1.1 Governance Amendment A1 (Founder-Led Verification) was approved in [PR #24 comment 7250463529](https://github.com/globiqq/globiq-platform/pull/24#issuecomment-7250463529), 2026-11-29 04:07:35 UTC, recorded as L-024. It is not retroactive, and it is a plan change, not a waiver.
+
+- Independent review is no longer a mandatory milestone-exit gate. M0 exit **may now be proposed** under FLV-8, as a **separate** Founder decision.
+- **M0 milestone exit stays PENDING** until that decision is recorded.
+- GQ-12 stays **NOT_PERFORMED** for all M0 work, and AG-16 stays **OPEN** as a fact.
+- WP-M1-01 stays **NOT AUTHORIZED**.
