@@ -1,10 +1,10 @@
 # WP-M1-02 execution record — Django/DRF controlled reference slice
 
-**Status:** implemented and run in CI; **awaiting Founder review (D3), residual-risk acceptance (D4) and task acceptance**. Nothing is accepted. Evidence class: `EXECUTED_REFERENCE_ONLY` (isolated candidate). Not product evidence. The 103 product tests are **NOT_RUN**. No framework is selected.
+**Status:** **ACCEPTED, `FOUNDER_VERIFIED`** ([L-032](APPROVAL_LEDGER.md)), subject to green CI on the final acceptance commit; not merged. Evidence class: `EXECUTED_REFERENCE_ONLY` (isolated candidate). Not product evidence. The 103 product tests are **NOT_RUN**. No framework is selected.
 
 | Field | Value |
 | --- | --- |
-| Authorization | [L-031](APPROVAL_LEDGER.md), 2026-11-30; `R1-TEST-TOOL`, isolated candidate only |
+| Authorization | [L-031](APPROVAL_LEDGER.md), 2026-11-29 UTC (date note in L-032); `R1-TEST-TOOL`, isolated candidate only |
 | Baseline | `main` `0a3ce9449c921a574746f96aac0dfb82e648630e` |
 | Branch, PR | `feat/wp-m1-02-django-reference-slice`, [PR #29](https://github.com/globiqq/globiq-platform/pull/29) |
 | Implementation agent | Claude Code. Verifier: Founder / Backend Lead. Independent QA and code review: **NOT_PERFORMED** (code review not required under v1.1) |
@@ -81,8 +81,14 @@ Not mutation-proven: role, right, hold, version and revision checks individually
 - No load, performance, deployment, backup or recovery evidence.
 - Framework comparison caveat: the oracles were drafted with Codex and this candidate with Claude Code; WP-M1-04 should consider agent differences.
 
+## Founder verification and acceptance
+
+- [PR #29 comment 7264495881](https://github.com/globiqq/globiq-platform/pull/29#issuecomment-7264495881), 2026-11-29 23:29:10 UTC, verifies head `6ebfb33d22f00e34d39ea0d3a03dd4fe22bdbe71`: D3 evidence review, D4 residual-risk acceptance for this isolated candidate only, decision `FOUNDER_VERIFIED`. Not independent QA or code review.
+- CI on that head, all success: [46322962311](https://github.com/globiqq/globiq-platform/actions/runs/46322962311) (Django candidate), [46322962342](https://github.com/globiqq/globiq-platform/actions/runs/46322962342) (`backend-harness`, `test-db-lifecycle`), [46322962279](https://github.com/globiqq/globiq-platform/actions/runs/46322962279) (docs integrity).
+- Acceptance recorded in L-032. The risk acceptance does not extend to production implementation or deployment.
+- The commit recording L-032 changes only the ledger and this record. Its CI result is reported on PR #29.
+
 ## Pending
 
-1. Founder review of this evidence (D3) and residual-risk acceptance (D4), by dated PR comment (FLV-3).
-2. Task acceptance in the ledger (FLV-4), then green CI on that commit.
-3. Human merge. WP-M1-03 and WP-M1-04 are not authorized.
+1. Green CI on the final acceptance commit.
+2. Human merge. WP-M1-03 and WP-M1-04 are not authorized.
