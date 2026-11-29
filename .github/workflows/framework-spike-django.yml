@@ -1,0 +1,92 @@
+name: Framework spike (Django)
+
+# WP-M1-02 (ledger L-031): the isolated Django/DRF reference candidate against a
+# disposable PostgreSQL. A green run is candidate EXECUTED_REFERENCE_ONLY evidence.
+# It is not product evidence and it selects no framework. Product tests stay NOT_RUN.
+
+on:
+  pull_request:
+    paths:
+      - experiments/framework-spike/**
+      - .github/workflows/framework-spike-django.yml
+      - scripts/dev/devenv.py
+      - infra/local/synthetic.env.example
+  push:
+    branches: [main]
+    paths:
+      - experiments/framework-spike/**
+      - .github/workflows/framework-spike-django.yml
+      - scripts/dev/devenv.py
+      - infra/local/synthetic.env.example
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: framework-spike-django-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  django-reference:
+    name: django-reference
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        # Official postgres 17.11 at the digest approved in L-021 and reused under L-031.
+        # Disposable, runner loopback only, trust auth (no password exists). The only
+        # database it starts with is the candidate's own test maintenance database.
+        image: postgres:17.11@sha256:ff87138949ad9a46f32ff23bd6852b52ce024a13dffe9b4087be98292cdd3b4f
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: globiq_test_wpm102_maint
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d globiq_test_wpm102_maint"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      GLOBIQ_ENV: ci-synthetic
+      # On a pull request the checkout is GitHub's merge commit, so record the branch head too.
+      WPM102_BRANCH_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Check out repository
+        # actions/checkout v4.2.2, pinned to the full commit SHA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install the candidate's pinned dependencies (hash-checked, wheels only)
+        run: |
+          python3 --version
+          python3 -m venv "$RUNNER_TEMP/venv-django"
+          "$RUNNER_TEMP/venv-django/bin/pip" install --disable-pip-version-check --no-input \
+            --require-hashes --no-deps --only-binary :all: \
+            -r experiments/framework-spike/django-drf/requirements.lock
+          "$RUNNER_TEMP/venv-django/bin/pip" check --disable-pip-version-check
+          "$RUNNER_TEMP/venv-django/bin/pip" list --disable-pip-version-check
+          sha256sum experiments/framework-spike/django-drf/requirements.lock
+
+      - name: Candidate tests (migrations, EO-01 to EO-15, P0 negatives)
+        run: |
+          "$RUNNER_TEMP/venv-django/bin/python" experiments/framework-spike/django-drf/run.py \
+            --json "$RUNNER_TEMP/wpm102-report.json"
+
+      - name: Mutation proofs (each removed protection must turn tests red)
+        run: |
+          "$RUNNER_TEMP/venv-django/bin/python" experiments/framework-spike/django-drf/mutations.py
+
+      - name: Final run on the unmodified candidate
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain --untracked-files=no)"
+          "$RUNNER_TEMP/venv-django/bin/python" experiments/framework-spike/django-drf/run.py \
+            --json "$RUNNER_TEMP/wpm102-final.json"
+
+      - name: Print machine-readable report
+        if: ${{ !cancelled() }}
+        run: cat "$RUNNER_TEMP/wpm102-final.json" "$RUNNER_TEMP/wpm102-report.json" 2>/dev/null | head -c 60000 || true

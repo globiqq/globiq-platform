@@ -16,6 +16,7 @@ This folder pins the Backend Architecture and Backend Implementation Plan source
 | [`WP-M0-05_EXECUTION_RECORD.md`](WP-M0-05_EXECUTION_RECORD.md) | WP-M0-05 (reproducible local and integration environments): scope, pinned tools and image, synthetic configuration, test-database lifecycle, runs, and what waits for M1 and M2. |
 | [`M0_EXIT_RECORD.md`](M0_EXIT_RECORD.md) | M0 exit record: evidence on `main`, exit criteria, the Founder decisions (L-023 to L-025), carried items and unresolved gates. |
 | [`FLV_ALIGNMENT_EXECUTION_RECORD.md`](FLV_ALIGNMENT_EXECUTION_RECORD.md) | Repository-guidance alignment with Founder-Led Verification (PR #26, L-026): changes, evidence, and guidance versus technical enforcement. |
+| [`WP-M1-02_EXECUTION_RECORD.md`](WP-M1-02_EXECUTION_RECORD.md) | WP-M1-02 (Django/DRF reference slice, L-031): environment, oracle results, mutation proofs and limitations. Candidate evidence only. |
 
 ## Resolving a citation
 
