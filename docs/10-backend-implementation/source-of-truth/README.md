@@ -2,7 +2,7 @@
 
 This folder pins the Backend Architecture and Backend Implementation Plan sources that Backend work may cite. It records path, version, hash and recorded decision status for each one, so a task reader can resolve a citation without guessing. It is a repo-authored overlay: the originals stay byte-identical in their protected trees, and nothing here changes their status.
 
-**Status:** produced under [WP-M0-01](../Backend-Implementation-Plan/04_Final_Handoff/task_packets/WP-M0-01.md) with a task-scoped go-ahead only. Founder acceptance of the plan is still **PENDING**, and independent review is **PENDING**. See the [approval ledger](APPROVAL_LEDGER.md) and the [execution record](WP-M0-01_EXECUTION_RECORD.md).
+**Status:** produced under [WP-M0-01](../Backend-Implementation-Plan/04_Final_Handoff/task_packets/WP-M0-01.md) with a task-scoped go-ahead only. Founder acceptance of the plan was **PENDING** at the time; the plan was accepted on 2026-11-29, not retroactively (L-023). Independent review is **NOT_PERFORMED**. See the [approval ledger](APPROVAL_LEDGER.md) and the [execution record](WP-M0-01_EXECUTION_RECORD.md).
 
 | File | What it pins |
 | --- | --- |
@@ -14,6 +14,7 @@ This folder pins the Backend Architecture and Backend Implementation Plan source
 | [`WP-M0-03_EXECUTION_RECORD.md`](WP-M0-03_EXECUTION_RECORD.md) | WP-M0-03 (Backend test and contract harness): scope, dependency review, fixture qualification, harness runs, and what waits for the product. |
 | [`WP-M0-04_EXECUTION_RECORD.md`](WP-M0-04_EXECUTION_RECORD.md) | WP-M0-04 (synthetic fixtures and reference oracles): scope, fixture and catalog qualification, the test-only demo rule, harness runs, and what waits for later work. |
 | [`WP-M0-05_EXECUTION_RECORD.md`](WP-M0-05_EXECUTION_RECORD.md) | WP-M0-05 (reproducible local and integration environments): scope, pinned tools and image, synthetic configuration, test-database lifecycle, runs, and what waits for M1 and M2. |
+| [`M0_EXIT_RECORD.md`](M0_EXIT_RECORD.md) | M0 exit review: evidence on `main`, exit criteria, the change-control check, the proposed Founder decisions, carried items and unresolved gates. |
 
 ## Resolving a citation
 
