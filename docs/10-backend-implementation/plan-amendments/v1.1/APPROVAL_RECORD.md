@@ -41,4 +41,4 @@ The approved files, [`GOVERNANCE_AMENDMENT.md`](GOVERNANCE_AMENDMENT.md) and [`C
 
 - **M0 exit:** stays **PENDING**. It may be proposed under FLV-8 as a separate decision.
 - **WP-M1-01:** **NOT AUTHORIZED**. No framework is selected, and no production deployment is permitted.
-- **Follow-up documentation:** `CONTRIBUTING.md` review rules (R-001), the PR template and `CLAUDE.md` still describe the v1.0 review wording. They are aligned to v1.1 in a separate PR. Where they differ, v1.1 governs from the effective time, as stated in L-024.
+- **Follow-up documentation:** at approval time, `CONTRIBUTING.md` review rules (R-001), the PR template and `CLAUDE.md` still used the v1.0 review wording. A separate PR (branch `docs/flv-governance-alignment`) aligns them. Where any guidance differs, v1.1 governs from the effective time, as stated in L-024.
