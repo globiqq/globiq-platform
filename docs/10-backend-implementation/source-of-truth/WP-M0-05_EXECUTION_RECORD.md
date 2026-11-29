@@ -84,7 +84,7 @@ This record turns the [WP-M0-05 planning packet](../Backend-Implementation-Plan/
 
 ## GitHub CI
 
-**NOT_RUN.** The branch is local only, and no push is authorized yet. The `test-db-lifecycle` job has never run, so none of these is verified yet:
+*Superseded: see [Closeout](#closeout--2026-11-29) for the verified runs.* At the time of `4fcfffd`: **NOT_RUN.** The branch is local only, and no push is authorized yet. The `test-db-lifecycle` job has never run, so none of these is verified yet:
 - the service start;
 - the `127.0.0.1:5432` port binding;
 - the health check;
@@ -107,6 +107,8 @@ If the service or client is missing, the job fails as `BLOCKED_ENV`, never as a 
 
 ## Status
 
+As of `4fcfffd`. For the final state, see Closeout.
+
 | Item | Status |
 | --- | --- |
 | Product passed / failed / skipped | **NOT_RUN** |
@@ -115,3 +117,66 @@ If the service or client is missing, the job fails as `BLOCKED_ENV`, never as a 
 | Independent review (GQ-12) | **NOT_PERFORMED** |
 | Task acceptance | **PENDING** |
 | `S10-ADR-03`, `S10-ADR-10`, Plan v1.0 acceptance | Unchanged: `RECOMMENDED_UNVALIDATED`, `RECOMMENDED_UNVALIDATED`, **PENDING** |
+
+## Closeout — 2026-11-29
+
+**PR.** [Draft PR #22](https://github.com/globiqq/globiq-platform/pull/22), from `chore/wp-m0-05-dev-environment` into `main`. It was pushed with the four commits above unchanged. `main` was `7962db9`, which the branch already contained, so no merge or rebase was needed.
+
+**GitHub CI on head `4fcfffd`** (`pull_request` event):
+
+| Job | Run | Result |
+| --- | --- | --- |
+| `test-db-lifecycle` | [46206462379](https://github.com/globiqq/globiq-platform/actions/runs/46206462379) | **success** |
+| `backend-harness` | 46206462379 (same run) | **success**. Python 3.12.3 on `ubuntu-24.04`. Self-tests 21 PASS; contract 58 PASS / 1 XFAIL; fixtures 74 PASS; **environment 25 PASS, 0 SKIP**; product NOT_RUN (103 `DESIGNED_NOT_RUN`). Overall `REFERENCE_CHECKS_PASSED; PRODUCT_NOT_RUN`, exit 0. |
+| `docs-integrity` | [46206462436](https://github.com/globiqq/globiq-platform/actions/runs/46206462436) | **success**. Every check passed; `main-guard` was skipped, as designed for PRs. |
+
+**`test-db-lifecycle` details (job log):**
+- **Image:** `docker pull postgres:17.11@sha256:ff87138949ad9a46f32ff23bd6852b52ce024a13dffe9b4087be98292cdd3b4f`, and the pulled digest matched.
+- **Port:** published on the runner as `5432/tcp -> 127.0.0.1:5432` only.
+- **Tools:** Python 3.12.3; client `psql` / `pg_isready` 16.16 (the runner's, recorded but not pinned); server `17.11 (Debian 17.11-1.pgdg13+2)`.
+- **Database `globiq_test_46206462379_1`:**
+  - `ready` (accepting connections) PASS;
+  - `create` PASS;
+  - `server version` 17.11 PASS;
+  - `no user tables` 0 PASS;
+  - `synthetic round trip` `synthetic-smoke` PASS;
+  - `drop` PASS;
+  - `verify dropped` 0 PASS.
+- **Result:** `TEST_DB_LIFECYCLE_PASSED (disposable, no schema; not product or PostgreSQL evidence)`, exit 0.
+- **Isolation as observed:**
+  - Inside the job, the container listens on all interfaces of the job-private Docker network. No other container ran in the job, and the network is discarded with it.
+  - The image logs its standard warning against `POSTGRES_HOST_AUTH_METHOD=trust`. Trust auth is the approved, password-less setting for this disposable job only (L-021).
+  - The only data written was one synthetic row in a temporary table.
+
+**Linux environment suite.** `test_neg_symlinks_refused`, skipped on Windows with `BLOCKED_ENV`, **ran and passed** on Linux (`"result": "PASS"` in the JSON report). In that CI run, no harness test was skipped, failed, errored or `BLOCKED_ENV`.
+
+**Owner verification and acceptance.** [PR #22 comment 7248225610](https://github.com/globiqq/globiq-platform/pull/22#issuecomment-7248225610) (2026-11-29 00:36:07 UTC) is the owner verification required by the L-021 review path. Acceptance is recorded as [L-022](APPROVAL_LEDGER.md): **ACCEPTED_ON_OWNER_VERIFICATION (independent review NOT_PERFORMED)**, subject to successful CI on the closeout commit.
+
+**Limitations accepted by the owner, and kept:**
+- local PostgreSQL stays **`BLOCKED_ENV`**;
+- PostgreSQL client versions are **recorded, not pinned**;
+- `trust` authentication is restricted to the disposable CI test database;
+- **product tests stay NOT_RUN**;
+- the lifecycle is not PostgreSQL behaviour, schema, tenant-isolation or product evidence (WP-M2-01).
+
+**Records correction.** The [GitHub CI](#github-ci) section and the [Status](#status) table above describe the state at `4fcfffd`, and are kept as historical evidence. This section supersedes them.
+
+**Unchanged by closeout:** `devenv.py`, the configuration, the harness, the workflow and every other implementation file. This commit changes only the ledger and this record.
+
+**Open items carried forward:**
+- the DevOps (Samar) handoff;
+- an optional local PostgreSQL or Docker install;
+- runner client-tool drift (recorded per run).
+
+**Final state:**
+
+| Item | Status |
+| --- | --- |
+| Product passed / failed / skipped | **NOT_RUN** |
+| Test-database lifecycle | CI **PASS** (disposable lifecycle only); locally **BLOCKED_ENV** |
+| Owner verification | **COMPLETED** (PR #22 comment 7248225610) |
+| Independent review (GQ-12) | **NOT_PERFORMED** |
+| Task acceptance | **ACCEPTED_ON_OWNER_VERIFICATION (independent review NOT_PERFORMED)** (L-022) |
+| `S10-ADR-03`, `S10-ADR-10`, Plan v1.0 acceptance | Unchanged: `RECOMMENDED_UNVALIDATED`, `RECOMMENDED_UNVALIDATED`, **PENDING** |
+| Merge | **Not performed.** A maintainer action by merge commit, after green CI on the closeout commit. |
+| WP-M1-01 | **Not started; not authorized** |
