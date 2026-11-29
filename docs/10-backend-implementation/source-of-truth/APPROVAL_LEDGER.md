@@ -18,7 +18,7 @@ The original planning records stay unchanged and authoritative for their own con
 | WP-M0-01, owner final self-review | **COMPLETED** on `bd5825f` (L-008) |
 | WP-M0-01, task acceptance | **ACCEPTED_UNDER_W-001 (independent review NOT_PERFORMED)** (L-008). Merge still requires successful CI on the acceptance commit. |
 | WP-M0-02, task authorization | **GRANTED, task-scoped: repository docs and config only** (L-010). Task acceptance: **ACCEPTED_UNDER_R-001 (independent review NOT_PERFORMED)** (L-013). Merge is a separate maintainer action. |
-| Standing review rule R-001 | **ACTIVE** (L-011). It covers ordinary R0 documentation changes only. |
+| Standing review rule R-001 | Adopted in L-011. **Superseded where it differs from Plan v1.1** (L-024); Founder-Led Verification governs. Its original wording and events are unchanged. |
 | Admin access held by two other accounts | **ACCEPTED RISK** (L-012) |
 | WP-M0-03, task authorization and risk decision | **GRANTED, task-scoped: `R1-TEST-TOOL` harness only** (L-014). Review path: explicit owner verification; GQ-12 **NOT_PERFORMED**. Task acceptance: **ACCEPTED_ON_OWNER_VERIFICATION (independent review NOT_PERFORMED)** (L-016). Merge is a separate maintainer action. |
 | WP-M0-03, synthetic contract fixtures (GQ-02) | **QUALIFIED for WP-M0-03 contract tests only** (L-015) |

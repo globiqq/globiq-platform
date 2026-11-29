@@ -42,6 +42,8 @@ These are **planning artifacts**. None of them counts as executed product tests,
 
 ## Open decisions and approval gates
 
+*As recorded at import. For the current state, see the status block above and the [approval ledger](source-of-truth/APPROVAL_LEDGER.md).*
+
 - **Founder acceptance:** `FOUNDER_APPROVAL_RECORD.md` is an unsigned template. The decision is **PENDING**, and the proposed first Work Package, WP-M0-01, is **not authorized**. Importing this documentation does not start M0.
 - **Architecture gates carried forward:**
   - framework selection is still open, and the Stage 10 ADRs remain proposed or recommended;
@@ -54,4 +56,4 @@ These are **planning artifacts**. None of them counts as executed product tests,
 
 - **Agent material:** the package contains Claude Code agent policies, task templates, CI templates and a `CLAUDE.md` review draft. These are **documentation only**. Nothing was copied to the repository root, and no agent, permission, hook, MCP server or workflow was activated.
 - **`tools/check_plan.py`:** a static planning check, imported as a document. It was not run as part of this import.
-- **What implementation would require:** founder acceptance, a per-task `READY`/`IMPLEMENT` authorization, real code and product tests, and independent human review.
+- **What implementation requires (Plan v1.1):** a per-task `READY`/`IMPLEMENT` authorization, real code and product tests, and [Founder-Led Verification](plan-amendments/v1.1/GOVERNANCE_AMENDMENT.md) (L-024), including its FLV-7 evidence for security-sensitive code. Plan acceptance is recorded (L-023). Independent human code review is no longer mandatory.

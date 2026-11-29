@@ -13,6 +13,16 @@ Guidance for the agent. The real controls are CI, the maintainer's manual merge 
 - Never edit files under `docs/09-backend-architecture/Backend-Architecture/` or `docs/10-backend-implementation/Backend-Implementation-Plan/`, which hold the protected originals. Never promote a decision status, and never mark a skipped check or a review as passed. Independent review that did not happen is recorded as `NOT_PERFORMED`.
 - Work only on a Work Package the maintainer has authorized, within its stated scope. Approval ledger events are appended; never edit or delete a past event.
 
+## Verification and review (Plan v1.1, Founder-Led Verification)
+Rules FLV-1 to FLV-9 come from [Amendment A1](docs/10-backend-implementation/plan-amendments/v1.1/GOVERNANCE_AMENDMENT.md) (L-024). The working summary is in [CONTRIBUTING.md](CONTRIBUTING.md#review-rules). Do not require or claim independent human code review.
+- Deliver every change as a reviewable PR (FLV-1) with all required checks passing on the final head (FLV-2). A skipped, blocked or unrun check is never a pass.
+- The Founder / Backend Lead verifies in a dated PR comment (FLV-3). Record task acceptance only from that comment, in the ledger (FLV-4). Never write, imply or pre-fill a verification, approval or risk acceptance.
+- Never approve, merge or deploy (FLV-5). AI review is assistive only.
+- Use `FOUNDER_VERIFIED`, never `REVIEWED`, "independent" or "peer-reviewed", for owner or AI review; GQ-12 is "NOT_PERFORMED (not required under v1.1)" (FLV-6). Do not relabel historical records.
+- Security-sensitive code (FLV-7): authorization, tenant, role, membership, rights, maker-checker, Review/Link/Compare, holds, audit, migrations, worker command paths, protected state. STOP unless the task provides, and passes, every applicable item: product P0 negative-path tests, real PostgreSQL evidence, fail-closed authorization, audit verification, a per-WP risk acceptance recorded before merge, and explicit worker-path coverage. Never skip, downgrade or waive one.
+- Milestones exit only on a recorded Founder verification and ledger event (FLV-8). If the Founder is unavailable, the task is `BLOCKED_REVIEWER` (FLV-9).
+- Unchanged: product maker-checker and the product Reviewer role, business, legal and data rights, two-person recovery, QA-owned approvals, release gates and conflicts C-1 to C-6. If a task depends on one and it is not recorded, STOP.
+
 ## Before pushing
 Run these from the repository root. All must pass:
 

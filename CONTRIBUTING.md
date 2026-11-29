@@ -15,16 +15,49 @@ The Backend currently has a single maintainer, who works with Claude Code. Every
 2. **A few meaningful, cohesive commits.** Use Conventional Commit prefixes (`feat:`, `fix:`, `test:`, `docs:`, `ci:`, `refactor:`, `chore:`). Avoid both trivial micro-commits and one oversized commit.
 3. **A Draft PR into `main`.** Complete the [PR template](.github/PULL_REQUEST_TEMPLATE.md), and link the WP, sources, decisions and evidence.
 4. **Green CI on the final head commit.** If a later commit is pushed, the earlier green run no longer counts.
-5. **Owner review recorded in the PR.** See the review rules below.
-6. **Human-controlled merge.** The maintainer merges with a **merge commit**; squash and rebase merges are disabled. The branch is then deleted. Claude Code never merges.
+5. **Founder verification recorded in the PR** (FLV-3). See the review rules below. For a task delivery, acceptance is then recorded in the approval ledger (FLV-4).
+6. **Human-controlled merge.** After acceptance and green CI on the final commit, the maintainer merges with a **merge commit**; squash and rebase merges are disabled. The branch is then deleted. Claude Code never merges.
 
 Never claim a skipped or unimplemented check has passed.
 
 ### Review rules
-- **Ordinary R0 documentation changes.** These are docs, planning and source-of-truth records that touch nothing in the next bullet. The maintainer's dated self-review, as a PR comment, is the standard review. Independent review (GQ-12) is recorded honestly as **NOT_PERFORMED**, not as passed. No per-PR waiver is needed.
-- **Changes to CI, permissions, agent settings or merge controls.** This covers `.github/workflows/`, `scripts/docs_integrity/`, `CODEOWNERS`, `.claude/`, `CLAUDE.md` and repository or Actions settings. These need **explicit owner verification** in the PR: state what was exercised and what was observed, for example that a check was run and seen to fail on bad input, that a deny rule was seen to block, or that a setting was confirmed via the API. A plain "looks good" is not enough.
-- **All other work (R1 and above).** The Backend Implementation Plan's existing safety gates apply unchanged. These include P0 negative tests, the maker-checker and tenant gates, and the GQ-12 wording. How a solo maintainer satisfies them is decided **per task, based on risk**, when that work is authorized. This document neither relaxes those gates nor adds a blanket blocker.
-- An AI review is assistive only and never counts as a human review.
+Backend work follows **Founder-Led Verification (FLV)**, from [Plan v1.1 Governance Amendment A1](docs/10-backend-implementation/plan-amendments/v1.1/GOVERNANCE_AMENDMENT.md), [approved](docs/10-backend-implementation/plan-amendments/v1.1/APPROVAL_RECORD.md) as ledger event L-024 and effective from 2026-11-29 04:07:35 UTC. Its text still carries the pre-approval banner, because the approved files are kept byte-identical. The amendment is authoritative; this is the working summary.
+
+Independent human **code** review is not a mandatory engineering gate. This does not change who may decide product, business, rights, recovery or release questions.
+
+| Rule | Requirement |
+| --- | --- |
+| **FLV-1** Reviewable PR | A task branch and a reviewable PR targeting `main`. No direct push to `main`. |
+| **FLV-2** Passing CI | All required checks are configured and pass on the final PR head. `SKIP`, `BLOCKED_ENV`, `NOT_RUN` or a failure is never a pass. |
+| **FLV-3** Founder verification | A dated PR comment by the Founder / Backend Lead stating what was examined: the diff against the allowed scope, sources and decision statuses, tests and results, CI run IDs and residual risks. A plain "looks good" is not enough. |
+| **FLV-4** Evidence-based acceptance | Task acceptance is a ledger event citing the FLV-3 comment, the CI runs and the execution record. `EXECUTED_REFERENCE_ONLY` is never a product pass. |
+| **FLV-5** Human-controlled merge | Only a human maintainer merges, by merge commit, after acceptance and green CI on the final commit. Agents never merge, deploy or approve. |
+| **FLV-6** Honest labels | The status is `FOUNDER_VERIFIED`. GQ-12 is recorded as "independent review NOT_PERFORMED (not required under v1.1)". Never call owner or AI review `REVIEWED`, independent or peer review. AI review is assistive only. |
+| **FLV-7** Security-sensitive code | The mandatory evidence below. |
+| **FLV-8** Milestone exit | A Founder milestone verification record and a ledger exit event, labelled `EXITED_ON_FOUNDER_VERIFICATION (independent review NOT_PERFORMED)`. Every other exit and no-go criterion applies. |
+| **FLV-9** Founder unavailable | The task is `BLOCKED_REVIEWER`. No auto-accept, and no bypass by admin grant. |
+
+**FLV-7: security-sensitive code.** This covers `R2-BACKEND-BEHAVIOR` work that touches authorization, and all `R3-PROTECTED-STATE` work: tenant, role, membership, rights, maker-checker, Review/Link/Compare, holds, audit, migrations, worker command paths and protected state. In addition to FLV-1 to FLV-6, each of these is mandatory, and **blocks if it fails or is not executed**:
+- **(a)** the applicable **P0 negative-path tests** (tenant/BOLA, revocation, maker-checker including the same person across accounts and an unknown maker, rights, stale version, hold, audit, and idempotency or concurrency), executed against the actual product (`EXECUTED_PRODUCT`);
+- **(b)** **real PostgreSQL** integration evidence wherever persistence, isolation, migrations, RLS or concurrency is affected; SQLite or mocks are never accepted;
+- **(c)** **fail-closed authorization**: unknown or missing membership, role, rights or scope is denied, shown by tests;
+- **(d)** **audit verification**: a protected mutation and its audit record commit atomically, and an audit failure produces no effect;
+- **(e)** a **per-Work-Package risk acceptance** ledger event, before merge, accepting the residual risk of no independent review and naming the compensating evidence;
+- **(f)** for internal **worker command paths**, explicit coverage of their bypass tests and code review in the FLV-3 comment (D1, conflict C-1).
+
+No waiver, reclassification of a P0 test to P1, or "known failure" can unblock FLV-7.
+
+**Changes to CI, permissions, agent settings or merge controls.** This covers `.github/workflows/`, `scripts/docs_integrity/`, `CODEOWNERS`, `.claude/`, `CLAUDE.md`, this file, the PR template and repository or Actions settings. The FLV-3 comment must state what was **exercised and observed**, for example that a check was run and seen to fail on bad input, that a deny rule was seen to block, or that a setting was confirmed via the API.
+
+**Not changed by v1.1.** These still apply in full:
+- product maker-checker and the product's own independent Reviewer role;
+- business and commercial-rule authority, legal and data rights, real data and provider egress;
+- two-person emergency admin recovery;
+- QA-owned approvals (for example, oracles approved before code), handled per task in the Work Package authorization event until decided (C-3);
+- protected-state restrictions, P0 no-go rules and release gates;
+- the unresolved conflicts C-1 to C-6 in the [approval record](docs/10-backend-implementation/plan-amendments/v1.1/APPROVAL_RECORD.md).
+
+**History.** The earlier solo-maintainer rule R-001 (L-011) is superseded where it differs from v1.1; its original wording is preserved [at commit `cea58b8`](https://github.com/globiqq/globiq-platform/blob/cea58b862eac6ddcb10c88994a2166cb0642af4d/CONTRIBUTING.md#review-rules). Past reviews, waivers and `NOT_PERFORMED` statuses are not relabelled.
 
 ## Design boundaries
 - Keep supplier sourcing (RJ-01) independent from trade execution (RJ-02). Any handoff is explicit, authorized, and optional.
@@ -102,7 +135,7 @@ Two workflows run on pull requests and on pushes to `main`. GitHub Free cannot m
 - Interfaces and security boundaries reviewed.
 - Changes tested to an appropriate level, with reproducible results or honest limitations.
 - Documentation and open risks updated.
-- A reviewer with the relevant authority signs off when required.
+- Founder verification is recorded (FLV-3). Where a business, rights, legal, product maker-checker, recovery or release decision is needed, the person with that authority signs off; engineering verification never substitutes for it.
 - Deployment/rollback and customer-data permissions considered for production-facing changes.
 
 **Current status:** governance scaffold; final team policy and release gates still require explicit approval.
