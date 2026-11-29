@@ -10,10 +10,15 @@ Guidance for the agent. The real controls are CI, the maintainer's manual merge 
 
 ## Sources and status
 - Cite Backend sources through [`docs/10-backend-implementation/source-of-truth/`](docs/10-backend-implementation/source-of-truth/README.md). A missing or conflicting source means STOP; never assume approval.
-- Never edit files under `docs/09-backend-architecture/Backend-Architecture/` or `docs/10-backend-implementation/Backend-Implementation-Plan/`, which hold the protected originals. Never promote a decision status, and never mark a skipped check or a review as passed. Independent review that did not happen is recorded as `NOT_PERFORMED`.
-- Work only on a Work Package the maintainer has authorized, within its stated scope. Approval ledger events are appended; never edit or delete a past event.
+- Never edit files under `docs/09-backend-architecture/Backend-Architecture/` or `docs/10-backend-implementation/Backend-Implementation-Plan/`, which hold the protected originals. Never promote a decision status, and never mark a skipped check or a review as passed. In Backend records, independent review that did not happen is recorded as `NOT_PERFORMED`.
+- Backend work needs a Work Package or task the maintainer has authorized, within its stated scope. Approval ledger events are appended; never edit or delete a past event.
 
-## Verification and review (Plan v1.1, Founder-Led Verification)
+## Verification and review
+For **every** change: use a reviewable PR; never report a skipped, blocked or unrun check as passed; never approve, merge or deploy; AI review is assistive only; never write, imply or pre-fill a maintainer's verification, approval or risk acceptance.
+
+### Backend changes only (Plan v1.1, Founder-Led Verification)
+A change is Backend if any part is, as defined in [CONTRIBUTING.md](CONTRIBUTING.md#which-changes-are-backend-changes); a mixed PR meets these rules for its Backend part, and an unclear case counts as Backend. For a change with no Backend part, do not add Work Package IDs, GQ-12 statuses, FLV items or Backend ledger entries.
+
 Rules FLV-1 to FLV-9 come from [Amendment A1](docs/10-backend-implementation/plan-amendments/v1.1/GOVERNANCE_AMENDMENT.md) (L-024). The working summary is in [CONTRIBUTING.md](CONTRIBUTING.md#review-rules). Do not require or claim independent human code review.
 - Deliver every change as a reviewable PR (FLV-1) with all required checks passing on the final head (FLV-2). A skipped, blocked or unrun check is never a pass.
 - The Founder / Backend Lead verifies in a dated PR comment (FLV-3). Record task acceptance only from that comment, in the ledger (FLV-4). Never write, imply or pre-fill a verification, approval or risk acceptance.

@@ -13,15 +13,33 @@ The Backend currently has a single maintainer, who works with Claude Code. Every
 
 1. **One branch per task, from an up-to-date `main`:** `feat/`, `fix/`, `test/`, `docs/`, `ci/` or `chore/<wp-id-or-topic>`. Nobody pushes directly to `main`, and history on `main` is never rewritten.
 2. **A few meaningful, cohesive commits.** Use Conventional Commit prefixes (`feat:`, `fix:`, `test:`, `docs:`, `ci:`, `refactor:`, `chore:`). Avoid both trivial micro-commits and one oversized commit.
-3. **A Draft PR into `main`.** Complete the [PR template](.github/PULL_REQUEST_TEMPLATE.md), and link the WP, sources, decisions and evidence.
+3. **A Draft PR into `main`.** Complete the [PR template](.github/PULL_REQUEST_TEMPLATE.md), and link the relevant sources, decisions and evidence. A Backend change also links its WP.
 4. **Green CI on the final head commit.** If a later commit is pushed, the earlier green run no longer counts.
-5. **Founder verification recorded in the PR** (FLV-3). See the review rules below. For a task delivery, acceptance is then recorded in the approval ledger (FLV-4).
-6. **Human-controlled merge.** After acceptance and green CI on the final commit, the maintainer merges with a **merge commit**; squash and rebase merges are disabled. The branch is then deleted. Claude Code never merges.
+5. **Review recorded in the PR.** See the review rules below. A Backend change needs Founder verification (FLV-3) and, for a task delivery, acceptance in the approval ledger (FLV-4).
+6. **Human-controlled merge.** After green CI on the final commit, and for a Backend task delivery after its acceptance, the maintainer merges with a **merge commit**; squash and rebase merges are disabled. The branch is then deleted. Claude Code never merges.
 
 Never claim a skipped or unimplemented check has passed.
 
 ### Review rules
-Backend work follows **Founder-Led Verification (FLV)**, from [Plan v1.1 Governance Amendment A1](docs/10-backend-implementation/plan-amendments/v1.1/GOVERNANCE_AMENDMENT.md), [approved](docs/10-backend-implementation/plan-amendments/v1.1/APPROVAL_RECORD.md) as ledger event L-024 and effective from 2026-11-29 04:07:35 UTC. Its text still carries the pre-approval banner, because the approved files are kept byte-identical. The amendment is authoritative; this is the working summary.
+
+#### Every change
+- The workflow above: a task branch, a PR, green CI on the final head and a human merge by merge commit. No direct push to `main`, and no agent merge or deploy.
+- A dated maintainer review comment on the PR. AI review is assistive only and never counts as a human review.
+- A skipped, blocked or unrun check is never reported as passed.
+- **Changes to CI, permissions, agent settings or merge controls.** This covers `.github/workflows/`, `scripts/docs_integrity/`, `CODEOWNERS`, `.claude/`, `CLAUDE.md`, this file, the PR template and repository or Actions settings. The maintainer's comment must state what was **exercised and observed**, for example that a check was run and seen to fail on bad input, that a deny rule was seen to block, or that a setting was confirmed via the API. A plain "looks good" is not enough.
+
+#### Which changes are Backend changes
+A change is a **Backend change** if any part of it:
+- changes server-side behaviour, authorization, tenancy, persistence, migrations, audit, worker command paths or job and storage handling, or the contracts the Backend serves, **wherever the file is**;
+- touches `apps/api/`, `packages/contracts/`, `tests/harness/`, `tests/fixtures/`, `scripts/dev/`, `scripts/docs_integrity/` (it guards the Backend sources and pins), `infra/`, `.github/workflows/backend-harness.yml`, `docs/09-backend-architecture/` or `docs/10-backend-implementation/`;
+- changes the Backend rules in this file, `CLAUDE.md` or the PR template.
+
+A **mixed** PR (Backend plus another workstream) meets the Backend rules below for its Backend part, including every security gate that part triggers. If it is unclear whether a change is Backend, treat it as Backend until the maintainer records otherwise in the PR.
+
+A change with **no Backend part** needs only the rules under "Every change". It needs no Backend Work Package ID, GQ-12 status, FLV item or Backend approval-ledger entry. This document defines no further review policy for other workstreams.
+
+#### Backend changes: Founder-Led Verification
+Every Backend change follows **Founder-Led Verification (FLV)**, from [Plan v1.1 Governance Amendment A1](docs/10-backend-implementation/plan-amendments/v1.1/GOVERNANCE_AMENDMENT.md), [approved](docs/10-backend-implementation/plan-amendments/v1.1/APPROVAL_RECORD.md) as ledger event L-024 and effective from 2026-11-29 04:07:35 UTC. Its text still carries the pre-approval banner, because the approved files are kept byte-identical. The amendment is authoritative; this is the working summary.
 
 Independent human **code** review is not a mandatory engineering gate. This does not change who may decide product, business, rights, recovery or release questions.
 
@@ -47,7 +65,7 @@ Independent human **code** review is not a mandatory engineering gate. This does
 
 No waiver, reclassification of a P0 test to P1, or "known failure" can unblock FLV-7.
 
-**Changes to CI, permissions, agent settings or merge controls.** This covers `.github/workflows/`, `scripts/docs_integrity/`, `CODEOWNERS`, `.claude/`, `CLAUDE.md`, this file, the PR template and repository or Actions settings. The FLV-3 comment must state what was **exercised and observed**, for example that a check was run and seen to fail on bad input, that a deny rule was seen to block, or that a setting was confirmed via the API.
+For a Backend change, the FLV-3 comment also serves as the maintainer review comment, including the exercised-and-observed statement where it applies.
 
 **Not changed by v1.1.** These still apply in full:
 - product maker-checker and the product's own independent Reviewer role;
@@ -57,7 +75,7 @@ No waiver, reclassification of a P0 test to P1, or "known failure" can unblock F
 - protected-state restrictions, P0 no-go rules and release gates;
 - the unresolved conflicts C-1 to C-6 in the [approval record](docs/10-backend-implementation/plan-amendments/v1.1/APPROVAL_RECORD.md).
 
-**History.** The earlier solo-maintainer rule R-001 (L-011) is superseded where it differs from v1.1; its original wording is preserved [at commit `cea58b8`](https://github.com/globiqq/globiq-platform/blob/cea58b862eac6ddcb10c88994a2166cb0642af4d/CONTRIBUTING.md#review-rules). Past reviews, waivers and `NOT_PERFORMED` statuses are not relabelled.
+**History.** The earlier solo-maintainer rule R-001 (L-011) is superseded where it differs from v1.1. Its general expectations, a dated maintainer comment and explicit verification for control changes, stay under "Every change" above. Its original wording is preserved [at commit `cea58b8`](https://github.com/globiqq/globiq-platform/blob/cea58b862eac6ddcb10c88994a2166cb0642af4d/CONTRIBUTING.md#review-rules). Past reviews, waivers and `NOT_PERFORMED` statuses are not relabelled.
 
 ## Design boundaries
 - Keep supplier sourcing (RJ-01) independent from trade execution (RJ-02). Any handoff is explicit, authorized, and optional.
@@ -135,7 +153,7 @@ Two workflows run on pull requests and on pushes to `main`. GitHub Free cannot m
 - Interfaces and security boundaries reviewed.
 - Changes tested to an appropriate level, with reproducible results or honest limitations.
 - Documentation and open risks updated.
-- Founder verification is recorded (FLV-3). Where a business, rights, legal, product maker-checker, recovery or release decision is needed, the person with that authority signs off; engineering verification never substitutes for it.
+- The review is recorded (for a Backend change, Founder verification, FLV-3). Where a business, rights, legal, product maker-checker, recovery or release decision is needed, the person with that authority signs off; engineering verification never substitutes for it.
 - Deployment/rollback and customer-data permissions considered for production-facing changes.
 
 **Current status:** governance scaffold; final team policy and release gates still require explicit approval.
