@@ -2,7 +2,7 @@
 
 This folder pins the Backend Architecture and Backend Implementation Plan sources that Backend work may cite. It records path, version, hash and recorded decision status for each one, so a task reader can resolve a citation without guessing. It is a repo-authored overlay: the originals stay byte-identical in their protected trees, and nothing here changes their status.
 
-**Status:** produced under [WP-M0-01](../Backend-Implementation-Plan/04_Final_Handoff/task_packets/WP-M0-01.md) with a task-scoped go-ahead only. Founder acceptance of the plan is still **PENDING**, and independent review is **PENDING**. See the [approval ledger](APPROVAL_LEDGER.md) and the [execution record](WP-M0-01_EXECUTION_RECORD.md).
+**Status:** produced under [WP-M0-01](../Backend-Implementation-Plan/04_Final_Handoff/task_packets/WP-M0-01.md) with a task-scoped go-ahead only. Founder acceptance of the plan was **PENDING** at the time; the plan was accepted on 2026-11-29, not retroactively (L-023). Independent review is **NOT_PERFORMED**. See the [approval ledger](APPROVAL_LEDGER.md) and the [execution record](WP-M0-01_EXECUTION_RECORD.md).
 
 | File | What it pins |
 | --- | --- |
