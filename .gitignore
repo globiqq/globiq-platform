@@ -37,6 +37,7 @@ __pycache__/
 htmlcov/
 .venv/
 venv/
+.devenv/
 dist/
 build/
 *.egg-info/
