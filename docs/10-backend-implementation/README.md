@@ -2,7 +2,14 @@
 
 Source-preserved import of the **Globiq Backend Implementation Plan v1.0** (final planning candidate, 2026-11-27). The original folder is stored unchanged in [`Backend-Implementation-Plan/`](Backend-Implementation-Plan/README.md), with the same folder name, file names and internal paths.
 
-**Status:** Imported Documentation / Final Planning Candidate v1.0 / **Founder Acceptance Pending** / **Not Implemented**
+**Status (as imported):** Imported Documentation / Final Planning Candidate v1.0 / Founder Acceptance Pending / Not Implemented.
+
+**Current status (approval ledger):**
+- Plan v1.0 accepted (L-023).
+- Plan v1.1 Amendment A1 approved (L-024).
+- **M0 exited on Founder verification, with independent review NOT_PERFORMED (L-025).**
+- WP-M1-01 is **not authorized**.
+- No product is implemented, and the 103 product tests are NOT_RUN.
 
 - [Source navigation and reading order](SOURCE_INDEX.md)
 - [Migration status](MIGRATION_STATUS.md)
