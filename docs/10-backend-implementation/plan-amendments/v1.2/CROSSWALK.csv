@@ -1,0 +1,22 @@
+id,source,requirement,disposition,v1_2_replacement_or_boundary
+A2-01,v1.1/GOVERNANCE_AMENDMENT.md FLV-1,branch and reviewable PR,PRESERVED,One feature branch and Draft PR; no direct main commits
+A2-02,v1.1/GOVERNANCE_AMENDMENT.md FLV-2,final-head CI PASS,PRESERVED,All mandatory applicable tests and checks must pass; no NOT_RUN accepted as PASS
+A2-03,v1.1/GOVERNANCE_AMENDMENT.md FLV-3,separate dated Founder PR verification comment every WP,SUPERSEDED,AI advisory PR review + founder manual merge; PR body contains actual tested evidence; no false independent review
+A2-04,v1.1/GOVERNANCE_AMENDMENT.md FLV-4,separate ledger task acceptance before merge,SUPERSEDED,Ordinary eligible engineering task accepted by human merge with evidence-bearing PR; version/policy/authority decisions still recorded
+A2-05,v1.1/GOVERNANCE_AMENDMENT.md FLV-5,human-only merge commit,PRESERVED,Founder alone merges; agents never merge or deploy
+A2-06,v1.1/GOVERNANCE_AMENDMENT.md FLV-6,honest evidence and no independent AI review,PRESERVED,AI_REVIEWED_ADVISORY only; human merge does not assert independent QA
+A2-07,"v1.1/GOVERNANCE_AMENDMENT.md FLV-7(a-d,f)",P0 real product PostgreSQL fail-closed audit worker-bypass controls,PRESERVED,Mandatory evidence for changed protected product paths; don't weaken security or pretend foundation tests are product tests
+A2-08,v1.1/GOVERNANCE_AMENDMENT.md FLV-7(e),residual risk separate per-WP ledger event,SUPERSEDED,Risk register summary in PR body + Founder merge; cannot waive P0 tests or real-data gates
+A2-09,v1.1/GOVERNANCE_AMENDMENT.md FLV-8,milestone exit comment and ledger event,AMENDED,Ordinary milestone completion based on merged dependency and test evidence; external approval/release gates remain
+A2-10,v1.1/GOVERNANCE_AMENDMENT.md FLV-9,Founder unavailable stops acceptance,PRESERVED,Only founder GO and human merge; no agent substitution
+A2-11,Backend-Implementation-Plan/03_Agents_Team_Quality/07_QUALITY_GATES_DOR_DOD.md DOR,QA oracle preapproval and human reviewer availability,SUPERSEDED_SCOPE_LIMITED,For eligible synthetic engineering the Founder GO accepts scoped proposed tests; explicit product/legal/architecture human gates preserved
+A2-12,Backend-Implementation-Plan/03_Agents_Team_Quality/07_QUALITY_GATES_DOR_DOD.md DOD,execution reports and per-WP evidence artifacts,AMENDED,Keep real tests and proof in a single PR body and CI; no redundant approval packet
+A2-13,Backend-Implementation-Plan/03_Agents_Team_Quality/registers/QUALITY_GATE_REGISTER.csv GQ-03/GQ-08 owners,named QA and DB reviewers,AMENDED_SCOPE_LIMITED,Founder accountable for eligible engineering test plan and evidence; do not assert Aya/Samar or independent review; real DB evidence stays mandatory
+A2-14,Backend-Implementation-Plan/04_Final_Handoff/task_packets/WP-* and register,per-WP pre-code task authorization/approval issue,SUPERSEDED_SCOPE_LIMITED,One agent plan and Founder GO for eligible synthetic/nonproduction development; keep source/dependency/risk/scope
+A2-15,Backend-Implementation-Plan/04_Final_Handoff/11_PLAN_CHANGE_CONTROL.md,plan versioning and source history,PRESERVED,Version manifest crosswalk supersession history retained; one-time A2 activation by old rules
+A2-16,Backend-Implementation-Plan/02_Work_Breakdown/04_MILESTONE_ENTRY_EXIT_AND_NO_GO.md,milestone tests and no-go criteria,PRESERVED,Substantive gates remain; only internal exit paperwork changed
+A2-17,Backend-Implementation-Plan/04_Final_Handoff/02_MASTER_EXECUTION_PLAN.md,62 WPs 134 edges and execution increments,PRESERVED,Dependency DAG and WP intent remain; bounded sequential/parallel PR slices
+A2-18,Backend-Implementation-Plan/03_Agents_Team_Quality/09_CHANGE_CONTROL_AND_POLICY_EXCEPTIONS.md,L0-L3 nonwaivable security and escalation,PRESERVED,No agent override of architecture D1 real data provider policy or emergency recovery
+A2-19,../09-backend-architecture accepted D1/Stage4 and S5 sources,product maker-checker and eligible separate independent recovery,PRESERVED_NOT_SUPERSEDABLE,Cannot be relaxed through engineering v1.2; later QA and legal/real-data approvals genuine
+A2-20,source-of-truth/APPROVAL_LEDGER.md historical entries and Issue 33 / PR 32,immutable prior decisions and pending M1 exit,PRESERVED,Nonretroactive; no synthetic exit or QA claim; proposed v1.2 cannot rewrite L-001..L-036
+A2-21,CONTRIBUTING.md and .github/PULL_REQUEST_TEMPLATE.md,v1.1 workflow instructions,FOLLOW_UP_ALIGNMENT,Align after A2 activation; A2 supersession governs eligible Backend workflow until template update
