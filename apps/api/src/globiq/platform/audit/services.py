@@ -9,7 +9,7 @@ from uuid import UUID
 
 from django.db import connection
 
-from .intents import Intent, IntentConflict, InvalidIntent, positive_revision
+from .intents import Intent, IntentConflict, InvalidIntent, intent_key_digest, positive_revision
 from .models import AuditDecisionRecord, CommittedIntent
 
 
@@ -26,8 +26,7 @@ class AppliedDecision:
     effect_id: UUID
 
 
-def locked_receipt(intent: Intent) -> CommittedIntent | None:
-    """Serialize this actor/key until the caller's transaction completes."""
+def _locked_actor_receipt(actor_id, key_digest):
     if connection.vendor != "postgresql" or not connection.in_atomic_block or connection.get_autocommit():
         raise Unavailable("Owning PostgreSQL transaction required")
     with connection.cursor() as cursor:
@@ -36,16 +35,29 @@ def locked_receipt(intent: Intent) -> CommittedIntent | None:
             raise Unavailable("Read committed intent reconciliation required")
         cursor.execute(
             "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
-            [f"globiq.audit.intent:{intent.actor_id}:{intent.key_digest}"],
+            [f"globiq.audit.intent:{actor_id}:{key_digest}"],
         )
     receipt = CommittedIntent.objects.select_related("audit").filter(
-        actor_id=intent.actor_id, key_digest=intent.key_digest,
+        actor_id=actor_id, key_digest=key_digest,
     ).first()
+    if receipt is not None and receipt.audit.actor_id != actor_id:
+        raise Unavailable("Inconsistent committed intent")
+    return receipt
+
+
+def locked_create_receipt(actor_id, key):
+    """Internal resource preallocation lookup. Callers must bind the full intent before using it."""
+    if not positive_revision(actor_id):
+        raise InvalidIntent("Invalid intent actor")
+    return _locked_actor_receipt(actor_id, intent_key_digest(key))
+
+
+def locked_receipt(intent: Intent) -> CommittedIntent | None:
+    """Serialize this actor/key until the caller's transaction completes."""
+    receipt = _locked_actor_receipt(intent.actor_id, intent.key_digest)
     if receipt is None:
         return None
     audit = receipt.audit
-    if audit.actor_id != intent.actor_id:
-        raise Unavailable("Inconsistent committed intent")
     if (audit.membership_id, audit.organization_id, audit.operation, audit.purpose, audit.resource_id,
             audit.resource_revision, receipt.payload_digest) != (
         intent.membership_id, intent.organization_id, intent.operation, intent.purpose, intent.resource_id,

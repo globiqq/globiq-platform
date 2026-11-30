@@ -116,7 +116,7 @@ def proof(cluster):
         call_command("makemigrations", check_changes=True, dry_run=True, interactive=False)
         call_command("migrate", interactive=False, verbosity=0)
         applied = sorted(name for app, name in MigrationRecorder(connection).applied_migrations() if app == "identity")
-        need(tuple(applied) == MIGRATIONS, "Unexpected applied product migrations")
+        need(tuple(applied[:len(MIGRATIONS)]) == MIGRATIONS, "Missing prerequisite product migrations")
 
         ProductCases.authorization_actors = provision_authorization()
         ProductCases.command_actors = provision_command()

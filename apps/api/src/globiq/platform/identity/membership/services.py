@@ -5,7 +5,7 @@ import secrets
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.db import IntegrityError, connection, transaction
+from django.db import IntegrityError, connections, transaction
 from django.utils import timezone
 
 from ..models import AccountSecurity
@@ -55,13 +55,13 @@ def usable(user):
     return user.is_active and AccountSecurity.objects.filter(user=user, locked=False).exists()
 
 
-def locked_org(org_id):
+def locked_org(org_id, *, using="default"):
     # Serialize organization commands without granting the runtime UPDATE on
     # organization rows. User and membership locks still protect actor state.
-    with connection.cursor() as cursor:
+    with connections[using].cursor() as cursor:
         cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
                        (f"globiq.membership:{org_id}",))
-    org = Organization.objects.filter(pk=org_id).first()
+    org = Organization.objects.using(using).filter(pk=org_id).first()
     if org is None:
         raise Denied
     return org
