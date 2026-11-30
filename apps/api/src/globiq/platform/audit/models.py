@@ -9,8 +9,10 @@ from django.db import models
 class AuditDecisionRecord(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
-    membership = models.ForeignKey("identity.Membership", on_delete=models.PROTECT)
-    organization = models.ForeignKey("identity.Organization", on_delete=models.PROTECT)
+    # Historical scope is captured by the protected command, independently
+    # of the lifecycle of the operational membership and tenant rows.
+    membership_id = models.UUIDField()
+    organization_id = models.UUIDField()
     operation = models.CharField(max_length=48)
     purpose = models.CharField(max_length=48)
     resource_id = models.UUIDField()

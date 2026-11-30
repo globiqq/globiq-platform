@@ -42,8 +42,8 @@ class Migration(migrations.Migration):
                 ('correlation_id', models.UUIDField()),
                 ('recorded_at', models.DateTimeField(auto_now_add=True)),
                 ('actor', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to=settings.AUTH_USER_MODEL)),
-                ('membership', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='identity.membership')),
-                ('organization', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='identity.organization')),
+                ('membership_id', models.UUIDField()),
+                ('organization_id', models.UUIDField()),
             ],
         ),
         migrations.CreateModel(

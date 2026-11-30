@@ -36,7 +36,7 @@ def proof(cluster):
     config = importlib.import_module("globiq.config.settings")
     settings.configure(**{
         **{key: getattr(config, key) for key in vars(config) if key.isupper()},
-        "DATABASES": {"default": migrator},
+        "DATABASES": {"default": dict(migrator)},
     })
     django.setup()
     try:

@@ -296,8 +296,8 @@ class CommandCases(unittest.TestCase):
         self.assertEqual(result.status, "COMMITTED")
         row = CommittedIntent.objects.get(effect_id=result.effect_id)
         captured = repr(row.audit.__dict__) + repr(row.__dict__) + stdout.getvalue() + stderr.getvalue() + repr(result)
-        for secret in (marker, self.key, CREDENTIAL):
-            self.assertNotIn(secret, captured)
+        self.assertFalse(any(secret in captured for secret in (marker, self.key, CREDENTIAL)),
+                         "Sensitive content entered audit or telemetry")
 
     def test_receipt_uniqueness_and_transaction_preconditions_are_enforced(self):
         with self.assertRaises(Unavailable):
