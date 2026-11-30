@@ -91,3 +91,37 @@ jobs:
 
       - name: Test database lifecycle (create, smoke, drop)
         run: python3 scripts/dev/devenv.py testdb lifecycle --run-id "${{ github.run_id }}_${{ github.run_attempt }}"
+
+  # WP-M2-01: real PostgreSQL test-foundation proof. The M0 service above is
+  # independent; this job provisions a separate SCRAM-only TCP target.
+  postgres-migration-proof:
+    name: postgres-migration-proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GLOBIQ_ENV: ci-synthetic
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install pinned proof wheels
+        run: |
+          python3 --version
+          python3 -c 'import platform, sys; sys.exit(0 if sys.version_info[:2] == (3, 12) and platform.machine() == "x86_64" else "BLOCKED_ENV: expected CPython 3.12 x86_64")'
+          python3 -m venv "$RUNNER_TEMP/wp-m2-01"
+          "$RUNNER_TEMP/wp-m2-01/bin/pip" install --disable-pip-version-check --no-input \
+            --require-hashes --no-deps --only-binary :all: --report "$RUNNER_TEMP/wp-m2-01-wheel-report.json" \
+            -r tests/integration/postgres/wp_m2_01/requirements.lock
+          "$RUNNER_TEMP/wp-m2-01/bin/pip" check
+          python3 -c 'import json, sys; report=json.load(open(sys.argv[1])); print(json.dumps([{"name": p["metadata"]["name"], "version": p["metadata"]["version"], "hashes": p["download_info"]["archive_info"]["hashes"]} for p in report["install"]]))' "$RUNNER_TEMP/wp-m2-01-wheel-report.json"
+
+      - name: Run PG-01 through PG-11 against isolated PostgreSQL
+        run: |
+          printf 'Checkout %s; PR head %s\n' "$GITHUB_SHA" "$PROOF_HEAD"
+          "$RUNNER_TEMP/wp-m2-01/bin/python" infra/postgresql/wp_m2_01.py \
+            --run-id "${{ github.run_id }}_${{ github.run_attempt }}"
+        env:
+          PROOF_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
