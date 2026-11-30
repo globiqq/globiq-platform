@@ -2,13 +2,15 @@
 import importlib.metadata
 import os
 import socket
+import time
 import unittest
 from unittest import mock
 
 from reference_app import security, serve
 from reference_app.api import NO_TELEMETRY, create_app
 
-from .support import (FIXTURES, CandidateTestCase, Client, intent, review_path, rows, server_log, snapshot)
+from .support import (FIXTURES, WAIT_SECONDS, CandidateTestCase, Client, intent, review_path, rows, server_log,
+                      snapshot)
 
 ACTIVATE = '/api/orgs/org-b/membership/activation'
 MARKER = 'wpm103-sensitive-marker-7f3a'
@@ -27,6 +29,15 @@ class SessionTests(CandidateTestCase):
         path = review_path(self.data, '' if method == 'GET' else '/review')
         headers = {'Cookie': f'{security.COOKIE}={value}', **(headers or {})}
         return Client(self.base_url).request(method, path, body, headers=headers)
+
+    def wait_for_log(self, expected):
+        deadline = time.monotonic() + WAIT_SECONDS
+        while time.monotonic() < deadline:
+            if expected in server_log():
+                time.sleep(0.5)                    # let the rest of the traceback arrive
+                return server_log()
+            time.sleep(0.05)
+        self.fail(f'{expected} never reached the server log')
 
     def test_fx_login_rotates_the_session(self):
         client = self.client_for()
@@ -121,7 +132,7 @@ class SessionTests(CandidateTestCase):
             self.assertEqual(status, 422, (path, answer))
             self.assertNotIn(MARKER, repr(answer))
         # A body that is not UTF-8 is refused by FastAPI itself, before validation, with 400.
-        status, answer = client.request('POST', review_path(self.data), raw=b'\xff\xfe' + MARKER.encode())
+        status, answer = client.request('POST', review_path(self.data), raw=b'\x80' + MARKER.encode())
         self.assertEqual(status, 400, answer)
         self.assertNotIn(MARKER, repr(answer))
         self.assertEqual(snapshot(), before)
@@ -135,8 +146,8 @@ class SessionTests(CandidateTestCase):
                                         {'username': MARKER + '\x00', 'password': 'wrong-' + MARKER})
         self.assertGreaterEqual(status, 500, answer)
         self.assertNotIn(MARKER, repr(answer))
-        log = server_log()
-        self.assertIn('DataError', log, 'the failure must have reached the log that is being searched')
+        log = self.wait_for_log('DataError')       # the traceback is written after the response is sent
+        self.assertIn('SQL parameters hidden', log)
         self.assertNotIn(MARKER, log)
         self.assertEqual(self.with_cookie(token)[0], 401)
 
