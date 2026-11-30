@@ -35,9 +35,10 @@ def settings(environ=None):
 def make_engine():
     s = settings()
     url = URL.create('postgresql+psycopg', username=s['user'], host=s['host'], port=s['port'], database=s['dbname'])
-    # Decisions rely on explicit row locks under READ COMMITTED.
+    # Decisions rely on explicit row locks under READ COMMITTED. Statement parameters can hold
+    # submitted values and token digests, so they are kept out of error messages and logs.
     return create_engine(url, isolation_level='READ COMMITTED', pool_size=5, max_overflow=10,
-                         connect_args={'connect_timeout': 5})
+                         hide_parameters=True, connect_args={'connect_timeout': 5})
 
 
 def make_sessions(engine):

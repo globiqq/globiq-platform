@@ -120,8 +120,25 @@ class SessionTests(CandidateTestCase):
             status, answer = who.request('POST', path, body, raw=raw)
             self.assertEqual(status, 422, (path, answer))
             self.assertNotIn(MARKER, repr(answer))
+        # A body that is not UTF-8 is refused by FastAPI itself, before validation, with 400.
+        status, answer = client.request('POST', review_path(self.data), raw=b'\xff\xfe' + MARKER.encode())
+        self.assertEqual(status, 400, answer)
+        self.assertNotIn(MARKER, repr(answer))
         self.assertEqual(snapshot(), before)
         self.assertNotIn(MARKER, server_log())
+
+    def test_fx_database_errors_disclose_no_submitted_value(self):
+        client = self.client_for()
+        token = client.cookie()
+        # PostgreSQL text cannot hold NUL, so the user lookup itself fails.
+        status, answer = client.request('POST', '/api/session',
+                                        {'username': MARKER + '\x00', 'password': 'wrong-' + MARKER})
+        self.assertGreaterEqual(status, 500, answer)
+        self.assertNotIn(MARKER, repr(answer))
+        log = server_log()
+        self.assertIn('DataError', log, 'the failure must have reached the log that is being searched')
+        self.assertNotIn(MARKER, log)
+        self.assertEqual(self.with_cookie(token)[0], 401)
 
     def test_fx_tokens_and_passwords_are_not_disclosed(self):
         client = Client(self.base_url)
