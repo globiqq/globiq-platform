@@ -4,7 +4,8 @@ import uuid
 from django.conf import settings
 from django.db import models
 
-# Register the membership model group in the same identity migration graph.
+# Register platform model groups in the existing identity migration graph.
+from ..audit import models as audit_models
 from .membership import models as membership_models
 
 

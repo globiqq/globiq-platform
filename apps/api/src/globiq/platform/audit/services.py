@@ -1,0 +1,82 @@
+"""O41 storage on the owning command's PostgreSQL transaction.
+
+The owner must lock and qualify current authority before a protected effect
+and separately before disclosure. A stored receipt is internal evidence.
+"""
+
+from dataclasses import dataclass
+from uuid import UUID
+
+from django.db import connection
+
+from .intents import Intent, IntentConflict, InvalidIntent, positive_revision
+from .models import AuditDecisionRecord, CommittedIntent
+
+
+class Unavailable(RuntimeError):
+    """The required transaction or consistent authoritative state is unavailable."""
+
+
+@dataclass(frozen=True)
+class AppliedDecision:
+    correlation_id: UUID
+    membership_revision: int
+    policy_revision: int
+    after_revision: int
+    effect_id: UUID
+
+
+def locked_receipt(intent: Intent) -> CommittedIntent | None:
+    """Serialize this actor/key until the caller's transaction completes."""
+    if connection.vendor != "postgresql" or not connection.in_atomic_block or connection.get_autocommit():
+        raise Unavailable("Owning PostgreSQL transaction required")
+    with connection.cursor() as cursor:
+        cursor.execute("SHOW transaction_isolation")
+        if cursor.fetchone()[0] != "read committed":
+            raise Unavailable("Read committed intent reconciliation required")
+        cursor.execute(
+            "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
+            [f"globiq.audit.intent:{intent.actor_id}:{intent.key_digest}"],
+        )
+    receipt = CommittedIntent.objects.select_related("audit").filter(
+        actor_id=intent.actor_id, key_digest=intent.key_digest,
+    ).first()
+    if receipt is None:
+        return None
+    audit = receipt.audit
+    if audit.actor_id != intent.actor_id:
+        raise Unavailable("Inconsistent committed intent")
+    if (audit.membership_id, audit.organization_id, audit.operation, audit.purpose, audit.resource_id,
+            audit.resource_revision, receipt.payload_digest) != (
+        intent.membership_id, intent.organization_id, intent.operation, intent.purpose, intent.resource_id,
+        intent.resource_revision, intent.payload_digest,
+    ):
+        raise IntentConflict("Intent does not match")
+    return receipt
+
+
+def record_applied(intent: Intent, decision: AppliedDecision) -> CommittedIntent:
+    """Insert required audit and receipt on the same connection as the effect.
+
+    The owning command must let all failures escape its transaction and
+    return success only after commit. Never call for a replay.
+    """
+    if locked_receipt(intent) is not None:
+        raise IntentConflict("Intent already committed")
+    if (type(decision.correlation_id) is not UUID or type(decision.effect_id) is not UUID
+            or not all(map(positive_revision, (
+                decision.membership_revision, decision.policy_revision, decision.after_revision,
+            )))):
+        raise InvalidIntent("Invalid decision evidence")
+    audit = AuditDecisionRecord.objects.create(
+        actor_id=intent.actor_id, membership_id=intent.membership_id,
+        organization_id=intent.organization_id, operation=intent.operation, purpose=intent.purpose,
+        resource_id=intent.resource_id, resource_revision=intent.resource_revision,
+        decision="APPLIED", policy_revision=decision.policy_revision,
+        membership_revision=decision.membership_revision, before_revision=intent.resource_revision,
+        after_revision=decision.after_revision, correlation_id=decision.correlation_id,
+    )
+    return CommittedIntent.objects.create(
+        audit=audit, actor_id=intent.actor_id, key_digest=intent.key_digest,
+        payload_digest=intent.payload_digest, effect_id=decision.effect_id,
+    )
