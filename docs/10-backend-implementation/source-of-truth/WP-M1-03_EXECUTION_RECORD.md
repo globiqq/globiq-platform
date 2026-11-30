@@ -1,6 +1,6 @@
 # WP-M1-03 execution record — FastAPI controlled reference slice
 
-**Status:** implemented and run in CI; **awaiting Founder evidence review, residual-risk decision and task acceptance**. Nothing is accepted. Evidence class: `EXECUTED_REFERENCE_ONLY` (isolated candidate). Not product evidence. The 103 product tests are **NOT_RUN**. No framework is selected.
+**Status:** **ACCEPTED, `FOUNDER_VERIFIED`** ([L-034](APPROVAL_LEDGER.md)), subject to green CI on the final acceptance commit; not merged. Evidence class: `EXECUTED_REFERENCE_ONLY` (isolated candidate). Not product evidence. The 103 product tests are **NOT_RUN**. No framework is selected.
 
 | Field | Value |
 | --- | --- |
@@ -131,8 +131,14 @@ From `measure.py` on `90e973e`; code lines exclude blank and comment-only lines.
 - Read committed with explicit row locks; deadlock behaviour is not tested.
 - No load, performance, deployment, backup or recovery evidence.
 
+## Founder verification and acceptance
+
+- [PR #30 comment 7266086593](https://github.com/globiqq/globiq-platform/pull/30#issuecomment-7266086593), 2026-11-30 01:22:47 UTC, verifies head `6d763769281f32819686804f552ba9b5058ff663`: D3 evidence review, D4 acceptance of nine residual risks for this isolated candidate only, decision `FOUNDER_VERIFIED`. Not independent QA or code review.
+- Final reviewed head `6d76376` (candidate code identical to `90e973e`; the later commit added this record). CI, all success: [46332477461](https://github.com/globiqq/globiq-platform/actions/runs/46332477461) (FastAPI: 49 PASS, 9/9 mutations, final rerun 49 PASS), [46332477475](https://github.com/globiqq/globiq-platform/actions/runs/46332477475) (Django: 34 PASS, 7/7), [46332477400](https://github.com/globiqq/globiq-platform/actions/runs/46332477400) (`backend-harness`, `test-db-lifecycle`), [46332477411](https://github.com/globiqq/globiq-platform/actions/runs/46332477411) (docs integrity).
+- Acceptance and the exact accepted risks are recorded in L-034. They stay open concerns for production architecture, security validation and framework selection. The comparison bias stated above also stands.
+- The commit recording L-034 changes only the ledger and this record. Its CI result is reported on PR #30.
+
 ## Pending
 
-1. Founder review of this evidence (D3) and residual-risk decision (D4), by dated PR comment (FLV-3). **No risk is accepted yet.**
-2. Task acceptance in the ledger (FLV-4), then green CI on that commit.
-3. Human merge. WP-M1-04 and framework selection are not authorized.
+1. Green CI on the final acceptance commit.
+2. Human merge. WP-M1-04 and framework selection are not authorized.
