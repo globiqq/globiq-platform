@@ -1,0 +1,1 @@
+{"document":{"id":"d1","org":"org_a","versions":[{"number":1,"payload":"fictional-v1"},{"number":2,"payload":"fictional-v2"}]},"member":"u1","missing_document":"d_missing","organizations":["org_a","org_b"]}
