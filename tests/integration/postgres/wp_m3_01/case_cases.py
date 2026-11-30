@@ -109,6 +109,10 @@ class CaseCases(unittest.TestCase):
     def counts(self):
         return (TradeCase.objects.count(), AuditDecisionRecord.objects.count(), CommittedIntent.objects.count())
 
+    def assert_session_denied(self, response):
+        self.assertEqual((response.status_code, response["WWW-Authenticate"]), (401, "Session"))
+        self.assertEqual(set(response.json()), {"detail"})
+
     def new_case(self, actor="actor", title=TITLES[0]):
         client = self.user if actor == "actor" else self.login(actor)
         response = self.post(client, key=str(uuid4()), title=title)
@@ -160,7 +164,7 @@ class CaseCases(unittest.TestCase):
     def test_unauthenticated_revoked_suspended_removed_viewer_and_admin(self):
         before = self.counts()
         self.grant()
-        self.assertEqual(self.get(Client()).status_code, 403)
+        self.assert_session_denied(self.get(Client()))
         for role in ("viewer", "admin", "reviewer"):
             with self.subTest(role=role):
                 client = self.login(role)
@@ -175,7 +179,7 @@ class CaseCases(unittest.TestCase):
             self.assertEqual(self.post().status_code, 404)
             self.assertEqual(self.get().status_code, 404)
         revoke_all(member.user_id)
-        self.assertEqual(self.get().status_code, 403)
+        self.assert_session_denied(self.get())
         self.assertEqual(self.counts(), before)
 
     def test_input_qualification_forged_authority_and_canonical_conflict(self):
@@ -259,7 +263,7 @@ class CaseCases(unittest.TestCase):
         self.grant(revoke=True)
         self.assertEqual(self.post(**RECONCILE).status_code, 404)
         revoke_all(self.members["actor"].user_id)
-        self.assertEqual(self.post(**RECONCILE).status_code, 403)
+        self.assert_session_denied(self.post(**RECONCILE))
         self.assertEqual(self.cases().count(), 1)
 
     def test_lost_commit_acknowledgement_reconciles_existing_case_only(self):
