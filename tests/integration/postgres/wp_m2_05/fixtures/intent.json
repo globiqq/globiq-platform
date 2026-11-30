@@ -1,0 +1,11 @@
+{
+  "organization": "51000000-0000-4000-8000-000000000001",
+  "foreign_organization": "51000000-0000-4000-8000-000000000002",
+  "resource": "52000000-0000-4000-8000-000000000001",
+  "second_resource": "52000000-0000-4000-8000-000000000002",
+  "foreign_resource": "52000000-0000-4000-8000-000000000003",
+  "fictional_private_content": "SYNTHETIC_WP_M2_05_PRIVATE_VALUE",
+  "revision": 1,
+  "policy_revision": 1,
+  "increment": 2
+}
