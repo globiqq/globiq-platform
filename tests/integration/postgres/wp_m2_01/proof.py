@@ -1,11 +1,13 @@
 """PostgreSQL assertions for the frozen WP-M2-01 test-foundation oracles."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from dataclasses import replace
+from dataclasses import asdict, replace
 import hashlib
 import io
 import json
 from pathlib import Path
+import subprocess
+import sys
 from threading import Barrier
 from unittest.mock import patch
 
@@ -18,7 +20,7 @@ import psycopg
 from psycopg import sql
 
 from wp_m2_01_environment import (
-    MAINT, MIGRATOR, PROVISIONER, ROLES, RUNNER, ProofError, lifecycle, need,
+    MAINT, MIGRATOR, PROVISIONER, ROOT, ROLES, RUNNER, ProofError, lifecycle, need,
 )
 
 APP = "wp_m2_01"
@@ -506,26 +508,58 @@ class InjectedTeardownFailure(ProofError):
     pass
 
 
-def pg10(run_id):
-    def provision(cluster):
-        cluster.provision()
+def finish(problems, **evidence):
+    emit("WP-M2-01", "FAIL" if problems else "PASS", errors=problems,
+         product_tests="103 NOT_RUN", **evidence)
+    return int(bool(problems))
 
-    def failing_work(cluster):
-        provision(cluster)
-        raise InjectedTestFailure("PG-10 intentional work failure")
+
+def pg10_child(run_id, mode):
+    owned = {}
+
+    def work(cluster):
+        owned["cluster"] = cluster
+        owned["receipt"] = cluster.provision()
+        if mode == "work":
+            raise InjectedTestFailure("PG-10 intentional work failure")
 
     def failing_cleanup(cluster):
         cluster.verify_receipt(cluster.receipt)
         raise InjectedTeardownFailure("PG-10 intentional cleanup failure")
 
-    success = lifecycle(run_id, provision)
-    failed_test = lifecycle(run_id, failing_work)
-    failed_cleanup = lifecycle(run_id, provision, cleanup=failing_cleanup)
-    need(success == [] and failed_test == [("work", "InjectedTestFailure", None)]
-         and failed_cleanup == [("cleanup", "InjectedTeardownFailure", None)],
-         "Cleanup or failure propagation did not meet PG-10")
-    emit("PG-10", "PASS", normal=success, failed_test=failed_test, failed_cleanup=failed_cleanup,
-         rescue="verified cleanup; original error preserved")
+    errors = lifecycle(run_id, work, cleanup=failing_cleanup if mode == "cleanup" else None)
+    cluster = owned.get("cluster")
+    receipt = owned.get("receipt")
+    # Cluster.close clears these identities only after confirming each removal.
+    # lifecycle also checks the credential directory after leaving its context.
+    removed = receipt is not None and cluster.receipt is None and not cluster.role_ids \
+        and cluster.container is None and cluster.network is None and not cluster.directory.exists()
+    return finish(errors, pg10_probe=mode, cleanup_verified=removed,
+                  owned_identity=asdict(receipt) if receipt else None)
+
+
+def pg10(run_id):
+    need(lifecycle(run_id, lambda cluster: cluster.provision()) == [], "PG-10 normal cleanup failed")
+    results = {}
+    for mode, error in (("work", "InjectedTestFailure"), ("cleanup", "InjectedTeardownFailure")):
+        child = subprocess.run(
+            [sys.executable, str(ROOT / "infra/postgresql/wp_m2_01.py"),
+             "--run-id", run_id, "--pg10-probe", mode],
+            capture_output=True, encoding="utf-8", timeout=420,
+        )
+        # Only consume the structured report emitted after guarded teardown.
+        reports = [json.loads(line) for line in child.stdout.splitlines()
+                   if line.startswith('{"case": "WP-M2-01",')]
+        need(child.returncode == 1 and len(reports) == 1,
+             f"PG-10 {mode} probe did not exit 1 with a proof report (exit {child.returncode})")
+        report = reports[0]
+        need(report.get("pg10_probe") == mode and report.get("result") == "FAIL"
+             and report.get("errors") == [[mode, error, None]]
+             and report.get("cleanup_verified") is True and report.get("owned_identity"),
+             f"PG-10 {mode} probe did not prove owned cleanup and preserved failure")
+        results[mode] = {"process_exit": child.returncode, "errors": report["errors"],
+                         "cleanup_verified": True, "owned_identity": report["owned_identity"]}
+    emit("PG-10", "PASS", normal_cleanup="verified", failure_probes=results)
 
 
 def pg11(cluster):
@@ -572,9 +606,11 @@ def pg11(cluster):
          negative="unsafe endpoints/names, same-name collision, altered OID/owner/cluster/roles")
 
 
-def run(run_id):
+def run(run_id, *, pg10_probe=None):
+    if pg10_probe:
+        return pg10_child(run_id, pg10_probe)
     data = fixture()
-    emit("WP-M2-01", "START", fixture_sha256=FIXTURE_SHA, python=__import__("sys").version.split()[0],
+    emit("WP-M2-01", "START", fixture_sha256=FIXTURE_SHA, python=sys.version.split()[0],
          django=django.get_version(), psycopg=psycopg.__version__,
          migrations={p.name: sha(p.read_bytes()) for p in sorted((HERE / "migrations").glob("0*.py"))},
          product_tests="103 NOT_RUN")
@@ -600,6 +636,4 @@ def run(run_id):
         except ProofError as exc:
             emit("PG-10", "FAIL", reason=str(exc))
             problems = [("PG-10", "ProofError", None)]
-    emit("WP-M2-01", "FAIL" if problems else "PASS", errors=problems,
-         product_tests="103 NOT_RUN")
-    return int(bool(problems))
+    return finish(problems)

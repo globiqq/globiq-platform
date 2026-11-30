@@ -308,6 +308,7 @@ def lifecycle(run_id, operation, *, cleanup=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", required=True)
+    parser.add_argument("--pg10-probe", choices=("work", "cleanup"), help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
         verify_environment(args.run_id)
@@ -320,7 +321,7 @@ def main():
     from wp_m2_01.proof import run
 
     docker("pull", IMAGE, timeout=180)
-    return run(args.run_id)
+    return run(args.run_id, pg10_probe=args.pg10_probe)
 
 
 if __name__ == "__main__":
