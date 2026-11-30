@@ -9,8 +9,8 @@ from unittest import mock
 from reference_app import security, serve
 from reference_app.api import NO_TELEMETRY, create_app
 
-from .support import (FIXTURES, WAIT_SECONDS, CandidateTestCase, Client, intent, review_path, rows, server_log,
-                      snapshot)
+from .support import (FIXTURES, WAIT_SECONDS, CandidateTestCase, Client, execute, intent, review_path, rows,
+                      server_log, snapshot)
 
 ACTIVATE = '/api/orgs/org-b/membership/activation'
 MARKER = 'wpm103-sensitive-marker-7f3a'
@@ -138,15 +138,44 @@ class SessionTests(CandidateTestCase):
         self.assertEqual(snapshot(), before)
         self.assertNotIn(MARKER, server_log())
 
+    def test_fx_body_values_are_accepted_as_in_the_django_candidate(self):
+        client = self.client_for(self.actor)
+        before = snapshot()
+        for change in ({'expected_review_revision': False}, {'expected_review_revision': '1.5'},
+                       {'expected_review_revision': ''}, {'expected_maker_revision': 1e16},
+                       {'resolution': True}, {'resolution': '  '}, {'resolution': 'a\x00b'},
+                       {'resolution': '\ud800'}, {'resolution': float('nan')}, {'resolution': 'r' * 129}):
+            status, _ = client.request('POST', review_path(self.data), intent(self.data, **change))
+            self.assertEqual(status, 422, change)
+        for media in ('text/plain', 'application/ld+json', 'application/x-www-form-urlencoded'):
+            status, _ = client.request('POST', review_path(self.data), intent(self.data),
+                                       headers={'Content-Type': media})
+            self.assertEqual(status, 415, media)
+        self.assertEqual(client.request('POST', ACTIVATE, raw=b'null')[0], 422)
+        self.assertEqual(snapshot(), before)
+        # An activation without a body reaches the decision, which refuses a second active membership.
+        status, body = client.request('POST', ACTIVATE)
+        self.assertEqual((status, body.get('reason')), (403, 'ALREADY_ACTIVE'), body)
+        # Numbers as text, text as a number and surrounding whitespace are accepted and normalised.
+        status, body = client.request('POST', review_path(self.data), intent(
+            self.data, expected_review_revision=' 0 ', expected_maker_revision=2.0, resolution=7,
+            evidence_ref=f'  {self.data["evidence_ref"]}  '))
+        self.assertEqual(status, 201, body)
+        stored = rows('SELECT resolution, evidence_ref, revision FROM ref_review_event WHERE id = %s',
+                      (body['review_id'],))
+        self.assertEqual(stored, [('7', self.data['evidence_ref'], 1)])
+
     def test_fx_database_errors_disclose_no_submitted_value(self):
         client = self.client_for()
         token = client.cookie()
-        # PostgreSQL text cannot hold NUL, so the user lookup itself fails.
+        # Make the user lookup itself fail, with the submitted name among its parameters.
+        execute('ALTER TABLE ref_user RENAME TO ref_user_hidden')
+        self.addCleanup(execute, 'ALTER TABLE ref_user_hidden RENAME TO ref_user')
         status, answer = client.request('POST', '/api/session',
-                                        {'username': MARKER + '\x00', 'password': 'wrong-' + MARKER})
+                                        {'username': MARKER, 'password': 'wrong-' + MARKER})
         self.assertGreaterEqual(status, 500, answer)
         self.assertNotIn(MARKER, repr(answer))
-        log = self.wait_for_log('DataError')       # the traceback is written after the response is sent
+        log = self.wait_for_log('ProgrammingError')   # the traceback is written after the response is sent
         self.assertIn('SQL parameters hidden', log)
         self.assertNotIn(MARKER, log)
         self.assertEqual(self.with_cookie(token)[0], 401)

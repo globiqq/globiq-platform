@@ -33,6 +33,7 @@ The authoritative run is the `fastapi-reference` CI job. **Locally the runner re
 - The session is a server-side row keyed by the SHA-256 of a random cookie token, rotated at sign-in and expiring after one hour by the database clock. The CSRF token is an HMAC bound to that session.
 - FastAPI's built-in telemetry is switched off in code. Only `opentelemetry-api` is installed (FastAPI requires it); there is no SDK or exporter.
 - Unauthenticated requests get `401` and invalid bodies `422`; the Django candidate returns `403` and `400` (L-033 D7).
+- Request bodies are accepted and refused as in the Django candidate. Neither Pydantic's strict nor its lax mode matched, so [`api.py`](reference_app/api.py) holds explicit validators for types, whitespace, NUL and media type.
 
 ## Limits
 

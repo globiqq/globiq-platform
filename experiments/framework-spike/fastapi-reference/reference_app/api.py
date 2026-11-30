@@ -1,11 +1,13 @@
 """FastAPI surface of the reference slice. Identity comes only from the server-side session."""
+import math
+import re
 from dataclasses import dataclass
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import AfterValidator, BaseModel, BeforeValidator, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import security, services
@@ -18,25 +20,64 @@ NO_TELEMETRY = {'tracing': False, 'metrics': False, 'logs': False, 'operation_sp
 
 
 class Strict(BaseModel):
-    """Unknown fields and type coercion are refused, so a client cannot supply an actor, role or tenant."""
-    model_config = ConfigDict(extra='forbid', strict=True)
+    """Unknown fields are refused, so a client cannot supply an actor, role or tenant.
+
+    The validators below make FastAPI accept and refuse the same values as the Django candidate
+    (L-033 D7). Pydantic's own strict and lax modes both differ from it.
+    """
+    model_config = ConfigDict(extra='forbid', coerce_numbers_to_str=True)
+
+
+def finite(value):
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError('not a finite number')
+    return value
+
+
+def storable(value):
+    """Refuse NUL and unpaired surrogates, which a PostgreSQL text value cannot hold."""
+    if '\x00' in value:
+        raise ValueError('NUL characters are not allowed')
+    value.encode('utf-8')                       # UnicodeEncodeError is a ValueError
+    return value
 
 
 def text_field(limit):
-    return Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=limit)]
+    """Text, or a number written as text; surrounding whitespace removed; 1 to `limit` characters."""
+    def check(value):
+        value = value.strip()
+        if not 1 <= len(value) <= limit:
+            raise ValueError(f'must have 1 to {limit} characters')
+        return storable(value)
+    return Annotated[str, BeforeValidator(finite), AfterValidator(check)]
+
+
+def whole_number(value):
+    """A boolean is not a number. Text and floats are read as a whole number, optionally ending in '.0'."""
+    if isinstance(value, bool):
+        raise ValueError('a boolean is not a number')
+    if isinstance(value, (str, float)):
+        text = str(value)
+        if len(text) > 1000:
+            raise ValueError('too long')
+        return int(re.sub(r'\.0*\s*$', '', text))
+    return value
+
+
+Revision = Annotated[int, BeforeValidator(whole_number), Field(ge=0)]
 
 
 class ReviewIntent(Strict):
     reviewed_field: text_field(64)
     resolution: text_field(128)
     evidence_ref: text_field(128)
-    expected_review_revision: Annotated[int, Field(ge=0)]
-    expected_maker_revision: Annotated[int, Field(ge=0)]
+    expected_review_revision: Revision
+    expected_maker_revision: Revision
 
 
 class Credentials(Strict):
-    username: Annotated[str, Field(min_length=1, max_length=150)]
-    password: Annotated[str, Field(min_length=1, max_length=128)]
+    username: text_field(150)
+    password: Annotated[str, BeforeValidator(finite), Field(min_length=1, max_length=128), AfterValidator(storable)]
 
 
 class NoInput(Strict):
@@ -69,6 +110,16 @@ def require_csrf(request, token):
         raise Refused(403, {'outcome': 'DENIED', 'reason': 'CSRF'})
 
 
+def media_type(request):
+    return request.headers.get('content-type', '').split(';')[0].strip().lower()
+
+
+def refuse_json_variants(request):
+    """FastAPI also parses `application/*+json`; the Django candidate accepts only application/json."""
+    if media_type(request).endswith('+json') and request.headers.get('content-length') != '0':
+        raise Refused(415, {'outcome': 'INVALID', 'errors': []})
+
+
 def signed_in(request: Request, sessions: Database):
     """401 without a valid signed-in session; then, for anything but GET, the session's own CSRF token."""
     token = request.cookies.get(security.COOKIE)
@@ -79,6 +130,7 @@ def signed_in(request: Request, sessions: Database):
         raise Refused(401, {'outcome': 'UNAUTHENTICATED'})
     if request.method != 'GET':
         require_csrf(request, token)
+        refuse_json_variants(request)
     return Principal(user_id)
 
 
@@ -93,6 +145,7 @@ def before_sign_in(request: Request, sessions: Database):
     if found is None:
         raise Refused(403, {'outcome': 'DENIED', 'reason': 'CSRF'})
     require_csrf(request, token)
+    refuse_json_variants(request)
     return token
 
 
@@ -129,7 +182,9 @@ def create_app(sessions):
         problems = [{'type': item['type'],
                      'field': item['loc'][-1] if item['loc'][-1] in KNOWN_FIELDS else '<unlisted>'}
                     for item in error.errors()]
-        return JSONResponse({'outcome': 'INVALID', 'errors': problems}, status_code=422)
+        # A body of another media type is refused with 415, as the Django candidate does; D7 only allows 422.
+        status = 422 if media_type(request) == 'application/json' else 415
+        return JSONResponse({'outcome': 'INVALID', 'errors': problems}, status_code=status)
 
     @app.get('/api/csrf')
     def csrf(request: Request, response: Response, sessions: Database):
@@ -152,7 +207,7 @@ def create_app(sessions):
         return {'outcome': 'SIGNED_IN'}
 
     @app.post('/api/orgs/{org_id}/membership/activation', status_code=201)
-    def activation(org_id: str, principal: SignedIn, sessions: Database, body: NoInput):
+    def activation(org_id: str, principal: SignedIn, sessions: Database, body: NoInput = NoInput()):
         try:
             services.activate_membership(sessions, principal.user_id, org_id)
         except services.Denied as denial:
