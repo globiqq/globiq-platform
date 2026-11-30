@@ -43,6 +43,8 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 SYNTHETIC_ORG_BOOTSTRAP = os.environ.get("GLOBIQ_ENV") == "ci-synthetic"
 CASE_AUTHORITY_KEY = os.environ.get("GLOBIQ_CASE_AUTHORITY_KEY", "")
 CASE_MANIFEST_PATH = os.environ.get("GLOBIQ_CASE_MANIFEST_PATH", "")
+DOCUMENT_AUTHORITY_KEY = os.environ.get("GLOBIQ_DOCUMENT_AUTHORITY_KEY", "")
+DOCUMENT_FIXTURE_ROOT = os.environ.get("GLOBIQ_DOCUMENT_FIXTURE_ROOT", "")
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["globiq.platform.identity.authentication.VerifiedSession"],

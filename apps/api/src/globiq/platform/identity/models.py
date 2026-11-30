@@ -6,6 +6,7 @@ from django.db import models
 
 # Register platform model groups in the existing identity migration graph.
 from ...capabilities.trade_execution.cases import models as case_models
+from ...capabilities.trade_execution.documents import models as document_models
 from ..audit import models as audit_models
 from .membership import models as membership_models
 
