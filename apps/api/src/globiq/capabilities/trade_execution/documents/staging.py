@@ -3,12 +3,10 @@
 from dataclasses import dataclass
 import hashlib
 import json
-from pathlib import Path
-
-from django.conf import settings
 
 from ....platform.identity.membership.services import Denied
 from .models import Family
+from .private_source import CustodyUnavailable, read_stable
 
 
 @dataclass(frozen=True)
@@ -26,31 +24,23 @@ FIXTURES = {
 }
 
 
-class CustodyUnavailable(Exception):
-    pass
-
-
-def verify(fixture_id, family):
+def read_verified(fixture_id, family):
     fixture = FIXTURES.get(fixture_id)
     if fixture is None or family != fixture.family:
         raise Denied
-    if not settings.DOCUMENT_FIXTURE_ROOT:
-        raise CustodyUnavailable
-    root = Path(settings.DOCUMENT_FIXTURE_ROOT)
-    path = root / f"{fixture_id}.content.json"
-    try:
-        if root.is_symlink() or root.stat().st_mode & 0o222 or path.is_symlink() or not path.is_file() \
-                or path.stat().st_mode & 0o222:
-            raise CustodyUnavailable
-        with path.open("rb") as stream:
-            data = stream.read(fixture.byte_count + 1)
-    except OSError:
-        raise CustodyUnavailable from None
+    data = read_stable(f"{fixture_id}.content.json", fixture.byte_count)
     if len(data) != fixture.byte_count or hashlib.sha256(data).hexdigest() != fixture.digest:
         raise CustodyUnavailable
-    metadata = json.loads(data)
-    if (metadata["fixture_id"], metadata["document_type"], metadata["version"], metadata["source_file"]) != (
-        fixture_id, family, fixture.number, "NONE_NO_PDF_OR_IMAGE",
-    ):
+    try:
+        metadata = json.loads(data)
+        identity = tuple(metadata[name] for name in ("fixture_id", "document_type", "version", "source_file"))
+    except (ValueError, KeyError, TypeError):
+        raise CustodyUnavailable from None
+    if identity != (fixture_id, family, fixture.number, "NONE_NO_PDF_OR_IMAGE"):
         raise CustodyUnavailable
+    return fixture, data
+
+
+def verify(fixture_id, family):
+    fixture, _ = read_verified(fixture_id, family)
     return fixture
