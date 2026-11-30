@@ -23,6 +23,18 @@ def positive_revision(value):
     return type(value) is int and 0 < value <= _MAX_REVISION
 
 
+def intent_key_digest(key):
+    if type(key) is not str or len(key) != 36:
+        raise InvalidIntent("Invalid intent key")
+    try:
+        key_id = UUID(key)
+    except ValueError:
+        raise InvalidIntent("Invalid intent key") from None
+    if key_id.version != 4 or str(key_id) != key:
+        raise InvalidIntent("Invalid intent key")
+    return hashlib.sha256(key.encode("ascii")).hexdigest()
+
+
 def canonical_digest(schema_version, fields):
     """Use the owning command's fixed field order; accept only typed scalars.
 
@@ -60,18 +72,11 @@ class Intent:
     @classmethod
     def bind(cls, *, key, actor_id, membership_id, organization_id, operation, purpose,
              resource_id, resource_revision, schema_version, fields):
-        if type(key) is not str or len(key) != 36:
-            raise InvalidIntent("Invalid intent key")
-        try:
-            key_id = UUID(key)
-        except ValueError:
-            raise InvalidIntent("Invalid intent key") from None
-        if key_id.version != 4 or str(key_id) != key:
-            raise InvalidIntent("Invalid intent key")
+        key_digest = intent_key_digest(key)
         if (not positive_revision(actor_id) or not positive_revision(resource_revision)
                 or any(type(ref) is not UUID for ref in (membership_id, organization_id, resource_id))
                 or any(type(value) is not str or _OPERATION.fullmatch(value) is None
                        for value in (operation, purpose))):
             raise InvalidIntent("Invalid intent scope")
         return cls(actor_id, membership_id, organization_id, operation, purpose, resource_id, resource_revision,
-                   hashlib.sha256(key.encode("ascii")).hexdigest(), canonical_digest(schema_version, fields))
+                   key_digest, canonical_digest(schema_version, fields))
