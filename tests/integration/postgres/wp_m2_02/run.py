@@ -85,7 +85,7 @@ def proof(cluster):
             SET search_path TO proof, pg_catalog;
             GRANT SELECT ON auth_user, identity_accountsecurity, identity_sessiongrant,
                 identity_securityevent TO {RUNNER};
-            GRANT UPDATE (password, last_login) ON auth_user TO {RUNNER};
+            GRANT UPDATE (last_login) ON auth_user TO {RUNNER};
             GRANT UPDATE (locked) ON identity_accountsecurity TO {RUNNER};
             GRANT INSERT ON identity_sessiongrant, identity_securityevent TO {RUNNER};
             GRANT UPDATE (revoked_at) ON identity_sessiongrant TO {RUNNER};
@@ -138,7 +138,7 @@ def main():
 
 
 # Deliberately fixed so accidental test removal cannot appear green.
-suite_count = 11
+suite_count = 12
 
 if __name__ == "__main__":
     sys.exit(main())

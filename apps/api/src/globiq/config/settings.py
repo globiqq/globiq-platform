@@ -17,6 +17,7 @@ INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "rest_framework", "globiq.platform.identity",
 ]
+AUTHENTICATION_BACKENDS = ["globiq.platform.identity.authentication.ReadOnlyPasswordBackend"]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",

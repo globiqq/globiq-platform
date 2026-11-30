@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from django.conf import settings
 from django.contrib.auth import BACKEND_SESSION_KEY, HASH_SESSION_KEY, SESSION_KEY, get_user_model
+from django.contrib.auth.hashers import PBKDF2PasswordHasher
 from django.contrib.sessions.backends.signed_cookies import SessionStore
 from django.db import DatabaseError, connections, transaction
 from django.test import Client, RequestFactory
@@ -16,7 +17,9 @@ from django.utils import timezone
 
 from globiq.platform.identity import services
 from globiq.platform.identity.models import AccountSecurity, SecurityEvent, SessionGrant
-from wp_m2_01 import RUNNER
+from psycopg import errors, sql
+
+from wp_m2_01 import MIGRATOR, RUNNER
 
 ACCOUNTS = ("fiction-alice", "fiction-alias", "fiction-bob", "fiction-unknown")
 FIXTURE_CREDENTIAL = secrets.token_urlsafe(24)
@@ -121,6 +124,43 @@ class IdentityCases(unittest.TestCase):
         self.assertEqual(self.current(self.client(changed)).status_code, 401)
         self.assertEqual(SessionGrant.objects.filter(revoked_at__isnull=True).count(), 1)
 
+    def test_runtime_cannot_write_credentials_or_account_flags_but_login_works(self):
+        target = self.users["fiction-bob"]
+        hasher = PBKDF2PasswordHasher()
+        stale_hash = hasher.encode(FIXTURE_CREDENTIAL, hasher.salt(), hasher.iterations - 1)
+        with self.cluster.connect(MIGRATOR) as owner:
+            owner.execute("UPDATE auth_user SET password=%s WHERE id=%s", (stale_hash, target.pk))
+        try:
+            query = "SELECT password, is_active, is_staff, is_superuser, last_login FROM auth_user WHERE id=%s"
+            with self.cluster.connect(RUNNER) as runtime:
+                self.assertEqual(runtime.execute("SELECT current_user").fetchone(), (RUNNER,))
+                before = runtime.execute(query, (target.pk,)).fetchone()
+                for column, value in (
+                    ("password", self.alice.password), ("is_active", False),
+                    ("is_staff", True), ("is_superuser", True),
+                ):
+                    with self.subTest(column=column), self.assertRaises(errors.InsufficientPrivilege) as caught:
+                        runtime.execute(
+                            sql.SQL("UPDATE auth_user SET {}=%s WHERE id=%s").format(sql.Identifier(column)),
+                            (value, target.pk),
+                        )
+                    self.assertEqual(caught.exception.sqlstate, "42501")
+            with self.cluster.connect(RUNNER) as independent:
+                self.assertEqual(independent.execute(query, (target.pk,)).fetchone(), before)
+            client = self.login(name=target.username)
+            self.assertEqual(self.current(client).json(), {"userId": target.pk})
+            with self.cluster.connect(RUNNER) as independent:
+                after = independent.execute(query, (target.pk,)).fetchone()
+            self.assertEqual(after[:4], before[:4])
+            self.assertIsNotNone(after[4])
+            if before[4] is not None:
+                self.assertGreater(after[4], before[4])
+            print("Runtime auth_user: password/is_active/is_staff/is_superuser denied (42501); "
+                  "unchanged account, legitimate login and last_login update verified", flush=True)
+        finally:
+            with self.cluster.connect(MIGRATOR) as owner:
+                owner.execute("UPDATE auth_user SET password=%s WHERE id=%s", (target.password, target.pk))
+
     def test_csrf_required_for_login_and_logout(self):
         client = self.client()
         initial = self.csrf(client)
@@ -192,7 +232,7 @@ class IdentityCases(unittest.TestCase):
         self.assertEqual(self.current(client).status_code, 401)
         signed = SessionStore()
         signed[SESSION_KEY] = str(self.alice.pk)
-        signed[BACKEND_SESSION_KEY] = "django.contrib.auth.backends.ModelBackend"
+        signed[BACKEND_SESSION_KEY] = settings.AUTHENTICATION_BACKENDS[0]
         signed[HASH_SESSION_KEY] = self.alice.get_session_auth_hash()
         signed[services.SESSION_NONCE] = secrets.token_hex(32)
         signed.save()
