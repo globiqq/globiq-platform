@@ -218,7 +218,7 @@ class MembershipCases(unittest.TestCase):
         self.assertEqual(MembershipEvent.objects.filter(action="ROLE_CHANGE").count(), 1)
         self.assertFalse(AdminGrant.objects.filter(membership_id=mid).exists())
 
-    def test_routine_admin_removal_denied_and_admin_role_is_not_reviewer(self):
+    def test_routine_admin_removal_denied_and_grants_separate_from_operational_roles(self):
         admin, other = self.login(self.a), self.login(self.member)
         org = self.org(admin)
         first = Membership.objects.get(user_id=self.a)
@@ -234,11 +234,24 @@ class MembershipCases(unittest.TestCase):
         )
         self.assertEqual([a.status_code, b.status_code], [404, 404])
         self.assertEqual(AdminGrant.objects.filter(membership__status="ACTIVE").count(), 2)
+        reviewer = self.login(self.outsider)
+        reviewer_id = self.enroll(other, org, reviewer, self.outsider)
+        self.assertEqual(self.update(other, org, reviewer_id, "role", revision=1,
+                                     role=Role.REVIEWER).status_code, 200)
+        self.assertEqual(self.update(other, org, reviewer_id, "role", revision=2,
+                                     role="ADMIN").status_code, 400)
+        self.assertEqual(self.update(reviewer, org, reviewer_id, "role", revision=2,
+                                     role=Role.VIEWER).status_code, 404)
+        self.assertEqual(self.invite(reviewer, org, self.b).status_code, 404)
+        self.assertFalse(Invitation.objects.filter(organization_id=org, recipient_id=self.b).exists())
+        reviewer_membership = Membership.objects.get(pk=reviewer_id)
+        self.assertEqual(reviewer_membership.role, Role.REVIEWER)
+        self.assertEqual(reviewer_membership.revision, 2)
+        self.assertFalse(AdminGrant.objects.filter(membership_id=reviewer_id).exists())
         self.assertIsNone(Membership.objects.get(pk=second).role)
-        self.assertEqual(self.invite(other, org, self.outsider).status_code, 201)
+        self.assertTrue(AdminGrant.objects.filter(membership_id=second, revoked_at__isnull=True).exists())
         self.assertEqual(other.get("/auth/session/", secure=True, HTTP_X_ROLE="Reviewer").json(),
                          {"userId": self.member})
-        self.assertEqual(other.get(f"/organizations/{org}/documents/", secure=True).status_code, 404)
 
     def test_suspend_then_remove_requires_a_new_membership_for_reentry(self):
         admin, client = self.login(self.a), self.login(self.member)

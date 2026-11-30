@@ -94,6 +94,7 @@ def proof(cluster):
         print(json.dumps({
             "wp": "WP-M2-03", "evidence_class": "EXECUTED_PRODUCT", "passed": outcome.testsRun,
             "scope": "O01-O05 membership paths and S4-I01/I02/I03/I04 boundaries",
+            "document_read_review_authorization": {"implementation": "NOT_IMPLEMENTED", "tests": "NOT_RUN"},
             "full_stage11_suite": "NOT_RUN",
         }), flush=True)
     finally:
