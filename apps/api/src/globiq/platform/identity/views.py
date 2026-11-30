@@ -20,7 +20,7 @@ class Credentials(Serializer):
 
     def to_internal_value(self, data):
         if not isinstance(data, dict) or set(data) - self.fields.keys():
-            raise ValidationError("Expected username and password only.")
+            raise ValidationError({"non_field_errors": ["Expected username and password only."]})
         return super().to_internal_value(data)
 
 
