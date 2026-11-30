@@ -1,0 +1,56 @@
+"""Account security is separate from organizational grants and roles."""
+import uuid
+
+from django.conf import settings
+from django.db import models
+
+
+class Person(models.Model):
+    """Opaque reference. An account or email address alone supplies no person evidence."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+
+
+class AccountSecurity(models.Model):
+    class Evidence(models.TextChoices):
+        UNKNOWN = "UNKNOWN"
+        QUALIFIED = "QUALIFIED"
+        CONFLICT = "CONFLICT"
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    locked = models.BooleanField(default=False)
+    evidence = models.CharField(max_length=9, choices=Evidence.choices, default=Evidence.UNKNOWN)
+    person = models.ForeignKey(Person, null=True, on_delete=models.PROTECT)
+
+    class Meta:
+        constraints = [models.CheckConstraint(
+            condition=(
+                models.Q(evidence="QUALIFIED", person__isnull=False)
+                | models.Q(evidence__in=("UNKNOWN", "CONFLICT"), person__isnull=True)
+            ),
+            name="identity_person_requires_qualified_evidence",
+        )]
+
+
+class SessionGrant(models.Model):
+    digest = models.CharField(max_length=64, primary_key=True)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    issued_at = models.DateTimeField()
+    expires_at = models.DateTimeField()
+    revoked_at = models.DateTimeField(null=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["user", "revoked_at"], name="identity_user_revoked_idx")]
+
+
+class SecurityEvent(models.Model):
+    class Action(models.TextChoices):
+        LOGIN = "LOGIN"
+        LOGOUT = "LOGOUT"
+        LOCK = "LOCK"
+        UNLOCK = "UNLOCK"
+        REVOKE = "REVOKE"
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    action = models.CharField(max_length=6, choices=Action.choices)
+    occurred_at = models.DateTimeField()

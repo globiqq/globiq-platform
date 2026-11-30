@@ -125,3 +125,33 @@ jobs:
             --run-id "${{ github.run_id }}_${{ github.run_attempt }}"
         env:
           PROOF_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+
+  # WP-M2-02: product identity paths on the existing disposable PostgreSQL foundation.
+  product-identity:
+    name: product-identity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GLOBIQ_ENV: ci-synthetic
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install pinned product identity wheels
+        run: |
+          python3 -c 'import platform, sys; sys.exit(0 if sys.version_info[:2] == (3, 12) and platform.machine() == "x86_64" else "BLOCKED_ENV: expected CPython 3.12 x86_64")'
+          python3 -m venv "$RUNNER_TEMP/wp-m2-02"
+          "$RUNNER_TEMP/wp-m2-02/bin/pip" install --disable-pip-version-check --no-input \
+            --require-hashes --no-deps --only-binary :all: -r apps/api/requirements.lock
+          "$RUNNER_TEMP/wp-m2-02/bin/pip" check
+
+      - name: Run product identity P0 cases and migration proof
+        run: |
+          printf 'Checkout %s; PR head %s\n' "$GITHUB_SHA" "$IDENTITY_HEAD"
+          "$RUNNER_TEMP/wp-m2-02/bin/python" tests/integration/postgres/wp_m2_02/run.py \
+            --run-id "${{ github.run_id }}_${{ github.run_attempt }}"
+        env:
+          IDENTITY_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
