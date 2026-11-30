@@ -1,11 +1,11 @@
 # WP-M1-04 decision record — framework evidence and implementation path
 
-**Status: DRAFT FOR FOUNDER VERIFICATION.** The Founder has directed **Django + Django REST Framework** as the conditional implementation path for M2. The formal GitHub decision, verification and task acceptance are **pending**, and no ledger event records the decision yet. `S10-ADR-02` stays `DEFERRED_TECH_SELECTION`. **M1 is not exited. No M2 work is authorized.** The 103 product tests are **NOT_RUN**.
+**Status: ACCEPTED, `FOUNDER_VERIFIED`** ([L-036](APPROVAL_LEDGER.md)), subject to green CI on the final acceptance commit; not merged. **Django + Django REST Framework** is the **conditional** implementation path for M2. This is not product security or architecture acceptance. `S10-ADR-02` stays `DEFERRED_TECH_SELECTION`. **M1 is not exited. No M2 work is authorized.** The 103 product tests are **NOT_RUN**.
 
 | Field | Value |
 | --- | --- |
 | Work Package | [WP-M1-04](../Backend-Implementation-Plan/04_Final_Handoff/task_packets/WP-M1-04.md): P0, `R4-POLICY-AUTHORITY`, `DECISION_GATE`, gates GQ-01, GQ-02, GQ-12, GQ-15 |
-| Authorization | [L-035](APPROVAL_LEDGER.md), documentation only |
+| Authorization; decision and acceptance | [L-035](APPROVAL_LEDGER.md), documentation only; L-036 from [PR #31 comment 7267076177](https://github.com/globiqq/globiq-platform/pull/31#issuecomment-7267076177) |
 | Decision owner and verifier | Mohamed Ayman, Founder / Backend Lead (**not independent**) |
 | Prepared by | Claude Code, which also implemented both candidates. Preparation is assistive; it is not a review or an approval |
 | Independent QA, independent technical review | **NOT_PERFORMED**. GQ-12: NOT_PERFORMED (not required for engineering review under v1.1; see section 11) |
@@ -48,6 +48,10 @@ Given by the Founder in the Claude Code session of 2026-11-30 (an instruction, n
 > "I select Django + Django REST Framework as Globiq's Backend implementation framework for the upcoming M2 development work."
 
 The Founder states that this is an explicit Founder technical direction, not an agent recommendation, and that the Django/DRF against FastAPI choice is **not to be reopened without new material evidence**.
+
+**Formal decision** ([comment](https://github.com/globiqq/globiq-platform/pull/31#issuecomment-7267076177), 2026-11-30 02:31:07 UTC, on head `c2b78f88da8baf5b70539eea9bc274ff8180fae1`):
+
+> "I formally select Django + Django REST Framework as Globiq's conditional Backend implementation path for M2."
 
 **Scope:** a conditional implementation path for M2 under change level **L1** ("proposed ADR/framework/schema/API contract change; record impact/alternatives and owner signoff before affected implementation; no automatic architecture acceptance"). It is **not** acceptance of the product architecture or of any ADR, and it authorizes no M2 implementation, deployment, real data or release.
 
@@ -116,6 +120,8 @@ Found on 2026-11-30 by reading candidate code, settings and installed dependency
 
 **The three Django findings apply to the selected path.** Product work must address them and test the result.
 
+**Founder disposition (L-036):** acknowledged, **not accepted**. The findings "require appropriate assessment, configuration, implementation and product-level testing before the relevant M2 security work can be accepted." Django's administration capabilities were not tested, and its built-in components are not claimed to meet product security requirements.
+
 ## 10. Open requirements and validation gates
 
 - **Product FLV-7** for every security-sensitive M2 change: product P0 negatives (`EXECUTED_PRODUCT`), real PostgreSQL evidence, fail-closed authorization, atomic audit verification, a per-Work-Package risk acceptance before merge and worker-path coverage where relevant.
@@ -129,8 +135,8 @@ Plan v1.1 replaced independent **code** review. It did not amend the architectur
 
 | Requirement | Source | Position for this record |
 | --- | --- | --- |
-| A1. Packet limits the agent to read-only planning, `NO_CODE_OR_POLICY_EFFECT`; `R4` is "human authority only, no AI implementation or auto-approval" | WP-M1-04 packet; owner rules | L-035 authorizes documentation preparation; the decision stays human. **Founder to confirm** this is consistent |
-| A2. Human reviewer role: "Authorized business/rightsholder + QA where applicable"; "independent competent reviewer when needed" | Packet; governance map | No business or data right is decided; gates listed for this task include no QA gate. **Founder to determine** whether QA or another reviewer applies. Not determined yet |
+| A1. Packet limits the agent to read-only planning, `NO_CODE_OR_POLICY_EFFECT`; `R4` is "human authority only, no AI implementation or auto-approval" | WP-M1-04 packet; owner rules | **Determined (L-036):** preparation was within L-035; no autonomous policy decision, ADR approval or implementation was authorized |
+| A2. Human reviewer role: "Authorized business/rightsholder + QA where applicable"; "independent competent reviewer when needed" | Packet; governance map | **Determined (L-036):** Founder-led verification for this limited L1 decision record. Further QA for M1 exit or architecture acceptance stays open |
 | A3. `S10-ADR-02` acceptance: product P0 evidence, explicit approver, dated sign-off; owner "Backend Lead + Aya QA" | ADR; ADR register | **Open.** Required before any `ACCEPTED`; Founder substitutions for earlier tasks do not cover it |
 | A4. Architecture changes: "Independent technical reviewer plus founder/competent business rightsholder where business policy or customer rights changes" | Architecture sign-off protocol, step 4 | **Open for ADR changes**; no independent reviewer is assigned. See T4 |
 | A5. Architecture baseline sign-off lists QA, AI/Data, Frontend and DevOps reviewers, all `PENDING` | Same, sign-off skeleton | Open; concerns the architecture baseline |
@@ -138,7 +144,7 @@ Plan v1.1 replaced independent **code** review. It did not amend the architectur
 
 ## 12. Gate reconciliation
 
-**Proposed** dispositions. Each takes effect only if the Founder confirms it in the verification comment. No source is edited.
+The table keeps the proposals as drafted; the Founder's dispositions follow it. No source is edited.
 
 | # | Tension | Proposed disposition | If rejected: blocker and authority needed |
 | --- | --- | --- | --- |
@@ -149,6 +155,18 @@ Plan v1.1 replaced independent **code** review. It did not amend the architectur
 | T5 | M2 entry row lists WP-M1-04; WP-M2-01's own dependencies are only WP-M0-03 and WP-M0-05 | Apply the stricter rule: **no M2 Work Package, WP-M2-01 included, starts before WP-M1-04 is accepted**. Registers unchanged | WP-M2-01 could be proposed on its own dependencies; it still needs its own authorization |
 
 On the agent's reading, **no source rule expressly prevents recording a conditional L1 path** with the Founder as owner. That reading depends on T3, T4, A1 and A2, which only the Founder or the named authority can settle.
+
+### Founder dispositions (L-036)
+
+| # | Disposition |
+| --- | --- |
+| T1 | The conditional path satisfies the implementation-framework selection element of the M1 plan, subject to separate exit verification. The architecture selection gate stays **OPEN** and `S10-ADR-02` deferred |
+| T2 | Not based on an old reference prototype alone. Still reference-only; no product readiness |
+| T3 | Product P0 evidence and the relevant Aya/QA architecture approval stay **mandatory** before ADR acceptance. Not waived |
+| T4 | No ADR modified, superseded or promoted. The sign-off protocol still applies to formal ADR changes. No independent architecture review is claimed. **If a competent authority establishes that it is mandatory for this direction itself, the affected M2 authorization stays blocked until resolved** |
+| T5 | No M2 Work Package, WP-M2-01 included, is authorized before WP-M1-04 is accepted. M1 exit and M2 entry are assessed separately |
+
+The decision is `FOUNDER_VERIFIED`. The blockers described above for a rejected proposal do not arise from these dispositions, apart from the condition in T4.
 
 **Change proposal (plan change control item 3): CP-M1-04-01.** Change: Django/DRF as the conditional backend implementation path for M2. Alternatives: section 6, and recording `NO_GO`. Rollback: section 13. Evidence: sections 2 to 9. Authority: Founder decision in the verification comment. It rebaselines no ADR, pin or plan version.
 
@@ -168,13 +186,14 @@ SQL constraints and triggers and HTTP-level oracles are the most portable parts.
 
 ## 14. M2 entry conditions
 
-All are needed; none is met by this record.
+All are needed. Item 1 is met only after green CI on the acceptance commit and the human merge.
 
 1. WP-M1-04 verified, accepted in the ledger and merged.
-2. M1 exit under FLV-8, in a separate record against merged `main`. The M2 entry row names WP-M0-03, WP-M0-05 and WP-M1-04; requiring the M1 exit first is a **proposed** extra condition.
+2. M1 exit under FLV-8, in a separate record against merged `main`. The M2 entry row names WP-M0-03, WP-M0-05 and WP-M1-04; requiring the M1 exit first is a **proposed** extra condition, neither adopted nor rejected in L-036, which says both are assessed separately.
 3. A separate authorization for each M2 Work Package, with paths, dependencies, runtime, data scope and its QA or reviewer arrangement.
 4. Dependencies: WP-M2-01 on WP-M0-03 and WP-M0-05; WP-M2-02 on WP-M1-04 and WP-M2-01, `R3-PROTECTED-STATE`, under FLV-7.
 5. M2 no-go stays: "No protected write if tenant/resource/right/hold guards unqualified."
+6. The section 9 findings are addressed and product-tested before the relevant M2 security work is accepted, and no T4 review requirement is outstanding.
 
 ## 15. Decision risks for Founder disposition
 
@@ -190,16 +209,16 @@ These are risks of **making this decision now**. They are separate from the cand
 | DR-6 | No independent QA or technical review; section 11 requirements remain open |
 | DR-7 | ORM coupling raises the cost of a later reversal |
 
-The Founder's session instruction acknowledges the reference-only basis. That acknowledgement is **not** the formal disposition and does not accept any security risk for production.
+**Founder disposition (L-036):** DR-1 to DR-7 are acknowledged and accepted **only for making the conditional implementation-path decision**. They are not acceptance of product security or release risks, and no L-032 or L-034 acceptance carries into M2.
 
-## 16. Verification and acceptance required
+## 16. Founder verification and acceptance
 
-A dated Founder comment on the PR (FLV-3), which also supplies the approver identity, scope, decision and time that GQ-15 asks for, naming the head commit and stating:
+- [PR #31 comment 7267076177](https://github.com/globiqq/globiq-platform/pull/31#issuecomment-7267076177) by `mohamedayman12oo54-cmd`, 2026-11-30 02:31:07 UTC, verifies head `c2b78f88da8baf5b70539eea9bc274ff8180fae1`: the three-file scope, L-035, this record, the accepted reference evidence, governance and ADR sources, and residual risks. Decision `FOUNDER_VERIFIED`.
+- CI on that head, both success: [46340671931](https://github.com/globiqq/globiq-platform/actions/runs/46340671931) (docs integrity), [46340671988](https://github.com/globiqq/globiq-platform/actions/runs/46340671988) (`backend-harness`, `test-db-lifecycle`). The candidate workflows did not run on this documentation change; their evidence is the `main` runs in section 1.
+- Acceptance recorded in L-036. The commit recording it changes only the ledger and this record; its CI result is reported on PR #31.
 
-1. the decision, its conditional scope and the team-fit statement;
-2. the disposition of T1 to T5, and of A1 and A2;
-3. the disposition of DR-1 to DR-7 and of the section 9 findings;
-4. what was examined (diff against L-035, sources, results, CI runs);
-5. whether WP-M1-04 is accepted, subject to CI on the acceptance commit.
+## Pending
 
-Only then may the decision and acceptance event be appended to the ledger. A green final CI run and a separate human merge follow. **M1 exit is a separate FLV-8 action after the merge.**
+1. Green CI on the final acceptance commit.
+2. Human merge.
+3. M1 exit, separately under FLV-8. M2 is not authorized.
