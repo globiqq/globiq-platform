@@ -4,6 +4,9 @@ import uuid
 from django.conf import settings
 from django.db import models
 
+# Register the membership model group in the same identity migration graph.
+from .membership import models as membership_models
+
 
 class Person(models.Model):
     """Opaque reference. An account or email address alone supplies no person evidence."""
