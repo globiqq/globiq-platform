@@ -34,10 +34,12 @@ from intake_cases import IntakeCases, LOGIN_VALUE
 from wp_m2_01 import RUNNER
 
 
-def seed():
+def seed(case_names=None):
     fixtures = {}
     encoded = make_password(LOGIN_VALUE)
-    for i, name in enumerate([*unittest.defaultTestLoader.getTestCaseNames(SourceCases), "migration"]):
+    if case_names is None:
+        case_names = unittest.defaultTestLoader.getTestCaseNames(SourceCases)
+    for i, name in enumerate([*case_names, "migration"]):
         org = Organization.objects.create(slug=f"synthetic-source-{i}", name="Fictional Source Tenant")
         foreign_org = Organization.objects.create(slug=f"synthetic-source-neighbor-{i}", name="Fictional Neighbor")
         case = TradeCase.objects.create(organization=org, title="Fictional Cedar Run")

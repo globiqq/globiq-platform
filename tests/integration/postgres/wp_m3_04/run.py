@@ -1,0 +1,229 @@
+"""Verify the internal provenance registry on disposable PostgreSQL."""
+
+import argparse
+import hashlib
+import importlib
+from importlib.metadata import version
+from importlib.util import module_from_spec, spec_from_file_location
+import json
+import os
+from pathlib import Path
+import secrets
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+HERE = Path(__file__).resolve().parent
+spec = spec_from_file_location("wp_m3_03_runner", HERE.parent / "wp_m3_03/run.py")
+source_runner = module_from_spec(spec)
+spec.loader.exec_module(source_runner)
+identity_runner = source_runner.identity_runner
+case_runner = source_runner.case_runner
+intake_runner = source_runner.intake_runner
+
+from wp_m2_01 import IMAGE, MIGRATOR, RUNNER, ProofError, docker, lifecycle, need, verify_environment
+
+MIGRATION = "0007_document_provenance"
+PREDECESSOR = "0006_document_read_authority"
+GRANT = "identity_provenancegrant"
+CLAIM = "identity_provenanceclaim"
+
+
+def setup_role(cluster, role):
+    result = cluster.admin(f"""
+        CREATE ROLE {role} NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOINHERIT;
+        GRANT {role} TO {MIGRATOR} WITH INHERIT FALSE, SET TRUE;
+        GRANT USAGE ON SCHEMA proof TO {role};
+        GRANT SELECT ON proof.identity_organization, proof.identity_membership,
+            proof.identity_document, proof.identity_documentversion TO {role};
+        GRANT SELECT, INSERT ON proof.{GRANT} TO {role};
+        GRANT USAGE ON SEQUENCE proof.{GRANT}_id_seq TO {role};
+        GRANT SELECT ON proof.{GRANT} TO {RUNNER};
+        GRANT SELECT, INSERT ON proof.{CLAIM} TO {RUNNER};
+        SELECT oid FROM pg_roles WHERE rolname='{role}';
+    """, database=cluster.name)
+    need(result.isdecimal(), "Unverified provenance custodian role")
+    return result
+
+
+def remove_role(cluster, role, oid):
+    cluster.verify_receipt(cluster.receipt)
+    need(cluster.admin(f"SELECT oid FROM pg_roles WHERE rolname='{role}'") == oid,
+         "Provenance custodian role identity changed")
+    result = cluster.admin(f"""
+        REVOKE SELECT ON proof.identity_organization, proof.identity_membership,
+            proof.identity_document, proof.identity_documentversion FROM {role};
+        REVOKE SELECT, INSERT ON proof.{GRANT} FROM {role};
+        REVOKE USAGE ON SEQUENCE proof.{GRANT}_id_seq FROM {role};
+        REVOKE USAGE ON SCHEMA proof FROM {role};
+        REVOKE {role} FROM {MIGRATOR};
+        DROP ROLE {role};
+        SELECT count(*) FROM pg_roles WHERE rolname='{role}';
+    """, database=cluster.name)
+    need(result == "0", "Provenance custodian role remains")
+
+
+def proof(cluster):
+    with TemporaryDirectory(prefix="wp-m3-04-provenance-") as temp:
+        root = Path(temp)
+        try:
+            exercise(cluster, root)
+        finally:
+            root.chmod(0o700)
+
+
+def exercise(cluster, root):
+    import django
+    from django.conf import settings
+    from django.core.management import call_command
+    from django.db import connection, connections
+
+    cluster.provision()
+    cluster.verify_receipt(cluster.receipt)
+    migrator, endpoint = identity_runner.database_for(cluster, MIGRATOR)
+    runtime, runtime_endpoint = identity_runner.database_for(cluster, RUNNER)
+    os.environ["GLOBIQ_SECRET_KEY"] = secrets.token_urlsafe(64)
+    config = importlib.import_module("globiq.config.settings")
+    settings.configure(**{
+        **{key: getattr(config, key) for key in vars(config) if key.isupper()},
+        "DATABASES": {"default": dict(migrator), "custody": dict(migrator)},
+        "ALLOWED_HOSTS": ["testserver"],
+        "CASE_AUTHORITY_KEY": secrets.token_urlsafe(64),
+        "CASE_MANIFEST_PATH": str(case_runner.FIXTURE),
+        "DOCUMENT_AUTHORITY_KEY": secrets.token_urlsafe(64),
+        "DOCUMENT_READ_AUTHORITY_KEY": secrets.token_urlsafe(64),
+        "PROVENANCE_AUTHORITY_KEY": secrets.token_urlsafe(64),
+        "DOCUMENT_FIXTURE_ROOT": str(root),
+    })
+    django.setup()
+    sys.path.insert(0, str(HERE.parent / "wp_m3_02"))
+    sys.path.insert(0, str(HERE.parent / "wp_m3_03"))
+    from globiq.capabilities.trade_execution.cases.models import CaseGrant, TradeCase
+    from globiq.capabilities.trade_execution.documents.models import (
+        Document, DocumentGrant, DocumentReadGrant, DocumentVersion, UploadIntent,
+    )
+    from globiq.capabilities.trade_execution.documents.provenance_models import ProvenanceClaim, ProvenanceGrant
+    from globiq.capabilities.trade_execution.documents.staging import verify
+    from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
+    from globiq.platform.authorization import case_authority, document_authority, document_read_authority
+    from globiq.platform.authorization import provenance_authority
+    from globiq.platform.identity.membership.models import Membership, Organization
+    from globiq.platform.identity.models import AccountSecurity
+    from provenance_cases import ProvenanceCases
+    from source_cases import SourceCases, seed
+
+    fixture_dir = identity_runner.ROOT / "tests/fixtures/synthetic/invoice_pl"
+    for fixture_id in provenance_authority.FIXTURE_IDS:
+        name = f"{fixture_id}.content.json"
+        (root / name).write_bytes((fixture_dir / name).read_bytes())
+        (root / name).chmod(0o400)
+    root.chmod(0o500)
+    from globiq.capabilities.trade_execution.documents.staging import FIXTURES
+    print(json.dumps({"fixture_sha256": {
+        name: verify(name, FIXTURES[name].family).digest for name in sorted(provenance_authority.FIXTURE_IDS)
+    }}), flush=True)
+
+    def switch(database, role, observed_endpoint):
+        connection.close()
+        connection.settings_dict.update(database)
+        settings.DATABASES["default"] = connection.settings_dict
+        identity_runner.verify_connection(connection, cluster, role, observed_endpoint)
+
+    def snapshot(*models):
+        return tuple(list(model.objects.order_by("pk").values()) for model in models)
+
+    predecessors = (Organization, Membership, AccountSecurity, TradeCase, CaseGrant, Document, DocumentVersion,
+                    UploadIntent, DocumentGrant, DocumentReadGrant, AuditDecisionRecord, CommittedIntent)
+    roles = []
+    try:
+        identity_runner.verify_connection(connection, cluster, MIGRATOR, endpoint)
+        call_command("makemigrations", check_changes=True, dry_run=True, interactive=False)
+        call_command("migrate", interactive=False, verbosity=0)
+        names = unittest.defaultTestLoader.getTestCaseNames(ProvenanceCases)
+        ProvenanceCases.fixtures = seed(names)
+        for role, runner, provision in (
+            (case_authority.CUSTODIAN, case_runner, case_runner.setup_roles),
+            (document_authority.CUSTODIAN, intake_runner, intake_runner.setup_role),
+            (document_read_authority.CUSTODIAN, source_runner, source_runner.setup_role),
+        ):
+            roles.append((role, provision(cluster, role), runner.remove_role))
+        switch(runtime, RUNNER, runtime_endpoint)
+        baseline = SourceCases()
+        baseline.bind(ProvenanceCases.fixtures["migration"])
+        baseline.grant(baseline.make_version())
+
+        switch(migrator, MIGRATOR, endpoint)
+        historical = snapshot(*predecessors)
+        need(all(historical), "Predecessor preservation proof requires actual populated data")
+        call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
+        need(not {GRANT, CLAIM}.intersection(connection.introspection.table_names())
+             and snapshot(*predecessors) == historical, "Empty reversal changed predecessor evidence")
+        call_command("migrate", interactive=False, verbosity=0)
+        need({GRANT, CLAIM}.issubset(connection.introspection.table_names())
+             and snapshot(*predecessors) == historical, "Reapplication changed predecessor evidence")
+        print("Migration 0007: clean apply, no model drift, empty reversal/reapply, predecessor preservation",
+              flush=True)
+
+        role = provenance_authority.CUSTODIAN
+        roles.append((role, setup_role(cluster, role), remove_role))
+        switch(runtime, RUNNER, runtime_endpoint)
+        ProvenanceCases.cluster, ProvenanceCases.root, ProvenanceCases.fixture_dir = cluster, root, fixture_dir
+        result = unittest.TextTestRunner(verbosity=2).run(
+            unittest.defaultTestLoader.loadTestsFromTestCase(ProvenanceCases),
+        )
+        need(result.wasSuccessful() and not result.skipped and result.testsRun == len(names),
+             "A mandatory provenance case failed, skipped or did not run")
+
+        switch(migrator, MIGRATOR, endpoint)
+        models = (*predecessors, ProvenanceGrant, ProvenanceClaim)
+        historical = snapshot(*models)
+        need(all(historical[-2:]), "Populated reversal proof requires grants and claims")
+        try:
+            call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
+        except RuntimeError as exc:
+            need(str(exc) == "Provenance evidence exists; reversal refused", "Wrong reversal failure")
+        else:
+            raise ProofError("Populated provenance migration reversed")
+        need(snapshot(*models) == historical, "Populated reversal changed historical evidence")
+        print("Migration 0007: populated reversal refused and history preserved", flush=True)
+        print(json.dumps({
+            "wp": "WP-M3-04", "evidence_class": "EXECUTED_PRODUCT", "passed": result.testsRun,
+            "not_run": ["public O14/O15", "human qualification, Maker Set promotion, holds", "WP-M3-05",
+                        "OCR, providers, real data", "production RLS, workers, full Stage 11"],
+        }), flush=True)
+    finally:
+        connections.close_all()
+        os.environ.pop("GLOBIQ_SECRET_KEY", None)
+        for role, oid, remove in reversed(roles):
+            remove(cluster, role, oid)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-id", required=True)
+    args = parser.parse_args()
+    try:
+        verify_environment(args.run_id)
+    except ProofError as exc:
+        print(exc)
+        return 2
+
+    api = identity_runner.API
+    paths = {
+        "migration": api / f"src/globiq/platform/identity/migrations/{MIGRATION}.py",
+        "cases": HERE / "provenance_cases.py",
+        "lock": api / "requirements.lock",
+    }
+    print(json.dumps({
+        "python": sys.version.split()[0], "django": version("Django"), "psycopg": version("psycopg"),
+        "image": IMAGE, **{f"{name}_sha256": hashlib.sha256(path.read_bytes()).hexdigest()
+                           for name, path in paths.items()},
+    }), flush=True)
+    docker("pull", IMAGE, timeout=180)
+    errors = lifecycle(args.run_id, proof)
+    print(json.dumps({"wp": "WP-M3-04", "cleanup_and_run_errors": errors}), flush=True)
+    return int(bool(errors))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
