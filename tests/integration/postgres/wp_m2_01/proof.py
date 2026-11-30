@@ -241,6 +241,7 @@ def grant_fixture_dml(cluster):
     # DELETE (including delete/reinsert), TRUNCATE, ownership and trigger rights
     # are deliberately absent from the runner, including through PUBLIC.
     cluster.admin(f"""
+        SET search_path TO proof, pg_catalog;
         REVOKE ALL ON ALL TABLES IN SCHEMA proof FROM PUBLIC, {RUNNER};
         REVOKE ALL ON ALL SEQUENCES IN SCHEMA proof FROM PUBLIC, {RUNNER};
         GRANT SELECT ON wp_m2_01_organization, wp_m2_01_document,
