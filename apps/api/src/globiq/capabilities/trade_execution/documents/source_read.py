@@ -10,6 +10,7 @@ from django.utils import timezone
 from ....platform.authorization import case_authority, document_read_authority as rights
 from ....platform.identity.membership.services import Denied, actor_now
 from ..cases.services import locked_member
+from . import storage_lifecycle
 from .models import DocumentVersion
 from .staging import CustodyUnavailable, FIXTURES, read_verified
 
@@ -56,7 +57,10 @@ def open_verified_source(request, *, case_id, document_id, version_id):
                 version.digest, version.byte_count, version.document.family, version.number,
             ):
                 raise CustodyUnavailable
-            _, data = read_verified(version.fixture_id, version.document.family)
+            if storage_lifecycle.is_managed(version.intent):
+                data = storage_lifecycle.read_committed(version)
+            else:
+                _, data = read_verified(version.fixture_id, version.document.family)
             if _qualify(request, member, version).pk != decision.pk:
                 raise Denied
             yield data

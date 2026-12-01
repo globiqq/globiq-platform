@@ -16,7 +16,7 @@ from ....platform.audit.services import AppliedDecision, Unavailable, locked_cre
 from ....platform.authorization import case_authority, extraction_authority as rights
 from ....platform.identity.membership.services import Denied, actor_now
 from ..cases.services import UnresolvedIntent, locked_member
-from . import mock_extractor
+from . import mock_extractor, storage_lifecycle
 from .extraction_models import (
     CANDIDATES, PURPOSE, REQUEST, SOURCE, STATUS, STORE, SUBMIT, ExtractionAttempt, FieldCandidate,
 )
@@ -133,7 +133,10 @@ def request_extraction(request, *, case_id, document_id, version_id, key, reconc
 def _produce(version, attempt, recheck):
     """Run only the fixed local producer over exact, already authorized bytes."""
     try:
-        _, data = read_extraction_source(version.fixture_id, version.document.family)
+        if storage_lifecycle.is_managed(version.intent):
+            data = storage_lifecycle.read_committed(version)
+        else:
+            _, data = read_extraction_source(version.fixture_id, version.document.family)
     except CustodyUnavailable:
         return (), "UNAVAILABLE", "SOURCE_UNAVAILABLE"
     recheck()

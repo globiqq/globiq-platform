@@ -43,6 +43,11 @@ def _read(fixture_id, family, fixture):
     if fixture is None or family != fixture.family:
         raise Denied
     data = read_stable(f"{fixture_id}.content.json", fixture.byte_count)
+    verify_bytes(fixture_id, family, fixture, data)
+    return fixture, data
+
+
+def verify_bytes(fixture_id, family, fixture, data):
     if len(data) != fixture.byte_count or hashlib.sha256(data).hexdigest() != fixture.digest:
         raise CustodyUnavailable
     try:
@@ -52,7 +57,6 @@ def _read(fixture_id, family, fixture):
         raise CustodyUnavailable from None
     if identity != (fixture_id, family, fixture.number, "NONE_NO_PDF_OR_IMAGE"):
         raise CustodyUnavailable
-    return fixture, data
 
 
 def read_verified(fixture_id, family):
