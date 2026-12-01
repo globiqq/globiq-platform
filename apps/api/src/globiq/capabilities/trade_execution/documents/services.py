@@ -14,7 +14,7 @@ from ....platform.identity.membership.services import Denied, actor_now
 from ..cases.models import TradeCase
 from ..cases.services import UnresolvedIntent, locked_member
 from .models import Document, DocumentVersion, UploadIntent
-from .staging import FIXTURES, CustodyUnavailable, verify
+from .staging import CustodyUnavailable, intake_fixture, verify_intake
 
 def _context(request, case_id):
     if not rights.enabled():
@@ -56,7 +56,7 @@ def _target(case, document_id, expected_version, family):
 
 
 def _family_and_revision(fixture_id, family, expected):
-    fixture = FIXTURES.get(fixture_id)
+    fixture = intake_fixture(fixture_id)
     if fixture is None or fixture.family != family or fixture.number != expected + 1:
         raise Denied
     return fixture
@@ -94,7 +94,7 @@ def initiate(request, *, case_id, key, fixture_id, family, document_id, expected
         upload_id = prior.audit.resource_id if prior is not None else uuid4()
         fields = (case.pk, document_id, expected, *_source_words(fixture.digest))
         intent = _bind(member, "initiate_document_upload", upload_id, 1, fields, key)
-        verified = verify(fixture_id, family)
+        verified = verify_intake(fixture_id, family)
         case_grant, decisions = _qualify(request, member, case, fixture_id, commit=False)
         if prior is not None:
             locked_receipt(intent)
@@ -149,7 +149,7 @@ def commit(request, *, upload_id, key, reconcile_only=False):
                 digest=fixture.digest, number=number,
             ).exists():
                 raise CustodyUnavailable
-            verify(upload.fixture_id, upload.family)
+            verify_intake(upload.fixture_id, upload.family)
             case_grant, decisions = _qualify(request, member, case, upload.fixture_id, commit=True)
             _check_snapshot(upload, member, case, case_grant, decisions)
             return
@@ -158,7 +158,7 @@ def commit(request, *, upload_id, key, reconcile_only=False):
             raise IntentConflict("Version intent already committed")
         document = _target(case, upload.document_id, upload.expected_version, upload.family)
         # Rehash bounded local bytes after the locks and immediately before effect.
-        verify(upload.fixture_id, upload.family)
+        verify_intake(upload.fixture_id, upload.family)
         case_grant, decisions = _qualify(request, member, case, upload.fixture_id, commit=True)
         _check_snapshot(upload, member, case, case_grant, decisions)
         if document is None:

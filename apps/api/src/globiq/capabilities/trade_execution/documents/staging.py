@@ -4,6 +4,8 @@ from dataclasses import dataclass
 import hashlib
 import json
 
+from django.conf import settings
+
 from ....platform.identity.membership.services import Denied
 from .models import Family
 from .private_source import CustodyUnavailable, read_stable
@@ -22,10 +24,22 @@ FIXTURES = {
     "PV-01": Fixture(Family.PACKING, 1, 2255, "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"),
     "IV-02": Fixture(Family.INVOICE, 2, 2265, "ed36d27597a2413a7548333059bec2b68e958ee9860c0e087d9435e4e5d1f963"),
 }
+EXTRACTION_FIXTURES = {
+    **FIXTURES,
+    "IV-05": Fixture(Family.INVOICE, 1, 2237, "b5868112435913317c2b62d27d73f68ee828bf8ac81e093154c00f9553e96ea9"),
+    "PV-05": Fixture(Family.PACKING, 1, 2243, "d6513bcf35a81c18a2032670a831d5f0a24fe6a77802dad9947306707d069fdf"),
+}
 
 
-def read_verified(fixture_id, family):
-    fixture = FIXTURES.get(fixture_id)
+def extraction_enabled():
+    return settings.SYNTHETIC_ORG_BOOTSTRAP and len(settings.EXTRACTION_AUTHORITY_KEY) >= 32
+
+
+def intake_fixture(fixture_id):
+    return (EXTRACTION_FIXTURES if extraction_enabled() else FIXTURES).get(fixture_id)
+
+
+def _read(fixture_id, family, fixture):
     if fixture is None or family != fixture.family:
         raise Denied
     data = read_stable(f"{fixture_id}.content.json", fixture.byte_count)
@@ -39,6 +53,19 @@ def read_verified(fixture_id, family):
     if identity != (fixture_id, family, fixture.number, "NONE_NO_PDF_OR_IMAGE"):
         raise CustodyUnavailable
     return fixture, data
+
+
+def read_verified(fixture_id, family):
+    return _read(fixture_id, family, FIXTURES.get(fixture_id))
+
+
+def read_extraction_source(fixture_id, family):
+    return _read(fixture_id, family, EXTRACTION_FIXTURES.get(fixture_id) if extraction_enabled() else None)
+
+
+def verify_intake(fixture_id, family):
+    fixture, _ = _read(fixture_id, family, intake_fixture(fixture_id))
+    return fixture
 
 
 def verify(fixture_id, family):

@@ -11,7 +11,7 @@ from django.utils.crypto import constant_time_compare
 
 from ...capabilities.trade_execution.cases.models import TradeCase
 from ...capabilities.trade_execution.documents.models import DocumentGrant
-from ...capabilities.trade_execution.documents.staging import FIXTURES
+from ...capabilities.trade_execution.documents.staging import intake_fixture
 from ..identity.membership.models import Membership, MembershipStatus, Role
 from ..identity.membership.services import Denied, locked_org
 from .case_authority import ISSUER
@@ -40,7 +40,9 @@ def _signature(grant):
 
 
 def qualified(member, case, fixture_id, action, now):
-    fixture = FIXTURES[fixture_id]
+    fixture = intake_fixture(fixture_id)
+    if fixture is None:
+        raise Denied
     decision = DocumentGrant.objects.filter(
         organization_id=member.organization_id, case_id=case.pk, membership_id=member.pk,
         fixture_id=fixture_id, action=action, purpose=PURPOSE,
@@ -55,7 +57,7 @@ def qualified(member, case, fixture_id, action, now):
 def provision(*, organization_id, case_id, membership_id, action, fixture_id, expires_at, revoke=False,
               using="default"):
     """Append a decision. Revocation uses the same organization lock as effects."""
-    fixture = FIXTURES.get(fixture_id)
+    fixture = intake_fixture(fixture_id)
     db = connections[using]
     if not enabled() or db.vendor != "postgresql" or fixture is None or action not in (UPLOAD, STORE, COMMIT):
         raise Denied

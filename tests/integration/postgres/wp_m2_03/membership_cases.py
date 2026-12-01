@@ -33,7 +33,8 @@ class MembershipCases(unittest.TestCase):
         self.ids = dict(get_user_model().objects.values_list("username", "id"))
         self.a, self.b, self.member, self.outsider = (self.ids[name] for name in ACCOUNTS)
         self.sql(f"""
-            TRUNCATE identity_provenanceclaim, identity_provenancegrant,
+            TRUNCATE identity_fieldcandidate, identity_extractionattempt, identity_extractiongrant,
+                identity_provenanceclaim, identity_provenancegrant,
                 identity_documentreadgrant, identity_documentversion, identity_uploadintent,
                 identity_documentgrant, identity_document,
                 identity_casegrant, identity_tradecase,
