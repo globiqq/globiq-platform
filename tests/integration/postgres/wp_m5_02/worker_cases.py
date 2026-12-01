@@ -16,6 +16,8 @@ import unittest
 from unittest.mock import patch
 from uuid import UUID, uuid4
 
+import psycopg
+
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import DatabaseError, IntegrityError, connection, connections, transaction
@@ -27,12 +29,12 @@ from globiq.capabilities.trade_execution.documents import extraction, extraction
 from globiq.capabilities.trade_execution.documents import mock_extractor, services, storage_lifecycle
 from globiq.capabilities.trade_execution.documents.extraction_job_models import ExtractionJob, ExtractionWorker
 from globiq.capabilities.trade_execution.documents.extraction_models import (
-    CANDIDATES, PROCESSING_ACTIONS, REQUEST, SOURCE, STATUS, STORE, SUBMIT, FieldCandidate,
+    CANDIDATES, PROCESSING_ACTIONS, REQUEST, SOURCE, STATUS, STORE, SUBMIT, ExtractionAttempt, FieldCandidate,
 )
 from globiq.capabilities.trade_execution.documents.models import DocumentVersion
 from globiq.capabilities.trade_execution.documents.staging import FIXTURES, CustodyUnavailable
 from globiq.platform.audit.intents import IntentConflict
-from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
+from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent, ExtractionExecutionEvidence
 from globiq.platform.audit.services import Unavailable
 from globiq.platform.authorization import extraction_authority, extraction_worker_authority
 from globiq.platform.identity.membership.models import Membership
@@ -40,7 +42,7 @@ from globiq.platform.identity.membership.services import Denied
 from globiq.platform.identity.models import AccountSecurity, SessionGrant
 from globiq.platform.identity.services import revoke_all, session_digest
 from storage_cases import StorageCases
-from worker_transport import CUSTODIAN, WORKER
+from worker_transport import CUSTODIAN, EXECUTOR, EXECUTOR_CUSTODIAN, WORKER
 
 
 class WorkerCases(unittest.TestCase):
@@ -50,30 +52,48 @@ class WorkerCases(unittest.TestCase):
         self.storage.fixtures = {"runTest": self.fixtures[self._testMethodName]}
         self.storage.setUp()
         self.source, self.request = self.storage.source, self.storage.request
-        self.database = self.worker_db.login()
+        self.database = self.worker_db.login(WORKER)
+        self.executor_db = self.worker_db.login(EXECUTOR)
+        self.service = self.bind_identity(self.source.case.organization_id, self.database, self.executor_db)
+
+    def bind_identity(self, organization, dispatch, executor):
         anchor = get_user_model().objects.using("custody").create(
             username=f"synthetic-audit-{uuid4().hex}", password="!", is_active=False,
         )
-        with self.source.intake.custodian(CUSTODIAN):
-            self.service = ExtractionWorker.objects.using("custody").create(
-                organization_id=self.source.case.organization_id, login_role=self.database["USER"], audit_actor=anchor,
+        with self.source.intake.custodian(EXECUTOR_CUSTODIAN):
+            return ExtractionWorker.objects.using("custody").create(
+                organization_id=organization, login_role=dispatch["USER"],
+                executor_login_role=executor["USER"], audit_actor=anchor,
             )
 
     @contextmanager
-    def worker(self):
+    def connection_as(self, role=EXECUTOR, *, config=None):
+        config = config or (self.executor_db if role == EXECUTOR else self.database)
         db = connections["default"]
         original = db.settings_dict
+        previous_role = getattr(db, 'synthetic_execution_role', None)
+        if db.in_atomic_block:
+            raise AssertionError('Cannot switch an active transaction')
         db.close()
-        db.settings_dict = {**original, **self.database}
+        db.settings_dict = {**original, **config}
         try:
             with db.cursor() as cursor:
                 cursor.execute("SELECT current_database(), session_user, current_setting('server_version_num')")
-                self.assertEqual(cursor.fetchone(), (self.cluster.name, self.database["USER"], "170011"))
-                cursor.execute("SET ROLE globiq_extraction_worker")
+                self.assertEqual(cursor.fetchone(), (self.cluster.name, config["USER"], "170011"))
+                cursor.execute(f"SET ROLE {role}")
+            db.synthetic_execution_role = role
             yield db
         finally:
             db.close()
             db.settings_dict = original
+            db.synthetic_execution_role = previous_role
+            if previous_role is not None:
+                with db.cursor() as cursor:
+                    cursor.execute(f"SET ROLE {previous_role}")
+
+    def claim(self):
+        with self.connection_as(WORKER):
+            return jobs.claim()
 
     def human(self, version, action, *, attempt=None, revoke=False, actor="owner", fields=None):
         with self.source.intake.custodian(extraction_authority.CUSTODIAN):
@@ -160,13 +180,13 @@ class WorkerCases(unittest.TestCase):
                 self.assertTrue(connection.get_autocommit())
                 return extract(*args, **kwargs)
 
-            with self.worker():
-                lease = jobs.claim()
+            with self.connection_as():
+                lease = self.claim()
                 with patch.object(mock_extractor, "extract", side_effect=verify_unlocked) as producer:
                     jobs.execute(lease)
                     producer.assert_called_once()
                 self.assertEqual(jobs.reconcile(attempt), "COMPLETED")
-                self.assertIsNone(jobs.claim())
+                self.assertIsNone(self.claim())
             status = extraction.attempt_status(self.request, **self.source.args(version), attempt_id=attempt)
             self.assertEqual((status["state"], status["revision"]), ("COMPLETED", 2))
             candidates = extraction.field_candidates(self.request, **self.source.args(version), attempt_id=attempt)
@@ -177,7 +197,15 @@ class WorkerCases(unittest.TestCase):
             self.assertEqual(set(stored.values_list("version_id", flat=True)), {version.pk})
             job = ExtractionJob.objects.select_related("receipt__audit").get(pk=attempt)
             self.assertEqual(job.receipt.audit.actor_id, self.service.audit_actor_id)
-            self.assertEqual(job.receipt.audit.membership_id, self.source.actors["owner"].pk)
+            self.assertIsNone(job.receipt.audit.membership_id)
+            self.assertIsNone(job.receipt.audit.membership_revision)
+            evidence = ExtractionExecutionEvidence.objects.using("custody").get(pk=job.receipt_id)
+            self.assertEqual(evidence.generation, job.generation)
+            origin = evidence.origin_receipt
+            self.assertEqual(origin.effect_id, attempt)
+            self.assertEqual(origin.audit.operation, extraction.QUEUED_REQUEST)
+            self.assertEqual(origin.actor_id, self.source.actors["owner"].user_id)
+            self.assertEqual(origin.audit.membership_id, self.source.actors["owner"].pk)
         self.assertNotIn("identity_reviewevent", connection.introspection.table_names())
 
     def test_origin_revocation_expiry_suspension_and_account_lock_quarantine(self):
@@ -196,11 +224,11 @@ class WorkerCases(unittest.TestCase):
                     SessionGrant.objects.using("custody").filter(pk=session.pk).update(expires_at=timezone.now())
                 else:
                     revoke_all(owner.user_id)
-                with self.worker(), patch.object(mock_extractor, "extract") as producer:
-                    jobs.execute(jobs.claim())
+                with self.connection_as(), patch.object(mock_extractor, "extract") as producer:
+                    jobs.execute(self.claim())
                     producer.assert_not_called()
                     self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
-                    self.assertIsNone(jobs.claim())
+                    self.assertIsNone(self.claim())
                 self.assertFalse(FieldCandidate.objects.filter(attempt_id=attempt).exists())
                 member.update(status="ACTIVE")
                 account.update(locked=False)
@@ -208,8 +236,8 @@ class WorkerCases(unittest.TestCase):
                     self.source.intake.client = self.source.intake.login("owner")
                     self.storage.request = self.request = self.source.request()
                     self.assertNotEqual(session_digest(self.request), session.pk)
-                    with self.worker():
-                        self.assertIsNone(jobs.claim())
+                    with self.connection_as():
+                        self.assertIsNone(self.claim())
                         self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
 
     def test_missing_or_revoked_worker_scope_and_human_rights_fail_closed(self):
@@ -223,19 +251,19 @@ class WorkerCases(unittest.TestCase):
                     self.grant(version, attempt, STORE, revoke=True)
                 elif target == "human-revoked":
                     self.human(version, SUBMIT, attempt=attempt, revoke=True)
-                with self.worker(), patch.object(jobs, "_read_input") as source:
-                    jobs.execute(jobs.claim())
+                with self.connection_as(), patch.object(jobs, "_read_input") as source:
+                    jobs.execute(self.claim())
                     self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
                     source.assert_not_called()
 
     def test_service_identity_and_tenant_access_are_connection_bound(self):
-        _, attempt = self.pending()
+        domestic, attempt = self.pending()
         for call in (jobs.claim, lambda: jobs.reconcile(attempt), lambda: jobs.read_input(self.request)):
             with self.assertRaises(Denied):
                 call()
         with self.assertRaises(DatabaseError):
             with transaction.atomic(), connection.cursor() as cursor:
-                cursor.execute("SET ROLE globiq_extraction_worker")
+                cursor.execute(f"SET ROLE {EXECUTOR}")
         self.source.intake.allow(case=self.source.foreign, actor="foreign")
         foreign = self.source.request("foreign")
         upload, _ = storage_lifecycle.begin(
@@ -248,27 +276,98 @@ class WorkerCases(unittest.TestCase):
         version = DocumentVersion.objects.get(intent_id=upload)
         self.setup_request(version, "foreign")
         foreign_id = UUID(self.enqueue(version, request=foreign)["attempt_id"])
-        with self.worker() as db:
+        foreign_dispatch, foreign_executor = self.worker_db.login(WORKER), self.worker_db.login(EXECUTOR)
+        self.bind_identity(version.organization_id, foreign_dispatch, foreign_executor)
+        with self.connection_as(WORKER, config=foreign_dispatch):
+            foreign_lease = jobs.claim()
+            self.assertEqual(foreign_lease.job_id, foreign_id)
+        original = CommittedIntent.objects.get(effect_id=attempt)
+        with self.connection_as() as db:
             with self.assertRaises(Denied):
                 jobs.reconcile(foreign_id)
-            self.assertFalse(ExtractionJob.objects.filter(pk=foreign_id).exists())
-            self.assertEqual(jobs.claim().job_id, attempt)
-            self.assertIsNone(jobs.claim())
-            for statement in ("SET ROLE globiq_extraction_worker_custodian",
-                              "UPDATE identity_extractionworkergrant SET revoked=true",
-                              "INSERT INTO identity_extractionworker SELECT * FROM identity_extractionworker WHERE false",
-                              "DELETE FROM identity_fieldcandidate"):
-                with self.assertRaises(DatabaseError) as failure:
-                    with transaction.atomic(), db.cursor() as cursor:
-                        cursor.execute(statement)
-                self.assertEqual(failure.exception.__cause__.sqlstate, "42501")
+        lease = self.claim()
+        self.assertEqual(lease.job_id, attempt)
+        self.assertIsNone(self.claim())
+        with self.assertRaises(psycopg.OperationalError) as failure:
+            psycopg.connect(**{
+                **self.database["OPTIONS"], "dbname": self.database["NAME"], "host": self.database["HOST"],
+                "port": self.database["PORT"], "user": self.executor_db["USER"],
+                "password": self.database["PASSWORD"],
+            })
+        self.assertIn("password authentication failed", str(failure.exception))
+        with self.connection_as(WORKER) as db:
+            with db.cursor() as cursor:
+                cursor.execute("SELECT attempt_id FROM identity_extractionjob WHERE attempt_id = %s", [foreign_id])
+                self.assertIsNone(cursor.fetchone())
+                cursor.execute("SELECT attempt_id FROM identity_extractionjob WHERE attempt_id = %s", [attempt])
+                self.assertEqual(cursor.fetchone(), (attempt,))
+            for table, column in (
+                ("auth_user", "password"), ("identity_accountsecurity", "locked"),
+                ("identity_sessiongrant", "digest"), ("identity_membership", "id"),
+                ("identity_casegrant", "id"), ("identity_document", "id"),
+                ("identity_documentversion", "id"), ("identity_extractiongrant", "id"),
+                ("identity_extractionworkergrant", "id"), ("identity_extractionjob", "session_ref"),
+                ("identity_extractionworker", "executor_login_role"),
+            ):
+                self.sql_denied(db, f"SELECT {column} FROM {table}")
+            for role in (EXECUTOR, EXECUTOR_CUSTODIAN, CUSTODIAN, self.executor_db["USER"]):
+                self.sql_denied(db, f"SET ROLE {role}")
+            self.sql_denied(db, "UPDATE identity_extractionworkergrant SET revoked=true")
+            self.sql_denied(db, "DELETE FROM identity_fieldcandidate")
+            self.sql_denied(db, "UPDATE identity_extractionattempt SET revision=2 WHERE id=%s", (attempt,))
+            fabricated_id = uuid4()
+            self.sql_denied(db, """
+                INSERT INTO identity_auditdecisionrecord
+                    (id, actor_id, membership_id, organization_id, operation, purpose, resource_id,
+                     resource_revision, decision, policy_revision, membership_revision,
+                     before_revision, after_revision, correlation_id, recorded_at)
+                VALUES (%s, %s, NULL, %s, %s, %s, %s, 1, 'APPLIED', 1, NULL, 1, 2, %s, clock_timestamp())
+            """, (fabricated_id, self.service.audit_actor_id, domestic.organization_id, jobs.RESULT,
+                  original.audit.purpose, attempt, uuid4()))
+            self.sql_denied(db, """
+                INSERT INTO identity_committedintent (audit_id, actor_id, key_digest, payload_digest, effect_id)
+                VALUES (%s, %s, %s, %s, %s)
+            """, (fabricated_id, self.service.audit_actor_id, "0" * 64, "a" * 64, attempt))
+            self.sql_denied(db, """
+                INSERT INTO identity_extractionexecutionevidence (audit_id, origin_receipt_id, generation)
+                VALUES (%s, %s, %s)
+            """, (fabricated_id, original.pk, lease.generation))
+            for target, source in ((attempt, domestic), (foreign_id, version)):
+                self.candidate_denied(db, source, target)
+            with self.assertRaises(Denied):
+                jobs.execute(lease)
+        with self.connection_as():
+            with self.assertRaises(Denied):
+                jobs.read_input(foreign_lease)
+        self.assertFalse(AuditDecisionRecord.objects.filter(pk=fabricated_id).exists())
+        for target in (attempt, foreign_id):
+            self.assertEqual(ExtractionAttempt.objects.get(pk=target).state, "REQUESTED")
+            self.assertFalse(FieldCandidate.objects.filter(attempt_id=target).exists())
+            self.assertEqual(CommittedIntent.objects.filter(effect_id=target).count(), 1)
+        print("Dispatch credential: foreign job invisible; protected reads, writes and role switches denied (42501)",
+              flush=True)
         with self.assertRaises(Resolver404):
             resolve("/api/v1/worker/extraction-results")
 
+    def sql_denied(self, db, statement, params=()):
+        with self.assertRaises(DatabaseError) as failure:
+            with transaction.atomic(), db.cursor() as cursor:
+                cursor.execute(statement, params)
+        self.assertEqual(failure.exception.__cause__.sqlstate, "42501")
+
+    def candidate_denied(self, db, version, attempt):
+        self.sql_denied(db, """
+            INSERT INTO identity_fieldcandidate
+                (id, organization_id, case_id, document_id, version_id, attempt_id, field_key,
+                 value_state, raw_value, normalized_value, uom, value_reason, evidence_status, evidence_reason)
+            VALUES (-1, %s, %s, %s, %s, %s, 'quantity', 'PRESENT', '1', '1'::jsonb, NULL, '',
+                    'UNAVAILABLE', 'FICTIONAL_FIXTURE_NO_SOURCE_PDF')
+        """, (version.organization_id, version.case_id, version.document_id, version.pk, attempt))
+
     def test_scope_envelope_mismatch_and_conflicting_duplicate_result(self):
         _, attempt = self.pending()
-        with self.worker():
-            lease = jobs.claim()
+        with self.connection_as():
+            lease = self.claim()
             source = jobs.read_input(lease)
             result = self.candidates(source)
             for changes in ({"version_id": uuid4()}, {"digest": "0" * 64}, {"producer": "forged"},
@@ -293,7 +392,7 @@ class WorkerCases(unittest.TestCase):
         start = Barrier(2)
 
         def claim():
-            with self.worker() as db:
+            with self.connection_as(WORKER) as db:
                 pid = self.source.pid(db)
                 start.wait(timeout=5)
                 return pid, jobs.claim()
@@ -305,13 +404,13 @@ class WorkerCases(unittest.TestCase):
         leases = [lease for _, lease in claims if lease is not None]
         self.assertEqual(len(leases), 1)
         lease = leases[0]
-        with self.worker():
+        with self.connection_as():
             source = jobs.read_input(lease)
         result = self.candidates(source)
         start = Barrier(2)
 
         def finish():
-            with self.worker() as db:
+            with self.connection_as() as db:
                 start.wait(timeout=5)
                 jobs.accept(lease, source, result)
                 return self.source.pid(db)
@@ -326,20 +425,22 @@ class WorkerCases(unittest.TestCase):
 
     @override_settings(EXTRACTION_WORKER_LEASE_SECONDS=1, EXTRACTION_WORKER_MAX_ATTEMPTS=2)
     def test_expired_generation_cannot_commit_and_recovery_budget_is_bounded(self):
-        _, attempt = self.pending()
-        with self.worker():
-            first = jobs.claim()
+        version, attempt = self.pending()
+        with self.connection_as():
+            first = self.claim()
             source = jobs.read_input(first)
         result = self.candidates(source)
         sleep(2.1)
-        with self.worker():
-            second = jobs.claim()
+        with self.connection_as(WORKER) as db:
+            self.candidate_denied(db, version, attempt)
+        with self.connection_as():
+            second = self.claim()
             self.assertEqual(second.generation, first.generation + 1)
             with self.assertRaises(IntentConflict):
                 jobs.accept(first, source, result)
         sleep(2.1)
-        with self.worker():
-            self.assertIsNone(jobs.claim())
+        with self.connection_as():
+            self.assertIsNone(self.claim())
             self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
         self.assertEqual(ExtractionJob.objects.get(pk=attempt).failure, "RETRY_LIMIT")
         self.assertFalse(FieldCandidate.objects.filter(attempt_id=attempt).exists())
@@ -347,8 +448,8 @@ class WorkerCases(unittest.TestCase):
     def test_source_replacement_or_missing_custody_never_commits(self):
         for mutate in ("missing", "byte-identical replacement"):
             version, attempt = self.pending()
-            with self.worker():
-                lease = jobs.claim()
+            with self.connection_as():
+                lease = self.claim()
                 if mutate != "missing":
                     source = jobs.read_input(lease)
             path = self.storage.path(version.intent_id)
@@ -357,7 +458,7 @@ class WorkerCases(unittest.TestCase):
             if mutate != "missing":
                 path.write_bytes(original.read_bytes())
                 path.chmod(0o400)
-            with self.worker():
+            with self.connection_as():
                 if mutate != "missing":
                     with self.assertRaises(CustodyUnavailable):
                         jobs.accept(lease, source, self.candidates(source))
@@ -367,14 +468,14 @@ class WorkerCases(unittest.TestCase):
 
     def test_grant_revocation_after_byte_access_prevents_result_effect(self):
         version, attempt = self.pending()
-        with self.worker():
-            lease = jobs.claim()
+        with self.connection_as():
+            lease = self.claim()
             source = jobs.read_input(lease)
         result = self.candidates(source)
         ready, pids = Event(), []
 
         def accept_waiting():
-            with self.worker() as db:
+            with self.connection_as() as db:
                 pids.append(self.source.pid(db))
                 ready.set()
                 with self.assertRaises(Denied):
@@ -389,7 +490,7 @@ class WorkerCases(unittest.TestCase):
                 self.assertTrue(ready.wait(5))
                 self.source.wait_for_blocker(db, pids[0], holder, future)
             future.result(9)
-        with self.worker():
+        with self.connection_as():
             jobs.execute(lease)
             self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
         self.assertFalse(FieldCandidate.objects.filter(attempt_id=attempt).exists())
@@ -399,29 +500,42 @@ class WorkerCases(unittest.TestCase):
 
     def test_result_rollback_and_permanent_invalid_result(self):
         _, attempt = self.pending()
-        with self.worker():
-            lease = jobs.claim()
+        with self.connection_as():
+            lease = self.claim()
             source = jobs.read_input(lease)
         result = self.candidates(source)
-        for table in ("identity_auditdecisionrecord", "identity_committedintent"):
-            with self.block_insert(table), self.worker(), self.assertRaises(IntegrityError):
+        for table in ("identity_auditdecisionrecord", "identity_committedintent", "identity_extractionexecutionevidence"):
+            with self.block_insert(table), self.connection_as(), self.assertRaises(IntegrityError):
                 jobs.accept(lease, source, result)
             self.assertFalse(FieldCandidate.objects.filter(attempt_id=attempt).exists())
             self.assertEqual(CommittedIntent.objects.filter(effect_id=attempt).count(), 1)
-        with self.worker(), patch.object(mock_extractor, "extract", return_value=()):
+        with self.connection_as(), patch.object(mock_extractor, "extract", return_value=()):
             jobs.execute(lease)
             self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
-            self.assertIsNone(jobs.claim())
+            self.assertIsNone(self.claim())
         self.assertEqual(ExtractionJob.objects.get(pk=attempt).failure, "INVALID_RESULT")
 
-    def child(self, attempt, phase, marker, *, kill=False, seconds=10):
+    def child(self, attempt, phase, marker, *, kill=False, seconds=10, lease=None):
+        dispatch = phase == "claim"
         names = ("SECRET_KEY", "CASE_AUTHORITY_KEY", "CASE_MANIFEST_PATH", "DOCUMENT_FIXTURE_ROOT",
                  "PRIVATE_STORAGE_ROOT", "EXTRACTION_AUTHORITY_KEY", "EXTRACTION_WORKER_AUTHORITY_KEY")
-        config = {"database": self.database, "job": str(attempt), "phase": phase,
-                  "settings": {**{name: getattr(settings, name) for name in names},
-                               "EXTRACTION_WORKER_LEASE_SECONDS": seconds}}
+        config = {
+            "database": self.database if dispatch else self.executor_db, "job": str(attempt), "phase": phase,
+            "settings": {"EXTRACTION_WORKER_LEASE_SECONDS": seconds},
+        }
+        if dispatch:
+            config.update(supervisor=os.getpid(), hold=kill)
+        else:
+            config["settings"].update({name: getattr(settings, name) for name in names})
+        if lease:
+            config["lease"] = {name: lease[name] for name in ("owner", "generation")}
         env = {"PATH": os.environ.get("PATH", ""), "GLOBIQ_ENV": "ci-synthetic"}
-        with subprocess.Popen([sys.executable, str(Path(__file__).with_name("worker_child.py"))],
+        cmd = [sys.executable, str(Path(__file__).with_name("worker_child.py"))]
+        if dispatch:
+            cmd[:0] = ["/usr/bin/sudo", "-n", "-u", "nobody", "--", "/usr/bin/env", "-i",
+                       "PATH=/usr/bin:/bin", "GLOBIQ_ENV=ci-synthetic"]
+        checkpoint = None
+        with subprocess.Popen(cmd,
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                               text=True, env=env) as process:
             try:
@@ -432,18 +546,30 @@ class WorkerCases(unittest.TestCase):
                 if not line:
                     process.wait(timeout=5)
                     self.fail(f"Worker failed before {marker}: {process.stderr.read()[-2000:]}")
-                self.assertEqual(line, marker)
+                checkpoint = json.loads(line)
+                self.assertEqual(checkpoint["state"], marker)
+                if dispatch:
+                    self.assertEqual(checkpoint["uid"], 65534)
+                else:
+                    self.assertEqual(checkpoint["pid"], process.pid)
                 if kill:
-                    process.kill()
-                    self.assertLess(process.wait(timeout=5), 0)
+                    if dispatch:
+                        subprocess.run(
+                            ["/usr/bin/sudo", "-n", "/bin/kill", "-KILL", str(checkpoint["pid"])],
+                            check=True, timeout=5,
+                        )
+                    else:
+                        process.kill()
+                    self.assertIn(process.wait(timeout=5), (-9, 137))
                 else:
                     self.assertEqual(process.wait(timeout=5), 0)
-                print(json.dumps({"case": "worker_process_checkpoint", "pid": process.pid, "phase": phase,
-                                  "checkpoint": marker, "returncode": process.returncode}), flush=True)
-                return process.pid
+                print(json.dumps({"case": "worker_process_checkpoint", "pid": checkpoint["pid"], "phase": phase,
+                                  "checkpoint": marker, "returncode": process.returncode,
+                                  "isolated_dispatch_uid": checkpoint.get("uid")}), flush=True)
+                return checkpoint
             finally:
                 if process.poll() is None:
-                    process.kill()
+                    process.stdin.close()
                     process.wait(timeout=5)
 
     def test_actual_worker_death_after_claim_and_after_commit_before_ack(self):
@@ -452,14 +578,17 @@ class WorkerCases(unittest.TestCase):
         self.assertEqual(ExtractionJob.objects.get(pk=first).state, "LEASED")
         self.assertFalse(FieldCandidate.objects.filter(attempt_id=first).exists())
         sleep(2.1)
-        replacement = self.child(first, "finish", "RESULT_COMMITTED")
-        self.assertNotEqual(dead, replacement)
+        recovered_claim = self.child(first, "claim", "CLAIM_COMMITTED")
+        replacement = self.child(first, "finish", "RESULT_COMMITTED", lease=recovered_claim)
+        self.assertNotEqual(dead["pid"], recovered_claim["pid"])
+        self.assertNotEqual(recovered_claim["pid"], replacement["pid"])
         self.assertEqual(ExtractionJob.objects.get(pk=first).generation, 2)
         _, second = self.pending()
-        committed = self.child(second, "lost_ack", "RESULT_COMMITTED", kill=True)
+        claim = self.child(second, "claim", "CLAIM_COMMITTED")
+        committed = self.child(second, "lost_ack", "RESULT_COMMITTED", kill=True, lease=claim)
         before = tuple(FieldCandidate.objects.filter(attempt_id=second).values_list("pk", flat=True))
         recovered = self.child(second, "reconcile", "COMPLETED")
-        self.assertNotEqual(committed, recovered)
+        self.assertNotEqual(committed["pid"], recovered["pid"])
         self.assertEqual(tuple(FieldCandidate.objects.filter(attempt_id=second).values_list("pk", flat=True)), before)
         self.assertEqual(len(before), 12)
         self.assertEqual(CommittedIntent.objects.filter(effect_id=second).count(), 2)

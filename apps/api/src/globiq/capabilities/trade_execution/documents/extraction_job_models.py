@@ -10,6 +10,7 @@ from .extraction_models import PROCESSING_ACTIONS, PRODUCER, PURPOSE, Extraction
 from .provenance_models import ExactVersionScope
 
 PRINCIPAL = "globiq.synthetic.extraction.worker.v1"
+EXECUTOR_PRINCIPAL = "globiq.synthetic.extraction.executor.v1"
 
 
 class ExtractionWorker(models.Model):
@@ -17,13 +18,16 @@ class ExtractionWorker(models.Model):
 
     organization_id = models.UUIDField(unique=True)
     login_role = models.CharField(max_length=63, unique=True)
+    executor_login_role = models.CharField(max_length=63, unique=True)
+    executor_principal = models.CharField(max_length=48, default=EXECUTOR_PRINCIPAL)
     audit_actor = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     principal = models.CharField(max_length=48, default=PRINCIPAL)
 
     class Meta:
         app_label = "identity"
         constraints = [
-            models.CheckConstraint(condition=models.Q(principal=PRINCIPAL), name="worker_fixed_principal"),
+            models.CheckConstraint(condition=models.Q(principal=PRINCIPAL, executor_principal=EXECUTOR_PRINCIPAL),
+                                   name="worker_fixed_principal"),
         ]
 
 

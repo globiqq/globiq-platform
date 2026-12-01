@@ -7,22 +7,23 @@ from struct import unpack
 from uuid import UUID, uuid4
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.db import connection, transaction
 from django.db.models import Q
 
-from ....platform.audit.intents import Intent, IntentConflict, canonical_digest
-from ....platform.audit.models import CommittedIntent
+from ....platform.audit.intents import EXTRACTION_RESULT, Intent, IntentConflict, canonical_digest
+from ....platform.audit.models import CommittedIntent, ExtractionExecutionEvidence
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
 from ....platform.authorization import case_authority, extraction_authority as rights, extraction_worker_authority as service
 from ....platform.identity.membership.models import Membership, MembershipStatus
-from ....platform.identity.membership.services import Denied, locked_org, users_locked
+from ....platform.identity.membership.services import Denied, locked_org
 from ....platform.identity.models import SessionGrant
 from . import extraction, mock_extractor, storage_lifecycle
 from .extraction_job_models import ExtractionJob
 from .extraction_models import PROCESSING_ACTIONS, PRODUCER, PURPOSE, REQUEST, SOURCE, ExtractionAttempt, FieldCandidate
 from .staging import CustodyUnavailable
 
-RESULT = "accept_worker_extraction_result"
+RESULT = EXTRACTION_RESULT
 
 
 @dataclass(frozen=True)
@@ -74,10 +75,10 @@ def _quarantine(job, failure):
 def claim():
     """One short claim transaction, locking only the tenant's dispatch row."""
     with transaction.atomic(durable=True):
-        worker = service.principal()
+        organization = service.dispatch_organization()
         lease_seconds, backoff, limit = _policy()
         now = _now()
-        job = _jobs(worker).filter(
+        job = ExtractionJob.objects.filter(organization_id=organization).only("state", "generation").filter(
             Q(state="READY", available_at__lte=now)
             | Q(state="LEASED", lease_until__lte=now, available_at__lte=now),
         ).order_by("available_at", "pk").select_for_update(skip_locked=True).first()
@@ -101,12 +102,16 @@ def _assert_fence(job, lease, now):
 
 def _locked(lease):
     worker = service.principal()
-    if type(lease) is not Lease:
+    if (type(lease) is not Lease or type(lease.job_id) is not UUID or type(lease.owner) is not UUID
+            or type(lease.generation) is not int or not 1 <= lease.generation <= 5):
         raise Denied
     candidate = _jobs(worker).select_related("attempt").filter(pk=lease.job_id).first()
     if candidate is None:
         raise Denied
-    users_locked(candidate.attempt.actor_id)
+    if not get_user_model().objects.select_for_update().filter(
+        pk=candidate.attempt.actor_id,
+    ).values_list("pk", flat=True).first():
+        raise Denied
     locked_org(worker.organization_id)
     version = rights.exact_version(
         organization_id=worker.organization_id, case_id=candidate.case_id, document_id=candidate.document_id,
@@ -140,18 +145,22 @@ def _qualify(worker, job, version, attempt):
         user__accountsecurity__locked=False, revoked_at__isnull=True, expires_at__gt=now,
     ).exists() or job.case_id not in case_authority.read_grants(member, now, case_id=job.case_id):
         raise Denied
-    intent = CommittedIntent.objects.filter(
-        actor_id=attempt.actor_id, audit__actor_id=attempt.actor_id, audit__membership_id=member.pk,
-        audit__organization_id=job.organization_id, audit__resource_id=attempt.pk,
-        audit__operation=extraction.QUEUED_REQUEST, audit__purpose=PURPOSE.lower(), effect_id=attempt.pk,
-    ).first()
-    if intent is None or intent.payload_digest != canonical_digest(1, _input_fields(job, version)):
+    origin = _origin(job, attempt)
+    if origin is None or origin.payload_digest != canonical_digest(1, _input_fields(job, version)):
         raise Denied
     initial = tuple(rights.qualified(member, version, action, now).pk for action in (REQUEST, SOURCE))
     if initial != (attempt.request_grant_id, attempt.source_grant_id):
         raise Denied
     human = tuple(rights.qualified(member, version, action, now, attempt_id=attempt.pk) for action in PROCESSING_ACTIONS)
-    return member, human, service.qualified(worker, job, version, now)
+    return origin, human, service.qualified(worker, job, version, now)
+
+
+def _origin(job, attempt):
+    return CommittedIntent.objects.filter(
+        actor_id=attempt.actor_id, audit__actor_id=attempt.actor_id, audit__membership_id=attempt.membership_id,
+        audit__organization_id=job.organization_id, audit__resource_id=attempt.pk,
+        audit__operation=extraction.QUEUED_REQUEST, audit__purpose=PURPOSE.lower(), effect_id=attempt.pk,
+    ).first()
 
 
 def _read_input(version, attempt):
@@ -178,11 +187,16 @@ def read_input(lease):
 
 def _verify_completed(worker, job, attempt):
     receipt = job.receipt
+    origin = _origin(job, attempt)
     if (attempt.state != "COMPLETED" or attempt.revision != 2 or receipt is None
             or receipt.actor_id != worker.audit_actor_id or receipt.effect_id != attempt.pk
             or receipt.audit.operation != RESULT or receipt.audit.resource_id != attempt.pk
             or receipt.audit.organization_id != job.organization_id
-            or receipt.audit.membership_id != attempt.membership_id
+            or receipt.audit.actor_id != worker.audit_actor_id
+            or receipt.audit.membership_id is not None or receipt.audit.membership_revision is not None
+            or origin is None or not ExtractionExecutionEvidence.objects.filter(
+                pk=receipt.audit_id, origin_receipt=origin, generation=job.generation,
+            ).exists()
             or (receipt.audit.resource_revision, receipt.audit.after_revision) != (1, 2)):
         raise Unavailable("Inconsistent extraction terminal evidence")
     fields = {row.field_key: row for row in FieldCandidate.objects.filter(attempt=attempt)}
@@ -193,17 +207,17 @@ def _verify_completed(worker, job, attempt):
         row.evidence_status, row.evidence_reason,
     ) for row in (fields[key] for key in mock_extractor.FIELD_KEYS))
     _, digest = extraction.result_payload(candidates)
-    intent = _result_intent(worker, job, attempt, digest)
+    intent = _result_intent(worker, job, attempt, origin, digest)
     if (digest, receipt.payload_digest, receipt.key_digest) != (
         attempt.result_digest, intent.payload_digest, intent.key_digest,
     ):
         raise Unavailable("Inconsistent extraction terminal evidence")
 
 
-def _result_intent(worker, job, attempt, result_digest):
-    return Intent.bind(
-        key=str(job.pk), actor_id=worker.audit_actor_id, membership_id=attempt.membership_id,
-        organization_id=job.organization_id, operation=RESULT, purpose=PURPOSE.lower(),
+def _result_intent(worker, job, attempt, origin, result_digest):
+    return Intent.bind_extraction_result(
+        key=str(job.pk), actor_id=worker.audit_actor_id, origin_receipt_id=origin.pk, generation=job.generation,
+        organization_id=job.organization_id, purpose=PURPOSE.lower(),
         resource_id=attempt.pk, resource_revision=1, schema_version=1,
         fields=(attempt.version_id, job.generation, *unpack("!8I", bytes.fromhex(attempt.digest)),
                 *unpack("!8I", bytes.fromhex(result_digest))),
@@ -237,8 +251,8 @@ def accept(lease, source, candidates):
             raise IntentConflict("Extraction input changed")
         mock_extractor.validate_result(candidates, version.document.family)
         payload, digest = extraction.result_payload(candidates)
-        member, human, service_grants = grants
-        intent = _result_intent(worker, job, attempt, digest)
+        origin, human, service_grants = grants
+        intent = _result_intent(worker, job, attempt, origin, digest)
         prior = locked_receipt(intent)
         if job.state == "COMPLETED":
             _verify_completed(worker, job, attempt)
@@ -263,7 +277,7 @@ def accept(lease, source, candidates):
         _assert_fence(job, lease, _now())
         extraction.persist_result(version, attempt, payload, digest, "VERIFIED", "", human[-1])
         receipt = record_applied(intent, AppliedDecision(
-            uuid4(), member.revision, service_grants[-1].revision, 2, attempt.pk,
+            uuid4(), None, service_grants[-1].revision, 2, attempt.pk,
         ))
         changed = _jobs(worker).filter(pk=job.pk, state="LEASED", generation=lease.generation,
                                        lease_owner=lease.owner, lease_until__gt=_now()).update(

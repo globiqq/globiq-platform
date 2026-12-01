@@ -1,6 +1,6 @@
 """Bind deduplication to a validated command and the owner's trusted context."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import re
@@ -16,6 +16,7 @@ class IntentConflict(Exception):
 
 
 _OPERATION = re.compile(r"[a-z][a-z0-9_]{0,47}")
+EXTRACTION_RESULT = "accept_worker_extraction_result"
 _MAX_REVISION = (1 << 63) - 1
 
 
@@ -60,7 +61,7 @@ class Intent:
     """Server-bound values. Only key and command fields originate with a caller."""
 
     actor_id: int
-    membership_id: UUID
+    membership_id: UUID | None
     organization_id: UUID
     operation: str
     purpose: str
@@ -68,15 +69,34 @@ class Intent:
     resource_revision: int
     key_digest: str
     payload_digest: str
+    origin_receipt_id: UUID | None = None
+    execution_generation: int | None = None
 
     @classmethod
     def bind(cls, *, key, actor_id, membership_id, organization_id, operation, purpose,
              resource_id, resource_revision, schema_version, fields):
+        if operation == EXTRACTION_RESULT:
+            raise InvalidIntent("Service attribution required")
+        return cls._bind(key, actor_id, membership_id, organization_id, operation, purpose,
+                         resource_id, resource_revision, schema_version, fields)
+
+    @classmethod
+    def bind_extraction_result(cls, *, key, actor_id, organization_id, origin_receipt_id, generation,
+                               purpose, resource_id, resource_revision, schema_version, fields):
+        if type(origin_receipt_id) is not UUID or not positive_revision(generation):
+            raise InvalidIntent("Invalid extraction execution provenance")
+        intent = cls._bind(key, actor_id, origin_receipt_id, organization_id, EXTRACTION_RESULT, purpose,
+                           resource_id, resource_revision, schema_version, fields)
+        return replace(intent, membership_id=None, origin_receipt_id=origin_receipt_id, execution_generation=generation)
+
+    @classmethod
+    def _bind(cls, key, actor_id, scope_ref, organization_id, operation, purpose,
+              resource_id, resource_revision, schema_version, fields):
         key_digest = intent_key_digest(key)
         if (not positive_revision(actor_id) or not positive_revision(resource_revision)
-                or any(type(ref) is not UUID for ref in (membership_id, organization_id, resource_id))
+                or any(type(ref) is not UUID for ref in (scope_ref, organization_id, resource_id))
                 or any(type(value) is not str or _OPERATION.fullmatch(value) is None
                        for value in (operation, purpose))):
             raise InvalidIntent("Invalid intent scope")
-        return cls(actor_id, membership_id, organization_id, operation, purpose, resource_id, resource_revision,
+        return cls(actor_id, scope_ref, organization_id, operation, purpose, resource_id, resource_revision,
                    key_digest, canonical_digest(schema_version, fields))

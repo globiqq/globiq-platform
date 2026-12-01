@@ -10,11 +10,12 @@ def refuse_populated_reversal(apps, schema_editor):
     db = schema_editor.connection
     with db.cursor() as cursor:
         cursor.execute(
-            "LOCK TABLE identity_extractionworkergrant, identity_extractionjob, identity_extractionworker "
+            "LOCK TABLE identity_extractionworkergrant, identity_extractionjob, identity_extractionworker, "
+            "identity_extractionexecutionevidence "
             "IN ACCESS EXCLUSIVE MODE",
         )
     if any(apps.get_model("identity", model).objects.using(db.alias).exists()
-           for model in ("ExtractionJob", "ExtractionWorker", "ExtractionWorkerGrant")):
+           for model in ("ExtractionJob", "ExtractionWorker", "ExtractionWorkerGrant", "ExtractionExecutionEvidence")):
         raise RuntimeError("Worker or dispatch evidence exists; reversal refused")
 
 
@@ -50,6 +51,8 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('organization_id', models.UUIDField(unique=True)),
                 ('login_role', models.CharField(max_length=63, unique=True)),
+                ('executor_login_role', models.CharField(max_length=63, unique=True)),
+                ('executor_principal', models.CharField(default='globiq.synthetic.extraction.executor.v1', max_length=48)),
                 ('principal', models.CharField(default='globiq.synthetic.extraction.worker.v1', max_length=48)),
                 ('audit_actor', models.OneToOneField(on_delete=django.db.models.deletion.PROTECT, to=settings.AUTH_USER_MODEL)),
             ],
@@ -94,7 +97,39 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='extractionworker',
-            constraint=models.CheckConstraint(condition=models.Q(('principal', 'globiq.synthetic.extraction.worker.v1')), name='worker_fixed_principal'),
+            constraint=models.CheckConstraint(condition=models.Q(
+                principal='globiq.synthetic.extraction.worker.v1',
+                executor_principal='globiq.synthetic.extraction.executor.v1',
+            ), name='worker_fixed_principal'),
+        ),
+        migrations.AlterField(
+            model_name='auditdecisionrecord', name='membership_id', field=models.UUIDField(null=True),
+        ),
+        migrations.AlterField(
+            model_name='auditdecisionrecord', name='membership_revision',
+            field=models.PositiveBigIntegerField(null=True),
+        ),
+        migrations.CreateModel(
+            name="ExtractionExecutionEvidence",
+            fields=[
+                ("audit", models.OneToOneField(on_delete=django.db.models.deletion.PROTECT, primary_key=True,
+                                              serialize=False, to="identity.auditdecisionrecord")),
+                ("origin_receipt", models.ForeignKey(on_delete=django.db.models.deletion.PROTECT,
+                                                      to="identity.committedintent")),
+                ("generation", models.PositiveIntegerField()),
+            ],
+            options={"constraints": [models.CheckConstraint(condition=models.Q(generation__gt=0),
+                                                             name="execution_generation_valid")]},
+        ),
+        migrations.AddConstraint(
+            model_name='auditdecisionrecord',
+            constraint=models.CheckConstraint(condition=(
+                models.Q(operation="accept_worker_extraction_result", membership_id__isnull=True,
+                         membership_revision__isnull=True)
+                | (~models.Q(operation="accept_worker_extraction_result") & models.Q(
+                    membership_id__isnull=False, membership_revision__isnull=False,
+                ))
+            ), name="audit_extraction_executor_attribution"),
         ),
         migrations.AddConstraint(
             model_name='extractionworkergrant',
@@ -127,21 +162,36 @@ class Migration(migrations.Migration):
                     IF NEW.state = 'READY' AND NEW.generation = 0 THEN
                         RETURN NEW;
                     END IF;
-                ELSIF current_user = 'globiq_extraction_worker' AND EXISTS (
+                ELSIF ROW(NEW.attempt_id, NEW.organization_id, NEW.case_id, NEW.document_id,
+                          NEW.version_id, NEW.session_ref) IS NOT DISTINCT FROM
+                      ROW(OLD.attempt_id, OLD.organization_id, OLD.case_id, OLD.document_id,
+                          OLD.version_id, OLD.session_ref) THEN
+                    IF current_user = 'globiq_extraction_worker' AND EXISTS (
                         SELECT 1 FROM identity_extractionworker
                         WHERE organization_id = OLD.organization_id AND login_role = session_user
-                    ) AND OLD.state IN ('READY', 'LEASED') AND (
+                    ) AND OLD.state IN ('READY', 'LEASED') AND OLD.available_at <= clock_timestamp() AND (
                         (NEW.state = 'LEASED' AND NEW.generation = OLD.generation + 1 AND
+                            NEW.generation <= 5 AND NEW.lease_until > clock_timestamp() AND
+                            NEW.lease_until <= clock_timestamp() + interval '60 seconds' AND
+                            NEW.available_at >= NEW.lease_until AND
+                            NEW.available_at <= NEW.lease_until + interval '30 seconds' AND
                             (OLD.state = 'READY' OR OLD.lease_until <= clock_timestamp()))
-                        OR (NEW.state = 'COMPLETED' AND OLD.state = 'LEASED' AND
-                            NEW.generation = OLD.generation AND NEW.lease_owner = OLD.lease_owner AND
-                            NEW.lease_until = OLD.lease_until AND OLD.lease_until > clock_timestamp())
-                        OR (NEW.state = 'QUARANTINED' AND NEW.generation = OLD.generation)
-                    ) AND ROW(NEW.attempt_id, NEW.organization_id, NEW.case_id, NEW.document_id,
-                              NEW.version_id, NEW.session_ref) IS NOT DISTINCT FROM
-                          ROW(OLD.attempt_id, OLD.organization_id, OLD.case_id, OLD.document_id,
-                              OLD.version_id, OLD.session_ref) THEN
-                    RETURN NEW;
+                        OR (NEW.state = 'QUARANTINED' AND OLD.state = 'LEASED' AND
+                            OLD.lease_until <= clock_timestamp() AND NEW.failure = 'RETRY_LIMIT' AND
+                            NEW.generation = OLD.generation AND NEW.available_at = OLD.available_at)
+                    ) THEN
+                        RETURN NEW;
+                    ELSIF current_user = 'globiq_extraction_executor' AND EXISTS (
+                        SELECT 1 FROM identity_extractionworker
+                        WHERE organization_id = OLD.organization_id AND executor_login_role = session_user
+                    ) AND OLD.state = 'LEASED' AND OLD.lease_until > clock_timestamp() AND
+                        NEW.generation = OLD.generation AND NEW.available_at = OLD.available_at AND (
+                            (NEW.state = 'COMPLETED' AND NEW.lease_owner = OLD.lease_owner AND
+                             NEW.lease_until = OLD.lease_until)
+                            OR NEW.state = 'QUARANTINED'
+                    ) THEN
+                        RETURN NEW;
+                    END IF;
                 END IF;
                 RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Extraction dispatch transition denied';
             END;
@@ -154,7 +204,7 @@ class Migration(migrations.Migration):
             BEGIN
                 IF TG_TABLE_NAME = 'identity_auditdecisionrecord' THEN
                     IF NEW.operation <> 'accept_worker_extraction_result' THEN
-                        IF current_user = 'globiq_extraction_worker' THEN
+                        IF current_user IN ('globiq_extraction_worker', 'globiq_extraction_executor') THEN
                             RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Worker audit operation denied';
                         END IF;
                         RETURN NEW;
@@ -165,11 +215,11 @@ class Migration(migrations.Migration):
                 ELSE
                     target := NEW.id;
                 END IF;
-                IF current_user = 'globiq_extraction_worker' THEN
+                IF current_user = 'globiq_extraction_executor' THEN
                     IF EXISTS (
                         SELECT 1 FROM identity_extractionjob j JOIN identity_extractionworker w
                             ON w.organization_id = j.organization_id
-                        WHERE j.attempt_id = target AND w.login_role = session_user
+                        WHERE j.attempt_id = target AND w.executor_login_role = session_user
                             AND j.state = 'LEASED' AND j.lease_until > clock_timestamp()
                     ) THEN
                         RETURN NEW;
@@ -189,8 +239,51 @@ class Migration(migrations.Migration):
                 FOR EACH ROW EXECUTE FUNCTION guard_queued_extraction_result();
             CREATE TRIGGER worker_result_audit BEFORE INSERT ON identity_auditdecisionrecord
                 FOR EACH ROW EXECUTE FUNCTION guard_queued_extraction_result();
+
+            CREATE FUNCTION check_extraction_execution_evidence() RETURNS trigger LANGUAGE plpgsql AS $$
+            DECLARE execution_audit uuid;
+            BEGIN
+                IF TG_TABLE_NAME = 'identity_auditdecisionrecord' THEN
+                    execution_audit := NEW.id;
+                ELSE
+                    execution_audit := NEW.audit_id;
+                END IF;
+                IF current_user = 'globiq_extraction_executor' AND EXISTS (
+                    SELECT 1 FROM identity_extractionexecutionevidence e
+                    JOIN identity_auditdecisionrecord result ON result.id = e.audit_id
+                    JOIN identity_committedintent receipt ON receipt.audit_id = result.id
+                    JOIN identity_extractionjob j ON j.receipt_id = receipt.audit_id
+                    JOIN identity_extractionattempt a ON a.id = j.attempt_id
+                    JOIN identity_extractionworker w ON w.organization_id = j.organization_id
+                    JOIN identity_committedintent ci ON ci.audit_id = e.origin_receipt_id
+                    JOIN identity_auditdecisionrecord origin ON origin.id = ci.audit_id
+                    WHERE e.audit_id = execution_audit AND w.executor_login_role = session_user
+                      AND j.state = 'COMPLETED' AND a.state = 'COMPLETED' AND a.revision = 2
+                      AND j.generation = e.generation AND w.audit_actor_id = result.actor_id
+                      AND receipt.actor_id = result.actor_id AND receipt.effect_id = a.id
+                      AND result.operation = 'accept_worker_extraction_result' AND result.resource_id = a.id
+                      AND result.organization_id = j.organization_id
+                      AND origin.operation = 'request_queued_extraction' AND origin.purpose = result.purpose
+                      AND ci.effect_id = a.id AND origin.resource_id = a.id
+                      AND origin.organization_id = j.organization_id AND origin.membership_id = a.membership_id
+                      AND origin.actor_id = a.actor_id AND ci.actor_id = a.actor_id
+                      AND (SELECT count(*) FROM identity_fieldcandidate WHERE attempt_id = a.id) = 12
+                ) THEN
+                    RETURN NEW;
+                END IF;
+                RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Extraction execution evidence denied';
+            END;
+            $$;
+            CREATE CONSTRAINT TRIGGER require_extraction_execution_evidence AFTER INSERT ON identity_auditdecisionrecord
+                DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN (NEW.operation = 'accept_worker_extraction_result')
+                EXECUTE FUNCTION check_extraction_execution_evidence();
+            CREATE CONSTRAINT TRIGGER verify_extraction_execution_evidence AFTER INSERT ON identity_extractionexecutionevidence
+                DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION check_extraction_execution_evidence();
             """,
             """
+            DROP TRIGGER verify_extraction_execution_evidence ON identity_extractionexecutionevidence;
+            DROP TRIGGER require_extraction_execution_evidence ON identity_auditdecisionrecord;
+            DROP FUNCTION check_extraction_execution_evidence();
             DROP TRIGGER worker_result_attempt ON identity_extractionattempt;
             DROP TRIGGER worker_result_candidate ON identity_fieldcandidate;
             DROP TRIGGER worker_result_audit ON identity_auditdecisionrecord;

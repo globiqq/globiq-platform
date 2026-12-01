@@ -30,7 +30,8 @@ from wp_m2_01 import IMAGE, MIGRATOR, RUNNER, ProofError, docker, lifecycle, nee
 
 MIGRATION = "0011_extraction_jobs"
 PREDECESSOR = "0010_evidence_read_authority"
-TABLES = {"identity_extractionjob", "identity_extractionworker", "identity_extractionworkergrant"}
+TABLES = {"identity_extractionjob", "identity_extractionworker", "identity_extractionworkergrant",
+          "identity_extractionexecutionevidence"}
 
 
 def proof(cluster):
@@ -83,7 +84,7 @@ def exercise(cluster, root, staging):
     from globiq.capabilities.trade_execution.documents.extraction_models import ExtractionAttempt, ExtractionGrant, FieldCandidate
     from globiq.capabilities.trade_execution.documents.staging import FIXTURES, read_verified
     from globiq.platform.decision_qualification.models import RelianceFact
-    from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
+    from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent, ExtractionExecutionEvidence
     from globiq.platform.authorization import case_authority, document_authority, document_read_authority
     from globiq.platform.authorization import evidence_authority, extraction_authority, provenance_authority
     from globiq.platform.identity.membership.models import Membership, Organization
@@ -188,9 +189,10 @@ def exercise(cluster, root, staging):
              "A mandatory worker case failed, skipped or did not run")
 
         switch(migrator, MIGRATOR, endpoint)
-        models = (*predecessors, ExtractionJob, ExtractionWorker, ExtractionWorkerGrant, RelianceFact)
+        models = (*predecessors, ExtractionJob, ExtractionWorker, ExtractionWorkerGrant, ExtractionExecutionEvidence,
+                  RelianceFact)
         historical = snapshot(*models)
-        need(all(historical[-4:-1]), "Populated reversal proof requires worker history")
+        need(all(historical[-5:-1]), "Populated reversal proof requires worker history")
         try:
             call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         except RuntimeError as exc:

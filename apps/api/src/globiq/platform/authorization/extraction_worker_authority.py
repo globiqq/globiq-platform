@@ -4,13 +4,14 @@ from datetime import UTC
 import json
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.core.signing import Signer
 from django.db import connections, transaction
 from django.utils import timezone
 from django.utils.crypto import constant_time_compare
 
 from ...capabilities.trade_execution.documents.extraction_job_models import (
-    PRINCIPAL, ExtractionJob, ExtractionWorker, ExtractionWorkerGrant,
+    EXECUTOR_PRINCIPAL, PRINCIPAL, ExtractionJob, ExtractionWorker, ExtractionWorkerGrant,
 )
 from ...capabilities.trade_execution.documents.extraction_models import PROCESSING_ACTIONS, PRODUCER, PURPOSE
 from ...capabilities.trade_execution.documents.models import DocumentVersion
@@ -21,6 +22,8 @@ from .case_authority import ISSUER
 
 WORKER_ROLE = "globiq_extraction_worker"
 CUSTODIAN = "globiq_extraction_worker_custodian"
+EXECUTOR_ROLE = "globiq_extraction_executor"
+EXECUTOR_CUSTODIAN = "globiq_extraction_executor_custodian"
 EVIDENCE = "L-018:WP-M5-02"
 POLICY = 1
 
@@ -31,7 +34,7 @@ def enabled():
 
 def _connection_identity(*, using):
     db = connections[using]
-    if not enabled() or db.vendor != "postgresql":
+    if not settings.SYNTHETIC_ORG_BOOTSTRAP or db.vendor != "postgresql":
         raise Denied
     with db.cursor() as cursor:
         cursor.execute("SELECT current_user, session_user, current_setting('transaction_isolation')")
@@ -41,19 +44,31 @@ def _connection_identity(*, using):
     return role, login
 
 
-def principal():
+def dispatch_organization():
     role, login = _connection_identity(using="default")
     if role != WORKER_ROLE:
         raise Denied
-    worker = ExtractionWorker.objects.select_related("audit_actor").filter(
-        login_role=login, principal=PRINCIPAL,
+    organization = ExtractionWorker.objects.filter(login_role=login).order_by("organization_id").values_list(
+        "organization_id", flat=True,
+    ).first()
+    if organization is None:
+        raise Denied
+    return organization
+
+
+def principal():
+    role, login = _connection_identity(using="default")
+    if role != EXECUTOR_ROLE or not enabled():
+        raise Denied
+    worker = ExtractionWorker.objects.filter(
+        executor_login_role=login, principal=PRINCIPAL, executor_principal=EXECUTOR_PRINCIPAL,
     ).first()
     if worker is None:
         raise Denied
-    actor = worker.audit_actor
-    if (actor.is_active or actor.has_usable_password() or actor.is_staff or actor.is_superuser
-            or Membership.objects.filter(user_id=actor.pk).exists()
-            or SessionGrant.objects.filter(user_id=actor.pk).exists()):
+    actor = worker.audit_actor_id
+    if (not get_user_model().objects.filter(pk=actor, is_active=False, is_staff=False, is_superuser=False).exists()
+            or Membership.objects.filter(user_id=actor).exists()
+            or SessionGrant.objects.filter(user_id=actor).exists()):
         raise Denied
     return worker
 
@@ -98,7 +113,7 @@ def provision(*, job_id, organization_id, action, expires_at, revoke=False, usin
     if action not in PROCESSING_ACTIONS:
         raise Denied
     with transaction.atomic(using=using):
-        if _connection_identity(using=using)[0] != CUSTODIAN:
+        if not enabled() or _connection_identity(using=using)[0] != CUSTODIAN:
             raise Denied
         locked_org(organization_id, using=using)
         now = timezone.now()
