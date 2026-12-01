@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import signal
 import sys
 from uuid import UUID
 
@@ -64,8 +65,12 @@ def main():
             print(json.dumps({"pid": os.getpid(), "state": "RESULT_COMMITTED"}), flush=True)
         else:
             raise RuntimeError("Unsupported synthetic operation")
-        if dispatch and config["hold"] or config["phase"] == "lost_ack":
-            sys.stdin.readline()  # Parent kills this process at the reported checkpoint.
+        if dispatch and config["hold"]:
+            if sys.stdin.readline() != "kill\n":
+                raise RuntimeError("Dispatch crash signal missing")
+            os.kill(os.getpid(), signal.SIGKILL)
+        if config["phase"] == "lost_ack":
+            sys.stdin.readline()  # Parent kills the executor at the reported checkpoint.
     finally:
         connection.close()
 

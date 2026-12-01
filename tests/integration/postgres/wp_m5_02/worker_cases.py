@@ -319,6 +319,7 @@ class WorkerCases(unittest.TestCase):
             self.sql_denied(db, "UPDATE identity_extractionworkergrant SET revoked=true")
             self.sql_denied(db, "DELETE FROM identity_fieldcandidate")
             self.sql_denied(db, "UPDATE identity_extractionattempt SET revision=2 WHERE id=%s", (attempt,))
+            self.sql_denied(db, "UPDATE identity_extractionjob SET state='COMPLETED' WHERE attempt_id=%s", (attempt,))
             fabricated_id = uuid4()
             self.sql_denied(db, """
                 INSERT INTO identity_auditdecisionrecord
@@ -564,10 +565,8 @@ class WorkerCases(unittest.TestCase):
                     self.assertEqual(checkpoint["pid"], process.pid)
                 if kill:
                     if dispatch:
-                        subprocess.run(
-                            ["/usr/bin/sudo", "-n", "/bin/kill", "-KILL", str(checkpoint["pid"])],
-                            check=True, timeout=5,
-                        )
+                        process.stdin.write("kill\n")
+                        process.stdin.flush()
                     else:
                         process.kill()
                     self.assertIn(process.wait(timeout=5), (-9, 137))
