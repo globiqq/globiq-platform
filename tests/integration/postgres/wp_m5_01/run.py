@@ -40,7 +40,8 @@ def setup_role(cluster, role):
         grants = f"""
             GRANT SELECT ON proof.auth_user, proof.identity_sessiongrant, proof.identity_accountsecurity,
                 proof.identity_membership, proof.identity_organization, proof.identity_casegrant, proof.identity_tradecase,
-                proof.identity_documentgrant, proof.identity_uploadintent, proof.identity_documentversion TO {role};
+                proof.identity_documentgrant, proof.identity_document, proof.identity_uploadintent,
+                proof.identity_documentversion TO {role};
             GRANT UPDATE (last_login) ON proof.auth_user TO {role};
             GRANT SELECT, INSERT ON proof.identity_auditdecisionrecord, proof.identity_committedintent TO {role};
         """
