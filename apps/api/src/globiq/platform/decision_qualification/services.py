@@ -1,0 +1,140 @@
+"""Internal O35 effect-time evaluation. The protected caller owns the transaction."""
+
+from dataclasses import dataclass
+from enum import StrEnum
+from uuid import UUID
+
+from django.db import DatabaseError, connection, transaction
+from django.http import HttpRequest
+from django.utils import timezone
+
+from ...capabilities.trade_execution.cases.models import TradeCase
+from ...capabilities.trade_execution.cases.services import locked_member
+from ...capabilities.trade_execution.documents.models import DocumentVersion
+from ...capabilities.trade_execution.documents.provenance_models import ProvenanceClaim
+from ..audit.intents import positive_revision
+from ..authorization import case_authority
+from ..identity.membership.models import Role
+from ..identity.membership.services import Denied, actor_now
+from . import authority
+
+TECHNICAL_POLICY_REVISION = 1
+
+
+class Outcome(StrEnum):
+    VERIFIED_NO_HOLD = "VERIFIED_NO_HOLD"
+    HELD = "HELD"
+    UNKNOWN = "UNKNOWN"
+
+
+@dataclass(frozen=True)
+class Revisions:
+    version: int
+    provenance: int
+    dependency: int
+    policy: int
+
+
+@dataclass(frozen=True)
+class Decision:
+    outcome: Outcome
+    reason: str
+    revision: int | None = None
+
+
+@dataclass(frozen=True)
+class _LockedScope:
+    version: DocumentVersion
+    actor_id: int
+    membership_id: UUID
+    membership_revision: int
+    revisions: Revisions
+
+    def selectors(self):
+        return {
+            "organization_id": self.version.organization_id, "case_id": self.version.case_id,
+            "document_id": self.version.document_id, "version_id": self.version.pk,
+        }
+
+
+def _locked_scope(request, case_id, document_id, version_id):
+    if (not isinstance(request, HttpRequest)
+            or any(type(ref) is not UUID for ref in (case_id, document_id, version_id))
+            or connection.vendor != "postgresql" or not connection.in_atomic_block or connection.get_autocommit()):
+        raise Denied
+    with connection.cursor() as cursor:
+        cursor.execute("SHOW transaction_isolation")
+        if cursor.fetchone()[0] != "read committed":
+            raise Denied
+    # This initial scope is for an eligible Reviewer. Future owning commands
+    # must separately establish their operation-specific rights and independence.
+    member = locked_member(request, (Role.REVIEWER,))
+    version = DocumentVersion.objects.filter(
+        organization_id=member.organization_id, case_id=case_id, document_id=document_id, pk=version_id,
+        document__organization_id=member.organization_id, document__case_id=case_id,
+    ).first()
+    if version is None:
+        raise Denied
+    # All fact writers take the same lock after locking the user and org.
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"globiq.reliance:{version.pk}",))
+    actor_now(request, member.user_id)
+    if case_id not in case_authority.read_grants(member, timezone.now(), case_id=case_id):
+        raise Denied
+    dependency = TradeCase.objects.filter(pk=case_id, organization_id=member.organization_id).values_list(
+        "revision", flat=True,
+    ).first()
+    if dependency is None:
+        raise Denied
+    provenance = ProvenanceClaim.objects.filter(
+        organization_id=member.organization_id, case_id=case_id, document_id=document_id, version_id=version_id,
+    ).order_by("-revision").values_list("revision", flat=True).first()
+    return _LockedScope(
+        version, member.user_id, member.pk, member.revision,
+        Revisions(version.number, provenance or 1, dependency, TECHNICAL_POLICY_REVISION),
+    )
+
+
+def _evaluate_qualified(scope, facts, now):
+    """Evaluate a complete exact-scope sequence from an already qualified source."""
+    if not facts:
+        return Decision(Outcome.UNKNOWN, "coverage_unavailable")
+    latest = facts[-1]
+    if any(fact.revision != number for number, fact in enumerate(facts, start=1)):
+        return Decision(Outcome.UNKNOWN, "incomplete_history")
+
+    def current(fact):
+        return (fact.digest == scope.version.digest and Revisions(
+            fact.version_number, fact.provenance_revision, fact.dependency_revision, fact.policy_revision,
+        ) == scope.revisions and fact.effective_at <= now < fact.expires_at)
+
+    holds = [fact for fact in facts if fact.kind == "HOLD"]
+    if any(current(hold) for hold in holds):
+        return Decision(Outcome.HELD, "active_scoped_hold", latest.revision)
+    # An invalidated or expired hold blocks a later clear pending a qualified
+    # resolution. This slice has no resolution operation.
+    if holds or latest.kind != "CLEAR" or not latest.complete or not current(latest):
+        return Decision(Outcome.UNKNOWN, "coverage_unqualified", latest.revision)
+    return Decision(Outcome.VERIFIED_NO_HOLD, "complete_current_coverage", latest.revision)
+
+
+def evaluate(request, *, case_id, document_id, version_id, expected):
+    """Return the live guard status for an exact version under caller-owned locks.
+
+    A previous result is never an input to authorization. Future commands
+    must check again at their effect boundary and retain locks through commit.
+    """
+    if not connection.in_atomic_block:
+        return Decision(Outcome.UNKNOWN, "transaction_required")
+    try:
+        with transaction.atomic():
+            scope = _locked_scope(request, case_id, document_id, version_id)
+            if (type(expected) is not Revisions
+                    or not all(map(positive_revision, (
+                        expected.version, expected.provenance, expected.dependency, expected.policy,
+                    ))) or expected != scope.revisions):
+                return Decision(Outcome.UNKNOWN, "revision_unverified")
+            now = timezone.now()
+            return _evaluate_qualified(scope, authority.qualified_facts(scope, now), now)
+    except (Denied, DatabaseError):
+        return Decision(Outcome.UNKNOWN, "scope_unavailable")
