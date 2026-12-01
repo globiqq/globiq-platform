@@ -12,7 +12,7 @@ from django.http import HttpRequest
 from django.utils import timezone
 
 from ....platform.audit.intents import Intent, IntentConflict, positive_revision
-from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
+from ....platform.audit.services import AppliedDecision, Unavailable, locked_create_receipt, locked_receipt, record_applied
 from ....platform.authorization import case_authority, extraction_authority as rights
 from ....platform.identity.membership.services import Denied, actor_now
 from ..cases.services import UnresolvedIntent, locked_member
@@ -104,16 +104,18 @@ def request_extraction(request, *, case_id, document_id, version_id, key, reconc
     """Create an internal attempt. Its status is disclosed only with separate rights."""
     with _scope(request, case_id, document_id, version_id) as (member, version):
         request_grant, source_grant = _request_grants(request, member, version)
+        prior = locked_create_receipt(member.user_id, key)
+        if prior is None and reconcile_only:
+            raise UnresolvedIntent("UNKNOWN")
+        attempt_id = prior.effect_id if prior is not None else uuid4()
         intent = _intent(member, version, key=key, operation="request_extraction",
-                         resource_id=version.pk, revision=version.number)
+                         resource_id=attempt_id, revision=1)
         receipt = locked_receipt(intent)
         if _request_grants(request, member, version) != (request_grant, source_grant):
             raise Denied
         if receipt is None:
-            if reconcile_only:
-                raise UnresolvedIntent("UNKNOWN")
             attempt = ExtractionAttempt.objects.create(
-                **rights.version_scope(version), actor_id=member.user_id, membership_id=member.pk,
+                **rights.version_scope(version), id=attempt_id, actor_id=member.user_id, membership_id=member.pk,
                 digest=version.digest, profile=mock_extractor.PROFILES[version.document.family],
                 pipeline=mock_extractor.PIPELINE, request_grant=request_grant, source_grant=source_grant,
             )

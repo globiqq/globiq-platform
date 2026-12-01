@@ -117,9 +117,10 @@ class ExtractionCases(unittest.TestCase):
                 collected[version.fixture_id] = projected
                 audits = AuditDecisionRecord.objects.filter(
                     committedintent__effect_id=attempt,
-                ).values_list("operation", "decision")
+                ).values_list("resource_id", "operation", "decision", "before_revision", "after_revision")
                 self.assertCountEqual(audits, [
-                    ("request_extraction", "APPLIED"), ("accept_local_extraction_result", "APPLIED"),
+                    (attempt, "request_extraction", "APPLIED", 1, 1),
+                    (attempt, "accept_local_extraction_result", "APPLIED", 1, 2),
                 ])
                 self.assertEqual(self.status(request, version, attempt)["revision"], 2)
         self.assertEqual(collected["IV-05"]["invoice_number"]["state"], "AMBIGUOUS")
@@ -463,7 +464,9 @@ class ExtractionCases(unittest.TestCase):
         with self.block_write("identity_committedintent"), self.assertRaises(Unavailable):
             self.start(request, version, key=start_key)
         self.assertFalse(ExtractionAttempt.objects.filter(version_id=version.pk).exists())
-        self.assertFalse(AuditDecisionRecord.objects.filter(resource_id=version.pk, operation="request_extraction").exists())
+        self.assertFalse(AuditDecisionRecord.objects.filter(
+            organization_id=version.organization_id, operation="request_extraction",
+        ).exists())
         attempt = UUID(self.start(request, version, key=start_key)["attempt_id"])
         for action in (SOURCE, STORE, SUBMIT):
             self.grant(version, action, attempt=attempt)
@@ -474,7 +477,7 @@ class ExtractionCases(unittest.TestCase):
                 with self.assertRaises(Unavailable):
                     self.process(request, version, attempt, key=result_key)
                 self.assertFalse(self.field_rows(attempt).exists())
-                self.assertFalse(AuditDecisionRecord.objects.filter(resource_id=attempt).exists())
+                self.assertEqual(AuditDecisionRecord.objects.filter(resource_id=attempt).count(), 1)
                 self.assertEqual(CommittedIntent.objects.filter(effect_id=attempt).count(), 1)
                 self.assertEqual(self.status(request, version, attempt)["state"], "REQUESTED")
         self.process(request, version, attempt, key=result_key)
