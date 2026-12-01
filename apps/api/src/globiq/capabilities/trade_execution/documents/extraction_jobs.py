@@ -246,6 +246,8 @@ def accept(lease, source, candidates):
         worker, job, version, attempt = _locked(lease)
         if (job.lease_owner, job.generation) != (lease.owner, lease.generation):
             raise IntentConflict("Extraction lease lost")
+        if job.state != "COMPLETED":
+            _assert_fence(job, lease, _now())
         grants = _qualify(worker, job, version, attempt)
         if type(source) is not Input or source != _read_input(version, attempt):
             raise IntentConflict("Extraction input changed")

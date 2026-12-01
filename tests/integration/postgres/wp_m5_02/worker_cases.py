@@ -8,8 +8,11 @@ import json
 import os
 from pathlib import Path
 import select
+import shutil
 import subprocess
 import sys
+import sysconfig
+from tempfile import TemporaryDirectory
 from threading import Barrier, Event
 from time import sleep
 import unittest
@@ -281,7 +284,7 @@ class WorkerCases(unittest.TestCase):
         with self.connection_as(WORKER, config=foreign_dispatch):
             foreign_lease = jobs.claim()
             self.assertEqual(foreign_lease.job_id, foreign_id)
-        original = CommittedIntent.objects.get(effect_id=attempt)
+        original = CommittedIntent.objects.select_related("audit").get(effect_id=attempt)
         with self.connection_as() as db:
             with self.assertRaises(Denied):
                 jobs.reconcile(foreign_id)
@@ -302,7 +305,8 @@ class WorkerCases(unittest.TestCase):
                 cursor.execute("SELECT attempt_id FROM identity_extractionjob WHERE attempt_id = %s", [attempt])
                 self.assertEqual(cursor.fetchone(), (attempt,))
             for table, column in (
-                ("auth_user", "password"), ("identity_accountsecurity", "locked"),
+                ("auth_user", "password"), ("pg_catalog.pg_authid", "rolpassword"),
+                ("identity_accountsecurity", "locked"),
                 ("identity_sessiongrant", "digest"), ("identity_membership", "id"),
                 ("identity_casegrant", "id"), ("identity_document", "id"),
                 ("identity_documentversion", "id"), ("identity_extractiongrant", "id"),
@@ -433,6 +437,10 @@ class WorkerCases(unittest.TestCase):
         sleep(2.1)
         with self.connection_as(WORKER) as db:
             self.candidate_denied(db, version, attempt)
+        with self.connection_as(), patch.object(jobs, "_read_input") as file_read:
+            with self.assertRaises(IntentConflict):
+                jobs.accept(first, source, result)
+            file_read.assert_not_called()
         with self.connection_as():
             second = self.claim()
             self.assertEqual(second.generation, first.generation + 1)
@@ -515,7 +523,7 @@ class WorkerCases(unittest.TestCase):
             self.assertIsNone(self.claim())
         self.assertEqual(ExtractionJob.objects.get(pk=attempt).failure, "INVALID_RESULT")
 
-    def child(self, attempt, phase, marker, *, kill=False, seconds=10, lease=None):
+    def child(self, attempt, phase, marker, *, kill=False, seconds=10, lease=None, dispatch_root=None):
         dispatch = phase == "claim"
         names = ("SECRET_KEY", "CASE_AUTHORITY_KEY", "CASE_MANIFEST_PATH", "DOCUMENT_FIXTURE_ROOT",
                  "PRIVATE_STORAGE_ROOT", "EXTRACTION_AUTHORITY_KEY", "EXTRACTION_WORKER_AUTHORITY_KEY")
@@ -532,12 +540,14 @@ class WorkerCases(unittest.TestCase):
         env = {"PATH": os.environ.get("PATH", ""), "GLOBIQ_ENV": "ci-synthetic"}
         cmd = [sys.executable, str(Path(__file__).with_name("worker_child.py"))]
         if dispatch:
-            cmd[:0] = ["/usr/bin/sudo", "-n", "-u", "nobody", "--", "/usr/bin/env", "-i",
-                       "PATH=/usr/bin:/bin", "GLOBIQ_ENV=ci-synthetic"]
+            child = dispatch_root / "tests/integration/postgres/wp_m5_02/worker_child.py"
+            cmd = ["/usr/bin/sudo", "-n", "-u", "nobody", "--", "/usr/bin/env", "-i",
+                   "PATH=/usr/bin:/bin", "GLOBIQ_ENV=ci-synthetic", f"PYTHONPATH={dispatch_root / 'wheels'}",
+                   str(Path(sys.executable).resolve()), str(child)]
         checkpoint = None
         with subprocess.Popen(cmd,
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                              text=True, env=env) as process:
+                              text=True, env=env, cwd=dispatch_root) as process:
             try:
                 process.stdin.write(json.dumps(config) + "\n")
                 process.stdin.flush()
@@ -573,18 +583,33 @@ class WorkerCases(unittest.TestCase):
                     process.wait(timeout=5)
 
     def test_actual_worker_death_after_claim_and_after_commit_before_ack(self):
+        # The runner's private home and venv stay inaccessible. Stage only
+        # executable assets from this checkout and its already pinned wheels.
+        with TemporaryDirectory(prefix="globiq-synthetic-dispatch-") as directory:
+            root = Path(directory)
+            root.chmod(0o755)
+            here = Path(__file__).resolve()
+            path = here.relative_to(here.parents[4]).with_name("worker_child.py")
+            (root / path.parent).mkdir(parents=True)
+            shutil.copy2(here.with_name("worker_child.py"), root / path)
+            for source, target in ((here.parents[4] / "apps/api/src", root / "apps/api/src"),
+                                   (Path(sysconfig.get_path("purelib")), root / "wheels")):
+                shutil.copytree(source, target, ignore=shutil.ignore_patterns("__pycache__"))
+            self.crash_checkpoints(root)
+
+    def crash_checkpoints(self, dispatch_root):
         _, first = self.pending()
-        dead = self.child(first, "claim", "CLAIM_COMMITTED", kill=True, seconds=1)
+        dead = self.child(first, "claim", "CLAIM_COMMITTED", kill=True, seconds=1, dispatch_root=dispatch_root)
         self.assertEqual(ExtractionJob.objects.get(pk=first).state, "LEASED")
         self.assertFalse(FieldCandidate.objects.filter(attempt_id=first).exists())
         sleep(2.1)
-        recovered_claim = self.child(first, "claim", "CLAIM_COMMITTED")
+        recovered_claim = self.child(first, "claim", "CLAIM_COMMITTED", dispatch_root=dispatch_root)
         replacement = self.child(first, "finish", "RESULT_COMMITTED", lease=recovered_claim)
         self.assertNotEqual(dead["pid"], recovered_claim["pid"])
         self.assertNotEqual(recovered_claim["pid"], replacement["pid"])
         self.assertEqual(ExtractionJob.objects.get(pk=first).generation, 2)
         _, second = self.pending()
-        claim = self.child(second, "claim", "CLAIM_COMMITTED")
+        claim = self.child(second, "claim", "CLAIM_COMMITTED", dispatch_root=dispatch_root)
         committed = self.child(second, "lost_ack", "RESULT_COMMITTED", kill=True, lease=claim)
         before = tuple(FieldCandidate.objects.filter(attempt_id=second).values_list("pk", flat=True))
         recovered = self.child(second, "reconcile", "COMPLETED")
