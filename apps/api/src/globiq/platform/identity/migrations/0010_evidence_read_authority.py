@@ -58,8 +58,21 @@ class Migration(migrations.Migration):
                     REFERENCES identity_documentversion (organization_id, case_id, document_id, id, digest),
                 ADD CONSTRAINT evidence_read_recipient_fk FOREIGN KEY (organization_id, membership_id)
                     REFERENCES identity_membership (organization_id, id);
+            CREATE FUNCTION require_private_seal_custodian() RETURNS trigger LANGUAGE plpgsql AS $$
+            BEGIN
+                IF current_user <> 'globiq_private_storage_custodian' THEN
+                    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Private seal custody required';
+                END IF;
+                RETURN NEW;
+            END;
+            $$;
+            CREATE TRIGGER private_seal_custodian BEFORE INSERT ON identity_auditdecisionrecord
+                FOR EACH ROW WHEN (NEW.operation = 'seal_private_source')
+                EXECUTE FUNCTION require_private_seal_custodian();
             """,
             """
+            DROP TRIGGER private_seal_custodian ON identity_auditdecisionrecord;
+            DROP FUNCTION require_private_seal_custodian();
             ALTER TABLE identity_evidencereadgrant
                 DROP CONSTRAINT evidence_read_recipient_fk,
                 DROP CONSTRAINT evidence_read_version_fk;

@@ -387,6 +387,12 @@ class StorageCases(unittest.TestCase):
         with self.assertRaises(Denied):
             storage_lifecycle.reconcile(self.request, upload_id=upload)
         self.seal(upload)
+        seal_audit = AuditDecisionRecord.objects.get(resource_id=upload, operation=storage_lifecycle.SEAL)
+        seal_audit.pk = uuid4()
+        with self.assertRaises(DatabaseError) as forbidden:
+            with transaction.atomic():
+                seal_audit.save(force_insert=True)
+        self.assertEqual(forbidden.exception.__cause__.sqlstate, "42501")
         version = self.commit(upload)
         grant = self.grant(version)
         with self.assertRaises(Denied):
