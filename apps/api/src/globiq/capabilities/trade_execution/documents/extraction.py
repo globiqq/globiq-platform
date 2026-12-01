@@ -12,11 +12,14 @@ from django.http import HttpRequest
 from django.utils import timezone
 
 from ....platform.audit.intents import Intent, IntentConflict, positive_revision
+from ....platform.audit.models import AuditDecisionRecord
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_create_receipt, locked_receipt, record_applied
 from ....platform.authorization import case_authority, extraction_authority as rights
 from ....platform.identity.membership.services import Denied, actor_now
+from ....platform.identity.services import session_digest
 from ..cases.services import UnresolvedIntent, locked_member
 from . import mock_extractor, storage_lifecycle
+from .extraction_job_models import ExtractionJob
 from .extraction_models import (
     CANDIDATES, PURPOSE, REQUEST, SOURCE, STATUS, STORE, SUBMIT, ExtractionAttempt, FieldCandidate,
 )
@@ -66,14 +69,17 @@ def _processing_grants(request, member, version, attempt):
                  for action in (SOURCE, STORE, SUBMIT))
 
 
-def _intent(member, version, *, key, operation, resource_id, revision):
+QUEUED_REQUEST = "request_queued_extraction"
+
+
+def _intent(member, version, *, key, operation, resource_id, revision, extra=()):
     # BE-M12's canonical intent identifiers use lowercase ASCII. Signed grants
     # retain the exact Stage 6 purpose DOCUMENT_EXTRACTION.
     return Intent.bind(
         key=key, actor_id=member.user_id, membership_id=member.pk, organization_id=member.organization_id,
         operation=operation, purpose=PURPOSE.lower(), resource_id=resource_id, resource_revision=revision,
         schema_version=1, fields=(version.case_id, version.document_id, version.pk,
-                                  *unpack("!8I", bytes.fromhex(version.digest))),
+                                  *unpack("!8I", bytes.fromhex(version.digest)), *extra),
     )
 
 
@@ -100,16 +106,24 @@ def _status(attempt):
             "failure_code": attempt.failure_code or None}
 
 
-def request_extraction(request, *, case_id, document_id, version_id, key, reconcile_only=False):
+def request_extraction(request, *, case_id, document_id, version_id, key, reconcile_only=False, queued=False):
     """Create an internal attempt. Its status is disclosed only with separate rights."""
     with _scope(request, case_id, document_id, version_id) as (member, version):
         request_grant, source_grant = _request_grants(request, member, version)
+        reference = session_digest(request) if queued else None
+        if queued:
+            from ....platform.authorization.extraction_worker_authority import enabled
+
+            if (not enabled() or not reference or not storage_lifecycle.enabled()
+                    or not storage_lifecycle.is_managed(version.intent)):
+                raise Denied
         prior = locked_create_receipt(member.user_id, key)
         if prior is None and reconcile_only:
             raise UnresolvedIntent("UNKNOWN")
         attempt_id = prior.effect_id if prior is not None else uuid4()
-        intent = _intent(member, version, key=key, operation="request_extraction",
-                         resource_id=attempt_id, revision=1)
+        intent = _intent(member, version, key=key, operation=QUEUED_REQUEST if queued else "request_extraction",
+                         resource_id=attempt_id, revision=1,
+                         extra=unpack("!8I", bytes.fromhex(reference)) if queued else ())
         receipt = locked_receipt(intent)
         if _request_grants(request, member, version) != (request_grant, source_grant):
             raise Denied
@@ -119,9 +133,13 @@ def request_extraction(request, *, case_id, document_id, version_id, key, reconc
                 digest=version.digest, profile=mock_extractor.PROFILES[version.document.family],
                 pipeline=mock_extractor.PIPELINE, request_grant=request_grant, source_grant=source_grant,
             )
+            if queued:
+                ExtractionJob.objects.create(attempt=attempt, session_ref=reference, **rights.version_scope(version))
             record_applied(intent, AppliedDecision(uuid4(), member.revision, request_grant.revision, 1, attempt.pk))
         else:
             attempt = _attempt(version, receipt.effect_id, member=member)
+            if queued and not ExtractionJob.objects.filter(pk=attempt.pk, **rights.version_scope(version)).exists():
+                raise Unavailable("Queued extraction evidence is inconsistent")
         # Denied disclosure does not undo an otherwise authorized request.
         try:
             rights.qualified(member, version, STATUS, _current_case(request, member, version))
@@ -156,6 +174,11 @@ def process(request, *, case_id, document_id, version_id, attempt_id, expected_r
         raise Denied
     with _scope(request, case_id, document_id, version_id) as (member, version):
         attempt = _attempt(version, attempt_id, member=member, lock=True)
+        if AuditDecisionRecord.objects.filter(
+            actor_id=member.user_id, organization_id=member.organization_id,
+            resource_id=attempt.pk, operation=QUEUED_REQUEST,
+        ).exists():
+            raise Denied
         grants = _processing_grants(request, member, version, attempt)
         intent = _intent(member, version, key=key, operation="accept_local_extraction_result",
                          resource_id=attempt.pk, revision=expected_revision)
@@ -176,23 +199,33 @@ def process(request, *, case_id, document_id, version_id, attempt_id, expected_r
         if attempt.state != "REQUESTED" or attempt.revision != expected_revision:
             raise IntentConflict("Stale extraction attempt")
         candidates, source_state, failure = _produce(version, attempt, recheck)
-        payload = [asdict(candidate) for candidate in candidates]
-        digest = hashlib.sha256(json.dumps(payload, separators=(",", ":")).encode()).hexdigest() if payload else ""
+        payload, digest = result_payload(candidates)
         recheck()
-        if payload:
-            FieldCandidate.objects.bulk_create([
-                FieldCandidate(**rights.version_scope(version), attempt=attempt, **fields) for fields in payload
-            ])
         producer_grant = grants[-1]
-        changed = ExtractionAttempt.objects.filter(pk=attempt.pk, state="REQUESTED", revision=expected_revision).update(
-            state="FAILED" if failure else "COMPLETED", source_state=source_state, result_digest=digest,
-            failure_code=failure, result_grant=producer_grant, revision=expected_revision + 1,
-        )
-        if changed != 1:
-            raise IntentConflict("Stale extraction attempt")
+        persist_result(version, attempt, payload, digest, source_state, failure, producer_grant)
         record_applied(intent, AppliedDecision(
             uuid4(), member.revision, producer_grant.revision, expected_revision + 1, attempt.pk,
         ))
+
+
+def result_payload(candidates):
+    payload = [asdict(candidate) for candidate in candidates]
+    digest = hashlib.sha256(json.dumps(payload, separators=(",", ":")).encode()).hexdigest() if payload else ""
+    return payload, digest
+
+
+def persist_result(version, attempt, payload, digest, source_state, failure, producer_grant):
+    """Storage within the authorization owner's already locked transaction."""
+    if payload:
+        FieldCandidate.objects.bulk_create([
+            FieldCandidate(**rights.version_scope(version), attempt=attempt, **fields) for fields in payload
+        ])
+    changed = ExtractionAttempt.objects.filter(pk=attempt.pk, state="REQUESTED", revision=attempt.revision).update(
+        state="FAILED" if failure else "COMPLETED", source_state=source_state, result_digest=digest,
+        failure_code=failure, result_grant=producer_grant, revision=attempt.revision + 1,
+    )
+    if changed != 1:
+        raise IntentConflict("Stale extraction attempt")
 
 
 def attempt_status(request, *, case_id, document_id, version_id, attempt_id):
