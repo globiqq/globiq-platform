@@ -205,7 +205,12 @@ class WorkerCases(unittest.TestCase):
                 member.update(status="ACTIVE")
                 account.update(locked=False)
                 if mode in ("expired", "revoked"):
-                    self.request = self.source.intake.login("owner").get("/auth/session/", secure=True).wsgi_request
+                    self.source.intake.client = self.source.intake.login("owner")
+                    self.storage.request = self.request = self.source.request()
+                    self.assertNotEqual(session_digest(self.request), session.pk)
+                    with self.worker():
+                        self.assertIsNone(jobs.claim())
+                        self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
 
     def test_missing_or_revoked_worker_scope_and_human_rights_fail_closed(self):
         for target in ("missing", "expired", "worker-revoked", "human-revoked"):
