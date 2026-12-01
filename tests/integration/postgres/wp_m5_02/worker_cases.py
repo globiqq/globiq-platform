@@ -517,7 +517,12 @@ class WorkerCases(unittest.TestCase):
             with self.block_insert(table), self.connection_as(), self.assertRaises(IntegrityError):
                 jobs.accept(lease, source, result)
             self.assertFalse(FieldCandidate.objects.filter(attempt_id=attempt).exists())
+            self.assertFalse(AuditDecisionRecord.objects.filter(operation=jobs.RESULT, resource_id=attempt).exists())
             self.assertEqual(CommittedIntent.objects.filter(effect_id=attempt).count(), 1)
+            current = ExtractionAttempt.objects.get(pk=attempt)
+            self.assertEqual((current.state, current.revision), ("REQUESTED", 1))
+            job = ExtractionJob.objects.get(pk=attempt)
+            self.assertEqual((job.state, job.receipt_id), ("LEASED", None))
         with self.connection_as(), patch.object(mock_extractor, "extract", return_value=()):
             jobs.execute(lease)
             self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
