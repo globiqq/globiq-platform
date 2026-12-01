@@ -182,8 +182,32 @@ def _verify_completed(worker, job, attempt):
             or receipt.actor_id != worker.audit_actor_id or receipt.effect_id != attempt.pk
             or receipt.audit.operation != RESULT or receipt.audit.resource_id != attempt.pk
             or receipt.audit.organization_id != job.organization_id
-            or FieldCandidate.objects.filter(attempt=attempt).count() != len(mock_extractor.FIELD_KEYS)):
+            or receipt.audit.membership_id != attempt.membership_id
+            or (receipt.audit.resource_revision, receipt.audit.after_revision) != (1, 2)):
         raise Unavailable("Inconsistent extraction terminal evidence")
+    fields = {row.field_key: row for row in FieldCandidate.objects.filter(attempt=attempt)}
+    if set(fields) != set(mock_extractor.FIELD_KEYS):
+        raise Unavailable("Inconsistent extraction terminal evidence")
+    candidates = tuple(mock_extractor.Candidate(
+        row.field_key, row.value_state, row.raw_value, row.normalized_value, row.uom, row.value_reason,
+        row.evidence_status, row.evidence_reason,
+    ) for row in (fields[key] for key in mock_extractor.FIELD_KEYS))
+    _, digest = extraction.result_payload(candidates)
+    intent = _result_intent(worker, job, attempt, digest)
+    if (digest, receipt.payload_digest, receipt.key_digest) != (
+        attempt.result_digest, intent.payload_digest, intent.key_digest,
+    ):
+        raise Unavailable("Inconsistent extraction terminal evidence")
+
+
+def _result_intent(worker, job, attempt, result_digest):
+    return Intent.bind(
+        key=str(job.pk), actor_id=worker.audit_actor_id, membership_id=attempt.membership_id,
+        organization_id=job.organization_id, operation=RESULT, purpose=PURPOSE.lower(),
+        resource_id=attempt.pk, resource_revision=1, schema_version=1,
+        fields=(attempt.version_id, job.generation, *unpack("!8I", bytes.fromhex(attempt.digest)),
+                *unpack("!8I", bytes.fromhex(result_digest))),
+    )
 
 
 def reconcile(job_id):
@@ -214,13 +238,7 @@ def accept(lease, source, candidates):
         mock_extractor.validate_result(candidates, version.document.family)
         payload, digest = extraction.result_payload(candidates)
         member, human, service_grants = grants
-        intent = Intent.bind(
-            key=str(job.pk), actor_id=worker.audit_actor_id, membership_id=member.pk,
-            organization_id=job.organization_id, operation=RESULT, purpose=PURPOSE.lower(),
-            resource_id=attempt.pk, resource_revision=1, schema_version=1,
-            fields=(version.pk, lease.generation, *unpack("!8I", bytes.fromhex(version.digest)),
-                    *unpack("!8I", bytes.fromhex(digest))),
-        )
+        intent = _result_intent(worker, job, attempt, digest)
         prior = locked_receipt(intent)
         if job.state == "COMPLETED":
             _verify_completed(worker, job, attempt)

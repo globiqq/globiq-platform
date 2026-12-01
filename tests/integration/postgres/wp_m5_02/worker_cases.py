@@ -10,7 +10,7 @@ from pathlib import Path
 import select
 import subprocess
 import sys
-from threading import Barrier
+from threading import Barrier, Event
 from time import sleep
 import unittest
 from unittest.mock import patch
@@ -64,7 +64,7 @@ class WorkerCases(unittest.TestCase):
         db = connections["default"]
         original = db.settings_dict
         db.close()
-        db.settings_dict = dict(self.database)
+        db.settings_dict = {**original, **self.database}
         try:
             with db.cursor() as cursor:
                 cursor.execute("SELECT current_database(), session_user, current_setting('server_version_num')")
@@ -359,6 +359,38 @@ class WorkerCases(unittest.TestCase):
                 jobs.execute(lease)
                 self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
             self.assertFalse(FieldCandidate.objects.filter(attempt_id=attempt).exists())
+
+    def test_grant_revocation_after_byte_access_prevents_result_effect(self):
+        version, attempt = self.pending()
+        with self.worker():
+            lease = jobs.claim()
+            source = jobs.read_input(lease)
+        result = self.candidates(source)
+        ready, pids = Event(), []
+
+        def accept_waiting():
+            with self.worker() as db:
+                pids.append(self.source.pid(db))
+                ready.set()
+                with self.assertRaises(Denied):
+                    jobs.accept(lease, source, result)
+
+        db = connections["custody"]
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with self.source.intake.custodian(CUSTODIAN):
+                self.grant(version, attempt, SUBMIT, revoke=True)
+                holder = self.source.pid(db)
+                future = pool.submit(accept_waiting)
+                self.assertTrue(ready.wait(5))
+                self.source.wait_for_blocker(db, pids[0], holder, future)
+            future.result(9)
+        with self.worker():
+            jobs.execute(lease)
+            self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
+        self.assertFalse(FieldCandidate.objects.filter(attempt_id=attempt).exists())
+        self.assertEqual(CommittedIntent.objects.filter(effect_id=attempt).count(), 1)
+        print(json.dumps({"case": "worker_revocation_wins", "holder": holder, "waiter": pids[0],
+                          "result_committed": False}), flush=True)
 
     def test_result_rollback_and_permanent_invalid_result(self):
         _, attempt = self.pending()
