@@ -13,6 +13,7 @@ from ....platform.identity.membership.models import Role
 from ....platform.identity.membership.services import Denied, actor_now
 from ..cases.models import TradeCase
 from ..cases.services import UnresolvedIntent, locked_member
+from . import storage_lifecycle
 from .models import Document, DocumentVersion, UploadIntent
 from .staging import CustodyUnavailable, intake_fixture, verify_intake
 
@@ -83,7 +84,8 @@ def _check_snapshot(intent, member, case, case_grant, decisions):
         raise Denied
 
 
-def initiate(request, *, case_id, key, fixture_id, family, document_id, expected, reconcile_only=False):
+def initiate(request, *, case_id, key, fixture_id, family, document_id, expected, reconcile_only=False,
+             managed_custody=False):
     fixture = _family_and_revision(fixture_id, family, expected)
     with transaction.atomic(durable=True):
         member, case = _context(request, case_id)
@@ -92,7 +94,7 @@ def initiate(request, *, case_id, key, fixture_id, family, document_id, expected
         if prior is None and reconcile_only:
             raise UnresolvedIntent
         upload_id = prior.audit.resource_id if prior is not None else uuid4()
-        fields = (case.pk, document_id, expected, *_source_words(fixture.digest))
+        fields = storage_lifecycle.initiation_fields(case.pk, document_id, expected, fixture.digest, managed_custody)
         intent = _bind(member, "initiate_document_upload", upload_id, 1, fields, key)
         verified = verify_intake(fixture_id, family)
         case_grant, decisions = _qualify(request, member, case, fixture_id, commit=False)
@@ -117,6 +119,13 @@ def initiate(request, *, case_id, key, fixture_id, family, document_id, expected
         )
         record_applied(intent, AppliedDecision(uuid4(), member.revision, upload.revision, 1, upload_id))
         return upload_id, True
+
+
+def _verify_commit_source(upload):
+    if storage_lifecycle.is_managed(upload):
+        storage_lifecycle.verified_for_commit(upload)
+    else:
+        verify_intake(upload.fixture_id, upload.family)
 
 
 def commit(request, *, upload_id, key, reconcile_only=False):
@@ -149,7 +158,7 @@ def commit(request, *, upload_id, key, reconcile_only=False):
                 digest=fixture.digest, number=number,
             ).exists():
                 raise CustodyUnavailable
-            verify_intake(upload.fixture_id, upload.family)
+            _verify_commit_source(upload)
             case_grant, decisions = _qualify(request, member, case, upload.fixture_id, commit=True)
             _check_snapshot(upload, member, case, case_grant, decisions)
             return
@@ -158,7 +167,7 @@ def commit(request, *, upload_id, key, reconcile_only=False):
             raise IntentConflict("Version intent already committed")
         document = _target(case, upload.document_id, upload.expected_version, upload.family)
         # Rehash bounded local bytes after the locks and immediately before effect.
-        verify_intake(upload.fixture_id, upload.family)
+        _verify_commit_source(upload)
         case_grant, decisions = _qualify(request, member, case, upload.fixture_id, commit=True)
         _check_snapshot(upload, member, case, case_grant, decisions)
         if document is None:

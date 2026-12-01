@@ -15,6 +15,7 @@ from ....platform.authorization import case_authority, document_read_authority, 
 from ....platform.identity.membership.models import Membership
 from ....platform.identity.membership.services import Denied, actor_now
 from ..cases.services import UnresolvedIntent, locked_member
+from . import storage_lifecycle
 from .provenance_models import ProvenanceClaim
 from .staging import CustodyUnavailable, verify
 
@@ -81,7 +82,10 @@ def metadata(request, *, case_id, document_id, version_id):
         # This read owns the same user/org lock boundary as M3-03. Reuse its
         # byte verifier, keeping bytes inside custody and avoiding a nested UoW.
         try:
-            verify(version.fixture_id, version.document.family)
+            if storage_lifecycle.is_managed(version.intent):
+                storage_lifecycle.read_committed(version)
+            else:
+                verify(version.fixture_id, version.document.family)
         except CustodyUnavailable:
             availability = "UNAVAILABLE"
         else:
