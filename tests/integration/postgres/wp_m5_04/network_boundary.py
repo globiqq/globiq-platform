@@ -549,6 +549,7 @@ def isolated_checkpoints(cases, assets):
         CANDIDATES, SUBMIT, ExtractionAttempt, FieldCandidate,
     )
     from globiq.capabilities.trade_execution.documents.models import DocumentVersion
+    from globiq.capabilities.trade_execution.documents.review_models import CorrectionProposal, ReviewEvent
     from globiq.capabilities.trade_execution.documents.staging import FIXTURES
     from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent, ExtractionExecutionEvidence
     from globiq.platform.decision_qualification.models import RelianceFact
@@ -642,7 +643,9 @@ def isolated_checkpoints(cases, assets):
                   and not AuditDecisionRecord.objects.filter(
                       resource_id=key, operation="accept_worker_extraction_result",
                   ).exists(), "Denied operation left protected state")
-        check(tables == set(connection.introspection.table_names()) and "identity_reviewevent" not in tables
+        check(tables == set(connection.introspection.table_names())
+              and not CorrectionProposal.objects.using("custody").exists()
+              and not ReviewEvent.objects.using("custody").exists()
               and RelianceFact.objects.using("custody").count() == reliance,
               "Unexpected human review or reliance effect")
         send(control, "stop")

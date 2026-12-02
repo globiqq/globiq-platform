@@ -1,0 +1,99 @@
+{
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "baseline": "2bf1d6d1222c785c334bbb0099d4bc67dc373ea5",
+  "fixtures": [
+    {
+      "path": "fixtures/review_authority.json",
+      "fixture_id": "wp-m3-06-review-authority-v1",
+      "sha256": "2a31144083c9b1b6dc7c6b52c1ee1b637e21e9e1fd91b0576044c60d246261e5",
+      "owner": "Mohamed Ayman / Founder and Backend Lead (proposed qualification authority)",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_SYNTHETIC",
+      "proposed_scope": "WP-M3-06_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "permitted_future_use": "Disposable PostgreSQL WP-M3-06 tests only, after GQ-02 and separate B2 GO",
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": false,
+      "test_role": "Independent reviewer positive and actor/identity/maker/rights negatives",
+      "dependencies": {
+        "source": {
+          "organization_ref": "org-review-test-a",
+          "case_ref": "case-review-test-a",
+          "document_ref": "invoice-review-test-a",
+          "version_ref": "invoice-review-test-a-v1",
+          "version_number": 1,
+          "source_fixture_id": "IV-01-content",
+          "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+        },
+        "fixture_ids": [
+          "wp-m3-06-field-evidence-v1",
+          "wp-m3-06-hold-coverage-v1"
+        ],
+        "runtime": "Exact disposable run bindings through existing intake and extraction"
+      },
+      "qualification": "PROPOSED / NOT_QUALIFIED"
+    },
+    {
+      "path": "fixtures/field_evidence.json",
+      "fixture_id": "wp-m3-06-field-evidence-v1",
+      "sha256": "efcf82cec3e18d6b603f2e4bd2e0ea2e389d87e8467cf645b38f7cbef1670664",
+      "owner": "Mohamed Ayman / Founder and Backend Lead (proposed qualification authority)",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_SYNTHETIC",
+      "proposed_scope": "WP-M3-06_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "permitted_future_use": "Disposable PostgreSQL WP-M3-06 tests only, after GQ-02 and separate B2 GO",
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": true,
+      "test_role": "Bound correction positive and missing, mismatched or tampered evidence negatives",
+      "dependencies": {
+        "source": {
+          "organization_ref": "org-review-test-a",
+          "case_ref": "case-review-test-a",
+          "document_ref": "invoice-review-test-a",
+          "version_ref": "invoice-review-test-a-v1",
+          "version_number": 1,
+          "source_fixture_id": "IV-01-content",
+          "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+        },
+        "fixture_ids": [
+          "wp-m3-06-review-authority-v1",
+          "wp-m3-06-hold-coverage-v1"
+        ],
+        "runtime": "Exact disposable run bindings through existing intake and extraction"
+      },
+      "qualification": "PROPOSED / NOT_QUALIFIED"
+    },
+    {
+      "path": "fixtures/hold_coverage.json",
+      "fixture_id": "wp-m3-06-hold-coverage-v1",
+      "sha256": "377e0e2d011cd1cf1ea52a97146782adfc9f38d1c99cb5bd933f546242fa2a0f",
+      "owner": "Mohamed Ayman / Founder and Backend Lead (proposed qualification authority)",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_SYNTHETIC",
+      "proposed_scope": "WP-M3-06_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "permitted_future_use": "Disposable PostgreSQL WP-M3-06 tests only, after GQ-02 and separate B2 GO",
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": false,
+      "test_role": "CLEAR positive and HELD/UNKNOWN negatives",
+      "dependencies": {
+        "source": {
+          "organization_ref": "org-review-test-a",
+          "case_ref": "case-review-test-a",
+          "document_ref": "invoice-review-test-a",
+          "version_ref": "invoice-review-test-a-v1",
+          "version_number": 1,
+          "source_fixture_id": "IV-01-content",
+          "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+        },
+        "fixture_ids": [
+          "wp-m3-06-review-authority-v1",
+          "wp-m3-06-field-evidence-v1"
+        ],
+        "runtime": "Exact disposable run bindings through existing intake and extraction"
+      },
+      "qualification": "PROPOSED / NOT_QUALIFIED"
+    }
+  ]
+}

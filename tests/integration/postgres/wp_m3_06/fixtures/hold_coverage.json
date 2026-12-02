@@ -1,0 +1,120 @@
+{
+  "fixture_id": "wp-m3-06-hold-coverage-v1",
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "purpose": "WP-M3-06_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "is_synthetic": true,
+  "scope": {
+    "organization_ref": "org-review-test-a",
+    "case_ref": "case-review-test-a",
+    "document_ref": "invoice-review-test-a",
+    "version_ref": "invoice-review-test-a-v1",
+    "version_number": 1,
+    "source_fixture_id": "IV-01-content",
+    "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+  },
+  "purpose_of_fact": "SYNTHETIC_O35_TEST_ONLY",
+  "proposed_issuer_ref": "founder-backend-lead-synthetic-test-authority",
+  "evidence_ref": "evidence-review-test-a-coverage",
+  "revisions": {
+    "version": 1,
+    "provenance": 1,
+    "dependency": 1,
+    "policy": 1
+  },
+  "validity": {
+    "effective_seconds_from_run_epoch": -60,
+    "expires_seconds_from_run_epoch": 900,
+    "revoked": false
+  },
+  "histories": [
+    {
+      "id": "clear-complete",
+      "facts": [
+        {
+          "revision": 1,
+          "kind": "CLEAR",
+          "complete": true
+        }
+      ],
+      "expected": "VERIFIED_NO_HOLD"
+    },
+    {
+      "id": "held-current",
+      "facts": [
+        {
+          "revision": 1,
+          "kind": "HOLD",
+          "complete": false
+        }
+      ],
+      "expected": "HELD"
+    },
+    {
+      "id": "unavailable",
+      "facts": [],
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "incomplete",
+      "facts": [
+        {
+          "revision": 1,
+          "kind": "CLEAR",
+          "complete": false
+        }
+      ],
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "gap",
+      "facts": [
+        {
+          "revision": 2,
+          "kind": "CLEAR",
+          "complete": true
+        }
+      ],
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "revoked-clear",
+      "facts": [
+        {
+          "revision": 1,
+          "kind": "CLEAR",
+          "complete": true
+        },
+        {
+          "revision": 2,
+          "kind": "REVOKED",
+          "complete": false
+        }
+      ],
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "expired",
+      "facts": [
+        {
+          "revision": 1,
+          "kind": "CLEAR",
+          "complete": true,
+          "expires_seconds_from_run_epoch": -1
+        }
+      ],
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "stale-dependency",
+      "facts": [
+        {
+          "revision": 1,
+          "kind": "CLEAR",
+          "complete": true,
+          "dependency_revision": 2
+        }
+      ],
+      "expected": "UNKNOWN"
+    }
+  ]
+}
