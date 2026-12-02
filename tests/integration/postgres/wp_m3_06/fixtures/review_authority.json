@@ -1,0 +1,138 @@
+{
+  "fixture_id": "wp-m3-06-review-authority-v1",
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "purpose": "WP-M3-06_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "is_synthetic": true,
+  "scope": {
+    "organization_ref": "org-review-test-a",
+    "case_ref": "case-review-test-a",
+    "document_ref": "invoice-review-test-a",
+    "version_ref": "invoice-review-test-a-v1",
+    "version_number": 1,
+    "source_fixture_id": "IV-01-content",
+    "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+  },
+  "proposed_issuer_ref": "founder-backend-lead-synthetic-test-authority",
+  "qualification_decision_ref": "test-maker-qualification-1",
+  "qualification_revision": 1,
+  "history_revision": 1,
+  "complete_maker_set": true,
+  "validity": {
+    "effective_seconds_from_run_epoch": -60,
+    "expires_seconds_from_run_epoch": 900,
+    "revoked": false
+  },
+  "people": [
+    {
+      "account_ref": "maker-account-a",
+      "person_ref": "person-maker-a",
+      "membership_ref": "membership-maker-a",
+      "membership_revision": 1,
+      "identity_evidence_revision": 1,
+      "evidence_ref": "fixture-identity-maker-a",
+      "evidence_status": "QUALIFIED_TEST_EXPECTATION",
+      "capacity": "UPLOADER_AND_SOLE_IN_PLATFORM_MAKER"
+    },
+    {
+      "account_ref": "reviewer-account-a",
+      "person_ref": "person-reviewer-a",
+      "membership_ref": "membership-reviewer-a",
+      "membership_revision": 1,
+      "identity_evidence_revision": 1,
+      "evidence_ref": "fixture-identity-reviewer-a",
+      "evidence_status": "QUALIFIED_TEST_EXPECTATION",
+      "capacity": "REVIEWER"
+    },
+    {
+      "account_ref": "maker-alternate-account-a",
+      "person_ref": "person-maker-a",
+      "membership_ref": "membership-maker-alternate-a",
+      "membership_revision": 1,
+      "identity_evidence_revision": 1,
+      "evidence_ref": "fixture-identity-maker-alternate-a",
+      "evidence_status": "QUALIFIED_TEST_EXPECTATION",
+      "capacity": "REVIEWER_NEGATIVE"
+    }
+  ],
+  "maker_accounts": [
+    "maker-account-a"
+  ],
+  "proposed_grants": [
+    {
+      "grant_ref": "review-test-grant-1",
+      "operation": "O20",
+      "actor_ref": "reviewer-account-a",
+      "person_ref": "person-reviewer-a",
+      "membership_ref": "membership-reviewer-a",
+      "membership_revision": 1,
+      "required_role": "REVIEWER",
+      "required_membership_state": "ACTIVE",
+      "identity_evidence_revision": 1,
+      "purpose": "internal_synthetic_field_review",
+      "field_keys": [
+        "quantity"
+      ],
+      "revision": 1,
+      "validity": {
+        "effective_seconds_from_run_epoch": -60,
+        "expires_seconds_from_run_epoch": 900,
+        "revoked": false
+      }
+    },
+    {
+      "grant_ref": "review-test-grant-2",
+      "operation": "O21",
+      "actor_ref": "reviewer-account-a",
+      "person_ref": "person-reviewer-a",
+      "membership_ref": "membership-reviewer-a",
+      "membership_revision": 1,
+      "required_role": "REVIEWER",
+      "required_membership_state": "ACTIVE",
+      "identity_evidence_revision": 1,
+      "purpose": "internal_synthetic_field_review",
+      "field_keys": [
+        "quantity"
+      ],
+      "revision": 1,
+      "validity": {
+        "effective_seconds_from_run_epoch": -60,
+        "expires_seconds_from_run_epoch": 900,
+        "revoked": false
+      }
+    },
+    {
+      "grant_ref": "review-test-grant-3",
+      "operation": "REVIEW_READ",
+      "actor_ref": "reviewer-account-a",
+      "person_ref": "person-reviewer-a",
+      "membership_ref": "membership-reviewer-a",
+      "membership_revision": 1,
+      "required_role": "REVIEWER",
+      "required_membership_state": "ACTIVE",
+      "identity_evidence_revision": 1,
+      "purpose": "internal_synthetic_field_review",
+      "field_keys": [
+        "quantity"
+      ],
+      "revision": 1,
+      "validity": {
+        "effective_seconds_from_run_epoch": -60,
+        "expires_seconds_from_run_epoch": 900,
+        "revoked": false
+      }
+    }
+  ],
+  "negative_variations": [
+    "SAME_ACCOUNT",
+    "SAME_PERSON_ALTERNATE_ACCOUNT",
+    "UNKNOWN_IDENTITY",
+    "CONFLICTING_IDENTITY",
+    "MISSING_MAKER",
+    "INCOMPLETE_MAKER_HISTORY",
+    "STALE_MAKER_HISTORY",
+    "REVOKED_QUALIFICATION",
+    "REVOKED_GRANT",
+    "EXPIRED_GRANT",
+    "ADMIN_ONLY"
+  ]
+}

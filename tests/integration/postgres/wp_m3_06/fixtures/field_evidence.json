@@ -1,0 +1,47 @@
+{
+  "fixture_id": "wp-m3-06-field-evidence-v1",
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "purpose": "WP-M3-06_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "is_synthetic": true,
+  "scope": {
+    "organization_ref": "org-review-test-a",
+    "case_ref": "case-review-test-a",
+    "document_ref": "invoice-review-test-a",
+    "version_ref": "invoice-review-test-a-v1",
+    "version_number": 1,
+    "source_fixture_id": "IV-01-content",
+    "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+  },
+  "extraction_attempt_ref": "attempt-review-test-a",
+  "expected_completed_attempt_revision": 2,
+  "candidate_ref": "candidate-review-test-a-quantity",
+  "field_key": "quantity",
+  "expected_extracted": {
+    "value": 100,
+    "unit": "carton",
+    "evidence_locator_status": "UNAVAILABLE"
+  },
+  "proposed_correction": {
+    "value": 101,
+    "unit": "carton"
+  },
+  "evidence_ref": "evidence-review-test-a-quantity-recount",
+  "evidence_kind": "FIRST_PARTY_FICTIONAL_CORRECTION_ADDENDUM",
+  "assertion": "For this fictional review scenario, an independently authored test addendum sets the reviewed quantity to 101 cartons. The structured invoice and extracted candidate remain 100 cartons.",
+  "proposed_owner_role": "Founder / Backend Lead",
+  "reviewer_person_ref": "person-reviewer-a",
+  "required_operations": [
+    "O20",
+    "O21"
+  ],
+  "review_event_ref": "bind-to-new-immutable-O21-event-at-commit",
+  "negative_variations": [
+    "MISSING_ADDENDUM",
+    "HASH_MISMATCH",
+    "WRONG_SOURCE_DIGEST",
+    "WRONG_ATTEMPT",
+    "WRONG_CANDIDATE",
+    "WRONG_FIELD_OR_VALUE",
+    "UNQUALIFIED_OWNER"
+  ]
+}
