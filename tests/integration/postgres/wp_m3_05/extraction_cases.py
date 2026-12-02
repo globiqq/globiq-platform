@@ -130,7 +130,14 @@ class ExtractionCases(unittest.TestCase):
         self.assertEqual((collected["IV-01"]["total_value"]["normalized_value"],
                           collected["IV-02"]["total_value"]["normalized_value"]), (2500, 2450))
         self.assertEqual(list(DocumentVersion.objects.order_by("pk").values()), before)
-        self.assertNotIn("identity_reviewevent", connection.introspection.table_names())
+        # Review tables now exist, but extraction cannot write either output.
+        for table in ("identity_correctionproposal", "identity_reviewevent"):
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT has_table_privilege(current_user, %s, 'INSERT')", (table,))
+                self.assertEqual(cursor.fetchone(), (False,))
+            with connections["custody"].cursor() as cursor:
+                cursor.execute(f"SELECT count(*) FROM {table}")
+                self.assertEqual(cursor.fetchone(), (0,))
         print("UNRESOLVED_REFERENCE_DISCREPANCY: PV-05 source gross weight PRESENT, 1080 kg; reference preserved",
               flush=True)
 
