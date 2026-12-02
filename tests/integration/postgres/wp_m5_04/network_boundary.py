@@ -1,6 +1,7 @@
 """Disposable namespace probes and existing synthetic product entry points."""
 
 from contextlib import ExitStack, contextmanager
+import ctypes
 from dataclasses import replace
 import errno
 import json
@@ -172,6 +173,13 @@ def containment(mode):
     check(not any(Path(name).exists() for name in
                   ("/var/run/docker.sock", "/run/docker.sock", "/usr/bin/sudo", "/usr/bin/nsenter")),
           "Host access path exposed")
+    for path in ("/var/run/docker.sock", "/run/docker.sock"):
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as stream:
+            try:
+                stream.connect(path)
+            except FileNotFoundError:
+                continue
+            raise RuntimeError("Host control socket reachable")
     check(not any(int(fd) > 2 for fd in os.listdir("/proc/self/fd")
                   if Path(f"/proc/self/fd/{fd}").is_symlink()), "Inherited descriptor exposed")
     try:
@@ -180,6 +188,9 @@ def containment(mode):
         pass
     else:
         raise RuntimeError("Root could be regained")
+    libc = ctypes.CDLL(None, use_errno=True)
+    for flag in (0x40000000, 0x10000000, 0x00020000):  # CLONE_NEWNET, CLONE_NEWUSER, CLONE_NEWNS
+        check(libc.unshare(flag) == -1 and ctypes.get_errno() == errno.EPERM, "Namespace escalation not denied")
     if mode == "dispatch":
         check(os.getuid() == 65534 and not any(Path("/source").iterdir()), "Dispatcher has custody access")
     emit(event="namespace", mode=mode, uid=os.getuid(), gid=os.getgid(), caps=caps, interfaces=interfaces,
@@ -203,20 +214,23 @@ def transfer(left, right):
                     key.data.shutdown(socket.SHUT_WR)
 
 
+def read_exact(stream, size):
+    content = b""
+    while len(content) < size:
+        part = stream.recv(size - len(content))
+        check(part, "Incomplete PostgreSQL startup")
+        content += part
+    return content
+
+
 def postgres_startup(stream, database, user):
     """The relay accepts only the expected database and ephemeral SCRAM login."""
-    with stream.makefile("rb", buffering=0) as reader:
-        header = reader.read(4)
-        check(len(header) == 4, "Invalid PostgreSQL startup header")
-        size = int.from_bytes(header, "big")
-        check(8 < size <= 1024, "Invalid PostgreSQL startup length")
-        startup = b""
-        while len(startup) < size - 4:
-            part = reader.read(size - 4 - len(startup))
-            check(part, "Incomplete PostgreSQL startup")
-            startup += part
+    header = read_exact(stream, 4)
+    size = int.from_bytes(header, "big")
+    check(8 < size <= 1024, "Invalid PostgreSQL startup length")
+    startup = read_exact(stream, size - 4)
     fields = startup[4:].split(b"\0")
-    check(startup[:4] == struct.pack("!I", 196608) and fields[-2:] == [b"", b""]
+    check(startup[:4] in (struct.pack("!I", 196608), struct.pack("!I", 196610)) and fields[-2:] == [b"", b""]
           and len(fields) % 2 == 0, "Invalid PostgreSQL protocol")
     keys = fields[:-2:2]
     values = dict(zip(keys, fields[1:-2:2]))
@@ -235,13 +249,23 @@ def host_relay(cluster, database, root):
     directory = root / "transport"
     path = directory / "pg.sock"
     errors = []
+    accepted = []
+    refused = []
 
     class Handler(socketserver.BaseRequestHandler):
         def handle(self):
             try:
                 self.request.settimeout(5)
                 startup = postgres_startup(self.request, database["NAME"], database["USER"])
+            except RuntimeError:
+                refused.append(True)
+                return
+            except OSError as exc:
+                errors.append(type(exc).__name__)
+                return
+            try:
                 with socket.create_connection(("127.0.0.1", port), timeout=5) as upstream:
+                    accepted.append(True)
                     upstream.sendall(startup)
                     transfer(self.request, upstream)
             except (RuntimeError, OSError) as exc:
@@ -253,7 +277,10 @@ def host_relay(cluster, database, root):
         directory.chmod(0o711)
         yield
     path.unlink()
-    check(not errors and not path.exists(), "PostgreSQL relay failed or did not clean up")
+    check(not errors and accepted and len(refused) == 1 and not path.exists(),
+          "PostgreSQL relay failed or did not clean up")
+    emit(event="relay_cleanup", evidence="EXECUTED_TEST_FIXTURE",
+         postgres_startup_forwarded=len(accepted), non_postgresql_rejected=len(refused), socket_removed=True)
 
 
 @contextmanager
@@ -286,8 +313,13 @@ def launch(mode, root):
            "/usr/bin/unshare", "--net", "--mount", "--pid", "--fork", "--kill-child",
            PYTHON, "-I", str(HERE / "namespace_launcher.py"), str(root), mode,
            os.readlink("/proc/self/ns/net"), os.readlink("/proc/self/ns/mnt")]
-    return subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            text=True, close_fds=True, start_new_session=True, env={"PATH": "/usr/bin:/usr/sbin"})
+    sentinel = os.open(os.devnull, os.O_RDONLY)
+    try:
+        os.set_inheritable(sentinel, True)
+        return subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                text=True, close_fds=True, start_new_session=True, env={"PATH": "/usr/bin:/usr/sbin"})
+    finally:
+        os.close(sentinel)
 
 
 def receive(process):
@@ -323,7 +355,13 @@ def running(mode, root):
 
 
 def namespace_evidence(process, identifiers, mode):
-    record = receive(process)
+    try:
+        record = receive(process)
+    except RuntimeError:
+        if process.poll() is not None:
+            # No credential or source input has been sent at this point.
+            emit(event="namespace_setup_failed", mode=mode, diagnostic=process.stderr.read()[-1600:])
+        raise
     check(record["event"] == "namespace" and record["mode"] == mode, "Missing namespace proof")
     current = (record["network"], record["mount"], record["pid"])
     check(not set(current).intersection(identifiers), "Namespace scope was reused")
@@ -444,6 +482,10 @@ def isolated_main(mode):
             sys.exit(137)
     with ExitStack() as stack:
         inner_relay(config["port"], stack)
+        with socket.create_connection(("127.0.0.1", config["port"]), timeout=2) as probe:
+            probe.sendall(b"TEST")
+            probe.shutdown(socket.SHUT_WR)
+            check(probe.recv(1) == b"", "Relay accepted unrecognized traffic")
         product(config["settings"], config["database"], config["port"], config["phase"],
                 UUID(config["job"]), config["lease"], config["case"])
     if config["crash"]:

@@ -35,6 +35,7 @@ def main():
         print(exc, flush=True)
         return 2
     sys.path.insert(0, str(HERE))
+    sys.path.insert(0, str(HERE.parent / "wp_m5_02"))
     os.environ["GLOBIQ_WP_M5_04_NAMESPACE_PROOF"] = "1"
     try:
         return runner.main()
