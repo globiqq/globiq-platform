@@ -1,0 +1,12 @@
+{
+  "base_fixture_id": "wp-m5-06-fixture-a",
+  "fixture_id": "wp-m5-06-neg-unresolved-geography",
+  "kind": "REJECTION_DELTA",
+  "mutation": {
+    "op": "replace",
+    "path": "/market/mapping_status",
+    "target": "snapshot",
+    "value": "UNRESOLVED"
+  },
+  "schema_version": 1
+}

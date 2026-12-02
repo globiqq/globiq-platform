@@ -1,0 +1,12 @@
+{
+  "base_fixture_id": "wp-m5-06-fixture-a",
+  "fixture_id": "wp-m5-06-neg-invalid-provenance",
+  "kind": "REJECTION_DELTA",
+  "mutation": {
+    "op": "replace",
+    "path": "/provenance/trade_derivation_status",
+    "target": "snapshot",
+    "value": "UNQUALIFIED_DERIVATION"
+  },
+  "schema_version": 1
+}

@@ -535,3 +535,34 @@ jobs:
             --run-id "${{ github.run_id }}_${{ github.run_attempt }}"
         env:
           NO_EGRESS_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+
+  postgres-fixture-publication-guard:
+    name: postgres-fixture-publication-guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      GLOBIQ_ENV: ci-synthetic
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install existing pinned product wheels
+        run: |
+          python3 -c 'import platform, sys; sys.exit(0 if sys.version_info[:2] == (3, 12) and platform.machine() == "x86_64" else "BLOCKED_ENV: expected CPython 3.12 x86_64")'
+          python3 -m venv "$RUNNER_TEMP/wp-m5-06"
+          "$RUNNER_TEMP/wp-m5-06/bin/pip" install --disable-pip-version-check --no-input \
+            --require-hashes --no-deps --only-binary :all: -r apps/api/requirements.lock
+          "$RUNNER_TEMP/wp-m5-06/bin/pip" check
+
+      - name: Run PG-C01 through PG-C15 on disposable PostgreSQL
+        run: |
+          printf 'Checkout %s; PR head %s\n' "$GITHUB_SHA" "$FIXTURE_PUBLICATION_HEAD"
+          "$RUNNER_TEMP/wp-m5-06/bin/python" tests/integration/postgres/wp_m5_06/run.py \
+            --run-id "${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
+        env:
+          FIXTURE_PUBLICATION_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}

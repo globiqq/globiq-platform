@@ -1,0 +1,3 @@
+/fixture_inventory.json -text
+/test_design.md -text
+/fixtures/*.json -text

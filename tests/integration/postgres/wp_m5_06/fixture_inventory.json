@@ -1,0 +1,87 @@
+{
+  "accountable_qualification_authority": "Founder / Backend Lead",
+  "backend_baseline": "d6589a2524f52dc1eda45f10b6163e3e6d3f7e52",
+  "canonical_bytes": "UTF-8 without BOM, ASCII-escaped JSON sorted by key, two-space indent, LF line endings, one final LF",
+  "excluded_uses": [
+    "Actual O37 catalog import or O38 publication",
+    "AI training and evaluation",
+    "External provider processing",
+    "Real catalog ingestion",
+    "Public disclosure",
+    "Production or commercial use"
+  ],
+  "inputs": [
+    {
+      "bytes": 1660,
+      "expected_outcome": "ELIGIBLE_ONLY_WITH_CURRENT_EXACT_TEST_AUTHORITY",
+      "fixture_id": "wp-m5-06-fixture-a",
+      "intended_test_use": "Initial activation, replay and historical reversion target",
+      "kind": "SNAPSHOT",
+      "path": "fixtures/wp-m5-06-fixture-a.json",
+      "sha256": "f6bcd40f77d27f2a7745d5ffd9061648a912a6e719ac8842c85fa390976201cf"
+    },
+    {
+      "bytes": 1654,
+      "expected_outcome": "ELIGIBLE_ONLY_WITH_CURRENT_EXACT_TEST_AUTHORITY",
+      "fixture_id": "wp-m5-06-fixture-b",
+      "intended_test_use": "Second activation, CAS contention and immutable history",
+      "kind": "SNAPSHOT",
+      "path": "fixtures/wp-m5-06-fixture-b.json",
+      "sha256": "418f6ec6d4154950fe27ccf359c1fc8cb9d55c12369ecfdffd280194aa3fc36c"
+    },
+    {
+      "bytes": 289,
+      "expected_outcome": "DENY_FOREIGN_SCOPE",
+      "fixture_id": "wp-m5-06-neg-foreign-scope",
+      "intended_test_use": "Reject scope outside the fixture actor's organization",
+      "kind": "REJECTION_DELTA",
+      "path": "fixtures/wp-m5-06-neg-foreign-scope.json",
+      "sha256": "576ca7b62753fc6a879421a33a3efb7688b485cdc12db015a42fa1de9d7308a3"
+    },
+    {
+      "bytes": 283,
+      "expected_outcome": "DENY_UNRESOLVED_GEOGRAPHY",
+      "fixture_id": "wp-m5-06-neg-unresolved-geography",
+      "intended_test_use": "Reject unresolved fictional market mapping",
+      "kind": "REJECTION_DELTA",
+      "path": "fixtures/wp-m5-06-neg-unresolved-geography.json",
+      "sha256": "28e33c989b841e4739ac16400f8a81d70e912f5a895a054d265ab9f8823ce73a"
+    },
+    {
+      "bytes": 234,
+      "expected_outcome": "DENY_MISSING_TEST_RIGHTS",
+      "fixture_id": "wp-m5-06-neg-missing-rights",
+      "intended_test_use": "Omit the trusted test authority row",
+      "kind": "REJECTION_DELTA",
+      "path": "fixtures/wp-m5-06-neg-missing-rights.json",
+      "sha256": "23ffc7242bdffeb1155218662f9d843e24a44a747ae0147c6d07aad7e1aab10a"
+    },
+    {
+      "bytes": 306,
+      "expected_outcome": "DENY_INVALID_PROVENANCE",
+      "fixture_id": "wp-m5-06-neg-invalid-provenance",
+      "intended_test_use": "Reject an unqualified derivation marker",
+      "kind": "REJECTION_DELTA",
+      "path": "fixtures/wp-m5-06-neg-invalid-provenance.json",
+      "sha256": "5e7d11c40edbf11f5bde067c76a18bd85991c44c9edd3ea5c59f860c8492dc12"
+    },
+    {
+      "bytes": 288,
+      "expected_outcome": "DENY_FALSE_COMMERCIAL_CLAIM",
+      "fixture_id": "wp-m5-06-neg-false-commercial-claim",
+      "intended_test_use": "Reject a false real-offer claim",
+      "kind": "REJECTION_DELTA",
+      "path": "fixtures/wp-m5-06-neg-false-commercial-claim.json",
+      "sha256": "b06cec5a1f3dfb65b6dd6c38ae539d09952518f434cc8a7695daa65e09d173de"
+    }
+  ],
+  "proposed_scope": "WP-M5-06_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "provenance": "Newly hand-authored, wholly fictional first-party test data. All represented identities and commercial values are fictional. No source records were copied, transformed, sampled or derived from Marketplace, Trade Intelligence, Stage 6 examples or L-018 document fixtures.",
+  "qualification_status": "PROPOSED_PENDING_FOUNDER_GQ02",
+  "schema_version": 1,
+  "source_owner": "Globiq",
+  "uuid_v5": {
+    "name_prefix": "urn:globiq:wp-m5-06:fixture:",
+    "namespace": "NAMESPACE_URL"
+  }
+}
