@@ -1,0 +1,54 @@
+{
+  "association": {
+    "eligible": true,
+    "id": "ec6a575f-2390-54e7-9b4d-f499a1f8b994",
+    "product_id": "abe1f86d-6463-5dcf-96ac-9c27baca2308",
+    "supplier_id": "a386c8cc-1aa9-5285-a385-4257851e71b6"
+  },
+  "fixture_id": "wp-m5-06-fixture-b",
+  "is_synthetic": true,
+  "kind": "SNAPSHOT",
+  "listing": {
+    "association_id": "ec6a575f-2390-54e7-9b4d-f499a1f8b994",
+    "commercial_claim": "FICTIONAL_TEST_SCENARIO",
+    "goods_origin_country": null,
+    "id": "56725948-08e5-5967-9801-a56225188b84",
+    "is_synthetic": true,
+    "origin_data_status": "UNKNOWN",
+    "price": {
+      "amount": "10.00",
+      "basis_quantity": "1.00",
+      "basis_unit": "TEST_UNIT",
+      "currency": "USD"
+    },
+    "product_id": "abe1f86d-6463-5dcf-96ac-9c27baca2308",
+    "status": "active",
+    "stock": "1.00",
+    "supplier_id": "a386c8cc-1aa9-5285-a385-4257851e71b6"
+  },
+  "market": {
+    "country_iso2": null,
+    "key": "wp-m5-06-fictional-market",
+    "mapping_status": "FIXTURE_ONLY_ACCEPTED"
+  },
+  "product": {
+    "id": "abe1f86d-6463-5dcf-96ac-9c27baca2308",
+    "is_synthetic": true,
+    "name": "Fictional WP-M5-06 Product B"
+  },
+  "provenance": {
+    "dataset_kind": "MANUALLY_AUTHORED_SYNTHETIC_FIXTURE",
+    "derivation_source": null,
+    "source_owner": "Globiq",
+    "trade_derivation_status": "NOT_PERFORMED"
+  },
+  "schema_version": 1,
+  "scope_id": "679214ec-7371-51ad-afbe-1fdc353feda7",
+  "snapshot_id": "b5e4d923-40ea-5af7-894d-9d6900a86a86",
+  "supplier": {
+    "id": "a386c8cc-1aa9-5285-a385-4257851e71b6",
+    "is_synthetic": true,
+    "name": "Fictional WP-M5-06 Supplier B",
+    "verification_status": "not_verified"
+  }
+}

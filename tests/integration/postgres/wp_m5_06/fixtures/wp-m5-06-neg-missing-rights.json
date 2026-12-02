@@ -1,0 +1,11 @@
+{
+  "base_fixture_id": "wp-m5-06-fixture-a",
+  "fixture_id": "wp-m5-06-neg-missing-rights",
+  "kind": "REJECTION_DELTA",
+  "mutation": {
+    "op": "omit",
+    "path": "/rights",
+    "target": "test_setup"
+  },
+  "schema_version": 1
+}

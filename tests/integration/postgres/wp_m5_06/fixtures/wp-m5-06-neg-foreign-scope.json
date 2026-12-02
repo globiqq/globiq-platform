@@ -1,0 +1,12 @@
+{
+  "base_fixture_id": "wp-m5-06-fixture-a",
+  "fixture_id": "wp-m5-06-neg-foreign-scope",
+  "kind": "REJECTION_DELTA",
+  "mutation": {
+    "op": "replace",
+    "path": "/scope_id",
+    "target": "snapshot",
+    "value": "4a78a943-57f1-5104-b8b4-e5519d6ed89a"
+  },
+  "schema_version": 1
+}

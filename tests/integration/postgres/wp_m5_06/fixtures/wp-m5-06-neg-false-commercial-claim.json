@@ -1,0 +1,12 @@
+{
+  "base_fixture_id": "wp-m5-06-fixture-a",
+  "fixture_id": "wp-m5-06-neg-false-commercial-claim",
+  "kind": "REJECTION_DELTA",
+  "mutation": {
+    "op": "replace",
+    "path": "/listing/commercial_claim",
+    "target": "snapshot",
+    "value": "REAL_OFFER"
+  },
+  "schema_version": 1
+}
