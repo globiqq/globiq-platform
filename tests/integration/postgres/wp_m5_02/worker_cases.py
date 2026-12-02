@@ -209,7 +209,13 @@ class WorkerCases(unittest.TestCase):
             self.assertEqual(origin.audit.operation, extraction.QUEUED_REQUEST)
             self.assertEqual(origin.actor_id, self.source.actors["owner"].user_id)
             self.assertEqual(origin.audit.membership_id, self.source.actors["owner"].pk)
-        self.assertNotIn("identity_reviewevent", connection.introspection.table_names())
+        for table in ("identity_correctionproposal", "identity_reviewevent"):
+            with self.connection_as(), connection.cursor() as cursor:
+                cursor.execute("SELECT has_table_privilege(current_user, %s, 'INSERT')", (table,))
+                self.assertEqual(cursor.fetchone(), (False,))
+            with connections["custody"].cursor() as cursor:
+                cursor.execute(f"SELECT count(*) FROM {table}")
+                self.assertEqual(cursor.fetchone(), (0,))
 
     def test_origin_revocation_expiry_suspension_and_account_lock_quarantine(self):
         owner = self.source.actors["owner"]
