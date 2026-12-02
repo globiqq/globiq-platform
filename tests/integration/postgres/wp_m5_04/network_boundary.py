@@ -17,6 +17,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
+from traceback import extract_tb
 from urllib.error import URLError
 from urllib.request import ProxyHandler, build_opener
 from uuid import UUID, uuid4
@@ -257,8 +258,8 @@ def host_relay(cluster, database, root):
             try:
                 self.request.settimeout(5)
                 startup = postgres_startup(self.request, database["NAME"], database["USER"])
-            except RuntimeError:
-                refused.append(True)
+            except RuntimeError as exc:
+                refused.append(str(exc))
                 return
             except OSError as exc:
                 errors.append(type(exc).__name__)
@@ -271,16 +272,18 @@ def host_relay(cluster, database, root):
             except (RuntimeError, OSError) as exc:
                 errors.append(type(exc).__name__)
 
-    with ExitStack() as stack:
-        serve(stack, socketserver.ThreadingUnixStreamServer, Handler, str(path))
-        path.chmod(0o666)  # Host parent is private; only the single listener is mounted inside.
-        directory.chmod(0o711)
-        yield
-    path.unlink()
+    try:
+        with ExitStack() as stack:
+            serve(stack, socketserver.ThreadingUnixStreamServer, Handler, str(path))
+            path.chmod(0o666)  # Host parent is private; only this directory is mounted inside.
+            directory.chmod(0o755)
+            yield
+    finally:
+        path.unlink(missing_ok=True)
+        emit(event="relay_cleanup", evidence="EXECUTED_TEST_FIXTURE", postgres_startup_forwarded=len(accepted),
+             startup_rejections=refused, relay_errors=errors, socket_removed=not path.exists())
     check(not errors and accepted and len(refused) == 1 and not path.exists(),
           "PostgreSQL relay failed or did not clean up")
-    emit(event="relay_cleanup", evidence="EXECUTED_TEST_FIXTURE",
-         postgres_startup_forwarded=len(accepted), non_postgresql_rejected=len(refused), socket_removed=True)
 
 
 @contextmanager
@@ -294,6 +297,8 @@ def namespace(mode, assets, *, custody=None):
         (jail / "lib").symlink_to("usr/lib")
         shutil.copy2(PYTHON, jail / PYTHON.lstrip("/"))
         shutil.copy2("/lib64/ld-linux-x86-64.so.2", jail / "lib64/ld-linux-x86-64.so.2")
+        (jail / "usr/share/zoneinfo").mkdir(parents=True)
+        shutil.copy2("/usr/share/zoneinfo/UTC", jail / "usr/share/zoneinfo/UTC")
         if custody is not None:
             for name, source in zip(("source", "fixtures"), custody):
                 (root / name).symlink_to(Path(source).resolve(), target_is_directory=True)
@@ -520,6 +525,8 @@ def invoke(cases, assets, seen, attempt, phase, *, lease=None, case="normal", se
             emit(evidence="EXECUTED_TEST_FIXTURE", mode=mode, **probes_found)
             send(process, json.dumps(config))
             result = receive(process)
+            if result["event"] == "isolated_error":
+                emit(**result)
             check(result["event"] == "product", "Missing product execution evidence")
             if crash:
                 send(process, "kill")
@@ -538,7 +545,9 @@ def isolated_checkpoints(cases, assets):
     from time import sleep
     from globiq.capabilities.trade_execution.documents import extraction, services, storage_lifecycle
     from globiq.capabilities.trade_execution.documents.extraction_job_models import ExtractionJob
-    from globiq.capabilities.trade_execution.documents.extraction_models import CANDIDATES, SOURCE, SUBMIT, FieldCandidate
+    from globiq.capabilities.trade_execution.documents.extraction_models import (
+        CANDIDATES, SUBMIT, ExtractionAttempt, FieldCandidate,
+    )
     from globiq.capabilities.trade_execution.documents.models import DocumentVersion
     from globiq.capabilities.trade_execution.documents.staging import FIXTURES
     from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent, ExtractionExecutionEvidence
@@ -585,9 +594,10 @@ def isolated_checkpoints(cases, assets):
                   and "raw_value" not in candidates[0]
                   and FieldCandidate.objects.filter(attempt_id=attempt, version_id=version.pk).count() == 12,
                   "Incorrect candidate disclosure or immutable attribution")
-            check(version.digest == FIXTURES[version.fixture_id].digest and version.digest == status.get(
-                "source_sha256", version.digest,
-            ), "Unapproved fixture digest")
+            stored = ExtractionAttempt.objects.get(pk=attempt)
+            check(stored.digest == version.digest == FIXTURES[version.fixture_id].digest
+                  and stored.version_id == version.pk and status["attempt_id"] == str(attempt),
+                  "Unapproved fixture digest or version")
             emit(event="provenance", evidence="EXECUTED_PRODUCT", fixture_id=version.fixture_id,
                  source_sha256=version.digest, candidates=12, projected_fields=["quantity"])
 
@@ -652,4 +662,10 @@ if __name__ == "__main__":
             print(exc.errno)
             sys.exit(3)
     else:
-        isolated_main(mode)
+        try:
+            isolated_main(mode)
+        except Exception as exc:
+            emit(event="isolated_error", mode=mode, error=type(exc).__name__,
+                 frames=[f"{Path(frame.filename).name}:{frame.lineno}:{frame.name}" for frame in
+                         extract_tb(exc.__traceback__)[-8:]])
+            sys.exit(1)
