@@ -599,7 +599,11 @@ class WorkerCases(unittest.TestCase):
             for source, target in ((here.parents[4] / "apps/api/src", root / "apps/api/src"),
                                    (Path(sysconfig.get_path("purelib")), root / "wheels")):
                 shutil.copytree(source, target, ignore=shutil.ignore_patterns("__pycache__"))
-            self.crash_checkpoints(root)
+            if os.environ.get("GLOBIQ_WP_M5_04_NAMESPACE_PROOF") == "1":
+                from network_boundary import isolated_checkpoints
+                isolated_checkpoints(self, root)
+            else:
+                self.crash_checkpoints(root)
 
     def crash_checkpoints(self, dispatch_root):
         _, first = self.pending()
