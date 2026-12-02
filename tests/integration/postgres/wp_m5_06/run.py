@@ -63,7 +63,7 @@ def proof(cluster, inputs):
     config = importlib.import_module("globiq.config.settings")
     settings.configure(**{
         **{key: value for key, value in vars(config).items() if key.isupper()},
-        "DATABASES": {"default": runtime},
+        "DATABASES": {"default": dict(migrator)},
     })
     django.setup()
     from publication_cases import PublicationCases, provision_identities
@@ -157,7 +157,8 @@ def main():
                       "lock_sha256": hashlib.sha256((ROOT / "apps/api/requirements.lock").read_bytes()).hexdigest()}),
           flush=True)
     errors = lifecycle(arguments.run_id, lambda cluster: proof(cluster, inputs))
-    print(json.dumps({"cleanup_and_run_errors": errors, "cleanup_verified": not errors,
+    cleanup_ok = not any(stage in ("cleanup", "rescue") for stage, *_ in errors)
+    print(json.dumps({"cleanup_and_run_errors": errors, "cleanup_verified": cleanup_ok,
                       "evidence": "FAILED" if errors else "EXECUTED_TEST_FIXTURE",
                       "actual_o37_o38_o39_o40": "NOT_RUN", "marketplace": "BLOCKED_POLICY"}), flush=True)
     return int(bool(errors))
