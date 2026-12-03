@@ -40,7 +40,9 @@ def snapshot(*, include_coverage=True):
               FieldCandidate, CorrectionProposal, ReviewEvent, AuditDecisionRecord, CommittedIntent)
     if include_coverage:
         models += ScopeReviewCoverage, ScopeReviewFieldDecision
-    return {m._meta.db_table: list(m.objects.order_by("pk").values()) for m in models}
+    # Inspect protection from the disposable custodian, never by granting the
+    # runtime role additional reads of identity or historical review evidence.
+    return {m._meta.db_table: list(m.objects.using("custody").order_by("pk").values()) for m in models}
 
 
 def bind_people(data):
