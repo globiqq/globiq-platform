@@ -4,11 +4,11 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from threading import Event
 from unittest.mock import patch
-from uuid import UUID, uuid4
+from uuid import uuid4
 
 from django.db import DatabaseError, connection, connections, transaction
 
-from scope_review_cases import ScopeReviewCases, snapshot
+from scope_review_cases import ScopeReviewCases
 from globiq.capabilities.trade_execution.cases.services import UnresolvedIntent
 from globiq.capabilities.trade_execution.documents.scope_review_models import ScopeReviewCoverage
 from globiq.capabilities.trade_execution.links import services
@@ -18,6 +18,8 @@ from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
 from globiq.platform.audit.services import Unavailable
 from globiq.platform.authorization import link_authority as source, scope_review_authority as review
 from globiq.platform.identity.membership.services import Denied, locked_org, users_locked
+from globiq.platform.identity.membership.models import Membership
+from globiq.platform.identity.services import revoke_all
 
 
 class LinkCases(ScopeReviewCases):
@@ -101,6 +103,23 @@ class LinkCases(ScopeReviewCases):
         self.rejected(key=key, reconcile_only=True)
         self.assertEqual(self.totals(), (1, 1, 1))
 
+    def test_revoked_session_and_suspended_membership_on_replay(self):
+        self.prepare_pair()
+        key = str(uuid4())
+        self.link(key=key)
+        reviewer = self.grants["O22"].actor
+        member = Membership.objects.using("custody").filter(pk=reviewer.membership_id)
+        member.update(status="SUSPENDED")
+        self.rejected(key=key, reconcile_only=True)
+        with self.assertRaises(Denied):
+            services.read(self.request, self.pair)
+        member.update(status="ACTIVE")
+        revoke_all(reviewer.actor_id)
+        self.rejected(key=key)
+        with self.assertRaises(Denied):
+            services.read(self.request, self.pair)
+        self.assertEqual(self.totals(), (1, 1, 1))
+
     def test_missing_invoice_including_field_only_review(self):
         facts = self.facts.copy()
         super().test_existing_field_only_review_does_not_qualify_scope()
@@ -124,6 +143,8 @@ class LinkCases(ScopeReviewCases):
             self.grants["O22"] = bad
             self.rejected()
         self.grants["O22"] = grant
+        with patch.object(source, "qualified_grant", return_value=(grant, replace(grant, reference=uuid4()))):
+            self.rejected()
         for side, ctx in self.context.items():
             original = self.facts[ctx.scope]
             mapping = original.mapping
@@ -139,6 +160,8 @@ class LinkCases(ScopeReviewCases):
         self.prepare_pair()
         for name in vars(self.pair):
             self.rejected(pair=replace(self.pair, **{name: uuid4()}))
+        for case in (self.ex.source.sibling, self.ex.source.foreign):
+            self.rejected(pair=replace(self.pair, case_id=case.pk))
         self.rejected(pair=services.Pair(self.pair.case_id, *self.scope[4:], *self.scope[2:4]))
         self.rejected(request=self.ex.source.request("foreign"))
         self.rejected(request=self.ex.source.request("admin"))
@@ -212,6 +235,38 @@ class LinkCases(ScopeReviewCases):
                     cur.execute(statement)
             self.assertEqual(err.exception.__cause__.sqlstate, "42501")
         self.assertEqual(self.totals(), (1, 1, 1))
+
+    def test_exact_version_wait_rechecks_both_holds(self):
+        self.prepare_pair()
+        ordered = sorted(self.context.values(), key=lambda ctx: ctx.version.pk)
+        first, last = ordered
+        started, pids = Event(), []
+
+        def submit():
+            try:
+                with connection.cursor() as cur:
+                    cur.execute("SELECT pg_backend_pid()")
+                    pids.append(cur.fetchone()[0])
+                started.set()
+                self.link()
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with transaction.atomic():
+                with connection.cursor() as cur:
+                    cur.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0)), pg_backend_pid()",
+                                (f"globiq.reliance:{last.version.pk}",))
+                    blocker = cur.fetchone()[1]
+                waiter = pool.submit(submit)
+                self.assertTrue(started.wait(10))
+                self.wait_for_block(blocker, pids[0])
+                # Time-dependent first-endpoint facts can expire during the second lock wait.
+                self.histories[first.scope] = next(h["id"] for h in first.coverage["histories"]
+                                                   if h["id"].endswith("-expired"))
+            with self.assertRaises(Denied):
+                waiter.result(timeout=20)
+        self.assertEqual(self.totals(), (0, 0, 0))
 
     def test_competing_confirmations_serialize(self):
         self.prepare_pair()

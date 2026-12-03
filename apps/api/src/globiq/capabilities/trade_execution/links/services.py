@@ -11,7 +11,7 @@ from ....platform.audit.intents import Intent, IntentConflict
 from ....platform.audit.models import CommittedIntent
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
 from ....platform.authorization import extraction_authority, link_authority as rights, scope_review_authority as review
-from ....platform.decision_qualification.services import Revisions
+from ....platform.decision_qualification import services as reliance
 from ....platform.identity.membership.services import Denied, locked_org, users_locked
 from ....platform.identity.services import resolve
 from ..cases.services import UnresolvedIntent
@@ -30,7 +30,7 @@ class Pair:
     packing_version: UUID
 
 
-EXPECTED = scope_review.Expected(Revisions(1, 1, 1, 1), 2, 1, 1, 1, 1, 1)
+EXPECTED = scope_review.Expected(reliance.Revisions(1, 1, 1, 1), 2, 1, 1, 1, 1, 1)
 ENDPOINTS = (
     ("invoice", "IV-01", Family.INVOICE, "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"),
     ("packing", "PV-01", Family.PACKING, "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"),
@@ -103,6 +103,14 @@ def _grant(scope, actor, member, coverages, action):
     return grant
 
 
+def _check_holds(request, ordered):
+    for _, case, doc, vid in ordered:
+        decision = reliance.evaluate(request, case_id=case, document_id=doc, version_id=vid,
+                                     expected=EXPECTED.reliance)
+        if decision.outcome is not reliance.Outcome.VERIFIED_NO_HOLD or decision.revision != EXPECTED.hold:
+            raise Denied
+
+
 def _qualified(request, pair, action):
     actor = _session(request)
     member = scope_review._member(actor.user_id)
@@ -117,13 +125,19 @@ def _qualified(request, pair, action):
         actors.update(m.actor_id for m in facts.makers)
     locked = users_locked(*actors)
     locked_org(scope[0])
-    for _, case, doc, vid in sorted(endpoints, key=lambda endpoint: endpoint[-1]):
-        scope_review._hold(request, scope_review.Target(case, doc, vid, "", vid), EXPECTED)
-    if _session(request) != actor or scope_review._member(actor.user_id).pk != member.pk:
+    ordered = sorted(endpoints, key=lambda endpoint: endpoint[-1])
+    _check_holds(request, ordered)
+    current_member = scope_review._member(actor.user_id)
+    if _session(request) != actor or current_member.pk != member.pk:
         raise Denied
-    member.refresh_from_db()
+    member = current_member
     coverages = tuple(_coverage(endpoint, *definition[1:], actor, member, locked)
                       for endpoint, definition in zip(endpoints, ENDPOINTS, strict=True))
+    # The second exact-version lock may have waited beyond the first decision's validity.
+    _check_holds(request, ordered)
+    now = timezone.now()
+    if not all(c.effective_at <= now < c.expires_at for c in coverages):
+        raise Denied
     return member, coverages, _grant(scope, actor, member, coverages, action)
 
 
