@@ -34,6 +34,7 @@ class MembershipCases(unittest.TestCase):
         self.a, self.b, self.member, self.outsider = (self.ids[name] for name in ACCOUNTS)
         self.sql(f"""
             TRUNCATE identity_reviewevent, identity_correctionproposal,
+                identity_versionscopelink,
                 identity_scopereviewfielddecision, identity_scopereviewcoverage,
                 identity_extractionworkergrant, identity_extractionjob, identity_extractionworker,
                 identity_evidencereadgrant, identity_reliancefact, identity_fieldcandidate,

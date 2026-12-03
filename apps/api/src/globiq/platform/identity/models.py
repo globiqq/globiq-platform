@@ -12,6 +12,7 @@ from ...capabilities.trade_execution.documents import models as document_models
 from ...capabilities.trade_execution.documents import provenance_models
 from ...capabilities.trade_execution.documents import review_models
 from ...capabilities.trade_execution.documents import scope_review_models
+from ...capabilities.trade_execution.links import models as link_models
 from ..audit import models as audit_models
 from ..decision_qualification import models as reliance_models
 from .membership import models as membership_models
