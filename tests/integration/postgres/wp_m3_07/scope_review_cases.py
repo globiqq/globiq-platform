@@ -338,9 +338,13 @@ class ScopeReviewCases(unittest.TestCase):
                 cursor.execute(f"ALTER TABLE {table} ADD CONSTRAINT scope_test_failure "
                                f"CHECK (actor_id <> {int(actor)}) NOT VALID")
             try:
-                with self.assertRaises(Unavailable), self.subTest(table=table):
-                    self.command()
-                self.assertEqual(snapshot(), before)
+                with self.subTest(table=table):
+                    with self.assertRaises(Unavailable) as error:
+                        self.command()
+                    sql_error = error.exception.__context__.__cause__
+                    self.assertEqual((sql_error.sqlstate, sql_error.diag.constraint_name),
+                                     ("23514", "scope_test_failure"))
+                    self.assertEqual(snapshot(), before)
             finally:
                 with connections["custody"].cursor() as cursor:
                     cursor.execute(f"ALTER TABLE {table} DROP CONSTRAINT scope_test_failure")
