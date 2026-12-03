@@ -1,0 +1,271 @@
+{
+  "fixture_id": "wp-m3-07-maker-review-authority-v1",
+  "schema_version": 1,
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "requested_qualification": "WP-M3-07_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+  "scope": {
+    "organization_ref": "syn-link-org-a",
+    "case_ref": "syn-link-case-a",
+    "invoice_document_ref": "syn-link-invoice-a",
+    "packing_document_ref": "syn-link-packing-a",
+    "shipment_ref": "SYN-SHIP-M307-01",
+    "lot_ref": "LOT-SYN-A",
+    "invoice_line_ref": "SYN-INV-LINE-01",
+    "packing_line_ref": "SYN-PL-LINE-01"
+  },
+  "source_dependencies": [
+    {
+      "fixture_id": "IV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+      "source_version_ref": "dv-syn-iv-01",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 1,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+    },
+    {
+      "fixture_id": "PV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+      "source_version_ref": "dv-syn-pv-01",
+      "family": "PACKING_LIST",
+      "version_number": 1,
+      "profile_revision": "profile-syn-pl-r1",
+      "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+    }
+  ],
+  "issuer_assignment": "PENDING_FOUNDER",
+  "issuer_ref": "PROPOSED_FOUNDER_SYNTHETIC_AUTHORITY",
+  "people": [
+    {
+      "actor_ref": "syn-invoice-maker-a",
+      "person_ref": "syn-person-invoice-maker-a",
+      "membership_ref": "syn-member-invoice-maker-a",
+      "operational_role": "CONTRIBUTOR",
+      "evidence_ref": "syn-pair-identity-invoice-maker-a",
+      "membership_revision": 1,
+      "identity_evidence_revision": 1,
+      "expected_membership_state": "ACTIVE",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "actor_ref": "syn-packing-maker-a",
+      "person_ref": "syn-person-packing-maker-a",
+      "membership_ref": "syn-member-packing-maker-a",
+      "operational_role": "CONTRIBUTOR",
+      "evidence_ref": "syn-pair-identity-packing-maker-a",
+      "membership_revision": 1,
+      "identity_evidence_revision": 1,
+      "expected_membership_state": "ACTIVE",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "actor_ref": "syn-reviewer-confirmer-a",
+      "person_ref": "syn-person-reviewer-confirmer-a",
+      "membership_ref": "syn-member-reviewer-confirmer-a",
+      "operational_role": "REVIEWER",
+      "evidence_ref": "syn-pair-identity-reviewer-confirmer-a",
+      "membership_revision": 1,
+      "identity_evidence_revision": 1,
+      "expected_membership_state": "ACTIVE",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "actor_ref": "syn-invoice-maker-alt-a",
+      "person_ref": "syn-person-invoice-maker-a",
+      "membership_ref": "syn-member-invoice-maker-alt-a",
+      "operational_role": "REVIEWER",
+      "evidence_ref": "syn-pair-identity-invoice-maker-alt-a",
+      "membership_revision": 1,
+      "identity_evidence_revision": 1,
+      "expected_membership_state": "ACTIVE",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "actor_ref": "syn-packing-maker-alt-a",
+      "person_ref": "syn-person-packing-maker-a",
+      "membership_ref": "syn-member-packing-maker-alt-a",
+      "operational_role": "REVIEWER",
+      "evidence_ref": "syn-pair-identity-packing-maker-alt-a",
+      "membership_revision": 1,
+      "identity_evidence_revision": 1,
+      "expected_membership_state": "ACTIVE",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    }
+  ],
+  "maker_sets": [
+    {
+      "decision_ref": "syn-m307-maker-set-invoice",
+      "source_version_ref": "dv-syn-iv-01",
+      "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26",
+      "expected_complete": true,
+      "recorded_maker_actor_refs": [
+        "syn-invoice-maker-a"
+      ],
+      "qualified_maker_person_refs": [
+        "syn-person-invoice-maker-a"
+      ],
+      "maker_history_revision": 1,
+      "qualification_revision": 1,
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "decision_ref": "syn-m307-maker-set-packing",
+      "source_version_ref": "dv-syn-pv-01",
+      "source_sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da",
+      "expected_complete": true,
+      "recorded_maker_actor_refs": [
+        "syn-packing-maker-a"
+      ],
+      "qualified_maker_person_refs": [
+        "syn-person-packing-maker-a"
+      ],
+      "maker_history_revision": 1,
+      "qualification_revision": 1,
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    }
+  ],
+  "review_rights": [
+    {
+      "grant_ref": "syn-m307-review-right-invoice",
+      "action": "CONFIRM_MAPPED_SCOPE_REVIEW",
+      "purpose": "internal_synthetic_scope_review",
+      "actor_ref": "syn-reviewer-confirmer-a",
+      "person_ref": "syn-person-reviewer-confirmer-a",
+      "membership_ref": "syn-member-reviewer-confirmer-a",
+      "membership_revision": 1,
+      "identity_evidence_revision": 1,
+      "source_version_ref": "dv-syn-iv-01",
+      "line_ref": "SYN-INV-LINE-01",
+      "fields": [
+        "item_description",
+        "quantity",
+        "uom"
+      ],
+      "revision": 1,
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "grant_ref": "syn-m307-review-right-packing",
+      "action": "CONFIRM_MAPPED_SCOPE_REVIEW",
+      "purpose": "internal_synthetic_scope_review",
+      "actor_ref": "syn-reviewer-confirmer-a",
+      "person_ref": "syn-person-reviewer-confirmer-a",
+      "membership_ref": "syn-member-reviewer-confirmer-a",
+      "membership_revision": 1,
+      "identity_evidence_revision": 1,
+      "source_version_ref": "dv-syn-pv-01",
+      "line_ref": "SYN-PL-LINE-01",
+      "fields": [
+        "item_description",
+        "quantity",
+        "uom"
+      ],
+      "revision": 1,
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    }
+  ],
+  "negative_variations": [
+    {
+      "id": "INVOICE-MAKER-CHECKER",
+      "actor_ref": "syn-invoice-maker-a",
+      "expected": "DENY_EVEN_IF_OTHERWISE_REVIEWER"
+    },
+    {
+      "id": "PACKING-MAKER-CHECKER",
+      "actor_ref": "syn-packing-maker-a",
+      "expected": "DENY_EVEN_IF_OTHERWISE_REVIEWER"
+    },
+    {
+      "id": "SAME-PERSON-INVOICE-ALIAS",
+      "actor_ref": "syn-invoice-maker-alt-a",
+      "expected": "DENY"
+    },
+    {
+      "id": "SAME-PERSON-PACKING-ALIAS",
+      "actor_ref": "syn-packing-maker-alt-a",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAKER_SET_MISSING",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAKER_SET_INCOMPLETE",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAKER_IDENTITY_UNKNOWN",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAKER_IDENTITY_CONFLICT",
+      "expected": "DENY"
+    },
+    {
+      "id": "IDENTITY_REVISION_STALE",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAKER_QUALIFICATION_REVOKED",
+      "expected": "DENY"
+    },
+    {
+      "id": "REVIEW_AUTHORITY_ABSENT",
+      "expected": "DENY"
+    },
+    {
+      "id": "REVIEW_AUTHORITY_REVOKED",
+      "expected": "DENY"
+    },
+    {
+      "id": "MEMBERSHIP_INACTIVE",
+      "expected": "DENY"
+    }
+  ]
+}

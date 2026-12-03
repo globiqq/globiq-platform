@@ -1,0 +1,107 @@
+{
+  "fixture_id": "wp-m3-07-shipment-line-mapping-v1",
+  "schema_version": 1,
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "requested_qualification": "WP-M3-07_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+  "scope": {
+    "organization_ref": "syn-link-org-a",
+    "case_ref": "syn-link-case-a",
+    "invoice_document_ref": "syn-link-invoice-a",
+    "packing_document_ref": "syn-link-packing-a",
+    "shipment_ref": "SYN-SHIP-M307-01",
+    "lot_ref": "LOT-SYN-A",
+    "invoice_line_ref": "SYN-INV-LINE-01",
+    "packing_line_ref": "SYN-PL-LINE-01"
+  },
+  "source_dependencies": [
+    {
+      "fixture_id": "IV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+      "source_version_ref": "dv-syn-iv-01",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 1,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+    },
+    {
+      "fixture_id": "PV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+      "source_version_ref": "dv-syn-pv-01",
+      "family": "PACKING_LIST",
+      "version_number": 1,
+      "profile_revision": "profile-syn-pl-r1",
+      "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+    }
+  ],
+  "mapping_ref": "syn-m307-mapping-a",
+  "revision": 1,
+  "evidence_ref": "syn-m307-independent-mapping-statement-a",
+  "issuer_ref": "PROPOSED_SYNTHETIC_MAPPING_CUSTODIAN",
+  "issuer_assignment": "PENDING_FOUNDER",
+  "attestation_status": "PROPOSED_NOT_SIGNED",
+  "validity": {
+    "clock": "TEST_RUN_EPOCH",
+    "effective_offset_seconds": -60,
+    "expiry_offset_seconds": 900,
+    "revoked": false
+  },
+  "statement": "The single structured item on the exact invoice fixture is assigned invoice line SYN-INV-LINE-01 and the single structured item on the exact packing fixture is assigned packing line SYN-PL-LINE-01 in this fictional test scenario. The pair represents one line relationship in fictional shipment SYN-SHIP-M307-01, lot LOT-SYN-A.",
+  "source_side_bindings": [
+    {
+      "source_version_ref": "dv-syn-iv-01",
+      "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26",
+      "line_ref": "SYN-INV-LINE-01",
+      "anchor_kind": "STRUCTURED_TEST_FIELD_SET",
+      "selectors": [
+        "/fields/item_description",
+        "/fields/quantity",
+        "/fields/uom"
+      ]
+    },
+    {
+      "source_version_ref": "dv-syn-pv-01",
+      "source_sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da",
+      "line_ref": "SYN-PL-LINE-01",
+      "anchor_kind": "STRUCTURED_TEST_FIELD_SET",
+      "selectors": [
+        "/fields/item_description",
+        "/fields/quantity",
+        "/fields/uom"
+      ]
+    }
+  ],
+  "independently_attested_boundary": "Proposed authored statement, subject to independent fixture review and designated issuer approval. Shared case, PO, parties, lot or quantity never supplies attestation.",
+  "negative_variations": [
+    {
+      "id": "MAPPING-ABSENT-SAME-CONTEXT",
+      "mutation": "Remove mapping evidence; leave case, PO, parties, lot and quantities unchanged",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAPPING-WRONG-ENDPOINT",
+      "mutation": "Change packing source binding to an unrelated version or digest",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAPPING-AMBIGUOUS",
+      "mutation": "Add competing line target for the same invoice line",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAPPING-WRONG-LOT-OR-SHIPMENT",
+      "mutation": "Replace the exact lot or shipment for one endpoint",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAPPING-STALE",
+      "mutation": "Advance current scope revision without changing the request",
+      "expected": "CONFLICT_NO_EFFECT"
+    },
+    {
+      "id": "MAPPING-REVOKED-OR-EXPIRED",
+      "mutation": "Apply revocation or advance clock past expiry",
+      "expected": "DENY"
+    }
+  ]
+}
