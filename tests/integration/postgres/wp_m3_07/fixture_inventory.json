@@ -1,0 +1,248 @@
+{
+  "baseline": "3323096b31abae9a3acbba8a9dbb59d33f8cb9ee",
+  "qualification_status": "PROPOSED / NOT_QUALIFIED",
+  "requested_qualification": "WP-M3-07_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "fixtures": [
+    {
+      "path": "fixtures/link_authority.json",
+      "fixture_id": "wp-m3-07-link-authority-v1",
+      "sha256": "9e91e063e99f41c53e88808c8ebe609d348dc0b72994c83a948a094804bed587",
+      "owner": "Globiq first-party synthetic material; Founder / Backend Lead is proposed accountable rights owner",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+      "purpose": "Separate link and read; stale, revoked and replay controls",
+      "requested_qualification": "WP-M3-07_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "permitted_operations_if_qualified": [
+        "WP-M3-07 bounded BE-M06 prerequisite and O22 disposable PostgreSQL tests, each after separate Founder implementation GO"
+      ],
+      "source_fixture_dependencies": [
+        {
+          "fixture_id": "IV-01-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+          "source_version_ref": "dv-syn-iv-01",
+          "family": "COMMERCIAL_INVOICE",
+          "version_number": 1,
+          "profile_revision": "profile-syn-inv-r1",
+          "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+        },
+        {
+          "fixture_id": "PV-01-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+          "source_version_ref": "dv-syn-pv-01",
+          "family": "PACKING_LIST",
+          "version_number": 1,
+          "profile_revision": "profile-syn-pl-r1",
+          "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+        }
+      ],
+      "b1_dependencies": [
+        {
+          "path": "fixtures/shipment_line_mapping.json",
+          "fixture_id": "wp-m3-07-shipment-line-mapping-v1",
+          "sha256": "4664f7fade681e241f2f2df82208c45923b3dc2837eeeca87cbc098fd1bae572"
+        },
+        {
+          "path": "fixtures/maker_review_authority.json",
+          "fixture_id": "wp-m3-07-maker-review-authority-v1",
+          "sha256": "acf3af680a7d76f6c11642e1eea7e71de51c575ec530f87ee548895501595421"
+        },
+        {
+          "path": "fixtures/scope_review_evidence.json",
+          "fixture_id": "wp-m3-07-scope-review-evidence-v1",
+          "sha256": "d9e1dadbc04047f0ec78c0b4f842f1e3e1e17718530c77eda250ed7c273358e3"
+        },
+        {
+          "path": "fixtures/o35_pair_coverage.json",
+          "fixture_id": "wp-m3-07-o35-pair-coverage-v1",
+          "sha256": "ebe13d615dfd36e92d7ef8c027c6d3b3bb8719939116b80c6104c125896fa72a"
+        }
+      ],
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": false,
+      "contains_credentials": false,
+      "test_role": "Separate link and read; stale, revoked and replay controls",
+      "qualification_status": "PROPOSED / NOT_QUALIFIED"
+    },
+    {
+      "path": "fixtures/maker_review_authority.json",
+      "fixture_id": "wp-m3-07-maker-review-authority-v1",
+      "sha256": "acf3af680a7d76f6c11642e1eea7e71de51c575ec530f87ee548895501595421",
+      "owner": "Globiq first-party synthetic material; Founder / Backend Lead is proposed accountable rights owner",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+      "purpose": "Distinct Maker Sets and independent Reviewer; missing, stale, same-person and revoked controls",
+      "requested_qualification": "WP-M3-07_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "permitted_operations_if_qualified": [
+        "WP-M3-07 bounded BE-M06 prerequisite and O22 disposable PostgreSQL tests, each after separate Founder implementation GO"
+      ],
+      "source_fixture_dependencies": [
+        {
+          "fixture_id": "IV-01-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+          "source_version_ref": "dv-syn-iv-01",
+          "family": "COMMERCIAL_INVOICE",
+          "version_number": 1,
+          "profile_revision": "profile-syn-inv-r1",
+          "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+        },
+        {
+          "fixture_id": "PV-01-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+          "source_version_ref": "dv-syn-pv-01",
+          "family": "PACKING_LIST",
+          "version_number": 1,
+          "profile_revision": "profile-syn-pl-r1",
+          "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+        }
+      ],
+      "b1_dependencies": [],
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": false,
+      "contains_credentials": false,
+      "test_role": "Distinct Maker Sets and independent Reviewer; missing, stale, same-person and revoked controls",
+      "qualification_status": "PROPOSED / NOT_QUALIFIED"
+    },
+    {
+      "path": "fixtures/o35_pair_coverage.json",
+      "fixture_id": "wp-m3-07-o35-pair-coverage-v1",
+      "sha256": "ebe13d615dfd36e92d7ef8c027c6d3b3bb8719939116b80c6104c125896fa72a",
+      "owner": "Globiq first-party synthetic material; Founder / Backend Lead is proposed accountable rights owner",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+      "purpose": "CLEAR positive and HELD/UNKNOWN controls separately for each endpoint",
+      "requested_qualification": "WP-M3-07_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "permitted_operations_if_qualified": [
+        "WP-M3-07 bounded BE-M06 prerequisite and O22 disposable PostgreSQL tests, each after separate Founder implementation GO"
+      ],
+      "source_fixture_dependencies": [
+        {
+          "fixture_id": "IV-01-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+          "source_version_ref": "dv-syn-iv-01",
+          "family": "COMMERCIAL_INVOICE",
+          "version_number": 1,
+          "profile_revision": "profile-syn-inv-r1",
+          "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+        },
+        {
+          "fixture_id": "PV-01-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+          "source_version_ref": "dv-syn-pv-01",
+          "family": "PACKING_LIST",
+          "version_number": 1,
+          "profile_revision": "profile-syn-pl-r1",
+          "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+        }
+      ],
+      "b1_dependencies": [],
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": false,
+      "contains_credentials": false,
+      "test_role": "CLEAR positive and HELD/UNKNOWN controls separately for each endpoint",
+      "qualification_status": "PROPOSED / NOT_QUALIFIED"
+    },
+    {
+      "path": "fixtures/scope_review_evidence.json",
+      "fixture_id": "wp-m3-07-scope-review-evidence-v1",
+      "sha256": "d9e1dadbc04047f0ec78c0b4f842f1e3e1e17718530c77eda250ed7c273358e3",
+      "owner": "Globiq first-party synthetic material; Founder / Backend Lead is proposed accountable rights owner",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+      "purpose": "Three sourced fields per endpoint; field-only, unreviewed and superseded controls",
+      "requested_qualification": "WP-M3-07_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "permitted_operations_if_qualified": [
+        "WP-M3-07 bounded BE-M06 prerequisite and O22 disposable PostgreSQL tests, each after separate Founder implementation GO"
+      ],
+      "source_fixture_dependencies": [
+        {
+          "fixture_id": "IV-01-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+          "source_version_ref": "dv-syn-iv-01",
+          "family": "COMMERCIAL_INVOICE",
+          "version_number": 1,
+          "profile_revision": "profile-syn-inv-r1",
+          "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+        },
+        {
+          "fixture_id": "PV-01-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+          "source_version_ref": "dv-syn-pv-01",
+          "family": "PACKING_LIST",
+          "version_number": 1,
+          "profile_revision": "profile-syn-pl-r1",
+          "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+        },
+        {
+          "fixture_id": "IV-02-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/IV-02.content.json",
+          "source_version_ref": "dv-syn-iv-02",
+          "family": "COMMERCIAL_INVOICE",
+          "version_number": 2,
+          "profile_revision": "profile-syn-inv-r1",
+          "sha256": "ed36d27597a2413a7548333059bec2b68e958ee9860c0e087d9435e4e5d1f963"
+        }
+      ],
+      "b1_dependencies": [
+        {
+          "path": "fixtures/shipment_line_mapping.json",
+          "fixture_id": "wp-m3-07-shipment-line-mapping-v1",
+          "sha256": "4664f7fade681e241f2f2df82208c45923b3dc2837eeeca87cbc098fd1bae572"
+        },
+        {
+          "path": "fixtures/maker_review_authority.json",
+          "fixture_id": "wp-m3-07-maker-review-authority-v1",
+          "sha256": "acf3af680a7d76f6c11642e1eea7e71de51c575ec530f87ee548895501595421"
+        }
+      ],
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": true,
+      "contains_credentials": false,
+      "test_role": "Three sourced fields per endpoint; field-only, unreviewed and superseded controls",
+      "qualification_status": "PROPOSED / NOT_QUALIFIED"
+    },
+    {
+      "path": "fixtures/shipment_line_mapping.json",
+      "fixture_id": "wp-m3-07-shipment-line-mapping-v1",
+      "sha256": "4664f7fade681e241f2f2df82208c45923b3dc2837eeeca87cbc098fd1bae572",
+      "owner": "Globiq first-party synthetic material; Founder / Backend Lead is proposed accountable rights owner",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+      "purpose": "Explicit fictional mapping; missing, wrong, ambiguous, stale and revoked mapping controls",
+      "requested_qualification": "WP-M3-07_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "permitted_operations_if_qualified": [
+        "WP-M3-07 bounded BE-M06 prerequisite and O22 disposable PostgreSQL tests, each after separate Founder implementation GO"
+      ],
+      "source_fixture_dependencies": [
+        {
+          "fixture_id": "IV-01-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+          "source_version_ref": "dv-syn-iv-01",
+          "family": "COMMERCIAL_INVOICE",
+          "version_number": 1,
+          "profile_revision": "profile-syn-inv-r1",
+          "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+        },
+        {
+          "fixture_id": "PV-01-content",
+          "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+          "source_version_ref": "dv-syn-pv-01",
+          "family": "PACKING_LIST",
+          "version_number": 1,
+          "profile_revision": "profile-syn-pl-r1",
+          "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+        }
+      ],
+      "b1_dependencies": [],
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": true,
+      "contains_credentials": false,
+      "test_role": "Explicit fictional mapping; missing, wrong, ambiguous, stale and revoked mapping controls",
+      "qualification_status": "PROPOSED / NOT_QUALIFIED"
+    }
+  ]
+}

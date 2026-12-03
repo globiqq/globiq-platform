@@ -1,0 +1,166 @@
+{
+  "fixture_id": "wp-m3-07-link-authority-v1",
+  "schema_version": 1,
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "requested_qualification": "WP-M3-07_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+  "scope": {
+    "organization_ref": "syn-link-org-a",
+    "case_ref": "syn-link-case-a",
+    "invoice_document_ref": "syn-link-invoice-a",
+    "packing_document_ref": "syn-link-packing-a",
+    "shipment_ref": "SYN-SHIP-M307-01",
+    "lot_ref": "LOT-SYN-A",
+    "invoice_line_ref": "SYN-INV-LINE-01",
+    "packing_line_ref": "SYN-PL-LINE-01"
+  },
+  "source_dependencies": [
+    {
+      "fixture_id": "IV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+      "source_version_ref": "dv-syn-iv-01",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 1,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+    },
+    {
+      "fixture_id": "PV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+      "source_version_ref": "dv-syn-pv-01",
+      "family": "PACKING_LIST",
+      "version_number": 1,
+      "profile_revision": "profile-syn-pl-r1",
+      "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+    }
+  ],
+  "issuer_ref": "PROPOSED_FOUNDER_SYNTHETIC_AUTHORITY",
+  "issuer_assignment": "PENDING_FOUNDER",
+  "mapping_ref": "syn-m307-mapping-a",
+  "rights": [
+    {
+      "grant_ref": "syn-m307-link-grant-1",
+      "action": "O22",
+      "purpose": "internal_synthetic_version_scope_link",
+      "actor_ref": "syn-reviewer-confirmer-a",
+      "person_ref": "syn-person-reviewer-confirmer-a",
+      "membership_ref": "syn-member-reviewer-confirmer-a",
+      "required_role": "REVIEWER",
+      "required_status": "ACTIVE",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_current_coverage_refs": [
+        "syn-m307-invoice-scope-coverage",
+        "syn-m307-packing-scope-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "allowed_result_fields": [],
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "grant_ref": "syn-m307-link-grant-2",
+      "action": "LINK_READ",
+      "purpose": "internal_synthetic_version_scope_link",
+      "actor_ref": "syn-reviewer-confirmer-a",
+      "person_ref": "syn-person-reviewer-confirmer-a",
+      "membership_ref": "syn-member-reviewer-confirmer-a",
+      "required_role": "REVIEWER",
+      "required_status": "ACTIVE",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_current_coverage_refs": [
+        "syn-m307-invoice-scope-coverage",
+        "syn-m307-packing-scope-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "allowed_result_fields": [
+        "reference",
+        "revision",
+        "disposition"
+      ],
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    }
+  ],
+  "negative_variations": [
+    {
+      "id": "MISSING_O22_GRANT",
+      "expected": "NO_NEW_PROTECTED_EFFECT"
+    },
+    {
+      "id": "MISSING_LINK_READ_GRANT",
+      "expected": "NO_PROTECTED_DISCLOSURE"
+    },
+    {
+      "id": "FORGED_ACTOR",
+      "expected": "NO_NEW_PROTECTED_EFFECT"
+    },
+    {
+      "id": "SCOPE_OR_POLICY_REVISION_DRIFT",
+      "expected": "NO_NEW_PROTECTED_EFFECT"
+    },
+    {
+      "id": "EXPIRED_RIGHT",
+      "expected": "NO_NEW_PROTECTED_EFFECT"
+    },
+    {
+      "id": "REVOKED_RIGHT",
+      "expected": "NO_NEW_PROTECTED_EFFECT"
+    },
+    {
+      "id": "REVOKED_REPLAY",
+      "expected": "NO_PROTECTED_DISCLOSURE"
+    }
+  ],
+  "b1_dependency_pins": [
+    {
+      "path": "fixtures/shipment_line_mapping.json",
+      "fixture_id": "wp-m3-07-shipment-line-mapping-v1",
+      "sha256": "4664f7fade681e241f2f2df82208c45923b3dc2837eeeca87cbc098fd1bae572"
+    },
+    {
+      "path": "fixtures/maker_review_authority.json",
+      "fixture_id": "wp-m3-07-maker-review-authority-v1",
+      "sha256": "acf3af680a7d76f6c11642e1eea7e71de51c575ec530f87ee548895501595421"
+    },
+    {
+      "path": "fixtures/scope_review_evidence.json",
+      "fixture_id": "wp-m3-07-scope-review-evidence-v1",
+      "sha256": "d9e1dadbc04047f0ec78c0b4f842f1e3e1e17718530c77eda250ed7c273358e3"
+    },
+    {
+      "path": "fixtures/o35_pair_coverage.json",
+      "fixture_id": "wp-m3-07-o35-pair-coverage-v1",
+      "sha256": "ebe13d615dfd36e92d7ef8c027c6d3b3bb8719939116b80c6104c125896fa72a"
+    }
+  ]
+}

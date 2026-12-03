@@ -1,0 +1,185 @@
+{
+  "fixture_id": "wp-m3-07-scope-review-evidence-v1",
+  "schema_version": 1,
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "requested_qualification": "WP-M3-07_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+  "scope": {
+    "organization_ref": "syn-link-org-a",
+    "case_ref": "syn-link-case-a",
+    "invoice_document_ref": "syn-link-invoice-a",
+    "packing_document_ref": "syn-link-packing-a",
+    "shipment_ref": "SYN-SHIP-M307-01",
+    "lot_ref": "LOT-SYN-A",
+    "invoice_line_ref": "SYN-INV-LINE-01",
+    "packing_line_ref": "SYN-PL-LINE-01"
+  },
+  "source_dependencies": [
+    {
+      "fixture_id": "IV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+      "source_version_ref": "dv-syn-iv-01",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 1,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+    },
+    {
+      "fixture_id": "PV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+      "source_version_ref": "dv-syn-pv-01",
+      "family": "PACKING_LIST",
+      "version_number": 1,
+      "profile_revision": "profile-syn-pl-r1",
+      "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+    },
+    {
+      "fixture_id": "IV-02-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-02.content.json",
+      "source_version_ref": "dv-syn-iv-02",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 2,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "ed36d27597a2413a7548333059bec2b68e958ee9860c0e087d9435e4e5d1f963"
+    }
+  ],
+  "policy_ref": "syn-m307-mapped-line-review-v1",
+  "policy_status": "NOT_APPROVED",
+  "evidence_issuer_ref": "PROPOSED_SYNTHETIC_EVIDENCE_CUSTODIAN",
+  "mapping_ref": "syn-m307-mapping-a",
+  "reviewer_person_ref": "syn-person-reviewer-confirmer-a",
+  "endpoint_expectations": [
+    {
+      "source_version_ref": "dv-syn-iv-01",
+      "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26",
+      "profile_revision": "profile-syn-inv-r1",
+      "line_ref": "SYN-INV-LINE-01",
+      "attempt_ref": "syn-m307-invoice-attempt",
+      "expected_completed_attempt_revision": 2,
+      "maker_set_ref": "syn-m307-maker-set-invoice",
+      "coverage_expectation_ref": "syn-m307-invoice-scope-coverage",
+      "planned_evidence_revision": 1,
+      "review_record_state": "TO_BE_PRODUCED_BY_AUTHORIZED_BE_M06_COMMAND",
+      "fields": [
+        {
+          "field": "item_description",
+          "candidate_ref": "syn-m307-invoice-candidate-item_description",
+          "evidence_ref": "syn-m307-invoice-field-evidence-item_description",
+          "source_selector": "/fields/item_description",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": "Illustrative oranges, fresh",
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        },
+        {
+          "field": "quantity",
+          "candidate_ref": "syn-m307-invoice-candidate-quantity",
+          "evidence_ref": "syn-m307-invoice-field-evidence-quantity",
+          "source_selector": "/fields/quantity",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": 100,
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        },
+        {
+          "field": "uom",
+          "candidate_ref": "syn-m307-invoice-candidate-uom",
+          "evidence_ref": "syn-m307-invoice-field-evidence-uom",
+          "source_selector": "/fields/uom",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": "carton",
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        }
+      ]
+    },
+    {
+      "source_version_ref": "dv-syn-pv-01",
+      "source_sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da",
+      "profile_revision": "profile-syn-pl-r1",
+      "line_ref": "SYN-PL-LINE-01",
+      "attempt_ref": "syn-m307-packing-attempt",
+      "expected_completed_attempt_revision": 2,
+      "maker_set_ref": "syn-m307-maker-set-packing",
+      "coverage_expectation_ref": "syn-m307-packing-scope-coverage",
+      "planned_evidence_revision": 1,
+      "review_record_state": "TO_BE_PRODUCED_BY_AUTHORIZED_BE_M06_COMMAND",
+      "fields": [
+        {
+          "field": "item_description",
+          "candidate_ref": "syn-m307-packing-candidate-item_description",
+          "evidence_ref": "syn-m307-packing-field-evidence-item_description",
+          "source_selector": "/fields/item_description",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": "Illustrative oranges, fresh",
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        },
+        {
+          "field": "quantity",
+          "candidate_ref": "syn-m307-packing-candidate-quantity",
+          "evidence_ref": "syn-m307-packing-field-evidence-quantity",
+          "source_selector": "/fields/quantity",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": 100,
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        },
+        {
+          "field": "uom",
+          "candidate_ref": "syn-m307-packing-candidate-uom",
+          "evidence_ref": "syn-m307-packing-field-evidence-uom",
+          "source_selector": "/fields/uom",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": "carton",
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        }
+      ]
+    }
+  ],
+  "negative_variations": [
+    {
+      "id": "FIELD-ONLY",
+      "mutation": "Supply a quantity confirmation alone instead of a verified complete mapped-line coverage record",
+      "expected": "DENY"
+    },
+    {
+      "id": "ONE-ENDPOINT-UNREVIEWED",
+      "mutation": "Remove invoice or packing coverage independently",
+      "expected": "DENY"
+    },
+    {
+      "id": "MANDATORY-NOT-APPLICABLE",
+      "mutation": "Mark quantity NOT_APPLICABLE",
+      "expected": "COVERAGE_UNQUALIFIED_NO_DISCREPANCY"
+    },
+    {
+      "id": "FIELD-EVIDENCE-ABSENT-OR-STALE",
+      "mutation": "Remove item description evidence or change its source digest or candidate revision",
+      "expected": "DENY"
+    },
+    {
+      "id": "SUPERSEDED-INVOICE",
+      "mutation": "Commit IV-02 and attempt justification using historical IV-01 coverage",
+      "expected": "NO_NEW_LINK_NO_INHERITANCE"
+    },
+    {
+      "id": "REVIEW-REVOKED",
+      "mutation": "Withdraw qualifying coverage for either endpoint before link effect",
+      "expected": "DENY"
+    }
+  ],
+  "b1_dependency_pins": [
+    {
+      "path": "fixtures/shipment_line_mapping.json",
+      "fixture_id": "wp-m3-07-shipment-line-mapping-v1",
+      "sha256": "4664f7fade681e241f2f2df82208c45923b3dc2837eeeca87cbc098fd1bae572"
+    },
+    {
+      "path": "fixtures/maker_review_authority.json",
+      "fixture_id": "wp-m3-07-maker-review-authority-v1",
+      "sha256": "acf3af680a7d76f6c11642e1eea7e71de51c575ec530f87ee548895501595421"
+    }
+  ]
+}
