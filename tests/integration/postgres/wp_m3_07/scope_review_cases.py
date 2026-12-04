@@ -66,6 +66,9 @@ def bind_people(data):
 
 
 class ScopeReviewCases(unittest.TestCase):
+    invoice_fixture = "IV-01"
+    packing_fixture = "PV-01"
+
     def setUp(self):
         self.addCleanup(connections.close_all)
         name = self._testMethodName
@@ -80,10 +83,10 @@ class ScopeReviewCases(unittest.TestCase):
         self.facts = {}
         self.histories = {}
         self.request = self.ex.source.request("reviewer")
-        invoice = self.ex.version()
-        self.ex.source.intake.allow("PV-01", actor="packing")
+        invoice = self.ex.version(self.invoice_fixture)
+        self.ex.source.intake.allow(self.packing_fixture, actor="packing")
         client = self.ex.source.intake.login("packing")
-        upload = self.ex.source.intake.opened("PV-01", family=Family.PACKING, client=client)
+        upload = self.ex.source.intake.opened(self.packing_fixture, family=Family.PACKING, client=client)
         self.assertEqual(self.ex.source.intake.finish(upload, client=client).status_code, 204)
         packing = DocumentVersion.objects.get(intent_id=upload)
         with self.ex.source.intake.custodian(case_authority.CUSTODIAN):

@@ -1,0 +1,12 @@
+{
+  "baseline": "fcf655a27a760f090a3ae8b8a815447541fe970f",
+  "authorization": "B2_GO_APPROVED_FOR_S2_SYNTHETIC_TEST_ONLY",
+  "resume": "B2_RESUME_GO_SAME_BASELINE_FRESH_WORKTREE",
+  "inventory_sha256": "09fd34dd86d3aca94b5e7b9cbd2251373146e226e21fd8375a641606f2bd4b10",
+  "attestation_sha256": "67c4d590e2b883e98e822f0c13e4953e5996f207e9557f2002de38c20aa1d2da",
+  "migration": "0013_scope_review",
+  "fixture_preflight": "PASS",
+  "hosted_postgresql": "NOT_RUN",
+  "founder_verification": "PENDING",
+  "risk_acceptance": "PENDING"
+}
