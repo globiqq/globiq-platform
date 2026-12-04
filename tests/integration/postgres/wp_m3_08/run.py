@@ -16,6 +16,8 @@ WP_DIR = Path(__file__).resolve().parent
 POSTGRES_DIR = WP_DIR.parent
 WP07_DIR = POSTGRES_DIR / "wp_m3_07"
 O22_DIR = WP07_DIR / "o22"
+for sibling in ("wp_m3_02", "wp_m3_03", "wp_m3_05"):
+    sys.path.insert(0, str(POSTGRES_DIR / sibling))
 for path in (POSTGRES_DIR, WP07_DIR, O22_DIR):
     sys.path.insert(0, str(path))
 
