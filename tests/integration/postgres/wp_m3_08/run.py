@@ -24,6 +24,36 @@ from run import extraction_runner, identity_runner, qualified_inputs
 from wp_m2_01 import IMAGE, MIGRATOR, RUNNER, ProofError, docker, lifecycle, need, verify_environment
 
 
+ORACLE_PINS = {
+    "tests/fixtures/synthetic/invoice_pl/scenarios.json":
+        "88b407ad6946f2fd79c2d73ecf095ef203b2bfebd4b6cd59907476cbb703580f",
+    "tests/fixtures/synthetic/invoice_pl/IV-01.expected_extraction.json":
+        "b04bc85f9f8f930c261a9a526ed16f9443b5b119583ee4a6e74c167cd566d06e",
+    "tests/fixtures/synthetic/invoice_pl/PV-01.expected_extraction.json":
+        "562cbd93e526972d9e7ca2faa6d7be8e83ce70059457f8417946ce21f599b532",
+    "tests/fixtures/synthetic/invoice_pl/IV-03.expected_extraction.json":
+        "0d67ff73b2a4fb7d32b62e428d16ec846f627180147063352e3efe50a08aaf98",
+    "tests/fixtures/synthetic/invoice_pl/PV-03.expected_extraction.json":
+        "ea5ce0a626ea4e88dcdaa28d01bfca03d0fcc4260589fa426d12c9c338692f1a",
+    "tests/fixtures/synthetic/invoice_pl/IV-04.expected_extraction.json":
+        "9fab961dea9f90889dd1cba57bb6f4e640a7d246852691dc1d2de13ec6772ebc",
+    "tests/fixtures/synthetic/invoice_pl/PV-04.expected_extraction.json":
+        "f6bf832fa2172be094de3922f67e8dc4e57fe18778caac474c0078623e62863c",
+    "tests/fixtures/synthetic/invoice_pl/IV-05.expected_extraction.json":
+        "807d4aca9c1932f80de53720e053b6b5d84b30993056c11f0a687297ad56f711",
+    "tests/fixtures/synthetic/invoice_pl/PV-05.expected_extraction.json":
+        "61706474a785cbb4b5319f96c60ee5197e6614623ebdfca54df3b450afd5060d",
+}
+
+
+def qualified_oracles():
+    root = identity_runner.ROOT
+    for path, digest in ORACLE_PINS.items():
+        need(sha256((root / path).read_bytes()).hexdigest() == digest,
+             f"L-018 scenario oracle bytes changed: {path}")
+    print(json.dumps({"l018_oracle_sha256": ORACLE_PINS}), flush=True)
+
+
 def exercise(cluster, root, inputs):
     import django
     from django.conf import settings
@@ -149,6 +179,7 @@ def main():
     try:
         verify_environment(args.run_id)
         inputs = qualified_inputs()
+        qualified_oracles()
     except ProofError as exc:
         print(exc)
         return 2
