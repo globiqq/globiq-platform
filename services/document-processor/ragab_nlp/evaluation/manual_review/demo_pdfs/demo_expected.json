@@ -1,0 +1,125 @@
+{
+ "demo_A1_invoice.pdf": {
+  "demo": "A1",
+  "purpose": "Invoice (French layout): must be recognised and extracted",
+  "source_document": "test__invoice__1274",
+  "sha256": "8a9981a38ba85d5d9dfb0bfb44b2bafec51961721e6469ffd2420354a903d302",
+  "true_type": "invoice",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (a copy of the PDF fetched by Intake; the original is not modified)",
+  "expected_values": {
+   "document_reference": "INV-2024-53822",
+   "supplier_name": "Union Sports SAS",
+   "buyer_name": "Derrick Gomez",
+   "total_value": "2 498,12 €"
+  },
+  "expected_items": {
+   "count": 3,
+   "first_description": "Road-250 Black, 44",
+   "first_quantity": "1"
+  },
+  "expected_outcome": "extracted"
+ },
+ "demo_A2_invoice.pdf": {
+  "demo": "A2",
+  "purpose": "Invoice (second layout): must be recognised and extracted",
+  "source_document": "test__invoice__1459",
+  "sha256": "1a76c9bb382165cd794c48635b8491bf9c6b553353e932a04a93008d8b2e8575",
+  "true_type": "invoice",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (a copy of the PDF fetched by Intake; the original is not modified)",
+  "expected_values": {
+   "document_reference": "INV-2025-67747",
+   "supplier_name": "Union Sports SAS",
+   "buyer_name": "Valerie Huang",
+   "total_value": "1 168,55 €"
+  },
+  "expected_items": {
+   "count": 3,
+   "first_description": "Road-550-W Yellow, 42",
+   "first_quantity": "1"
+  },
+  "expected_outcome": "extracted"
+ },
+ "demo_B_purchase_order.pdf": {
+  "demo": "B",
+  "purpose": "Purchase order: must be recognised and extracted",
+  "source_document": "test__purchase_order__1361",
+  "sha256": "d4176f787a17b3fc59afcadbdc64569dfd4c802b29407cd58a2a01cb97c0ccd2",
+  "true_type": "purchase_order",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (a copy of the PDF fetched by Intake; the original is not modified)",
+  "expected_values": {
+   "document_reference": "PO-2015-140148",
+   "supplier_name": "Specialty Biscuits, Ltd.",
+   "buyer_name": "Cobalt Wholesale Ltd",
+   "total_value": "£720.60"
+  },
+  "expected_items": {
+   "count": 2,
+   "first_description": "Teatime Chocolate Biscuits",
+   "first_quantity": "44"
+  },
+  "expected_outcome": "extracted"
+ },
+ "demo_C1_packing_slip.pdf": {
+  "demo": "C1",
+  "purpose": "Packing slip: parties, package count, weight, item quantities",
+  "source_document": "test__packing_slip__0",
+  "sha256": "43bd69299a2a8a7510c33676be512819b179f6625a77ed21000de4c9bf32e112",
+  "true_type": "packing_slip",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (a copy of the PDF fetched by Intake; the original is not modified)",
+  "expected_values": {
+   "document_reference": "PS-61152",
+   "supplier_name": "Ember Bikes SARL",
+   "buyer_name": "Rachel Wilson",
+   "package_count": "1",
+   "total_weight": "12,14 kg"
+  },
+  "expected_items": {
+   "count": 4,
+   "first_description": "Mountain-400-W Silver, 40",
+   "first_quantity": "1"
+  },
+  "expected_outcome": "extracted"
+ },
+ "demo_C2_packing_slip_wrapped.pdf": {
+  "demo": "C2",
+  "purpose": "Packing slip with wrapped packaging text: two rows must stay AMBIGUOUS (honest limitation)",
+  "source_document": "test__packing_slip__4407",
+  "sha256": "439724fac63a0f1b69c49adad8f1d0b6ae40cca7c48d9c52db004f4275017a58",
+  "true_type": "packing_slip",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (a copy of the PDF fetched by Intake; the original is not modified)",
+  "expected_values": {
+   "document_reference": "DN14024285",
+   "supplier_name": "Vantage Imports SAS",
+   "buyer_name": "Alfreds Futterkiste",
+   "package_count": "28",
+   "total_weight": null
+  },
+  "expected_items": {
+   "count": 5,
+   "first_description": "Queso Cabrales",
+   "first_quantity": "16"
+  },
+  "expected_outcome": "extracted_with_ambiguous_rows",
+  "expected_ambiguous_rows": 2
+ },
+ "demo_D_safe_refusal.pdf": {
+  "demo": "D",
+  "purpose": "An invoice the active ML model refuses: type_unresolved, NO field claimed",
+  "source_document": "test__invoice__0",
+  "sha256": "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7",
+  "true_type": "invoice",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (a copy of the PDF fetched by Intake; the original is not modified)",
+  "expected_values": {
+   "document_reference": "INV-2025-62837",
+   "supplier_name": "Union Sports SAS",
+   "buyer_name": "Austin Martin",
+   "total_value": "37,20 €"
+  },
+  "expected_items": {
+   "count": 2,
+   "first_description": "HL Road Tire",
+   "first_quantity": "1"
+  },
+  "expected_outcome": "unresolved"
+ }
+}
