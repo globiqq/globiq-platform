@@ -22,7 +22,7 @@ Implementation is **synthetic-first**: real customer documents and processing by
 
 ## Proposed engineering direction
 
-- **Repository:** one private monorepo, with clear ownership and reviewed changes.
+- **Repository:** one public monorepo, with clear ownership and reviewed changes.
 - **Backend:** domain-oriented modular core; logical modules are not automatically independently deployed microservices.
 - **AI processing:** replaceable OCR/NLP/extraction adapters, deterministic checks where suitable, source-linked findings, explicit unknown/ambiguous states, and human review.
 - **Deployment:** start from the simplest viable topology and evaluate background workers or separate AI processing only when operational evidence justifies them.
@@ -67,7 +67,7 @@ AI-produced fields, recommendations, and confidence scores are **candidate infor
 
 ## Collaboration
 
-This is currently a **private project repository**. Team access, code ownership, branch protections, CI capabilities, and release gates will be configured after review of organization permissions and available GitHub plan features.
+This is currently a **public GitHub repository**. Public visibility means committed repository contents are readable by anyone; it does not authorize publishing customer documents, personal data, credentials, confidential notes, or unapproved/licensed datasets. Those remain subject to the privacy, authorization, and data-rights controls described here. Team access, code ownership, branch protections, CI capabilities, and release gates are managed separately and must be verified against the active GitHub settings.
 
 For how to propose changes, see [CONTRIBUTING.md](CONTRIBUTING.md). For vulnerability disclosure, see [SECURITY.md](SECURITY.md). For architecture decisions and source provenance, start at the [Governance hub](docs/00-governance/README.md).
 
