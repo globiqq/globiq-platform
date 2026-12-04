@@ -1,6 +1,7 @@
 """O23: exact-link, internal deterministic comparison under current fail-closed guards."""
 
 from hashlib import sha256
+import json
 from math import isfinite
 from struct import unpack
 from uuid import UUID, uuid4
@@ -11,8 +12,10 @@ from django.http import HttpRequest
 from django.utils import timezone
 
 from ....platform.audit.intents import Intent
+from ....platform.audit.models import CommittedIntent
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
-from ....platform.authorization import link_authority
+from ....platform.authorization import comparison_authority as authority, link_authority
+from ....platform.authorization.review_authority import Validity
 from ....platform.identity.membership.services import Denied
 from ..cases.services import UnresolvedIntent
 from ..documents.extraction_models import FieldCandidate
@@ -108,10 +111,54 @@ def _quantity_candidate(link, *, side):
     return candidate
 
 
+def _s2_authorities(member, link, link_grant, profile):
+    # A standalone link row does not prove a committed and audited O22 effect.
+    receipts = CommittedIntent.objects.filter(effect_id=link.pk)
+    if receipts.count() != 1 or not receipts.filter(
+        actor_id=link.actor_id, audit__actor_id=link.actor_id, audit__membership_id=link.membership_id,
+        audit__organization_id=link.organization_id, audit__operation=link_authority.OPERATION,
+        audit__purpose=link_authority.PURPOSE, audit__resource_id=link.invoice_version_id,
+        audit__resource_revision=1, audit__after_revision=link.revision, audit__decision="APPLIED",
+    ).exists():
+        raise Denied
+    scope = authority.Scope(
+        member.user_id, link_grant.actor.person_id, link_grant.actor.identity_revision,
+        member.pk, member.revision, member.organization_id, link.pk, link.revision,
+        profile.mapping_ref, profile.attestation_digest, (link.invoice_version_id, link.packing_version_id),
+        (link.invoice_coverage_id, link.packing_coverage_id), PURPOSE, RULE_ID, RULE_VERSION,
+    )
+    grants = []
+    for action, fields in ((authority.EXECUTE, frozenset()), (authority.DISCLOSE, authority.RESULT_FIELDS)):
+        grant = authority.qualified_grant(scope, action)
+        if (type(grant) is not authority.Grant or type(grant.reference) is not UUID
+                or grant.scope != scope or grant.action != action or grant.issuer != authority.ISSUER
+                or type(grant.policy_revision) is not int or grant.policy_revision != 1
+                or type(grant.fields) is not frozenset or grant.fields != fields
+                or type(grant.validity) is not Validity or not grant.validity.current(timezone.now())):
+            raise Denied
+        grants.append(grant)
+    if grants[0].reference == grants[1].reference:
+        raise Denied
+    return tuple(grants)
+
+
+def _qualified_context(request, pair, link_id, expected_link_revision, profile):
+    member, coverage, grant = link_services._qualified(request, pair, "LINK_READ", profile=profile)
+    link = link_services._lookup(member, pair, coverage, profile=profile).filter(pk=link_id).first()
+    if link is None or str(link.revision) != expected_link_revision:
+        raise Denied
+    s2_grants = _s2_authorities(member, link, grant, profile) if profile is link_authority.S2 else ()
+    return member, coverage, grant, link, s2_grants
+
+
 def request_comparison(request, *, link_id, key, expected_link_revision,
-                       rule_id=RULE_ID, rule_version=RULE_VERSION, reconcile_only=False):
+                       rule_id=RULE_ID, rule_version=RULE_VERSION, reconcile_only=False,
+                       mapping_ref=link_authority.MAPPING):
     """Commit one immutable demo comparison with the owning link's rights and O35 guard."""
     _validate(request, link_id, key, expected_link_revision, rule_id, rule_version, reconcile_only)
+    profile = link_authority.profile_for(mapping_ref)
+    if profile is None:
+        raise Denied
     candidate_link = VersionScopeLink.objects.filter(pk=link_id).first()
     if candidate_link is None:
         raise Denied
@@ -121,26 +168,45 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
     )
     try:
         with transaction.atomic(durable=True):
-            member, coverage, grant = link_services._qualified(request, pair, "LINK_READ")
-            link = link_services._lookup(member, pair, coverage).filter(pk=link_id).first()
-            if link is None or str(link.revision) != expected_link_revision:
-                raise Denied
+            member, coverage, grant, link, s2_grants = _qualified_context(
+                request, pair, link_id, expected_link_revision, profile,
+            )
+
+            def requalify():
+                current_member, current_coverage, current_grant, current_link, current_s2 = _qualified_context(
+                    request, pair, link_id, expected_link_revision, profile,
+                )
+                if (current_member.pk != member.pk or current_member.revision != member.revision
+                        or current_coverage != coverage or current_grant != grant
+                        or current_link.pk != link.pk or current_s2 != s2_grants):
+                    raise Denied
+
+            def disclose(run):
+                if s2_grants:
+                    requalify()
+                result = project(run)
+                if s2_grants and result.keys() != s2_grants[1].fields:
+                    raise Denied
+                return result
+
             digest_words = unpack("!8I", sha256((link.invoice_digest + link.packing_digest).encode("ascii")).digest())
+            fields = (link.pk, link.invoice_version_id, link.packing_version_id, *digest_words, link.revision,
+                      coverage[0].pk, coverage[1].pk, grant.reference, grant.validity.revision, member.revision, 1)
+            schema_version = 1
+            if s2_grants:
+                schema_version = 2
+                pins = (profile.mapping_ref, profile.revision, profile.mapping_digest, profile.attestation_ref,
+                        profile.attestation_digest, RULE_ID, RULE_VERSION,
+                        *(item for right in s2_grants for item in
+                          (str(right.reference), right.validity.revision, right.policy_revision)))
+                fields += unpack("!8I", sha256(json.dumps(pins, separators=(",", ":")).encode("ascii")).digest())
             intent = Intent.bind(
                 key=key, actor_id=member.user_id, membership_id=member.pk, organization_id=member.organization_id,
                 operation=OPERATION, purpose=PURPOSE, resource_id=link.pk, resource_revision=link.revision,
-                schema_version=1,
-                fields=(link.pk, link.invoice_version_id, link.packing_version_id, *digest_words, link.revision,
-                        coverage[0].pk, coverage[1].pk, grant.reference, grant.validity.revision, member.revision, 1),
+                schema_version=schema_version, fields=fields,
             )
             receipt = locked_receipt(intent)
-            current_member, current_coverage, current_grant = link_services._qualified(request, pair, "LINK_READ")
-            if (current_member.pk != member.pk or current_member.revision != member.revision
-                    or current_coverage != coverage or current_grant != grant):
-                raise Denied
-            current_link = link_services._lookup(current_member, pair, current_coverage).filter(pk=link_id).first()
-            if current_link is None or current_link.revision != link.revision:
-                raise Denied
+            requalify()
             if receipt is not None:
                 existing = ComparisonRun.objects.filter(
                     pk=receipt.effect_id, link_id=link.pk, actor_id=member.user_id,
@@ -148,17 +214,19 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                 ).first()
                 if existing is None:
                     raise Unavailable("Committed comparison receipt is inconsistent")
-                return project(existing)
+                return disclose(existing)
             if reconcile_only:
                 raise UnresolvedIntent
             with connection.cursor() as cursor:
                 cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
                                (f"globiq.comparison.sequence:{link.pk}",))
+            if s2_grants:
+                requalify()
             invoice_version = _exact_version(link, side="invoice")
             packing_version = _exact_version(link, side="packing")
             invoice_candidate = _quantity_candidate(link, side="invoice")
             packing_candidate = _quantity_candidate(link, side="packing")
-            lot_ref = link_authority.RELATION[1]
+            lot_ref = profile.relation[1]
             outcome, differences = evaluate_quantity(
                 invoice_candidate, packing_candidate, invoice_lot=lot_ref, packing_lot=lot_ref,
                 requested_lot=lot_ref,
@@ -179,6 +247,6 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                 revision=revision, recorded_at=timezone.now(),
             )
             record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, run.revision, run.pk))
-            return project(run)
+            return disclose(run)
     except DatabaseError:
         raise Unavailable("Comparison transaction unavailable") from None
