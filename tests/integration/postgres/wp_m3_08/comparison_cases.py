@@ -8,7 +8,7 @@ import json
 from unittest.mock import patch
 from uuid import UUID, uuid4
 
-from django.db import connection, connections
+from django.db import connection, connections, transaction
 
 from link_cases import LinkCases
 from globiq.capabilities.trade_execution.comparison import services
@@ -130,7 +130,8 @@ class ComparisonCases(LinkCases):
             link.case_id, link.invoice_document_id, link.invoice_version_id,
             link.packing_document_id, link.packing_version_id,
         )
-        member, coverage, grant = link_services._qualified(self.request_context, pair, "LINK_READ")
+        with transaction.atomic():
+            member, coverage, grant = link_services._qualified(self.request_context, pair, "LINK_READ")
         changed_grant = replace(grant, reference=uuid4())
         before = self.totals()
         with patch.object(link_services, "_qualified", return_value=(member, coverage, changed_grant)):
