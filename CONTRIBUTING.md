@@ -1,6 +1,6 @@
 # Contributing to Globiq
 
-Globiq is a private, early-stage engineering repository. These are **proposed team working conventions**, not a substitute for business approval, data authorization, or production readiness.
+Globiq is a **public**, early-stage engineering repository. Anyone can read committed contents; do not commit credentials, customer documents, personal data, confidential notes, or unapproved/licensed datasets. These are **proposed team working conventions**, not a substitute for business approval, data authorization, or production readiness.
 
 ## Before starting
 1. Read the root [README](README.md), [documentation index](docs/README.md), and [governance guide](docs/00-governance/README.md).
@@ -92,7 +92,7 @@ For a Backend change, the FLV-3 comment also serves as the maintainer review com
 - Mark `Not run`, `Not implemented`, or `N/A` honestly in PR descriptions. The scaffold has no runnable application or application test suite yet.
 
 ## Continuous integration
-Two workflows run on pull requests and on pushes to `main`. GitHub Free cannot make either one a required check, so the merge gate checks both by hand.
+Two workflows run on pull requests and on pushes to `main`. GitHub Free supports branch protection rules and repository-level rulesets for public repositories, including required status checks. A workflow is not a required check merely because it runs: an active rule targeting `main` must explicitly require it. Until the active `main` configuration is verified, the maintainer checks both workflows manually.
 
 - **Backend harness** ([`.github/workflows/backend-harness.yml`](.github/workflows/backend-harness.yml), job `backend-harness`; WP-M0-03):
   - Runs [`tests/harness/run.py`](tests/harness/README.md) with hash-pinned dependencies.
@@ -129,7 +129,7 @@ Two workflows run on pull requests and on pushes to `main`. GitHub Free cannot m
 ## Ownership and GitHub setup
 `.github/CODEOWNERS` routes every review request to the single maintainer. It is **routing only and enforces nothing**. Domain-based team ownership is still a proposal.
 
-**What GitHub can enforce.** The repository is private on a GitHub Free organization, so branch protection and rulesets are **not available**; the API returns 403. As a result, GitHub does not technically block a direct push to `main`, a merge without green CI, or a merge without review. In their place, WP-M0-02 sets up the controls below. The repository settings are applied manually by the maintainer and verified in the WP-M0-02 execution record, in [`docs/10-backend-implementation/source-of-truth/`](docs/10-backend-implementation/source-of-truth/README.md).
+**What GitHub can enforce.** The repository is public on a GitHub Free organization. GitHub Free supports branch protection rules and repository-level branch/tag rulesets for public repositories, including required status checks. These controls apply only when an applicable rule is configured and active. At the time of this update, the repository-level `AI` ruleset exists but is **disabled**; branch-protection settings have not been verified here. Do not assume direct pushes or merges are blocked by GitHub unless the active `main` configuration confirms it. Until a repository admin verifies and records the current protections, the maintainer must apply the manual merge gate described in this document. Reconcile the historical WP-M0-02 execution record with the current settings before relying on it.
 
 | Control | Type |
 | --- | --- |
@@ -140,9 +140,9 @@ Two workflows run on pull requests and on pushes to `main`. GitHub Free cannot m
 | `.claude/settings.json` deny rules and `CLAUDE.md` | Agent guardrails only. They are not a security boundary, and other tools or people can bypass them. |
 | The workflow and merge-gate checklist in this file and the PR template | Manual gate, applied by the maintainer |
 
-**Known accepted gap.** Two other accounts currently have admin access to this repository, and nothing technical stops an admin from pushing to `main`. This is recorded as an accepted risk in the [approval ledger](docs/10-backend-implementation/source-of-truth/APPROVAL_LEDGER.md). Revisit it when the team joins Backend work.
+**Known access risk.** Two other accounts currently have admin access to this repository. Whether an admin can push directly to `main` depends on the active branch-protection/ruleset configuration and bypass permissions; verify those settings rather than assuming admin access is constrained. This risk is recorded as accepted in the [approval ledger](docs/10-backend-implementation/source-of-truth/APPROVAL_LEDGER.md). Revisit it when the team joins Backend work.
 
-**Upgrade path, not adopted.** On a paid GitHub plan, add a ruleset on `main` with these settings:
+**Recommended `main` protection (configuration to verify).** Review the existing disabled `AI` ruleset first, then configure an active branch protection rule or repository-level ruleset on `main` with these settings:
 - require a pull request, with **0 required approvals** so a solo maintainer can still merge;
 - require the `docs-integrity`, `backend-harness` and `test-db-lifecycle` status checks;
 - block force pushes;
