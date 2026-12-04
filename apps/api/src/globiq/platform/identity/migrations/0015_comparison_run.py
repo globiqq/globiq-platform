@@ -44,6 +44,7 @@ class Migration(migrations.Migration):
                 ("actor_id", models.PositiveBigIntegerField()),
                 ("membership_id", models.UUIDField()),
                 ("membership_revision", models.PositiveBigIntegerField()),
+                ("link_revision", models.PositiveBigIntegerField()),
                 ("revision", models.PositiveBigIntegerField()),
                 ("recorded_at", models.DateTimeField()),
                 ("link", models.ForeignKey(on_delete=django.db.models.deletion.PROTECT,
@@ -60,12 +61,51 @@ class Migration(migrations.Migration):
                         name="comparison_outcome_allowed"),
                     models.CheckConstraint(condition=models.Q(freshness_at_creation="CURRENT",
                         current_reliance="UNKNOWN"), name="comparison_demo_reliance_unknown"),
-                    models.CheckConstraint(condition=models.Q(revision__gte=1, membership_revision__gte=1,
+                    models.CheckConstraint(condition=models.Q(revision__gte=1, membership_revision__gte=1, link_revision__gte=1,
                         invoice_version_number__gte=1, packing_version_number__gte=1),
                         name="comparison_revisions_positive"),
                 ],
                 "indexes": [models.Index(fields=["link", "-revision"], name="comparison_link_recent")],
             },
+        ),
+        migrations.RunSQL(
+            """
+            ALTER TABLE identity_comparisonrun
+                ADD CONSTRAINT comparison_actor_membership_fk
+                    FOREIGN KEY (organization_id, membership_id, actor_id)
+                    REFERENCES identity_membership (organization_id, id, user_id);
+
+            CREATE FUNCTION verify_comparison_link_snapshot() RETURNS trigger LANGUAGE plpgsql AS $
+            DECLARE
+                parent identity_versionscopelink%ROWTYPE;
+            BEGIN
+                SELECT * INTO parent FROM identity_versionscopelink WHERE id = NEW.link_id;
+                IF NOT FOUND OR
+                   (NEW.organization_id, NEW.case_id,
+                    NEW.invoice_document_id, NEW.invoice_version_id, NEW.invoice_digest, NEW.invoice_attempt_id,
+                    NEW.packing_document_id, NEW.packing_version_id, NEW.packing_digest, NEW.packing_attempt_id,
+                    NEW.link_revision)
+                   IS DISTINCT FROM
+                   (parent.organization_id, parent.case_id,
+                    parent.invoice_document_id, parent.invoice_version_id, parent.invoice_digest, parent.invoice_attempt_id,
+                    parent.packing_document_id, parent.packing_version_id, parent.packing_digest, parent.packing_attempt_id,
+                    parent.revision) THEN
+                    RAISE EXCEPTION USING ERRCODE = '23514', CONSTRAINT = 'comparison_link_snapshot',
+                        MESSAGE = 'Comparison snapshot must match its exact immutable version-scope link';
+                END IF;
+                RETURN NEW;
+            END;
+            $;
+
+            CREATE TRIGGER comparison_link_snapshot
+                BEFORE INSERT OR UPDATE ON identity_comparisonrun
+                FOR EACH ROW EXECUTE FUNCTION verify_comparison_link_snapshot();
+            """,
+            """
+            DROP TRIGGER comparison_link_snapshot ON identity_comparisonrun;
+            DROP FUNCTION verify_comparison_link_snapshot();
+            ALTER TABLE identity_comparisonrun DROP CONSTRAINT comparison_actor_membership_fk;
+            """,
         ),
         migrations.RunPython(migrations.RunPython.noop, protect_history),
     ]
