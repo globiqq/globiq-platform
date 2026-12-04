@@ -1,6 +1,7 @@
 """O23 product and demo-rule oracles, using the existing disposable O22 authority fixtures."""
 
 from types import SimpleNamespace
+import json
 from unittest.mock import patch
 from uuid import UUID, uuid4
 
@@ -88,10 +89,13 @@ class ComparisonCases(LinkCases):
         link = self.linked_pair()
         result = self.run_comparison(link)
         run = ComparisonRun.objects.get(pk=UUID(result["comparison_id"].removeprefix("cmp-syn-")))
-        stale = services.project(run, superseded_version_ids={run.invoice_version_id})
-        self.assertEqual(stale["comparison_outcome"], "MATCHED")
-        self.assertEqual(stale["freshness"], "STALE")
-        self.assertEqual(stale["current_reliance"], "UNKNOWN")
+        self.ex.version("IV-02", document=run.invoice_document_id)
+        stale = services.project(run)
+        oracle = json.loads((self.fixture_dir / "scenarios.json").read_text(encoding="utf-8"))
+        s3 = next(row for row in oracle["scenarios"] if row["id"] == "S3")["expected"]
+        self.assertEqual(stale["comparison_outcome"], s3["comparison_outcome"])
+        self.assertEqual(stale["freshness"], s3["freshness"])
+        self.assertEqual(stale["current_reliance"], s3["current_reliance"])
         self.assertEqual(run.comparison_outcome, "MATCHED")
         self.assertEqual(run.freshness_at_creation, "CURRENT")
 
