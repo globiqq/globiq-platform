@@ -1,0 +1,188 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "field_catalog",
+  "description": "Functional field dictionary for the Ragab NLP/PDF workstream: the 12 core fields (unchanged), Total Weight, additional/proposed fields, party roles and per-type field groups. Field ids are config identifiers for cross-reference, NOT a final API/schema; the final field names and the technical transport contract between Ragab NLP and Asmaa OCR/CV are intentionally deferred until real extraction/OCR outputs are examined (see manifest contract_strategy; OI-01).",
+  "basis_source": {
+    "document": "documentation/07_AI_Team_Guides/05_REQUESTED_FIELDS_SHARED_GUIDE.md",
+    "guide_version": "0.7",
+    "sections": ["2", "3", "4", "5", "6.3", "6.4"]
+  },
+  "implementation_status": "configuration only; no extraction code exists",
+
+  "levels": [
+    {"id": "header", "meaning": "Document-header field, kept separate from item rows."},
+    {"id": "item", "meaning": "Line-item row field."},
+    {"id": "package", "meaning": "Package/parcel level."},
+    {"id": "shipment", "meaning": "Shipment-level or whole-document scope."},
+    {"id": "scope_dependent", "meaning": "The value can belong to an item, package or shipment; the scope MUST be recorded with the value."}
+  ],
+
+  "applicability_policy": {
+    "basis": "G",
+    "rule": "A field requested from the system is not mandatory in every document. Record applicability per document type and case, then availability. Absence of a field from a document that does not normally contain it is not an automatic violation. The 12 core fields remain requested regardless of what a sample showed.",
+    "status_if_checked_and_absent": "not_present",
+    "open": "No per-type applicability matrix is established in the guide (open)."
+  },
+
+  "core_fields": [
+    {"id": "supplier_name", "name_en": "Supplier name", "name_ar": "اسم المورد", "level": "header", "basis": "D", "source": ["D12"], "definition": "Name as written, its party role, and its source. The legal suffix is not dropped as identity evidence.", "comparison_note": "Same role/entity with linking evidence; never substituted with the carrier or manufacturer."},
+    {"id": "buyer_name", "name_en": "Buyer name", "name_ar": "اسم المشتري", "level": "header", "basis": "D", "source": ["D12"], "definition": "Name and party role, kept separate from Consignee.", "comparison_note": "A buyer/consignee difference may be legitimate and needs context."},
+    {"id": "invoice_number", "name_en": "Invoice number", "name_ar": "رقم الفاتورة", "level": "header", "basis": "D", "source": ["D12"], "definition": "Document reference code exactly as written, including zeros and dashes.", "comparison_note": "Distinguish the document's own number from the original invoice reference on a Credit Note."},
+    {"id": "po_number", "name_en": "PO number", "name_ar": "رقم أمر الشراء", "level": "header", "basis": "D", "source": ["D12"], "definition": "Order code or reference as written (also used for a 'PO reference' on a GRN).", "comparison_note": "The key alone does not prove the transaction unit."},
+    {"id": "total_value", "name_en": "Total value", "name_ar": "الإجمالي", "level": "header", "basis": "D", "source": ["D12"], "definition": "Amount, currency, the total's scope, and whether discounts/charges are included per the document.", "comparison_note": "Goods total is not equated with freight cost or a partial payment."},
+    {"id": "currency", "name_en": "Currency", "name_ar": "العملة", "level": "header", "basis": "D", "source": ["D12"], "definition": "Explicit code or name. An ambiguous symbol stays ambiguous.", "comparison_note": "No conversion without an agreed basis; documents in different currencies need context."},
+    {"id": "incoterms", "name_en": "Incoterms", "name_ar": "شروط التسليم", "level": "header", "basis": "D", "source": ["D12"], "definition": "Text as written, plus place/edition when stated.", "comparison_note": "No inferring an edition or obligations that are not stated."},
+    {"id": "item_description", "name_en": "Item description", "name_ar": "وصف الصنف", "level": "item", "basis": "D", "source": ["D12"], "definition": "Per row, with the item code when available; the original description is kept.", "comparison_note": "Different wording does not prove a different product; a repeated description does not prove the same row."},
+    {"id": "quantity", "name_en": "Quantity", "name_ar": "الكمية", "level": "scope_dependent", "basis": "D", "source": ["D12"], "definition": "A number tied to an item/shipment/package and to its unit.", "comparison_note": "Item quantity is not a carton count; partial is not full."},
+    {"id": "uom", "name_en": "UOM", "name_ar": "وحدة القياس", "level": "scope_dependent", "basis": "D", "source": ["D12"], "definition": "Unit as written (Piece, Carton, kg ...).", "comparison_note": "No comparing 100 cartons with 100 pieces without a known packing relation. No default unit is assumed when absent."},
+    {"id": "net_weight", "name_en": "Net Weight", "name_ar": "الوزن الصافي", "level": "scope_dependent", "basis": "D", "source": ["D12"], "definition": "Number, unit and scope (an item or a whole shipment).", "comparison_note": "Never matched against Gross; compare only the same scope with convertible units."},
+    {"id": "gross_weight", "name_en": "Gross Weight", "name_ar": "الوزن القائم", "level": "scope_dependent", "basis": "D", "source": ["D12"], "definition": "Number, unit and scope.", "comparison_note": "Equal values do not prove the goods' real weight."}
+  ],
+
+  "total_weight_field": {
+    "id": "total_weight",
+    "name_en": "Total Weight",
+    "level": "shipment",
+    "basis": "D",
+    "source": ["User decision 2026-11-20", "guide section 2"],
+    "definition": "Document/shipment-scope total weight. A SEPARATE field adjacent to the 12 core fields: it is not inferred to be Net or Gross, and neither is filled from it. An item-level weight column (e.g. a 'weight (kg)' column) is an item-level field and is not called Total.",
+    "separate_from": ["net_weight", "gross_weight"],
+    "normalization_rule": "total_weight_kg",
+    "is_core_field": false
+  },
+
+  "party_roles": {
+    "basis": "P",
+    "source": "documentation/07_AI_Team_Guides/01_RAGAB_NLP_DOCUMENT_GUIDE.md section 'Field meaning' and guide 05 section 6.2",
+    "roles": [
+      {"id": "supplier_seller", "name_en": "Supplier / Seller"},
+      {"id": "buyer", "name_en": "Buyer"},
+      {"id": "shipper", "name_en": "Shipper"},
+      {"id": "consignee", "name_en": "Consignee"},
+      {"id": "manufacturer", "name_en": "Manufacturer"},
+      {"id": "carrier", "name_en": "Carrier"}
+    ],
+    "rules": [
+      "Do not merge roles because names look similar. Consignee is not automatically Buyer. A manufacturer is not necessarily the supplier. A carrier is neither supplier nor consignee.",
+      "The role is determined from the document type and the block label, not from header position; otherwise it is Ambiguous. The label-to-role table observed in guide 6.2 is sample-specific and must be verified on more samples before becoming a rule.",
+      "No fixed label-to-role mapping (BILL TO, SHIP TO, FOURNISSEUR, DESTINATAIRE, TRANSPORTEUR ...) is configured here."
+    ]
+  },
+
+  "additional_fields": [
+    {"id": "sales_order_number", "name_en": "Sales Order Number (Order No.)", "level": "header", "basis": "P", "source": ["guide 6.3"], "observed_in": ["invoice", "packing_slip", "shipping_order"], "separate_from": ["po_number"], "definition": "A key distinct from the PO number. The two are never merged and one is never moved into the other's slot."},
+    {"id": "customer_or_account_id", "name_en": "Customer ID / Account no.", "level": "header", "basis": "P", "source": ["guide 6.3"], "definition": "An identifier inside the issuer's own system. Not a tax number and not a bank account number."},
+    {"id": "dates_by_role", "name_en": "Dates by role", "level": "header", "basis": "P", "source": ["guide 6.3"], "roles": ["date", "order_date", "due_date", "valid_until", "delivery_or_pickup_date", "deliver_by_date", "payment_date", "period", "as_of", "end_date"], "definition": "Each date keeps its role; roles are never merged into a single 'Date' field. 'period' is a range. Raw text first, then interpretation (see normalization_rules.json)."},
+    {"id": "tax_id", "name_en": "Tax ID", "level": "header", "basis": "P", "source": ["guide 3 (Commercial Invoice)", "guide 6.3"], "definition": "Tax/VAT identifier attributed to its owning party; for an issuer it is normally in the header/footer."},
+    {"id": "bank_details", "name_en": "Bank details", "level": "header", "basis": "G", "source": ["guide 3 (Commercial Invoice: IBAN/SWIFT)", "guide 6.3 (US-style on a Work Order)"], "definition": "Bank account data attributed to its owner. Never guess an account or auto-correct a number; record display restrictions."},
+    {"id": "carrier", "name_en": "Carrier", "level": "header", "basis": "P", "source": ["guide 6.3"], "observed_in": ["goods_received_note", "packing_slip", "purchase_order", "shipping_order"], "definition": "The carrier party; not the supplier and not the consignee."},
+    {"id": "tracking_number", "name_en": "Tracking no.", "level": "header", "basis": "P", "source": ["guide 6.3"], "definition": "Shipment tracking reference as written."},
+    {"id": "subtotal", "name_en": "Subtotal", "level": "header", "basis": "P", "source": ["guide 6.3"], "definition": "Subtotal as written; the 'Total value' scope must be stated and is not collapsed into one number."},
+    {"id": "freight_charge", "name_en": "Freight / shipping charge (e.g. Frais de port)", "level": "header", "basis": "P", "source": ["guide 6.3", "guide 6.4"], "definition": "A shipping charge. It is not goods value and is not the document total."},
+    {"id": "tax_rate", "name_en": "Tax rate", "level": "scope_dependent", "basis": "P", "source": ["guide 6.3"], "definition": "Tax percentage as written."},
+    {"id": "tax_amount", "name_en": "Tax amount", "level": "scope_dependent", "basis": "P", "source": ["guide 6.3"], "definition": "Tax amount as written."},
+    {"id": "total_before_tax", "name_en": "Total before tax (Total HT)", "level": "header", "basis": "P", "source": ["guide 6.3"], "definition": "Raw label such as 'Total HT' is kept. Distinct from the after-tax total."},
+    {"id": "total_after_tax", "name_en": "Total after tax (Total TTC)", "level": "header", "basis": "P", "source": ["guide 6.3"], "definition": "Raw label such as 'Total TTC' is kept. Distinct from the before-tax total."},
+    {"id": "discount_amount", "name_en": "Discount amount", "level": "scope_dependent", "basis": "G", "source": ["guide 3 (Commercial Invoice)", "guide 6.3"], "separate_from": ["discount_percent"], "definition": "A discount amount is not a discount percentage. An empty cell (e.g. a dash) is not a stated zero."},
+    {"id": "discount_percent", "name_en": "Discount percentage", "level": "scope_dependent", "basis": "G", "source": ["guide 3 (Commercial Invoice)", "guide 6.3"], "separate_from": ["discount_amount"], "definition": "A discount percentage is not a discount amount."},
+    {"id": "declared_value", "name_en": "Declared value (Valeur declaree)", "level": "header", "basis": "P", "source": ["guide 6.3", "guide 6.4"], "observed_in": ["shipping_order"], "definition": "Declared goods value, separate from the freight charge. Neither is called the document total."},
+    {"id": "package_count", "name_en": "Packages (Colis)", "level": "shipment", "basis": "P", "source": ["guide 3 (Packing List)", "guide 6.3"], "definition": "Number of cartons/parcels. Item quantity is not necessarily a package count."},
+    {"id": "payment_terms", "name_en": "Payment terms", "level": "header", "basis": "G", "source": ["guide 3 (PO/PI)", "guide 6.3"], "definition": "Payment terms as written."},
+    {"id": "payment_method", "name_en": "Payment method", "level": "header", "basis": "P", "source": ["guide 6.3"], "definition": "Payment method as written (a masked card number is kept as written and never completed)."},
+    {"id": "payment_status_claim", "name_en": "Payment status as stated", "level": "header", "basis": "P", "source": ["guide 6.3"], "definition": "Stated status such as a PAID stamp. It is a claim made by the document, not confirmation of payment."},
+    {"id": "item_code", "name_en": "Item code", "level": "item", "basis": "P", "source": ["guide 6.3"], "definition": "Separate from the description. A code can break over two lines at a hyphen; it reaches comparison as one code while the original stays raw."},
+    {"id": "item_additional_description", "name_en": "Additional item-row description", "level": "item", "basis": "P", "source": ["guide 6.3"], "definition": "A free-text block under a row belongs to the preceding row; it is not a new item."},
+    {"id": "unit_price", "name_en": "Unit price", "level": "item", "basis": "G", "source": ["guide 3 (PO/PI)"], "definition": "Price per unit; a document total is not a unit price."},
+    {"id": "hs_code", "name_en": "HS code", "level": "item", "basis": "G", "source": ["guide 3 (PO/PI)"], "definition": "Harmonized System code as written, with leading zeros kept."},
+    {"id": "quantity_ordered", "name_en": "Quantity ordered", "level": "item", "basis": "P", "source": ["guide 6.4"], "observed_in": ["packing_slip", "goods_received_note"], "definition": "Each quantity column is an independent field; the generic 'Quantity' does not replace it."},
+    {"id": "quantity_shipped", "name_en": "Quantity shipped", "level": "item", "basis": "P", "source": ["guide 6.4"], "observed_in": ["packing_slip"], "definition": "Independent quantity column."},
+    {"id": "quantity_received", "name_en": "Quantity received", "level": "item", "basis": "P", "source": ["guide 3 (GRN)", "guide 6.4"], "observed_in": ["goods_received_note"], "definition": "Received quantity, separate from ordered. Partial receipt is possible."},
+    {"id": "quantity_accepted", "name_en": "Quantity accepted", "level": "item", "basis": "P", "source": ["guide 6.4"], "observed_in": ["goods_received_note"], "definition": "Independent quantity column."},
+    {"id": "quantity_rejected", "name_en": "Quantity rejected", "level": "item", "basis": "P", "source": ["guide 6.4"], "observed_in": ["goods_received_note"], "definition": "Independent quantity column."},
+    {"id": "transaction_reference", "name_en": "Transaction reference", "level": "header", "basis": "P", "source": ["guide 3 (Receipt)", "01 Ragab guide 'Document identity'"], "definition": "Transaction/case reference. The application supplies the case reference; NLP does not invent it."},
+    {"id": "shipment_reference", "name_en": "Order/shipment reference", "level": "header", "basis": "P", "source": ["guide 3 (Shipping Order, Packing Slip)"], "definition": "Order or shipment reference as written. Not a PO number."},
+    {"id": "receiving_notes", "name_en": "Receiving notes", "level": "header", "basis": "P", "source": ["guide 3 (GRN)"], "definition": "Goods condition text is a claim of the document, not verified."}
+  ],
+
+  "ui_pending_fields": [
+    {"id": "consignee", "name_en": "Consignee", "level": "header", "basis": "U", "definition_status": "pending", "source": ["guide 3 (UI fields needing a dictionary entry)"], "definition": "Shown in the B/L UI. Its location and role definition still need clarification from a sample. Not equal to Buyer."},
+    {"id": "destination", "name_en": "Destination", "level": "header", "basis": "U", "definition_status": "pending", "source": ["guide 3 (UI fields needing a dictionary entry)"], "definition": "Shown in the comparison table. May mean a city, a port or a country; a city is not equated with the whole country (e.g. Rotterdam vs the country)."}
+  ],
+
+  "type_specific_fields": [
+    {"id": "lc_number", "name_en": "L/C number", "level": "header", "basis": "G", "source": ["guide 3 (L/C)"]},
+    {"id": "lc_expiry_date", "name_en": "L/C expiry date", "level": "header", "basis": "G", "source": ["guide 3 (L/C)"]},
+    {"id": "presentation_days", "name_en": "Presentation days", "level": "header", "basis": "G", "source": ["guide 3 (L/C)"], "definition": "A number of days, not a computed date without a start point and a clear rule."},
+    {"id": "special_conditions", "name_en": "Special conditions", "level": "header", "basis": "G", "source": ["guide 3 (L/C)"], "definition": "Condition text kept as written."},
+    {"id": "correspondent_banks", "name_en": "Correspondent banks", "level": "header", "basis": "G", "source": ["guide 3 (L/C)"]},
+    {"id": "bl_number", "name_en": "B/L number", "level": "header", "basis": "G", "source": ["guide 3 (B/L)"]},
+    {"id": "vessel_name", "name_en": "Vessel", "level": "header", "basis": "G", "source": ["guide 3 (B/L)"], "definition": "Not imposed on air transport documents."},
+    {"id": "container_number", "name_en": "Container number", "level": "scope_dependent", "basis": "G", "source": ["guide 3 (B/L)"], "definition": "Containers and seals may be multiple; keep the relation."},
+    {"id": "seal_number", "name_en": "Seal number", "level": "scope_dependent", "basis": "G", "source": ["guide 3 (B/L)"]},
+    {"id": "port_of_loading", "name_en": "Port of loading", "level": "header", "basis": "G", "source": ["guide 3 (B/L)"]},
+    {"id": "port_of_discharge", "name_en": "Port of discharge", "level": "header", "basis": "G", "source": ["guide 3 (B/L)"]},
+    {"id": "actual_shipment_date", "name_en": "Actual shipment date", "level": "header", "basis": "G", "source": ["guide 3 (B/L)"], "definition": "Not equal to the document issue date automatically."},
+    {"id": "awb_number", "name_en": "AWB number", "level": "header", "basis": "G", "source": ["guide 3 (AWB)"]},
+    {"id": "packing_type", "name_en": "Packing type", "level": "package", "basis": "G", "source": ["guide 3 (Packing List)"]},
+    {"id": "cbm", "name_en": "CBM (volume)", "level": "scope_dependent", "basis": "G", "source": ["guide 3 (Packing List)"], "definition": "A volume, never a weight."},
+    {"id": "country_of_manufacture", "name_en": "Country of manufacture", "level": "header", "basis": "G", "source": ["guide 3 (Certificate of Origin)"], "definition": "Not necessarily the supplier/export country."},
+    {"id": "manufacturer_name", "name_en": "Manufacturer name", "level": "header", "basis": "G", "source": ["guide 3 (Certificate of Origin)"], "definition": "Not necessarily the supplier."},
+    {"id": "issuing_authority", "name_en": "Issuing authority", "level": "header", "basis": "G", "source": ["guide 3 (Certificate of Origin)"], "definition": "Extracting it does not prove authenticity."},
+    {"id": "certificate_reference_number", "name_en": "Certificate reference number", "level": "header", "basis": "G", "source": ["guide 3 (Certificate of Origin)"]},
+    {"id": "inspection_report_number", "name_en": "Inspection report number", "level": "header", "basis": "G", "source": ["guide 3 (Inspection)"]},
+    {"id": "inspection_result", "name_en": "Inspection result", "level": "header", "basis": "G", "source": ["guide 3 (Inspection)"], "definition": "As written, with its scope. Pass/Fail is not forced."},
+    {"id": "inspection_date", "name_en": "Inspection date", "level": "header", "basis": "G", "source": ["guide 3 (Inspection)"]},
+    {"id": "technical_criteria_measured", "name_en": "Technical criteria measured", "level": "scope_dependent", "basis": "G", "source": ["guide 3 (Inspection)"]},
+    {"id": "health_authority", "name_en": "Health/safety authority", "level": "header", "basis": "G", "source": ["guide 3 (Health/Agricultural)"]},
+    {"id": "treatment_date", "name_en": "Sterilization/treatment/spraying date", "level": "header", "basis": "G", "source": ["guide 3 (Health/Agricultural)"]},
+    {"id": "validity_duration", "name_en": "Validity duration", "level": "header", "basis": "G", "source": ["guide 3 (Health/Agricultural)"], "separate_from": ["validity_expiry_date"]},
+    {"id": "validity_expiry_date", "name_en": "Validity expiry date", "level": "header", "basis": "G", "source": ["guide 3 (Health/Agricultural)"], "separate_from": ["validity_duration"]},
+    {"id": "storage_temperature_range", "name_en": "Recommended storage temperature range", "level": "header", "basis": "G", "source": ["guide 3 (Health/Agricultural)"], "definition": "A range with its unit."},
+    {"id": "acid_number", "name_en": "ACID", "level": "header", "basis": "G", "source": ["guide 3 (Customs)"], "definition": "Where applicable; not mandatory worldwide."},
+    {"id": "advance_value", "name_en": "Advance value", "level": "header", "basis": "G", "source": ["guide 3 (Customs)"]},
+    {"id": "customs_tariff_item", "name_en": "Customs tariff item", "level": "item", "basis": "G", "source": ["guide 3 (Customs)"]},
+    {"id": "declared_preclearance_data", "name_en": "Declared preliminary clearance data", "level": "header", "basis": "G", "source": ["guide 3 (Customs)"], "definition": "A clearance status on paper is not official confirmation."},
+    {"id": "credit_note_reference", "name_en": "Credit Note reference", "level": "header", "basis": "P", "source": ["guide 3 (Credit Note)"]},
+    {"id": "original_invoice_reference", "name_en": "Original invoice reference", "level": "header", "basis": "P", "source": ["guide 3 (Credit Note)"], "definition": "The invoice the credit refers to; different from the Credit Note's own number."},
+    {"id": "affected_item", "name_en": "Affected item", "level": "item", "basis": "P", "source": ["guide 3 (Credit Note)"]},
+    {"id": "credit_amount", "name_en": "Credit amount", "level": "header", "basis": "P", "source": ["guide 3 (Credit Note)", "guide 6.4"], "definition": "The amount is kept separate from its direction/sign; a positive total with no sign is possible."},
+    {"id": "credit_reason", "name_en": "Credit reason", "level": "header", "basis": "P", "source": ["guide 3 (Credit Note)", "guide 6.4"]},
+    {"id": "receipt_reference", "name_en": "Receipt reference", "level": "header", "basis": "P", "source": ["guide 3 (Receipt)"]},
+    {"id": "amount_paid", "name_en": "Amount paid", "level": "header", "basis": "P", "source": ["guide 3 (Receipt)", "guide 6.6"], "definition": "Evidence indicator for the payment_receipt subtype."},
+    {"id": "grn_reference", "name_en": "GRN reference", "level": "header", "basis": "P", "source": ["guide 3 (GRN)"]},
+    {"id": "receipt_date", "name_en": "Receipt date", "level": "header", "basis": "P", "source": ["guide 3 (Receipt, GRN)"], "definition": "Date of the receipt/receiving as written."}
+  ],
+
+  "type_field_groups": {
+    "basis": "G/P (the 'source' column of guide 3)",
+    "note": "Lists fields documented for each type. Add the core fields wherever they exist in the document. A listed field is not mandatory in every copy of the document.",
+    "groups": [
+      {"type": "purchase_order", "fields": ["po_number", "hs_code", "unit_price", "payment_terms", "carrier"]},
+      {"type": "proforma_invoice", "fields": ["po_number", "hs_code", "unit_price", "payment_terms"]},
+      {"type": "invoice", "fields": ["invoice_number", "tax_id", "bank_details", "discount_amount", "discount_percent", "sales_order_number"]},
+      {"type": "letter_of_credit", "fields": ["lc_number", "lc_expiry_date", "presentation_days", "special_conditions", "correspondent_banks"]},
+      {"type": "collection_documents", "fields": []},
+      {"type": "bill_of_lading", "fields": ["bl_number", "carrier", "vessel_name", "container_number", "seal_number", "port_of_loading", "port_of_discharge", "actual_shipment_date", "consignee"]},
+      {"type": "air_waybill", "fields": ["awb_number", "carrier"]},
+      {"type": "packing_list", "fields": ["package_count", "packing_type", "cbm"]},
+      {"type": "certificate_of_origin", "fields": ["country_of_manufacture", "manufacturer_name", "issuing_authority", "certificate_reference_number"]},
+      {"type": "inspection_conformity_documents", "fields": ["inspection_report_number", "inspection_result", "inspection_date", "technical_criteria_measured"]},
+      {"type": "health_agricultural_certificates", "fields": ["health_authority", "treatment_date", "validity_duration", "validity_expiry_date", "storage_temperature_range"]},
+      {"type": "customs_declarations_permits", "fields": ["acid_number", "advance_value", "customs_tariff_item", "declared_preclearance_data"]},
+      {"type": "credit_note", "fields": ["credit_note_reference", "original_invoice_reference", "affected_item", "credit_amount", "credit_reason"]},
+      {"type": "receipt", "fields": ["receipt_reference", "transaction_reference", "receipt_date", "amount_paid", "payment_method", "quantity_received"]},
+      {"type": "goods_received_note", "fields": ["grn_reference", "po_number", "receipt_date", "quantity_ordered", "quantity_received", "quantity_accepted", "quantity_rejected", "receiving_notes", "carrier"]},
+      {"type": "shipping_order", "fields": ["sales_order_number", "shipment_reference", "package_count", "declared_value", "freight_charge", "total_weight", "carrier"]},
+      {"type": "packing_slip", "fields": ["sales_order_number", "shipment_reference", "package_count", "quantity_ordered", "quantity_shipped", "total_weight", "carrier"]}
+    ]
+  },
+
+  "not_configured": [
+    "Quote and Work Order fields (guide 6.7): observations only; the types are Additional candidates.",
+    "Inventory Report and Account Statement fields (guide 6.8): observations only; Future supporting.",
+    "Payslip and Employment Certificate fields: never recorded here (dataset-only, personal data).",
+    "Work Order quantity columns (stocked/scrapped) and Inventory columns (on hand/reorder level): observed, not catalogued, because those types are not core.",
+    "Collection documents: no fields; the type-specific dictionary needs samples (open).",
+    "AWB airport/flight details and other type extensions needing samples (guide 3, marked P)."
+  ]
+}
