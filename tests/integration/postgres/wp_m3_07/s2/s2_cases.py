@@ -11,7 +11,8 @@ from globiq.capabilities.trade_execution.documents.extraction_models import Extr
 from globiq.capabilities.trade_execution.documents.models import Document, DocumentVersion, Family, UploadIntent
 from globiq.capabilities.trade_execution.documents.scope_review_models import ScopeReviewCoverage
 from globiq.platform.authorization import scope_review_authority as auth
-from globiq.platform.identity.services import set_account_lock
+from globiq.platform.identity.models import SessionGrant
+from django.utils import timezone
 
 
 class ScopeReviewS2Cases(ScopeReviewCases):
@@ -134,6 +135,13 @@ class ScopeReviewS2Cases(ScopeReviewCases):
                 self.denied(side)
 
     def test_revoked_reviewer_identity(self):
-        set_account_lock(self.ex.actors["reviewer"].user_id, locked=True)
+        # Seed revocation only through the disposable custody connection.
+        # The product assertion below still runs with the restricted runner.
+        reviewer_id = self.ex.actors["reviewer"].user_id
+        with transaction.atomic(using="custody"):
+            revoked = SessionGrant.objects.using("custody").filter(
+                user_id=reviewer_id, revoked_at__isnull=True,
+            ).update(revoked_at=timezone.now())
+        self.assertGreater(revoked, 0)
         for side in self.context:
             self.denied(side)
