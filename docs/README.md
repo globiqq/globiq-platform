@@ -1,3 +1,5 @@
+<img src="../.github/assets/header-docs.png" alt="Globiq Documentation Hub" width="100%">
+
 # Globiq documentation hub
 
 Documentation must preserve source precedence, evidence status and traceability. **Do not confuse a conditional analysis baseline, an architecture candidate or a working plan with an approved implementation specification.**

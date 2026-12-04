@@ -1,3 +1,5 @@
+<img src="../.github/assets/header-apps.png" alt="Globiq Applications" width="100%">
+
 # Applications
 
 User-facing applications and the core backend belong here. This directory defines **application boundaries**, not an obligation to deploy separate microservices.

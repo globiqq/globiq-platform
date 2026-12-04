@@ -1,3 +1,5 @@
+<img src="../.github/assets/header-tests.png" alt="Globiq Quality Engineering" width="100%">
+
 # Cross-component quality engineering
 
 Expected test layers: application integration, end-to-end journeys, security/tenant isolation, contract compatibility, architectural fitness and AI evaluations. Component-local unit tests should live with their owning code.

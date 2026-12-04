@@ -1,3 +1,5 @@
+<img src="../../.github/assets/header-web.png" alt="Globiq Frontend" width="100%">
+
 # Globiq Frontend (public pages)
 
 React 18 + Vite 5 + react-router 6, plain CSS.
