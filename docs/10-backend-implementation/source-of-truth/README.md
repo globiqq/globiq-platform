@@ -19,6 +19,8 @@ This folder pins the Backend Architecture and Backend Implementation Plan source
 | [`WP-M1-02_EXECUTION_RECORD.md`](WP-M1-02_EXECUTION_RECORD.md) | WP-M1-02 (Django/DRF reference slice, L-031): environment, oracle results, mutation proofs and limitations. Candidate evidence only. |
 | [`WP-M1-03_EXECUTION_RECORD.md`](WP-M1-03_EXECUTION_RECORD.md) | WP-M1-03 (FastAPI reference slice, L-033): dependencies, oracle results, mutation proofs, differences from the Django candidate and limitations. Candidate evidence only. |
 | [`WP-M1-04_DECISION_RECORD.md`](WP-M1-04_DECISION_RECORD.md) | WP-M1-04 (framework evidence and decision, L-035): Founder-directed conditional Django/DRF path for M2, open approvals, gate reconciliation and entry conditions. Draft until verified and accepted. |
+| [`WP-M3-07_S2_GQ02_QUALIFICATION_L-050.md`](WP-M3-07_S2_GQ02_QUALIFICATION_L-050.md) | WP-M3-07 S2 GQ-02 qualification: exact five fixture pins, disposable PostgreSQL-only scope, explicit exclusions and next decision gates. |
+| [`WP-M3-07_MAPPING_ATTESTATION_S2_R1.md`](WP-M3-07_MAPPING_ATTESTATION_S2_R1.md) | Immutable S2 Mapping B attestation draft; separate Founder attestation decision remains pending and no mapping authority is granted. |
 
 ## Resolving a citation
 
