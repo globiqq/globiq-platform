@@ -4,7 +4,7 @@ This folder pins the Backend Architecture and Backend Implementation Plan source
 
 **Status:** produced under [WP-M0-01](../Backend-Implementation-Plan/04_Final_Handoff/task_packets/WP-M0-01.md) with a task-scoped go-ahead only. Founder acceptance of the plan was **PENDING** at the time; the plan was accepted on 2026-11-29, not retroactively (L-023). Independent review is **NOT_PERFORMED**. See the [approval ledger](APPROVAL_LEDGER.md) and the [execution record](WP-M0-01_EXECUTION_RECORD.md).
 
-**Current WP-M3-07 S2 state (L-050):** the five exact S2 fixtures are qualified for `WP-M3-07_S2_DISPOSABLE_POSTGRESQL_TEST_ONLY` only. Mapping B remains `NOT_QUALIFIED`; the S2 mapping-attestation record remains a draft; BE-M06/B2 and O22/B3 implementation are not authorized. This qualification grants no operational or production authority.
+**Current WP-M3-07 S2 state (L-050/L-051):** the five exact S2 fixtures are qualified for `WP-M3-07_S2_DISPOSABLE_POSTGRESQL_TEST_ONLY` only. Mapping B is Founder-attested for the exact first-party synthetic test scope under L-051; this is an authored test assignment, not proof of a real shipment or commercial relationship, a cryptographic signature, or external verification. The original S2 draft is preserved unchanged as a historical artifact. No product-side `VersionScopeLink`, B2/BE-M06, B3/O22, `LINK_READ`, live O35, operational, public, production or deployment authority is granted.
 
 | File | What it pins |
 | --- | --- |
@@ -22,7 +22,8 @@ This folder pins the Backend Architecture and Backend Implementation Plan source
 | [`WP-M1-03_EXECUTION_RECORD.md`](WP-M1-03_EXECUTION_RECORD.md) | WP-M1-03 (FastAPI reference slice, L-033): dependencies, oracle results, mutation proofs, differences from the Django candidate and limitations. Candidate evidence only. |
 | [`WP-M1-04_DECISION_RECORD.md`](WP-M1-04_DECISION_RECORD.md) | WP-M1-04 (framework evidence and decision, L-035): Founder-directed conditional Django/DRF path for M2, open approvals, gate reconciliation and entry conditions. Draft until verified and accepted. |
 | [`WP-M3-07_S2_GQ02_QUALIFICATION_L-050.md`](WP-M3-07_S2_GQ02_QUALIFICATION_L-050.md) | WP-M3-07 S2 GQ-02 qualification: exact five fixture pins, disposable PostgreSQL-only scope, explicit exclusions and next decision gates. |
-| [`WP-M3-07_MAPPING_ATTESTATION_S2_R1.md`](WP-M3-07_MAPPING_ATTESTATION_S2_R1.md) | Immutable S2 Mapping B attestation draft; separate Founder attestation decision remains pending and no mapping authority is granted. |
+| [`WP-M3-07_MAPPING_ATTESTATION_S2_R1_L-051.md`](WP-M3-07_MAPPING_ATTESTATION_S2_R1_L-051.md) | Issued L-051 Founder attestation for the exact S2 Mapping B fixture, IV-03/PV-03 digests and six selectors; first-party synthetic disposable-test scope only, with no real-world verification or implementation authority. |
+| [`WP-M3-07_MAPPING_ATTESTATION_S2_R1.md`](WP-M3-07_MAPPING_ATTESTATION_S2_R1.md) | Original S2 Mapping B attestation draft, preserved unchanged as a historical review artifact; the issued decision is recorded separately in L-051. |
 
 ## Resolving a citation
 
