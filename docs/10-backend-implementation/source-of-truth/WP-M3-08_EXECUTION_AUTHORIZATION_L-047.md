@@ -60,6 +60,7 @@ The existing O22 qualified link is specifically IV-01/PV-01. S2, S4 and S5 may b
 - `apps/api/src/globiq/platform/identity/models.py` (model registration only)
 - `apps/api/src/globiq/platform/identity/migrations/0015_comparison_run.py` (additive, history-preserving)
 - `tests/integration/postgres/wp_m3_08/**`
+- `tests/integration/postgres/wp_m2_03/membership_cases.py` (add only the new comparison table to the existing explicit disposable-test TRUNCATE reset, before its referenced link table)
 - `.github/workflows/backend-harness.yml` (one additive test job; no existing job may be removed, skipped or weakened)
 - This WP packet, the L-047 execution record and the approval/acceptance registers.
 
