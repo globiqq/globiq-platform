@@ -1,0 +1,303 @@
+{
+  "stage": "extraction",
+  "version": "0.1",
+  "status": "extracted",
+  "reason": "demo",
+  "document_id": "doc_demo",
+  "source": {
+    "local_file": "synthetic"
+  },
+  "document_identity": {
+    "document_type": "invoice",
+    "type_status": "detected"
+  },
+  "header_fields": {
+    "total_value": {
+      "field_id": "total_value",
+      "level": "header",
+      "raw_value": "2 498,12 €",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            1
+          ],
+          "quote": "2 498,12 €",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "total_before_tax": {
+      "field_id": "total_before_tax",
+      "level": "header",
+      "raw_value": "2 260,74 €",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            2
+          ],
+          "quote": "2 260,74 €",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "freight_charge": {
+      "field_id": "freight_charge",
+      "level": "header",
+      "raw_value": "56,52 €",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            3
+          ],
+          "quote": "56,52 €",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "tax_amount": {
+      "field_id": "tax_amount",
+      "level": "header",
+      "raw_value": "180,86 €",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            4
+          ],
+          "quote": "180,86 €",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "tax_rate": {
+      "field_id": "tax_rate",
+      "level": "header",
+      "raw_value": "8 %",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            5
+          ],
+          "quote": "8 %",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "currency": {
+      "field_id": "currency",
+      "level": "header",
+      "raw_value": "EUR",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            6
+          ],
+          "quote": "EUR",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "invoice_number": {
+      "field_id": "invoice_number",
+      "level": "header",
+      "raw_value": "INV-2024-53822",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            7
+          ],
+          "quote": "INV-2024-53822",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "dates_by_role.date": {
+      "field_id": "dates_by_role.date",
+      "level": "header",
+      "raw_value": "2024-08-09",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            8
+          ],
+          "quote": "2024-08-09",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "table_ids": [
+        "t1"
+      ],
+      "column_ids": [
+        "col_quantity",
+        "col_unit_price",
+        "col_discount"
+      ],
+      "rows": [
+        {
+          "row_id": "r1",
+          "page_number": 1,
+          "table_id": "t1",
+          "kind": "row",
+          "alignment": "resolved",
+          "cells": [
+            {
+              "column": "col_quantity",
+              "column_label": "col_quantity",
+              "field_id": null,
+              "raw_value": "3",
+              "state": "extracted",
+              "note": null,
+              "evidence": {
+                "document_id": "doc_demo",
+                "document_version": null,
+                "page_number": 1,
+                "block_orders": [
+                  20
+                ],
+                "quote": "3",
+                "bbox": [
+                  10.0,
+                  20.0,
+                  30.0,
+                  40.0
+                ],
+                "location_precision": "block"
+              }
+            },
+            {
+              "column": "col_unit_price",
+              "column_label": "col_unit_price",
+              "field_id": null,
+              "raw_value": "8,27 €",
+              "state": "extracted",
+              "note": null,
+              "evidence": {
+                "document_id": "doc_demo",
+                "document_version": null,
+                "page_number": 1,
+                "block_orders": [
+                  20
+                ],
+                "quote": "8,27 €",
+                "bbox": [
+                  10.0,
+                  20.0,
+                  30.0,
+                  40.0
+                ],
+                "location_precision": "block"
+              }
+            },
+            {
+              "column": "col_discount",
+              "column_label": "col_discount",
+              "field_id": null,
+              "raw_value": "–",
+              "state": "not_present",
+              "note": "a printed dash: an empty cell, not a stated zero",
+              "evidence": {
+                "document_id": "doc_demo",
+                "document_version": null,
+                "page_number": 1,
+                "block_orders": [
+                  20
+                ],
+                "quote": "–",
+                "bbox": [
+                  10.0,
+                  20.0,
+                  30.0,
+                  40.0
+                ],
+                "location_precision": "block"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

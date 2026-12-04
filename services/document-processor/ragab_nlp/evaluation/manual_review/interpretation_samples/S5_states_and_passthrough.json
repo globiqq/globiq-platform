@@ -1,0 +1,86 @@
+{
+  "stage": "extraction",
+  "version": "0.1",
+  "status": "extracted",
+  "reason": "demo",
+  "document_id": "doc_demo",
+  "source": {
+    "local_file": "synthetic"
+  },
+  "document_identity": {
+    "document_type": "invoice",
+    "type_status": "detected"
+  },
+  "header_fields": {
+    "incoterms": {
+      "field_id": "incoterms",
+      "level": "header",
+      "raw_value": null,
+      "state": "not_present",
+      "evidence": []
+    },
+    "freight_charge": {
+      "field_id": "freight_charge",
+      "level": "header",
+      "raw_value": null,
+      "state": "not_applicable",
+      "evidence": []
+    },
+    "total_value": {
+      "field_id": "total_value",
+      "level": "header",
+      "raw_value": null,
+      "state": "not_processed_failed",
+      "evidence": []
+    },
+    "supplier_name": {
+      "field_id": "supplier_name",
+      "level": "header",
+      "raw_value": "Union Sports SAS",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            4
+          ],
+          "quote": "Union Sports SAS",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "payment_terms": {
+      "field_id": "payment_terms",
+      "level": "header",
+      "raw_value": "Net 30",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            5
+          ],
+          "quote": "Net 30",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    }
+  },
+  "items": []
+}
