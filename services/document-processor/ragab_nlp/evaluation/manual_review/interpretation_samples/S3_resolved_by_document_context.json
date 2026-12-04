@@ -1,0 +1,113 @@
+{
+  "stage": "extraction",
+  "version": "0.1",
+  "status": "extracted",
+  "reason": "demo",
+  "document_id": "doc_demo",
+  "source": {
+    "local_file": "synthetic"
+  },
+  "document_identity": {
+    "document_type": "invoice",
+    "type_status": "detected"
+  },
+  "header_fields": {
+    "total_value": {
+      "field_id": "total_value",
+      "level": "header",
+      "raw_value": "1,234 €",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            1
+          ],
+          "quote": "1,234 €",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "freight_charge": {
+      "field_id": "freight_charge",
+      "level": "header",
+      "raw_value": "56,52 €",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            2
+          ],
+          "quote": "56,52 €",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "dates_by_role.date": {
+      "field_id": "dates_by_role.date",
+      "level": "header",
+      "raw_value": "02/12/2025",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            3
+          ],
+          "quote": "02/12/2025",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    },
+    "dates_by_role.order_date": {
+      "field_id": "dates_by_role.order_date",
+      "level": "header",
+      "raw_value": "02/23/2025",
+      "state": "extracted",
+      "evidence": [
+        {
+          "document_id": "doc_demo",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            4
+          ],
+          "quote": "02/23/2025",
+          "bbox": [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          "location_precision": "block"
+        }
+      ]
+    }
+  },
+  "items": []
+}

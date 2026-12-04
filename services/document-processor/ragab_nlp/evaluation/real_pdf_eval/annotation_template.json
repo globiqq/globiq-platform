@@ -1,0 +1,46 @@
+{
+  "_how_to_use": "Copy is created per document by prepare_track_b.py (annotations/<eval_id>.json). Fill it from the PDF ONLY, before looking at any pipeline output. Keep annotation files with the PDFs, outside ragab_nlp/. Remove every key starting with '_' or leave it: the runner ignores them.",
+  "eval_id": "TB-0001",
+  "file_name": "the PDF's file name, exactly as in manifest.csv",
+  "sha256": "written by prepare_track_b.py; do not edit (the runner refuses a file that changed after review)",
+  "set": "holdout",
+  "_set_values": "holdout = never used to write or tune rules (the only set that counts as independent); development = used to change a rule after its results were seen (mark it so, never move it back); synthetic_demo = generated test files, never an evaluation",
+  "review_status": "draft",
+  "_review_status_values": "draft (not scored) | reviewed (scored)",
+  "reviewer": "name or initials of the human reviewer",
+  "review_date": "YYYY-MM-DD",
+  "document_type": {
+    "true_type": "a registry id from config/document_types.json (invoice, purchase_order, packing_slip, packing_list, bill_of_lading, ...) or unknown_type when the document is not a type of the registry (then 'unresolved' is the right answer)",
+    "evidence": "what on the page shows the type, e.g. 'title COMMERCIAL INVOICE at the top of page 1'"
+  },
+  "parties": [
+    {
+      "label_text": "the printed party heading exactly as on the page (e.g. BILL TO, CONSIGNEE), or null for the issuer printed without a heading",
+      "page": 1,
+      "name_text": "the party name exactly as printed (first line of the party block; a name wrapped over two lines may be written with a space)",
+      "expected_role": "supplier_seller | buyer | shipper | consignee | manufacturer | carrier | none (the party has no commercial role, e.g. a delivery address) | ambiguous (a careful reader cannot tell from the document)",
+      "bbox": "optional [x0, y0, x1, y1] in PDF points, origin top-left, of the party block: needed to score evidence references. Read it from the 'All blocks' table of inspect_document.py's report ONLY AFTER the review is locked, or measure it in a PDF viewer"
+    }
+  ],
+  "regions": [
+    {
+      "region_type": "item_table | party | summary | metadata | document_header | section | footer",
+      "page": 1,
+      "bbox": "[x0, y0, x1, y1] in PDF points (top-left origin) covering the whole region; without it the region is not scored",
+      "expected_rows": "for item_table: the number of item rows a person counts (not header, totals or repeated headers)",
+      "notes": ""
+    }
+  ],
+  "labels": [
+    {
+      "text": "a printed heading exactly as on the page (BILL TO, Invoice No., Total)",
+      "page": 1,
+      "expected_region": "party | metadata | item_table | summary | section | document_header | footer"
+    }
+  ],
+  "labels_complete": false,
+  "_labels_complete": "true only if EVERY heading on the annotated pages is listed: label precision is computed only for such documents, otherwise N/A",
+  "ambiguity_notes": "anything a careful reader finds ambiguous (two candidate buyers, a title that fits two types, ...)",
+  "source": "where the PDF comes from and under which permission",
+  "notes": ""
+}

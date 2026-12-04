@@ -1,0 +1,98 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "interpretation_rules",
+  "rules_version": "interp-0.1.0",
+  "description": "Stage 05 Interpretation (graduation MVP): which extracted fields are interpreted, how, and under which rule ids. Read by ragab_nlp/interpretation/. Interpretation consumes Extraction output only; it never reads the PDF.",
+  "status": "MVP, provisional: engineering rules built on the owner decisions Q1-Q6 of 2026-11-28 and the documented guide rules (N1-N7). Not independently validated; synthetic evidence only.",
+  "added": "2026-11-28. Added without a config_version bump (additive file used only by Stage 05; see manifest OI-29 for the separate Stage 04 version discrepancy).",
+  "owner_decisions_2026_11_28": [
+    {"id": "Q1", "decision": "ACCEPTED", "text": "Minimal scope: typed amounts, quantities, tax rates, dates and total weight converted to kg. Names, references, descriptions, payment terms, units of measure and every other transformation stay unchanged."},
+    {"id": "Q2", "decision": "ACCEPTED", "text": "Decimal/thousands separator: infer only when the number's own structure is unambiguous, or when consistent evidence from other amounts in the same document resolves it; otherwise ambiguous, no invented number."},
+    {"id": "Q3", "decision": "ACCEPTED", "text": "Dates follow N7: a day/month date stays ambiguous unless another date of the same shape in the same document resolves the order. Year-first and explicit month-name dates are interpreted when valid."},
+    {"id": "Q4", "decision": "ACCEPTED", "text": "No ISO code is inferred from a bare symbol. EUR, USD and GBP symbols stay ambiguous. Explicitly printed ISO codes and supported written currency names are recognised."},
+    {"id": "Q5", "decision": "DEFERRED", "text": "Quantity x unit price and subtotal/tax/freight consistency checks are NOT implemented in the MVP. Recorded as deferred enhancements."},
+    {"id": "Q6", "decision": "ACCEPTED", "text": "Extraction states are preserved. A separate interpretation_status is added, with the raw value, source references, applied rule id and rule version. An extracted value is never modified and an ambiguous result is never turned into a confirmed one."}
+  ],
+  "interpretation_statuses": {
+    "interpreted": "A typed value was derived from the raw value by a named rule.",
+    "ambiguous": "More than one reading remains (or the extraction itself was ambiguous); no value is chosen. Alternatives are kept.",
+    "not_present": "Extraction found the field absent (or a printed dash: an empty cell, never zero).",
+    "not_applicable": "Extraction marked the field as not applicable. Interpretation never invents this status.",
+    "unsupported": "A value exists but no approved rule can interpret it (format, unit, field), or the extraction state was unexpected. The raw value is kept.",
+    "invalid": "A rule establishes that the value cannot be valid (for example 31/04/2025, a tax rate above 100%).",
+    "passed_through": "A field outside the interpretation scope: kept exactly as extracted.",
+    "not_processed": "Extraction could not process the page (not_processed_failed); nothing is interpreted. Never reported as not_present."
+  },
+  "scope": {
+    "header_amount_fields": ["total_value", "subtotal", "total_before_tax", "total_after_tax", "tax_amount", "freight_charge", "declared_value"],
+    "header_count_fields": ["package_count"],
+    "header_percent_fields": ["tax_rate"],
+    "header_currency_fields": ["currency"],
+    "header_date_prefix": "dates_by_role.",
+    "header_date_fields": ["receipt_date"],
+    "header_total_weight_fields": ["total_weight"],
+    "header_weight_unsupported_fields": ["net_weight", "gross_weight"],
+    "item_amount_columns": ["col_unit_price", "col_amount", "col_discount", "col_declared_value"],
+    "item_quantity_columns": ["col_quantity", "col_ordered", "col_shipped", "col_backordered", "col_received", "col_rejected", "col_accepted"],
+    "item_weight_unsupported_columns": ["col_weight"],
+    "note": "Every other header field and item column (names, references, ids, descriptions, item codes, units of measure, payment terms, carrier, tracking, Incoterms, credit reason, tax column) is passed through unchanged."
+  },
+  "rules": [
+    {"id": "INT-A1", "basis": "D+P", "ref": "N1, N6, Q2", "text": "An amount is read from its own structure: with both ',' and '.', the last one is the decimal mark and the other a valid thousands mark; a single mark followed by 1, 2 or 4+ digits is a decimal mark; repeated marks or spaces in groups of three are thousands marks."},
+    {"id": "INT-A2", "basis": "D+P", "ref": "N6, Q2", "text": "A single mark followed by exactly three digits ('1,234') is structurally ambiguous. It is resolved only if every unambiguous amount of the same document uses one decimal mark; if the document gives no evidence or conflicting evidence the result is ambiguous with both readings listed."},
+    {"id": "INT-A3", "basis": "G", "ref": "N2, guide 6.4", "text": "A printed dash alone is an empty cell, never zero (Extraction reports it as not_present; Interpretation keeps that)."},
+    {"id": "INT-A4", "basis": "D", "ref": "Q1", "text": "Signed numbers ('-5', '+5'), several numbers in one value, or an unrecognised layout are unsupported: no approved rule, no value invented."},
+    {"id": "INT-Q1", "basis": "D+G", "ref": "guide 6.4, Q1", "text": "A quantity or count is read as a number with the same separator policy. The unit of measure is NOT interpreted (it stays in its own column, unchanged). Separate quantity columns (ordered, shipped, received...) stay separate fields."},
+    {"id": "INT-P1", "basis": "D", "ref": "Q1", "text": "A tax rate such as '8,2 %' or '20%' is read as a percentage number (8.2, 20)."},
+    {"id": "INT-P2", "basis": "D", "ref": "Q1", "text": "A percentage below 0 or above 100 is invalid."},
+    {"id": "INT-D1", "basis": "D+P", "ref": "N7, Q3", "text": "A year-first date (2023-08-07) or a date with an explicit month name (5 Mar 2025, 1 janvier 2025) is interpreted when it is a valid calendar date. A numeric day/month date is interpreted when only one order gives a valid date, or both orders give the same date."},
+    {"id": "INT-D2", "basis": "D+P", "ref": "N7, Q3", "text": "A numeric date whose two orders both give valid, different dates is resolved only by another numeric date of the same shape (same separator) in the same document that allows exactly one order (02/23/2025 allows only month/day)."},
+    {"id": "INT-D3", "basis": "D+P", "ref": "N7, Q3", "text": "Otherwise the date is ambiguous: both candidate dates are kept, none is chosen. The language or locale of the document is never used to choose."},
+    {"id": "INT-D4", "basis": "D", "ref": "Q3", "text": "A date that is not valid under any reading (31/04/2025, 2025-02-30) is invalid."},
+    {"id": "INT-C1", "basis": "D+G", "ref": "N5, Q4, guide 2 #6", "text": "A currency is recognised when an ISO 4217 code of the supported list is printed with the value ('56.52 EUR')."},
+    {"id": "INT-C2", "basis": "D+G", "ref": "N5, Q4", "text": "A written currency name that identifies exactly one currency ('euros', 'pound sterling') is recognised. A name shared by several currencies ('dollar', 'pound', 'franc') is ambiguous."},
+    {"id": "INT-C3", "basis": "D+G", "ref": "N5, Q4", "text": "A bare symbol ($, euro sign, pound sign, yen sign) never establishes a currency: it stays ambiguous and is kept as printed. No currency is inferred from the company, country, language or another amount."},
+    {"id": "INT-C4", "basis": "D", "ref": "Q4", "text": "A document-level currency code is NOT propagated to amounts printed with a bare symbol (no approved rule); it is only recorded in the context."},
+    {"id": "INT-W1", "basis": "D", "ref": "Total Weight decision 2026-11-20", "text": "Total weight with unit kg is interpreted in kg (factor 1); raw value and raw unit are kept."},
+    {"id": "INT-W2", "basis": "D", "ref": "Total Weight decision 2026-11-20", "text": "Total weight in a metric tonne is converted (x1000) only when the document says so explicitly ('metric ton', 'tonne')."},
+    {"id": "INT-W3", "basis": "D", "ref": "Total Weight decision 2026-11-20", "text": "A bare 't', 'ton' or 'tons' is ambiguous (short or long ton): no conversion."},
+    {"id": "INT-W4", "basis": "D", "ref": "Total Weight decision 2026-11-20", "text": "A missing unit is never kg: the value is ambiguous and no kg value is produced."},
+    {"id": "INT-W5", "basis": "D", "ref": "Total Weight decision 2026-11-20", "text": "A unit outside the approved table (g, lb, oz...) is unsupported: no conversion, raw value and unit kept; the reason is recorded. The table is not extended without approval (OI-07)."},
+    {"id": "INT-W6", "basis": "D", "ref": "Total Weight decision 2026-11-20", "text": "Net weight, gross weight and item-level weight columns are NOT Total Weight and have no approved conversion rule: they are unsupported (raw kept) when present."},
+    {"id": "INT-X1", "basis": "D", "ref": "Q1", "text": "Fields outside the scope are passed through exactly as extracted."},
+    {"id": "INT-S1", "basis": "D", "ref": "Q6, FS1-FS3", "text": "Extraction states carry over: not_present -> not_present; not_applicable -> not_applicable; not_processed_failed -> not_processed; ambiguous -> ambiguous (never promoted); any unexpected state -> unsupported."}
+  ],
+  "currency": {
+    "iso_codes": ["EUR", "USD", "GBP", "CHF", "AUD", "CAD", "NZD", "JPY", "CNY", "HKD", "SGD", "KRW", "INR", "SEK", "NOK", "DKK", "PLN", "CZK", "HUF", "RON", "BGN", "TRY", "RUB", "UAH", "AED", "SAR", "QAR", "KWD", "EGP", "MAD", "TND", "DZD", "ZAR", "NGN", "KES", "BRL", "MXN", "ARS", "CLP", "THB", "IDR", "MYR", "ILS", "PKR"],
+    "written_names": {
+      "euro": "EUR", "euros": "EUR", "us dollar": "USD", "us dollars": "USD", "united states dollar": "USD", "united states dollars": "USD",
+      "pound sterling": "GBP", "pounds sterling": "GBP", "british pound": "GBP", "british pounds": "GBP", "swiss franc": "CHF", "swiss francs": "CHF", "franc suisse": "CHF", "francs suisses": "CHF",
+      "canadian dollar": "CAD", "canadian dollars": "CAD", "australian dollar": "AUD", "australian dollars": "AUD", "dollar americain": "USD", "dollars americains": "USD"
+    },
+    "ambiguous_names": ["dollar", "dollars", "pound", "pounds", "franc", "francs", "dinar", "dinars", "dirham", "dirhams", "livre", "livres", "peso", "pesos"],
+    "symbols": ["$", "€", "£", "¥"]
+  },
+  "weights": {
+    "kg": ["kg", "kgs", "kilogram", "kilograms", "kilogramme", "kilogrammes"],
+    "metric_tonne_explicit": ["metric ton", "metric tons", "metric tonne", "metric tonnes", "tonne", "tonnes", "tonne metrique", "tonnes metriques"],
+    "ambiguous_bare": ["t", "ton", "tons"],
+    "recognised_but_unsupported": ["g", "gr", "gram", "grams", "gramme", "grammes", "mg", "lb", "lbs", "pound", "pounds", "oz", "ounce", "ounces", "st", "stone"],
+    "factor_to_kg": {"kg": "1", "metric_tonne": "1000"}
+  },
+  "dates": {
+    "month_names": {
+      "jan": 1, "janv": 1, "january": 1, "janvier": 1, "feb": 2, "fev": 2, "fevr": 2, "february": 2, "fevrier": 2, "mar": 3, "march": 3, "mars": 3,
+      "apr": 4, "avr": 4, "april": 4, "avril": 4, "may": 5, "mai": 5, "jun": 6, "june": 6, "juin": 6, "jul": 7, "juil": 7, "july": 7, "juillet": 7,
+      "aug": 8, "august": 8, "aout": 8, "sep": 9, "sept": 9, "september": 9, "septembre": 9, "oct": 10, "october": 10, "octobre": 10,
+      "nov": 11, "november": 11, "novembre": 11, "dec": 12, "december": 12, "decembre": 12
+    }
+  },
+  "deferred_enhancements": [
+    {"id": "DEF-1", "text": "Quantity x unit price = line amount consistency check (owner decision Q5, 2026-11-28)."},
+    {"id": "DEF-2", "text": "Subtotal + tax + freight = total consistency check (Q5)."},
+    {"id": "DEF-3", "text": "Weight units beyond kg and an explicitly worded metric tonne (OI-07), and net/gross weight conversion."},
+    {"id": "DEF-4", "text": "Signed numbers (credit-note direction), parenthesised negatives, ranges and periods."},
+    {"id": "DEF-5", "text": "Propagating a document-level currency code to bare-symbol amounts (needs an approved rule)."},
+    {"id": "DEF-6", "text": "Currency from a bare symbol under an explicit owner exception (for example the euro sign)."}
+  ]
+}

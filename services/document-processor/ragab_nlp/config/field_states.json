@@ -1,0 +1,38 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "field_states",
+  "description": "The six field reading/availability states and the rules that keep them separate from comparison results and human decisions.",
+  "basis_source": {
+    "document": "documentation/07_AI_Team_Guides/05_REQUESTED_FIELDS_SHARED_GUIDE.md",
+    "guide_version": "0.7",
+    "sections": ["4"],
+    "also": ["documentation/07_AI_Team_Guides/01_RAGAB_NLP_DOCUMENT_GUIDE.md (Availability)", "documentation/07_AI_Team_Guides/07_DOCUMENT_AGENT_UI_OUTPUT_GUIDE.md section 4"]
+  },
+  "basis": "P",
+  "status": "proposed state names (the guide labels them P); the distinction between the five meanings is a documented requirement",
+  "implementation_status": "configuration only; no code assigns states yet",
+
+  "states": [
+    {"id": "extracted", "label": "Extracted", "meaning": "A value could be read and its source identified.", "example": "Quantity: 100 Cartons", "carries_value": true, "requires_evidence": true},
+    {"id": "not_present", "label": "Not present", "meaning": "The relevant part was examined and the field did not appear.", "example": "No PO reference in the Invoice version that was read", "carries_value": false, "requires_evidence": false, "note": "Only valid after the part was actually inspected. A failed or unprocessed part is Not processed / Failed, not Not present."},
+    {"id": "unreadable", "label": "Unreadable", "meaning": "The field's location exists but it cannot be read.", "example": "A stamp covering the weight", "carries_value": false, "requires_evidence": true, "note": "Location of the unreadable part is recorded when available. A candidate for return to the OCR/CV path or a human reviewer."},
+    {"id": "ambiguous", "label": "Ambiguous", "meaning": "More than one plausible interpretation.", "example": "100 vs 1000; a date such as 03/04; a bare '$'; a bare 't'/'ton'/'tons' weight unit; an unproven Receipt subtype", "carries_value": true, "requires_evidence": true, "requires_ambiguity_reason": true, "note": "The raw value is kept. A human confirmation request does not by itself mean the field is wrong."},
+    {"id": "not_applicable", "label": "Not applicable", "meaning": "The field does not apply to this document/case.", "example": "Vessel name on an air-transport document that names no vessel", "carries_value": false, "requires_evidence": false},
+    {"id": "not_processed_failed", "label": "Not processed / Failed", "meaning": "The relevant reading could not be performed.", "example": "A missing page or a processing failure", "carries_value": false, "requires_evidence": false, "requires_reason": true, "note": "Never reported as Not present. A partial result is still delivered with the failed part marked."}
+  ],
+
+  "rules": [
+    {"id": "FS1", "basis": "G", "rule": "A missing value is not zero. A missing value never becomes 0, an empty string match, or a default."},
+    {"id": "FS2", "basis": "G", "rule": "A state describes field reading/availability only. It is separate from a comparison result (comparison_pairs.json) and from a human review decision."},
+    {"id": "FS3", "basis": "G", "rule": "If a PDF has no useful text layer, do not record every field as missing from the document: it may be a scanned file and needs the OCR/CV path. A mixed page does not drop its non-text parts."},
+    {"id": "FS4", "basis": "G", "rule": "An unreadable location is never reported as a field that is not present."},
+    {"id": "FS5", "basis": "G", "rule": "A value that needs the eye is returned to the OCR/CV path or the reviewer; it is not corrected by guessing."},
+    {"id": "FS6", "basis": "G", "rule": "Do not move a value from the other document into the extraction slot as if it had been read from the original."},
+    {"id": "FS7", "basis": "G", "rule": "A header cell that has a label but no value (e.g. 'Authorized signature') is Not present; it does not take the value of the neighbouring block."}
+  ],
+
+  "separate_domains": [
+    {"id": "comparison_result", "defined_in": "comparison_pairs.json"},
+    {"id": "human_review_decision", "defined_in": "record_requirements.json (human_correction); the decision itself comes from a user action in the application, never from NLP/OCR"}
+  ]
+}

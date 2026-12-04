@@ -1,0 +1,25 @@
+{
+  "schema_version": "ocr_request/0.1",
+  "document_id": "d_9f2c41a7b3e8",
+  "languages": ["en", "fr"],
+  "pages": [
+    {
+      "page_number": 1,
+      "image_file": "d_9f2c41a7b3e8/p0001.png",
+      "image": {"format": "png", "width": 1240, "height": 1755, "dpi": 150},
+      "rotation_applied_deg": 0
+    },
+    {
+      "page_number": 2,
+      "image_file": "d_9f2c41a7b3e8/p0002.png",
+      "image": {"format": "png", "width": 1240, "height": 1755, "dpi": 150},
+      "rotation_applied_deg": 0
+    },
+    {
+      "page_number": 3,
+      "image_file": "d_9f2c41a7b3e8/p0003.png",
+      "image": {"format": "png", "width": 1240, "height": 1755, "dpi": 150},
+      "rotation_applied_deg": 0
+    }
+  ]
+}

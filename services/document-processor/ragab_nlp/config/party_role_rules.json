@@ -1,0 +1,55 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "party_role_rules",
+  "description": "Rules Understanding Phase 3 (understanding/party_roles.py) uses to give a party REGION a commercial role. Two separate steps: (1) a party heading (label_vocabulary.json, kind party_label) names its region, for example a billing party; (2) a role is given only from an explicit role heading (CONSIGNEE, SUPPLIER, ...) or from a document-type convention listed here. A position on the page never decides a role on its own, and nothing here merges two roles.",
+  "basis": "P",
+  "status": "proposal, not approved. The document-type conventions are the sample table of guide 05 section 6.2, which the guide itself calls sample-specific and to be verified on more samples before it becomes a rule. They were checked against the generator labels of the cached dataset documents (README section 11.3); that is a template-generated dataset, so the check is not a verification on real trade documents.",
+  "basis_source": {"document": "documentation/07_AI_Team_Guides/05_REQUESTED_FIELDS_SHARED_GUIDE.md", "guide_version": "0.7", "sections": ["6.2"], "also": "field_catalog.json party_roles (roles and rules)"},
+  "roles": ["supplier_seller", "buyer", "shipper", "consignee", "manufacturer", "carrier"],
+  "label_semantics": {
+    "bill_to": {"semantic": "billing_party", "explicit_role": null, "note": "A billing party. Not universal proof of the buyer: a role comes only from a document-type convention."},
+    "ship_to": {"semantic": "delivery_party", "explicit_role": null, "note": "A delivery address. Never the buyer by itself and never the consignee by itself."},
+    "deliver_to": {"semantic": "delivery_party", "explicit_role": null},
+    "customer": {"semantic": "customer_party", "explicit_role": null},
+    "supplier": {"semantic": "named_supplier", "explicit_role": "supplier_seller"},
+    "vendor": {"semantic": "named_supplier", "explicit_role": "supplier_seller", "note": "'Vendor' is read as the Supplier / Seller role name (proposal)."},
+    "seller": {"semantic": "named_supplier", "explicit_role": "supplier_seller"},
+    "buyer": {"semantic": "named_buyer", "explicit_role": "buyer"},
+    "consignee": {"semantic": "consignee", "explicit_role": "consignee"},
+    "carrier": {"semantic": "carrier", "explicit_role": "carrier"},
+    "shipper": {"semantic": "shipper", "explicit_role": "shipper"},
+    "manufacturer": {"semantic": "manufacturer", "explicit_role": "manufacturer"}
+  },
+  "type_conventions": {
+    "invoice": {"issuer": "supplier_seller", "bill_to": "buyer", "source": "guide 05 6.2 row 1"},
+    "credit_note": {"issuer": "supplier_seller", "bill_to": "buyer", "source": "guide 05 6.2 row 1"},
+    "quote": {"issuer": "supplier_seller", "bill_to": "buyer", "source": "guide 05 6.2 row 1"},
+    "account_statement": {"issuer": "supplier_seller", "bill_to": "buyer", "source": "guide 05 6.2 row 1"},
+    "packing_slip": {"issuer": "supplier_seller", "bill_to": "buyer", "source": "guide 05 6.2 row 1 (SHIP TO is a separate delivery party)"},
+    "purchase_order": {"issuer": "buyer", "source": "guide 05 6.2 row 2 (FOURNISSEUR = supplier, ADRESSE DE LIVRAISON = delivery party)"},
+    "goods_received_note": {"issuer": null, "issuer_semantic": "receiving_party", "source": "guide 05 6.2 row 3: the issuer is the company receiving the goods; whether it is the buyer is not stated, so no role is given"},
+    "shipping_order": {"issuer": "shipper", "source": "guide 05 6.2 row 4: the issuer is the sender (shipper); DESTINATAIRE = consignee, TRANSPORTEUR = carrier. A shipper is not assumed to be the supplier"}
+  },
+  "issuer_evidence": {
+    "note": "The issuer is the party that prints the document header without a party heading. Its block is chosen from evidence, never from position alone: only blocks above the first party heading / item table / metadata band of the first readable page are candidates, and a candidate needs at least two of the evidence kinds below to be 'resolved'; otherwise the result is 'ambiguous' (several candidates) or 'unresolved'.",
+    "kinds": ["contact_block_nearby", "legal_form", "name_repeated_elsewhere"],
+    "legal_forms": ["ltd", "limited", "inc", "corp", "corporation", "co", "llc", "plc", "sa", "sas", "sarl", "srl", "gmbh", "ag", "bv", "nv", "spa", "pty", "lp", "llp", "sprl"],
+    "contact_markers": ["@", "www", "phone", "tel", "fax"],
+    "contact_search_below_pt": 60.0
+  },
+  "association": {
+    "value_gap_pt": 18.0,
+    "column_tolerance_pt": 15.0,
+    "right_of_label_max_pt": 150.0,
+    "tie_tolerance_pt": 2.0,
+    "note": "Operational values chosen here from train documents (a party heading sits 4-6 pt above its block)."
+  },
+  "never": [
+    "consignee is not the buyer (guide 01, field_catalog party_roles)",
+    "a shipper is not assumed to be the supplier",
+    "a manufacturer is not the supplier unless a heading says so",
+    "a carrier is neither supplier nor consignee",
+    "SHIP TO / DELIVER TO never give the buyer role",
+    "an unresolved document type gives no convention-based role"
+  ]
+}

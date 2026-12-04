@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "ocr_response/0.1",
+  "title": "OCR handoff response, interface 0.1 (starting proposal, not a final project contract)",
+  "description": "Written by the OCR/CV side. OCR output only: recognized text, line-level blocks, reading order, image-pixel coordinates, the engine's own confidence when it has one, and image-condition flags. No document type, fields, entities, tables, rows, cells or interpretation. Structural rules only; the validator additionally checks document id, requested pages, duplicates, image size, reading_order uniqueness and warnings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_id", "engine", "pages"],
+  "properties": {
+    "schema_version": {"const": "ocr_response/0.1"},
+    "document_id": {"type": "string", "pattern": "^d_[0-9a-f]{12}$", "description": "Echo of the request's document_id."},
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "confidence_semantics": {"type": ["string", "null"], "minLength": 1, "description": "What the engine's confidence number means (scale, unit, level), or null when it produces none or the meaning is unknown."},
+        "low_confidence_rule": {"type": ["string", "null"], "minLength": 1, "description": "The engine-specific rule that sets the low_confidence flag, or null when the flag is never set. There is no universal threshold."}
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page_number", "status", "failure", "image", "quality_flags", "blocks"],
+        "properties": {
+          "page_number": {"type": "integer", "minimum": 1},
+          "status": {"enum": ["text_found", "no_text_found", "failed"]},
+          "failure": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["code", "message"],
+            "properties": {"code": {"type": "string", "minLength": 1}, "message": {"type": "string", "minLength": 1}}
+          },
+          "image": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["width", "height", "coordinate_system"],
+            "properties": {
+              "width": {"type": "integer", "minimum": 1},
+              "height": {"type": "integer", "minimum": 1},
+              "coordinate_system": {"const": "image_pixels_top_left"}
+            }
+          },
+          "quality_flags": {"type": "array", "items": {"type": "string"}, "description": "Image condition only. Known: skewed, rotated, blurry, low_contrast, cropped_edge, occluded, unreadable_region."},
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["block_id", "reading_order", "level", "text", "bbox", "confidence", "quality_flags"],
+              "properties": {
+                "block_id": {"type": "string", "minLength": 1},
+                "reading_order": {"type": "integer", "minimum": 0},
+                "level": {"enum": ["line", "word"]},
+                "text": {"type": "string", "description": "Recognized text exactly as read. Never normalized or corrected."},
+                "bbox": {"type": ["array", "null"], "minItems": 4, "maxItems": 4, "items": {"type": "number"}, "description": "[x0, y0, x1, y1] in image pixels, origin top-left, y grows downward; null when unavailable."},
+                "confidence": {"type": ["number", "null"], "description": "The engine's own number on its own scale, or null. Never invented."},
+                "quality_flags": {"type": "array", "items": {"type": "string"}, "description": "Known: low_confidence, occluded, unreadable_region."}
+              }
+            }
+          }
+        },
+        "allOf": [
+          {"if": {"properties": {"status": {"const": "text_found"}}}, "then": {"properties": {"failure": {"type": "null"}, "image": {"type": "object"}, "blocks": {"minItems": 1}}}},
+          {"if": {"properties": {"status": {"const": "no_text_found"}}}, "then": {"properties": {"failure": {"type": "null"}, "image": {"type": "object"}, "blocks": {"maxItems": 0}}}},
+          {"if": {"properties": {"status": {"const": "failed"}}}, "then": {"properties": {"failure": {"type": "object"}, "blocks": {"maxItems": 0}}}}
+        ]
+      }
+    }
+  }
+}

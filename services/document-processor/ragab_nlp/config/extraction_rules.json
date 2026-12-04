@@ -1,0 +1,91 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "extraction_rules",
+  "description": "Rules of Stage 04 Extraction (ragab_nlp/extraction/). They say which printed heading (a label id of label_vocabulary.json) feeds which field of field_catalog.json on which document type, which item-table column feeds which item field, and which fields each supported type covers. Extraction returns RAW values as printed, with their source references; it never normalizes, converts, infers a currency or reconciles totals.",
+  "basis": "P",
+  "status": "proposal, version 0.1 of Extraction. Written from TRAIN-split dataset documents only (Phase 3 census, label_vocabulary.json phase3_and_extraction_additions); validated on held-out validation and test documents against generator labels (README section 11.3). Not approved; not checked on real trade documents.",
+  "supported_types": ["invoice", "purchase_order", "packing_slip", "shipping_order", "credit_note", "goods_received_note"],
+  "supported_types_note": "Implementation order requested by the owner (2026-11-22): the types with text-layer samples and an approved comparison pair. Receipt (subtypes pending, OI-06), quote, work order, account statement, inventory report and the types without dataset samples are NOT supported: their fields are reported as not covered, never as absent.",
+  "document_number_field": {
+    "invoice": "invoice_number", "purchase_order": "po_number", "credit_note": "credit_note_reference",
+    "goods_received_note": "grn_reference", "packing_slip": null, "shipping_order": null,
+    "note": "The document's own number always goes to document_identity.document_reference (record_requirements). It also fills a typed field only where field_catalog.json has one for that type; packing slips and shipping orders have none."
+  },
+  "header_labels": {
+    "lbl_number": {"field": "document_number"},
+    "lbl_date": {"field": "dates_by_role", "role": "date"},
+    "lbl_order_date": {"field": "dates_by_role", "role": "order_date"},
+    "lbl_due_date": {"field": "dates_by_role", "role": "due_date"},
+    "lbl_delivery_date": {"field": "dates_by_role", "role": "delivery_or_pickup_date"},
+    "lbl_pickup_date": {"field": "dates_by_role", "role": "delivery_or_pickup_date"},
+    "lbl_deliver_by": {"field": "dates_by_role", "role": "deliver_by_date"},
+    "lbl_customer_id": {"field": "customer_or_account_id"},
+    "lbl_account_no": {"field": "customer_or_account_id"},
+    "lbl_tracking_no": {"field": "tracking_number"},
+    "lbl_po_reference": {"field": "po_number", "note": "On a purchase order the PO's OWN number comes from lbl_number; this heading is a reference to a PO on another document."},
+    "lbl_order_no": {"field": "sales_order_number", "note": "Never po_number (guide 6.3)."},
+    "lbl_original_invoice": {"field": "original_invoice_reference", "note": "On a credit note this is the referenced invoice, not the credit note's own number and not invoice_number."},
+    "lbl_reason": {"field": "credit_reason"},
+    "lbl_payment_terms": {"field": "payment_terms"},
+    "lbl_subtotal": {"field": "subtotal"},
+    "lbl_total": {"field": "total_value", "scope": "as printed under 'Total'"},
+    "lbl_total_ht": {"field": "total_before_tax"},
+    "lbl_total_ttc": {"field": "total_after_tax", "also": "total_value", "scope": "Total TTC (all taxes included), the document's final total as printed", "note": "Filling total_value from 'Total TTC' is a proposal; 'Total HT' never fills total_value."},
+    "lbl_freight": {"field": "freight_charge"},
+    "lbl_tax": {"field": "tax_amount", "residue_field": "tax_rate", "note": "The rate printed on the heading line ('Tax 8%') is kept as tax_rate."},
+    "lbl_packages": {"field": "package_count", "note": "A package count; never an item quantity."},
+    "lbl_total_weight": {"field": "total_weight", "note": "Total Weight: a separate field, never Net or Gross (owner decision 2026-11-20)."},
+    "lbl_declared_value": {"field": "declared_value", "note": "Never total_value (guide 6.4)."},
+    "lbl_incoterms": {"field": "incoterms"},
+    "lbl_net_weight": {"field": "net_weight"},
+    "lbl_gross_weight": {"field": "gross_weight"},
+    "lbl_freight_terms": {"field": null, "note": "Not a catalogued field; 'Collect'/'Port dû' are not Incoterms (guide 6.4)."},
+    "lbl_units_on_hand": {"field": null, "note": "Kept with its raw heading only (guide 6.4)."},
+    "lbl_salesperson": {"field": null},
+    "lbl_requested_by": {"field": null},
+    "lbl_total_ordered": {"field": null, "note": "Summary of an item column; not a catalogued header field."},
+    "lbl_total_received": {"field": null}, "lbl_total_rejected": {"field": null}, "lbl_total_accepted": {"field": null}
+  },
+  "party_fields": {
+    "supplier_name": "supplier_seller", "buyer_name": "buyer", "carrier": "carrier", "consignee": "consignee",
+    "note": "Party names come from Understanding Phase 3 roles (config/party_role_rules.json). The raw value is the first line of the party block; an address is not part of the name."
+  },
+  "item_columns": {
+    "col_item_code": {"field": "item_code", "shapes": ["code"]},
+    "col_description": {"field": "item_description", "shapes": ["text"], "multi_line": true},
+    "col_quantity": {"field": "quantity", "shapes": ["number", "dash"]},
+    "col_unit": {"field": "uom", "shapes": ["unit_token", "text", "range", "dash"], "multi_line": true, "note": "Train packing slips print short units ('EA') and packaging texts ('24 - 12 oz bottles') in this column; both are kept as written."},
+    "col_unit_price": {"field": "unit_price", "shapes": ["money", "number", "dash"]},
+    "col_discount": {"field": null, "shapes": ["money", "percent", "number", "dash"], "by_shape": {"percent": "discount_percent", "money": "discount_amount"}, "note": "A discount amount is not a discount percentage; a number without % or currency stays unassigned."},
+    "col_tax": {"field": null, "shapes": ["percent", "money", "number", "dash"], "by_shape": {"percent": "tax_rate", "money": "tax_amount"}},
+    "col_amount": {"field": null, "shapes": ["money", "number", "dash"], "note": "Row amount as printed. field_catalog.json has no line-total field, so none is invented; the cell is kept under its column."},
+    "col_ordered": {"field": "quantity_ordered", "shapes": ["number", "dash"]},
+    "col_shipped": {"field": "quantity_shipped", "shapes": ["number", "dash"]},
+    "col_backordered": {"field": null, "shapes": ["number", "dash"]},
+    "col_received": {"field": "quantity_received", "shapes": ["number", "dash"]},
+    "col_rejected": {"field": "quantity_rejected", "shapes": ["number", "dash"]},
+    "col_accepted": {"field": "quantity_accepted", "shapes": ["number", "dash"]},
+    "col_weight": {"field": null, "shapes": ["number", "dash"], "note": "An item weight column: whether it is net or gross is not stated, so neither field is filled (field_catalog total_weight note)."},
+    "col_declared_value": {"field": null, "shapes": ["money", "number", "dash"], "note": "Item-level declared value; field_catalog.json declared_value is a header field."},
+    "unknown": {"field": null, "shapes": ["any"]}
+  },
+  "shapes_note": "Cell shapes are recognised only to decide which column a cell CAN belong to; they never give a value its meaning. code = no space, at least 3 characters, a digit and a letter or a hyphen; number = digits with separators; money = a number with a currency symbol or a 3-letter code; percent; range = 'N - N' (only the unit column accepts it: '20 - 450' wrapped over two lines); dash = a printed '-'/'–'/'—' (an empty cell, not a stated zero); unit_token = 1-5 letters; text = contains a letter.",
+  "incoterms_codes": {
+    "codes": ["EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP", "DAT"],
+    "basis": "G (ICC Incoterms 2020 rules, plus DAT from the 2010 edition)",
+    "rule": "Incoterms is extracted only under an Incoterms heading. A code found elsewhere in the text without the heading is reported as an ambiguous candidate, never as extracted. 'Collect', 'Port dû', 'Conditions de transport' and payment terms are never Incoterms (guide 6.4)."
+  },
+  "currency": {
+    "symbols": ["$", "€", "£", "¥"],
+    "rule": "The currency is read from the amount as printed. A 3-letter code next to the amount is extracted as written; a bare symbol is reported as ambiguous ('$' does not establish USD, guide 6.4 and record_requirements field_instance). Different symbols on different amounts give 'ambiguous'. No currency is inferred from the company, country or locale."
+  },
+  "type_coverage": {
+    "invoice": {"header": ["document_reference", "invoice_number", "dates_by_role", "customer_or_account_id", "po_number", "sales_order_number", "supplier_name", "buyer_name", "subtotal", "freight_charge", "tax_amount", "tax_rate", "total_value", "total_before_tax", "total_after_tax", "currency", "payment_terms", "incoterms"], "item": ["item_code", "item_description", "quantity", "uom", "unit_price"]},
+    "credit_note": {"header": ["document_reference", "credit_note_reference", "dates_by_role", "customer_or_account_id", "original_invoice_reference", "credit_reason", "supplier_name", "buyer_name", "subtotal", "freight_charge", "tax_amount", "tax_rate", "total_value", "total_before_tax", "total_after_tax", "currency", "incoterms"], "item": ["item_code", "item_description", "quantity", "uom", "unit_price"]},
+    "purchase_order": {"header": ["document_reference", "po_number", "dates_by_role", "customer_or_account_id", "supplier_name", "buyer_name", "carrier", "subtotal", "freight_charge", "tax_amount", "tax_rate", "total_value", "total_before_tax", "total_after_tax", "currency", "payment_terms", "incoterms"], "item": ["item_code", "item_description", "quantity", "uom", "unit_price"]},
+    "packing_slip": {"header": ["document_reference", "dates_by_role", "customer_or_account_id", "po_number", "sales_order_number", "supplier_name", "buyer_name", "carrier", "tracking_number", "package_count", "total_weight", "net_weight", "gross_weight"], "item": ["item_code", "item_description", "uom", "quantity_ordered", "quantity_shipped", "quantity"]},
+    "shipping_order": {"header": ["document_reference", "dates_by_role", "sales_order_number", "carrier", "consignee", "package_count", "total_weight", "net_weight", "gross_weight", "declared_value", "freight_charge", "incoterms"], "item": ["item_code", "item_description", "quantity", "uom"]},
+    "goods_received_note": {"header": ["document_reference", "grn_reference", "dates_by_role", "po_number", "supplier_name", "carrier"], "item": ["item_code", "item_description", "quantity_ordered", "quantity_received", "quantity_rejected", "quantity_accepted", "quantity"]},
+    "note": "A field listed for a type is SUPPORTED: if none of its headings is found on fully processed pages it is reported not_present (with that basis). A field not listed is NOT COVERED: no state is claimed. buyer_name is not covered on a GRN (its issuer is the receiving party) and supplier_name/buyer_name are not covered on a shipping order (a shipper is not the supplier, a consignee is not the buyer)."
+  }
+}

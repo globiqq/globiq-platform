@@ -1,0 +1,398 @@
+{
+ "test__invoice__1274": {
+  "note": "invoice, French layout",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (test__invoice__1274)",
+  "true_type": "invoice",
+  "answer_key_values": {
+   "document_reference": "INV-2024-53822",
+   "supplier_name": "Union Sports SAS",
+   "buyer_name": "Derrick Gomez",
+   "total_value": "2 498,12 €"
+  },
+  "answer_key_items": {
+   "count": 3,
+   "first_description": "Road-250 Black, 44",
+   "first_quantity": "1"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "invoice",
+  "ml_probability": 0.3128,
+  "pipeline_values": {
+   "document_reference": "INV-2024-53822",
+   "supplier_name": "Union Sports SAS",
+   "buyer_name": "Derrick Gomez",
+   "total_value": "2 498,12 €"
+  },
+  "pipeline_states": {
+   "document_reference": "extracted",
+   "supplier_name": "extracted",
+   "buyer_name": "extracted",
+   "total_value": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 3,
+   "ambiguous": 0
+  }
+ },
+ "test__invoice__1459": {
+  "note": "invoice, second layout",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (test__invoice__1459)",
+  "true_type": "invoice",
+  "answer_key_values": {
+   "document_reference": "INV-2025-67747",
+   "supplier_name": "Union Sports SAS",
+   "buyer_name": "Valerie Huang",
+   "total_value": "1 168,55 €"
+  },
+  "answer_key_items": {
+   "count": 3,
+   "first_description": "Road-550-W Yellow, 42",
+   "first_quantity": "1"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "invoice",
+  "ml_probability": 0.2904,
+  "pipeline_values": {
+   "document_reference": "INV-2025-67747",
+   "supplier_name": "Union Sports SAS",
+   "buyer_name": "Valerie Huang",
+   "total_value": "1 168,55 €"
+  },
+  "pipeline_states": {
+   "document_reference": "extracted",
+   "supplier_name": "extracted",
+   "buyer_name": "extracted",
+   "total_value": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 3,
+   "ambiguous": 0
+  }
+ },
+ "train__invoice__17671": {
+  "note": "invoice, issuer legal form SPRL (F-2)",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (train__invoice__17671)",
+  "true_type": "invoice",
+  "answer_key_values": {
+   "document_reference": "F24-55305",
+   "supplier_name": "Delta Components SPRL",
+   "buyer_name": "Fabrikam Inc., East",
+   "total_value": "3 564,96 €"
+  },
+  "answer_key_items": {
+   "count": 3,
+   "first_description": "Road-750 Black, 58",
+   "first_quantity": "1"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "invoice",
+  "ml_probability": 0.2714,
+  "pipeline_values": {
+   "document_reference": "F24-55305",
+   "supplier_name": "Delta Components SPRL",
+   "buyer_name": "Fabrikam Inc., East",
+   "total_value": "3 564,96 €"
+  },
+  "pipeline_states": {
+   "document_reference": "extracted",
+   "supplier_name": "extracted",
+   "buyer_name": "extracted",
+   "total_value": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 3,
+   "ambiguous": 0
+  }
+ },
+ "test__purchase_order__1361": {
+  "note": "purchase order",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (test__purchase_order__1361)",
+  "true_type": "purchase_order",
+  "answer_key_values": {
+   "document_reference": "PO-2015-140148",
+   "supplier_name": "Specialty Biscuits, Ltd.",
+   "buyer_name": "Cobalt Wholesale Ltd",
+   "total_value": "£720.60"
+  },
+  "answer_key_items": {
+   "count": 2,
+   "first_description": "Teatime Chocolate Biscuits",
+   "first_quantity": "44"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "purchase_order",
+  "ml_probability": 0.605,
+  "pipeline_values": {
+   "document_reference": "PO-2015-140148",
+   "supplier_name": "Specialty Biscuits, Ltd.",
+   "buyer_name": "Cobalt Wholesale Ltd",
+   "total_value": "£720.60"
+  },
+  "pipeline_states": {
+   "document_reference": "extracted",
+   "supplier_name": "extracted",
+   "buyer_name": "extracted",
+   "total_value": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 2,
+   "ambiguous": 0
+  }
+ },
+ "train__purchase_order__20914": {
+  "note": "purchase order, supplier name wrapped over two lines (known limitation OI-26b)",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (train__purchase_order__20914)",
+  "true_type": "purchase_order",
+  "answer_key_values": {
+   "document_reference": "PO186905",
+   "supplier_name": "Cooperativa de Quesos 'Las Cabras'",
+   "buyer_name": "Granite Merchants LLC",
+   "total_value": "$1,063.02"
+  },
+  "answer_key_items": {
+   "count": 2,
+   "first_description": "Queso Cabrales",
+   "first_quantity": "16"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "purchase_order",
+  "ml_probability": 0.6045,
+  "pipeline_values": {
+   "document_reference": "PO186905",
+   "supplier_name": "Cooperativa de Quesos 'Las",
+   "buyer_name": "Granite Merchants LLC",
+   "total_value": "$1,063.02"
+  },
+  "pipeline_states": {
+   "document_reference": "extracted",
+   "supplier_name": "extracted",
+   "buyer_name": "extracted",
+   "total_value": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 2,
+   "ambiguous": 0
+  }
+ },
+ "test__packing_slip__0": {
+  "note": "packing slip, all rows resolved",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (test__packing_slip__0)",
+  "true_type": "packing_slip",
+  "answer_key_values": {
+   "document_reference": "PS-61152",
+   "supplier_name": "Ember Bikes SARL",
+   "buyer_name": "Rachel Wilson"
+  },
+  "answer_key_items": {
+   "count": 4,
+   "first_description": "Mountain-400-W Silver, 40",
+   "first_quantity": "1"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "packing_slip",
+  "ml_probability": 0.4175,
+  "pipeline_values": {
+   "document_reference": "PS-61152",
+   "supplier_name": "Ember Bikes SARL",
+   "buyer_name": "Rachel Wilson"
+  },
+  "pipeline_states": {
+   "document_reference": "extracted",
+   "supplier_name": "extracted",
+   "buyer_name": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 4,
+   "ambiguous": 0
+  }
+ },
+ "test__packing_slip__4407": {
+  "note": "packing slip, wrapped packaging text (ambiguous rows, OI-26a)",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (test__packing_slip__4407)",
+  "true_type": "packing_slip",
+  "answer_key_values": {
+   "document_reference": "DN14024285",
+   "supplier_name": "Vantage Imports SAS",
+   "buyer_name": "Alfreds Futterkiste"
+  },
+  "answer_key_items": {
+   "count": 5,
+   "first_description": "Queso Cabrales",
+   "first_quantity": "16"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "packing_slip",
+  "ml_probability": 0.3835,
+  "pipeline_values": {
+   "document_reference": "DN14024285",
+   "supplier_name": "Vantage Imports SAS",
+   "buyer_name": "Alfreds Futterkiste"
+  },
+  "pipeline_states": {
+   "document_reference": "extracted",
+   "supplier_name": "extracted",
+   "buyer_name": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 5,
+   "ambiguous": 2
+  }
+ },
+ "train__packing_slip__23360": {
+  "note": "packing slip, issuer legal form SPRL (F-2)",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (train__packing_slip__23360)",
+  "true_type": "packing_slip",
+  "answer_key_values": {
+   "document_reference": "PS-11113",
+   "supplier_name": "Meridian Merchants SPRL",
+   "buyer_name": "Ottilies Käseladen"
+  },
+  "answer_key_items": {
+   "count": 3,
+   "first_description": "Alice Mutton",
+   "first_quantity": "18"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "packing_slip",
+  "ml_probability": 0.4791,
+  "pipeline_values": {
+   "document_reference": "PS-11113",
+   "supplier_name": "Meridian Merchants SPRL",
+   "buyer_name": "Ottilies Käseladen"
+  },
+  "pipeline_states": {
+   "document_reference": "extracted",
+   "supplier_name": "extracted",
+   "buyer_name": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 3,
+   "ambiguous": 0
+  }
+ },
+ "test__invoice__0": {
+  "note": "invoice the ACTIVE ML classifier refuses (type_unresolved)",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (test__invoice__0)",
+  "true_type": "invoice",
+  "answer_key_values": {
+   "document_reference": "INV-2025-62837",
+   "supplier_name": "Union Sports SAS",
+   "buyer_name": "Austin Martin",
+   "total_value": "37,20 €"
+  },
+  "answer_key_items": {
+   "count": 2,
+   "first_description": "HL Road Tire",
+   "first_quantity": "1"
+  },
+  "pipeline_status": "type_unresolved",
+  "pipeline_type": null,
+  "ml_probability": 0.2501,
+  "pipeline_values": {
+   "document_reference": null,
+   "supplier_name": null,
+   "buyer_name": null,
+   "total_value": null
+  },
+  "pipeline_states": {
+   "document_reference": null,
+   "supplier_name": null,
+   "buyer_name": null,
+   "total_value": null
+  },
+  "pipeline_rows": {
+   "count": 0,
+   "ambiguous": 0
+  }
+ },
+ "train__credit_note__12": {
+  "note": "credit note (regression; SPRL)",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (train__credit_note__12)",
+  "true_type": "credit_note",
+  "answer_key_values": {
+   "document_reference": "AV23047415",
+   "supplier_name": "Delta Components SPRL",
+   "buyer_name": "General Industries",
+   "total_value": "744,95 €"
+  },
+  "answer_key_items": {
+   "count": 2,
+   "first_description": "Women's Tights, S",
+   "first_quantity": "2"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "credit_note",
+  "ml_probability": 0.3149,
+  "pipeline_values": {
+   "document_reference": "AV23047415",
+   "supplier_name": "Delta Components SPRL",
+   "buyer_name": "General Industries",
+   "total_value": "744,95 €"
+  },
+  "pipeline_states": {
+   "document_reference": "extracted",
+   "supplier_name": "extracted",
+   "buyer_name": "extracted",
+   "total_value": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 2,
+   "ambiguous": 0
+  }
+ },
+ "test__goods_received_note__0": {
+  "note": "goods received note (regression)",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (test__goods_received_note__0)",
+  "true_type": "goods_received_note",
+  "answer_key_values": {
+   "document_reference": "GR25002651",
+   "supplier_name": "Reliance Fitness, Inc."
+  },
+  "answer_key_items": {
+   "count": 2,
+   "first_description": "Flat Washer 5",
+   "first_quantity": "3"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "goods_received_note",
+  "ml_probability": 0.4505,
+  "pipeline_values": {
+   "document_reference": "GR25002651",
+   "supplier_name": "Reliance Fitness, Inc."
+  },
+  "pipeline_states": {
+   "document_reference": "extracted",
+   "supplier_name": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 2,
+   "ambiguous": 0
+  }
+ },
+ "validation__shipping_order__0": {
+  "note": "shipping order (regression; F-3 wrapped heading, deferred)",
+  "origin": "synthetic dataset AyoubChLin/Company-document-dataset-v2 (validation__shipping_order__0)",
+  "true_type": "shipping_order",
+  "answer_key_values": {
+   "document_reference": "SHP0073077"
+  },
+  "answer_key_items": {
+   "count": 2,
+   "first_description": "Touring-1000 Blue, 50",
+   "first_quantity": "1"
+  },
+  "pipeline_status": "extracted",
+  "pipeline_type": "shipping_order",
+  "ml_probability": 0.5479,
+  "pipeline_values": {
+   "document_reference": "SHP0073077"
+  },
+  "pipeline_states": {
+   "document_reference": "extracted"
+  },
+  "pipeline_rows": {
+   "count": 2,
+   "ambiguous": 1
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "stage": "extraction",
+  "version": "0.1",
+  "status": "type_unresolved",
+  "reason": "demo",
+  "document_id": "doc_demo",
+  "source": {
+    "local_file": "synthetic"
+  },
+  "document_identity": {
+    "document_type": null,
+    "type_status": "detected"
+  },
+  "header_fields": {},
+  "items": []
+}

@@ -1,0 +1,61 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "evidence_rules",
+  "rules_version": "ev-0.1.0",
+  "description": "Stage 06 Evidence (graduation MVP): statuses, checks, tolerances and the identity scheme used to validate the source references that Extraction produced and Interpretation preserved. Read by ragab_nlp/evidence/. Evidence validity is STRUCTURAL / CONTEXTUAL support for a source location, never business truth.",
+  "status": "MVP, provisional: engineering rules built on the owner decisions E1-E7 of 2026-11-29 and the approved evidence_reference requirements (config/record_requirements.json). Synthetic evidence only; not independently validated.",
+  "added": "2026-11-29. Added without a config_version bump (additive file used only by Stage 06; same practice as interpretation_rules.json, see manifest OI-28/OI-30).",
+  "owner_decisions_2026_11_29": [
+    {"id": "E1", "decision": "ACCEPTED WITH CLARIFICATION", "text": "source_digest = SHA-256 of the exact original PDF bytes; application_document_version = supplied by the application, currently null; evidence_source_version = the content-based token used by this standalone MVP. The digest is NOT presented as a business document-versioning system. A future application version is added beside the digest, never in place of it."},
+    {"id": "E2", "decision": "ACCEPTED", "text": "Inputs: Interpretation + Reading + Extraction (consistency checks). The PDF is optional (digest re-check, rendering). No text is re-extracted; no earlier stage is re-run by this stage."},
+    {"id": "E3", "decision": "ACCEPTED WITH REFINEMENT", "text": "Six evidence statuses; value status and evidence status stay separate; location_verified is location support only."},
+    {"id": "E4", "decision": "ACCEPTED", "text": "An ambiguous item cell with no reference gets evidence_status missing_evidence; its table/row/cell identity is kept; the page is context only; no box, quote or span is fabricated."},
+    {"id": "E5", "decision": "ACCEPTED", "text": "Visual inspection (HTML report + annotated PDF copies) from the real references; originals never modified; nothing drawn for invalid or missing references; rotated-page limitation reported."},
+    {"id": "E6", "decision": "ACCEPTED", "text": "demo_B_purchase_order.pdf is the primary six-stage walkthrough; local Intake validation is not a dataset fetch; Stage 01 not modified."},
+    {"id": "E7", "decision": "UPDATE", "text": "Stage 05 was manually demonstrated by the owner (47/47 scenarios, 529/529 checks, 684 passed). Not production readiness."},
+    {"id": "DEFAULTS", "decision": "ACCEPTED", "text": "Deterministic evidence ids bound to document identity and content digest; duplicate references preserved and allowed to share identity; conflicting candidates kept independent; scanned-page references at most partially verified; no timestamps; an evidence id index; no comparison, findings, approval or business decision."}
+  ],
+  "evidence_statuses": {
+    "location_verified": "Every applicable check passed: document, digest binding, page, block(s), box inside the page and equal to the Reading block(s), quote found in the block text, candidate consistent with the quote, reference preserved. Block-level precision only. Says NOTHING about whether the value is true or approved.",
+    "location_partially_verified": "No check failed, but at least one could not be completed (scanned/OCR page, rotated page, quote or box absent, precision other than block, several blocks, no digest, application version expected but missing).",
+    "invalid_reference": "At least one check failed: wrong document, version or digest, page or block missing, box outside the page or different from the Reading block, quote not in the block, candidate different from the quote, Interpretation or Extraction disagree.",
+    "missing_evidence": "The value state requires evidence (extracted, ambiguous, unreadable) but no source reference exists. Nothing is invented.",
+    "not_required": "The value state needs no evidence (not_present, not_applicable) and none is given.",
+    "not_available": "The page was not processed (not_processed_failed) or the document was refused: there is nothing to validate."
+  },
+  "check_results": ["pass", "fail", "unavailable", "not_applicable"],
+  "checks": {
+    "EV-01": "document_identity: the reference names the same document id as Reading",
+    "EV-02": "source_digest: the record is bound to the content digest recorded by Intake (carried by Reading); when the PDF file is given its SHA-256 must equal that digest",
+    "EV-03": "version: a document_version named by the reference must equal the application version of the evidence (none is supplied in the MVP)",
+    "EV-04": "page_exists: the page number exists in Reading",
+    "EV-05": "page_text_layer: the page was read from the text layer (not scanned / OCR; OI-14)",
+    "EV-06": "block_exists: every cited block order exists on that page as a text block (and block_no agrees)",
+    "EV-07": "bbox_in_page: the box has four finite numbers, x0<x1, y0<y1 and lies inside the page",
+    "EV-08": "bbox_matches_blocks: the box equals the box (union) of the cited Reading block(s)",
+    "EV-09": "quote_in_blocks: the quote is traceable to the text of the cited block(s) in Reading",
+    "EV-10": "precision_label: the reference's location_precision is the one Reading can support (block)",
+    "EV-11": "page_rotation: the page has rotation 0 (boxes are in unrotated space; OI-25)",
+    "EV-12": "single_block: the reference cites exactly one block",
+    "EV-13": "quote_contains_candidate: the candidate's raw value is contained in the quote (or the quote in it)",
+    "EV-14": "extraction_consistency: the candidate (raw value, extraction state) equals Extraction's",
+    "EV-15": "reference_preserved: Interpretation's reference list equals Extraction's, unchanged",
+    "EV-16": "table_identity: table, row, column and page of an item cell agree with Extraction"
+  },
+  "tolerances": {"bbox_in_page_points": 0.5, "bbox_equals_block_points": 0.01},
+  "supported_location_precision": ["block"],
+  "source_version": {
+    "evidence_source_version_format": "sha256:<64 hex of the exact PDF bytes>",
+    "application_document_version": "null until the application supplies one; never invented here",
+    "rule": "Evidence is bound to the content digest. A different digest is a different source: existing evidence is never migrated to it."
+  },
+  "id_scheme": {
+    "reference_id": "ref_ + first 16 hex of SHA-256 of canonical JSON {scheme, source_digest, document_id, page_number, block_orders, block_no, bbox rounded to 3 decimals, quote}; identical references (also duplicates) share it",
+    "evidence_id": "ev_ + first 16 hex of SHA-256 of canonical JSON {scheme, source_digest, document_id, target path, distinct reference ids in order}; no timestamp, no status, no value",
+    "scheme": "ev-id-1"
+  },
+  "not_implemented": [
+    "matching or comparison of documents", "discrepancy findings", "business-rule compliance", "automatic approval", "human review and corrections (shape documented only)",
+    "an application-assigned document version", "line / word / cell level boxes", "coordinates of scanned (OCR) pages (OI-14)", "boxes on rotated pages (OI-25)"
+  ]
+}

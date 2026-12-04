@@ -1,0 +1,98 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "output_rules",
+  "rules_version": "out-0.1.0",
+  "description": "Stage 07 Output (graduation MVP, INTERNAL PROVISIONAL schema out-0.1): the processing-outcome vocabulary, the stable error codes, the cross-stage consistency checks and the words that must never appear as keys. Read by ragab_nlp/output/. Output copies facts from Stages 01-06; it never decides, approves, compares or corrects anything.",
+  "status": "MVP, provisional, INTERNAL to the NLP pipeline. out-0.1 is NOT the Backend-AI contract, NOT the Ragab-Asmaa contract (OI-01) and NOT a production schema, API or database contract. Synthetic documents only; not independently validated.",
+  "added": "2026-12-04. Added without a config_version bump (additive file used only by Stage 07; same practice as interpretation_rules.json and evidence_rules.json, see manifest OI-31).",
+  "owner_decisions_2026_12_04": [
+    {"id": "Q1", "decision": "ACCEPT", "text": "Stage 06 Evidence ids, statuses, index structure, validation semantics and resolve() behaviour are frozen for the internal MVP. Stage 06 is not modified. This is an MVP contract freeze, not production approval; Stage 06 remains pending owner manual acceptance."},
+    {"id": "Q2", "decision": "ACCEPT", "text": "Internal provisional out-0.1 schema, strictly an NLP-internal result contract. It does not finalize the Backend-AI interface, the Ragab-Asmaa contract (OI-01), any production schema, API or database contract. Approved processing outcomes are used and all native stage statuses are preserved."},
+    {"id": "Q3", "decision": "ACCEPT OPTION A+", "text": "One complete canonical JSON document per processed input; a human-readable Markdown/console summary generated from that JSON; references to the existing Stage 06 HTML reports and annotated PDFs. No other PDF renderer, no duplicated Evidence validation."},
+    {"id": "Q4", "decision": "ACCEPT", "text": "Conservative defaults: preserve all candidates, raw values, interpreted values, states, uncertainty, currency semantics, evidence ids and provenance. No comparison eligibility, matching, findings, approval or human-review operations. Application-supplied identifiers stay null unless a trusted caller passes them; no Backend attempt id or document version id is generated."},
+    {"id": "Q7", "decision": "APPROVE PREPARATION FOR CROSS-TEAM REVIEW ONLY", "text": "BACKEND_AI_INTEGRATION_PROPOSAL.md stays a proposal for the Backend lead. Nothing is sent to or changed in the Backend repository. The existing Backend schema is maintained until a jointly approved versioned contract exists."},
+    {"id": "Q8", "decision": "NO AUTOMATIC MAPPING", "text": "NLP packing_slip is NOT equivalent to Backend PACKING_LIST; no adapter mapping between those families without explicit semantic approval. The only supported candidate mapping is invoice -> COMMERCIAL_INVOICE and it must still preserve source identity, field semantics and validated values. No adapter is implemented in this task."}
+  ],
+  "processing_outcomes": {
+    "processed": "Every stage reached its normal success status and no page was excluded. Processing only: NOT approved, NOT commercially correct, NOT human-reviewed.",
+    "partial": "The result is delivered, but at least one page could not be read as text (failed or needs OCR) or part of the document was not processed. The excluded parts are listed; a part that was not processed is never reported as 'not present'.",
+    "not_processed": "Safe refusal: the document type is unresolved or unsupported. The document is identified by its digest; zero candidates are delivered; no rules fallback exists.",
+    "failed": "A stage failed or rejected the file (Intake, Reading, Extraction), a stage status is unknown, or a cross-stage consistency check of Output failed. Candidates are withheld when a consistency check failed.",
+    "rejected_inputs": "The stage results do not describe the same document, or the offered PDF's SHA-256 differs from the recorded digest. Candidates are withheld; the digests are shown; evidence is never migrated to another file."
+  },
+  "source_bindings": {
+    "bound_and_rechecked": "the PDF file's SHA-256 was recomputed in this run and equals the recorded digest",
+    "bound_not_rechecked": "a digest recorded by Intake and carried by Reading exists, but no PDF file was offered in this run",
+    "digest_mismatch": "an offered PDF file's SHA-256 differs from the recorded digest",
+    "no_digest": "no valid SHA-256 digest is recorded: no candidate can be bound to an exact source"
+  },
+  "exit_codes": {"0": "processed or partial", "1": "not_processed, failed or rejected_inputs", "2": "program error (unreadable file, wrong kind of JSON, missing ML model - there is never a rules fallback)"},
+  "severities": ["error", "warning", "info"],
+  "error_codes": {
+    "INTAKE_REJECTED": {"severity": "error", "meaning": "Intake rejected the file; nothing was read"},
+    "READING_FAILED": {"severity": "error", "meaning": "Reading failed or did not read the document; nothing downstream is trustworthy"},
+    "TYPE_UNRESOLVED": {"severity": "warning", "meaning": "the document type is unresolved (ML score below the threshold or no type): safe refusal, zero candidates"},
+    "TYPE_UNSUPPORTED": {"severity": "warning", "meaning": "the document type is not covered by Extraction 0.1: zero candidates"},
+    "EXTRACTION_NOT_PROCESSED": {"severity": "error", "meaning": "Extraction did not process the document"},
+    "STAGE_NOT_COMPLETED": {"severity": "error", "meaning": "a later stage did not produce a normal result although the earlier stages did"},
+    "UNKNOWN_STAGE_STATUS": {"severity": "error", "meaning": "a stage reported a status this Output version does not know; it is surfaced, never treated as success"},
+    "INPUTS_DIFFERENT_DOCUMENTS": {"severity": "error", "meaning": "the stage results name different documents or digests"},
+    "SOURCE_DIGEST_MISMATCH": {"severity": "error", "meaning": "the offered PDF's SHA-256 differs from the digest recorded by Intake"},
+    "SOURCE_NOT_RECHECKED": {"severity": "info", "meaning": "no PDF file was offered, so the digest was not re-hashed in this run"},
+    "NO_SOURCE_DIGEST": {"severity": "error", "meaning": "no valid content digest is recorded"},
+    "APPLICATION_VERSION_NOT_SUPPLIED": {"severity": "info", "meaning": "application_document_version is null: the content digest is the only version token of this standalone MVP"},
+    "CONSISTENCY_CHECK_FAILED": {"severity": "error", "meaning": "a cross-stage consistency check of Output (OUT-V1..V10) failed; candidates are withheld"},
+    "CONSISTENCY_CHECK_UNAVAILABLE": {"severity": "info", "meaning": "a consistency check could not be run (for example jsonschema is not installed)"},
+    "PAGE_FAILED": {"severity": "warning", "meaning": "a page could not be read (Reading status failed)"},
+    "PAGE_NEEDS_OCR": {"severity": "warning", "meaning": "a page has no usable text layer and needs OCR; it was not read (not recorded as 'field missing')"},
+    "PAGE_POSSIBLY_NEEDS_OCR": {"severity": "warning", "meaning": "a page may need OCR (Reading flagged it as possible)"},
+    "PAGE_ROTATED": {"severity": "warning", "meaning": "a page has rotation other than 0: boxes are in unrotated space (OI-25) and are not drawn"},
+    "CANDIDATE_NOT_PROCESSED": {"severity": "warning", "meaning": "a candidate has state not_processed_failed: it was not processed, which is not the same as not present"},
+    "VALUE_AMBIGUOUS": {"severity": "warning", "meaning": "the value or its interpretation is ambiguous; it is never resolved by Output"},
+    "VALUE_UNREADABLE": {"severity": "warning", "meaning": "the value is on the page but could not be read"},
+    "VALUE_INVALID": {"severity": "warning", "meaning": "Interpretation found the raw value invalid (for example an impossible date)"},
+    "VALUE_UNSUPPORTED": {"severity": "info", "meaning": "no interpretation rule exists for this value or unit (unsupported is not missing)"},
+    "CURRENCY_AMBIGUOUS": {"severity": "warning", "meaning": "a bare currency symbol does not establish a currency; no code is invented"},
+    "EVIDENCE_PARTIAL": {"severity": "info", "meaning": "location_partially_verified: no check failed but at least one could not be completed"},
+    "EVIDENCE_INVALID_REFERENCE": {"severity": "warning", "meaning": "invalid_reference: a check failed; the value is kept, no navigation is offered"},
+    "EVIDENCE_MISSING": {"severity": "warning", "meaning": "missing_evidence: the value state requires evidence but no reference exists; page context only, no box"},
+    "EVIDENCE_NOT_AVAILABLE": {"severity": "warning", "meaning": "not_available: the page was not processed, so there is nothing to validate"},
+    "UNMAPPED_LABEL": {"severity": "info", "meaning": "a label with a value was found that maps to no field of this type; its reference is NOT validated by Stage 06"},
+    "UNCATALOGUED_COLUMN": {"severity": "info", "meaning": "an item column has no catalogue field; only its column id exists"},
+    "ARTIFACT_MISSING": {"severity": "warning", "meaning": "a Stage 06 artifact listed by the caller does not exist; it is not listed as available"}
+  },
+  "consistency_checks": {
+    "OUT-V1": "document identity: every stage result supplied names the same document id and the same content digest",
+    "OUT-V2": "evidence completeness: every Evidence record appears exactly once in Output; counts equal Evidence's own summary and index",
+    "OUT-V3": "raw values: every raw value and extraction state in Output equals Extraction's",
+    "OUT-V4": "interpreted values: every interpreted value, type, unit and status equals Interpretation's and Evidence's",
+    "OUT-V5": "evidence ids: every evidence id resolves through Stage 06 resolve() with the document's own digest and id",
+    "OUT-V6": "source file: an offered PDF re-hashes to the recorded digest",
+    "OUT-V7": "vocabulary: no key anywhere means approval, match, finding, comparison, eligibility or success; human_review is null",
+    "OUT-V8": "refusal: a document that was not interpreted has zero candidates",
+    "OUT-V9": "no candidate dropped: the number of candidates in Output equals the number of candidates in Extraction",
+    "OUT-V10": "schema: the produced document validates against out-0.1.schema.json"
+  },
+  "forbidden_keys": ["approved", "approval", "approved_by", "approve", "match", "matched", "matches", "mismatch", "potential_mismatch", "finding", "findings", "comparison", "comparisons", "comparison_result",
+                     "comparison_ready", "comparison_eligible", "eligible", "eligibility", "ready_for_comparison", "success", "succeeded", "is_valid", "is_correct", "correct", "verdict", "decision", "future_only", "review_decision", "reviewed_by", "corrected_value"],
+  "forbidden_keys_note": "Keys only (a stage's free text is copied verbatim and is not scanned). human_review is allowed solely with the value null.",
+  "attention_reasons": {
+    "extraction_state": ["ambiguous", "unreadable", "not_processed_failed"],
+    "interpretation_status": ["ambiguous", "invalid", "unsupported", "not_processed"],
+    "evidence_status": ["location_partially_verified", "invalid_reference", "missing_evidence", "not_available"]
+  },
+  "application_supplied": {
+    "fields": ["attempt_id", "document_version_id", "processor_profile_revision"],
+    "rule": "Echo-only labels. null unless a trusted caller passes a value. Never generated, derived or inferred by the NLP pipeline. They never replace or influence the SHA-256 digest, the Evidence identity or output_id.",
+    "max_length": 128
+  },
+  "id_scheme": {
+    "output_id": "out_ + first 16 hex of SHA-256 of the canonical JSON of the whole Output document EXCLUDING output_id, application_supplied and artifacts (so it is a content identity: any change in a delivered fact, status or reference changes it; labels passed by the caller and file locations do not). No timestamp.",
+    "scheme": "out-id-1"
+  },
+  "not_implemented": [
+    "comparison of documents, matching, findings, comparison eligibility", "human review, corrections or approval (human_review is null)",
+    "a Backend adapter, a Backend ingress, any projection to the Backend's flat 12-field schema", "OCR", "a second PDF renderer", "re-validation of evidence",
+    "an application-assigned document version", "production deployment"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "type_anchors",
+  "description": "Rules for Understanding U4 (document type). For each type id of document_types.json: which title labels identify it and which supporting labels add weak evidence (label ids come from label_vocabulary.json). The type registry itself (names, aliases, scope) stays in document_types.json and is not repeated here. Rules only say how strongly a label found on a page counts; they are not an accuracy claim.",
+  "basis": "P",
+  "status": "proposal; written from TRAIN documents and tuned on the validation split. Not an approved classification policy.",
+  "decision": {
+    "title_scores": {
+      "block_exact_in_title_region": 1.0,
+      "line_exact_in_title_region": 0.5
+    },
+    "supporting_cap": 0.5,
+    "min_score": 0.6,
+    "min_margin": 0.2,
+    "explanation": "A title label alone in a block inside the top part of a page scores 1.0; as one line of a larger block only 0.5, which is below min_score: a title word found inside a bigger block (for example a table column header such as 'Received') cannot decide a type by itself. Supporting labels add their weight (total capped at supporting_cap) and can never reach min_score alone. A type is reported only if its score is at least min_score and ahead of the next candidate by min_margin; otherwise the result is 'unresolved' with the candidates. A weak result is never forced into the nearest type.",
+    "basis": "P: operational thresholds chosen here, not from project documents."
+  },
+  "types": {
+    "invoice": {"title_labels": ["title_invoice"], "supporting_labels": {"payment_terms": 0.15}, "sample_coverage": "dataset sample (train)"},
+    "credit_note": {"title_labels": ["title_credit_note"], "supporting_labels": {"original_invoice": 0.25, "reason": 0.1}, "sample_coverage": "dataset sample (train)"},
+    "goods_received_note": {"title_labels": ["title_goods_received_note"], "supporting_labels": {"total_received": 0.2, "po_reference": 0.1}, "sample_coverage": "dataset sample (train)"},
+    "packing_slip": {"title_labels": ["title_packing_slip"], "supporting_labels": {"packed_by": 0.2}, "sample_coverage": "dataset sample (train)"},
+    "account_statement": {"title_labels": ["title_account_statement"], "supporting_labels": {"opening_balance": 0.25, "statement_date": 0.1}, "sample_coverage": "dataset sample (train)"},
+    "inventory_report": {"title_labels": ["title_inventory_report"], "supporting_labels": {"stock_value": 0.25, "prepared_by": 0.1}, "sample_coverage": "dataset sample (train)"},
+    "payslip": {"title_labels": ["title_payslip"], "supporting_labels": {"employee": 0.2}, "sample_coverage": "dataset sample (train)"},
+    "employment_certificate": {"title_labels": ["title_employment_certificate"], "supporting_labels": {"whom_it_may_concern": 0.2}, "sample_coverage": "dataset sample (train)"},
+    "purchase_order": {"title_labels": ["title_purchase_order"], "supporting_labels": {"requested_by": 0.2}, "sample_coverage": "dataset sample (train)"},
+    "quote": {"title_labels": ["title_quote"], "supporting_labels": {"valid_until": 0.25}, "sample_coverage": "dataset sample (train)"},
+    "receipt": {"title_labels": ["title_receipt"], "supporting_labels": {"served_by": 0.2}, "sample_coverage": "dataset sample (train)"},
+    "shipping_order": {"title_labels": ["title_shipping_order"], "supporting_labels": {"pickup_date": 0.2}, "sample_coverage": "dataset sample (train)"},
+    "work_order": {"title_labels": ["title_work_order"], "supporting_labels": {"quantity_ordered": 0.2}, "sample_coverage": "dataset sample (train)"},
+
+    "proforma_invoice": {"title_labels": ["title_proforma_invoice"], "supporting_labels": {}, "sample_coverage": "none: type name only, untested"},
+    "letter_of_credit": {"title_labels": ["title_letter_of_credit"], "supporting_labels": {}, "sample_coverage": "none: type name only, untested"},
+    "bill_of_lading": {"title_labels": ["title_bill_of_lading"], "supporting_labels": {}, "sample_coverage": "none: type name only, untested"},
+    "air_waybill": {"title_labels": ["title_air_waybill"], "supporting_labels": {}, "sample_coverage": "none: type name only, untested"},
+    "packing_list": {"title_labels": ["title_packing_list"], "supporting_labels": {}, "sample_coverage": "none: type name only, untested"},
+    "certificate_of_origin": {"title_labels": ["title_certificate_of_origin"], "supporting_labels": {}, "sample_coverage": "none: type name only, untested"}
+  },
+  "not_covered": "Types of document_types.json that have no entry above (for example collection documents, inspection, health or customs documents) cannot be detected by these rules and will come out 'unresolved'. Receipt subtypes (OI-06) are not decided here."
+}

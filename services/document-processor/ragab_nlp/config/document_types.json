@@ -1,0 +1,176 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "document_types",
+  "description": "Document type registry, scope classes, Receipt family model and dataset-config mapping for the Ragab NLP/PDF workstream. Configuration only: no code reads this file yet.",
+  "basis_source": {
+    "document": "documentation/07_AI_Team_Guides/05_REQUESTED_FIELDS_SHARED_GUIDE.md",
+    "guide_version": "0.7",
+    "sections": ["1 (scope classification)", "3", "3.1", "6"]
+  },
+
+  "scope_classes": [
+    {
+      "id": "core_confirmed",
+      "label": "Core (confirmed)",
+      "basis": "D",
+      "in_supported_scope": true,
+      "comparison_rules": "defined only for the five pairs in comparison_pairs.json; other core types have no configured comparison here",
+      "field_definitions": "see field_catalog.json",
+      "description": "All document types in the source trade-documents guide, plus Credit Note, Receipt and GRN from the project conversation, plus Shipping Order and Packing Slip named in the five pairs."
+    },
+    {
+      "id": "additional_candidate",
+      "label": "Additional relevant candidate",
+      "basis": "P",
+      "in_supported_scope": false,
+      "scope_decision": "open (O): joining the supported scope or any pair is undecided",
+      "comparison_rules": "pending",
+      "field_definitions": "none configured; guide section 6.7 holds sample observations only",
+      "description": "Quote and Work Order. Candidates only: no new pair, no implemented support."
+    },
+    {
+      "id": "future_supporting",
+      "label": "Future supporting",
+      "basis": "P",
+      "in_supported_scope": false,
+      "scope_decision": "open (O)",
+      "comparison_rules": "none (outside the initial pairs)",
+      "field_definitions": "none configured; guide section 6.8 holds sample observations only",
+      "description": "Inventory Report and Account Statement. Supporting context only. Inventory does not prove a shipment or an actual receipt. Financial reconciliation from Account Statement is not an implemented feature."
+    },
+    {
+      "id": "dataset_only_out_of_scope",
+      "label": "Dataset-only / out of scope",
+      "basis": "P",
+      "in_supported_scope": false,
+      "scope_decision": "out of scope for the current international-trade Document Agent",
+      "comparison_rules": "not applicable",
+      "field_definitions": "none; fields of these types must not be added to the core required fields",
+      "description": "Payslip and Employment Certificate exist in the dataset only and carry personal/employment data."
+    }
+  ],
+
+  "document_types": [
+    {"id": "purchase_order", "name_en": "Purchase Order (PO)", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": ["purchase_order"], "notes": "The PO version in question is the comparison reference, not an absolute reference overriding amendments."},
+    {"id": "proforma_invoice", "name_en": "Proforma Invoice (PI)", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": [], "notes": "Classified separately from PO and Invoice. A PI number is not automatically a PO number."},
+    {
+      "id": "invoice",
+      "name_en": "Invoice (Commercial Invoice)",
+      "scope_class": "core_confirmed",
+      "basis": "D",
+      "dataset_configs": ["invoice"],
+      "aliases": [
+        {"label": "Invoice", "origin": "the three approved comparison pairs and the core field name 'Invoice number'"},
+        {"label": "Commercial Invoice", "origin": "trade-documents guide type list (Requested Fields Guide sections 1 and 3)"},
+        {"label": "invoice", "origin": "dataset config name; source label kept unchanged"}
+      ],
+      "alias_decision": {
+        "basis": "D",
+        "source": "Project owner decision, 2026-11-20",
+        "decision": "'Invoice' and 'Commercial Invoice' are naming variations of one document type. All aliases map to this single canonical type.",
+        "canonical_id_rationale": [
+          "The dataset config is already named 'invoice' (source labels are not renamed).",
+          "All three approved pairs that involve it, and their pair ids, use 'Invoice'; the core field is 'Invoice number'.",
+          "A single short id keeps pair ids, field groups and type ids consistent.",
+          "Proforma Invoice remains a separate type (proforma_invoice), so the id 'invoice' does not stand for a generic parent of PI."
+        ],
+        "remaining_technical_detail": "How alias labels are matched in future code (case, spacing, language) is an implementation detail, not a document-type ambiguity."
+      },
+      "notes": "Display name shows both labels. A bare label 'Invoice' means this type; Proforma Invoice and Credit Note are different types."
+    },
+    {"id": "letter_of_credit", "name_en": "Letter of Credit (L/C)", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": [], "notes": "Review support only; not a bank acceptance decision."},
+    {"id": "collection_documents", "name_en": "Collection documents", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": [], "notes": "The guide groups them with L/C. L/C fields are not imposed on them; a type-specific dictionary needs samples (open)."},
+    {"id": "bill_of_lading", "name_en": "Bill of Lading (B/L)", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": [], "notes": "Containers and seals may be multiple; keep the relation between them."},
+    {"id": "air_waybill", "name_en": "Air Waybill (AWB)", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": [], "notes": "Sea-vessel and sea-port fields are not imposed."},
+    {"id": "packing_list", "name_en": "Packing List", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": [], "notes": "The dataset config packing_slip is NOT evidence of Packing List coverage."},
+    {"id": "certificate_of_origin", "name_en": "Certificate of Origin", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": [], "notes": "Extracting the issuing authority does not prove authenticity."},
+    {"id": "inspection_conformity_documents", "name_en": "Inspection / Conformity documents", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": [], "notes": "Keep the result scope; do not force Pass/Fail; do not unify different certificates into one template."},
+    {"id": "health_agricultural_certificates", "name_en": "Health / Agricultural certificates", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": [], "notes": "A certificate existing is not a physical inspection of the goods."},
+    {"id": "customs_declarations_permits", "name_en": "Customs declarations / permits", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": [], "notes": "A clearance status stated on paper is not official confirmation. ACID is not mandatory worldwide."},
+    {"id": "credit_note", "name_en": "Credit Note", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": ["credit_note"], "notes": "Amount is kept separate from direction/sign. A partial credit does not need every invoice item."},
+    {"id": "receipt", "name_en": "Receipt (document family)", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": ["receipt"], "is_family": true, "subtype_ids": ["payment_receipt", "goods_receipt", "unspecified_receipt"], "notes": "A family, not one meaning. The word 'Receipt' alone does not say Payment or Goods. GRN is a separate type, not a Receipt subtype. See receipt_classification."},
+    {"id": "goods_received_note", "name_en": "Goods Received Note (GRN)", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": ["goods_received_note"], "notes": "Separate document type in all cases. A document titled GRN is always GRN."},
+    {"id": "shipping_order", "name_en": "Shipping Order", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": ["shipping_order"], "notes": "Named in the pairs. Not a PO or a B/L. A total present may be a shipping charge, not goods value."},
+    {"id": "packing_slip", "name_en": "Packing Slip (dataset label)", "scope_class": "core_confirmed", "basis": "D", "dataset_configs": ["packing_slip"], "notes": "Dataset label named in the pairs. Not automatically equal to a complete international Packing List."},
+
+    {"id": "quote", "name_en": "Quote", "scope_class": "additional_candidate", "basis": "P", "dataset_configs": ["quote"], "notes": "A Quote -> PO -> Proforma/Commercial Invoice relation is a suggestion not established by the sample or project documents."},
+    {"id": "work_order", "name_en": "Work Order", "scope_class": "additional_candidate", "basis": "P", "dataset_configs": ["work_order"], "notes": "Operational document kept separate from the core shipping documents. General meaning across the dataset is unresolved (open)."},
+
+    {"id": "inventory_report", "name_en": "Inventory Report", "scope_class": "future_supporting", "basis": "P", "dataset_configs": ["inventory_report"], "notes": "Stock position at a date and scope; does not prove a shipment or an actual receipt."},
+    {"id": "account_statement", "name_en": "Account Statement", "scope_class": "future_supporting", "basis": "P", "dataset_configs": ["account_statement"], "notes": "May support invoice/payment matching in the future; financial reconciliation is not implemented."},
+
+    {"id": "payslip", "name_en": "Payslip", "scope_class": "dataset_only_out_of_scope", "basis": "P", "dataset_configs": ["payslip"], "notes": "Personal data. No fields configured."},
+    {"id": "employment_certificate", "name_en": "Employment Certificate", "scope_class": "dataset_only_out_of_scope", "basis": "P", "dataset_configs": ["employment_certificate"], "notes": "Personal/employment data. No fields configured."}
+  ],
+
+  "receipt_subtypes": [
+    {
+      "id": "payment_receipt",
+      "name_en": "Payment Receipt",
+      "basis": "P",
+      "status": "proposed; needs approval",
+      "meaning": "A generic Receipt that proves a payment.",
+      "evidence_indicators": ["amount paid", "payment method", "transaction reference", "items sold to a customer"]
+    },
+    {
+      "id": "goods_receipt",
+      "name_en": "Goods Receipt",
+      "basis": "P",
+      "status": "proposed; needs approval",
+      "meaning": "A generic Receipt that proves receipt of goods and is not titled GRN.",
+      "evidence_indicators": ["items and quantities received", "the receiver", "date", "order/shipment reference when present"]
+    },
+    {
+      "id": "unspecified_receipt",
+      "name_en": "Unspecified Receipt",
+      "basis": "P",
+      "status": "proposed; needs approval",
+      "meaning": "Neither subtype could be proven. Field state Ambiguous; request human confirmation.",
+      "evidence_indicators": []
+    }
+  ],
+
+  "receipt_classification": {
+    "basis": "P (guide section 3.1); GRN as a separate type is D",
+    "status": "proposed; pending project-owner approval and sufficient samples. Subtype classification is a pending requirement: the dataset has one Receipt sample (consistent with Payment Receipt) and no Goods Receipt sample outside GRN.",
+    "multi_subtype_assignment": {
+      "status": "proposed_pending_approval",
+      "approved_final_behavior": false,
+      "proposed_behavior": "If one document independently proves both payment and receipt of goods, record both subtypes, each with its own separate evidence.",
+      "approval_conditions": ["sufficient samples that show the situation", "project-owner approval"],
+      "until_approved": "The handling of such a document is not decided (open, OI-06). Guide v0.7 still forbids picking one subtype arbitrarily."
+    },
+    "rules": [
+      {"id": "R1", "rule": "A document titled GRN (Goods Received Note) is always classified GRN, never Receipt or Goods Receipt."},
+      {"id": "R2", "rule": "A generic Receipt proving receipt of goods may take subtype goods_receipt. It is not classified GRN merely because it proves a receipt. Not every Goods Receipt is a GRN."},
+      {"id": "R3", "rule": "A Receipt proving payment takes subtype payment_receipt."},
+      {"id": "R4", "status": "proposed_pending_approval", "approved_final_behavior": false, "rule": "PROPOSED, not an approved final behavior: if the same document independently proves both payment and receipt of goods, record both subtypes with separate evidence (field, page, quote, location); evidence for one is not counted for the other. If a representation or tool supports only one subtype, that would be a documented representation limitation, and one subtype is not picked arbitrarily."},
+      {"id": "R5", "rule": "If no subtype can be proven, classify unspecified_receipt (Ambiguous); do not guess."},
+      {"id": "R6", "rule": "GRN is a separate type in all cases. The GRN<->PO pair is unchanged and concerns GRN documents only. No pair or identifier is created for Goods Receipt or Payment Receipt."}
+    ]
+  },
+
+  "dataset_configs": [
+    {"id": "account_statement", "kind": "document_type", "maps_to": "account_statement"},
+    {"id": "all", "kind": "aggregate_config", "maps_to": null, "note": "A dataset config, not a document type. Its first sample duplicated the account_statement sample."},
+    {"id": "credit_note", "kind": "document_type", "maps_to": "credit_note"},
+    {"id": "employment_certificate", "kind": "document_type", "maps_to": "employment_certificate"},
+    {"id": "goods_received_note", "kind": "document_type", "maps_to": "goods_received_note"},
+    {"id": "inventory_report", "kind": "document_type", "maps_to": "inventory_report"},
+    {"id": "invoice", "kind": "document_type", "maps_to": "invoice", "note": "Dataset label kept unchanged; maps to the canonical type 'invoice' (aliases: Invoice, Commercial Invoice)."},
+    {"id": "packing_slip", "kind": "document_type", "maps_to": "packing_slip"},
+    {"id": "payslip", "kind": "document_type", "maps_to": "payslip"},
+    {"id": "purchase_order", "kind": "document_type", "maps_to": "purchase_order"},
+    {"id": "quote", "kind": "document_type", "maps_to": "quote"},
+    {"id": "receipt", "kind": "document_type", "maps_to": "receipt"},
+    {"id": "shipping_order", "kind": "document_type", "maps_to": "shipping_order"},
+    {"id": "work_order", "kind": "document_type", "maps_to": "work_order"},
+    {"id": "scans", "kind": "page_images", "maps_to": null, "note": "Page images with no PDF column; OCR/CV domain (Asmaa). Project-owner observation (2026-11-20): the dataset has no mixed PDFs; text-layer PDFs (typed configs) and scanned images (scans) are separate. Whether scans rows correspond to PDFs in the typed configs is not verified."}
+  ],
+
+  "notes": [
+    "Dataset sample availability does not establish extraction coverage for a type. Guide section 6 tested the first PDF of each config only.",
+    "Types with an empty dataset_configs list have no dataset config mapped here; this does not remove them from the confirmed scope.",
+    "Pair membership is defined only in comparison_pairs.json."
+  ]
+}
