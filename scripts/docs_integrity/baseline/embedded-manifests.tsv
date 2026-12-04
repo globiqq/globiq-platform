@@ -51,3 +51,4 @@ verify	docs/10-backend-implementation/Backend-Implementation-Plan/03_Agents_Team
 verify	docs/10-backend-implementation/Backend-Implementation-Plan/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/Backend-Implementation-Plan	160	paths relative to package root
 verify	docs/10-backend-implementation/plan-amendments/v1.1/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/plan-amendments/v1.1	2	Plan v1.1 amendment overlay; paths relative to folder
 verify	docs/10-backend-implementation/plan-amendments/v1.2/FILE_MANIFEST_SHA256.csv	docs/10-backend-implementation/plan-amendments/v1.2	4	Plan v1.2 amendment overlay; paths relative to folder
+skip	docs/10-backend-implementation/source-of-truth/wp-m3-07-b2-s2/execution_manifest.json	execution-status manifest; evidence pins are independently validated by the dedicated S2 runner

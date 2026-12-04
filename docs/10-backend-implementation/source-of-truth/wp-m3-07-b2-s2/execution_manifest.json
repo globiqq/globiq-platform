@@ -1,0 +1,62 @@
+{
+  "baseline": "fcf655a27a760f090a3ae8b8a815447541fe970f",
+  "authorization": "B2_GO_APPROVED_FOR_S2_SYNTHETIC_TEST_ONLY",
+  "resume": "B2_RESUME_GO_SAME_BASELINE_FRESH_WORKTREE",
+  "inventory_sha256": "09fd34dd86d3aca94b5e7b9cbd2251373146e226e21fd8375a641606f2bd4b10",
+  "attestation_sha256": "67c4d590e2b883e98e822f0c13e4953e5996f207e9557f2002de38c20aa1d2da",
+  "migration": "0013_scope_review",
+  "fixture_preflight": "PASS",
+  "hosted_postgresql": "PASS",
+  "founder_verification": "FOUNDER_VERIFIED",
+  "risk_acceptance": "ACCEPTED_WITH_LIMITATIONS",
+  "tested_implementation_head": "8dae1e769be1be86f62d62c14da293da4af1fc12",
+  "tested_merge_ref": "6cb76e938444258bda7a11a956fc205d8d70b997",
+  "backend_harness": {
+    "run_id": 47305153146,
+    "status": "PASS",
+    "jobs_passed": 23,
+    "jobs_total": 23
+  },
+  "docs_integrity": {
+    "run_id": 47305153219,
+    "status": "PASS",
+    "embedded_manifest_registry": "PASS",
+    "source_pins": 13,
+    "decision_pins": 66
+  },
+  "s2_postgresql": {
+    "job_id": 144946153148,
+    "passed": 16,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "cleanup_errors": 0,
+    "revoked_reviewer_denial": "PASS",
+    "fixture_and_source_pins": "PASS",
+    "migration_0013": {
+      "clean_apply": "PASS",
+      "drift_check": "PASS",
+      "composite_foreign_keys": "PASS",
+      "empty_reverse_reapply": "PASS",
+      "populated_reversal_refusal": "PASS",
+      "evidence_snapshot_unchanged": "PASS"
+    }
+  },
+  "postgresql_infrastructure_proof": {
+    "job_id": 144946153093,
+    "status": "PASS",
+    "evidence_class": "TEST_FOUNDATION"
+  },
+  "human_qa": "NOT_PERFORMED — WAIVED_FOR_SCOPE",
+  "planned_product_tests": {
+    "count": 103,
+    "status": "NOT_RUN"
+  },
+  "task_acceptance": "TASK_ACCEPTED_WITH_LIMITATIONS",
+  "disposition": "B2_S2_TASK_ACCEPTED_WITH_LIMITATIONS_PENDING_SEPARATE_MERGE_AUTHORIZATION",
+  "founder_verification_comment": "https://github.com/globiqq/globiq-platform/pull/65#issuecomment-7407587751",
+  "approval_ledger_event": "L-052",
+  "task_acceptance_scope": "WP-M3-07 B2 / S2 synthetic internal scope only; not the broader WP-M3-07 product task",
+  "task_acceptance_ledger_event": "L-053",
+  "task_acceptance_decision_date": "2026-12-04"
+}

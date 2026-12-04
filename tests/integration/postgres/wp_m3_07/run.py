@@ -76,11 +76,9 @@ def qualified_inputs():
     return inputs
 
 
-def exercise(cluster, root, inputs):
+def exercise(cluster, root, inputs, *, configure_suite=None):
     import django
     from django.conf import settings
-    from django.core.management import call_command
-    from django.db import connection, connections
 
     cluster.provision()
     cluster.verify_receipt(cluster.receipt)
@@ -103,8 +101,19 @@ def exercise(cluster, root, inputs):
     django.setup()
     for sibling in ("wp_m3_02", "wp_m3_03", "wp_m3_05"):
         sys.path.insert(0, str(HERE.parent / sibling))
+    from scope_review_cases import ScopeReviewCases
+
+    with ExitStack() as adapters:
+        suite = configure_suite(adapters, inputs) if configure_suite else ScopeReviewCases
+        _exercise_suite(cluster, root, inputs, suite, migrator, endpoint, runtime, runtime_endpoint)
+
+
+def _exercise_suite(cluster, root, inputs, suite, migrator, endpoint, runtime, runtime_endpoint):
+    from django.conf import settings
+    from django.core.management import call_command
+    from django.db import connection, connections
     from extraction_cases import ExtractionCases
-    from scope_review_cases import ScopeReviewCases, bind_people, snapshot
+    from scope_review_cases import bind_people, snapshot
     from source_cases import seed
     from globiq.capabilities.trade_execution.documents.staging import EXTRACTION_FIXTURES
     from globiq.platform.authorization import case_authority, document_authority, document_read_authority
@@ -114,7 +123,8 @@ def exercise(cluster, root, inputs):
     raw_pins = {d["git_path"]: d["sha256"] for f in inputs.values() for d in f["source_dependencies"]}
     for path, digest in raw_pins.items():
         need(sha256((identity_runner.ROOT / path).read_bytes()).hexdigest() == digest, "L-018 source bytes changed")
-    for fixture_id in EXTRACTION_FIXTURES:
+    fixture_ids = getattr(suite, "custody_fixtures", EXTRACTION_FIXTURES)
+    for fixture_id in fixture_ids:
         name = f"{fixture_id}.content.json"
         (root / name).write_bytes((fixture_dir / name).read_bytes())
         (root / name).chmod(0o400)
@@ -131,7 +141,7 @@ def exercise(cluster, root, inputs):
         switch(migrator, MIGRATOR, endpoint)
         call_command("makemigrations", check_changes=True, dry_run=True, interactive=False)
         call_command("migrate", interactive=False, verbosity=0)
-        names = unittest.defaultTestLoader.getTestCaseNames(ScopeReviewCases)
+        names = unittest.defaultTestLoader.getTestCaseNames(suite)
         fixtures = seed(names)
         people = {name: bind_people(data) for name, data in fixtures.items()}
         for role, runner, setup in (
@@ -150,7 +160,7 @@ def exercise(cluster, root, inputs):
         example = ExtractionCases()
         example.root, example.fixture_dir, example.fixtures = root, fixture_dir, {"runTest": fixtures["migration"]}
         example.setUp()
-        version_row = example.version()
+        version_row = example.version(suite.invoice_fixture)
         req, att = example.prepare(version_row)
         example.process(req, version_row, att)
 
@@ -178,9 +188,9 @@ def exercise(cluster, root, inputs):
             need(cursor.fetchone() == (False,), "Scope coverage requires explicit disposable runner privilege")
         cluster.admin(f"GRANT SELECT, INSERT ON proof.{TABLES[0]}, proof.{TABLES[1]} TO {RUNNER};",
                       database=cluster.name)
-        ScopeReviewCases.root, ScopeReviewCases.fixture_dir, ScopeReviewCases.fixtures = root, fixture_dir, fixtures
-        ScopeReviewCases.inputs, ScopeReviewCases.people, ScopeReviewCases.cluster = inputs, people, cluster
-        result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(ScopeReviewCases))
+        suite.root, suite.fixture_dir, suite.fixtures = root, fixture_dir, fixtures
+        suite.inputs, suite.people, suite.cluster = inputs, people, cluster
+        result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(suite))
         print(json.dumps({"tests": result.testsRun, "failures": len(result.failures),
                           "errors": len(result.errors), "skips": len(result.skipped)}), flush=True)
         need(result.wasSuccessful() and not result.skipped and result.testsRun == len(names),
