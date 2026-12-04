@@ -99,7 +99,7 @@ The following are concrete S1-only assumptions that prevent the current S1 test 
 2. **Test cases:** `scope_review_cases.py` creates IV-01/PV-01 and its positive assertion expects quantity 100 on both endpoints. S2 must assert 100 for IV-03 and 110 for PV-03.
 3. **Runner qualification:** `tests/integration/postgres/wp_m3_07/run.py` validates the L-041/L-042/L-043 S1 pins and S1 inventory. It does not validate L-050/L-051 or the S2 inventory and fixture set.
 4. **CI:** `.github/workflows/backend-harness.yml` has `product-scope-review` for S1 but no dedicated S2 scope-review job.
-5. **Synthetic extraction allowlist:** `staging.py` does not include IV-03/PV-03 in `EXTRACTION_FIXTURES`. The existing extraction test deliberately asserts that `intake.start("IV-03")` returns 404. This is an existing guard and must not be widened as part of B2.
+5. **Synthetic extraction allowlist:** `staging.py` does not include IV-03/PV-03 in `EXTRACTION_FIXTURES`. The existing extraction test deliberately asserts that `intake.start("IV-03", family="COMMERCIAL_INVOICE")` returns 404. This is an existing guard and must not be widened as part of B2.
 
 ### Required isolation design
 
