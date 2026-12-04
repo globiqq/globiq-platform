@@ -114,3 +114,13 @@ No public API/route, real customer documents, external provider egress, real tra
 - **Live O35:** not commissioned; live reliance remains `UNKNOWN` and fail-closed.
 - **Founder acceptance / merge:** not yet recorded. This execution update is evidence of passing automated gates, not an implicit Founder acceptance or merge.
 - **Still excluded:** real customer data, external provider egress, public routes, live authority, production and deployment.
+
+## 10. Final implementation-head verification (L-049)
+
+On 2026-12-04 (Africa/Cairo), Codex verified [PR #58](https://github.com/globiqq/globiq-platform/pull/58) at `ea812e9f8dc026caac38eaf40a3fb4c9fb6530ca`. GitHub Actions tested merge ref `df660e50b3dcca9fa48eadbf5e06498ebc31d706`, whose parents were main `ecbfa6167e30bec7d46eccddbae027f6f47d865c` and that PR head.
+
+- [Backend Harness run 47258572585](https://github.com/globiqq/globiq-platform/actions/runs/47258572585) passed 22/22 jobs. [Docs Integrity run 47258572572](https://github.com/globiqq/globiq-platform/actions/runs/47258572572) passed.
+- [O23 job 144792155386](https://github.com/globiqq/globiq-platform/actions/runs/47258572585/job/144792155386) passed 10/10 cases on disposable PostgreSQL 17.11. Cleanup reported zero errors. The same job verified migration `0015_comparison_run` clean apply, no model drift, empty reverse/reapply with predecessor evidence preserved, and refusal to reverse populated comparison history.
+- All nine L-018 scenario and expected-extraction oracle SHA-256 values were verified against the raw Git blobs. The O23 runner also verified the pins before execution. The `scenarios.json` SHA-256 is `88b407ad6946f2fd79c2d73ecf095ef203b2bfebd4b6cd59907476cbb703580f`.
+- [Synthetic provider no-egress job 144792155432](https://github.com/globiqq/globiq-platform/actions/runs/47258572585/job/144792155432) passed on the same tested merge ref.
+- Human QA remains **`NOT_PERFORMED — WAIVED_FOR_SCOPE`** under L-045/W-002. Founder acceptance and merge remain pending. L-048 records the earlier run.
