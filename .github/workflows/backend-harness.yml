@@ -679,6 +679,35 @@ jobs:
         env:
           S2_PROJECTIONS_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
 
+  product-golden-path-m3-s2:
+    name: product-golden-path-m3-s2
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GLOBIQ_ENV: ci-synthetic
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install pinned product wheels
+        run: |
+          python3 -c 'import platform, sys; sys.exit(0 if sys.version_info[:2] == (3, 12) and platform.machine() == "x86_64" else "BLOCKED_ENV: expected CPython 3.12 x86_64")'
+          python3 -m venv "$RUNNER_TEMP/wp-m3-12"
+          "$RUNNER_TEMP/wp-m3-12/bin/pip" install --disable-pip-version-check --no-input \
+            --require-hashes --no-deps --only-binary :all: -r apps/api/requirements.lock
+          "$RUNNER_TEMP/wp-m3-12/bin/pip" check
+
+      - name: Verify the integrated M3 golden path on disposable PostgreSQL
+        run: |
+          printf 'Checkout %s; PR head %s\n' "$GITHUB_SHA" "$GOLDEN_PATH_HEAD"
+          "$RUNNER_TEMP/wp-m3-12/bin/python" tests/integration/postgres/wp_m3_12/run.py \
+            --run-id "${{ github.run_id }}_${{ github.run_attempt }}"
+        env:
+          GOLDEN_PATH_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+
   product-demo-comparison:
     name: product-demo-comparison
     runs-on: ubuntu-24.04
