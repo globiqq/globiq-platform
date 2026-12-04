@@ -1,7 +1,6 @@
 """Disposable O23 proof using the existing O22 synthetic authority and PostgreSQL lifecycle."""
 import argparse
 from contextlib import ExitStack
-from copy import deepcopy
 import importlib
 import json
 import os
@@ -95,12 +94,10 @@ def exercise(cluster, root, inputs):
         need(table in connection.introspection.table_names() and history == snapshot(),
              "Comparison reapply changed predecessor history")
 
-        seed_names = sorted(n for n in vars(LinkCases) if n.startswith("test_"))
         comparison_names = sorted(n for n in vars(ComparisonCases) if n.startswith("test_"))
-        fixtures = seed(seed_names)
-        base = fixtures["test_positive_replay_and_separate_disclosure"]
-        for name in comparison_names:
-            fixtures[name] = deepcopy(base)
+        # Each product case needs its own isolated tenant and actor identities.
+        # Reusing one O22 seed duplicates usernames and violates the unique account constraint.
+        fixtures = seed(comparison_names)
         people = {name: bind_people(fixtures[name]) for name in comparison_names}
         for role, runner, setup in (
             (case_authority.CUSTODIAN, extraction_runner.case_runner, extraction_runner.case_runner.setup_roles),
