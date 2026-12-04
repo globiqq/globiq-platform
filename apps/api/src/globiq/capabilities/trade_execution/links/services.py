@@ -1,4 +1,4 @@
-"""Internal O22 and LINK_READ for the single attested synthetic relationship."""
+"""Internal O22 and LINK_READ for explicitly qualified synthetic pairs."""
 
 from dataclasses import dataclass
 from uuid import UUID, uuid4
@@ -16,7 +16,8 @@ from ....platform.identity.membership.services import Denied, locked_org, users_
 from ....platform.identity.services import resolve
 from ..cases.services import UnresolvedIntent
 from ..documents import scope_review
-from ..documents.models import DocumentVersion, Family
+from ..documents.models import DocumentVersion
+from ..documents.review import _digest_parts
 from ..documents.scope_review_models import ScopeReviewCoverage
 from .models import VersionScopeLink
 
@@ -31,10 +32,6 @@ class Pair:
 
 
 EXPECTED = scope_review.Expected(reliance.Revisions(1, 1, 1, 1), 2, 1, 1, 1, 1, 1)
-ENDPOINTS = (
-    ("invoice", "IV-01", Family.INVOICE, "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"),
-    ("packing", "PV-01", Family.PACKING, "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"),
-)
 
 
 def _session(request):
@@ -44,7 +41,7 @@ def _session(request):
     return current[1]
 
 
-def _coverage(scope, fixture, family, digest, actor, member, locked):
+def _coverage(scope, fixture, family, digest, line, profile, actor, member, locked):
     org, case, doc, vid = scope
     selectors = dict(organization_id=org, case_id=case, document_id=doc, version_id=vid)
     version = extraction_authority.exact_version(**selectors)
@@ -55,7 +52,7 @@ def _coverage(scope, fixture, family, digest, actor, member, locked):
     if c is None or not c.effective_at <= timezone.now() < c.expires_at:
         raise Denied
     facts = review.qualified_facts(scope, actor.user_id)
-    target = scope_review.Target(case, doc, vid, review.ENDPOINT_LINES[fixture], c.attempt_id)
+    target = scope_review.Target(case, doc, vid, line, c.attempt_id)
     scope_review._qualify(facts, scope, locked, actor, member, version, target, EXPECTED)
     ids = tuple(f.candidate_id for f in facts.fields)
     attempt = scope_review._field_evidence(selectors, version, facts, target, EXPECTED, ids)
@@ -65,9 +62,9 @@ def _coverage(scope, fixture, family, digest, actor, member, locked):
         reviewer_person_id=actor.person_id, identity_revision=facts.reviewer.identity_revision,
         membership_id=member.pk, membership_revision=member.revision, maker_ref=facts.maker_ref,
         maker_revision=1, provenance_revision=1, right_ref=facts.right_ref, rights_revision=1,
-        evidence_digest=facts.evidence_digest, evidence_revision=1, attestation_ref=review.ATTESTATION_REF,
-        mapping_digest=review.MAPPING_DIGEST, attestation_digest=review.ATTESTATION_DIGEST,
-        mapping_revision=1, dependency_revision=1, policy_revision=1, hold_revision=1,
+        evidence_digest=profile.evidence_digest, evidence_revision=1, attestation_ref=profile.attestation_ref,
+        mapping_digest=profile.mapping_digest, attestation_digest=profile.attestation_digest,
+        mapping_revision=profile.revision, dependency_revision=1, policy_revision=1, hold_revision=1,
     )
     if any(getattr(c, name) != value for name, value in bindings.items()):
         raise Denied
@@ -87,17 +84,17 @@ def _coverage(scope, fixture, family, digest, actor, member, locked):
     return c
 
 
-def _grant(scope, actor, member, coverages, action):
+def _grant(scope, actor, member, coverages, action, profile):
     grant = rights.qualified_grant(scope, actor.user_id, action)
     if (type(grant) is not rights.Grant or type(grant.reference) is not UUID
             or grant.issuer != review.ISSUER or grant.actor.actor_id != actor.user_id
             or grant.actor.membership_id != member.pk or grant.actor.membership_revision != member.revision
             or grant.actor.identity_revision != 1 or scope_review._bound(grant.actor, scope[0]) != actor
             or grant.scope != scope or grant.coverage != tuple(c.pk for c in coverages)
-            or grant.relation != rights.RELATION or grant.mapping_ref != rights.MAPPING
-            or grant.attestation_digest != review.ATTESTATION_DIGEST or grant.action != action
+            or grant.relation != profile.relation or grant.mapping_ref != profile.mapping_ref
+            or grant.attestation_digest != profile.attestation_digest or grant.action != action
             or grant.purpose != rights.PURPOSE or grant.fields != (rights.PROJECTION if action == "LINK_READ" else ())
-            or (grant.scope_revision, grant.policy_revision, grant.validity.revision) != (1, 1, 1)
+            or (grant.scope_revision, grant.policy_revision, grant.validity.revision) != (profile.revision, 1, 1)
             or not grant.validity.current(timezone.now())):
         raise Denied
     return grant
@@ -111,7 +108,7 @@ def _check_holds(request, ordered):
             raise Denied
 
 
-def _qualified(request, pair, action):
+def _qualified(request, pair, action, *, profile=rights.S1):
     actor = _session(request)
     member = scope_review._member(actor.user_id)
     scope = (member.organization_id, pair.case_id, pair.invoice_document, pair.invoice_version,
@@ -131,22 +128,22 @@ def _qualified(request, pair, action):
     if _session(request) != actor or current_member.pk != member.pk:
         raise Denied
     member = current_member
-    coverages = tuple(_coverage(endpoint, *definition[1:], actor, member, locked)
-                      for endpoint, definition in zip(endpoints, ENDPOINTS, strict=True))
+    coverages = tuple(_coverage(endpoint, *definition[1:], line, profile, actor, member, locked)
+                      for endpoint, definition, line in zip(endpoints, profile.endpoints, profile.relation[2:], strict=True))
     # The second exact-version lock may have waited beyond the first decision's validity.
     _check_holds(request, ordered)
     now = timezone.now()
     if not all(c.effective_at <= now < c.expires_at for c in coverages):
         raise Denied
-    return member, coverages, _grant(scope, actor, member, coverages, action)
+    return member, coverages, _grant(scope, actor, member, coverages, action, profile)
 
 
-def _lookup(member, pair, coverage):
+def _lookup(member, pair, coverage, *, profile=rights.S1):
     return VersionScopeLink.objects.filter(organization_id=member.organization_id, case_id=pair.case_id,
         invoice_version_id=pair.invoice_version, packing_version_id=pair.packing_version,
         invoice_coverage_id=coverage[0].pk, packing_coverage_id=coverage[1].pk,
-        mapping_ref=rights.MAPPING, attestation_ref=review.ATTESTATION_REF,
-        attestation_digest=review.ATTESTATION_DIGEST, issuer=review.ISSUER, revision=1)
+        mapping_ref=profile.mapping_ref, attestation_ref=profile.attestation_ref,
+        attestation_digest=profile.attestation_digest, issuer=review.ISSUER, revision=profile.revision)
 
 
 def _validate(request, pair):
@@ -158,25 +155,31 @@ def _validate(request, pair):
         raise Unavailable("Top-level PostgreSQL transaction required")
 
 
-def confirm(request, pair, *, key, reconcile_only=False):
+def confirm(request, pair, *, key, reconcile_only=False, mapping_ref=rights.MAPPING):
     """Commit exact linkage without disclosing protected information, including on replay."""
     _validate(request, pair)
-    if type(reconcile_only) is not bool:
+    profile = rights.profile_for(mapping_ref)
+    if profile is None or type(reconcile_only) is not bool:
         raise Denied
     try:
         with transaction.atomic(durable=True):
-            member, coverage, grant = _qualified(request, pair, "O22")
+            member, coverage, grant = _qualified(request, pair, "O22", profile=profile)
+            fields = (pair.case_id, pair.invoice_document, pair.invoice_version, pair.packing_document,
+                      pair.packing_version, *(c.pk for c in coverage), grant.reference, grant.validity.revision,
+                      grant.actor.person_id, member.revision, grant.scope_revision, grant.policy_revision)
+            schema_version = 1
+            if profile is rights.S2:
+                schema_version = 2
+                fields += (profile.revision, *_digest_parts(profile.mapping_digest),
+                           *_digest_parts(profile.attestation_digest))
             intent = Intent.bind(key=key, actor_id=member.user_id, membership_id=member.pk,
                 organization_id=member.organization_id, operation=rights.OPERATION, purpose=rights.PURPOSE,
-                resource_id=pair.invoice_version, resource_revision=1, schema_version=1,
-                fields=(pair.case_id, pair.invoice_document, pair.invoice_version, pair.packing_document,
-                        pair.packing_version, *(c.pk for c in coverage), grant.reference, grant.validity.revision,
-                        grant.actor.person_id, member.revision, grant.scope_revision, grant.policy_revision))
+                resource_id=pair.invoice_version, resource_revision=1, schema_version=schema_version, fields=fields)
             receipt = locked_receipt(intent)
-            current, current_coverage, current_grant = _qualified(request, pair, "O22")
+            current, current_coverage, current_grant = _qualified(request, pair, "O22", profile=profile)
             if current.revision != member.revision or current_coverage != coverage or current_grant != grant:
                 raise Denied
-            rows = _lookup(member, pair, coverage)
+            rows = _lookup(member, pair, coverage, profile=profile)
             if receipt is not None:
                 if not rows.filter(pk=receipt.effect_id, actor_id=member.user_id, right_ref=grant.reference).exists():
                     raise Unavailable("Committed link is inconsistent")
@@ -186,25 +189,29 @@ def confirm(request, pair, *, key, reconcile_only=False):
             if rows.exists():
                 raise IntentConflict("Exact pair already linked")
             attrs = {}
-            for (side, *_), c in zip(ENDPOINTS, coverage, strict=True):
+            for (side, *_), c in zip(profile.endpoints, coverage, strict=True):
                 for suffix, value in (("document_id", c.document_id), ("version_id", c.version_id),
                                       ("coverage_id", c.pk), ("attempt_id", c.attempt_id), ("digest", c.source_digest)):
                     attrs[f"{side}_{suffix}"] = value
             link = VersionScopeLink.objects.create(**attrs, organization_id=member.organization_id, case_id=pair.case_id,
                 actor_id=member.user_id, membership_id=member.pk, right_ref=grant.reference, rights_revision=1,
-                revision=1, mapping_ref=rights.MAPPING, issuer=review.ISSUER, attestation_ref=review.ATTESTATION_REF,
-                attestation_digest=review.ATTESTATION_DIGEST, recorded_at=timezone.now())
+                revision=profile.revision, mapping_ref=profile.mapping_ref, issuer=review.ISSUER,
+                attestation_ref=profile.attestation_ref, attestation_digest=profile.attestation_digest,
+                recorded_at=timezone.now())
             record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, 1, link.pk))
     except DatabaseError:
         raise Unavailable("Link transaction unavailable") from None
 
 
-def read(request, pair):
+def read(request, pair, *, mapping_ref=rights.MAPPING):
     _validate(request, pair)
+    profile = rights.profile_for(mapping_ref)
+    if profile is None:
+        raise Denied
     try:
         with transaction.atomic(durable=True):
-            member, coverage, _ = _qualified(request, pair, "LINK_READ")
-            link = _lookup(member, pair, coverage).first()
+            member, coverage, _ = _qualified(request, pair, "LINK_READ", profile=profile)
+            link = _lookup(member, pair, coverage, profile=profile).first()
             if link is None or not CommittedIntent.objects.filter(effect_id=link.pk,
                     audit__operation=rights.OPERATION, audit__organization_id=member.organization_id,
                     audit__resource_id=pair.invoice_version, audit__decision="APPLIED").exists():
