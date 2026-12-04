@@ -1,0 +1,110 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "comparison_pairs",
+  "description": "The five initial comparison pairs, comparison result categories, preconditions and guard rules. Comparison-ready representation only: no comparison logic is implemented and comparison ownership (N04) is still open.",
+  "basis_source": {
+    "documents": [
+      "documentation/07_AI_Team_Guides/06_DOCUMENT_COMPARISON_AND_DRAFTING.md",
+      "documentation/07_AI_Team_Guides/05_REQUESTED_FIELDS_SHARED_GUIDE.md (v0.7, section 1)"
+    ]
+  },
+  "implementation_status": "configuration only; nothing has been run",
+
+  "pairs_closed": true,
+  "pairs_closed_note": "The five pairs are confirmed (D) and unchanged. No pair is added by this configuration: not for Quote, Work Order, Inventory Report, Account Statement, Goods Receipt or Payment Receipt.",
+
+  "pairs": [
+    {
+      "id": "invoice_packing_slip",
+      "label": "Invoice <-> Packing Slip",
+      "types": ["invoice", "packing_slip"],
+      "basis": "D",
+      "checks_when_available": "Transaction link, items, quantities and units; weight/price only when the same meaning exists in both documents.",
+      "exceptions": ["partial shipment", "missing unit", "different coverage", "packing_slip in the dataset is not evidence of international Packing List coverage"]
+    },
+    {
+      "id": "invoice_shipping_order",
+      "label": "Invoice <-> Shipping Order",
+      "types": ["invoice", "shipping_order"],
+      "basis": "D",
+      "checks_when_available": "Order reference, parties by role, items, quantities.",
+      "exceptions": ["order_id alone is not sufficient", "shipping cost is not the goods total"]
+    },
+    {
+      "id": "packing_slip_shipping_order",
+      "label": "Packing Slip <-> Shipping Order",
+      "types": ["packing_slip", "shipping_order"],
+      "basis": "D",
+      "checks_when_available": "Shipment reference, items, quantities, shared package data.",
+      "exceptions": ["full vs partial", "package counts with different meaning", "link uncertainty"]
+    },
+    {
+      "id": "credit_note_invoice",
+      "label": "Credit Note <-> Invoice",
+      "types": ["credit_note", "invoice"],
+      "basis": "D",
+      "checks_when_available": "Original invoice reference, related item, currency and credit amount.",
+      "exceptions": ["a partial credit note does not need all items", "a higher amount or a different currency needs context and review, not an automatic financial action"]
+    },
+    {
+      "id": "grn_po",
+      "label": "GRN <-> PO",
+      "types": ["goods_received_note", "purchase_order"],
+      "basis": "D",
+      "checks_when_available": "PO reference, items, ordered vs received, units and dates.",
+      "exceptions": ["800 of 1,000 may be a partial receipt", "1,100 is a possible over-receipt alert", "an early date needs version/context review"],
+      "note": "Concerns documents of type goods_received_note only (not Goods Receipt Receipts)."
+    }
+  ],
+
+  "type_label_notes": [
+    "The pair label 'Invoice' refers to the canonical type 'invoice' (aliases: Invoice, Commercial Invoice; project owner decision 2026-11-20). The pair labels themselves are unchanged.",
+    "packing_slip is the dataset label named in the pairs; it is not equated with an international Packing List."
+  ],
+
+  "result_categories": [
+    {"id": "matched_within_checked_scope", "label": "Matched within checked scope", "meaning": "The available data are consistent in the specific check only."},
+    {"id": "potential_mismatch", "label": "Potential mismatch", "meaning": "A difference worth reviewing, with the values, evidence and context."},
+    {"id": "insufficient_data", "label": "Insufficient data", "meaning": "Reading or references are not enough to decide the check."},
+    {"id": "not_comparable", "label": "Not comparable", "meaning": "Different meaning, scope or unit with no valid basis for comparison."}
+  ],
+
+  "independent_statuses": {
+    "note": "Separate states with a reason. They are never successful match checks.",
+    "statuses": [
+      {"id": "not_applicable", "label": "Not applicable"},
+      {"id": "not_run", "label": "Not run"},
+      {"id": "failed", "label": "Failed"}
+    ]
+  },
+
+  "preconditions": {
+    "basis": "G",
+    "rules": [
+      "Two documents in one Trade Case permit considering a comparison; they do not prove the link by themselves. Evidence of the same relationship/transaction, the versions and the scope is needed.",
+      "A repeated order number or a similar name is not enough.",
+      "Compare the same field meaning, party role, item, unit, currency and version; distinguish partial from total.",
+      "A partial shipment or receipt is not an automatic error."
+    ]
+  },
+
+  "value_rules": [
+    {"id": "C1", "basis": "G", "rule": "A missing value is not zero."},
+    {"id": "C2", "basis": "G", "rule": "Two missing values, or two empty lists, are never a successful match. The result is insufficient_data."},
+    {"id": "C3", "basis": "G", "rule": "A comparison that depends on a value that was later corrected needs re-checking; the old result is not the current result without a statement."},
+    {"id": "C4", "basis": "G", "rule": "A field-state value (Ambiguous, Unreadable ...) is separate from a comparison result."}
+  ],
+
+  "guards": [
+    {"id": "G1", "rule": "No new comparison pairs."},
+    {"id": "G2", "rule": "No financial reconciliation is configured or implemented. Account Statement and Inventory Report are Future supporting only."},
+    {"id": "G3", "rule": "No automatic legal, banking or compliance approval. Matched is not Approved; a human decision is separate."},
+    {"id": "G4", "rule": "A difference is not attributed to a party automatically. A 'potential mismatch' is for review; a UCP 600/ISBP 821 style rule is not turned into an executed rule."}
+  ],
+
+  "not_configured": [
+    "The other guide comparisons retained in scope (PO/PI <-> Commercial Invoice, Invoice <-> Packing List, B/L <-> Packing List, L/C <-> shipment documents, Certificate of Origin, Inspection, Health/Agricultural, Customs/ACID) are described in guide 06 but are NOT part of the five initial pairs and are not configured here.",
+    "Quote and Work Order comparison rules: pending (open).",
+    "Evaluation metrics and thresholds (90/85/95 targets are experimental proposals, not configuration)."
+  ]
+}
