@@ -1,0 +1,218 @@
+{
+  "baseline": "5dbe661ff827ccb67aca9e38a21ff621d298740c",
+  "qualification_status": "PROPOSED / NOT_QUALIFIED",
+  "requested_qualification": "WP-M3-07_S2_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "owner": "Globiq first-party synthetic material",
+  "qualification_authority": "Founder / Backend Lead",
+  "source_fixture_dependencies": [
+    {
+      "fixture_id": "IV-03-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-03.content.json",
+      "source_version_ref": "dv-syn-iv-03",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 1,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "b5c551a4074d52f321a4f189c06ee31a6748c999576e98cd288c67ef295f1544"
+    },
+    {
+      "fixture_id": "PV-03-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/PV-03.content.json",
+      "source_version_ref": "dv-syn-pv-03",
+      "family": "PACKING_LIST",
+      "version_number": 1,
+      "profile_revision": "profile-syn-pl-r1",
+      "sha256": "9c2462c4c73c946321174179a77d9ccdc2bdc983fd6ad25df96d7599f77ab13d"
+    }
+  ],
+  "reference_oracles": [
+    {
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-03.expected_extraction.json",
+      "sha256": "0d67ff73b2a4fb7d32b62e428d16ec846f627180147063352e3efe50a08aaf98"
+    },
+    {
+      "git_path": "tests/fixtures/synthetic/invoice_pl/PV-03.expected_extraction.json",
+      "sha256": "ea5ce0a626ea4e88dcdaa28d01bfca03d0fcc4260589fa426d12c9c338692f1a"
+    },
+    {
+      "git_path": "tests/fixtures/synthetic/invoice_pl/scenarios.json",
+      "sha256": "88b407ad6946f2fd79c2d73ecf095ef203b2bfebd4b6cd59907476cbb703580f"
+    }
+  ],
+  "draft_attestation": {
+    "reference": "syn-m307-mapping-attestation-s2-r1",
+    "git_path": "docs/10-backend-implementation/source-of-truth/WP-M3-07_MAPPING_ATTESTATION_S2_R1.md",
+    "sha256": "21ee0ae584b581649a0e5736bbdbed7f1555907b73849e6e9eb19aecc9d32914",
+    "status": "DRAFT — SEPARATE_FOUNDER_ATTESTATION_PENDING",
+    "lifecycle": "Immutable supporting draft pinned by raw SHA-256. It conveys no approved attestation or implementation authority. Preserve this file when recording a separate Founder-approved immutable artifact and append-only ledger event.",
+    "future_approval_required_bindings": [
+      "Exact mapping B fixture SHA-256",
+      "Both exact source versions and raw SHA-256 values",
+      "All six source selectors",
+      "Assigned shipment, lot and both line identifiers",
+      "Accountable issuer",
+      "Revision, purpose and validity",
+      "First-party fictional test-only limitations",
+      "Explicit statement that the attestation is neither a cryptographic signature nor external shipment verification"
+    ]
+  },
+  "fixtures": [
+    {
+      "path": "link_authority.json",
+      "fixture_id": "wp-m3-07-s2-link-authority-v1",
+      "sha256": "3be1aa51b41691f45ca26238521ee9544e8e2aee910b917c67500a7ee026987c",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+      "purpose": "Independent exact O22 and LINK_READ authority scenarios",
+      "b1_dependencies": [
+        {
+          "path": "shipment_line_mapping.json",
+          "fixture_id": "wp-m3-07-s2-shipment-line-mapping-v1",
+          "sha256": "a9d4b00686ac7704637b6f9a9b659cfa1b48d0785211ecdc49211586cee3c636"
+        },
+        {
+          "path": "maker_review_authority.json",
+          "fixture_id": "wp-m3-07-s2-maker-review-authority-v1",
+          "sha256": "42b15632e645f2ab776b8332a7723eca2d1ab899be37b9093e767735d2d4ebe9"
+        },
+        {
+          "path": "scope_review_evidence.json",
+          "fixture_id": "wp-m3-07-s2-scope-review-evidence-v1",
+          "sha256": "8b507a3ad378411ce38e4e0e9c5569fc051940215808a02b55b0c39dc35b9938"
+        },
+        {
+          "path": "o35_pair_coverage.json",
+          "fixture_id": "wp-m3-07-s2-o35-pair-coverage-v1",
+          "sha256": "9e980e90486aa01f54893cb53fca020097ab6f83c152de8e0dbd2b3b149ea636"
+        }
+      ],
+      "owner": "Globiq first-party synthetic material",
+      "proposed_accountable_rights_owner": "Mohamed Ayman (Founder / Backend Lead)",
+      "requested_qualification": "WP-M3-07_S2_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "test_role": "Separate O22 confirmation and LINK_READ policy inputs and deny cases",
+      "permitted_operations_if_qualified": [
+        "Disposable S2 O22 and LINK_READ tests after separate Founder GO"
+      ],
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": false,
+      "contains_credentials": false
+    },
+    {
+      "path": "maker_review_authority.json",
+      "fixture_id": "wp-m3-07-s2-maker-review-authority-v1",
+      "sha256": "42b15632e645f2ab776b8332a7723eca2d1ab899be37b9093e767735d2d4ebe9",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+      "purpose": "Independent fictional maker and reviewer evidence",
+      "b1_dependencies": [
+        {
+          "path": "shipment_line_mapping.json",
+          "fixture_id": "wp-m3-07-s2-shipment-line-mapping-v1",
+          "sha256": "a9d4b00686ac7704637b6f9a9b659cfa1b48d0785211ecdc49211586cee3c636"
+        }
+      ],
+      "owner": "Globiq first-party synthetic material",
+      "proposed_accountable_rights_owner": "Mohamed Ayman (Founder / Backend Lead)",
+      "requested_qualification": "WP-M3-07_S2_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "test_role": "Fictional Maker Sets and Reviewer independence, identity and role bindings",
+      "permitted_operations_if_qualified": [
+        "Disposable S2 BE-M06 maker-checker and O22 independence tests after separate Founder GO"
+      ],
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": false,
+      "contains_credentials": false
+    },
+    {
+      "path": "o35_pair_coverage.json",
+      "fixture_id": "wp-m3-07-s2-o35-pair-coverage-v1",
+      "sha256": "9e980e90486aa01f54893cb53fca020097ab6f83c152de8e0dbd2b3b149ea636",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+      "purpose": "Disposable-only paired hold histories",
+      "b1_dependencies": [
+        {
+          "path": "shipment_line_mapping.json",
+          "fixture_id": "wp-m3-07-s2-shipment-line-mapping-v1",
+          "sha256": "a9d4b00686ac7704637b6f9a9b659cfa1b48d0785211ecdc49211586cee3c636"
+        }
+      ],
+      "owner": "Globiq first-party synthetic material",
+      "proposed_accountable_rights_owner": "Mohamed Ayman (Founder / Backend Lead)",
+      "requested_qualification": "WP-M3-07_S2_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "test_role": "Positive and negative hold histories for each exact endpoint",
+      "permitted_operations_if_qualified": [
+        "Disposable S2 BE-M06 and O22 effect-time O35 evaluation tests after separate Founder GO"
+      ],
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": false,
+      "contains_credentials": false
+    },
+    {
+      "path": "scope_review_evidence.json",
+      "fixture_id": "wp-m3-07-s2-scope-review-evidence-v1",
+      "sha256": "8b507a3ad378411ce38e4e0e9c5569fc051940215808a02b55b0c39dc35b9938",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+      "purpose": "Three source-bound field confirmations on each endpoint",
+      "b1_dependencies": [
+        {
+          "path": "shipment_line_mapping.json",
+          "fixture_id": "wp-m3-07-s2-shipment-line-mapping-v1",
+          "sha256": "a9d4b00686ac7704637b6f9a9b659cfa1b48d0785211ecdc49211586cee3c636"
+        },
+        {
+          "path": "maker_review_authority.json",
+          "fixture_id": "wp-m3-07-s2-maker-review-authority-v1",
+          "sha256": "42b15632e645f2ab776b8332a7723eca2d1ab899be37b9093e767735d2d4ebe9"
+        }
+      ],
+      "owner": "Globiq first-party synthetic material",
+      "proposed_accountable_rights_owner": "Mohamed Ayman (Founder / Backend Lead)",
+      "requested_qualification": "WP-M3-07_S2_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "test_role": "Exact source values, candidates and all three field-review evidence expectations",
+      "permitted_operations_if_qualified": [
+        "Disposable S2 BE-M06 mapped-line coverage tests and O22 coverage prerequisites after separate Founder GO"
+      ],
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": true,
+      "contains_credentials": false
+    },
+    {
+      "path": "shipment_line_mapping.json",
+      "fixture_id": "wp-m3-07-s2-shipment-line-mapping-v1",
+      "sha256": "a9d4b00686ac7704637b6f9a9b659cfa1b48d0785211ecdc49211586cee3c636",
+      "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+      "purpose": "Exact fictional assigned-line relationship",
+      "b1_dependencies": [],
+      "owner": "Globiq first-party synthetic material",
+      "proposed_accountable_rights_owner": "Mohamed Ayman (Founder / Backend Lead)",
+      "requested_qualification": "WP-M3-07_S2_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+      "test_role": "Fictional shipment, lot and assigned-line relationship and mapping denials",
+      "permitted_operations_if_qualified": [
+        "Disposable S2 BE-M06 and O22 exact mapping tests after separate Founder GO and separate qualified mapping attestation"
+      ],
+      "contains_real_personal_data": false,
+      "contains_real_commercial_data": false,
+      "contains_third_party_data": false,
+      "contains_fictional_trade_fields": false,
+      "contains_credentials": false
+    }
+  ],
+  "proposed_accountable_rights_owner": "Mohamed Ayman (Founder / Backend Lead)",
+  "qualification_boundary": "GQ-02 covers exact fixture bytes and the requested disposable PostgreSQL test scope. Each product operation requires a separate Founder implementation GO. A separately issued mapping attestation is required before mapping B can qualify.",
+  "scope_exclusions": [
+    "Real customer documents or data",
+    "Third-party data or rights assumptions",
+    "External provider egress",
+    "Live O35 authority commissioning",
+    "Operational commercial decisions",
+    "Public endpoints",
+    "Production deployment",
+    "Automatic inheritance of S1 evidence",
+    "Product implementation without separate Founder GO"
+  ],
+  "fictional_trade_fields_definition": "Structured source field values such as item description, quantity and UOM. Fictional shipment, lot, line, actor and scope references are identifiers."
+}

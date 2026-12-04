@@ -1,0 +1,118 @@
+{
+  "fixture_id": "wp-m3-07-s2-shipment-line-mapping-v1",
+  "schema_version": 1,
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "requested_qualification": "WP-M3-07_S2_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+  "scope": {
+    "organization_ref": "syn-s2-link-org-a",
+    "case_ref": "syn-s2-link-case-a",
+    "invoice_document_ref": "syn-s2-link-invoice-a",
+    "packing_document_ref": "syn-s2-link-packing-a",
+    "shipment_ref": "SYN-SHIP-M307-03",
+    "lot_ref": "LOT-SYN-A",
+    "invoice_line_ref": "SYN-INV-LINE-03",
+    "packing_line_ref": "SYN-PL-LINE-03"
+  },
+  "source_dependencies": [
+    {
+      "fixture_id": "IV-03-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-03.content.json",
+      "source_version_ref": "dv-syn-iv-03",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 1,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "b5c551a4074d52f321a4f189c06ee31a6748c999576e98cd288c67ef295f1544"
+    },
+    {
+      "fixture_id": "PV-03-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/PV-03.content.json",
+      "source_version_ref": "dv-syn-pv-03",
+      "family": "PACKING_LIST",
+      "version_number": 1,
+      "profile_revision": "profile-syn-pl-r1",
+      "sha256": "9c2462c4c73c946321174179a77d9ccdc2bdc983fd6ad25df96d7599f77ab13d"
+    }
+  ],
+  "mapping_ref": "syn-m307-mapping-b",
+  "revision": 1,
+  "evidence_ref": "syn-m307-s2-independent-mapping-statement-a",
+  "issuer_ref": "PROPOSED_SYNTHETIC_MAPPING_CUSTODIAN",
+  "issuer_assignment": "PENDING_FOUNDER",
+  "attestation_status": "PROPOSED_NOT_SIGNED",
+  "validity": {
+    "clock": "TEST_RUN_EPOCH",
+    "effective_offset_seconds": -60,
+    "expiry_offset_seconds": 900,
+    "revoked": false
+  },
+  "statement": "Mapping B assigns one fictional relationship between SYN-INV-LINE-03 on exact dv-syn-iv-03 and SYN-PL-LINE-03 on exact dv-syn-pv-03, in fictional shipment SYN-SHIP-M307-03 and lot LOT-SYN-A. These line labels were assigned for testing. Shared context and quantity values supply no mapping authority.",
+  "source_side_bindings": [
+    {
+      "source_version_ref": "dv-syn-iv-03",
+      "source_sha256": "b5c551a4074d52f321a4f189c06ee31a6748c999576e98cd288c67ef295f1544",
+      "line_ref": "SYN-INV-LINE-03",
+      "anchor_kind": "STRUCTURED_TEST_FIELD_SET",
+      "selectors": [
+        "/fields/item_description",
+        "/fields/quantity",
+        "/fields/uom"
+      ]
+    },
+    {
+      "source_version_ref": "dv-syn-pv-03",
+      "source_sha256": "9c2462c4c73c946321174179a77d9ccdc2bdc983fd6ad25df96d7599f77ab13d",
+      "line_ref": "SYN-PL-LINE-03",
+      "anchor_kind": "STRUCTURED_TEST_FIELD_SET",
+      "selectors": [
+        "/fields/item_description",
+        "/fields/quantity",
+        "/fields/uom"
+      ]
+    }
+  ],
+  "independently_attested_boundary": "Proposed authored statement, subject to independent fixture review and designated issuer approval. Shared case, PO, parties, lot or quantity never supplies attestation.",
+  "negative_variations": [
+    {
+      "id": "MAPPING-ABSENT-SAME-CONTEXT",
+      "mutation": "Remove mapping evidence; leave case, PO, parties, lot and quantities unchanged",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAPPING-WRONG-ENDPOINT",
+      "mutation": "Change packing source binding to an unrelated version or digest",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAPPING-AMBIGUOUS",
+      "mutation": "Add competing line target for the same invoice line",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAPPING-WRONG-LOT-OR-SHIPMENT",
+      "mutation": "Replace the exact lot or shipment for one endpoint",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAPPING-STALE",
+      "mutation": "Advance current scope revision without changing the request",
+      "expected": "CONFLICT_NO_EFFECT"
+    },
+    {
+      "id": "MAPPING-REVOKED-OR-EXPIRED",
+      "mutation": "Apply revocation or advance clock past expiry",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAPPING-WRONG-LINE",
+      "mutation": "Replace either endpoint's assigned line label",
+      "expected": "DENY"
+    },
+    {
+      "id": "MAPPING-ATTESTATION-SUPERSEDED",
+      "mutation": "Present revision 1 after the attestation has been superseded",
+      "expected": "DENY"
+    }
+  ],
+  "attestation_ref": "syn-m307-mapping-attestation-s2-r1"
+}
