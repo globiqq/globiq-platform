@@ -46,12 +46,15 @@ def evaluate_quantity(invoice, packing, *, invoice_lot, packing_lot, requested_l
     }]
 
 
-def project(run: ComparisonRun, *, superseded_version_ids=()):
-    """Build the Stage 6 projection without mutating historical comparison evidence."""
-    superseded = set(superseded_version_ids)
-    if any(type(ref) is not UUID for ref in superseded):
-        raise ValueError("Invalid superseded version reference")
-    stale = run.invoice_version_id in superseded or run.packing_version_id in superseded
+def project(run: ComparisonRun):
+    """Project historical outcome and derive freshness from the latest exact document versions."""
+    invoice_latest = DocumentVersion.objects.filter(
+        organization_id=run.organization_id, case_id=run.case_id, document_id=run.invoice_document_id,
+    ).aggregate(value=Max("number"))["value"] or run.invoice_version_number
+    packing_latest = DocumentVersion.objects.filter(
+        organization_id=run.organization_id, case_id=run.case_id, document_id=run.packing_document_id,
+    ).aggregate(value=Max("number"))["value"] or run.packing_version_number
+    stale = invoice_latest > run.invoice_version_number or packing_latest > run.packing_version_number
     return {
         "representation": "DETAILED_COMPARISON",
         "comparison_id": f"cmp-syn-{run.pk}",
