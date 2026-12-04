@@ -42,7 +42,7 @@ A demo `MATCHED` is not a trade, bank, customs, legal or compliance decision. Th
 
 ## 4. Scenario oracle boundary
 
-The existing `tests/fixtures/synthetic/invoice_pl/scenarios.json` oracle remains the deterministic reference:
+The existing `tests/fixtures/synthetic/invoice_pl/scenarios.json` oracle remains the deterministic reference (SHA-256 `88b407ad6946f2fd79c2d73ecf095ef203b2bfebd4b6cd59907476cbb703580f`, pinned by the L-018 fixture inventory):
 
 | Scenario | Pair | Expected demo outcome | Freshness | Current reliance |
 |---|---|---|---|---|
