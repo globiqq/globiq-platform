@@ -7,8 +7,8 @@
   "migration": "0013_scope_review",
   "fixture_preflight": "PASS",
   "hosted_postgresql": "PASS",
-  "founder_verification": "PENDING",
-  "risk_acceptance": "PENDING",
+  "founder_verification": "FOUNDER_VERIFIED",
+  "risk_acceptance": "ACCEPTED_WITH_LIMITATIONS",
   "tested_implementation_head": "8dae1e769be1be86f62d62c14da293da4af1fc12",
   "tested_merge_ref": "6cb76e938444258bda7a11a956fc205d8d70b997",
   "backend_harness": {
@@ -53,5 +53,7 @@
     "status": "NOT_RUN"
   },
   "task_acceptance": "PENDING",
-  "disposition": "B2_TECHNICALLY_VERIFIED_PENDING_FOUNDER_ACCEPTANCE"
+  "disposition": "B2_TECHNICALLY_VERIFIED_FOUNDER_VERIFIED_RISK_ACCEPTED_TASK_ACCEPTANCE_PENDING",
+  "founder_verification_comment": "https://github.com/globiqq/globiq-platform/pull/65#issuecomment-7407587751",
+  "approval_ledger_event": "L-052"
 }
