@@ -6,7 +6,52 @@
   "attestation_sha256": "67c4d590e2b883e98e822f0c13e4953e5996f207e9557f2002de38c20aa1d2da",
   "migration": "0013_scope_review",
   "fixture_preflight": "PASS",
-  "hosted_postgresql": "NOT_RUN",
+  "hosted_postgresql": "PASS",
   "founder_verification": "PENDING",
-  "risk_acceptance": "PENDING"
+  "risk_acceptance": "PENDING",
+  "tested_implementation_head": "8dae1e769be1be86f62d62c14da293da4af1fc12",
+  "tested_merge_ref": "6cb76e938444258bda7a11a956fc205d8d70b997",
+  "backend_harness": {
+    "run_id": 47305153146,
+    "status": "PASS",
+    "jobs_passed": 23,
+    "jobs_total": 23
+  },
+  "docs_integrity": {
+    "run_id": 47305153219,
+    "status": "PASS",
+    "embedded_manifest_registry": "PASS",
+    "source_pins": 13,
+    "decision_pins": 66
+  },
+  "s2_postgresql": {
+    "job_id": 144946153148,
+    "passed": 16,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "cleanup_errors": 0,
+    "revoked_reviewer_denial": "PASS",
+    "fixture_and_source_pins": "PASS",
+    "migration_0013": {
+      "clean_apply": "PASS",
+      "drift_check": "PASS",
+      "composite_foreign_keys": "PASS",
+      "empty_reverse_reapply": "PASS",
+      "populated_reversal_refusal": "PASS",
+      "evidence_snapshot_unchanged": "PASS"
+    }
+  },
+  "postgresql_infrastructure_proof": {
+    "job_id": 144946153093,
+    "status": "PASS",
+    "evidence_class": "TEST_FOUNDATION"
+  },
+  "human_qa": "NOT_PERFORMED — WAIVED_FOR_SCOPE",
+  "planned_product_tests": {
+    "count": 103,
+    "status": "NOT_RUN"
+  },
+  "task_acceptance": "PENDING",
+  "disposition": "B2_TECHNICALLY_VERIFIED_PENDING_FOUNDER_ACCEPTANCE"
 }
