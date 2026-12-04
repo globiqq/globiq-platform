@@ -8,7 +8,7 @@ import json
 from unittest.mock import patch
 from uuid import UUID, uuid4
 
-from django.db import connection, connections, transaction
+from django.db import IntegrityError, connection, connections, transaction
 
 from link_cases import LinkCases
 from globiq.capabilities.trade_execution.comparison import services
@@ -62,6 +62,49 @@ class ComparisonCases(LinkCases):
         run = ComparisonRun.objects.get(pk=UUID(first["comparison_id"].removeprefix("cmp-syn-")))
         self.assertEqual(run.rule_version, RULE_VERSION)
         self.assertEqual(run.revision, 1)
+        self.assertEqual(run.link_revision, link.revision)
+        common = {
+            "link": link,
+            "organization_id": run.organization_id,
+            "case_id": run.case_id,
+            "invoice_document_id": run.invoice_document_id,
+            "invoice_version_id": run.invoice_version_id,
+            "invoice_version_number": run.invoice_version_number,
+            "invoice_digest": run.invoice_digest,
+            "invoice_attempt_id": run.invoice_attempt_id,
+            "packing_document_id": run.packing_document_id,
+            "packing_version_id": run.packing_version_id,
+            "packing_version_number": run.packing_version_number,
+            "packing_digest": run.packing_digest,
+            "packing_attempt_id": run.packing_attempt_id,
+            "lot_ref": run.lot_ref,
+            "rule_id": run.rule_id,
+            "rule_version": run.rule_version,
+            "rule_status": run.rule_status,
+            "comparison_outcome": run.comparison_outcome,
+            "freshness_at_creation": run.freshness_at_creation,
+            "current_reliance": run.current_reliance,
+            "differences": run.differences,
+            "actor_id": run.actor_id,
+            "membership_id": run.membership_id,
+            "membership_revision": run.membership_revision,
+            "link_revision": run.link_revision,
+            "recorded_at": run.recorded_at,
+        }
+        with self.assertRaises(IntegrityError) as bad_snapshot:
+            with transaction.atomic():
+                ComparisonRun.objects.create(**{**common, "invoice_version_id": uuid4(), "revision": 2})
+        self.assertEqual(
+            (bad_snapshot.exception.__cause__.sqlstate, bad_snapshot.exception.__cause__.diag.constraint_name),
+            ("23514", "comparison_link_snapshot"),
+        )
+        with self.assertRaises(IntegrityError) as bad_actor:
+            with transaction.atomic():
+                ComparisonRun.objects.create(**{**common, "actor_id": run.actor_id + 1, "revision": 3})
+        self.assertEqual(
+            (bad_actor.exception.__cause__.sqlstate, bad_actor.exception.__cause__.diag.constraint_name),
+            ("23503", "comparison_actor_membership_fk"),
+        )
         with connection.cursor() as cursor:
             cursor.execute(
                 "SELECT has_table_privilege(current_user, 'proof.identity_comparisonrun', 'UPDATE'), "
