@@ -52,8 +52,11 @@
     "count": 103,
     "status": "NOT_RUN"
   },
-  "task_acceptance": "PENDING",
-  "disposition": "B2_TECHNICALLY_VERIFIED_FOUNDER_VERIFIED_RISK_ACCEPTED_TASK_ACCEPTANCE_PENDING",
+  "task_acceptance": "TASK_ACCEPTED_WITH_LIMITATIONS",
+  "disposition": "B2_S2_TASK_ACCEPTED_WITH_LIMITATIONS_PENDING_SEPARATE_MERGE_AUTHORIZATION",
   "founder_verification_comment": "https://github.com/globiqq/globiq-platform/pull/65#issuecomment-7407587751",
-  "approval_ledger_event": "L-052"
+  "approval_ledger_event": "L-052",
+  "task_acceptance_scope": "WP-M3-07 B2 / S2 synthetic internal scope only; not the broader WP-M3-07 product task",
+  "task_acceptance_ledger_event": "L-053",
+  "task_acceptance_decision_date": "2026-12-04"
 }
