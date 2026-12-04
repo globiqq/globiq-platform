@@ -47,6 +47,7 @@ class ComparisonCases(LinkCases):
 
     def test_comparison_commit_and_idempotent_replay(self):
         link = self.linked_pair()
+        before = self.totals()
         key = str(uuid4())
         first = self.run_comparison(link, key)
         second = self.run_comparison(link, key)
@@ -57,7 +58,7 @@ class ComparisonCases(LinkCases):
         self.assertEqual(first["link_confirmation_id"], str(link.pk))
         self.assertEqual(first["source_versions"], [str(link.invoice_version_id), str(link.packing_version_id)])
         self.assertEqual(first["scope"], {"lot_ref": "LOT-SYN-A"})
-        self.assertEqual(self.totals(), (1, 1, 1))
+        self.assertEqual(self.totals(), (before[0] + 1, before[1] + 1, before[2] + 1))
         run = ComparisonRun.objects.get(pk=UUID(first["comparison_id"].removeprefix("cmp-syn-")))
         self.assertEqual(run.rule_version, RULE_VERSION)
         self.assertEqual(run.revision, 1)
