@@ -1,0 +1,67 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "normalization_rules",
+  "description": "Rules for turning raw values into interpreted values without changing their meaning: Total Weight to kg, amounts/currency, dates, units. Rules only; no normalizer code exists.",
+  "basis_source": {
+    "document": "documentation/07_AI_Team_Guides/05_REQUESTED_FIELDS_SHARED_GUIDE.md",
+    "guide_version": "0.7",
+    "sections": ["2 (Total Weight)", "6.1", "6.4"]
+  },
+  "implementation_status": "configuration only; no conversion is performed by any code",
+
+  "general_rules": [
+    {"id": "N1", "basis": "G", "rule": "Keep the raw text first, then the interpretation. Removing formatting from an amount or date does not change its meaning."},
+    {"id": "N2", "basis": "G", "rule": "A missing value is never zero."},
+    {"id": "N3", "basis": "G", "rule": "No unit is assumed when it is absent (no default Piece, no default kg)."},
+    {"id": "N4", "basis": "G", "rule": "No cartons-to-pieces (or similar) conversion without a known packing relation."},
+    {"id": "N5", "basis": "G", "rule": "No currency conversion without an agreed basis. A bare symbol ($, pound, euro) does not establish a currency; '$' is not assumed to be USD."},
+    {"id": "N6", "basis": "P", "rule": "Do not assume one decimal or thousands separator. Both '7,11' and '64.25' appeared in the samples. A value such as '1 857,80 EUR' is not read with an English thousands separator."},
+    {"id": "N7", "basis": "P", "rule": "A date such as 02/12/2025 is ambiguous (day/month or month/day). The order may be inferred only from other dates in the same document (for example 02/23/2025 allows only month/day); otherwise the state is Ambiguous."},
+    {"id": "N8", "basis": "P", "rule": "Language, date shape and decimal separator differ across document types; labels may be French or English. The French/English label map is open."}
+  ],
+
+  "total_weight_kg": {
+    "id": "total_weight_kg",
+    "field": "total_weight",
+    "basis": "D",
+    "source": "User decision 2026-11-20; guide v0.7 section 2",
+    "canonical_unit": "kg",
+    "preserve": ["raw_value", "raw_unit"],
+    "separate_from": ["net_weight", "gross_weight"],
+    "scope": "shipment or document. An item-level weight column is an item-level field and is not Total Weight.",
+    "convert_only_when": "The source unit is established and the conversion is valid.",
+    "unit_table_status": "Only units the guide states explicitly are listed. The full table of accepted weight units and conversion factors is an implementation detail and is not invented here (open).",
+    "units": [
+      {"id": "kg", "factor_to_kg": 1, "requires_meaning_evidence": false, "note": "Canonical unit."},
+      {
+        "id": "metric_tonne",
+        "factor_to_kg": 1000,
+        "requires_meaning_evidence": true,
+        "meaning_evidence": [
+          "Explicit wording in the document such as 'metric ton' or 'tonne' (or an equivalent).",
+          "A definition of the unit in the document itself.",
+          "An approved source rule (none approved yet; open)."
+        ]
+      }
+    ],
+    "ambiguous_units": {
+      "values": ["t", "ton", "tons"],
+      "reason": "May be a short ton or a long ton; not assumed to be a metric tonne.",
+      "result": {"state": "ambiguous", "kg_value": null, "conversion": "none"}
+    },
+    "missing_unit": {"kg_value": null, "assume_kg": false, "note": "A missing unit never defaults to kg; the raw value stays with no normalized value."},
+    "unknown_ambiguous_or_unsupported_unit": {"kg_value": null, "conversion": "none", "keep": ["raw_value", "raw_unit"], "record": "the reason no conversion was made"},
+    "on_conversion_record": ["original unit", "the evidence that established the unit's meaning"],
+    "evidence": "The raw value keeps its evidence and location (document, page, block or coordinates). The kg value is derived and points back to the raw value.",
+    "number_reading": "Do not assume a single decimal separator.",
+    "illustrative_cases": {
+      "note": "Illustrative outcomes of the rules above; they are not model results.",
+      "cases": [
+        {"raw_value": "64.25", "raw_unit": "kg", "kg_value": 64.25, "state": "extracted"},
+        {"raw_value": "2.5", "raw_unit": "metric ton", "kg_value": 2500, "state": "extracted", "basis": "explicit wording"},
+        {"raw_value": "2.5", "raw_unit": "tons", "kg_value": null, "state": "ambiguous", "basis": "bare unit; no conversion"},
+        {"raw_value": "12", "raw_unit": null, "kg_value": null, "state": "ambiguous", "basis": "missing unit; kg not assumed"}
+      ]
+    }
+  }
+}
