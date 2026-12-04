@@ -1,0 +1,14 @@
+# Scoped exception for the NLP pipeline's PRIMARY document-type classifier bundle.
+# The repository root .gitignore excludes every `artifacts/` folder (models and experiment outputs are never
+# committed by default). The Understanding stage cannot run without this ~1 MB bundle (a missing model is an
+# error, never a rules fallback), so ONLY this one folder is re-included. The legacy experiment bundle, result
+# folders, embeddings and caches stay excluded.
+!ragab_nlp/understanding/classification/ml/artifacts/
+!ragab_nlp/understanding/classification/ml/artifacts/primary/
+!ragab_nlp/understanding/classification/ml/artifacts/primary/**
+
+# Generated output of the runners (re-creatable; never committed)
+ragab_nlp/evaluation/results/
+ragab_nlp/ocr_integration/OCR/
+ragab_nlp/ocr_integration/OCR.zip
+**/__pycache__/
