@@ -54,7 +54,7 @@ def qualified_oracles():
     print(json.dumps({"l018_oracle_sha256": ORACLE_PINS}), flush=True)
 
 
-def exercise(cluster, root, inputs):
+def exercise(cluster, root, inputs, *, scenario="s1"):
     import django
     from django.conf import settings
     from django.core.management import call_command
@@ -81,8 +81,6 @@ def exercise(cluster, root, inputs):
     django.setup()
     for sibling in ("wp_m3_02", "wp_m3_03", "wp_m3_05"):
         sys.path.insert(0, str(POSTGRES_DIR / sibling))
-    from comparison_cases import ComparisonCases
-    from link_cases import LinkCases
     from globiq.capabilities.trade_execution.comparison.models import ComparisonRun
     from scope_review_cases import bind_people, snapshot
     from source_cases import seed
@@ -97,7 +95,14 @@ def exercise(cluster, root, inputs):
     raw_pins = {d["git_path"]: d["sha256"] for f in inputs.values() for d in f["source_dependencies"]}
     for path, digest in raw_pins.items():
         need(sha256((identity_runner.ROOT / path).read_bytes()).hexdigest() == digest, "L-018 source bytes changed")
-    for fixture_id in EXTRACTION_FIXTURES:
+    if scenario == "s2":
+        from wp_m3_08.s2_cases import ComparisonS2Cases as suite
+        from s2.run_b2 import configure_suite
+        fixture_ids = suite.custody_fixtures
+    else:
+        from comparison_cases import ComparisonCases as suite
+        fixture_ids = EXTRACTION_FIXTURES
+    for fixture_id in fixture_ids:
         name = f"{fixture_id}.content.json"
         (root / name).write_bytes((fixture_dir / name).read_bytes())
         (root / name).chmod(0o400)
@@ -110,6 +115,8 @@ def exercise(cluster, root, inputs):
         identity_runner.verify_connection(connection, cluster, role, observed_endpoint)
 
     with ExitStack() as cleanup:
+        if scenario == "s2":
+            configure_suite(cleanup, inputs)
         cleanup.callback(os.environ.pop, "GLOBIQ_SECRET_KEY", None)
         switch(migrator, MIGRATOR, endpoint)
         call_command("makemigrations", check_changes=True, dry_run=True, interactive=False)
@@ -124,7 +131,7 @@ def exercise(cluster, root, inputs):
         need(table in connection.introspection.table_names() and history == snapshot(),
              "Comparison reapply changed predecessor history")
 
-        comparison_names = sorted(n for n in vars(ComparisonCases) if n.startswith("test_"))
+        comparison_names = sorted(n for n in vars(suite) if n.startswith("test_"))
         # Each product case needs its own isolated tenant and actor identities.
         # Reusing one O22 seed duplicates usernames and violates the unique account constraint.
         fixtures = seed(comparison_names)
@@ -148,12 +155,15 @@ def exercise(cluster, root, inputs):
             database=cluster.name,
         )
         switch(runtime, RUNNER, runtime_endpoint)
-        ComparisonCases.root, ComparisonCases.fixture_dir = root, fixture_dir
-        ComparisonCases.fixtures, ComparisonCases.inputs = fixtures, inputs
-        ComparisonCases.people, ComparisonCases.cluster = people, cluster
+        suite.root, suite.fixture_dir = root, fixture_dir
+        suite.fixtures, suite.inputs = fixtures, inputs
+        suite.people, suite.cluster = people, cluster
         result = unittest.TextTestRunner(verbosity=2).run(
-            unittest.TestSuite(ComparisonCases(name) for name in comparison_names)
+            unittest.TestSuite(suite(name) for name in comparison_names)
         )
+        if scenario == "s2":
+            print(json.dumps({"tests": result.testsRun, "failures": len(result.failures),
+                              "errors": len(result.errors), "skips": len(result.skipped)}), flush=True)
         need(result.wasSuccessful() and not result.skipped and result.testsRun == len(comparison_names),
              "Mandatory O23 case failed, skipped or did not run")
 
@@ -175,10 +185,17 @@ def exercise(cluster, root, inputs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", required=True)
+    parser.add_argument("--scenario", choices=("s1", "s2"), default="s1")
     args = parser.parse_args()
     try:
         verify_environment(args.run_id)
-        inputs = qualified_inputs()
+        if args.scenario == "s2":
+            # The shared B2 adapter imports its test peers by bare module name.
+            sys.path.insert(0, str(WP07_DIR / "s2"))
+            from s2.run_b2 import qualified_inputs as qualified_s2_inputs
+            inputs = qualified_s2_inputs()
+        else:
+            inputs = qualified_inputs()
         qualified_oracles()
     except ProofError as exc:
         print(exc)
@@ -188,13 +205,13 @@ def main():
         with TemporaryDirectory(prefix="wp-m3-08-o23-") as tmp:
             root = Path(tmp)
             try:
-                exercise(cluster, root, inputs)
+                exercise(cluster, root, inputs, scenario=args.scenario)
             finally:
                 root.chmod(0o700)
 
     docker("pull", IMAGE, timeout=180)
     errors = lifecycle(args.run_id, proof)
-    print(json.dumps({"wp": "WP-M3-08 O23", "cleanup_and_run_errors": errors}), flush=True)
+    print(json.dumps({"wp": "WP-M3-08 O23", "scenario": args.scenario, "cleanup_and_run_errors": errors}), flush=True)
     return int(bool(errors))
 
 
