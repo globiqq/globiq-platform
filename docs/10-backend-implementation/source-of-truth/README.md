@@ -18,7 +18,8 @@ This folder pins the Backend Architecture and Backend Implementation Plan source
 | [`FLV_ALIGNMENT_EXECUTION_RECORD.md`](FLV_ALIGNMENT_EXECUTION_RECORD.md) | Repository-guidance alignment with Founder-Led Verification (PR #26, L-026): changes, evidence, and guidance versus technical enforcement. |
 | [`WP-M1-02_EXECUTION_RECORD.md`](WP-M1-02_EXECUTION_RECORD.md) | WP-M1-02 (Django/DRF reference slice, L-031): environment, oracle results, mutation proofs and limitations. Candidate evidence only. |
 | [`WP-M1-03_EXECUTION_RECORD.md`](WP-M1-03_EXECUTION_RECORD.md) | WP-M1-03 (FastAPI reference slice, L-033): dependencies, oracle results, mutation proofs, differences from the Django candidate and limitations. Candidate evidence only. |
-| [`WP-M1-04_DECISION_RECORD.md`](WP-M1-04_DECISION_RECORD.md) | WP-M1-04 (framework evidence and decision, L-035): Founder-directed conditional Django/DRF path for M2, open approvals, gate reconciliation and entry conditions. Draft until verified and accepted. |
+| [`WP-M1-04_DECISION_RECORD.md`](WP-M1-04_DECISION_RECORD.md) | WP-M1-04 (framework evidence and decision, L-035): Founder-directed conditional Django/DRF path for M2, open approvals, gate reconciliation and entry conditions. Accepted (L-036). |
+| [`M1_EXIT_RECORD.md`](M1_EXIT_RECORD.md) | M1 exit evidence, exit criteria, QA review checklist and carried items. **Draft: M1 is not exited**; QA review and Founder FLV-8 verification are not recorded. |
 
 ## Resolving a citation
 
