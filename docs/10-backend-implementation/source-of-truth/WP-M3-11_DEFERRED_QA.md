@@ -1,6 +1,6 @@
 # WP-M3-11 — Deferred Backend QA handoff
 
-**Delivery boundary** · `PARTIAL_ENGINEERING_SLICE` · Human QA `NOT_PERFORMED`. The Founder owns the later Backend handoff and assignment of the qualified human roles below. Actual evidence qualification and full WP-M3-11 acceptance are pending. WP-M3-06, WP-M3-07 and WP-M3-08 remain gated.
+**Historical delivery boundary** · `PARTIAL_ENGINEERING_SLICE` · Human QA `NOT_PERFORMED`. **Current Founder disposition (L-045/W-002 and L-046, 2026-12-04):** the Founder accepts WP-M3-06, WP-M3-07 and WP-M3-11 for the bounded synthetic internal development scope. Additional human QA and independent review are waived as blockers; no second human is to be appointed. The deferred items below remain NOT_PERFORMED / NOT_COMMISSIONED and are not represented as completed evidence. They no longer block WP-M3-08 synthetic-only implementation. Live O35 remains UNKNOWN and fail-closed; real customer use, live authority, public operations and production remain excluded.
 
 | Pending decision and owner | Evidence required | QA acceptance oracles |
 |---|---|---|
