@@ -62,6 +62,7 @@ The existing O22 qualified link is specifically IV-01/PV-01. S2, S4 and S5 may b
 - `tests/integration/postgres/wp_m3_08/**`
 - `tests/integration/postgres/wp_m2_03/membership_cases.py` (add only the new comparison table to the existing explicit disposable-test TRUNCATE reset, before its referenced link table)
 - `.github/workflows/backend-harness.yml` (one additive test job; no existing job may be removed, skipped or weakened)
+- `docs/10-backend-implementation/source-of-truth/WP-M3-11_DEFERRED_QA.md` (record the L-045/W-002 current-scope disposition only; no source evidence or fixture qualification is changed)
 - This WP packet, the L-047 execution record and the approval/acceptance registers.
 
 All other paths are read-only. Do not change O22/O35 authority behavior, existing source fixtures, L-018/L-041/L-042, prior migrations, dependencies, public routes or production settings under this authorization.
@@ -87,3 +88,29 @@ No public API/route, real customer documents, external provider egress, real tra
 - Branch: `docs/wp-m3-11-founder-waiver-wp-m3-08-go` (documentation authorization branch; implementation may use a subsequent scoped branch).
 - Product tests: `NOT_RUN` at authorization time.
 - Task acceptance: not yet granted; requires actual implementation and passing automated evidence plus Founder acceptance.
+
+
+## 9. Execution evidence update (L-048)
+
+**Execution branch head:** `f9efbbafc806f610f689fe459ebe1fa1728cdf26`  
+**PR:** [#58](https://github.com/globiqq/globiq-platform/pull/58)  
+**Backend Harness run:** [47258195766](https://github.com/globiqq/globiq-platform/actions/runs/47258195766) — **22/22 jobs passed**  
+**Docs Integrity run:** [47258195738](https://github.com/globiqq/globiq-platform/actions/runs/47258195738) — **passed**  
+**Dedicated O23 job:** `product-demo-comparison`, job `144790880826`, run `47258195766_1` — **10/10 tests passed**.
+
+### Executed environment and evidence
+
+- CPython 3.12 x86_64; Django 5.2.19; psycopg 3.3.9; disposable PostgreSQL 17.11 pinned by image digest.
+- All nine L-018 scenario and expected-extraction oracle files were SHA-256 verified before tests.
+- Ten product tests passed: append-only result and transactional audit/receipt; sequential and concurrent idempotent replay; changed-authority intent conflict; S1–S5 scenario outcomes and value-state handling; tenant isolation; stale-vs-historical outcome; O35 UNKNOWN fail-closed; unqualified rule rejection; audit-failure rollback; unresolved-intent reconciliation.
+- Database constraints verified exact immutable link snapshot and actor/membership consistency. Runtime role has no UPDATE, DELETE or TRUNCATE permission on comparison history.
+- Migration 0015 passed model-drift check, clean apply, empty reverse/reapply, and populated-history reversal refusal. Runner cleanup reported no errors.
+- Existing 21 Backend Harness jobs also passed, including `synthetic-provider-no-egress`; no existing check was removed, skipped or weakened.
+
+### Current disposition
+
+- **Implementation:** `IMPLEMENTED_AND_AUTOMATED_VERIFIED` for first-party synthetic internal development only.
+- **Human QA / independent review:** `NOT_PERFORMED — WAIVED_FOR_SCOPE` under L-045/W-002; no additional human is assigned.
+- **Live O35:** not commissioned; live reliance remains `UNKNOWN` and fail-closed.
+- **Founder acceptance / merge:** not yet recorded. This execution update is evidence of passing automated gates, not an implicit Founder acceptance or merge.
+- **Still excluded:** real customer data, external provider egress, public routes, live authority, production and deployment.
