@@ -10,6 +10,7 @@ from uuid import uuid4
 from django.db import connection, connections, transaction
 
 from globiq.capabilities.trade_execution.comparison import projection_queries as queries, recipient_dtos
+from globiq.capabilities.trade_execution.documents import source_read
 from globiq.capabilities.trade_execution.documents.models import DocumentVersion, UploadIntent
 from globiq.capabilities.trade_execution.findings.models import Finding
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
@@ -107,12 +108,24 @@ class ProjectionCases(FindingCases):
 
     def test_no_inherited_access_or_role_bypass(self):
         before = self.state()
+        self.assertEqual(self.query("viewer", auth.SUMMARY)["comparison"]["execution_state"], "COMPLETED")
         for label, action in (("viewer", auth.DETAIL), ("owner", auth.SUMMARY),
                               ("admin", auth.DETAIL), ("admin", auth.SUMMARY),
                               ("reviewer", auth.DETAIL), ("detail_reviewer", auth.SUMMARY)):
             self.assert_denied(self.query, label, action)
         self.assert_denied(self.compare, self.run_row.link, request=self.requests["viewer"])
         self.assert_denied(self.view, self.stored().pk, request=self.requests["viewer"])
+        version = self.context["invoice"].version
+
+        def read_original(label):
+            with source_read.open_verified_source(
+                self.requests[label], case_id=version.case_id, document_id=version.document_id,
+                version_id=version.pk,
+            ):
+                self.fail("A projection grant improperly authorized original source access")
+
+        self.assert_denied(read_original, "viewer")
+        self.assert_denied(read_original, "detail_reviewer")
         self.assertEqual(self.state(), before)
 
     def test_neutral_missing_foreign_hidden_and_wrong_revision(self):
@@ -195,6 +208,10 @@ class ProjectionCases(FindingCases):
                                run_id=self.run_row.pk, expected_revision=1, action=auth.DETAIL)
             self.assert_denied(reliance.require_comparison_disclosure_clearance, self.request,
                                run_id=self.run_row.pk, expected_revision=1, action=auth.DETAIL)
+            viewer_id = self.ex.source.actors["viewer"].user_id
+            self.recipient_rights.pop((viewer_id, auth.SUMMARY))
+            self.assert_denied(reliance.require_comparison_disclosure_clearance, self.requests["viewer"],
+                               run_id=self.run_row.pk, expected_revision=1, action=auth.SUMMARY)
         self.assertEqual(self.state(), before)
 
     def test_revocation_while_waiting_for_exact_version_lock(self):
