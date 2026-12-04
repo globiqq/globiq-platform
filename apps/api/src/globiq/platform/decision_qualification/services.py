@@ -69,25 +69,35 @@ def _locked_scope(request, case_id, document_id, version_id):
     # This initial scope is for an eligible Reviewer. Future owning commands
     # must separately establish their operation-specific rights and independence.
     member = locked_member(request, (Role.REVIEWER,))
+    version = _lock_version(member.organization_id, case_id, document_id, version_id)
+    actor_now(request, member.user_id)
+    if case_id not in case_authority.read_grants(member, timezone.now(), case_id=case_id):
+        raise Denied
+    return _version_scope(version, member)
+
+
+def _lock_version(organization_id, case_id, document_id, version_id):
     version = DocumentVersion.objects.filter(
-        organization_id=member.organization_id, case_id=case_id, document_id=document_id, pk=version_id,
-        document__organization_id=member.organization_id, document__case_id=case_id,
+        organization_id=organization_id, case_id=case_id, document_id=document_id, pk=version_id,
+        document__organization_id=organization_id, document__case_id=case_id,
     ).first()
     if version is None:
         raise Denied
     # All fact writers take the same lock after locking the user and org.
     with connection.cursor() as cursor:
         cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"globiq.reliance:{version.pk}",))
-    actor_now(request, member.user_id)
-    if case_id not in case_authority.read_grants(member, timezone.now(), case_id=case_id):
-        raise Denied
-    dependency = TradeCase.objects.filter(pk=case_id, organization_id=member.organization_id).values_list(
+    return version
+
+
+def _version_scope(version, member):
+    dependency = TradeCase.objects.filter(pk=version.case_id, organization_id=member.organization_id).values_list(
         "revision", flat=True,
     ).first()
     if dependency is None:
         raise Denied
     provenance = ProvenanceClaim.objects.filter(
-        organization_id=member.organization_id, case_id=case_id, document_id=document_id, version_id=version_id,
+        organization_id=member.organization_id, case_id=version.case_id,
+        document_id=version.document_id, version_id=version.pk,
     ).order_by("-revision").values_list("revision", flat=True).first()
     return _LockedScope(
         version, member.user_id, member.pk, member.revision,
@@ -138,3 +148,36 @@ def evaluate(request, *, case_id, document_id, version_id, expected):
             return _evaluate_qualified(scope, authority.qualified_facts(scope, now), now)
     except (Denied, DatabaseError):
         return Decision(Outcome.UNKNOWN, "scope_unavailable")
+
+
+def require_comparison_disclosure_clearance(request, *, run_id, expected_revision, action):
+    """Check both exact endpoints for an authorized internal O25/O26 read only."""
+    from ...capabilities.trade_execution.comparison.projection_queries import qualified_recipient
+    from ...capabilities.trade_execution.comparison.services import qualify_projection_run
+
+    if (connection.vendor != "postgresql" or not connection.in_atomic_block
+            or connection.get_autocommit()):
+        raise Denied
+    with connection.cursor() as cursor:
+        cursor.execute("SHOW transaction_isolation")
+        if cursor.fetchone()[0] != "read committed":
+            raise Denied
+    # Resolve the actual recipient and invoke the dedicated rights source here
+    # as well, so invoking this path directly cannot bypass recipient rights.
+    run, member, grant = qualified_recipient(request, run_id, expected_revision, action)
+    versions = [
+        (_lock_version(member.organization_id, run.case_id, document_id, version_id), digest)
+        for document_id, version_id, digest in sorted(grant.scope.sources, key=lambda row: row[1])
+    ]
+    current_run, current_member, current_grant = qualified_recipient(request, run_id, expected_revision, action)
+    if current_run.pk != run.pk or current_member.pk != member.pk or current_grant != grant:
+        raise Denied
+    qualify_projection_run(current_run)
+    for version, digest in versions:
+        scope = _version_scope(version, current_member)
+        if version.digest != digest or scope.revisions != Revisions(1, 1, 1, TECHNICAL_POLICY_REVISION):
+            raise Denied
+        now = timezone.now()
+        decision = _evaluate_qualified(scope, authority.qualified_facts(scope, now), now)
+        if (decision.outcome, decision.revision) != (Outcome.VERIFIED_NO_HOLD, 1):
+            raise Denied
