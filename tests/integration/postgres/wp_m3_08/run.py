@@ -60,6 +60,9 @@ def exercise(cluster, root, inputs):
     from globiq.platform.authorization import extraction_authority, provenance_authority
 
     fixture_dir = identity_runner.ROOT / "tests/fixtures/synthetic/invoice_pl"
+    need(sha256((fixture_dir / "scenarios.json").read_bytes()).hexdigest()
+         == "88b407ad6946f2fd79c2d73ecf095ef203b2bfebd4b6cd59907476cbb703580f",
+         "L-018 O23 scenario oracle bytes changed")
     raw_pins = {d["git_path"]: d["sha256"] for f in inputs.values() for d in f["source_dependencies"]}
     for path, digest in raw_pins.items():
         need(sha256((identity_runner.ROOT / path).read_bytes()).hexdigest() == digest, "L-018 source bytes changed")
