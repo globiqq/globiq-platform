@@ -1,0 +1,105 @@
+{
+  "config_version": "0.4.1",
+  "file_id": "record_requirements",
+  "description": "SHARED CONCEPTUAL REQUIREMENTS: the meaning-level information that each extraction result must preserve (document identity, field instance, line items, evidence reference, human correction, processing outcome), taken from the project documentation. It is NOT the technical Ragab-Asmaa transport contract and must not be treated as a finalized schema: no handoff format, field names, JSON structure or API are defined here. By project-owner decision the technical contract is intentionally deferred until real extraction and OCR outputs have been examined (see manifest contract_strategy; OI-01). ragab_nlp/contracts/ is intentionally empty and holds no placeholders.",
+  "basis_source": {
+    "documents": [
+      "documentation/07_AI_Team_Guides/01_RAGAB_NLP_DOCUMENT_GUIDE.md",
+      "documentation/07_AI_Team_Guides/03_ASMAA_OCR_CV_DOCUMENT_GUIDE.md",
+      "documentation/07_AI_Team_Guides/05_REQUESTED_FIELDS_SHARED_GUIDE.md (v0.7)",
+      "documentation/07_AI_Team_Guides/07_DOCUMENT_AGENT_UI_OUTPUT_GUIDE.md"
+    ]
+  },
+  "basis": "P",
+  "document_role": "shared_conceptual_requirements",
+  "schema_status": "no technical contract exists and none is being finalized now; names below are working labels for concepts only. Deferred by project-owner decision until evidence from real extraction/OCR outputs exists (OI-01, OI-14, OI-15, OI-20).",
+  "implementation_status": "configuration only",
+
+  "document_identity": {
+    "elements": [
+      {"id": "document_type", "required": true, "note": "Declared or candidate type, as a document_types.json id."},
+      {"id": "type_source", "required": true, "allowed": ["user_selected", "auto_detected"], "note": "Source of the type decision (user choice vs detection)."},
+      {"id": "type_conflict", "required": false, "note": "Recorded when the selected type differs from the content; the conflict is recorded, not silently resolved."},
+      {"id": "receipt_subtypes", "required": false, "note": "For type receipt only: the proposed subtype(s) from receipt_subtypes, each with its own evidence. Recording BOTH payment_receipt and goods_receipt for one document is a proposal pending approval (see document_types.json receipt_classification), not an approved behavior."},
+      {"id": "case_reference", "required": false, "note": "Transaction/Trade Case reference. Supplied by the application, not invented by NLP."},
+      {"id": "document_reference", "required": true, "note": "Document reference/number."},
+      {"id": "document_version", "required": true, "note": "Document version; evidence and comparisons refer to the same version."},
+      {"id": "processing_run_reference", "required": false, "note": "Run reference, so a processing attempt is distinct from a completed human review."},
+      {"id": "page_kinds", "required": false, "note": "Per page: text_layer, image_only or mixed. Page order is preserved."}
+    ],
+    "rule": "A PDF extension does not decide the processing path."
+  },
+
+  "field_instance": {
+    "elements": [
+      {"id": "field_id", "required": true, "note": "An id from field_catalog.json."},
+      {"id": "level", "required": true, "note": "header, item, package or shipment (see field_catalog levels). Header fields are kept apart from item rows."},
+      {"id": "raw_value", "required": true, "note": "Text exactly as read."},
+      {"id": "interpreted_value", "required": false, "note": "Present when interpretation is possible. Removing formatting does not change meaning."},
+      {"id": "unit", "required": false},
+      {"id": "currency", "required": false, "note": "Explicit code/name only. A bare symbol does not establish a currency."},
+      {"id": "state", "required": true, "note": "One id from field_states.json."},
+      {"id": "ambiguity_reason", "required": false, "note": "Required when state is ambiguous."},
+      {"id": "evidence", "required": false, "note": "List of evidence references. Required when state is extracted, unreadable or ambiguous; an explicit 'location unavailable' is allowed."},
+      {"id": "definition_source", "required": false, "note": "D, G, U or P label of the field definition."}
+    ],
+    "rules": [
+      "Raw value first, interpretation second; both are kept when interpretation is possible.",
+      "Header fields and item rows are never mixed: an invoice number is not an order number; a document total is not a unit price; an item quantity is not necessarily a package count.",
+      "A derived value (for example kg from a weight) points back to the raw value and its evidence."
+    ]
+  },
+
+  "line_item_row": {
+    "elements": [
+      {"id": "row_id", "required": true},
+      {"id": "page", "required": true},
+      {"id": "linked_fields", "required": true, "note": "Description, quantity, unit, weight/price of one row stay related. A table title or repeated page header is not an item. Group rows (category rows) are not items."}
+    ],
+    "rules": [
+      "Do not merge items because the descriptions are similar.",
+      "Repeated table headers on a new page and 'Page n / N' footers are not data."
+    ]
+  },
+
+  "evidence_reference": {
+    "required": ["document_reference", "document_version", "page"],
+    "optional": ["quote", "location"],
+    "location_unavailable": "An explicit marker is used when the location is not available. Coordinates are never invented.",
+    "rules": [
+      "The reference must lead to the same value, in the same version of the document.",
+      "A short quoted text is kept when available.",
+      "For a value produced by the OCR/CV path the evidence location comes from that path; the NLP path does not recreate it.",
+      "The coordinate convention (units, origin) and page identity are not agreed between text-layer and image evidence (open: OI-14); they are to be decided only after real extraction/OCR outputs are examined."
+    ]
+  },
+
+  "human_correction": {
+    "basis": "D (original value is retained and dependent results become stale)",
+    "elements": [
+      {"id": "target_field_instance", "required": true},
+      {"id": "original_value", "required": true, "note": "Original raw/interpreted value and its evidence/source are retained; never replaced silently."},
+      {"id": "corrected_value", "required": true},
+      {"id": "reviewer_identity", "required": true, "note": "Comes from the application user action, never from NLP/OCR."},
+      {"id": "correction_time", "required": true},
+      {"id": "reviewer_note", "required": false},
+      {"id": "dependent_checks", "required": false, "note": "Comparisons that used the value; marked requires_recheck."}
+    ],
+    "rules": [
+      "A correction is shown as an edit attributed to the reviewer.",
+      "Comparisons that depended on a changed value need re-checking; the old result does not remain the current result without a statement.",
+      "Re-reading never produces human approval.",
+      "Shape only: correction tracking is not implemented (ragab_nlp/review_compat/ is empty)."
+    ],
+    "freshness_labels": ["current", "requires_recheck"]
+  },
+
+  "processing_outcome": {
+    "rules": [
+      "A failed page is reported as Not processed / Failed, never as Not present, and a partial result is still delivered.",
+      "The result lists unreadable and unsupported parts.",
+      "A partially extracted page is not reported as a successful whole page.",
+      "Processed is not Approved: a processing outcome is not a business or compliance approval."
+    ]
+  }
+}
