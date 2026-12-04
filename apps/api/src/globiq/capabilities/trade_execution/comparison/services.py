@@ -11,7 +11,7 @@ from django.db.models import Max
 from django.http import HttpRequest
 from django.utils import timezone
 
-from ....platform.audit.intents import Intent
+from ....platform.audit.intents import Intent, canonical_digest
 from ....platform.audit.models import CommittedIntent
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
 from ....platform.authorization import comparison_authority as authority, link_authority
@@ -151,6 +151,66 @@ def _qualified_context(request, pair, link_id, expected_link_revision, profile):
     return member, coverage, grant, link, s2_grants
 
 
+def _intent_payload(member, coverage, grant, link, profile, s2_grants):
+    digest_words = unpack("!8I", sha256((link.invoice_digest + link.packing_digest).encode("ascii")).digest())
+    fields = (link.pk, link.invoice_version_id, link.packing_version_id, *digest_words, link.revision,
+              coverage[0].pk, coverage[1].pk, grant.reference, grant.validity.revision, member.revision, 1)
+    schema_version = 1
+    if s2_grants:
+        schema_version = 2
+        pins = (profile.mapping_ref, profile.revision, profile.mapping_digest, profile.attestation_ref,
+                profile.attestation_digest, RULE_ID, RULE_VERSION,
+                *(item for right in s2_grants for item in
+                  (str(right.reference), right.validity.revision, right.policy_revision)))
+        fields += unpack("!8I", sha256(json.dumps(pins, separators=(",", ":")).encode("ascii")).digest())
+    return schema_version, fields
+
+
+def qualify_finding_run(request, run_id, revision):
+    """Qualify the exact committed S2 run inside the Findings transaction."""
+    if connection.vendor != "postgresql" or not connection.in_atomic_block:
+        raise Unavailable("Owning PostgreSQL transaction required")
+    run = ComparisonRun.objects.select_related("link").filter(pk=run_id, revision=revision).first()
+    if run is None:
+        raise Denied
+    pair = link_services.Pair(run.case_id, run.invoice_document_id, run.invoice_version_id,
+                              run.packing_document_id, run.packing_version_id)
+    profile = link_authority.S2
+    member, coverage, grant, link, rights = _qualified_context(request, pair, run.link_id,
+                                                               str(run.link_revision), profile)
+    if (run.organization_id, run.membership_id, run.membership_revision, run.actor_id) != (
+        member.organization_id, member.pk, member.revision, member.user_id,
+    ) or (run.rule_id, run.rule_version, run.rule_status, run.lot_ref, run.invoice_version_number,
+          run.packing_version_number, run.freshness_at_creation, run.current_reliance) != (
+        RULE_ID, RULE_VERSION, RULE_STATUS, profile.relation[1], 1, 1, "CURRENT", "UNKNOWN",
+    ):
+        raise Denied
+    version, fields = _intent_payload(member, coverage, grant, link, profile, rights)
+    receipts = list(CommittedIntent.objects.filter(effect_id=run.pk).select_related("audit")[:2])
+    if len(receipts) != 1:
+        raise Denied
+    receipt = receipts[0]
+    audit = receipt.audit
+    if (receipt.actor_id, receipt.payload_digest, audit.actor_id, audit.membership_id,
+        audit.membership_revision, audit.organization_id, audit.operation, audit.purpose,
+        audit.resource_id, audit.resource_revision, audit.before_revision, audit.after_revision,
+        audit.decision, audit.policy_revision) != (
+        member.user_id, canonical_digest(version, fields), member.user_id, member.pk,
+        member.revision, member.organization_id, OPERATION, PURPOSE, link.pk, link.revision,
+        link.revision, run.revision, "APPLIED", 1,
+    ):
+        raise Denied
+    invoice = _quantity_candidate(link, side="invoice")
+    packing = _quantity_candidate(link, side="packing")
+    outcome, differences = evaluate_quantity(invoice, packing, invoice_lot=run.lot_ref,
+                                             packing_lot=run.lot_ref, requested_lot=run.lot_ref)
+    if (outcome, differences) != ("POTENTIAL_DISCREPANCY", [
+        {"field": "quantity", "invoice_value": 100, "packing_list_value": 110, "uom": "carton"},
+    ]) or (run.comparison_outcome, run.differences) != (outcome, differences):
+        raise Denied
+    return run, member, grant.actor, receipt.pk, (invoice.pk, packing.pk)
+
+
 def request_comparison(request, *, link_id, key, expected_link_revision,
                        rule_id=RULE_ID, rule_version=RULE_VERSION, reconcile_only=False,
                        mapping_ref=link_authority.MAPPING):
@@ -189,17 +249,7 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                     raise Denied
                 return result
 
-            digest_words = unpack("!8I", sha256((link.invoice_digest + link.packing_digest).encode("ascii")).digest())
-            fields = (link.pk, link.invoice_version_id, link.packing_version_id, *digest_words, link.revision,
-                      coverage[0].pk, coverage[1].pk, grant.reference, grant.validity.revision, member.revision, 1)
-            schema_version = 1
-            if s2_grants:
-                schema_version = 2
-                pins = (profile.mapping_ref, profile.revision, profile.mapping_digest, profile.attestation_ref,
-                        profile.attestation_digest, RULE_ID, RULE_VERSION,
-                        *(item for right in s2_grants for item in
-                          (str(right.reference), right.validity.revision, right.policy_revision)))
-                fields += unpack("!8I", sha256(json.dumps(pins, separators=(",", ":")).encode("ascii")).digest())
+            schema_version, fields = _intent_payload(member, coverage, grant, link, profile, s2_grants)
             intent = Intent.bind(
                 key=key, actor_id=member.user_id, membership_id=member.pk, organization_id=member.organization_id,
                 operation=OPERATION, purpose=PURPOSE, resource_id=link.pk, resource_revision=link.revision,
