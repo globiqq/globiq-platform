@@ -120,7 +120,8 @@ class ComparisonCases(LinkCases):
             extraction = json.loads(
                 (self.fixture_dir / f"{document_ref}.expected_extraction.json").read_text(encoding="utf-8")
             )
-            return next(row for row in extraction["field_candidates"] if row["field_key"] == "quantity")
+            row = next(row for row in extraction["field_candidates"] if row["field_key"] == "quantity")
+            return SimpleNamespace(**row)
 
         for scenario in oracle["scenarios"]:
             expected = scenario["expected"]
