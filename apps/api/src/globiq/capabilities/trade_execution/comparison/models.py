@@ -38,6 +38,7 @@ class ComparisonRun(models.Model):
     actor_id = models.PositiveBigIntegerField()
     membership_id = models.UUIDField()
     membership_revision = models.PositiveBigIntegerField()
+    link_revision = models.PositiveBigIntegerField()
     revision = models.PositiveBigIntegerField()
     recorded_at = models.DateTimeField()
 
@@ -57,7 +58,7 @@ class ComparisonRun(models.Model):
                 name="comparison_demo_reliance_unknown",
             ),
             models.CheckConstraint(
-                condition=models.Q(revision__gte=1, membership_revision__gte=1,
+                condition=models.Q(revision__gte=1, membership_revision__gte=1, link_revision__gte=1,
                                    invoice_version_number__gte=1, packing_version_number__gte=1),
                 name="comparison_revisions_positive",
             ),
