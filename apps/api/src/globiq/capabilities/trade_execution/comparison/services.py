@@ -175,7 +175,8 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                 rule_id=RULE_ID, rule_version=RULE_VERSION, rule_status=RULE_STATUS,
                 comparison_outcome=outcome, freshness_at_creation="CURRENT", current_reliance="UNKNOWN",
                 differences=differences, actor_id=member.user_id, membership_id=member.pk,
-                membership_revision=member.revision, revision=revision, recorded_at=timezone.now(),
+                membership_revision=member.revision, link_revision=link.revision,
+                revision=revision, recorded_at=timezone.now(),
             )
             record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, run.revision, run.pk))
             return project(run)
