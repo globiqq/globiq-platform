@@ -4,6 +4,8 @@ This folder pins the Backend Architecture and Backend Implementation Plan source
 
 **Status:** produced under [WP-M0-01](../Backend-Implementation-Plan/04_Final_Handoff/task_packets/WP-M0-01.md) with a task-scoped go-ahead only. Founder acceptance of the plan was **PENDING** at the time; the plan was accepted on 2026-11-29, not retroactively (L-023). Independent review is **NOT_PERFORMED**. See the [approval ledger](APPROVAL_LEDGER.md) and the [execution record](WP-M0-01_EXECUTION_RECORD.md).
 
+**Current WP-M3-07 S2 state (L-050):** the five exact S2 fixtures are qualified for `WP-M3-07_S2_DISPOSABLE_POSTGRESQL_TEST_ONLY` only. Mapping B remains `NOT_QUALIFIED`; the S2 mapping-attestation record remains a draft; BE-M06/B2 and O22/B3 implementation are not authorized. This qualification grants no operational or production authority.
+
 | File | What it pins |
 | --- | --- |
 | [`SOURCE_PINS.csv`](SOURCE_PINS.csv) | One row per source package or stage: repository path, version, SHA-256 of its original file manifest, upstream ZIP name and SHA-256, the registers that corroborate that hash, import merge commit, and the status recorded by the source. |
