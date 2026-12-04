@@ -112,6 +112,7 @@ Use a **dedicated S2 disposable runner and S2 test class**, separate from the S1
 - Reuse the existing disposable PostgreSQL lifecycle and migration proof. Add a dedicated `product-scope-review-s2` CI job that runs only the S2 BE-M06 suite.
 - Verify all five L-050 fixture hashes as a set, but do not consume `link_authority.json` as a B2 input. It is reserved for the later B3/O22 gate.
 - The test adapter must label all S2 extraction outputs as deterministic synthetic/mock fixture processing. It must not claim PDF/OCR extraction or source-document authenticity.
+- Preserve the S2 scope-review fixture's `policy_status: NOT_APPROVED` and `evidence_issuer_ref: PROPOSED_SYNTHETIC_EVIDENCE_CUSTODIAN`. These are fixture placeholders, not approved live policy or a commissioned issuer. Any B2 GO must authorize only a disposable, run-bound synthetic facts adapter for this exact test scope; it must not promote or rewrite either fixture value.
 
 This design keeps the S1 runner and product intake guard intact while exercising the existing BE-M06 transaction and database invariants for the exact S2 sources and Mapping B.
 
