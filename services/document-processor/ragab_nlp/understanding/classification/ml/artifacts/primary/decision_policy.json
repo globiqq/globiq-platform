@@ -1,0 +1,20 @@
+{
+  "format": "primary-1",
+  "min_probability": 0.26,
+  "policy_name": "coverage_floor_on_validation",
+  "coverage_floor": 0.95,
+  "features": "word",
+  "C": 1.0,
+  "selected_on": {
+    "split": "validation",
+    "documents_used": 246,
+    "documents_excluded": 0,
+    "locales": {
+      "en": 192,
+      "fr": 54
+    }
+  },
+  "probabilities_calibrated": false,
+  "meaning": "the top class is accepted only if its probability is >= min_probability; otherwise the document stays 'unresolved'. Logistic Regression probabilities are not calibrated and this is not an error-rate guarantee.",
+  "no_fallback": "an unresolved document is NOT passed to the rule-based classifier"
+}
