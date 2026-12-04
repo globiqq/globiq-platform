@@ -1,16 +1,21 @@
 """O23 product and demo-rule oracles, using the existing disposable O22 authority fixtures."""
 
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from threading import Event
 from types import SimpleNamespace
 import json
 from unittest.mock import patch
 from uuid import UUID, uuid4
 
-from django.db import connection
+from django.db import connection, connections
 
 from link_cases import LinkCases
 from globiq.capabilities.trade_execution.comparison import services
 from globiq.capabilities.trade_execution.comparison.models import ComparisonRun, RULE_VERSION
+from globiq.capabilities.trade_execution.links import services as link_services
 from globiq.capabilities.trade_execution.links.models import VersionScopeLink
+from globiq.platform.audit.intents import IntentConflict
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
 from globiq.platform.decision_qualification import authority as hold_source
 from globiq.platform.identity.membership.services import Denied
@@ -65,24 +70,32 @@ class ComparisonCases(LinkCases):
             self.assertEqual(cursor.fetchone(), (False, False, False))
 
     def test_demo_rule_scenarios_and_value_states(self):
-        def present(value, uom="carton"):
-            return SimpleNamespace(value_state="PRESENT", normalized_value=value, uom=uom)
+        oracle = json.loads((self.fixture_dir / "scenarios.json").read_text(encoding="utf-8"))
 
-        missing = SimpleNamespace(value_state="MISSING", normalized_value=None, uom=None)
+        def quantity(document_ref):
+            extraction = json.loads(
+                (self.fixture_dir / f"{document_ref}.expected_extraction.json").read_text(encoding="utf-8")
+            )
+            return next(row for row in extraction["field_candidates"] if row["field_key"] == "quantity")
+
+        for scenario in oracle["scenarios"]:
+            expected = scenario["expected"]
+            lot = expected["scope"]["lot_ref"]
+            outcome, differences = services.evaluate_quantity(
+                quantity(scenario["invoice"]), quantity(scenario["packing_list"]),
+                invoice_lot=lot, packing_lot=lot, requested_lot=lot,
+            )
+            self.assertEqual(outcome, expected["comparison_outcome"], scenario["id"])
+            self.assertEqual(differences, expected["differences"], scenario["id"])
+
+        present = SimpleNamespace(value_state="PRESENT", normalized_value=100, uom="carton")
+        for state in ("AMBIGUOUS", "MISSING", "UNAVAILABLE", "NOT_APPLICABLE"):
+            non_present = SimpleNamespace(value_state=state, normalized_value=None, uom=None)
+            self.assertEqual(services.evaluate_quantity(
+                present, non_present, invoice_lot="LOT-SYN-A", packing_lot="LOT-SYN-A",
+                requested_lot="LOT-SYN-A")[0], "NOT_RUN", state)
         self.assertEqual(services.evaluate_quantity(
-            present(100), present(100), invoice_lot="LOT-SYN-A", packing_lot="LOT-SYN-A",
-            requested_lot="LOT-SYN-A")[0], "MATCHED")
-        self.assertEqual(services.evaluate_quantity(
-            present(100), present(110), invoice_lot="LOT-SYN-A", packing_lot="LOT-SYN-A",
-            requested_lot="LOT-SYN-A")[0], "POTENTIAL_DISCREPANCY")
-        self.assertEqual(services.evaluate_quantity(
-            present(100, "carton"), present(100, "kg"), invoice_lot="LOT-SYN-A", packing_lot="LOT-SYN-A",
-            requested_lot="LOT-SYN-A")[0], "INCONCLUSIVE")
-        self.assertEqual(services.evaluate_quantity(
-            present(100), missing, invoice_lot="LOT-SYN-A", packing_lot="LOT-SYN-A",
-            requested_lot="LOT-SYN-A")[0], "NOT_RUN")
-        self.assertEqual(services.evaluate_quantity(
-            present(100), present(100), invoice_lot="LOT-SYN-A", packing_lot="LOT-SYN-B",
+            present, present, invoice_lot="LOT-SYN-A", packing_lot="LOT-SYN-B",
             requested_lot="LOT-SYN-A")[0], "NOT_RUN")
 
     def test_supersession_changes_freshness_not_historical_outcome(self):
@@ -98,6 +111,74 @@ class ComparisonCases(LinkCases):
         self.assertEqual(stale["current_reliance"], s3["current_reliance"])
         self.assertEqual(run.comparison_outcome, "MATCHED")
         self.assertEqual(run.freshness_at_creation, "CURRENT")
+
+    def test_foreign_tenant_actor_cannot_create_comparison(self):
+        link = self.linked_pair()
+        before = self.totals()
+        with self.assertRaises(Denied):
+            services.request_comparison(
+                self.ex.source.request("foreign"), link_id=link.pk, key=str(uuid4()),
+                expected_link_revision=str(link.revision),
+            )
+        self.assertEqual(self.totals(), before)
+
+    def test_changed_authority_cannot_replay_a_committed_comparison(self):
+        link = self.linked_pair()
+        key = str(uuid4())
+        self.run_comparison(link, key)
+        pair = link_services.Pair(
+            link.case_id, link.invoice_document_id, link.invoice_version_id,
+            link.packing_document_id, link.packing_version_id,
+        )
+        member, coverage, grant = link_services._qualified(self.request_context, pair, "LINK_READ")
+        changed_grant = replace(grant, reference=uuid4())
+        before = self.totals()
+        with patch.object(link_services, "_qualified", return_value=(member, coverage, changed_grant)):
+            with self.assertRaises(IntentConflict):
+                self.run_comparison(link, key)
+        self.assertEqual(self.totals(), before)
+
+    def test_concurrent_same_intent_serializes_to_one_comparison(self):
+        link = self.linked_pair()
+        key = str(uuid4())
+        before = self.totals()
+        entered, second_ready, release = Event(), Event(), Event()
+        pids = {}
+        record = services.record_applied
+
+        def pause(intent, decision):
+            entered.set()
+            self.assertTrue(release.wait(20))
+            return record(intent, decision)
+
+        def submit(label, request):
+            try:
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT pg_backend_pid()")
+                    pids[label] = cursor.fetchone()[0]
+                if label == "second":
+                    second_ready.set()
+                return services.request_comparison(
+                    request, link_id=link.pk, key=key, expected_link_revision=str(link.revision),
+                )
+            finally:
+                connections.close_all()
+
+        second_request = self.ex.source.request("reviewer")
+        with patch.object(services, "record_applied", side_effect=pause), ThreadPoolExecutor(max_workers=2) as pool:
+            first = pool.submit(submit, "first", self.request_context)
+            try:
+                self.assertTrue(entered.wait(10))
+                second = pool.submit(submit, "second", second_request)
+                self.assertTrue(second_ready.wait(10))
+                self.assertNotEqual(pids["first"], pids["second"])
+                self.wait_for_block(pids["first"], pids["second"])
+            finally:
+                release.set()
+            first_result = first.result(timeout=20)
+            second_result = second.result(timeout=20)
+        self.assertEqual(first_result, second_result)
+        self.assertEqual(self.totals(), (before[0] + 1, before[1] + 1, before[2] + 1))
 
     def test_unknown_hold_fails_closed_without_comparison_effect(self):
         link = self.linked_pair()
