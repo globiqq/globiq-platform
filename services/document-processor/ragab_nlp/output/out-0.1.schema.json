@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:globiq:nlp:output:out-0.1",
+  "title": "globiq.document_output out-0.1 (INTERNAL PROVISIONAL)",
+  "description": "NLP-internal result contract of Stage 07 Output. NOT the Backend-AI interface, NOT the Ragab-Asmaa contract (OI-01), NOT a production schema, API or database contract. Producer-side schema: the vocabularies below list what THIS Output version writes. A consumer must ignore unknown properties and treat an unknown enum value as 'needs attention', never as success (additionalProperties are therefore allowed).",
+  "type": "object",
+  "required": ["schema", "output_id", "output_status", "document", "source_identity", "application_supplied", "classification", "pages", "header_fields", "item_tables", "not_covered", "attention", "consistency_checks", "errors", "artifacts", "stage_versions", "semantics"],
+  "properties": {
+    "schema": {"type": "object", "required": ["name", "version", "provisional"], "properties": {"name": {"const": "globiq.document_output"}, "version": {"const": "out-0.1"}, "status": {"type": "string"}, "provisional": {"const": true}, "note": {"type": "string"}}},
+    "output_id": {"type": "string", "pattern": "^out_[0-9a-f]{16}$"},
+    "output_status": {
+      "type": "object", "required": ["processing_outcome", "reason", "source_binding", "stage_statuses", "human_review"],
+      "properties": {
+        "processing_outcome": {"enum": ["processed", "partial", "not_processed", "failed", "rejected_inputs"]},
+        "reason": {"type": ["string", "null"]},
+        "source_binding": {"enum": ["bound_and_rechecked", "bound_not_rechecked", "digest_mismatch", "no_digest"]},
+        "stage_statuses": {"type": "object", "required": ["intake", "reading", "understanding", "extraction", "interpretation", "evidence"], "additionalProperties": {"type": ["string", "null"]}},
+        "human_review": {"type": "null"}
+      }
+    },
+    "document": {"type": "object", "required": ["document_id", "page_count"], "properties": {"document_id": {"type": ["string", "null"]}, "file_name": {"type": ["string", "null"]}, "page_count": {"type": ["integer", "null"]}, "source": {"type": ["object", "null"]}}},
+    "source_identity": {
+      "type": "object", "required": ["document_id", "source_digest", "evidence_source_version", "application_document_version"],
+      "properties": {
+        "document_id": {"type": ["string", "null"]},
+        "source_digest": {"type": "object", "required": ["algorithm", "value"], "properties": {"algorithm": {"const": "sha256"}, "value": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}, "origin": {"type": "string"}}},
+        "evidence_source_version": {"type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$"},
+        "application_document_version": {"type": ["string", "null"]},
+        "evidence_file_check": {"type": "object"},
+        "output_file_check": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["not_checked", "verified", "digest_mismatch", "no_recorded_digest", "unreadable"]}}}
+      }
+    },
+    "application_supplied": {
+      "type": "object", "required": ["attempt_id", "document_version_id", "processor_profile_revision"],
+      "properties": {"attempt_id": {"type": ["string", "null"], "maxLength": 128}, "document_version_id": {"type": ["string", "null"], "maxLength": 128}, "processor_profile_revision": {"type": ["string", "null"], "maxLength": 128}}
+    },
+    "classification": {
+      "type": "object", "required": ["document_type", "type_status"],
+      "properties": {"document_type": {"type": ["string", "null"]}, "type_source": {"type": ["string", "null"]}, "type_status": {"type": ["string", "null"]}, "declared_type": {}, "conflict": {}, "method": {"type": ["string", "null"]},
+                     "status": {"type": ["string", "null"]}, "reason": {"type": ["string", "null"]}, "model_version": {"type": ["string", "null"]}, "predicted_type": {"type": ["string", "null"]},
+                     "score": {"type": ["object", "null"], "properties": {"value": {"type": ["number", "null"]}, "kind": {"type": "string"}, "threshold": {"type": ["number", "null"]}, "calibrated": {"type": "boolean"}}},
+                     "alternatives": {"type": "array", "items": {"type": "object", "required": ["type", "score"]}}, "decision_rule": {"type": ["object", "null"]}, "note": {"type": "string"}}
+    },
+    "pages": {"type": "array", "items": {"type": "object", "required": ["page_number", "status", "needs_ocr", "rotation"], "properties": {"page_number": {"type": "integer", "minimum": 1}, "status": {"type": ["string", "null"]}, "needs_ocr": {"type": ["string", "null"]}, "rotation": {"type": "integer"}}}},
+    "reading_summary": {"type": ["object", "null"]},
+    "header_fields": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+    "item_tables": {
+      "type": "array",
+      "items": {"type": "object", "required": ["rows"], "properties": {"table_ids": {"type": ["array", "null"]}, "column_ids": {"type": ["array", "null"]}, "columns": {"type": ["array", "null"]},
+                                                                      "rows": {"type": "array", "items": {"type": "object", "required": ["row_id", "table_id", "page_number", "alignment", "cells"], "properties": {"row_id": {"type": "string"}, "table_id": {"type": "string"}, "page_number": {"type": "integer"}, "alignment": {"type": ["string", "null"]}, "cells": {"type": "array", "items": {"$ref": "#/$defs/candidate"}}}}}}}
+    },
+    "not_covered": {"type": "object", "required": ["coverage", "unmapped_candidates"], "properties": {"coverage": {"type": ["object", "null"]}, "unmapped_candidates": {"type": "array"}, "note": {"type": "string"}}},
+    "interpretation_context": {"type": ["object", "null"]},
+    "attention": {
+      "type": "object", "required": ["candidates", "by_extraction_state", "by_interpretation_status", "by_evidence_status", "needs_attention"],
+      "properties": {"candidates": {"type": "integer", "minimum": 0}, "by_extraction_state": {"type": "object"}, "by_interpretation_status": {"type": "object"}, "by_evidence_status": {"type": "object"},
+                     "needs_attention": {"type": "array", "items": {"type": "object", "required": ["evidence_id", "target_path", "reasons"]}}}
+    },
+    "consistency_checks": {"type": "array", "items": {"type": "object", "required": ["check", "result", "detail"], "properties": {"check": {"pattern": "^OUT-V[0-9]+$"}, "result": {"enum": ["pass", "fail", "unavailable", "not_applicable"]}}}},
+    "errors": {"type": "array", "items": {"type": "object", "required": ["code", "severity", "stage", "detail"], "properties": {"code": {"pattern": "^[A-Z][A-Z0-9_]+$"}, "severity": {"enum": ["error", "warning", "info"]}, "stage": {"type": "string"}, "target": {"type": "string"}, "detail": {"type": "string"}}}},
+    "artifacts": {"type": "array", "items": {"type": "object", "required": ["kind", "file", "exists", "sha256"], "properties": {"kind": {"type": "string"}, "file": {"type": "string"}, "exists": {"type": "boolean"}, "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}}}},
+    "stage_versions": {"type": "object", "required": ["output"]},
+    "semantics": {"type": "object", "required": ["processed_is_not_approved", "location_verified", "block_level"]}
+  },
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "required": ["evidence_id", "target", "raw_value", "extraction_state", "interpreted", "value_status", "evidence", "navigation", "uncertainty", "provenance"],
+      "properties": {
+        "evidence_id": {"type": "string", "pattern": "^ev_[0-9a-f]{16}$"},
+        "target": {"type": "object", "required": ["kind", "field_id", "path"], "properties": {"kind": {"enum": ["header_field", "header_field_instance", "item_cell"]}, "field_id": {"type": ["string", "null"]}, "path": {"type": "string"}, "catalogued": {"type": "boolean"}}},
+        "raw_value": {"type": ["string", "null"]},
+        "extraction_state": {"type": ["string", "null"]},
+        "interpreted": {"type": "object", "required": ["status", "value", "type", "unit", "reason", "alternatives", "assumptions", "rule_id"], "properties": {"status": {"type": ["string", "null"]}, "value": {"type": ["string", "null"]}, "currency": {"type": ["object", "null"]}}},
+        "value_status": {"type": "object", "required": ["extraction_state", "interpretation_status"]},
+        "evidence": {
+          "type": "object", "required": ["evidence_status", "location_precision", "reference_ids", "references", "record_checks"],
+          "properties": {"evidence_status": {"enum": ["location_verified", "location_partially_verified", "invalid_reference", "missing_evidence", "not_required", "not_available"]}, "location_precision": {"enum": ["block", "none"]},
+                         "reference_ids": {"type": "array", "items": {"type": "string"}}, "references": {"type": "array", "items": {"type": "object", "required": ["reference_id", "reference_status", "as_given", "checks"]}}, "record_checks": {"type": "array"}}
+        },
+        "navigation": {"type": "object", "required": ["available", "granularity", "reason"], "properties": {"available": {"type": "boolean"}, "granularity": {"enum": ["block", "none"]}}},
+        "extraction_detail": {"type": "object"},
+        "uncertainty": {"type": "array", "items": {"type": "object", "required": ["code", "severity", "source", "detail"]}},
+        "provenance": {"type": "object"}
+      }
+    }
+  }
+}
