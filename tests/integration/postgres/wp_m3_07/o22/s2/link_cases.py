@@ -6,7 +6,7 @@ from uuid import uuid4
 from django.db import transaction
 
 from o22.link_cases import LinkCases
-from s2.s2_cases import ScopeReviewS2Cases
+from s2_cases import ScopeReviewS2Cases
 from globiq.capabilities.trade_execution.cases.services import UnresolvedIntent
 from globiq.capabilities.trade_execution.documents.models import DocumentVersion, UploadIntent
 from globiq.capabilities.trade_execution.documents.scope_review_models import ScopeReviewCoverage

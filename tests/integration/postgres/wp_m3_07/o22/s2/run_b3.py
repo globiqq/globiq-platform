@@ -13,6 +13,7 @@ import unittest
 
 HERE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(HERE))
+sys.path.insert(1, str(HERE / "s2"))
 from run import extraction_runner, identity_runner
 from s2.run_b2 import configure_suite, qualified_inputs
 from wp_m2_01 import IMAGE, MIGRATOR, RUNNER, ProofError, docker, lifecycle, need, verify_environment
