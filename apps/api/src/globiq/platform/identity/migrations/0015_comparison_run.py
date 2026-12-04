@@ -75,7 +75,7 @@ class Migration(migrations.Migration):
                     FOREIGN KEY (organization_id, membership_id, actor_id)
                     REFERENCES identity_membership (organization_id, id, user_id);
 
-            CREATE FUNCTION verify_comparison_link_snapshot() RETURNS trigger LANGUAGE plpgsql AS $
+            CREATE FUNCTION verify_comparison_link_snapshot() RETURNS trigger LANGUAGE plpgsql AS $comparison$
             DECLARE
                 parent identity_versionscopelink%ROWTYPE;
             BEGIN
@@ -95,7 +95,7 @@ class Migration(migrations.Migration):
                 END IF;
                 RETURN NEW;
             END;
-            $;
+            $comparison$;
 
             CREATE TRIGGER comparison_link_snapshot
                 BEFORE INSERT OR UPDATE ON identity_comparisonrun
