@@ -148,7 +148,9 @@ class ComparisonCases(LinkCases):
         result = self.run_comparison(link)
         run = ComparisonRun.objects.get(pk=UUID(result["comparison_id"].removeprefix("cmp-syn-")))
         self.ex.version("IV-02", document=run.invoice_document_id)
-        stale = services.project(run)
+        # O36 derives freshness inside an owning PostgreSQL transaction (WP-M4-01).
+        with transaction.atomic():
+            stale = services.project(run)
         oracle = json.loads((self.fixture_dir / "scenarios.json").read_text(encoding="utf-8"))
         s3 = next(row for row in oracle["scenarios"] if row["id"] == "S3")["expected"]
         self.assertEqual(stale["comparison_outcome"], s3["comparison_outcome"])

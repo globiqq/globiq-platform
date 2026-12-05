@@ -24,6 +24,7 @@ from ..documents.models import DocumentVersion
 from ..documents.scope_review_models import ScopeReviewCoverage
 from ..links import services as link_services
 from ..links.models import VersionScopeLink
+from .freshness import CURRENT, _assess as _assess_freshness
 from .models import ComparisonRun, RULE_ID, RULE_STATUS, RULE_VERSION
 
 OPERATION = "request_demo_comparison"
@@ -52,14 +53,13 @@ def evaluate_quantity(invoice, packing, *, invoice_lot, packing_lot, requested_l
 
 
 def project(run: ComparisonRun):
-    """Project historical outcome and derive freshness from the latest exact document versions."""
-    invoice_latest = DocumentVersion.objects.filter(
-        organization_id=run.organization_id, case_id=run.case_id, document_id=run.invoice_document_id,
-    ).aggregate(value=Max("number"))["value"] or run.invoice_version_number
-    packing_latest = DocumentVersion.objects.filter(
-        organization_id=run.organization_id, case_id=run.case_id, document_id=run.packing_document_id,
-    ).aggregate(value=Max("number"))["value"] or run.packing_version_number
-    stale = invoice_latest > run.invoice_version_number or packing_latest > run.packing_version_number
+    """Project the historical outcome with O36 freshness derived for the exact persisted run.
+
+    The caller's object is only a selector: the run is re-read under its trusted
+    owning scope and revision. This grants no disclosure authority.
+    """
+    run, freshness = _assess_freshness(organization_id=run.organization_id, case_id=run.case_id,
+                                       run_id=run.pk, expected_revision=run.revision)
     return {
         "representation": "DETAILED_COMPARISON",
         "comparison_id": f"cmp-syn-{run.pk}",
@@ -67,7 +67,7 @@ def project(run: ComparisonRun):
         "link_confirmation_id": str(run.link_id),
         "scope": {"lot_ref": run.lot_ref},
         "comparison_outcome": run.comparison_outcome,
-        "freshness": "STALE" if stale else run.freshness_at_creation,
+        "freshness": freshness,
         "current_reliance": "UNKNOWN",
         "differences": list(run.differences),
     }
@@ -337,6 +337,14 @@ def qualify_projection_run(run):
     if ((run.comparison_outcome, run.differences) != qualified_result
             or evaluate_quantity(*candidates, invoice_lot=run.lot_ref, packing_lot=run.lot_ref,
                                  requested_lot=run.lot_ref) != qualified_result):
+        raise Denied
+    # Exact-current scope only: the shared O36 lineage predicate prevents a false CURRENT.
+    try:
+        _, freshness = _assess_freshness(organization_id=run.organization_id, case_id=run.case_id,
+                                         run_id=run.pk, expected_revision=run.revision)
+    except Unavailable:
+        raise Denied from None
+    if freshness != CURRENT:
         raise Denied
 
 
