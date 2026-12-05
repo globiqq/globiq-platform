@@ -31,6 +31,38 @@ RESULT_FIELDS = frozenset({
 ACKNOWLEDGEMENT_FIELDS = frozenset({"representation", "disposition"})
 ACKNOWLEDGEMENT = {"representation": "RECHECK_COMMITTED", "disposition": "COMMITTED"}
 
+# What a protected command response must satisfy for both M402 result grants
+# (L-077 sections 6 and 7). These are the product's own expected values: a source
+# of facts must match them and is never taken on trust.
+DISCLOSURE_PURPOSES = {
+    comparison_authority.DISCLOSE: "internal_synthetic_demo_comparison",
+    DISCLOSE: PURPOSE,
+}
+DISCLOSURE_ROLES = {comparison_authority.DISCLOSE: (Role.REVIEWER,), DISCLOSE: ROLES}
+CASE_VISIBILITY = "EXACT_CURRENT_CASE_MEMBER_VISIBILITY"
+SOURCE_FIELDS = ("item_description", "quantity", "uom")
+SOURCE_SELECTORS = tuple(f"/fields/{field}" for field in SOURCE_FIELDS)
+DERIVATIONS = frozenset({
+    "normalized_quantity", "normalized_uom", "lot_reference", "comparison_outcome", "difference_set",
+    "freshness", "current_reliance",
+})
+PROHIBITED = frozenset({
+    "monetary_values", "unqualified_trade_conclusion", "stale_history_projection", "cross_case_aggregation",
+})
+# Each permitted response field with its exact nested content, in the order and
+# under the keys of the existing projection. Nothing else may be disclosed.
+REPRESENTATION = (
+    ("representation", ("DETAILED_COMPARISON",)),
+    ("comparison_id", ("committed_run_reference",)),
+    ("source_versions", ("invoice_version_reference", "packing_version_reference")),
+    ("link_confirmation_id", ("committed_link_reference",)),
+    ("scope", ("lot_ref",)),
+    ("comparison_outcome", ("qualified_outcome",)),
+    ("freshness", ("derived_current_state",)),
+    ("current_reliance", ("UNKNOWN",)),
+    ("differences", ("field", "invoice_value", "packing_list_value", "uom")),
+)
+
 
 @dataclass(frozen=True)
 class Scope:
@@ -84,6 +116,49 @@ class OriginalExecution:
     link_read: link_authority.Grant
     execute: comparison_authority.Grant
     disclose: comparison_authority.Grant | None
+
+
+@dataclass(frozen=True)
+class SourceRight:
+    """The disclosure right over one exact source version."""
+
+    version_id: UUID
+    version_number: int
+    digest: str
+    fields: tuple[str, ...]
+    selectors: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class DisclosureRight:
+    """Qualified facts behind one independent result grant for one recipient."""
+
+    grant_reference: UUID
+    action: str
+    purpose: str
+    recipient_actor_id: int
+    recipient_person_id: UUID
+    identity_revision: int
+    membership_id: UUID
+    membership_revision: int
+    role: str
+    organization_id: UUID
+    case_id: UUID
+    case_visibility: str
+    sources: tuple[SourceRight, SourceRight]
+    derivations: frozenset[str]
+    prohibited: frozenset[str]
+    representation: tuple
+    mandatory_audit: bool
+    rights_revision: int
+    scope_revision: int
+    policy_revision: int
+    validity: Validity
+
+
+def qualified_disclosure(scope, action):
+    """Live disclosure facts are uncommissioned, so protected disclosure fails closed."""
+    return None
 
 
 def original_execution(run_id):

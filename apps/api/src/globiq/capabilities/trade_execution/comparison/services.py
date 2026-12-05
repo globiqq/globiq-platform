@@ -14,13 +14,18 @@ from django.utils import timezone
 from ....platform.audit.intents import Intent, canonical_digest
 from ....platform.audit.models import CommittedIntent
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
-from ....platform.authorization import comparison_authority as authority, comparison_projection_authority
+from ....platform.authorization import case_authority, comparison_authority as authority
+from ....platform.authorization import comparison_projection_authority
 from ....platform.authorization import link_authority, recheck_authority, scope_review_authority
 from ....platform.authorization.review_authority import PersonBinding, Validity
 from ....platform.identity.membership.services import Denied
+from ....platform.identity.services import resolve
 from ..cases.services import UnresolvedIntent
-from ..documents.extraction_models import FieldCandidate
+from ..documents import mock_extractor
+from ..documents.extraction import result_payload
+from ..documents.extraction_models import PURPOSE as EXTRACTION_PURPOSE, ExtractionAttempt, FieldCandidate
 from ..documents.models import DocumentVersion
+from ..documents.review import _digest_parts
 from ..documents.scope_review_models import ScopeReviewCoverage
 from ..links import services as link_services
 from ..links.models import VersionScopeLink
@@ -58,46 +63,171 @@ ACKNOWLEDGEMENT_FIELDS = frozenset({"representation", "disposition"})
 ACKNOWLEDGEMENT = {"representation": "COMPARISON_COMMITTED", "disposition": "COMMITTED"}
 
 
-def _derived_uuid(*parts):
-    """Deterministic version-4 identity derived from exact server-bound selectors."""
-    digest = sha256("".join(str(part) for part in parts).encode("ascii")).digest()
-    return UUID(bytes=digest[:16], version=4)
+_QUALIFICATION_ENCODING = "globiq.disclosure.qualification.v1"
+_SNAPSHOT_ENCODING = "globiq.disclosure.snapshot.v1"
+DISCLOSURE_SCHEMA = 2
 
 
-def record_disclosure(*, member, run, grant, action, operation, key, result):
-    """Commit the mandatory disclosure audit before returning protected values.
+def _canonical(document):
+    return json.dumps(document, sort_keys=True, separators=(",", ":"), ensure_ascii=True,
+                      allow_nan=False).encode("ascii")
 
-    A committed command receipt is not evidence of a later disclosure, so each
-    protected disclosure records its own audit through the existing primitives.
-    The effect identity is derived from the exact run and the exact disclosure
-    grant, so it is distinguishable from the execution effect and never
-    consumes the run's single command receipt: the existing cardinality checks
-    on the run, link and coverage effects are unaffected.
 
-    The intent key is derived from the owning command's key, so a replay
-    reconciles the same audit instead of writing a duplicate, and no second
-    comparison effect is created in order to audit a disclosure. If the audit
-    cannot be established, nothing is disclosed.
+def _words(document):
+    return unpack("!8I", sha256(_canonical(document)).digest())
+
+
+def qualify_disclosure(request, *, member, run, link, profile, grant, result):
+    """Independently qualify one protected command response before it is audited.
+
+    The disclosure grant has already been matched to its exact command scope.
+    This validates the facts behind it against the current recipient, the exact
+    committed sources and the approved representation, and then requires the
+    response itself to be exactly what the committed run and the deterministic
+    rule support. Anything unknown, additional or stale is denied.
     """
-    if (type(result) is not dict or frozenset(result) != grant.fields
-            or type(grant.fields) is not frozenset or not grant.fields):
+    action = grant.action
+    rights = recheck_authority.qualified_disclosure(grant.scope, action)
+    current = resolve(request)
+    if (type(rights) is not recheck_authority.DisclosureRight or current is None
+            or action not in recheck_authority.DISCLOSURE_PURPOSES):
         raise Denied
-    payload = (run.pk, run.revision, run.link_id, run.link_revision, run.invoice_version_id,
-               run.packing_version_id, grant.reference, grant.validity.revision, grant.policy_revision,
-               member.user_id, member.pk, member.revision, len(grant.fields))
-    intent = Intent.bind(
-        key=str(_derived_uuid("globiq.disclosure.key", action, key, grant.reference)), actor_id=member.user_id,
-        membership_id=member.pk, organization_id=member.organization_id, operation=operation,
-        purpose=DISCLOSURE_PURPOSE, resource_id=run.pk, resource_revision=run.revision,
-        schema_version=1, fields=payload,
+    actor = current[1]
+    if ((rights.grant_reference, rights.action, rights.purpose)
+            != (grant.reference, action, recheck_authority.DISCLOSURE_PURPOSES[action])):
+        raise Denied
+    # The authenticated recipient under its current identity binding.
+    if (actor.user_id != member.user_id or actor.person_evidence != "QUALIFIED"
+            or type(actor.person_id) is not UUID
+            or (rights.recipient_actor_id, rights.recipient_person_id, rights.identity_revision)
+            != (actor.user_id, actor.person_id, 1)):
+        raise Denied
+    if (member.role not in recheck_authority.DISCLOSURE_ROLES[action]
+            or (rights.membership_id, rights.membership_revision, rights.role)
+            != (member.pk, member.revision, member.role)):
+        raise Denied
+    if ((rights.organization_id, rights.case_id) != (member.organization_id, link.case_id)
+            or rights.case_visibility != recheck_authority.CASE_VISIBILITY
+            or link.case_id not in case_authority.read_grants(member, timezone.now(), case_id=link.case_id)):
+        raise Denied
+    sources = tuple(recheck_authority.SourceRight(
+        getattr(link, f"{side}_version_id"), profile.expected_number(side), getattr(link, f"{side}_digest"),
+        recheck_authority.SOURCE_FIELDS, recheck_authority.SOURCE_SELECTORS,
+    ) for side, *_ in profile.endpoints)
+    if rights.sources != sources:
+        raise Denied
+    if (rights.derivations, rights.prohibited) != (recheck_authority.DERIVATIONS, recheck_authority.PROHIBITED):
+        raise Denied
+    if (rights.representation != recheck_authority.REPRESENTATION
+            or grant.fields != frozenset(name for name, _ in recheck_authority.REPRESENTATION)):
+        raise Denied
+    if rights.mandatory_audit is not True:
+        raise Denied
+    if ((rights.rights_revision, rights.scope_revision, rights.policy_revision)
+            != (grant.validity.revision, 1, grant.policy_revision)
+            or type(rights.validity) is not Validity or rights.validity.revision != rights.rights_revision
+            or not rights.validity.current(timezone.now())):
+        raise Denied
+    lot_ref = profile.relation[1]
+    outcome, differences = evaluate_quantity(
+        _quantity_candidate(link, side="invoice"), _quantity_candidate(link, side="packing"),
+        invoice_lot=lot_ref, packing_lot=lot_ref, requested_lot=lot_ref,
     )
-    effect = _derived_uuid("globiq.disclosure.effect", action, run.pk, grant.reference)
-    receipt = locked_receipt(intent)
-    if receipt is None:
-        record_applied(intent, AppliedDecision(uuid4(), member.revision, grant.policy_revision,
-                                               run.revision, effect))
-    elif receipt.effect_id != effect:
-        raise Unavailable("Committed disclosure audit is inconsistent")
+    if ((run.link_id, run.invoice_version_id, run.packing_version_id, run.comparison_outcome, run.differences)
+            != (link.pk, link.invoice_version_id, link.packing_version_id, outcome, differences)):
+        raise Denied
+    snapshot = {
+        "representation": "DETAILED_COMPARISON",
+        "comparison_id": f"cmp-syn-{run.pk}",
+        "source_versions": [str(link.invoice_version_id), str(link.packing_version_id)],
+        "link_confirmation_id": str(link.pk),
+        "scope": {"lot_ref": lot_ref},
+        "comparison_outcome": outcome,
+        # Disclosure of stale history is not authorized.
+        "freshness": CURRENT,
+        "current_reliance": "UNKNOWN",
+        "differences": differences,
+    }
+    if type(result) is not dict or _canonical(result) != _canonical(snapshot):
+        raise Denied
+    return rights
+
+
+def disclosure_fields(*, event_id, command_audit_id, member, run, link, grant, rights, operation, result):
+    """Ordered, versioned canonical payload of one disclosure event: exactly 32 scalars.
+
+    Sixteen identities and revisions are bound directly. Eight SHA-256 words
+    bind the recipient, grant and rights qualification, and eight bind the exact
+    response snapshot, including its field names, nesting and freshness.
+    """
+    qualification = {
+        "encoding": _QUALIFICATION_ENCODING,
+        "purpose": DISCLOSURE_PURPOSE,
+        "operation": operation,
+        "grant": {
+            "action": grant.action, "issuer": grant.issuer, "fields": sorted(grant.fields),
+            "effective_at": grant.validity.effective_at.isoformat(),
+            "expires_at": grant.validity.expires_at.isoformat(),
+        },
+        "rights": {
+            "action": rights.action, "purpose": rights.purpose,
+            "recipient_actor_id": rights.recipient_actor_id,
+            "recipient_person_id": str(rights.recipient_person_id),
+            "identity_revision": rights.identity_revision, "membership_id": str(rights.membership_id),
+            "membership_revision": rights.membership_revision, "role": str(rights.role),
+            "organization_id": str(rights.organization_id), "case_id": str(rights.case_id),
+            "case_visibility": rights.case_visibility,
+            "sources": [{
+                "version_id": str(source.version_id), "version_number": source.version_number,
+                "digest": source.digest, "fields": list(source.fields), "selectors": list(source.selectors),
+            } for source in rights.sources],
+            "derivations": sorted(rights.derivations), "prohibited": sorted(rights.prohibited),
+            "representation": [[name, list(nested)] for name, nested in rights.representation],
+            "mandatory_audit": rights.mandatory_audit, "rights_revision": rights.rights_revision,
+            "scope_revision": rights.scope_revision, "policy_revision": rights.policy_revision,
+            "effective_at": rights.validity.effective_at.isoformat(),
+            "expires_at": rights.validity.expires_at.isoformat(),
+        },
+    }
+    return (
+        event_id, run.pk, run.revision, command_audit_id, member.user_id, member.pk, member.revision,
+        member.organization_id, link.case_id, link.pk, link.revision, link.invoice_version_id,
+        link.packing_version_id, grant.reference, grant.validity.revision, grant.policy_revision,
+        *_words(qualification), *_words({"encoding": _SNAPSHOT_ENCODING, "result": result}),
+    )
+
+
+def record_disclosure(*, member, run, link, grant, rights, operation, command_audit_id, result, qualify):
+    """Commit one mandatory audit for this protected response event, then release it.
+
+    Every authorized protected response, including each replay, is its own event
+    with its own server-generated event and intent identities, so no earlier
+    audit can stand in for it. The event identity is the effect of the audit's
+    receipt and its correlation reference: it never collides with a run, link or
+    coverage effect, so their single-receipt checks are unaffected, and no
+    comparison effect is created in order to audit a disclosure.
+
+    This records the authorized server-side response event. It is not proof of
+    delivery to or receipt by a client.
+    """
+    event_id = uuid4()
+    intent = Intent.bind(
+        key=str(uuid4()), actor_id=member.user_id, membership_id=member.pk,
+        organization_id=member.organization_id, operation=operation, purpose=DISCLOSURE_PURPOSE,
+        resource_id=run.pk, resource_revision=run.revision, schema_version=DISCLOSURE_SCHEMA,
+        fields=disclosure_fields(
+            event_id=event_id, command_audit_id=command_audit_id, member=member, run=run, link=link,
+            grant=grant, rights=rights, operation=operation, result=result,
+        ),
+    )
+    if locked_receipt(intent) is not None:
+        raise Unavailable("Disclosure event identity is already committed")
+    # The disclosure intent lock may block, so nothing earlier is assumed.
+    qualify()
+    record_applied(intent, AppliedDecision(event_id, member.revision, grant.policy_revision,
+                                           run.revision, event_id))
+    # Authority must still be current once the audit is established.
+    qualify()
     return result
 
 
@@ -452,13 +582,109 @@ def qualify_projection_run(run):
         raise Denied
 
 
-def _original_coverage(link, profile, side, definition, line):
-    """Qualify one committed M402 endpoint coverage row and its own receipt.
+def _exact_extraction(coverage, version):
+    """Prove the completed attempt, its result bytes and its own acceptance receipt."""
+    selectors = {"organization_id": coverage.organization_id, "case_id": coverage.case_id,
+                 "document_id": coverage.document_id, "version_id": coverage.version_id}
+    attempt = ExtractionAttempt.objects.select_related("result_grant").filter(
+        pk=coverage.attempt_id, **selectors,
+    ).first()
+    if (attempt is None
+            or (attempt.state, attempt.revision, attempt.result_digest, attempt.profile, attempt.pipeline,
+                attempt.digest)
+            != ("COMPLETED", coverage.attempt_revision, coverage.result_digest, coverage.profile,
+                mock_extractor.PIPELINE, version.digest)):
+        raise Denied
+    rows = {row.field_key: row for row in FieldCandidate.objects.filter(attempt=attempt, **selectors)}
+    if set(rows) != set(mock_extractor.FIELD_KEYS):
+        raise Denied
+    produced = tuple(mock_extractor.Candidate(**{
+        name: getattr(rows[key], name) for name in mock_extractor.Candidate.__dataclass_fields__
+    }) for key in mock_extractor.FIELD_KEYS)
+    if result_payload(produced)[1] != attempt.result_digest:
+        raise Denied
+    # The attempt also carries its request receipt, so acceptance is selected by operation.
+    accepted = list(CommittedIntent.objects.filter(
+        effect_id=attempt.pk, audit__operation="accept_local_extraction_result",
+    ).select_related("audit")[:2])
+    if len(accepted) != 1:
+        raise Denied
+    receipt, audit = accepted[0], accepted[0].audit
+    payload = canonical_digest(1, (version.case_id, version.document_id, version.pk,
+                                   *unpack("!8I", bytes.fromhex(version.digest))))
+    if ((receipt.actor_id, audit.actor_id, audit.membership_id, audit.organization_id, audit.purpose,
+         audit.resource_id, audit.resource_revision, audit.before_revision, audit.after_revision,
+         audit.policy_revision, audit.decision, receipt.payload_digest)
+            != (attempt.actor_id, attempt.actor_id, attempt.membership_id, attempt.organization_id,
+                EXTRACTION_PURPOSE.lower(), attempt.pk, 1, 1, attempt.revision, attempt.result_grant.revision,
+                "APPLIED", payload)):
+        raise Denied
+    return rows
+
+
+def _exact_coverage_effect(coverage, version):
+    """Match every stored field decision to its exact candidate and the review receipt."""
+    candidates = _exact_extraction(coverage, version)
+    decisions = {item.field_key: item for item in coverage.scopereviewfielddecision_set.all()}
+    if set(decisions) != set(scope_review_authority.FIELDS):
+        raise Denied
+    for field in scope_review_authority.FIELDS:
+        decision, candidate = decisions[field], candidates[field]
+        if ((decision.organization_id, decision.case_id, decision.document_id, decision.version_id,
+             decision.attempt_id, decision.candidate_id, decision.selector, decision.evidence_revision)
+                != (coverage.organization_id, coverage.case_id, coverage.document_id, coverage.version_id,
+                    coverage.attempt_id, candidate.pk, f"/fields/{field}", coverage.evidence_revision)
+                or candidate.value_state != "PRESENT"):
+            raise Denied
+        if (type(decision.confirmed_value) is not type(candidate.normalized_value)
+                or decision.confirmed_value != candidate.normalized_value):
+            raise Denied
+    if candidates["quantity"].uom != "carton" or candidates["uom"].normalized_value != "carton":
+        raise Denied
+    # The review intent is fully reconstructable from retained rows.
+    fields = (
+        coverage.case_id, coverage.document_id, coverage.attempt_id,
+        *(decisions[field].candidate_id for field in scope_review_authority.FIELDS),
+        coverage.attempt_revision, version.number, coverage.provenance_revision, coverage.dependency_revision,
+        coverage.policy_revision, coverage.maker_revision, coverage.rights_revision, coverage.evidence_revision,
+        coverage.mapping_revision, coverage.hold_revision, coverage.reviewer_person_id, coverage.identity_revision,
+        coverage.membership_revision, coverage.maker_ref, coverage.right_ref,
+        *(decisions[field].evidence_ref for field in scope_review_authority.FIELDS),
+        *_digest_parts(coverage.source_digest), *_digest_parts(coverage.result_digest),
+        *_digest_parts(coverage.attestation_digest), *_digest_parts(coverage.evidence_digest),
+    )
+    _projection_receipt(effect=coverage, actor_id=coverage.actor_id, membership_id=coverage.membership_id,
+                        membership_revision=coverage.membership_revision, operation=scope_review_authority.OPERATION,
+                        purpose=scope_review_authority.PURPOSE, resource_id=version.pk, resource_revision=1,
+                        effect_revision=1, payload=canonical_digest(1, fields))
+
+
+def _exact_link_effect(link, coverage, profile):
+    """Prove the one committed O22 receipt of an M402 link, including its canonical payload."""
+    invoice, packing = coverage
+    if ((invoice.reviewer_person_id, invoice.membership_revision, invoice.actor_id, invoice.membership_id)
+            != (packing.reviewer_person_id, packing.membership_revision, link.actor_id, link.membership_id)):
+        raise Denied
+    fields = (
+        link.case_id, link.invoice_document_id, link.invoice_version_id, link.packing_document_id,
+        link.packing_version_id, invoice.pk, packing.pk, link.right_ref, link.rights_revision,
+        invoice.reviewer_person_id, invoice.membership_revision, profile.revision, 1, profile.revision,
+        *_digest_parts(link_services._pins(profile)),
+    )
+    _projection_receipt(effect=link, actor_id=link.actor_id, membership_id=link.membership_id,
+                        membership_revision=invoice.membership_revision, operation=link_authority.OPERATION,
+                        purpose=link_authority.PURPOSE, resource_id=link.invoice_version_id,
+                        resource_revision=1, effect_revision=link.revision, payload=canonical_digest(3, fields))
+
+
+def _committed_endpoint(link, profile, side, definition, line):
+    """Qualify one committed M402 endpoint coverage row and its historical evidence.
 
     Unlike the S2 projection path this never requires the endpoint to be the
     latest version: the original invoice endpoint is expected to be superseded
     once the approved successor commits, and that supersession is exactly what
-    makes the historical run STALE without changing it.
+    makes the historical run STALE without changing it. Evidence is judged as of
+    the recorded effects; current authority is qualified separately.
     """
     _, fixture, family, digest = definition
     number = profile.expected_number(side)
@@ -476,20 +702,11 @@ def _original_coverage(link, profile, side, definition, line):
                 coverage.actor_id, coverage.membership_id)
             != (family, digest, line, profile.attestation_ref, profile.attestation_digest, profile.mapping_digest,
                 profile.revision, profile.evidence_digest, candidate.attempt.result_digest,
-                candidate.attempt.revision, candidate.attempt.profile, link.actor_id, link.membership_id)):
+                candidate.attempt.revision, candidate.attempt.profile, link.actor_id, link.membership_id)
+            or not all(coverage.effective_at <= moment < coverage.expires_at
+                       for moment in (coverage.recorded_at, link.recorded_at))):
         raise Denied
-    fields = {item.field_key: item for item in coverage.scopereviewfielddecision_set.all()}
-    if (set(fields) != set(scope_review_authority.FIELDS)
-            or any(item.selector != f"/fields/{key}" or item.evidence_revision != 1
-                   for key, item in fields.items())
-            or fields["quantity"].candidate_id != candidate.pk
-            or fields["quantity"].confirmed_value != candidate.normalized_value
-            or fields["uom"].confirmed_value != candidate.uom):
-        raise Denied
-    _projection_receipt(effect=coverage, actor_id=coverage.actor_id, membership_id=coverage.membership_id,
-                        membership_revision=coverage.membership_revision, operation=scope_review_authority.OPERATION,
-                        purpose=scope_review_authority.PURPOSE, resource_id=version.pk, resource_revision=1,
-                        effect_revision=1)
+    _exact_coverage_effect(coverage, version)
     return coverage, candidate
 
 
@@ -521,9 +738,11 @@ def qualify_original_run(run, profile):
         for attr in ("document_id", "version_id", "attempt_id", "digest"):
             if getattr(run, f"{side}_{attr}") != getattr(link, f"{side}_{attr}"):
                 raise Denied
-        evidence.append(_original_coverage(link, profile, side, definition, line))
+        evidence.append(_committed_endpoint(link, profile, side, definition, line))
     coverage, candidates = zip(*evidence, strict=True)
-    _committed_link_effect(link)
+    if not all(item.effective_at <= run.recorded_at < item.expires_at for item in coverage):
+        raise Denied
+    _exact_link_effect(link, coverage, profile)
     original = recheck_authority.original_execution(run.pk)
     if type(original) is not recheck_authority.OriginalExecution:
         raise Denied
@@ -612,7 +831,7 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                         or current_link.pk != link.pk or current != rights):
                     raise Denied
 
-            def disclose(run):
+            def disclose(run, command_audit_id):
                 if not rights:
                     return project(run)
                 requalify()
@@ -627,13 +846,23 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                     # else. No prior or new protected value is returned.
                     return dict(ACKNOWLEDGEMENT)
                 result = project(run)
-                if result.keys() != disclosure.fields:
-                    raise Denied
+
+                def qualified():
+                    return qualify_disclosure(request, member=member, run=run, link=link, profile=profile,
+                                              grant=disclosure, result=result)
+
+                facts = qualified()
+
+                def still_qualified():
+                    requalify()
+                    if qualified() != facts:
+                        raise Denied
+
                 # The mandatory disclosure audit commits before the protected
                 # result leaves this transaction.
-                return record_disclosure(member=member, run=run, grant=disclosure,
-                                         action=authority.DISCLOSE, operation=O23_DISCLOSURE,
-                                         key=key, result=result)
+                return record_disclosure(member=member, run=run, link=link, grant=disclosure, rights=facts,
+                                         operation=O23_DISCLOSURE, command_audit_id=command_audit_id,
+                                         result=result, qualify=still_qualified)
 
             schema_version, fields = _intent_payload(member.revision, coverage, grant, link, profile, rights)
             intent = Intent.bind(
@@ -650,7 +879,7 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                 ).first()
                 if existing is None:
                     raise Unavailable("Committed comparison receipt is inconsistent")
-                return disclose(existing)
+                return disclose(existing, receipt.audit_id)
             if reconcile_only:
                 raise UnresolvedIntent
             with connection.cursor() as cursor:
@@ -682,7 +911,7 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                 membership_revision=member.revision, link_revision=link.revision,
                 revision=revision, recorded_at=timezone.now(),
             )
-            record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, run.revision, run.pk))
-            return disclose(run)
+            committed = record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, run.revision, run.pk))
+            return disclose(run, committed.audit_id)
     except DatabaseError:
         raise Unavailable("Comparison transaction unavailable") from None

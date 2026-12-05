@@ -166,7 +166,11 @@ def require_recheck_clearance(request, *, link_id, expected_link_revision, prior
     any outcome other than a current complete clear denies.
     """
     from ...capabilities.trade_execution.comparison.recheck import qualified_requester
+    from ..authorization import recheck_authority
 
+    # Clearance serves the execution of a recheck: a result grant never substitutes.
+    if action != recheck_authority.EXECUTE:
+        raise Denied
     if (connection.vendor != "postgresql" or not connection.in_atomic_block
             or connection.get_autocommit()):
         raise Denied

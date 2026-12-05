@@ -13,6 +13,7 @@ issuer records, so no historical actor has to keep current operational rights
 and no identity is ever impersonated.
 """
 
+from types import SimpleNamespace
 from uuid import UUID, uuid4
 
 from django.db import DatabaseError, connection, transaction
@@ -20,8 +21,7 @@ from django.db.models import Max
 from django.http import HttpRequest
 from django.utils import timezone
 
-from ....platform.audit.intents import Intent
-from ....platform.audit.models import CommittedIntent
+from ....platform.audit.intents import Intent, positive_revision
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
 from ....platform.authorization import case_authority, link_authority
 from ....platform.authorization import recheck_authority as authority, scope_review_authority
@@ -30,10 +30,9 @@ from ....platform.decision_qualification import services as reliance
 from ....platform.identity.membership.services import Denied
 from ....platform.identity.services import resolve, session_digest
 from ..cases.services import UnresolvedIntent, locked_member
-from ..documents.scope_review_models import ScopeReviewCoverage
 from ..links.models import VersionScopeLink
 from . import services as comparison
-from .freshness import CURRENT, _assess as _assess_freshness
+from .freshness import CURRENT, STALE, _SIDES, _assess as _assess_freshness, _endpoint
 from .models import ComparisonRun, RULE_ID, RULE_STATUS, RULE_VERSION
 
 OPERATION = "request_explicit_recheck"
@@ -43,8 +42,11 @@ PROFILE = link_authority.M402_RECHECK
 PRIOR = link_authority.M402_ORIGINAL
 
 
-def _validate(request, link_id, key, expected_link_revision, prior_run_id, rule_id, rule_version,
-              reconcile_only):
+def _validate(request, link_id, key, expected_link_revision, prior_run_id, expected_prior_revision, rule_id,
+              rule_version, reconcile_only):
+    if (type(expected_prior_revision) is not str or not expected_prior_revision.isdecimal()
+            or not positive_revision(int(expected_prior_revision))):
+        raise Denied
     if (not isinstance(request, HttpRequest) or type(link_id) is not UUID
             or type(prior_run_id) is not UUID or link_id == prior_run_id
             or type(expected_link_revision) is not str or not expected_link_revision.isdecimal()
@@ -56,45 +58,47 @@ def _validate(request, link_id, key, expected_link_revision, prior_run_id, rule_
 
 
 def _committed_coverage(link, profile):
-    """Verify the committed coverage rows of both exact successor endpoints.
+    """Verify the committed coverage of both exact successor endpoints.
 
     The successor invoice version carries its own independent review: the
     predecessor's coverage is never inherited, converted or reinterpreted, and
     the shared packing coverage qualifies only because it is bound to this same
-    package's attestation, mapping, evidence digests and mapping revision.
+    package's attestation, mapping, evidence digests and mapping revision. Each
+    stored decision, its extraction evidence and its receipt are matched
+    exactly, and the coverage must also still be valid now.
     """
     rows = []
     for definition, line in zip(profile.endpoints, profile.relation[2:], strict=True):
-        side = definition[0]
-        _, fixture, family, digest = definition
-        coverage = ScopeReviewCoverage.objects.filter(
-            pk=getattr(link, f"{side}_coverage_id"), organization_id=link.organization_id,
-            case_id=link.case_id, document_id=getattr(link, f"{side}_document_id"),
-            version_id=getattr(link, f"{side}_version_id"),
-            attempt_id=getattr(link, f"{side}_attempt_id"),
-        ).first()
-        if (coverage is None
-                or (coverage.family, coverage.source_digest, coverage.line, coverage.attestation_ref,
-                    coverage.attestation_digest, coverage.mapping_digest, coverage.mapping_revision,
-                    coverage.evidence_digest)
-                != (family, digest, line, profile.attestation_ref, profile.attestation_digest,
-                    profile.mapping_digest, profile.revision, profile.evidence_digest)
-                or not coverage.effective_at <= timezone.now() < coverage.expires_at):
-            raise Denied
-        decisions = {item.field_key: item for item in coverage.scopereviewfielddecision_set.all()}
-        if (set(decisions) != set(scope_review_authority.FIELDS)
-                or any(item.selector != f"/fields/{field}" or item.evidence_revision != 1
-                       for field, item in decisions.items())):
-            raise Denied
-        if not CommittedIntent.objects.filter(
-            effect_id=coverage.pk, actor_id=coverage.actor_id,
-            audit__operation=scope_review_authority.OPERATION, audit__purpose=scope_review_authority.PURPOSE,
-            audit__organization_id=link.organization_id, audit__membership_id=coverage.membership_id,
-            audit__resource_id=coverage.version_id, audit__decision="APPLIED",
-        ).exists():
+        coverage, _ = comparison._committed_endpoint(link, profile, definition[0], definition, line)
+        if not coverage.effective_at <= timezone.now() < coverage.expires_at:
             raise Denied
         rows.append(coverage)
     return tuple(rows)
+
+
+def _qualified_lineage(prior, link, profile):
+    """Require the approved immediate predecessor and an eligible new target.
+
+    The prior run's invoice version must be superseded on its own committed and
+    qualified history, by exactly the successor this link pins, with the packing
+    endpoint unchanged and both new endpoints still the heads of their documents.
+    """
+    _, state = _assess_freshness(organization_id=prior.organization_id, case_id=prior.case_id,
+                                 run_id=prior.pk, expected_revision=prior.revision)
+    if (state != STALE or link.invoice_version_id == prior.invoice_version_id
+            or profile.expected_number("invoice") != prior.invoice_version_number + 1
+            or profile.expected_number("packing") != prior.packing_version_number):
+        raise Denied
+    target = SimpleNamespace(organization_id=link.organization_id, case_id=link.case_id, **{
+        f"{side}_{name}": value for side, _ in _SIDES for name, value in (
+            ("document_id", getattr(link, f"{side}_document_id")),
+            ("version_id", getattr(link, f"{side}_version_id")),
+            ("version_number", profile.expected_number(side)),
+            ("digest", getattr(link, f"{side}_digest")),
+        )
+    })
+    if any([_endpoint(target, side, family) for side, family in _SIDES]):
+        raise Denied
 
 
 def _checked_grant(scope, action, fields, *, optional=False):
@@ -142,8 +146,6 @@ def qualified_requester(request, link_id, expected_link_revision, prior_run_id, 
     ).first()
     if link is None or str(link.revision) != expected_link_revision:
         raise Denied
-    # A standalone successor link row does not prove a committed and audited O22.
-    comparison._committed_link_effect(link)
     # The requester must hold current read authority for this exact case.
     if link.case_id not in case_authority.read_grants(member, timezone.now(), case_id=link.case_id):
         raise Denied
@@ -159,6 +161,8 @@ def qualified_requester(request, link_id, expected_link_revision, prior_run_id, 
             != (link.invoice_document_id, link.packing_document_id, link.packing_version_id)):
         raise Denied
     coverage = _committed_coverage(link, profile)
+    # A standalone successor link row does not prove a committed and audited O22.
+    comparison._exact_link_effect(link, coverage, profile)
     scope = authority.Scope(
         actor.user_id, actor.person_id, session_ref, member.pk, member.revision, member.role,
         member.organization_id, link.case_id, link.pk, link.revision, profile.pair_ref, PRIOR.pair_ref,
@@ -205,20 +209,23 @@ def _intent_payload(member, link, profile, prior, coverage, execute):
 
 
 def request_explicit_recheck(request, *, link_id, key, expected_link_revision, prior_run_id,
-                             rule_id=RULE_ID, rule_version=RULE_VERSION, reconcile_only=False):
+                             expected_prior_revision, rule_id=RULE_ID, rule_version=RULE_VERSION,
+                             reconcile_only=False):
     """Commit one distinct new comparison for the approved successor pair.
 
     Returns the non-disclosing committed acknowledgement unless a separate
     current result-disclosure grant qualifies, in which case the mandatory
     disclosure audit commits before the protected result is returned.
     """
-    _validate(request, link_id, key, expected_link_revision, prior_run_id, rule_id, rule_version,
-              reconcile_only)
+    _validate(request, link_id, key, expected_link_revision, prior_run_id, expected_prior_revision, rule_id,
+              rule_version, reconcile_only)
     try:
         with transaction.atomic(durable=True):
             member, link, profile, execute, disclose = _authorities(
                 request, link_id, expected_link_revision, prior_run_id,
             )
+            if execute.scope.prior_run_revision != int(expected_prior_revision):
+                raise Denied
             coverage = _committed_coverage(link, profile)
             prior = ComparisonRun.objects.select_related("link").filter(
                 pk=execute.scope.prior_run_id, revision=execute.scope.prior_run_revision,
@@ -227,8 +234,9 @@ def request_explicit_recheck(request, *, link_id, key, expected_link_revision, p
                 raise Denied
             # Canonical reconstruction of the committed original comparison.
             comparison.qualify_original_run(prior, PRIOR)
+            _qualified_lineage(prior, link, profile)
 
-            def requalify():
+            def requalify_authority():
                 current_member, current_link, _, current_execute, current_disclose = _authorities(
                     request, link_id, expected_link_revision, prior_run_id,
                 )
@@ -237,10 +245,19 @@ def request_explicit_recheck(request, *, link_id, key, expected_link_revision, p
                         or current_disclose != disclose or _committed_coverage(link, profile) != coverage):
                     raise Denied
 
-            reliance.require_recheck_clearance(
-                request, link_id=link_id, expected_link_revision=expected_link_revision,
-                prior_run_id=prior_run_id, action=authority.EXECUTE,
-            )
+            def clear_holds():
+                reliance.require_recheck_clearance(
+                    request, link_id=link_id, expected_link_revision=expected_link_revision,
+                    prior_run_id=prior_run_id, action=authority.EXECUTE,
+                )
+
+            def requalify():
+                # A clearance never survives a wait: it is decided again each time.
+                requalify_authority()
+                clear_holds()
+
+            # Takes both exact version locks before the intent and sequence locks.
+            clear_holds()
             schema_version, fields = _intent_payload(member, link, profile, prior, coverage, execute)
             intent = Intent.bind(
                 key=key, actor_id=member.user_id, membership_id=member.pk,
@@ -251,7 +268,7 @@ def request_explicit_recheck(request, *, link_id, key, expected_link_revision, p
             receipt = locked_receipt(intent)
             requalify()
 
-            def respond(run):
+            def respond(run, command_audit_id):
                 if disclose is None:
                     # Execute-only: the committed acknowledgement and nothing
                     # else. No identifier, outcome, freshness, reliance,
@@ -259,11 +276,24 @@ def request_explicit_recheck(request, *, link_id, key, expected_link_revision, p
                     return dict(authority.ACKNOWLEDGEMENT)
                 requalify()
                 result = comparison.project(run)
-                if result.keys() != disclose.fields:
-                    raise Denied
+
+                def qualified():
+                    return comparison.qualify_disclosure(
+                        request, member=member, run=run, link=link, profile=profile, grant=disclose,
+                        result=result,
+                    )
+
+                facts = qualified()
+
+                def still_qualified():
+                    requalify()
+                    if qualified() != facts:
+                        raise Denied
+
                 return comparison.record_disclosure(
-                    member=member, run=run, grant=disclose, action=authority.DISCLOSE,
-                    operation=DISCLOSURE_OPERATION, key=key, result=result,
+                    member=member, run=run, link=link, grant=disclose, rights=facts,
+                    operation=DISCLOSURE_OPERATION, command_audit_id=command_audit_id, result=result,
+                    qualify=still_qualified,
                 )
 
             if receipt is not None:
@@ -273,15 +303,12 @@ def request_explicit_recheck(request, *, link_id, key, expected_link_revision, p
                 ).first()
                 if existing is None:
                     raise Unavailable("Committed recheck receipt is inconsistent")
-                return respond(existing)
+                return respond(existing, receipt.audit_id)
             if reconcile_only:
                 raise UnresolvedIntent
             with connection.cursor() as cursor:
                 cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
                                (f"globiq.comparison.sequence:{link.pk}",))
-            # Requalify after the blocking sequence lock: it may have waited
-            # beyond the validity of every decision taken above.
-            requalify()
             invoice_version = comparison._exact_version(link, side="invoice")
             packing_version = comparison._exact_version(link, side="packing")
             invoice_candidate = comparison._quantity_candidate(link, side="invoice")
@@ -296,6 +323,10 @@ def request_explicit_recheck(request, *, link_id, key, expected_link_revision, p
             )
             revision = (ComparisonRun.objects.filter(link_id=link.pk).aggregate(
                 value=Max("revision"))["value"] or 0) + 1
+            # The sequence lock may have waited beyond the validity of every
+            # decision above: authority and hold clearance are both re-established
+            # immediately before the new effect.
+            requalify()
             run = ComparisonRun.objects.create(
                 link=link, organization_id=member.organization_id, case_id=link.case_id,
                 invoice_document_id=link.invoice_document_id, invoice_version_id=link.invoice_version_id,
@@ -310,7 +341,7 @@ def request_explicit_recheck(request, *, link_id, key, expected_link_revision, p
                 membership_revision=member.revision, link_revision=link.revision,
                 revision=revision, recorded_at=timezone.now(),
             )
-            record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, run.revision, run.pk))
+            committed = record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, run.revision, run.pk))
             # Final O36 verification inside the owning transaction: the new run
             # must be derivably CURRENT on its own qualified lineage, or the
             # whole effect rolls back. The accepted implementation is reused
@@ -323,6 +354,6 @@ def request_explicit_recheck(request, *, link_id, key, expected_link_revision, p
                                             comparison_outcome=prior.comparison_outcome,
                                             recorded_at=prior.recorded_at).count() != 1:
                 raise Denied
-            return respond(run)
+            return respond(run, committed.audit_id)
     except DatabaseError:
         raise Unavailable("Explicit recheck transaction unavailable") from None
