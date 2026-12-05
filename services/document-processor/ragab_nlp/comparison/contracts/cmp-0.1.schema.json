@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "globiq.document_comparison.cmp-0.1",
+  "title": "Document Comparison result cmp-0.1 (INTERNAL, PROVISIONAL)",
+  "description": "NLP-internal result of comparing two Stage 07 out-0.1 Output documents. Not the Backend contract, not an approval, not a compliance certification. Additional properties are allowed (open vocabulary): a consumer ignores unknown properties and treats an unknown enum value as 'needs attention', never as success.",
+  "type": "object",
+  "required": ["schema", "comparison_id", "engine", "pair", "inputs", "relationship", "eligibility", "processing_quality", "findings", "unresolved_issues", "overall_assessment", "limitations"],
+  "properties": {
+    "schema": {
+      "type": "object",
+      "required": ["name", "version", "provisional"],
+      "properties": {"name": {"const": "globiq.document_comparison"}, "version": {"const": "cmp-0.1"}, "provisional": {"const": true}, "note": {"type": "string"}}
+    },
+    "comparison_id": {"type": "string", "pattern": "^cmp_[0-9a-f]{16}$"},
+    "engine": {
+      "type": "object",
+      "required": ["engine_version", "rules_version", "options"],
+      "properties": {"engine_version": {"type": "string"}, "rules_version": {"type": "string"}, "options": {"type": "object"}}
+    },
+    "pair": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "required": ["pair_id", "types"], "properties": {"pair_id": {"enum": ["invoice_packing_slip", "invoice_shipping_order", "packing_slip_shipping_order", "credit_note_invoice", "grn_po"]},
+                                                                           "types": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}}}
+      ]
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["first", "second"],
+      "properties": {"first": {"$ref": "#/$defs/input"}, "second": {"$ref": "#/$defs/input"}}
+    },
+    "relationship": {
+      "type": "object",
+      "required": ["mode", "label", "basis", "independently_verified", "caveats"],
+      "properties": {
+        "mode": {"enum": ["synthetic_fixture_assumed", "dataset_candidate_unverified", "unresolved"]},
+        "label": {"type": "string"}, "basis": {"type": "string"}, "source": {"type": "object"},
+        "independently_verified": {"const": false},
+        "caveats": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "eligibility": {
+      "type": "object",
+      "required": ["status", "reasons"],
+      "properties": {
+        "status": {"enum": ["eligible", "refused"]},
+        "reasons": {"type": "array", "items": {"type": "object", "required": ["code", "detail"], "properties": {"code": {"type": "string"}, "detail": {"type": "string"}}}}
+      }
+    },
+    "processing_quality": {"type": "object"},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "unresolved_issues": {
+      "type": "array",
+      "items": {"type": "object", "required": ["code", "severity", "detail"], "properties": {"code": {"type": "string"}, "severity": {"enum": ["blocking", "info"]}, "rule_id": {"type": ["string", "null"]},
+                                                                                              "item_key": {"type": ["string", "null"]}, "detail": {"type": "string"}}}
+    },
+    "overall_assessment": {
+      "type": "object",
+      "required": ["status", "result_category", "human_review_needed", "outcome_counts", "statement"],
+      "properties": {
+        "status": {"enum": ["compared", "not_run", "failed", "not_applicable"]},
+        "result_category": {"enum": ["matched_within_checked_scope", "potential_mismatch", "insufficient_data", "not_comparable", null]},
+        "human_review_needed": {"type": "boolean"},
+        "outcome_counts": {"type": "object"},
+        "required_checks": {"type": "array"}, "blocking_reasons": {"type": "array", "items": {"type": "string"}}, "qualifiers": {"type": "array", "items": {"type": "string"}},
+        "statement": {"type": "string"}
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "input": {
+      "type": "object",
+      "required": ["usable"],
+      "properties": {"usable": {"type": "boolean"}, "document_id": {"type": ["string", "null"]}, "source_digest": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+                     "document_type": {"type": ["string", "null"]}, "output_id": {"type": ["string", "null"]}, "processing_outcome": {"type": ["string", "null"]}}
+    },
+    "side": {
+      "type": "object",
+      "required": ["document_id", "source_digest", "document_type", "field_id", "present", "evidence_id", "raw_value", "normalized_value", "evidence_status", "location"],
+      "properties": {
+        "present": {"type": "boolean"},
+        "evidence_id": {"type": ["string", "null"], "pattern": "^ev_[0-9a-f]{16}$"},
+        "location": {"type": ["object", "null"]},
+        "trust": {"enum": ["verified_location", "limited", null]}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["finding_id", "rule_id", "scope", "materiality", "outcome", "result_category", "reason_codes", "explanation", "sides"],
+      "properties": {
+        "finding_id": {"type": "string"}, "rule_id": {"type": "string"}, "scope": {"enum": ["header", "item", "item_set"]},
+        "materiality": {"enum": ["material", "supporting"]},
+        "outcome": {"enum": ["MATCH", "MISMATCH", "MISSING_VALUE", "AMBIGUOUS", "NOT_COMPARABLE", "REQUIRES_REVIEW"]},
+        "result_category": {"enum": ["matched_within_checked_scope", "potential_mismatch", "insufficient_data", "not_comparable"]},
+        "reason_codes": {"type": "array", "items": {"type": "string"}}, "explanation": {"type": "string"},
+        "sides": {"type": "object", "required": ["A", "B"], "properties": {"A": {"$ref": "#/$defs/side"}, "B": {"$ref": "#/$defs/side"}}}
+      }
+    }
+  }
+}
