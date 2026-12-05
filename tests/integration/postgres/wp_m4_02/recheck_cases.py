@@ -1686,7 +1686,8 @@ class RecheckCases(unittest.TestCase):
 
     # ------------------------------------------------ effect-time clearance
 
-    def expire_hold_soon(self, key, seconds=12):
+    def expire_hold_soon(self, key, seconds=6):
+        """Shorter than the runtime statement timeout, which bounds every lock wait."""
         when = timezone.now() + timedelta(seconds=seconds)
         self.hold_expiry[self.context[key].scope] = when
         return when
