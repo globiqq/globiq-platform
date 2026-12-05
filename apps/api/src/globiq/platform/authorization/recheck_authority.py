@@ -11,6 +11,7 @@ response; there is no separate result-delivery operation.
 from dataclasses import dataclass
 from uuid import UUID
 
+from . import comparison_authority, link_authority
 from .review_authority import Validity
 from ..identity.membership.models import Role
 
@@ -37,7 +38,7 @@ class Scope:
 
     actor_id: int
     person_id: UUID
-    identity_revision: int
+    session_ref: str
     membership_id: UUID
     membership_revision: int
     role: str
@@ -66,9 +67,28 @@ class Grant:
     action: str
     issuer: str
     policy_revision: int
-    rights_revision: int
     fields: frozenset[str]
     validity: Validity
+
+
+@dataclass(frozen=True)
+class OriginalExecution:
+    """Actual issuer records used at the original O23 execution, retained by custody.
+
+    The original comparison is immutable history. Its attribution is proved
+    from committed rows, receipts and these retained records, so no historical
+    actor has to keep current operational authority. The original disclosure
+    grant is optional, because an execute-only original run is authorized.
+    """
+
+    link_read: link_authority.Grant
+    execute: comparison_authority.Grant
+    disclose: comparison_authority.Grant | None
+
+
+def original_execution(run_id):
+    """Historical evidence custody is uncommissioned outside disposable tests."""
+    return None
 
 
 def qualified_grant(scope, action):
