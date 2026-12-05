@@ -44,12 +44,13 @@ class Expected:
     hold: int
 
 
-def _validate(request, target, expected, candidate_ids, reconcile_only):
+def _validate(request, target, expected, candidate_ids, reconcile_only, package):
     if (not isinstance(request, HttpRequest) or type(target) is not Target or type(expected) is not Expected
+            or type(package) is not authority.ReviewPackage
             or type(expected.reliance) is not reliance.Revisions or type(reconcile_only) is not bool
             or any(type(x) is not UUID for x in (target.case_id, target.document_id, target.version_id,
                                                 target.attempt_id))
-            or type(target.line) is not str or target.line not in authority.ENDPOINT_LINES.values()
+            or type(target.line) is not str or target.line not in package.lines()
             or type(candidate_ids) is not tuple or len(candidate_ids) != len(authority.FIELDS)
             or not all(map(positive_revision, (*candidate_ids, expected.attempt, expected.maker, expected.rights,
                                                expected.evidence, expected.mapping, expected.hold,
@@ -85,17 +86,17 @@ def _validities(facts, expected, now):
     return max(p.effective_at for p in periods), min(p.expires_at for p in periods)
 
 
-def _qualify(facts, key, locked, actor, member, version, target, expected):
+def _qualify(facts, key, locked, actor, member, version, target, expected, package):
     if (type(facts) is not authority.Facts or facts.scope != key or facts.source_digest != version.digest
             or facts.line != target.line or facts.attempt_id != target.attempt_id
             or facts.issuer != authority.ISSUER or facts.action != authority.ACTION
-            or facts.purpose != authority.PURPOSE or facts.evidence_digest != authority.EVIDENCE_DIGEST
+            or facts.purpose != authority.PURPOSE or facts.evidence_digest != package.evidence_digest
             or facts.complete_makers is not True or not facts.makers
             or any(type(x) is not UUID for x in (facts.maker_ref, facts.right_ref))
             or type(facts.mapping) is not authority.Mapping
             or (facts.mapping.reference, facts.mapping.issuer, facts.mapping.record_digest,
                 facts.mapping.fixture_digest) != (
-                authority.ATTESTATION_REF, authority.ISSUER, authority.ATTESTATION_DIGEST, authority.MAPPING_DIGEST,
+                package.attestation_ref, authority.ISSUER, package.attestation_digest, package.mapping_digest,
             )):
         raise Denied
     reviewer = facts.reviewer
@@ -192,9 +193,12 @@ def _write(scope, member, version, attempt, facts, expected, now):
     return coverage.pk
 
 
-def confirm(request, target, *, expected, candidate_ids, key, reconcile_only=False):
+def confirm(request, target, *, expected, candidate_ids, key, reconcile_only=False, package=None):
     """Record three independent field decisions and coverage. Return no protected data."""
-    _validate(request, target, expected, candidate_ids, reconcile_only)
+    resolved = authority.resolve_package(package)
+    if resolved is None:
+        raise Denied
+    _validate(request, target, expected, candidate_ids, reconcile_only, resolved)
     try:
         with transaction.atomic(durable=True):
             session = resolve(request)
@@ -215,14 +219,14 @@ def confirm(request, target, *, expected, candidate_ids, key, reconcile_only=Fal
             member = _member(actor_id)
             version = extraction_authority.exact_version(**scope)
             if (current is None or current[1].user_id != actor_id or member.organization_id != scope_key[0]
-                    or authority.ENDPOINT_LINES.get(version.fixture_id) != target.line
+                    or resolved.line_for(version.fixture_id) != target.line
                     or DocumentVersion.objects.filter(
                         organization_id=scope_key[0], case_id=target.case_id,
                         document_id=target.document_id, number__gt=version.number,
                     ).exists()):
                 raise Denied
             facts = authority.qualified_facts(scope_key, actor_id)
-            _qualify(facts, scope_key, locked, current[1], member, version, target, expected)
+            _qualify(facts, scope_key, locked, current[1], member, version, target, expected, resolved)
             attempt = _field_evidence(scope, version, facts, target, expected, candidate_ids)
             intent = _intent(member, target, expected, candidate_ids, facts, key)
             receipt = locked_receipt(intent)
