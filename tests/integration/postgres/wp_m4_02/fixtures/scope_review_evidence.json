@@ -1,0 +1,216 @@
+{
+  "fixture_id": "wp-m4-02-scope-review-evidence-v1",
+  "schema_version": 1,
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "requested_qualification": "WP-M4-02_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+  "scope": {
+    "organization_ref": "syn-m402-org-a",
+    "case_ref": "syn-m402-case-a",
+    "invoice_document_ref": "syn-m402-invoice-a",
+    "packing_document_ref": "syn-m402-packing-a",
+    "shipment_ref": "SYN-SHIP-M402-01",
+    "lot_ref": "LOT-SYN-A",
+    "original_invoice_line_ref": "SYN-INV-LINE-M402-01",
+    "successor_invoice_line_ref": "SYN-INV-LINE-M402-02",
+    "packing_line_ref": "SYN-PL-LINE-M402-01"
+  },
+  "source_dependencies": [
+    {
+      "fixture_id": "IV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+      "source_version_ref": "dv-syn-iv-01",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 1,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+    },
+    {
+      "fixture_id": "IV-02-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-02.content.json",
+      "source_version_ref": "dv-syn-iv-02",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 2,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "ed36d27597a2413a7548333059bec2b68e958ee9860c0e087d9435e4e5d1f963"
+    },
+    {
+      "fixture_id": "PV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+      "source_version_ref": "dv-syn-pv-01",
+      "family": "PACKING_LIST",
+      "version_number": 1,
+      "profile_revision": "profile-syn-pl-r1",
+      "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+    }
+  ],
+  "package_ref": "syn-m402-recheck-package-r1",
+  "policy_ref": "syn-m402-scope-review-policy-r1",
+  "policy_status": "PROPOSED_NOT_QUALIFIED",
+  "evidence_issuer_ref": "PROPOSED_FOUNDER_SYNTHETIC_AUTHORITY",
+  "mapping_ref": "syn-m402-mapping-r1",
+  "reviewer_person_ref": "syn-person-m402-reviewer-confirmer",
+  "one_coverage_per_version_rule": "Each exact document version carries exactly one ScopeReviewCoverage row (scope_review_one_per_version). PV-01 version 1 is reviewed once under this package and that single coverage row supports both pair profiles, because both profiles share this package's attestation, mapping, evidence digests and mapping revision. No committed Mapping A or Mapping B coverage is reused, reinterpreted or converted.",
+  "endpoint_expectations": [
+    {
+      "source_version_ref": "dv-syn-iv-01",
+      "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26",
+      "profile_revision": "profile-syn-inv-r1",
+      "line_ref": "SYN-INV-LINE-M402-01",
+      "attempt_ref": "syn-m402-invoice-v1-attempt",
+      "expected_completed_attempt_revision": 2,
+      "maker_set_ref": "syn-m402-maker-set-invoice-v1",
+      "coverage_expectation_ref": "syn-m402-invoice-v1-coverage",
+      "planned_evidence_revision": 1,
+      "expected_version_number": 1,
+      "review_record_state": "TO_BE_PRODUCED_BY_AUTHORIZED_BE_M06_COMMAND",
+      "fields": [
+        {
+          "field": "item_description",
+          "candidate_ref": "syn-m402-candidate-item_description",
+          "evidence_ref": "syn-m402-field-evidence-item_description",
+          "source_selector": "/fields/item_description",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": "Illustrative oranges, fresh",
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        },
+        {
+          "field": "quantity",
+          "candidate_ref": "syn-m402-candidate-quantity",
+          "evidence_ref": "syn-m402-field-evidence-quantity",
+          "source_selector": "/fields/quantity",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": 100,
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        },
+        {
+          "field": "uom",
+          "candidate_ref": "syn-m402-candidate-uom",
+          "evidence_ref": "syn-m402-field-evidence-uom",
+          "source_selector": "/fields/uom",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": "carton",
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        }
+      ]
+    },
+    {
+      "source_version_ref": "dv-syn-iv-02",
+      "source_sha256": "ed36d27597a2413a7548333059bec2b68e958ee9860c0e087d9435e4e5d1f963",
+      "profile_revision": "profile-syn-inv-r1",
+      "line_ref": "SYN-INV-LINE-M402-02",
+      "attempt_ref": "syn-m402-invoice-v2-attempt",
+      "expected_completed_attempt_revision": 2,
+      "maker_set_ref": "syn-m402-maker-set-invoice-v2",
+      "coverage_expectation_ref": "syn-m402-invoice-v2-coverage",
+      "planned_evidence_revision": 1,
+      "expected_version_number": 2,
+      "review_record_state": "TO_BE_PRODUCED_BY_AUTHORIZED_BE_M06_COMMAND",
+      "fields": [
+        {
+          "field": "item_description",
+          "candidate_ref": "syn-m402-candidate-item_description",
+          "evidence_ref": "syn-m402-field-evidence-item_description",
+          "source_selector": "/fields/item_description",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": "Illustrative oranges, fresh",
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        },
+        {
+          "field": "quantity",
+          "candidate_ref": "syn-m402-candidate-quantity",
+          "evidence_ref": "syn-m402-field-evidence-quantity",
+          "source_selector": "/fields/quantity",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": 100,
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        },
+        {
+          "field": "uom",
+          "candidate_ref": "syn-m402-candidate-uom",
+          "evidence_ref": "syn-m402-field-evidence-uom",
+          "source_selector": "/fields/uom",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": "carton",
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        }
+      ]
+    },
+    {
+      "source_version_ref": "dv-syn-pv-01",
+      "source_sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da",
+      "profile_revision": "profile-syn-pl-r1",
+      "line_ref": "SYN-PL-LINE-M402-01",
+      "attempt_ref": "syn-m402-packing-attempt",
+      "expected_completed_attempt_revision": 2,
+      "maker_set_ref": "syn-m402-maker-set-packing",
+      "coverage_expectation_ref": "syn-m402-packing-coverage",
+      "planned_evidence_revision": 1,
+      "expected_version_number": 1,
+      "review_record_state": "TO_BE_PRODUCED_BY_AUTHORIZED_BE_M06_COMMAND",
+      "fields": [
+        {
+          "field": "item_description",
+          "candidate_ref": "syn-m402-candidate-item_description",
+          "evidence_ref": "syn-m402-field-evidence-item_description",
+          "source_selector": "/fields/item_description",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": "Illustrative oranges, fresh",
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        },
+        {
+          "field": "quantity",
+          "candidate_ref": "syn-m402-candidate-quantity",
+          "evidence_ref": "syn-m402-field-evidence-quantity",
+          "source_selector": "/fields/quantity",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": 100,
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        },
+        {
+          "field": "uom",
+          "candidate_ref": "syn-m402-candidate-uom",
+          "evidence_ref": "syn-m402-field-evidence-uom",
+          "source_selector": "/fields/uom",
+          "expected_state": "PRESENT",
+          "expected_source_and_candidate_value": "carton",
+          "estimated_or_corrected": false,
+          "expected_disposition": "CONFIRMED_WITHOUT_CORRECTION"
+        }
+      ]
+    }
+  ],
+  "negative_variations": [
+    {
+      "id": "INHERITED_V1_REVIEW_FOR_V2",
+      "expected": "DENY_NO_INHERITED_REVIEW"
+    },
+    {
+      "id": "MISSING_SUCCESSOR_REVIEW",
+      "expected": "DENY_UNQUALIFIED_LINK"
+    },
+    {
+      "id": "COVERAGE_BOUND_TO_FOREIGN_PACKAGE",
+      "expected": "DENY_UNQUALIFIED_SCOPE"
+    },
+    {
+      "id": "MISSING_FIELD_DECISION",
+      "expected": "DENY_INCOMPLETE_COVERAGE"
+    }
+  ],
+  "b1_dependency_pins": [
+    {
+      "path": "fixtures/shipment_line_mapping.json",
+      "fixture_id": "wp-m4-02-shipment-line-mapping-v1",
+      "sha256": "0dc06c0f03a427eec084338330dc025f7474cb82f318f17852d2d4b93d778dc1"
+    }
+  ]
+}

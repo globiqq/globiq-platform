@@ -1,0 +1,734 @@
+{
+  "fixture_id": "wp-m4-02-link-recheck-authority-v1",
+  "schema_version": 1,
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "requested_qualification": "WP-M4-02_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+  "scope": {
+    "organization_ref": "syn-m402-org-a",
+    "case_ref": "syn-m402-case-a",
+    "invoice_document_ref": "syn-m402-invoice-a",
+    "packing_document_ref": "syn-m402-packing-a",
+    "shipment_ref": "SYN-SHIP-M402-01",
+    "lot_ref": "LOT-SYN-A",
+    "original_invoice_line_ref": "SYN-INV-LINE-M402-01",
+    "successor_invoice_line_ref": "SYN-INV-LINE-M402-02",
+    "packing_line_ref": "SYN-PL-LINE-M402-01"
+  },
+  "source_dependencies": [
+    {
+      "fixture_id": "IV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+      "source_version_ref": "dv-syn-iv-01",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 1,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+    },
+    {
+      "fixture_id": "IV-02-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-02.content.json",
+      "source_version_ref": "dv-syn-iv-02",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 2,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "ed36d27597a2413a7548333059bec2b68e958ee9860c0e087d9435e4e5d1f963"
+    },
+    {
+      "fixture_id": "PV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+      "source_version_ref": "dv-syn-pv-01",
+      "family": "PACKING_LIST",
+      "version_number": 1,
+      "profile_revision": "profile-syn-pl-r1",
+      "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+    }
+  ],
+  "package_ref": "syn-m402-recheck-package-r1",
+  "issuer_ref": "PROPOSED_FOUNDER_SYNTHETIC_AUTHORITY",
+  "issuer_assignment": "PENDING_FOUNDER",
+  "mapping_ref": "syn-m402-mapping-r1",
+  "operation_separation_rule": "The original pair permits O22, LINK_READ and O23 only. The successor pair permits O22, LINK_READ and O24 only, so O23 can never execute on the successor pair and O24 can never execute on the original pair.",
+  "rights": [
+    {
+      "grant_ref": "syn-m402-link-grant-original",
+      "action": "O22",
+      "purpose": "internal_synthetic_version_scope_link",
+      "pair_ref": "syn-m402-original-r1",
+      "actor_ref": "syn-m402-reviewer-confirmer",
+      "person_ref": "syn-person-m402-reviewer-confirmer",
+      "membership_ref": "syn-member-m402-reviewer-confirmer",
+      "required_role": "REVIEWER",
+      "required_status": "ACTIVE",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_current_coverage_refs": [
+        "syn-m402-invoice-v1-coverage",
+        "syn-m402-packing-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "allowed_result_fields": [],
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "grant_ref": "syn-m402-link-read-original",
+      "action": "LINK_READ",
+      "purpose": "internal_synthetic_version_scope_link",
+      "pair_ref": "syn-m402-original-r1",
+      "actor_ref": "syn-m402-reviewer-confirmer",
+      "person_ref": "syn-person-m402-reviewer-confirmer",
+      "membership_ref": "syn-member-m402-reviewer-confirmer",
+      "required_role": "REVIEWER",
+      "required_status": "ACTIVE",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_current_coverage_refs": [
+        "syn-m402-invoice-v1-coverage",
+        "syn-m402-packing-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "allowed_result_fields": [
+        "reference",
+        "revision",
+        "disposition"
+      ],
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "grant_ref": "syn-m402-link-grant-recheck",
+      "action": "O22",
+      "purpose": "internal_synthetic_version_scope_link",
+      "pair_ref": "syn-m402-recheck-r1",
+      "actor_ref": "syn-m402-reviewer-confirmer",
+      "person_ref": "syn-person-m402-reviewer-confirmer",
+      "membership_ref": "syn-member-m402-reviewer-confirmer",
+      "required_role": "REVIEWER",
+      "required_status": "ACTIVE",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_current_coverage_refs": [
+        "syn-m402-invoice-v2-coverage",
+        "syn-m402-packing-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "allowed_result_fields": [],
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "grant_ref": "syn-m402-link-read-recheck",
+      "action": "LINK_READ",
+      "purpose": "internal_synthetic_version_scope_link",
+      "pair_ref": "syn-m402-recheck-r1",
+      "actor_ref": "syn-m402-reviewer-confirmer",
+      "person_ref": "syn-person-m402-reviewer-confirmer",
+      "membership_ref": "syn-member-m402-reviewer-confirmer",
+      "required_role": "REVIEWER",
+      "required_status": "ACTIVE",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_current_coverage_refs": [
+        "syn-m402-invoice-v2-coverage",
+        "syn-m402-packing-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "allowed_result_fields": [
+        "reference",
+        "revision",
+        "disposition"
+      ],
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      }
+    },
+    {
+      "grant_ref": "syn-m402-o23-execute-original",
+      "action": "O23",
+      "purpose": "internal_synthetic_demo_comparison",
+      "package_ref": "syn-m402-recheck-package-r1",
+      "mapping_ref": "syn-m402-mapping-r1",
+      "pair_ref": "syn-m402-original-r1",
+      "actor_ref": "syn-m402-reviewer-confirmer",
+      "person_ref": "syn-person-m402-reviewer-confirmer",
+      "membership_ref": "syn-member-m402-reviewer-confirmer",
+      "required_role": "REVIEWER",
+      "required_status": "ACTIVE",
+      "organization_ref": "syn-m402-org-a",
+      "case_ref": "syn-m402-case-a",
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_exact_versions": {
+        "invoice_version_ref": "dv-syn-iv-01",
+        "invoice_version_number": 1,
+        "packing_version_ref": "dv-syn-pv-01",
+        "packing_version_number": 1
+      },
+      "required_current_coverage_refs": [
+        "syn-m402-invoice-v1-coverage",
+        "syn-m402-packing-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_hold_state": "VERIFIED_NO_HOLD",
+      "allowed_result_fields": [
+        "representation",
+        "disposition"
+      ],
+      "execute_only_response": "NON_DISCLOSING_ACKNOWLEDGEMENT",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      },
+      "required_link_ref": "syn-m402-original-link"
+    },
+    {
+      "grant_ref": "syn-m402-o23-result-original",
+      "action": "O23_RESULT",
+      "purpose": "internal_synthetic_demo_comparison",
+      "package_ref": "syn-m402-recheck-package-r1",
+      "mapping_ref": "syn-m402-mapping-r1",
+      "pair_ref": "syn-m402-original-r1",
+      "actor_ref": "syn-m402-reviewer-confirmer",
+      "person_ref": "syn-person-m402-reviewer-confirmer",
+      "membership_ref": "syn-member-m402-reviewer-confirmer",
+      "required_role": "REVIEWER",
+      "required_status": "ACTIVE",
+      "organization_ref": "syn-m402-org-a",
+      "case_ref": "syn-m402-case-a",
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_exact_versions": {
+        "invoice_version_ref": "dv-syn-iv-01",
+        "invoice_version_number": 1,
+        "packing_version_ref": "dv-syn-pv-01",
+        "packing_version_number": 1
+      },
+      "required_current_coverage_refs": [
+        "syn-m402-invoice-v1-coverage",
+        "syn-m402-packing-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_hold_state": "VERIFIED_NO_HOLD",
+      "allowed_result_fields": [
+        "representation",
+        "comparison_id",
+        "source_versions",
+        "link_confirmation_id",
+        "scope",
+        "comparison_outcome",
+        "freshness",
+        "current_reliance",
+        "differences"
+      ],
+      "required_case_visibility": "EXACT_CURRENT_CASE_MEMBER_VISIBILITY",
+      "source_disclosure_rights": {
+        "invoice_version_ref": "dv-syn-iv-01",
+        "packing_version_ref": "dv-syn-pv-01",
+        "permitted_source_fields": [
+          "item_description",
+          "quantity",
+          "uom"
+        ],
+        "permitted_selectors": [
+          "/fields/item_description",
+          "/fields/quantity",
+          "/fields/uom"
+        ]
+      },
+      "derivative_result_rights": {
+        "permitted_derivations": [
+          "normalized_quantity",
+          "normalized_uom",
+          "lot_reference",
+          "comparison_outcome",
+          "difference_set",
+          "freshness",
+          "current_reliance"
+        ],
+        "prohibited": [
+          "monetary_values",
+          "unqualified_trade_conclusion",
+          "stale_history_projection",
+          "cross_case_aggregation"
+        ]
+      },
+      "nested_field_semantics": "Qualification binds nested semantics, not top-level names only: `source_versions` discloses exactly the two permitted exact version references and their numbers; `scope` discloses exactly the permitted field names and selectors; `differences` discloses only permitted field-level deltas and never a monetary value; `freshness` and `current_reliance` disclose a derived state only. Any field or nested key outside this qualification is withheld and the disclosure is denied.",
+      "audit_applicability": "Disclosure is mandatory-audited: the returned field set must equal `allowed_result_fields` exactly, and the disclosure decision and its grant reference are recorded on the effect's own connection in the owning transaction. If the required disclosure audit cannot be written, nothing is disclosed.",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      },
+      "required_link_ref": "syn-m402-original-link"
+    }
+  ],
+  "recheck_rights": [
+    {
+      "grant_ref": "syn-m402-o24-execute-contributor",
+      "action": "O24",
+      "purpose": "internal_synthetic_explicit_recheck",
+      "package_ref": "syn-m402-recheck-package-r1",
+      "mapping_ref": "syn-m402-mapping-r1",
+      "pair_ref": "syn-m402-recheck-r1",
+      "actor_ref": "syn-m402-recheck-requester",
+      "person_ref": "syn-person-m402-recheck-requester",
+      "membership_ref": "syn-member-m402-recheck-requester",
+      "required_role": "CONTRIBUTOR",
+      "required_status": "ACTIVE",
+      "organization_ref": "syn-m402-org-a",
+      "case_ref": "syn-m402-case-a",
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_prior_pair_ref": "syn-m402-original-r1",
+      "required_prior_run_ref": "syn-m402-original-run",
+      "required_exact_versions": {
+        "invoice_version_ref": "dv-syn-iv-02",
+        "invoice_version_number": 2,
+        "packing_version_ref": "dv-syn-pv-01",
+        "packing_version_number": 1
+      },
+      "required_current_coverage_refs": [
+        "syn-m402-invoice-v2-coverage",
+        "syn-m402-packing-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_hold_state": "VERIFIED_NO_HOLD",
+      "allowed_result_fields": [
+        "representation",
+        "disposition"
+      ],
+      "execute_only_response": "NON_DISCLOSING_ACKNOWLEDGEMENT",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      },
+      "required_link_ref": "syn-m402-recheck-link"
+    },
+    {
+      "grant_ref": "syn-m402-o24-result-contributor",
+      "action": "O24_RESULT",
+      "purpose": "internal_synthetic_explicit_recheck",
+      "package_ref": "syn-m402-recheck-package-r1",
+      "mapping_ref": "syn-m402-mapping-r1",
+      "pair_ref": "syn-m402-recheck-r1",
+      "actor_ref": "syn-m402-recheck-requester",
+      "person_ref": "syn-person-m402-recheck-requester",
+      "membership_ref": "syn-member-m402-recheck-requester",
+      "required_role": "CONTRIBUTOR",
+      "required_status": "ACTIVE",
+      "organization_ref": "syn-m402-org-a",
+      "case_ref": "syn-m402-case-a",
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_prior_pair_ref": "syn-m402-original-r1",
+      "required_prior_run_ref": "syn-m402-original-run",
+      "required_exact_versions": {
+        "invoice_version_ref": "dv-syn-iv-02",
+        "invoice_version_number": 2,
+        "packing_version_ref": "dv-syn-pv-01",
+        "packing_version_number": 1
+      },
+      "required_current_coverage_refs": [
+        "syn-m402-invoice-v2-coverage",
+        "syn-m402-packing-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_hold_state": "VERIFIED_NO_HOLD",
+      "allowed_result_fields": [
+        "representation",
+        "comparison_id",
+        "source_versions",
+        "link_confirmation_id",
+        "scope",
+        "comparison_outcome",
+        "freshness",
+        "current_reliance",
+        "differences"
+      ],
+      "required_case_visibility": "EXACT_CURRENT_CASE_MEMBER_VISIBILITY",
+      "source_disclosure_rights": {
+        "invoice_version_ref": "dv-syn-iv-02",
+        "packing_version_ref": "dv-syn-pv-01",
+        "permitted_source_fields": [
+          "item_description",
+          "quantity",
+          "uom"
+        ],
+        "permitted_selectors": [
+          "/fields/item_description",
+          "/fields/quantity",
+          "/fields/uom"
+        ]
+      },
+      "derivative_result_rights": {
+        "permitted_derivations": [
+          "normalized_quantity",
+          "normalized_uom",
+          "lot_reference",
+          "comparison_outcome",
+          "difference_set",
+          "freshness",
+          "current_reliance"
+        ],
+        "prohibited": [
+          "monetary_values",
+          "unqualified_trade_conclusion",
+          "stale_history_projection",
+          "cross_case_aggregation"
+        ]
+      },
+      "nested_field_semantics": "Qualification binds nested semantics, not top-level names only: `source_versions` discloses exactly the two permitted exact version references and their numbers; `scope` discloses exactly the permitted field names and selectors; `differences` discloses only permitted field-level deltas and never a monetary value; `freshness` and `current_reliance` disclose a derived state only. Any field or nested key outside this qualification is withheld and the disclosure is denied.",
+      "audit_applicability": "Disclosure is mandatory-audited: the returned field set must equal `allowed_result_fields` exactly, and the disclosure decision and its grant reference are recorded on the effect's own connection in the owning transaction. If the required disclosure audit cannot be written, nothing is disclosed.",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      },
+      "required_link_ref": "syn-m402-recheck-link"
+    },
+    {
+      "grant_ref": "syn-m402-o24-execute-reviewer",
+      "action": "O24",
+      "purpose": "internal_synthetic_explicit_recheck",
+      "package_ref": "syn-m402-recheck-package-r1",
+      "mapping_ref": "syn-m402-mapping-r1",
+      "pair_ref": "syn-m402-recheck-r1",
+      "actor_ref": "syn-m402-recheck-recipient",
+      "person_ref": "syn-person-m402-recheck-recipient",
+      "membership_ref": "syn-member-m402-recheck-recipient",
+      "required_role": "REVIEWER",
+      "required_status": "ACTIVE",
+      "organization_ref": "syn-m402-org-a",
+      "case_ref": "syn-m402-case-a",
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_prior_pair_ref": "syn-m402-original-r1",
+      "required_prior_run_ref": "syn-m402-original-run",
+      "required_exact_versions": {
+        "invoice_version_ref": "dv-syn-iv-02",
+        "invoice_version_number": 2,
+        "packing_version_ref": "dv-syn-pv-01",
+        "packing_version_number": 1
+      },
+      "required_current_coverage_refs": [
+        "syn-m402-invoice-v2-coverage",
+        "syn-m402-packing-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_hold_state": "VERIFIED_NO_HOLD",
+      "allowed_result_fields": [
+        "representation",
+        "disposition"
+      ],
+      "execute_only_response": "NON_DISCLOSING_ACKNOWLEDGEMENT",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      },
+      "required_link_ref": "syn-m402-recheck-link"
+    },
+    {
+      "grant_ref": "syn-m402-o24-result-reviewer",
+      "action": "O24_RESULT",
+      "purpose": "internal_synthetic_explicit_recheck",
+      "package_ref": "syn-m402-recheck-package-r1",
+      "mapping_ref": "syn-m402-mapping-r1",
+      "pair_ref": "syn-m402-recheck-r1",
+      "actor_ref": "syn-m402-recheck-recipient",
+      "person_ref": "syn-person-m402-recheck-recipient",
+      "membership_ref": "syn-member-m402-recheck-recipient",
+      "required_role": "REVIEWER",
+      "required_status": "ACTIVE",
+      "organization_ref": "syn-m402-org-a",
+      "case_ref": "syn-m402-case-a",
+      "rule_id": "demo_quantity_lot",
+      "rule_version": "demo-v0.1-not-qualified-for-trade",
+      "identity_evidence_revision": 1,
+      "membership_revision": 1,
+      "rights_revision": 1,
+      "scope_revision": 1,
+      "policy_revision": 1,
+      "required_prior_pair_ref": "syn-m402-original-r1",
+      "required_prior_run_ref": "syn-m402-original-run",
+      "required_exact_versions": {
+        "invoice_version_ref": "dv-syn-iv-02",
+        "invoice_version_number": 2,
+        "packing_version_ref": "dv-syn-pv-01",
+        "packing_version_number": 1
+      },
+      "required_current_coverage_refs": [
+        "syn-m402-invoice-v2-coverage",
+        "syn-m402-packing-coverage"
+      ],
+      "required_current_provenance_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_current_hold_revisions": {
+        "invoice": 1,
+        "packing": 1
+      },
+      "required_hold_state": "VERIFIED_NO_HOLD",
+      "allowed_result_fields": [
+        "representation",
+        "comparison_id",
+        "source_versions",
+        "link_confirmation_id",
+        "scope",
+        "comparison_outcome",
+        "freshness",
+        "current_reliance",
+        "differences"
+      ],
+      "required_case_visibility": "EXACT_CURRENT_CASE_MEMBER_VISIBILITY",
+      "source_disclosure_rights": {
+        "invoice_version_ref": "dv-syn-iv-02",
+        "packing_version_ref": "dv-syn-pv-01",
+        "permitted_source_fields": [
+          "item_description",
+          "quantity",
+          "uom"
+        ],
+        "permitted_selectors": [
+          "/fields/item_description",
+          "/fields/quantity",
+          "/fields/uom"
+        ]
+      },
+      "derivative_result_rights": {
+        "permitted_derivations": [
+          "normalized_quantity",
+          "normalized_uom",
+          "lot_reference",
+          "comparison_outcome",
+          "difference_set",
+          "freshness",
+          "current_reliance"
+        ],
+        "prohibited": [
+          "monetary_values",
+          "unqualified_trade_conclusion",
+          "stale_history_projection",
+          "cross_case_aggregation"
+        ]
+      },
+      "nested_field_semantics": "Qualification binds nested semantics, not top-level names only: `source_versions` discloses exactly the two permitted exact version references and their numbers; `scope` discloses exactly the permitted field names and selectors; `differences` discloses only permitted field-level deltas and never a monetary value; `freshness` and `current_reliance` disclose a derived state only. Any field or nested key outside this qualification is withheld and the disclosure is denied.",
+      "audit_applicability": "Disclosure is mandatory-audited: the returned field set must equal `allowed_result_fields` exactly, and the disclosure decision and its grant reference are recorded on the effect's own connection in the owning transaction. If the required disclosure audit cannot be written, nothing is disclosed.",
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      },
+      "required_link_ref": "syn-m402-recheck-link"
+    }
+  ],
+  "negative_variations": [
+    {
+      "id": "MISSING_O24_EXECUTE_GRANT",
+      "expected": "DENY_NO_NEW_PROTECTED_EFFECT"
+    },
+    {
+      "id": "MISSING_O24_DISCLOSURE_GRANT",
+      "expected": "COMMIT_THEN_NON_DISCLOSING_ACKNOWLEDGEMENT_ONLY"
+    },
+    {
+      "id": "REVOKED_O24_EXECUTE_GRANT",
+      "expected": "DENY_NO_NEW_EFFECT_AND_DENY_REPLAY"
+    },
+    {
+      "id": "REVOKED_O24_DISCLOSURE_GRANT",
+      "expected": "NO_PROTECTED_DISCLOSURE_EXISTING_EFFECT_NOT_DUPLICATED"
+    },
+    {
+      "id": "REVOKED_AT_EFFECT_TIME",
+      "expected": "DENY_NO_NEW_EFFECT"
+    },
+    {
+      "id": "SHARED_EXECUTE_AND_DISCLOSE_REFERENCE",
+      "expected": "DENY_NON_INDEPENDENT_GRANTS"
+    },
+    {
+      "id": "FOREIGN_ACTOR_DISCLOSURE_GRANT",
+      "expected": "DENY_DISCLOSURE_NOT_BOUND_TO_REQUESTER"
+    },
+    {
+      "id": "NO_IMPLICIT_DELIVERY_TO_ANOTHER_IDENTITY",
+      "expected": "DENY_NO_ALTERNATE_RECIPIENT"
+    },
+    {
+      "id": "VIEWER_REQUESTS_RECHECK",
+      "expected": "DENY_INSUFFICIENT_OPERATIONAL_ROLE"
+    },
+    {
+      "id": "ADMIN_GRANT_ONLY",
+      "expected": "DENY_NOT_OPERATIONAL_AUTHORITY"
+    },
+    {
+      "id": "CROSS_TENANT_USE",
+      "expected": "DENY_ORGANIZATION_SCOPE_MISMATCH"
+    },
+    {
+      "id": "CROSS_CASE_USE",
+      "expected": "DENY_CASE_SCOPE_MISMATCH"
+    },
+    {
+      "id": "CHANGED_REVISION_OR_SCOPE",
+      "expected": "DENY_REQUALIFICATION_FAILED"
+    },
+    {
+      "id": "MISSING_O23_EXECUTE_GRANT",
+      "expected": "DENY_NO_ORIGINAL_COMPARISON_EFFECT"
+    },
+    {
+      "id": "MISSING_O23_DISCLOSURE_GRANT",
+      "expected": "COMMIT_THEN_NON_DISCLOSING_ACKNOWLEDGEMENT_ONLY"
+    },
+    {
+      "id": "O23_ON_RECHECK_PAIR",
+      "expected": "DENY_OPERATION_NOT_PERMITTED_FOR_PROFILE"
+    },
+    {
+      "id": "O24_ON_ORIGINAL_PAIR",
+      "expected": "DENY_OPERATION_NOT_PERMITTED_FOR_PROFILE"
+    },
+    {
+      "id": "OLD_V1_LINK_FOR_V2",
+      "expected": "DENY_UNQUALIFIED_LINK"
+    }
+  ],
+  "b1_dependency_pins": [
+    {
+      "path": "fixtures/shipment_line_mapping.json",
+      "fixture_id": "wp-m4-02-shipment-line-mapping-v1",
+      "sha256": "0dc06c0f03a427eec084338330dc025f7474cb82f318f17852d2d4b93d778dc1"
+    }
+  ],
+  "grant_independence_rule": "Execution authority and result-disclosure authority are separate, separately identified and separately revocable grants. Execution alone never discloses a protected result. A grant reference used for both execution and disclosure is invalid. Every grant is re-qualified at the effect boundary.",
+  "execute_only_response_rule": "An execute-only request (valid execution grant, no valid result-disclosure grant) is authorized to return the non-disclosing committed acknowledgement `{representation: RECHECK_COMMITTED|COMPARISON_COMMITTED, disposition: COMMITTED}` and nothing else. No prior or new protected identifier, outcome, freshness, reliance, difference, value or count is returned by default.",
+  "recipient_rule": "The authenticated command requester is the recipient of that command's response in every scenario. No separate result-delivery operation exists, no recipient DTO or public surface is added or broadened, and no result is delivered implicitly to any other identity."
+}

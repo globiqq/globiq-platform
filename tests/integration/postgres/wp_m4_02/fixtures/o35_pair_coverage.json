@@ -1,0 +1,214 @@
+{
+  "fixture_id": "wp-m4-02-o35-pair-coverage-v1",
+  "schema_version": 1,
+  "status": "PROPOSED / NOT_QUALIFIED",
+  "requested_qualification": "WP-M4-02_DISPOSABLE_POSTGRESQL_TEST_ONLY",
+  "origin": "FIRST_PARTY_HAND_AUTHORED_FICTIONAL",
+  "scope": {
+    "organization_ref": "syn-m402-org-a",
+    "case_ref": "syn-m402-case-a",
+    "invoice_document_ref": "syn-m402-invoice-a",
+    "packing_document_ref": "syn-m402-packing-a",
+    "shipment_ref": "SYN-SHIP-M402-01",
+    "lot_ref": "LOT-SYN-A",
+    "original_invoice_line_ref": "SYN-INV-LINE-M402-01",
+    "successor_invoice_line_ref": "SYN-INV-LINE-M402-02",
+    "packing_line_ref": "SYN-PL-LINE-M402-01"
+  },
+  "source_dependencies": [
+    {
+      "fixture_id": "IV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-01.content.json",
+      "source_version_ref": "dv-syn-iv-01",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 1,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26"
+    },
+    {
+      "fixture_id": "IV-02-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/IV-02.content.json",
+      "source_version_ref": "dv-syn-iv-02",
+      "family": "COMMERCIAL_INVOICE",
+      "version_number": 2,
+      "profile_revision": "profile-syn-inv-r1",
+      "sha256": "ed36d27597a2413a7548333059bec2b68e958ee9860c0e087d9435e4e5d1f963"
+    },
+    {
+      "fixture_id": "PV-01-content",
+      "git_path": "tests/fixtures/synthetic/invoice_pl/PV-01.content.json",
+      "source_version_ref": "dv-syn-pv-01",
+      "family": "PACKING_LIST",
+      "version_number": 1,
+      "profile_revision": "profile-syn-pl-r1",
+      "sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da"
+    }
+  ],
+  "package_ref": "syn-m402-recheck-package-r1",
+  "fact_purpose": "internal_synthetic_reliance_guard",
+  "issuer_ref": "PROPOSED_FOUNDER_SYNTHETIC_AUTHORITY",
+  "issuer_assignment": "PENDING_FOUNDER",
+  "adapter_boundary": "Disposable process-local fact source. It supplies synthetic facts only and never bypasses the product's own validation of those facts. Live authority stays uncommissioned.",
+  "version_revision_rule": "The expected O35 version revision is the approved per-endpoint version number from this package, verified against the persisted exact version under the existing reliance lock. IV-02 is version 2; IV-01 and PV-01 are version 1.",
+  "endpoints": [
+    {
+      "source_version_ref": "dv-syn-iv-01",
+      "source_sha256": "1302f028f0fca6467d082422ae2e7e13f390b2227548bc1017059da438e87b26",
+      "evidence_ref": "syn-m402-o35-invoice-v1",
+      "line_ref": "SYN-INV-LINE-M402-01",
+      "expected_revisions": {
+        "version": 1,
+        "provenance": 1,
+        "dependency": 1,
+        "policy": 1
+      },
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      },
+      "histories": [
+        {
+          "id": "syn-m402-o35-invoice-v1-clear",
+          "facts": [
+            {
+              "revision": 1,
+              "kind": "CLEAR",
+              "complete": true
+            }
+          ],
+          "expected": "VERIFIED_NO_HOLD"
+        },
+        {
+          "id": "syn-m402-o35-invoice-v1-held",
+          "facts": [
+            {
+              "revision": 1,
+              "kind": "HOLD",
+              "complete": false
+            }
+          ],
+          "expected": "HELD"
+        },
+        {
+          "id": "syn-m402-o35-invoice-v1-unavailable",
+          "facts": [],
+          "expected": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "source_version_ref": "dv-syn-iv-02",
+      "source_sha256": "ed36d27597a2413a7548333059bec2b68e958ee9860c0e087d9435e4e5d1f963",
+      "evidence_ref": "syn-m402-o35-invoice-v2",
+      "line_ref": "SYN-INV-LINE-M402-02",
+      "expected_revisions": {
+        "version": 2,
+        "provenance": 1,
+        "dependency": 1,
+        "policy": 1
+      },
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      },
+      "histories": [
+        {
+          "id": "syn-m402-o35-invoice-v2-clear",
+          "facts": [
+            {
+              "revision": 1,
+              "kind": "CLEAR",
+              "complete": true
+            }
+          ],
+          "expected": "VERIFIED_NO_HOLD"
+        },
+        {
+          "id": "syn-m402-o35-invoice-v2-held",
+          "facts": [
+            {
+              "revision": 1,
+              "kind": "HOLD",
+              "complete": false
+            }
+          ],
+          "expected": "HELD"
+        },
+        {
+          "id": "syn-m402-o35-invoice-v2-unavailable",
+          "facts": [],
+          "expected": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "source_version_ref": "dv-syn-pv-01",
+      "source_sha256": "f40e5d173f197f84f920a21594bd2815756b2a6229561cde8cb9fefb7538f6da",
+      "evidence_ref": "syn-m402-o35-packing",
+      "line_ref": "SYN-PL-LINE-M402-01",
+      "expected_revisions": {
+        "version": 1,
+        "provenance": 1,
+        "dependency": 1,
+        "policy": 1
+      },
+      "validity": {
+        "clock": "TEST_RUN_EPOCH",
+        "effective_offset_seconds": -60,
+        "expiry_offset_seconds": 900,
+        "revoked": false
+      },
+      "histories": [
+        {
+          "id": "syn-m402-o35-packing-clear",
+          "facts": [
+            {
+              "revision": 1,
+              "kind": "CLEAR",
+              "complete": true
+            }
+          ],
+          "expected": "VERIFIED_NO_HOLD"
+        },
+        {
+          "id": "syn-m402-o35-packing-held",
+          "facts": [
+            {
+              "revision": 1,
+              "kind": "HOLD",
+              "complete": false
+            }
+          ],
+          "expected": "HELD"
+        },
+        {
+          "id": "syn-m402-o35-packing-unavailable",
+          "facts": [],
+          "expected": "UNKNOWN"
+        }
+      ]
+    }
+  ],
+  "positive_pairs": {
+    "syn-m402-original-r1": [
+      "syn-m402-o35-invoice-v1-clear",
+      "syn-m402-o35-packing-clear"
+    ],
+    "syn-m402-recheck-r1": [
+      "syn-m402-o35-invoice-v2-clear",
+      "syn-m402-o35-packing-clear"
+    ]
+  },
+  "negative_pair_rule": "Any HELD or UNKNOWN endpoint denies O22, O23 and O24 for that pair and never yields a positive current reliance. Reviewer-only O35 semantics are unchanged.",
+  "b1_dependency_pins": [
+    {
+      "path": "fixtures/shipment_line_mapping.json",
+      "fixture_id": "wp-m4-02-shipment-line-mapping-v1",
+      "sha256": "0dc06c0f03a427eec084338330dc025f7474cb82f318f17852d2d4b93d778dc1"
+    }
+  ]
+}
