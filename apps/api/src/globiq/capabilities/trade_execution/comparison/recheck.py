@@ -142,6 +142,8 @@ def qualified_requester(request, link_id, expected_link_revision, prior_run_id, 
     ).first()
     if link is None or str(link.revision) != expected_link_revision:
         raise Denied
+    # A standalone successor link row does not prove a committed and audited O22.
+    comparison._committed_link_effect(link)
     # The requester must hold current read authority for this exact case.
     if link.case_id not in case_authority.read_grants(member, timezone.now(), case_id=link.case_id):
         raise Denied
@@ -150,6 +152,11 @@ def qualified_requester(request, link_id, expected_link_revision, prior_run_id, 
         link__mapping_ref=PRIOR.mapping_ref, link__revision=PRIOR.revision,
     ).first()
     if prior is None or prior.link_id == link.pk:
+        raise Denied
+    # Exact successor lineage: the successor pair must continue the very same
+    # invoice document and keep the very same packing version as the prior run.
+    if ((prior.invoice_document_id, prior.packing_document_id, prior.packing_version_id)
+            != (link.invoice_document_id, link.packing_document_id, link.packing_version_id)):
         raise Denied
     coverage = _committed_coverage(link, profile)
     scope = authority.Scope(
