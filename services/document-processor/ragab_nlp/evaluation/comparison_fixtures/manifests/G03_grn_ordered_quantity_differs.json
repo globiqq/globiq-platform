@@ -1,0 +1,45 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "G03_grn_ordered_quantity_differs",
+  "synthetic": true,
+  "pair_id": "grn_po",
+  "intent": "The GRN prints ordered 500 while the PO says 550: a genuine discrepancy under an assumed relationship.",
+  "tags": [
+    "quantity_discrepancy"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "grn_ordered_differs",
+      "file": "pdfs/grn_ordered_differs.pdf",
+      "sha256": "855f5ae54f730a23bdfddf32c77826cac780202097335f22de770c6e3241168f",
+      "bytes": 13376,
+      "intended_document_type": "goods_received_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "po_base",
+      "file": "pdfs/po_base.pdf",
+      "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "bytes": 14704,
+      "intended_document_type": "purchase_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "potential_mismatch",
+    "finding_outcomes": {
+      "GP-12:TI-M101": "MISMATCH",
+      "GP-13:TI-M101": "REQUIRES_REVIEW"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

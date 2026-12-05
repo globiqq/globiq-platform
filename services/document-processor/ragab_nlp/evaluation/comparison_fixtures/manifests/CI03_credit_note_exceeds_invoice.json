@@ -1,0 +1,45 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "CI03_credit_note_exceeds_invoice",
+  "synthetic": true,
+  "pair_id": "credit_note_invoice",
+  "intent": "The credit note credits 12 against 10 invoiced: needs context, not a financial action.",
+  "tags": [
+    "credit_exceeds_invoice"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "cn_over",
+      "file": "pdfs/cn_over.pdf",
+      "sha256": "8210fbda5043952cae6628885589334d11dd8ae5c5658d60dd4188c4ccb58f36",
+      "bytes": 12047,
+      "intended_document_type": "credit_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "potential_mismatch",
+    "finding_outcomes": {
+      "CI-12:BK-R201": "REQUIRES_REVIEW",
+      "CI-05": "REQUIRES_REVIEW"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

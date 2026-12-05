@@ -1,0 +1,45 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "IP06_invoice_packing_missing_link_references",
+  "synthetic": true,
+  "pair_id": "invoice_packing_slip",
+  "intent": "The packing slip prints neither the order number nor the PO number: no link reference exists.",
+  "tags": [
+    "missing_field"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "ps_no_link_refs",
+      "file": "pdfs/ps_no_link_refs.pdf",
+      "sha256": "d26714447f1a4f0a13d94c62c83b6a7b7d1fbf877a1297b101813d9f28c6e464",
+      "bytes": 11469,
+      "intended_document_type": "packing_slip",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "insufficient_data",
+    "finding_outcomes": {
+      "IP-01": "MISSING_VALUE",
+      "IP-02": "MISSING_VALUE"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

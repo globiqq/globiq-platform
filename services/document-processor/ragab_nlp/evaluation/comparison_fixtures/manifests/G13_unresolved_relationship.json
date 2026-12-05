@@ -1,0 +1,44 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "G13_unresolved_relationship",
+  "synthetic": true,
+  "pair_id": "grn_po",
+  "intent": "Same clean documents but NO declared relationship: an authoritative comparison is refused.",
+  "tags": [
+    "unresolved_relationship"
+  ],
+  "relationship": {
+    "mode": "unresolved",
+    "statement": "No relationship is declared for this case on purpose."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "grn_base",
+      "file": "pdfs/grn_base.pdf",
+      "sha256": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+      "bytes": 13371,
+      "intended_document_type": "goods_received_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "po_base",
+      "file": "pdfs/po_base.pdf",
+      "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "bytes": 14704,
+      "intended_document_type": "purchase_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "refused",
+    "refusal_codes": [
+      "RELATIONSHIP_UNRESOLVED"
+    ],
+    "category": null,
+    "finding_outcomes": {}
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

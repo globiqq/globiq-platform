@@ -1,0 +1,44 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "G07_grn_other_po_reference",
+  "synthetic": true,
+  "pair_id": "grn_po",
+  "intent": "The fixture ASSUMES the pair, yet the GRN cites PO905502: the engine must report the difference, not trust the assumption.",
+  "tags": [
+    "assumption_is_not_proof"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "grn_other_po_ref",
+      "file": "pdfs/grn_other_po_ref.pdf",
+      "sha256": "f5a8f828ff57af214b091bd48dfe330ca9a352d07a6506dcfde0499120a15ec4",
+      "bytes": 13372,
+      "intended_document_type": "goods_received_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "po_base",
+      "file": "pdfs/po_base.pdf",
+      "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "bytes": 14704,
+      "intended_document_type": "purchase_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "potential_mismatch",
+    "finding_outcomes": {
+      "GP-01": "MISMATCH"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

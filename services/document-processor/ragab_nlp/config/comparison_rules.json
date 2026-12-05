@@ -1,0 +1,133 @@
+{
+  "config_version": "0.1.0",
+  "file_id": "comparison_rules",
+  "rules_version": "cmp-rules-0.1.0",
+  "status": "implemented - pending owner manual verification (Document Comparison 0.1, controlled MVP). Every rule below is an ENGINEERING PROPOSAL, not an approved business rule.",
+  "description": "Declarative rule catalogue read by comparison/. It adds NO pair: it only describes how to check the five pairs that config/comparison_pairs.json already closes. A, B follow the order of `types` in comparison_pairs.json.",
+  "basis_source": ["config/comparison_pairs.json (pairs, result categories, value rules C1-C4, guards G1-G4)", "OUTPUT_CONTRACT.md (out-0.1)", "for Final doc comparison & Humen review/reports/FINAL_PRE_IMPLEMENTATION_RECOMMENDATION.md"],
+
+  "unit_policy": {
+    "default": "compare_numbers_flag_missing_unit",
+    "strict": "refuse_when_no_unit_on_either_side",
+    "note": "OPEN OWNER DECISION 6 of the readiness audit (the audit's recommended answer was 'refuse'). The default compares the numbers and records the qualifier UNITS_NOT_STATED on the result; strict mode (--strict-units) returns NOT_COMPARABLE instead. A unit printed on one side only is always REQUIRES_REVIEW; two different units are always NOT_COMPARABLE. No unit is ever converted or aliased.",
+    "unit_field": "uom"
+  },
+
+  "tolerance": {"numeric": "none", "note": "Equality is exact. No tolerance exists because no approved business rule defines one (decision-needed list: KNOWN_LIMITATIONS)."},
+
+  "pairs": {
+    "grn_po": {
+      "A": "goods_received_note", "B": "purchase_order",
+      "required_for_match": ["GP-01", "GP-12", "GP-13"],
+      "header_checks": [
+        {"id": "GP-01", "label": "PO reference on the GRN equals the PO number", "kind": "reference", "a": "po_number", "b": "po_number", "materiality": "material"},
+        {"id": "GP-02", "label": "Supplier on the GRN equals the supplier (vendor) on the PO", "kind": "name", "a": "supplier_name", "b": "supplier_name", "materiality": "supporting"},
+        {"id": "GP-03", "label": "Buyer / receiving party", "kind": "name", "a": "buyer_name", "b": "buyer_name", "materiality": "supporting"},
+        {"id": "GP-04", "label": "Order date printed on the GRN equals the PO date", "kind": "date", "a": "dates_by_role.order_date", "b": "dates_by_role.date", "materiality": "supporting"},
+        {"id": "GP-05", "label": "Receipt date is not earlier than the PO delivery date", "kind": "receipt_date", "a": "dates_by_role.date", "b": "dates_by_role.delivery_or_pickup_date", "b_order": "dates_by_role.date", "materiality": "supporting"},
+        {"id": "GP-06", "label": "Carrier on the GRN equals the carrier on the PO", "kind": "name", "a": "carrier", "b": "carrier", "materiality": "supporting"}
+      ],
+      "items": {
+        "key": {"a": "item_code", "b": "item_code"},
+        "unmatched": {"id": "GP-10", "a_only": {"outcome": "REQUIRES_REVIEW", "reason": "ITEM_ONLY_ON_GRN", "text": "item received but not on the PO (unexpected delivery)", "materiality": "material"},
+                      "b_only": {"outcome": "REQUIRES_REVIEW", "reason": "ITEM_ONLY_ON_PO", "text": "ordered item absent from the GRN (not received, possibly a partial delivery)", "materiality": "material"}},
+        "checks": [
+          {"id": "GP-11", "label": "Item description", "kind": "description", "a": "item_description", "b": "item_description", "materiality": "supporting"},
+          {"id": "GP-12", "label": "Ordered quantity printed on the GRN equals the quantity on the PO", "kind": "quantity", "policy": "equal_strict", "a": "quantity_ordered", "b": "quantity", "materiality": "material"},
+          {"id": "GP-13", "label": "Received quantity versus ordered quantity", "kind": "quantity", "policy": "received_vs_ordered", "a": "quantity_received", "b": "quantity", "materiality": "material"}
+        ]
+      }
+    },
+
+    "invoice_packing_slip": {
+      "A": "invoice", "B": "packing_slip",
+      "required_for_match": [["IP-01", "IP-02"], "IP-12"],
+      "required_note": "a nested list means 'at least one of these must match and none may differ'",
+      "header_checks": [
+        {"id": "IP-01", "label": "Sales order number", "kind": "reference", "a": "sales_order_number", "b": "sales_order_number", "materiality": "supporting"},
+        {"id": "IP-02", "label": "Customer PO number", "kind": "reference", "a": "po_number", "b": "po_number", "materiality": "supporting"},
+        {"id": "IP-03", "label": "Customer / account id", "kind": "reference", "a": "customer_or_account_id", "b": "customer_or_account_id", "materiality": "supporting"},
+        {"id": "IP-04", "label": "Supplier (issuer)", "kind": "name", "a": "supplier_name", "b": "supplier_name", "materiality": "supporting"},
+        {"id": "IP-05", "label": "Buyer", "kind": "name", "a": "buyer_name", "b": "buyer_name", "materiality": "supporting"}
+      ],
+      "items": {
+        "key": {"a": "item_code", "b": "item_code"},
+        "unmatched": {"id": "IP-10", "a_only": {"outcome": "REQUIRES_REVIEW", "reason": "ITEM_ONLY_ON_INVOICE", "text": "invoiced item absent from the packing slip (possibly a different shipment)", "materiality": "material"},
+                      "b_only": {"outcome": "REQUIRES_REVIEW", "reason": "ITEM_ONLY_ON_PACKING_SLIP", "text": "packed item absent from the invoice", "materiality": "material"}},
+        "checks": [
+          {"id": "IP-11", "label": "Item description", "kind": "description", "a": "item_description", "b": "item_description", "materiality": "supporting"},
+          {"id": "IP-12", "label": "Invoiced quantity versus shipped quantity", "kind": "quantity", "policy": "invoice_vs_packing", "a": "quantity", "b": ["quantity_shipped", "quantity"], "b_context": {"ordered": "quantity_ordered", "backordered": "col_backordered"}, "materiality": "material"}
+        ]
+      }
+    },
+
+    "invoice_shipping_order": {
+      "A": "invoice", "B": "shipping_order",
+      "required_for_match": ["IS-01", "IS-12"],
+      "header_checks": [
+        {"id": "IS-01", "label": "Sales order number", "kind": "reference", "a": "sales_order_number", "b": "sales_order_number", "materiality": "material", "note": "order_id alone is not sufficient to link two documents; this check compares the reference only"},
+        {"id": "IS-02", "label": "Supplier (issuer)", "kind": "name", "a": "supplier_name", "b": "supplier_name", "materiality": "supporting", "note": "Output does not carry the shipping-order issuer (readiness audit finding); this reports MISSING_VALUE until Stage 07 is extended"},
+        {"id": "IS-03", "label": "Invoice buyer versus shipping-order consignee", "kind": "role_note", "a": "buyer_name", "b": "consignee", "materiality": "supporting", "note": "a consignee is not automatically the buyer: always NOT_COMPARABLE, values shown for the reviewer"},
+        {"id": "IS-04", "label": "Freight charge", "kind": "money", "policy": "equal_review", "a": "freight_charge", "b": "freight_charge", "materiality": "supporting", "note": "shipping cost is not the goods total"}
+      ],
+      "items": {
+        "key": {"a": "item_code", "b": "item_code"},
+        "unmatched": {"id": "IS-10", "a_only": {"outcome": "REQUIRES_REVIEW", "reason": "ITEM_ONLY_ON_INVOICE", "text": "invoiced item absent from the shipping order (possibly shipped separately)", "materiality": "material"},
+                      "b_only": {"outcome": "REQUIRES_REVIEW", "reason": "ITEM_ONLY_ON_SHIPPING_ORDER", "text": "shipped item absent from the invoice", "materiality": "material"}},
+        "checks": [
+          {"id": "IS-11", "label": "Item description", "kind": "description", "a": "item_description", "b": "item_description", "materiality": "supporting"},
+          {"id": "IS-12", "label": "Invoiced quantity versus shipped quantity", "kind": "quantity", "policy": "invoice_vs_shipping_order", "a": "quantity", "b": "quantity", "materiality": "material"}
+        ]
+      }
+    },
+
+    "packing_slip_shipping_order": {
+      "A": "packing_slip", "B": "shipping_order",
+      "required_for_match": ["PS-01", "PS-12"],
+      "header_checks": [
+        {"id": "PS-01", "label": "Sales order number", "kind": "reference", "a": "sales_order_number", "b": "sales_order_number", "materiality": "material", "note": "a shared reference is not proof of the link"},
+        {"id": "PS-02", "label": "Tracking number", "kind": "reference", "a": "tracking_number", "b": "tracking_number", "materiality": "supporting"},
+        {"id": "PS-03", "label": "Package count", "kind": "count", "a": "package_count", "b": "package_count", "materiality": "supporting", "note": "package counts can have a different meaning: a difference is REQUIRES_REVIEW, never MISMATCH"},
+        {"id": "PS-04", "label": "Total weight", "kind": "weight", "a": "total_weight", "b": "total_weight", "materiality": "supporting", "note": "compared only when both carry the same unit; never converted"}
+      ],
+      "items": {
+        "key": {"a": "item_code", "b": "item_code"},
+        "unmatched": {"id": "PS-10", "a_only": {"outcome": "REQUIRES_REVIEW", "reason": "ITEM_ONLY_ON_PACKING_SLIP", "text": "packed item absent from the shipping order", "materiality": "material"},
+                      "b_only": {"outcome": "REQUIRES_REVIEW", "reason": "ITEM_ONLY_ON_SHIPPING_ORDER", "text": "shipping-order item absent from the packing slip", "materiality": "material"}},
+        "checks": [
+          {"id": "PS-11", "label": "Item description", "kind": "description", "a": "item_description", "b": "item_description", "materiality": "supporting"},
+          {"id": "PS-12", "label": "Packed (shipped) quantity versus shipping-order quantity", "kind": "quantity", "policy": "packing_vs_shipping_order", "a": ["quantity_shipped", "quantity"], "b": "quantity", "a_context": {"ordered": "quantity_ordered", "backordered": "col_backordered"}, "materiality": "material"}
+        ]
+      }
+    },
+
+    "credit_note_invoice": {
+      "A": "credit_note", "B": "invoice",
+      "required_for_match": ["CI-01", "CI-04", "CI-05", "CI-12"],
+      "header_checks": [
+        {"id": "CI-01", "label": "Original-invoice reference on the credit note equals the invoice number", "kind": "reference", "a": "original_invoice_reference", "b": "invoice_number", "materiality": "material"},
+        {"id": "CI-02", "label": "Supplier (issuer)", "kind": "name", "a": "supplier_name", "b": "supplier_name", "materiality": "supporting"},
+        {"id": "CI-03", "label": "Buyer", "kind": "name", "a": "buyer_name", "b": "buyer_name", "materiality": "supporting"},
+        {"id": "CI-04", "label": "Currency basis of the credit total and the invoice total", "kind": "currency", "a": "total_value", "b": "total_value", "materiality": "material", "note": "different currencies are never converted"},
+        {"id": "CI-05", "label": "Credit amount versus invoice amount", "kind": "money", "policy": "credit_total", "a": "total_value", "b": "total_value", "materiality": "material", "note": "a partial credit is legitimate and a higher credit needs context: neither is a financial action"}
+      ],
+      "items": {
+        "key": {"a": "item_code", "b": "item_code"},
+        "unmatched": {"id": "CI-10", "a_only": {"outcome": "REQUIRES_REVIEW", "reason": "ITEM_ONLY_ON_CREDIT_NOTE", "text": "credited item that is not on the invoice", "materiality": "material"},
+                      "b_only": {"ignore": true, "reason": "ITEM_NOT_CREDITED", "text": "an invoice item need not appear on a partial credit note"}},
+        "checks": [
+          {"id": "CI-11", "label": "Item description", "kind": "description", "a": "item_description", "b": "item_description", "materiality": "supporting"},
+          {"id": "CI-12", "label": "Credited quantity versus invoiced quantity", "kind": "quantity", "policy": "credit_vs_invoiced", "a": "quantity", "b": "quantity", "materiality": "material"},
+          {"id": "CI-13", "label": "Unit price on the credit note versus the invoice", "kind": "money", "policy": "equal_review", "a": "unit_price", "b": "unit_price", "materiality": "supporting", "note": "a price adjustment credit is a business case: a difference is REQUIRES_REVIEW"}
+        ]
+      }
+    }
+  },
+
+  "not_implemented": [
+    "Line totals / subtotal / tax arithmetic (Stage 05 deferred them, see OI-28)",
+    "Aggregation of several documents against one (one invoice with several packing slips: each pair is compared separately, shipments are NOT summed)",
+    "Date tolerance, price tolerance or any rounding rule",
+    "Any new pair, any mapping of packing_slip to PACKING_LIST, any financial reconciliation, any approval"
+  ]
+}

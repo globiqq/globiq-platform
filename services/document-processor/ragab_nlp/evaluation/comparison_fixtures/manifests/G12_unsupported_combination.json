@@ -1,0 +1,44 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "G12_unsupported_combination",
+  "synthetic": true,
+  "pair_id": null,
+  "intent": "Purchase order <-> invoice is NOT a configured pair: refused, never added silently.",
+  "tags": [
+    "unsupported_pair"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "po_base",
+      "file": "pdfs/po_base.pdf",
+      "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "bytes": 14704,
+      "intended_document_type": "purchase_order",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "refused",
+    "refusal_codes": [
+      "PAIR_NOT_CONFIGURED"
+    ],
+    "category": null,
+    "finding_outcomes": {}
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

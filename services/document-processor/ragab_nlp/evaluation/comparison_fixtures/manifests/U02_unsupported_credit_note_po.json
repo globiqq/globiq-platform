@@ -1,0 +1,44 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "U02_unsupported_credit_note_po",
+  "synthetic": true,
+  "pair_id": null,
+  "intent": "Credit note <-> purchase order is not a configured pair.",
+  "tags": [
+    "unsupported_pair"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "cn_full",
+      "file": "pdfs/cn_full.pdf",
+      "sha256": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+      "bytes": 12047,
+      "intended_document_type": "credit_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "po_base",
+      "file": "pdfs/po_base.pdf",
+      "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "bytes": 14704,
+      "intended_document_type": "purchase_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "refused",
+    "refusal_codes": [
+      "PAIR_NOT_CONFIGURED"
+    ],
+    "category": null,
+    "finding_outcomes": {}
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

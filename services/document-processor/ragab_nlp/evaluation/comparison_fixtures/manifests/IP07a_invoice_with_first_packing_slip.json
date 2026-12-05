@@ -1,0 +1,44 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "IP07a_invoice_with_first_packing_slip",
+  "synthetic": true,
+  "pair_id": "invoice_packing_slip",
+  "intent": "ONE invoice, FIRST of two packing slips (6 shipped, 4 backordered). Each pair is compared separately.",
+  "tags": [
+    "one_to_many"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "ps_partial",
+      "file": "pdfs/ps_partial.pdf",
+      "sha256": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+      "bytes": 12235,
+      "intended_document_type": "packing_slip",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "potential_mismatch",
+    "finding_outcomes": {
+      "IP-12:BK-R201": "REQUIRES_REVIEW"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

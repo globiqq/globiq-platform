@@ -1,0 +1,46 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "G09_grn_ambiguous_dates",
+  "synthetic": true,
+  "pair_id": "grn_po",
+  "intent": "The GRN dates (04/05/2024, 03/04/2024) are day/month ambiguous: supporting date checks must say AMBIGUOUS.",
+  "tags": [
+    "ambiguous_values"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "grn_ambiguous_dates",
+      "file": "pdfs/grn_ambiguous_dates.pdf",
+      "sha256": "ba744339dc78a92d0e32827477eeb54e17c45ba337a391d355782b01e9676a73",
+      "bytes": 13362,
+      "intended_document_type": "goods_received_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "po_base",
+      "file": "pdfs/po_base.pdf",
+      "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "bytes": 14704,
+      "intended_document_type": "purchase_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "matched_within_checked_scope",
+    "finding_outcomes": {
+      "GP-04": "AMBIGUOUS",
+      "GP-05": "AMBIGUOUS",
+      "GP-01": "MATCH"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

@@ -1,0 +1,48 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "IS01_invoice_shipping_order_matched",
+  "synthetic": true,
+  "pair_id": "invoice_shipping_order",
+  "intent": "Matching invoice and shipping order (the shipping-order issuer is not carried by Stage 07).",
+  "tags": [
+    "matching"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "so_base",
+      "file": "pdfs/so_base.pdf",
+      "sha256": "7e3b6f82df4e2a97f2d245820b826f135f77450445733a078f2c3cb3e25a322f",
+      "bytes": 12347,
+      "intended_document_type": "shipping_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "matched_within_checked_scope",
+    "finding_outcomes": {
+      "IS-01": "MATCH",
+      "IS-12:BK-R201": "MATCH",
+      "IS-12:HL-K330": "MATCH",
+      "IS-02": "MISSING_VALUE",
+      "IS-03": "NOT_COMPARABLE"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

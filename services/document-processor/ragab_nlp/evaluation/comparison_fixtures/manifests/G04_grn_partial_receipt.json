@@ -1,0 +1,46 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "G04_grn_partial_receipt",
+  "synthetic": true,
+  "pair_id": "grn_po",
+  "intent": "Partial receipt: 468 of 550 received. Documented partial receipts are for a human, not an automatic error.",
+  "tags": [
+    "partial_receipt"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "grn_partial",
+      "file": "pdfs/grn_partial.pdf",
+      "sha256": "207e8ef051ded4fda346cc2c0576bd68ee875bd9402a51674885a712650076f5",
+      "bytes": 13375,
+      "intended_document_type": "goods_received_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "po_base",
+      "file": "pdfs/po_base.pdf",
+      "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "bytes": 14704,
+      "intended_document_type": "purchase_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "potential_mismatch",
+    "finding_outcomes": {
+      "GP-12:TI-M101": "MATCH",
+      "GP-13:TI-M101": "REQUIRES_REVIEW",
+      "GP-13:TI-M102": "MATCH"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

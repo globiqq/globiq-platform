@@ -1,0 +1,44 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "IP03b_invoice_packing_short_shipment_no_backorder",
+  "synthetic": true,
+  "pair_id": "invoice_packing_slip",
+  "intent": "Packing slip: 10 ordered, 9 shipped, 0 backordered. A short shipment nobody explains is for a human, not a verdict.",
+  "tags": [
+    "short_shipment"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "ps_short_unexplained",
+      "file": "pdfs/ps_short_unexplained.pdf",
+      "sha256": "ea32a399a1bcf65e93d2a218f8d215ab9f998aba5a7b6a71399ca575812942f2",
+      "bytes": 12236,
+      "intended_document_type": "packing_slip",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "potential_mismatch",
+    "finding_outcomes": {
+      "IP-12:BK-R201": "REQUIRES_REVIEW"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

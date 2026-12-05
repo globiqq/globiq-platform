@@ -1,0 +1,44 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "CI04_credit_note_other_invoice_reference",
+  "synthetic": true,
+  "pair_id": "credit_note_invoice",
+  "intent": "The credit note cites INV-70009 while the declared invoice is INV-70001.",
+  "tags": [
+    "assumption_is_not_proof"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "cn_other_invoice",
+      "file": "pdfs/cn_other_invoice.pdf",
+      "sha256": "dcc64e68d47f1dedad7a7aa006cbbc2ecf3d7b2ead1555b3c02a2e7f94c28f87",
+      "bytes": 12047,
+      "intended_document_type": "credit_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "potential_mismatch",
+    "finding_outcomes": {
+      "CI-01": "MISMATCH"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}
