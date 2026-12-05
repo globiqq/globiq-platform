@@ -1,6 +1,8 @@
 """Internal O22 and LINK_READ for explicitly qualified synthetic pairs."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from hashlib import sha256
+import json
 from uuid import UUID, uuid4
 
 from django.db import DatabaseError, connection, transaction
@@ -34,6 +36,13 @@ class Pair:
 EXPECTED = scope_review.Expected(reliance.Revisions(1, 1, 1, 1), 2, 1, 1, 1, 1, 1)
 
 
+def _expected(profile, side):
+    """Per-endpoint expectations. The O35 version revision is the approved
+    exact version number for that endpoint, not a fixed 1 (L-077 section 5E)."""
+    number = profile.expected_number(side)
+    return replace(EXPECTED, reliance=replace(EXPECTED.reliance, version=number))
+
+
 def _session(request):
     current = resolve(request)
     if current is None:
@@ -41,21 +50,31 @@ def _session(request):
     return current[1]
 
 
-def _coverage(scope, fixture, family, digest, line, profile, actor, member, locked):
+def _coverage(scope, fixture, family, digest, line, profile, actor, member, locked, side):
     org, case, doc, vid = scope
+    expected = _expected(profile, side)
+    number = profile.expected_number(side)
     selectors = dict(organization_id=org, case_id=case, document_id=doc, version_id=vid)
     version = extraction_authority.exact_version(**selectors)
-    if ((version.fixture_id, version.digest, version.number, version.document.family) != (fixture, digest, 1, family)
-            or DocumentVersion.objects.filter(organization_id=org, case_id=case, document_id=doc, number__gt=1).exists()):
+    # Exact-version scope: this endpoint must be the approved version number and
+    # must not itself be superseded. A predecessor is permitted and required for
+    # an approved successor endpoint; a successor is never permitted.
+    if ((version.fixture_id, version.digest, version.number, version.document.family)
+            != (fixture, digest, number, family)
+            or DocumentVersion.objects.filter(organization_id=org, case_id=case, document_id=doc,
+                                              number__gt=version.number).exists()):
         raise Denied
     c = ScopeReviewCoverage.objects.filter(**selectors).first()
     if c is None or not c.effective_at <= timezone.now() < c.expires_at:
         raise Denied
     facts = review.qualified_facts(scope, actor.user_id)
     target = scope_review.Target(case, doc, vid, line, c.attempt_id)
-    scope_review._qualify(facts, scope, locked, actor, member, version, target, EXPECTED)
+    package = review.resolve_package(profile.package)
+    if package is None:
+        raise Denied
+    scope_review._qualify(facts, scope, locked, actor, member, version, target, expected, package)
     ids = tuple(f.candidate_id for f in facts.fields)
-    attempt = scope_review._field_evidence(selectors, version, facts, target, EXPECTED, ids)
+    attempt = scope_review._field_evidence(selectors, version, facts, target, expected, ids)
     bindings = dict(
         source_digest=digest, family=family, profile=attempt.profile, line=target.line,
         attempt_revision=attempt.revision, result_digest=attempt.result_digest, actor_id=actor.user_id,
@@ -100,38 +119,43 @@ def _grant(scope, actor, member, coverages, action, profile):
     return grant
 
 
-def _check_holds(request, ordered):
-    for _, case, doc, vid in ordered:
+def _check_holds(request, ordered, profile):
+    for side, (_, case, doc, vid) in ordered:
+        expected = _expected(profile, side)
         decision = reliance.evaluate(request, case_id=case, document_id=doc, version_id=vid,
-                                     expected=EXPECTED.reliance)
-        if decision.outcome is not reliance.Outcome.VERIFIED_NO_HOLD or decision.revision != EXPECTED.hold:
+                                     expected=expected.reliance)
+        if decision.outcome is not reliance.Outcome.VERIFIED_NO_HOLD or decision.revision != expected.hold:
             raise Denied
 
 
 def _qualified(request, pair, action, *, profile=rights.S1):
+    # The pair profile fixes which command operations may use it at all.
+    if not profile.permits(action):
+        raise Denied
     actor = _session(request)
     member = scope_review._member(actor.user_id)
     scope = (member.organization_id, pair.case_id, pair.invoice_document, pair.invoice_version,
              pair.packing_document, pair.packing_version)
-    endpoints = (scope[:4], scope[:2] + scope[4:])
+    endpoints = (("invoice", scope[:4]), ("packing", scope[:2] + scope[4:]))
     actors = {actor.user_id}
-    for endpoint in endpoints:
+    for _, endpoint in endpoints:
         facts = review.qualified_facts(endpoint, actor.user_id)
         if type(facts) is not review.Facts:
             raise Denied
         actors.update(m.actor_id for m in facts.makers)
     locked = users_locked(*actors)
     locked_org(scope[0])
-    ordered = sorted(endpoints, key=lambda endpoint: endpoint[-1])
-    _check_holds(request, ordered)
+    ordered = sorted(endpoints, key=lambda item: item[1][-1])
+    _check_holds(request, ordered, profile)
     current_member = scope_review._member(actor.user_id)
     if _session(request) != actor or current_member.pk != member.pk:
         raise Denied
     member = current_member
-    coverages = tuple(_coverage(endpoint, *definition[1:], line, profile, actor, member, locked)
-                      for endpoint, definition, line in zip(endpoints, profile.endpoints, profile.relation[2:], strict=True))
+    coverages = tuple(_coverage(endpoint, *definition[1:], line, profile, actor, member, locked, side)
+                      for (side, endpoint), definition, line
+                      in zip(endpoints, profile.endpoints, profile.relation[2:], strict=True))
     # The second exact-version lock may have waited beyond the first decision's validity.
-    _check_holds(request, ordered)
+    _check_holds(request, ordered, profile)
     now = timezone.now()
     if not all(c.effective_at <= now < c.expires_at for c in coverages):
         raise Denied
@@ -146,6 +170,15 @@ def _lookup(member, pair, coverage, *, profile=rights.S1):
         attestation_digest=profile.attestation_digest, issuer=review.ISSUER, revision=profile.revision)
 
 
+def _pins(profile):
+    """Canonical digest of the registered pair profile's qualification pins."""
+    return sha256(json.dumps([
+        profile.package, profile.pair_ref, profile.mapping_ref, profile.revision, profile.mapping_digest,
+        profile.attestation_ref, profile.attestation_digest, profile.evidence_digest,
+        profile.relation, profile.version_numbers, profile.operations,
+    ], separators=(",", ":")).encode("ascii")).hexdigest()
+
+
 def _validate(request, pair):
     if (not isinstance(request, HttpRequest) or type(pair) is not Pair
             or not all(type(x) is UUID for x in vars(pair).values())
@@ -155,10 +188,18 @@ def _validate(request, pair):
         raise Unavailable("Top-level PostgreSQL transaction required")
 
 
-def confirm(request, pair, *, key, reconcile_only=False, mapping_ref=rights.MAPPING):
+def _resolve(mapping_ref, pair_ref):
+    """Resolve one registered immutable profile. A pair reference wins because
+    the M402 profiles share a mapping reference and differ by exact version."""
+    if pair_ref is not None:
+        return rights.profile_for_pair(pair_ref)
+    return rights.profile_for(mapping_ref)
+
+
+def confirm(request, pair, *, key, reconcile_only=False, mapping_ref=rights.MAPPING, pair_ref=None):
     """Commit exact linkage without disclosing protected information, including on replay."""
     _validate(request, pair)
-    profile = rights.profile_for(mapping_ref)
+    profile = _resolve(mapping_ref, pair_ref)
     if profile is None or type(reconcile_only) is not bool:
         raise Denied
     try:
@@ -172,6 +213,11 @@ def confirm(request, pair, *, key, reconcile_only=False, mapping_ref=rights.MAPP
                 schema_version = 2
                 fields += (profile.revision, *_digest_parts(profile.mapping_digest),
                            *_digest_parts(profile.attestation_digest))
+            elif profile.pair_ref is not None:
+                # One grouped digest binds every consequential M402 package pin,
+                # including the exact pair and both approved version numbers.
+                schema_version = 3
+                fields += (profile.revision, *_digest_parts(_pins(profile)))
             intent = Intent.bind(key=key, actor_id=member.user_id, membership_id=member.pk,
                 organization_id=member.organization_id, operation=rights.OPERATION, purpose=rights.PURPOSE,
                 resource_id=pair.invoice_version, resource_revision=1, schema_version=schema_version, fields=fields)
@@ -203,9 +249,9 @@ def confirm(request, pair, *, key, reconcile_only=False, mapping_ref=rights.MAPP
         raise Unavailable("Link transaction unavailable") from None
 
 
-def read(request, pair, *, mapping_ref=rights.MAPPING):
+def read(request, pair, *, mapping_ref=rights.MAPPING, pair_ref=None):
     _validate(request, pair)
-    profile = rights.profile_for(mapping_ref)
+    profile = _resolve(mapping_ref, pair_ref)
     if profile is None:
         raise Denied
     try:

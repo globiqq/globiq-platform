@@ -150,6 +150,60 @@ def evaluate(request, *, case_id, document_id, version_id, expected):
         return Decision(Outcome.UNKNOWN, "scope_unavailable")
 
 
+def require_recheck_clearance(request, *, link_id, expected_link_revision, prior_run_id, action):
+    """Check both exact successor endpoints for an authorized internal O24 only.
+
+    This is a dedicated, narrow boundary. It exists because an O24 requester may
+    be a Contributor or a Reviewer, so the Reviewer-only initial scope used by
+    `evaluate` cannot qualify it; `evaluate` and `_locked_scope` are unchanged
+    and standalone Reviewer-only O35 behaviour is preserved exactly.
+
+    It resolves the actual requester through the dedicated O24 rights source
+    here as well, so invoking this path directly cannot bypass execution
+    rights. It never manufactures, forges or assumes a positive hold result:
+    every endpoint is decided by the same `_evaluate_qualified` predicate over
+    the same locked exact scope and the same uncommissioned fact source, and
+    any outcome other than a current complete clear denies.
+    """
+    from ...capabilities.trade_execution.comparison.recheck import qualified_requester
+    from ..authorization import recheck_authority
+
+    # Clearance serves the execution of a recheck: a result grant never substitutes.
+    if action != recheck_authority.EXECUTE:
+        raise Denied
+    if (connection.vendor != "postgresql" or not connection.in_atomic_block
+            or connection.get_autocommit()):
+        raise Denied
+    with connection.cursor() as cursor:
+        cursor.execute("SHOW transaction_isolation")
+        if cursor.fetchone()[0] != "read committed":
+            raise Denied
+    member, grant, link, profile = qualified_requester(request, link_id, expected_link_revision,
+                                                       prior_run_id, action)
+    endpoints = sorted(
+        ((getattr(link, f"{side}_document_id"), getattr(link, f"{side}_version_id"),
+          getattr(link, f"{side}_digest"), profile.expected_number(side))
+         for side, *_ in profile.endpoints),
+        key=lambda row: row[1],
+    )
+    versions = [(_lock_version(member.organization_id, link.case_id, document_id, version_id), digest, number)
+                for document_id, version_id, digest, number in endpoints]
+    # The second exact-version lock may have waited beyond the first decision.
+    current_member, current_grant, current_link, _ = qualified_requester(
+        request, link_id, expected_link_revision, prior_run_id, action,
+    )
+    if current_member.pk != member.pk or current_grant != grant or current_link.pk != link.pk:
+        raise Denied
+    for version, digest, number in versions:
+        scope = _version_scope(version, current_member)
+        if version.digest != digest or scope.revisions != Revisions(number, 1, 1, TECHNICAL_POLICY_REVISION):
+            raise Denied
+        now = timezone.now()
+        decision = _evaluate_qualified(scope, authority.qualified_facts(scope, now), now)
+        if (decision.outcome, decision.revision) != (Outcome.VERIFIED_NO_HOLD, 1):
+            raise Denied
+
+
 def require_comparison_disclosure_clearance(request, *, run_id, expected_revision, action):
     """Check both exact endpoints for an authorized internal O25/O26 read only."""
     from ...capabilities.trade_execution.comparison.projection_queries import qualified_recipient

@@ -27,6 +27,14 @@
 # matched explicitly so a relocation keeps protection.
 **/source_baselines/** -text
 
+# --- WP-M4-02 governance records: GQ-02 qualifies raw file bytes ---
+# The disposable WP-M4-02 runner hashes these records from the working tree, so
+# their checked-out bytes must equal the committed blob on every platform.
+/docs/10-backend-implementation/source-of-truth/WP-M4-02_GQ02_QUALIFICATION.md -text
+/docs/10-backend-implementation/source-of-truth/WP-M4-02_GQ02_QUALIFICATION_L-077.md -text
+/docs/10-backend-implementation/source-of-truth/WP-M4-02_MAPPING_ATTESTATION_R1.md -text
+/docs/10-backend-implementation/source-of-truth/WP-M4-02_MAPPING_ATTESTATION_R1_L-078.md -text
+
 # --- Readable diffs for Graphviz sources ---
 # Git for Windows' system gitattributes maps *.dot to the Word-template
 # `astextplain` converter; here *.dot files are Graphviz text sources.
