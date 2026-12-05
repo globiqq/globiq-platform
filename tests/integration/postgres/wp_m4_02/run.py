@@ -80,14 +80,14 @@ FIXTURE_KEYS = {"shipment_line_mapping", "scope_review_evidence", "maker_review_
 # product is never changed and no weakened logic is ever committed.
 NO_DISCLOSURE_AUDIT = (
     "services",
-    '    effect = _derived_uuid("globiq.disclosure.effect", action, run.pk, grant.reference)\n',
-    '    return result\n'
-    '    effect = _derived_uuid("globiq.disclosure.effect", action, run.pk, grant.reference)\n',
+    "    record_applied(intent, AppliedDecision(event_id, member.revision, grant.policy_revision,\n",
+    "    return result\n"
+    "    record_applied(intent, AppliedDecision(event_id, member.revision, grant.policy_revision,\n",
 )
 NO_HOLD_CLEARANCE = (
     "recheck",
-    "            reliance.require_recheck_clearance(\n",
-    "            None and reliance.require_recheck_clearance(\n",
+    "                reliance.require_recheck_clearance(\n",
+    "                None and reliance.require_recheck_clearance(\n",
 )
 NO_SHARED_REFERENCE_GUARD = (
     "recheck",
@@ -97,9 +97,9 @@ NO_SHARED_REFERENCE_GUARD = (
     "    return member, link, profile, execute, disclose\n",
 )
 NO_COVERAGE_RECEIPT = (
-    "recheck",
-    "        if not CommittedIntent.objects.filter(\n",
-    "        if False and not CommittedIntent.objects.filter(\n",
+    "services",
+    "                        effect_revision=1, payload=canonical_digest(1, fields))\n",
+    "                        effect_revision=1, payload=canonical_digest(1, fields)) if False else None\n",
 )
 NO_PRIOR_RECEIPT = (
     "services",
@@ -121,8 +121,8 @@ NO_SUCCESSOR_LINEAGE = (
 )
 NO_SUCCESSOR_LINK_RECEIPT = (
     "recheck",
-    "    comparison._committed_link_effect(link)\n",
-    "    None and comparison._committed_link_effect(link)\n",
+    "    comparison._exact_link_effect(link, coverage, profile)\n",
+    "    None and comparison._exact_link_effect(link, coverage, profile)\n",
 )
 NO_GRANT_FIELD_SET = (
     "recheck",
@@ -141,9 +141,47 @@ NO_VERSION_NUMBER = (
 )
 NO_SEQUENCE_REQUALIFY = (
     "recheck",
-    "            # beyond the validity of every decision taken above.\n"
+    "            # immediately before the new effect.\n"
     "            requalify()\n",
-    "            # beyond the validity of every decision taken above.\n",
+    "            # immediately before the new effect.\n",
+)
+NO_SEQUENCE_CLEARANCE = (
+    "recheck",
+    "            # immediately before the new effect.\n"
+    "            requalify()\n",
+    "            # immediately before the new effect.\n"
+    "            requalify_authority()\n",
+)
+REUSED_DISCLOSURE_AUDIT = (
+    "services",
+    "    event_id = uuid4()\n",
+    "    if CommittedIntent.objects.filter(audit__resource_id=run.pk, audit__operation=operation).exists():\n"
+    "        return result\n"
+    "    event_id = uuid4()\n",
+)
+NO_SOURCE_RIGHTS = ("services", "    if rights.sources != sources:\n        raise Denied\n", "")
+NO_DERIVATIVE_RIGHTS = (
+    "services",
+    "    if (rights.derivations, rights.prohibited) != (recheck_authority.DERIVATIONS, "
+    "recheck_authority.PROHIBITED):\n        raise Denied\n",
+    "",
+)
+NO_NESTED_REPRESENTATION = (
+    "services",
+    "    if (rights.representation != recheck_authority.REPRESENTATION\n            or grant.fields",
+    "    if (grant.fields",
+)
+COUNT_ONLY_EVIDENCE = (
+    "services",
+    '        *_words(qualification), *_words({"encoding": _SNAPSHOT_ENCODING, "result": result}),\n',
+    "        len(grant.fields),\n",
+)
+NO_DECISION_VALUE = (
+    "services",
+    "        if (type(decision.confirmed_value) is not type(candidate.normalized_value)\n"
+    "                or decision.confirmed_value != candidate.normalized_value):\n"
+    "            raise Denied\n",
+    "",
 )
 # The first five approved checks are: prior O23 receipt, successor lineage,
 # profile operation gate, O24 result field set and per-endpoint version number.
@@ -170,6 +208,20 @@ MUTANTS = (
      "test_revocation_while_blocked_on_the_sequence_lock_is_requalified"),
     ("historical_reconstruction_skipped", "qualify_original_run",
      "test_missing_or_inconsistent_historical_custody_denies"),
+    # Added for the advisory review corrections.
+    ("previous_disclosure_audit_reused", REUSED_DISCLOSURE_AUDIT,
+     "test_each_protected_o24_response_event_is_separately_audited"),
+    ("source_disclosure_rights_unqualified", NO_SOURCE_RIGHTS,
+     "test_missing_source_disclosure_rights_deny"),
+    ("derivative_result_rights_unqualified", NO_DERIVATIVE_RIGHTS,
+     "test_missing_derivative_result_right_denies"),
+    ("nested_representation_unqualified", NO_NESTED_REPRESENTATION,
+     "test_unauthorized_nested_representation_denies"),
+    ("count_only_disclosure_evidence", COUNT_ONLY_EVIDENCE,
+     "test_disclosure_evidence_is_reconstructable_from_qualified_facts"),
+    ("post_sequence_lock_o35_removed", NO_SEQUENCE_CLEARANCE,
+     "test_hold_expiring_during_the_sequence_lock_wait_denies"),
+    ("committed_decision_value_unchecked", NO_DECISION_VALUE, "test_wrong_review_decision_value_denies"),
 )
 
 
@@ -254,8 +306,9 @@ def qualified_product():
     need((original.version_numbers, successor.version_numbers) == ((1, 1), (2, 1)),
          "Unapproved exact version numbers")
     need(recheck_authority.qualified_grant(None, None) is None
+         and recheck_authority.qualified_disclosure(None, None) is None
          and recheck_authority.original_execution(None) is None,
-         "Live O24 authority or historical custody is commissioned in the product")
+         "Live O24 authority, disclosure facts or historical custody is commissioned in the product")
     print(json.dumps({"m402_attestation_digest": review.M402_ATTESTATION_DIGEST,
                       "pairs": {original.pair_ref: original.operations,
                                 successor.pair_ref: successor.operations}}), flush=True)

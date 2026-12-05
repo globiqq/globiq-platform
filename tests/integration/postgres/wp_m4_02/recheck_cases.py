@@ -15,7 +15,9 @@ no mutable global M402 override.
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import timedelta
+from hashlib import sha256
 import json
+from struct import unpack
 from threading import Event
 from time import monotonic, sleep
 from types import SimpleNamespace
@@ -38,7 +40,7 @@ from globiq.capabilities.trade_execution.documents.scope_review_models import Sc
 from globiq.capabilities.trade_execution.documents.staging import EXTRACTION_FIXTURES
 from globiq.capabilities.trade_execution.links import services as link_services
 from globiq.capabilities.trade_execution.links.models import VersionScopeLink
-from globiq.platform.audit.intents import IntentConflict
+from globiq.platform.audit.intents import IntentConflict, canonical_digest
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
 from globiq.platform.audit.services import Unavailable
 from globiq.platform.authorization import case_authority, comparison_authority
@@ -76,6 +78,26 @@ GROWN_BY_INTAKE = {"identity_documentversion", "identity_uploadintent", "identit
 # Extracting the successor legitimately adds its own attempt and candidates.
 GROWN_BY_SUCCESSOR = GROWN_BY_INTAKE | {"identity_extractionattempt", "identity_fieldcandidate"}
 EXPIRED = {"effective_offset_seconds": -600, "expiry_offset_seconds": -300, "revoked": False}
+# The test's own transcription of the approved nine-field representation
+# (L-077 section 7). The product holds its own copy and must find them equal.
+NESTED = (
+    ("representation", ("DETAILED_COMPARISON",)),
+    ("comparison_id", ("committed_run_reference",)),
+    ("source_versions", ("invoice_version_reference", "packing_version_reference")),
+    ("link_confirmation_id", ("committed_link_reference",)),
+    ("scope", ("lot_ref",)),
+    ("comparison_outcome", ("qualified_outcome",)),
+    ("freshness", ("derived_current_state",)),
+    ("current_reliance", ("UNKNOWN",)),
+    ("differences", ("field", "invoice_value", "packing_list_value", "uom")),
+)
+
+
+def words(document):
+    """Independent reimplementation of the documented eight-word encoding."""
+    encoded = json.dumps(document, sort_keys=True, separators=(",", ":"), ensure_ascii=True,
+                         allow_nan=False).encode("ascii")
+    return unpack("!8I", sha256(encoded).digest())
 
 
 def evidence(name, **fields):
@@ -126,6 +148,7 @@ class RecheckCases(unittest.TestCase):
         self.assertIsNotNone(self.package)
         self.context, self.facts, self.histories = {}, {}, {}
         self.link_grants, self.comparison_grants, self.recheck_grants, self.custody = {}, {}, {}, {}
+        self.disclosure_rights, self.hold_expiry = {}, {}
         self.requests = {}
         self.request = self.session("reviewer")
 
@@ -151,6 +174,8 @@ class RecheckCases(unittest.TestCase):
         self.enterContext(patch.object(recheck_authority, "qualified_grant", side_effect=self.recheck_grant))
         self.enterContext(patch.object(recheck_authority, "original_execution",
                                        side_effect=self.original_execution))
+        self.enterContext(patch.object(recheck_authority, "qualified_disclosure",
+                                       side_effect=self.disclosure_facts))
 
     def session(self, label):
         self.requests[label] = self.ex.source.request(label)
@@ -271,7 +296,9 @@ class RecheckCases(unittest.TestCase):
             dependency_revision=f.get("dependency_revision", revisions.dependency),
             policy_revision=revisions.policy,
             effective_at=self.epoch + timedelta(seconds=window["effective_offset_seconds"]),
-            expires_at=self.epoch + timedelta(
+            # A test may fix a nearer expiry before the command starts. The
+            # facts never change during a command; only time passes.
+            expires_at=self.hold_expiry.get(key) or self.epoch + timedelta(
                 seconds=f.get("expiry_offset_seconds", window["expiry_offset_seconds"])),
         ) for f in chosen["facts"])
 
@@ -280,8 +307,8 @@ class RecheckCases(unittest.TestCase):
         return item if item is not None and item.actor.actor_id == actor else None
 
     def comparison_grant(self, scope, action):
-        item = self.comparison_grants.get(action)
-        return item if item is not None and item.scope == scope else None
+        """Return the issued record unfiltered so the product qualifies its scope."""
+        return self.comparison_grants.get(action)
 
     def recheck_grant(self, scope, action):
         """Return the issued record unfiltered so the product qualifies its scope."""
@@ -289,6 +316,36 @@ class RecheckCases(unittest.TestCase):
 
     def original_execution(self, run_id):
         return self.custody.get(run_id)
+
+    def disclosure_facts(self, scope, action):
+        """Return the registered facts unfiltered so the product validates them."""
+        return self.disclosure_rights.get((action, scope.actor_id))
+
+    def register_disclosure(self, row, grant, link, profile, label):
+        """Register the facts one approved result-grant row states, for actual disposable rows."""
+        member = Membership.objects.get(pk=self.ex.actors[label].pk)
+        rights = row["source_disclosure_rights"]
+        endpoints = self.endpoints_of(profile)
+        refs = (rights["invoice_version_ref"], rights["packing_version_ref"])
+        self.assertEqual(refs, tuple(
+            self.inputs["shipment_line_mapping"]["source_dependencies"][c.index]["source_version_ref"]
+            for c in endpoints))
+        sources = tuple(recheck_authority.SourceRight(
+            c.version.pk, row["required_exact_versions"][f"{side}_version_number"], c.version.digest,
+            tuple(rights["permitted_source_fields"]), tuple(rights["permitted_selectors"]),
+        ) for side, c in zip(("invoice", "packing"), endpoints))
+        derived = row["derivative_result_rights"]
+        self.assertIn("Disclosure is mandatory-audited", row["audit_applicability"])
+        facts = recheck_authority.DisclosureRight(
+            grant.reference, row["action"], row["purpose"], member.user_id, self.people_ids[label],
+            row["identity_evidence_revision"], member.pk, row["membership_revision"], row["required_role"],
+            link.organization_id, link.case_id, row["required_case_visibility"], sources,
+            frozenset(derived["permitted_derivations"]), frozenset(derived["prohibited"]), NESTED, True,
+            row["rights_revision"], row["scope_revision"], row["policy_revision"],
+            self.period(row["validity"], row["rights_revision"]),
+        )
+        self.disclosure_rights[(row["action"], member.user_id)] = facts
+        return facts
 
     # ---------------------------------------------------- staging the pairs
 
@@ -381,12 +438,21 @@ class RecheckCases(unittest.TestCase):
             self.period(rows["O23"]["validity"], rows["O23"]["rights_revision"]),
         )
         if disclose:
-            self.comparison_grants[comparison_authority.DISCLOSE] = comparison_authority.Grant(
-                reference if shared else uuid4(), scope, comparison_authority.DISCLOSE,
-                comparison_authority.ISSUER, rows["O23_RESULT"]["policy_revision"],
-                comparison_authority.RESULT_FIELDS,
-                self.period(rows["O23_RESULT"]["validity"], rows["O23_RESULT"]["rights_revision"]),
-            )
+            self.grant_comparison_disclosure(link, profile, rows_of=rows_of,
+                                             reference=reference if shared else None)
+
+    def grant_comparison_disclosure(self, link, profile, *, rows_of=None, reference=None):
+        """Bind the separate O23_RESULT grant and the facts behind it."""
+        row = self.rows_for(rows_of or profile)["O23_RESULT"]
+        grant = comparison_authority.Grant(
+            reference or uuid4(), self.comparison_scope(link, profile), comparison_authority.DISCLOSE,
+            comparison_authority.ISSUER, row["policy_revision"], comparison_authority.RESULT_FIELDS,
+            self.period(row["validity"], row["rights_revision"]),
+        )
+        self.comparison_grants[comparison_authority.DISCLOSE] = grant
+        if (rows_of or profile) is profile:
+            self.register_disclosure(row, grant, link, profile, "reviewer")
+        return grant
 
     def compare(self, link, profile, **overrides):
         request = overrides.pop("request", self.request)
@@ -486,18 +552,26 @@ class RecheckCases(unittest.TestCase):
             self.period(rows["O24"]["validity"], rows["O24"]["rights_revision"]),
         )
         if disclose:
-            self.recheck_grants[(recheck_authority.DISCLOSE, actor)] = recheck_authority.Grant(
-                reference if shared else uuid4(), scope, recheck_authority.DISCLOSE,
-                recheck_authority.ISSUER, rows["O24_RESULT"]["policy_revision"],
-                recheck_authority.RESULT_FIELDS,
-                self.period(rows["O24_RESULT"]["validity"], rows["O24_RESULT"]["rights_revision"]),
-            )
+            self.grant_recheck_disclosure(link, scope, label=label, reference=reference if shared else None)
         return scope
+
+    def grant_recheck_disclosure(self, link, scope, *, label="requester", reference=None):
+        """Bind the separate O24_RESULT grant and the facts behind it."""
+        row = next(row for row in self.inputs["link_recheck_authority"]["recheck_rights"]
+                   if (row["actor_ref"], row["action"]) == (REQUESTERS[label], "O24_RESULT"))
+        grant = recheck_authority.Grant(
+            reference or uuid4(), scope, recheck_authority.DISCLOSE, recheck_authority.ISSUER,
+            row["policy_revision"], recheck_authority.RESULT_FIELDS,
+            self.period(row["validity"], row["rights_revision"]),
+        )
+        self.recheck_grants[(recheck_authority.DISCLOSE, self.ex.actors[label].user_id)] = grant
+        self.register_disclosure(row, grant, link, RECHECK, label)
+        return grant
 
     def recheck(self, link, prior, *, label="requester", **overrides):
         request = overrides.pop("request", self.requests[label])
         args = {"link_id": link.pk, "key": str(uuid4()), "expected_link_revision": str(link.revision),
-                "prior_run_id": prior.pk} | overrides
+                "prior_run_id": prior.pk, "expected_prior_revision": str(prior.revision)} | overrides
         return recheck.request_explicit_recheck(request, **args)
 
     def staged(self, *, label="requester", disclose=True, shared=False):
@@ -829,7 +903,7 @@ class RecheckCases(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(self.runs(), 2)
         self.assertEqual(CommittedIntent.objects.filter(effect_id=run.pk).count(), 1)
-        self.assertEqual(self.disclosures(run, recheck.DISCLOSURE_OPERATION), (1, 1))
+        self.assertEqual(self.disclosures(run, recheck.DISCLOSURE_OPERATION), (2, 2))
 
     def test_reconcile_only_raises_unresolved_without_any_effect(self):
         _, prior, link = self.staged()
@@ -917,6 +991,16 @@ class RecheckCases(unittest.TestCase):
                     action=recheck_authority.EXECUTE)
 
         self.denied(clearance)
+
+        def disclosure_only():
+            with transaction.atomic():
+                reliance.require_recheck_clearance(
+                    self.requests["requester"], link_id=link.pk,
+                    expected_link_revision=str(link.revision), prior_run_id=prior.pk,
+                    action=recheck_authority.DISCLOSE)
+
+        # A valid result grant never substitutes for execution authority.
+        self.denied(disclosure_only)
         # Standalone Reviewer-only O35 behaviour is unchanged.
         invoice = self.context["invoice_v2"]
         with transaction.atomic():
@@ -1018,6 +1102,10 @@ class RecheckCases(unittest.TestCase):
         _, prior, _ = self.original_run()
         other = self.ex.version("IV-01")
         self.assertNotEqual(other.document_id, prior.invoice_document_id)
+        # The prior document is genuinely superseded too, so its run is STALE
+        # and only the same-document lineage requirement can refuse the pair.
+        self.successor()
+        self.assertEqual(self.assess(prior), freshness.STALE)
         self.successor(document=other)
         self.review("invoice_v2")
         link = self.linked(RECHECK)
@@ -1117,9 +1205,7 @@ class RecheckCases(unittest.TestCase):
         actor = self.ex.actors["requester"].user_id
         execute = self.recheck_grants[(recheck_authority.EXECUTE, actor)]
         # A later disclosure grant: same execution intent, new mandatory audit.
-        self.recheck_grants[(recheck_authority.DISCLOSE, actor)] = replace(
-            execute, reference=uuid4(), action=recheck_authority.DISCLOSE,
-            fields=recheck_authority.RESULT_FIELDS)
+        self.grant_recheck_disclosure(link, execute.scope)
         before, response = self.history(), None
         self.audit_insert("REVOKE")
         try:
@@ -1269,14 +1355,11 @@ class RecheckCases(unittest.TestCase):
         link, run, first = self.original_run(disclose=False)
         self.assertEqual(first, comparison.ACKNOWLEDGEMENT)
         receipt = CommittedIntent.objects.get(effect_id=run.pk)
-        execute = self.comparison_grants[comparison_authority.EXECUTE]
         key = str(uuid4())
         self.assertEqual(self.compare(link, ORIGINAL, key=key), comparison.ACKNOWLEDGEMENT)
         run = ComparisonRun.objects.filter(link_id=link.pk).order_by("-revision").first()
         runs = self.runs()
-        self.comparison_grants[comparison_authority.DISCLOSE] = replace(
-            execute, reference=uuid4(), action=comparison_authority.DISCLOSE,
-            fields=comparison_authority.RESULT_FIELDS)
+        self.grant_comparison_disclosure(link, ORIGINAL)
         before, response = self.history(), None
         self.audit_insert("REVOKE")
         try:
@@ -1295,13 +1378,513 @@ class RecheckCases(unittest.TestCase):
                          (comparison.DISCLOSURE_PURPOSE, "APPLIED", run.organization_id, run.actor_id,
                           run.membership_id, run.revision))
         self.assertNotEqual(CommittedIntent.objects.get(audit=audit).effect_id, run.pk)
-        # Replay reconciles the same audit; revoked disclosure returns nothing protected.
+        # Every replayed protected response is a new audited event; revoked
+        # disclosure returns nothing protected and records nothing.
         self.assert_result(self.compare(link, ORIGINAL, key=key), run)
+        self.assertEqual(self.disclosures(run, comparison.O23_DISCLOSURE), (2, 2))
         del self.comparison_grants[comparison_authority.DISCLOSE]
         self.assertEqual(self.compare(link, ORIGINAL, key=key), comparison.ACKNOWLEDGEMENT)
-        self.assertEqual(self.disclosures(run, comparison.O23_DISCLOSURE), (1, 1))
+        self.assertEqual(self.disclosures(run, comparison.O23_DISCLOSURE), (2, 2))
         self.assertEqual(self.runs(), runs)
         self.assertEqual(CommittedIntent.objects.filter(effect_id=run.pk).count(), 1)
         self.assertTrue(CommittedIntent.objects.filter(pk=receipt.pk).exists())
         evidence("original_disclosure_audit", run=run.pk, grant_independent=True,
                  disclosed_while_rejected=False, audits=self.disclosures(run, comparison.O23_DISCLOSURE))
+
+    # ------------------------------------- one audit per protected response
+
+    def events(self, run, operation):
+        audits = list(AuditDecisionRecord.objects.filter(
+            resource_id=run.pk, operation=operation, purpose=comparison.DISCLOSURE_PURPOSE,
+        ).order_by("recorded_at"))
+        return [(audit, CommittedIntent.objects.get(audit=audit)) for audit in audits]
+
+    def assert_three_events(self, name, run, operation, command, call):
+        first, second, third = call(), call(), call()
+        self.assertEqual(first, second)
+        self.assertEqual(first, third)
+        self.assertEqual(self.disclosures(run, operation), (3, 3))
+        events = self.events(run, operation)
+        self.assertEqual(len({receipt.effect_id for _, receipt in events}), 3)
+        self.assertEqual(len({receipt.key_digest for _, receipt in events}), 3)
+        self.assertEqual(len({receipt.payload_digest for _, receipt in events}), 3)
+        for audit, receipt in events:
+            self.assertEqual(audit.correlation_id, receipt.effect_id)
+            self.assertNotIn(receipt.effect_id, (run.pk, run.link_id))
+        # One execution effect with exactly one command receipt, unchanged.
+        self.assertEqual(CommittedIntent.objects.filter(effect_id=run.pk).count(), 1)
+        self.assertEqual(CommittedIntent.objects.get(effect_id=run.pk).audit.operation, command)
+        evidence(name, run=run.pk, command_receipts=1, disclosure_events=3, runs=self.runs(),
+                 event_ids=[receipt.effect_id for _, receipt in events])
+
+    def test_each_protected_o24_response_event_is_separately_audited(self):
+        _, prior, link = self.staged(disclose=False)
+        key = str(uuid4())
+        self.assertEqual(self.recheck(link, prior, key=key), recheck_authority.ACKNOWLEDGEMENT)
+        run = ComparisonRun.objects.get(link_id=link.pk)
+        self.grant_recheck_disclosure(link, self.recheck_grants[
+            (recheck_authority.EXECUTE, self.ex.actors["requester"].user_id)].scope)
+        runs = self.runs()
+        self.assert_three_events("o24_disclosure_events", run, recheck.DISCLOSURE_OPERATION,
+                                 recheck.OPERATION, lambda: self.recheck(link, prior, key=key))
+        self.assertEqual(self.runs(), runs)
+
+    def test_each_protected_o23_response_event_is_separately_audited(self):
+        link, _, _ = self.original_run(disclose=False)
+        key = str(uuid4())
+        self.assertEqual(self.compare(link, ORIGINAL, key=key), comparison.ACKNOWLEDGEMENT)
+        run = ComparisonRun.objects.filter(link_id=link.pk).order_by("-revision").first()
+        self.grant_comparison_disclosure(link, ORIGINAL)
+        runs = self.runs()
+        self.assert_three_events("o23_disclosure_events", run, comparison.O23_DISCLOSURE,
+                                 comparison.OPERATION, lambda: self.compare(link, ORIGINAL, key=key))
+        self.assertEqual(self.runs(), runs)
+
+    def test_rejected_replay_audit_fails_despite_an_earlier_audit(self):
+        original_link, _, link = self.staged()
+        prior = ComparisonRun.objects.get(link_id=original_link.pk)
+        key = str(uuid4())
+        self.recheck(link, prior, key=key)
+        run = ComparisonRun.objects.get(link_id=link.pk)
+        self.assertEqual(self.disclosures(run, recheck.DISCLOSURE_OPERATION), (1, 1))
+        before, response = self.history(), None
+        self.audit_insert("REVOKE")
+        try:
+            with self.assertRaises(Unavailable):
+                response = self.recheck(link, prior, key=key)
+        finally:
+            self.audit_insert("GRANT")
+        self.assertIsNone(response)
+        self.assert_preserved(before, self.history())
+        self.assertEqual(self.disclosures(run, recheck.DISCLOSURE_OPERATION), (1, 1))
+        self.assertEqual(CommittedIntent.objects.filter(effect_id=run.pk).count(), 1)
+        evidence("rejected_replay_disclosure", run=run.pk, committed_run_preserved=True)
+
+    def test_rejected_o23_replay_audit_fails_despite_an_earlier_audit(self):
+        link, _, _ = self.original_run(disclose=False)
+        key = str(uuid4())
+        self.compare(link, ORIGINAL, key=key)
+        run = ComparisonRun.objects.filter(link_id=link.pk).order_by("-revision").first()
+        self.grant_comparison_disclosure(link, ORIGINAL)
+        self.compare(link, ORIGINAL, key=key)
+        before, response = self.history(), None
+        self.audit_insert("REVOKE")
+        try:
+            with self.assertRaises(Unavailable):
+                response = self.compare(link, ORIGINAL, key=key)
+        finally:
+            self.audit_insert("GRANT")
+        self.assertIsNone(response)
+        self.assert_preserved(before, self.history())
+        self.assertEqual(self.disclosures(run, comparison.O23_DISCLOSURE), (1, 1))
+
+    # ------------------------------------- independent disclosure rights
+
+    def broken_disclosure(self, link, prior, *variants):
+        """Each altered fact denies the whole first response; the exact facts then succeed."""
+        key = (recheck_authority.DISCLOSE, self.ex.actors["requester"].user_id)
+        good = self.disclosure_rights[key]
+        for change in variants:
+            self.disclosure_rights[key] = None if change is None else replace(good, **change(good))
+            self.denied(self.recheck, link, prior)
+        self.disclosure_rights[key] = good
+        self.assertEqual(self.recheck(link, prior)["representation"], "DETAILED_COMPARISON")
+
+    def test_missing_source_disclosure_rights_deny(self):
+        _, prior, link = self.staged()
+
+        def source(index, **changes):
+            def change(good):
+                rows = list(good.sources)
+                rows[index] = replace(rows[index], **changes)
+                return {"sources": tuple(rows)}
+            return change
+
+        variants = [None, lambda g: {"sources": g.sources[:1]}, lambda g: {"sources": g.sources[::-1]}]
+        for index in (0, 1):
+            variants += [source(index, fields=("item_description", "uom")),
+                         source(index, selectors=("/fields/quantity",)),
+                         source(index, version_id=uuid4()), source(index, version_number=9),
+                         source(index, digest="0" * 64)]
+        self.broken_disclosure(link, prior, *variants)
+
+    def test_missing_derivative_result_right_denies(self):
+        _, prior, link = self.staged()
+        self.broken_disclosure(
+            link, prior,
+            lambda g: {"derivations": g.derivations - {"comparison_outcome"}},
+            lambda g: {"derivations": g.derivations | {"monetary_values"}},
+            lambda g: {"derivations": frozenset()},
+            lambda g: {"prohibited": g.prohibited - {"monetary_values"}},
+        )
+
+    def test_unauthorized_nested_representation_denies(self):
+        _, prior, link = self.staged()
+
+        def nested(field, value):
+            return lambda g: {"representation": tuple(
+                (name, value if name == field else keys) for name, keys in g.representation)}
+
+        self.broken_disclosure(
+            link, prior,
+            nested("differences", ("field", "invoice_value", "packing_list_value", "uom", "unit_price")),
+            nested("differences", ("field", "invoice_value", "packing_value", "uom")),
+            nested("scope", ("lot_ref", "shipment_ref")),
+            nested("source_versions", ("invoice_version_reference",)),
+            lambda g: {"representation": g.representation[:-1]},
+        )
+
+    def test_recipient_case_revision_and_audit_applicability_deny(self):
+        _, prior, link = self.staged()
+        self.broken_disclosure(
+            link, prior,
+            lambda g: {"case_visibility": "ANY_CASE_MEMBER"}, lambda g: {"case_id": uuid4()},
+            lambda g: {"organization_id": uuid4()}, lambda g: {"recipient_actor_id": g.recipient_actor_id + 1},
+            lambda g: {"recipient_person_id": uuid4()}, lambda g: {"identity_revision": 2},
+            lambda g: {"membership_id": uuid4()}, lambda g: {"membership_revision": 2},
+            lambda g: {"role": "REVIEWER"}, lambda g: {"grant_reference": uuid4()},
+            lambda g: {"action": comparison_authority.DISCLOSE}, lambda g: {"purpose": "other"},
+            lambda g: {"rights_revision": 2}, lambda g: {"scope_revision": 2},
+            lambda g: {"policy_revision": 2}, lambda g: {"mandatory_audit": False},
+            lambda g: {"validity": replace(g.validity, revoked=True)},
+            lambda g: {"validity": self.period(EXPIRED, 1)},
+        )
+
+    def test_o23_disclosure_rights_are_independently_qualified(self):
+        link, run, _ = self.original_run()
+        key = (comparison_authority.DISCLOSE, self.ex.actors["reviewer"].user_id)
+        good = self.disclosure_rights[key]
+        for facts in (None, replace(good, case_visibility="ANY_CASE_MEMBER"),
+                      replace(good, sources=good.sources[:1]),
+                      replace(good, sources=(replace(good.sources[0], selectors=()), good.sources[1])),
+                      replace(good, sources=(good.sources[0], replace(good.sources[1], digest="0" * 64))),
+                      replace(good, derivations=frozenset()), replace(good, representation=NESTED[:-1]),
+                      replace(good, mandatory_audit=False), replace(good, role="CONTRIBUTOR")):
+            self.disclosure_rights[key] = facts
+            self.denied(self.compare, link, ORIGINAL)
+        self.disclosure_rights[key] = good
+        # A grant held by a foreign actor, or one reference for both rights, denies.
+        grant = self.comparison_grants[comparison_authority.DISCLOSE]
+        self.comparison_grants[comparison_authority.DISCLOSE] = replace(
+            grant, scope=replace(grant.scope, actor_id=grant.scope.actor_id + 1))
+        self.denied(self.compare, link, ORIGINAL)
+        self.comparison_grants[comparison_authority.DISCLOSE] = grant
+        self.assertEqual(self.compare(link, ORIGINAL)["representation"], "DETAILED_COMPARISON")
+
+    def test_unauthorized_nested_response_content_is_denied(self):
+        _, prior, link = self.staged()
+        project = comparison.project
+        extra = {"field": "quantity", "invoice_value": 100, "packing_list_value": 100, "uom": "carton"}
+        for change in ({"differences": [extra | {"unit_price": 5}]}, {"differences": [extra]},
+                       {"scope": {"lot_ref": link_authority.M402_LOT, "shipment_ref": "x"}},
+                       {"freshness": freshness.STALE}, {"comparison_outcome": "POTENTIAL_DISCREPANCY"},
+                       {"source_versions": [str(link.invoice_version_id)]},
+                       {"current_reliance": "RELIABLE"}):
+            with patch.object(comparison, "project", side_effect=lambda run, change=change: project(run) | change):
+                self.denied(self.recheck, link, prior)
+        self.assertEqual(self.recheck(link, prior)["representation"], "DETAILED_COMPARISON")
+
+    # ---------------------------------------- canonical disclosure evidence
+
+    def reconstruct(self, audit, receipt, command_audit_id, grant, facts, response, link):
+        """Rebuild the 32 scalars from retained facts, rows and the response snapshot."""
+        validity = facts.validity
+        qualification = {
+            "encoding": "globiq.disclosure.qualification.v1", "purpose": "demo_result_disclosure",
+            "operation": audit.operation,
+            "grant": {"action": grant.action, "issuer": grant.issuer, "fields": sorted(grant.fields),
+                      "effective_at": grant.validity.effective_at.isoformat(),
+                      "expires_at": grant.validity.expires_at.isoformat()},
+            "rights": {
+                "action": facts.action, "purpose": facts.purpose,
+                "recipient_actor_id": facts.recipient_actor_id,
+                "recipient_person_id": str(facts.recipient_person_id),
+                "identity_revision": facts.identity_revision, "membership_id": str(facts.membership_id),
+                "membership_revision": facts.membership_revision, "role": str(facts.role),
+                "organization_id": str(facts.organization_id), "case_id": str(facts.case_id),
+                "case_visibility": facts.case_visibility,
+                "sources": [{"version_id": str(x.version_id), "version_number": x.version_number,
+                             "digest": x.digest, "fields": list(x.fields), "selectors": list(x.selectors)}
+                            for x in facts.sources],
+                "derivations": sorted(facts.derivations), "prohibited": sorted(facts.prohibited),
+                "representation": [[name, list(nested)] for name, nested in facts.representation],
+                "mandatory_audit": facts.mandatory_audit, "rights_revision": facts.rights_revision,
+                "scope_revision": facts.scope_revision, "policy_revision": facts.policy_revision,
+                "effective_at": validity.effective_at.isoformat(), "expires_at": validity.expires_at.isoformat(),
+            },
+        }
+        fields = (
+            receipt.effect_id, audit.resource_id, audit.resource_revision, command_audit_id, audit.actor_id,
+            audit.membership_id, audit.membership_revision, audit.organization_id, link.case_id, link.pk,
+            link.revision, link.invoice_version_id, link.packing_version_id, grant.reference,
+            grant.validity.revision, audit.policy_revision, *words(qualification),
+            *words({"encoding": "globiq.disclosure.snapshot.v1", "result": response}),
+        )
+        self.assertEqual(len(fields), 32)
+        return canonical_digest(2, fields)
+
+    def test_disclosure_evidence_is_reconstructable_from_qualified_facts(self):
+        original_link, prior, link = self.staged()
+        original_response_grant = self.comparison_grants[comparison_authority.DISCLOSE]
+        response = self.recheck(link, prior)
+        run = ComparisonRun.objects.get(link_id=link.pk)
+        actor = self.ex.actors["requester"].user_id
+        (audit, receipt), = self.events(run, recheck.DISCLOSURE_OPERATION)
+        command = CommittedIntent.objects.get(effect_id=run.pk)
+        grant = self.recheck_grants[(recheck_authority.DISCLOSE, actor)]
+        facts = self.disclosure_rights[(recheck_authority.DISCLOSE, actor)]
+        self.assertEqual(self.reconstruct(audit, receipt, command.audit_id, grant, facts, response, link),
+                         receipt.payload_digest)
+        # Any change to a qualified fact or to the returned snapshot is detected.
+        for changed in (response | {"freshness": freshness.STALE}, response | {"comparison_outcome": "NOT_RUN"}):
+            self.assertNotEqual(self.reconstruct(audit, receipt, command.audit_id, grant, facts, changed, link),
+                                receipt.payload_digest)
+        # The original O23 disclosure is reconstructable in the same way.
+        (o23_audit, o23_receipt), = self.events(prior, comparison.O23_DISCLOSURE)
+        o23_facts = self.disclosure_rights[(comparison_authority.DISCLOSE, self.ex.actors["reviewer"].user_id)]
+        self.assertEqual(self.reconstruct(
+            o23_audit, o23_receipt, CommittedIntent.objects.get(effect_id=prior.pk).audit_id,
+            original_response_grant, o23_facts, response | {
+                "comparison_id": f"cmp-syn-{prior.pk}",
+                "source_versions": [str(prior.invoice_version_id), str(prior.packing_version_id)],
+                "link_confirmation_id": str(original_link.pk),
+            }, original_link), o23_receipt.payload_digest)
+
+        # Same cardinality, different names or nesting, and changed freshness.
+        member = Membership.objects.get(pk=self.ex.actors["requester"].pk)
+
+        def digest(**changes):
+            args = {"event_id": receipt.effect_id, "command_audit_id": command.audit_id, "member": member,
+                    "run": run, "link": link, "grant": grant, "rights": facts,
+                    "operation": audit.operation, "result": response} | changes
+            return canonical_digest(comparison.DISCLOSURE_SCHEMA, comparison.disclosure_fields(**args))
+
+        base = digest()
+        self.assertEqual(base, receipt.payload_digest)
+        renamed = replace(grant, fields=(grant.fields - {"differences"}) | {"monetary_values"})
+        self.assertEqual(len(renamed.fields), len(grant.fields))
+        renested = replace(facts, representation=facts.representation[:-1] + (
+            ("differences", ("field", "invoice_value", "packing_value", "uom")),))
+        variants = {
+            "field_set": digest(grant=renamed), "nested_representation": digest(rights=renested),
+            "freshness": digest(result=response | {"freshness": freshness.STALE}),
+        }
+        for name, value in variants.items():
+            self.assertNotEqual(value, base, name)
+        # The qualification words and the snapshot words are separately bound.
+        stale = comparison.disclosure_fields(
+            event_id=receipt.effect_id, command_audit_id=command.audit_id, member=member, run=run, link=link,
+            grant=grant, rights=facts, operation=audit.operation,
+            result=response | {"freshness": freshness.STALE})
+        current = comparison.disclosure_fields(
+            event_id=receipt.effect_id, command_audit_id=command.audit_id, member=member, run=run, link=link,
+            grant=grant, rights=facts, operation=audit.operation, result=response)
+        self.assertEqual(stale[:24], current[:24])
+        self.assertNotEqual(stale[24:], current[24:])
+        evidence("canonical_disclosure_reconstructed", run=run.pk, event=receipt.effect_id,
+                 payload_digest=receipt.payload_digest, schema_version=2, scalars=32)
+
+    # ------------------------------------------------ effect-time clearance
+
+    def expire_hold_soon(self, key, seconds=12):
+        when = timezone.now() + timedelta(seconds=seconds)
+        self.hold_expiry[self.context[key].scope] = when
+        return when
+
+    def sleep_past(self, when):
+        while timezone.now() <= when:
+            sleep(0.05)
+
+    def blocked_until_hold_expires(self, lock, key, call):
+        """Block the command on a real PostgreSQL lock while its clearance expires."""
+        pids, announced = {}, Event()
+
+        def worker():
+            try:
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT pg_backend_pid()")
+                    pids["waiter"] = cursor.fetchone()[0]
+                announced.set()
+                return call()
+            finally:
+                connections.close_all()
+
+        before, runs = self.history(), self.runs()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with transaction.atomic(using="custody"):
+                with connections["custody"].cursor() as cursor:
+                    cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (lock,))
+                    cursor.execute("SELECT pg_backend_pid()")
+                    pids["holder"] = cursor.fetchone()[0]
+                expiry = self.expire_hold_soon(key)
+                future = pool.submit(worker)
+                self.assertTrue(announced.wait(30))
+                self.wait_for_blocker(pids["waiter"], pids["holder"], future)
+                # The wait was observed while the clearance was still current.
+                self.assertLess(timezone.now(), expiry)
+                self.sleep_past(expiry)
+            with self.assertRaises(Denied):
+                future.result(timeout=60)
+        self.assertEqual(self.runs(), runs)
+        self.assert_preserved(before, self.history())
+        del self.hold_expiry[self.context[key].scope]
+        return pids
+
+    def test_hold_expiring_during_the_sequence_lock_wait_denies(self):
+        _, prior, link = self.staged(disclose=False)
+        observed = {key: self.blocked_until_hold_expires(
+            f"globiq.comparison.sequence:{link.pk}", key, lambda: self.recheck(link, prior))
+            for key in ("invoice_v2", "packing")}
+        self.assertEqual(self.recheck(link, prior), recheck_authority.ACKNOWLEDGEMENT)
+        evidence("hold_expiry_after_sequence_lock", postgres_lock_wait_observed=True, endpoints=observed)
+
+    def test_hold_expiring_during_the_intent_lock_wait_denies_replay(self):
+        _, prior, link = self.staged()
+        key = str(uuid4())
+        self.recheck(link, prior, key=key)
+        actor = self.ex.actors["requester"].user_id
+        lock = f"globiq.audit.intent:{actor}:{sha256(key.encode('ascii')).hexdigest()}"
+        observed = {endpoint: self.blocked_until_hold_expires(
+            lock, endpoint, lambda: self.recheck(link, prior, key=key))
+            for endpoint in ("invoice_v2", "packing")}
+        evidence("hold_expiry_after_intent_lock", postgres_lock_wait_observed=True, endpoints=observed)
+
+    def test_hold_expiring_at_the_disclosure_intent_step_denies(self):
+        _, prior, link = self.staged()
+        locked = comparison.locked_receipt
+        for key in ("invoice_v2", "packing"):
+            expiry = self.expire_hold_soon(key)
+            reached = []
+
+            def delayed(intent):
+                receipt = locked(intent)
+                if intent.operation == recheck.DISCLOSURE_OPERATION and not reached:
+                    reached.append(timezone.now() < expiry)
+                    self.sleep_past(expiry)
+                return receipt
+
+            with patch.object(comparison, "locked_receipt", side_effect=delayed):
+                self.denied(self.recheck, link, prior)
+            self.assertEqual(reached, [True])
+            del self.hold_expiry[self.context[key].scope]
+        self.assertEqual(self.runs(), 1)
+
+    def test_replay_requires_current_clearance_on_both_endpoints(self):
+        _, prior, link = self.staged()
+        key = str(uuid4())
+        self.recheck(link, prior, key=key)
+        for endpoint in ("invoice_v2", "packing"):
+            scope = self.context[endpoint].scope
+            original = self.histories[scope]
+            for state in ("held", "unavailable"):
+                self.histories[scope] = next(h["id"] for h in self.context[endpoint].coverage["histories"]
+                                             if h["id"].endswith(state))
+                self.denied(self.recheck, link, prior, key=key)
+            self.histories[scope] = original
+            self.hold_expiry[scope] = timezone.now() - timedelta(seconds=1)
+            self.denied(self.recheck, link, prior, key=key)
+            del self.hold_expiry[scope]
+        self.assertEqual(self.recheck(link, prior, key=key)["representation"], "DETAILED_COMPARISON")
+
+    # --------------------------------- historical and successor dependencies
+
+    def test_wrong_expected_prior_revision_denies(self):
+        _, prior, link = self.staged()
+        for value in (str(prior.revision + 1), "0", "", "one", None, prior.revision):
+            self.denied(self.recheck, link, prior, expected_prior_revision=value)
+        self.assertEqual(self.runs(), 1)
+        self.assertEqual(self.recheck(link, prior)["representation"], "DETAILED_COMPARISON")
+
+    def dependencies(self, prior, link):
+        """Every committed receipt an explicit recheck depends on."""
+        original = VersionScopeLink.objects.get(pk=prior.link_id)
+        found = {"prior_run": CommittedIntent.objects.get(effect_id=prior.pk)}
+        for name, item in (("original", original), ("successor", link)):
+            found[f"{name}_link"] = CommittedIntent.objects.get(effect_id=item.pk)
+            for side in ("invoice", "packing"):
+                found[f"{name}_{side}_coverage"] = CommittedIntent.objects.get(
+                    effect_id=getattr(item, f"{side}_coverage_id"))
+                found[f"{name}_{side}_extraction"] = CommittedIntent.objects.get(
+                    effect_id=getattr(item, f"{side}_attempt_id"),
+                    audit__operation="accept_local_extraction_result")
+        return found
+
+    def fails_closed(self, prior, link, name):
+        before, runs = self.history(), self.runs()
+        with self.assertRaises((Denied, Unavailable), msg=name):
+            self.recheck(link, prior)
+        self.assertEqual(self.runs(), runs, name)
+        self.assert_preserved(before, self.history())
+
+    def test_duplicate_or_altered_committed_evidence_fails_closed(self):
+        _, prior, link = self.staged()
+        found = self.dependencies(prior, link)
+        for name, receipt in found.items():
+            receipts = CommittedIntent.objects.using("custody").filter(pk=receipt.pk)
+            receipts.update(payload_digest="0" * 64)
+            self.fails_closed(prior, link, f"altered {name}")
+            receipts.update(payload_digest=receipt.payload_digest)
+            # A second receipt for the same effect is ambiguous evidence.
+            row = AuditDecisionRecord.objects.using("custody").filter(pk=receipt.pk).values().get()
+            del row["recorded_at"]
+            row["id"] = uuid4()
+            copy = AuditDecisionRecord.objects.using("custody").create(**row)
+            duplicate = CommittedIntent.objects.using("custody").create(
+                audit=copy, actor_id=receipt.actor_id, key_digest=sha256(row["id"].bytes).hexdigest(),
+                payload_digest=receipt.payload_digest, effect_id=receipt.effect_id)
+            self.fails_closed(prior, link, f"duplicate {name}")
+            duplicate.delete(using="custody")
+            copy.delete(using="custody")
+        self.assertEqual(self.recheck(link, prior)["representation"], "DETAILED_COMPARISON")
+        evidence("committed_dependency_receipts", checked=sorted(found))
+
+    def altered(self, prior, link, name, model, pk, **changes):
+        rows = model.objects.using("custody").filter(pk=pk)
+        original = rows.values(*changes).get()
+        self.assertEqual(rows.update(**changes), 1)
+        self.fails_closed(prior, link, name)
+        rows.update(**original)
+
+    def test_wrong_review_decision_value_denies(self):
+        _, prior, link = self.staged()
+        for side in ("invoice", "packing"):
+            coverage = ScopeReviewCoverage.objects.get(pk=getattr(link, f"{side}_coverage_id"))
+            decision = coverage.scopereviewfielddecision_set.get(field_key="item_description")
+            self.altered(prior, link, f"{side} decision value", type(decision), decision.pk,
+                         confirmed_value="Another synthetic item")
+        self.assertEqual(self.recheck(link, prior)["representation"], "DETAILED_COMPARISON")
+
+    def test_wrong_attempt_candidate_selector_value_or_unit_denies(self):
+        _, prior, link = self.staged()
+        coverage = ScopeReviewCoverage.objects.get(pk=link.invoice_coverage_id)
+        decision = coverage.scopereviewfielddecision_set.get(field_key="item_description")
+        model = type(decision)
+        quantity = FieldCandidate.objects.get(attempt_id=link.invoice_attempt_id, field_key="quantity")
+        unrelated = FieldCandidate.objects.get(attempt_id=link.invoice_attempt_id, field_key="supplier_name")
+        # PostgreSQL itself refuses a wrong selector, a foreign candidate or
+        # attempt, and any change to a completed attempt.
+        for target, pk, change in (
+            (model, decision.pk, {"selector": "/fields/uom"}),
+            (model, decision.pk, {"candidate_id": unrelated.pk}),
+            (model, decision.pk, {"attempt_id": uuid4()}),
+            (ExtractionAttempt, link.invoice_attempt_id, {"result_digest": "0" * 64}),
+        ):
+            with self.assertRaises(DatabaseError), transaction.atomic(using="custody"):
+                target.objects.using("custody").filter(pk=pk).update(**change)
+        # Values the schema permits to change are caught by the product.
+        self.altered(prior, link, "value", FieldCandidate, quantity.pk, normalized_value=999)
+        self.altered(prior, link, "unit", FieldCandidate, quantity.pk, uom="pallet")
+        self.altered(prior, link, "unrelated candidate", FieldCandidate, unrelated.pk, raw_value="changed")
+        self.assertEqual(self.recheck(link, prior)["representation"], "DETAILED_COMPARISON")
+
+    def test_unqualified_predecessor_or_successor_version_evidence_denies(self):
+        _, prior, link = self.staged()
+        for name, version_id in (("predecessor", prior.invoice_version_id),
+                                 ("successor", link.invoice_version_id),
+                                 ("packing", link.packing_version_id)):
+            receipts = CommittedIntent.objects.using("custody").filter(effect_id=version_id)
+            row = receipts.values().get()
+            self.assertEqual(receipts.delete()[0], 1)
+            self.fails_closed(prior, link, name)
+            CommittedIntent.objects.using("custody").create(**row)
+        self.assertEqual(self.recheck(link, prior)["representation"], "DETAILED_COMPARISON")
