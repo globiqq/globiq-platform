@@ -1,0 +1,44 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "IS02_invoice_shipping_order_quantity",
+  "synthetic": true,
+  "pair_id": "invoice_shipping_order",
+  "intent": "The shipping order carries 12 against 10 invoiced.",
+  "tags": [
+    "quantity_discrepancy"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "so_qty12",
+      "file": "pdfs/so_qty12.pdf",
+      "sha256": "38ec5b264462d3e76bf11bae4c3bcc1ca15b481c7fec28c575cbbe294e6a6337",
+      "bytes": 12347,
+      "intended_document_type": "shipping_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "potential_mismatch",
+    "finding_outcomes": {
+      "IS-12:BK-R201": "MISMATCH"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

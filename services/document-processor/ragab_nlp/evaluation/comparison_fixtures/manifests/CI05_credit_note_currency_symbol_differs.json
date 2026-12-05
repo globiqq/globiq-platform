@@ -1,0 +1,45 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "CI05_credit_note_currency_symbol_differs",
+  "synthetic": true,
+  "pair_id": "credit_note_invoice",
+  "intent": "Credit note amounts use '$', the invoice '£': different currencies are never converted.",
+  "tags": [
+    "currency_differs"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "cn_dollar",
+      "file": "pdfs/cn_dollar.pdf",
+      "sha256": "3bc000016ab7bb24f99d4c407b3504ab1faf96db9204f6698796738f0aca154f",
+      "bytes": 12048,
+      "intended_document_type": "credit_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "not_comparable",
+    "finding_outcomes": {
+      "CI-04": "NOT_COMPARABLE",
+      "CI-05": "NOT_COMPARABLE"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

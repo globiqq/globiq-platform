@@ -1,0 +1,44 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "G06_grn_missing_po_reference",
+  "synthetic": true,
+  "pair_id": "grn_po",
+  "intent": "The GRN does not print a PO reference: the link reference is MISSING, nothing else may rescue the match.",
+  "tags": [
+    "missing_field"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "grn_no_po_ref",
+      "file": "pdfs/grn_no_po_ref.pdf",
+      "sha256": "0990bc4aa286f6c41ca3cb773f479c4eef9e5b843779aebb55e62519028b7540",
+      "bytes": 12983,
+      "intended_document_type": "goods_received_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "po_base",
+      "file": "pdfs/po_base.pdf",
+      "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "bytes": 14704,
+      "intended_document_type": "purchase_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "insufficient_data",
+    "finding_outcomes": {
+      "GP-01": "MISSING_VALUE"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

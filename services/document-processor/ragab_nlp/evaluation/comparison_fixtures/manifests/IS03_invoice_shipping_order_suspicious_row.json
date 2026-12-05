@@ -1,0 +1,42 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "IS03_invoice_shipping_order_suspicious_row",
+  "synthetic": true,
+  "pair_id": "invoice_shipping_order",
+  "intent": "A shipping-order row lacks its weight cell: table alignment is suspicious, so the row must not be trusted.",
+  "tags": [
+    "suspicious_table_row"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "so_missing_cell",
+      "file": "pdfs/so_missing_cell.pdf",
+      "sha256": "d89b9d87a80742d4cbf89d2a62a6e45c7593ff65a53dd9259988c8ae382fa134",
+      "bytes": 12158,
+      "intended_document_type": "shipping_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "insufficient_data",
+    "finding_outcomes": {}
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

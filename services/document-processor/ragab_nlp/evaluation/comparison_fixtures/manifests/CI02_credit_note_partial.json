@@ -1,0 +1,45 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "CI02_credit_note_partial",
+  "synthetic": true,
+  "pair_id": "credit_note_invoice",
+  "intent": "A partial credit (4 of 10 frames): legitimate, but never confirmed automatically.",
+  "tags": [
+    "partial_credit"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "cn_partial",
+      "file": "pdfs/cn_partial.pdf",
+      "sha256": "6e0ad86311501dad3da43e28ed0374e576d5d2fe9483fb14d10fdea5cb2253eb",
+      "bytes": 11071,
+      "intended_document_type": "credit_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "potential_mismatch",
+    "finding_outcomes": {
+      "CI-12:BK-R201": "REQUIRES_REVIEW",
+      "CI-05": "REQUIRES_REVIEW"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

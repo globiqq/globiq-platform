@@ -1,0 +1,27 @@
+{
+  "description": "UNVERIFIED dataset candidate pairs from the readiness audit package ('for Final doc comparison & Humen review/'), exercised in explicitly labelled EXPERIMENTAL mode. The audit folder is read only; its results are never modified. The relationship of every pair stays unverified (audit category 2 'documentary evidence' or 3 'similar, not confirmed'). `expected` is an INTENDED check written from the audit's own facts; `null` means 'no expectation: only report what the engine returns'.",
+  "audit_root_relative_to_project_parent": "for Final doc comparison & Humen review",
+  "cases": [
+    {"case_id": "DS01_S01_grn_po_clean", "audit_set": "S01", "pair_id": "grn_po",
+     "a": "validation_results/S01/A_goods_received_note__a6d6c5b1b2dcfb4e/07_output.json", "b": "validation_results/S01/B_purchase_order__fb04b7c0efac0201/07_output.json",
+     "intent": "Cleanest candidate (audit: lines identical, received = ordered).", "expected": {"eligibility": "eligible", "category": "matched_within_checked_scope", "finding_outcomes": {"GP-01": "MATCH"}}},
+    {"case_id": "DS02_S02_grn_po_partial_receipt", "audit_set": "S02", "pair_id": "grn_po",
+     "a": "validation_results/S02/A_goods_received_note__2889b6dd8e898260/07_output.json", "b": "validation_results/S02/B_purchase_order__8060eaed26b11c3b/07_output.json",
+     "intent": "Audit: a documented partial receipt (468 of 550).", "expected": {"eligibility": "eligible", "category": "potential_mismatch", "finding_outcomes": {"GP-01": "MATCH"}}},
+    {"case_id": "DS03_S03_invoice_refused", "audit_set": "S03", "pair_id": "invoice_packing_slip",
+     "a": "validation_results/S03/A_invoice__8ae1882b8f7d4caa/07_output.json", "b": "validation_results/S03/B_packing_slip__a5ca41c6deb14162/07_output.json",
+     "intent": "Audit: the invoice was safely refused by the classifier (0.2103 < 0.26): the refusal must be preserved.", "expected": {"eligibility": "refused", "refusal_codes": ["DOCUMENT_NOT_PROCESSED"]}},
+    {"case_id": "DS03alt_S03_alt_invoice_packing_slip", "audit_set": "S03", "pair_id": "invoice_packing_slip",
+     "a": "validation_results/S03/alt/A_invoice__7501ba655b1b42a6/07_output.json", "b": "validation_results/S03/alt/B_packing_slip__fc7356d31459ef49/07_output.json",
+     "intent": "Alternate pair added by the audit after the first invoice was refused.", "expected": null},
+    {"case_id": "DS04_S04_invoice_refused", "audit_set": "S04", "pair_id": "invoice_shipping_order",
+     "a": "validation_results/S04/A_invoice__384bb84dbe03d03d/07_output.json", "b": "validation_results/S04/B_shipping_order__77c26683921898af/07_output.json",
+     "intent": "Audit: invoice refused (0.213).", "expected": {"eligibility": "refused", "refusal_codes": ["DOCUMENT_NOT_PROCESSED"]}},
+    {"case_id": "DS04alt_S04_alt_invoice_refused", "audit_set": "S04", "pair_id": "invoice_shipping_order",
+     "a": "validation_results/S04/alt/A_invoice__aa4116efbcef2ec4/07_output.json", "b": "validation_results/S04/alt/B_shipping_order__594c70e717162502/07_output.json",
+     "intent": "Audit: alternate invoice also refused (0.2496); its shipping order has 15 unaligned rows.", "expected": {"eligibility": "refused", "refusal_codes": ["DOCUMENT_NOT_PROCESSED"]}},
+    {"case_id": "DS05_S05_invoice_shipping_order_uncertain_link", "audit_set": "S05", "pair_id": "invoice_shipping_order",
+     "a": "validation_results/S05/A_invoice__e6cc029a8311acc7/07_output.json", "b": "validation_results/S05/B_shipping_order__693b1b9d616afe4b__stage_cli_fallback/07_output.json",
+     "intent": "Audit category 3: same order id but a different issuer; the shipping order also has a lost row and a shifted column. It must NOT come out matched.", "expected": {"eligibility": "eligible", "not_category": "matched_within_checked_scope"}}
+  ]
+}

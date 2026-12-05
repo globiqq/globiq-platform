@@ -1,0 +1,588 @@
+{
+  "fixture_id": "cmp-fixtures-0.1",
+  "synthetic": true,
+  "documents": {
+    "po_base": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+    "po_classic": "622d2c17ea8a54bbb0c593e5b3ce4272bebf38b199b795ca78c5172ce4fb74e7",
+    "grn_base": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+    "grn_ordered_differs": "855f5ae54f730a23bdfddf32c77826cac780202097335f22de770c6e3241168f",
+    "grn_partial": "207e8ef051ded4fda346cc2c0576bd68ee875bd9402a51674885a712650076f5",
+    "grn_over": "809b60c0e52e8eb26034b449d27c652140c2b0e3dc67e382ed8fb039e624dd51",
+    "grn_no_po_ref": "0990bc4aa286f6c41ca3cb773f479c4eef9e5b843779aebb55e62519028b7540",
+    "grn_other_po_ref": "f5a8f828ff57af214b091bd48dfe330ca9a352d07a6506dcfde0499120a15ec4",
+    "grn_extra_item": "9565e263f63e30461650c5666d61f1b017269e5eca1354a80e25f3767fa61b3b",
+    "grn_ambiguous_dates": "ba744339dc78a92d0e32827477eeb54e17c45ba337a391d355782b01e9676a73",
+    "grn_missing_cell": "e34384d87cb37af210aa0766a91a1d2c3be0bdafd1018a4fb792062caf361870",
+    "inv_base": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+    "inv_uom_ea": "12adcf58be726ef7ce2be9d08e7f46dbfb7e773deb501b5923ba14bfa41cd76a",
+    "ps_base": "9f32da6198c80c95c91da51ed4100cb7e87290b7ef5a3fe1d908886f4fb8f570",
+    "ps_sidebar": "211e180a7d3f012d5e4706ddda197a59adf1598b3cf64912a675dcd40ddf3aad",
+    "ps_short9": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+    "ps_short_unexplained": "ea32a399a1bcf65e93d2a218f8d215ab9f998aba5a7b6a71399ca575812942f2",
+    "ps_partial": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+    "ps_second_shipment": "1e5fee232f0c44137e83083889ca8f6bbb7b589c89835ee8e70b906105b4fb5a",
+    "ps_uom_box": "62a1031f883f92f2d5655d247abbaf89bd8e86cbdc6438dd8f5d6ab197a28ce5",
+    "ps_no_link_refs": "d26714447f1a4f0a13d94c62c83b6a7b7d1fbf877a1297b101813d9f28c6e464",
+    "ps_weight": "14775355651e253bcd023d0c111e7dc0ac69d9be88c3aadebab79c0774128493",
+    "ps_weight_two_packages": "4e95cb9579f2ee73f57771c2c6beb6aea9af015ccf17f313b6be18131837b16e",
+    "so_base": "7e3b6f82df4e2a97f2d245820b826f135f77450445733a078f2c3cb3e25a322f",
+    "so_qty12": "38ec5b264462d3e76bf11bae4c3bcc1ca15b481c7fec28c575cbbe294e6a6337",
+    "so_missing_cell": "d89b9d87a80742d4cbf89d2a62a6e45c7593ff65a53dd9259988c8ae382fa134",
+    "cn_full": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+    "cn_partial": "6e0ad86311501dad3da43e28ed0374e576d5d2fe9483fb14d10fdea5cb2253eb",
+    "cn_over": "8210fbda5043952cae6628885589334d11dd8ae5c5658d60dd4188c4ccb58f36",
+    "cn_other_invoice": "dcc64e68d47f1dedad7a7aa006cbbc2ecf3d7b2ead1555b3c02a2e7f94c28f87",
+    "cn_dollar": "3bc000016ab7bb24f99d4c407b3504ab1faf96db9204f6698796738f0aca154f",
+    "REFUSED_DEMO_D": "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7"
+  },
+  "cases": [
+    {
+      "case_id": "G01_grn_po_matched",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "grn_base",
+        "po_base"
+      ],
+      "sha256": [
+        "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "matching",
+        "same_template"
+      ]
+    },
+    {
+      "case_id": "G02_grn_po_different_layouts",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "grn_base",
+        "po_classic"
+      ],
+      "sha256": [
+        "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+        "622d2c17ea8a54bbb0c593e5b3ce4272bebf38b199b795ca78c5172ce4fb74e7"
+      ],
+      "tags": [
+        "matching",
+        "different_layouts"
+      ]
+    },
+    {
+      "case_id": "G03_grn_ordered_quantity_differs",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "grn_ordered_differs",
+        "po_base"
+      ],
+      "sha256": [
+        "855f5ae54f730a23bdfddf32c77826cac780202097335f22de770c6e3241168f",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "quantity_discrepancy"
+      ]
+    },
+    {
+      "case_id": "G04_grn_partial_receipt",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "grn_partial",
+        "po_base"
+      ],
+      "sha256": [
+        "207e8ef051ded4fda346cc2c0576bd68ee875bd9402a51674885a712650076f5",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "partial_receipt"
+      ]
+    },
+    {
+      "case_id": "G05_grn_over_receipt",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "grn_over",
+        "po_base"
+      ],
+      "sha256": [
+        "809b60c0e52e8eb26034b449d27c652140c2b0e3dc67e382ed8fb039e624dd51",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "over_receipt"
+      ]
+    },
+    {
+      "case_id": "G06_grn_missing_po_reference",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "grn_no_po_ref",
+        "po_base"
+      ],
+      "sha256": [
+        "0990bc4aa286f6c41ca3cb773f479c4eef9e5b843779aebb55e62519028b7540",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "missing_field"
+      ]
+    },
+    {
+      "case_id": "G07_grn_other_po_reference",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "grn_other_po_ref",
+        "po_base"
+      ],
+      "sha256": [
+        "f5a8f828ff57af214b091bd48dfe330ca9a352d07a6506dcfde0499120a15ec4",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "assumption_is_not_proof"
+      ]
+    },
+    {
+      "case_id": "G08_grn_item_not_on_po",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "grn_extra_item",
+        "po_base"
+      ],
+      "sha256": [
+        "9565e263f63e30461650c5666d61f1b017269e5eca1354a80e25f3767fa61b3b",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "item_coverage"
+      ]
+    },
+    {
+      "case_id": "G09_grn_ambiguous_dates",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "grn_ambiguous_dates",
+        "po_base"
+      ],
+      "sha256": [
+        "ba744339dc78a92d0e32827477eeb54e17c45ba337a391d355782b01e9676a73",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "ambiguous_values"
+      ]
+    },
+    {
+      "case_id": "G10_grn_suspicious_table_row",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "grn_missing_cell",
+        "po_base"
+      ],
+      "sha256": [
+        "e34384d87cb37af210aa0766a91a1d2c3be0bdafd1018a4fb792062caf361870",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "suspicious_table_row"
+      ]
+    },
+    {
+      "case_id": "G11_refused_document",
+      "pair_id": "grn_po",
+      "relationship": "fixture",
+      "documents": [
+        "REFUSED_DEMO_D",
+        "po_base"
+      ],
+      "sha256": [
+        "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "classifier_refusal"
+      ]
+    },
+    {
+      "case_id": "G12_unsupported_combination",
+      "pair_id": null,
+      "relationship": "fixture",
+      "documents": [
+        "po_base",
+        "inv_base"
+      ],
+      "sha256": [
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+      ],
+      "tags": [
+        "unsupported_pair"
+      ]
+    },
+    {
+      "case_id": "G13_unresolved_relationship",
+      "pair_id": "grn_po",
+      "relationship": "none",
+      "documents": [
+        "grn_base",
+        "po_base"
+      ],
+      "sha256": [
+        "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "unresolved_relationship"
+      ]
+    },
+    {
+      "case_id": "IP01_invoice_packing_same_template",
+      "pair_id": "invoice_packing_slip",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "ps_base"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "9f32da6198c80c95c91da51ed4100cb7e87290b7ef5a3fe1d908886f4fb8f570"
+      ],
+      "tags": [
+        "matching",
+        "same_template"
+      ]
+    },
+    {
+      "case_id": "IP02_invoice_packing_different_layouts",
+      "pair_id": "invoice_packing_slip",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "ps_sidebar"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "211e180a7d3f012d5e4706ddda197a59adf1598b3cf64912a675dcd40ddf3aad"
+      ],
+      "tags": [
+        "matching",
+        "different_layouts"
+      ]
+    },
+    {
+      "case_id": "IP03_invoice_packing_quantity_discrepancy",
+      "pair_id": "invoice_packing_slip",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "ps_short9"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a"
+      ],
+      "tags": [
+        "quantity_discrepancy"
+      ]
+    },
+    {
+      "case_id": "IP03b_invoice_packing_short_shipment_no_backorder",
+      "pair_id": "invoice_packing_slip",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "ps_short_unexplained"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "ea32a399a1bcf65e93d2a218f8d215ab9f998aba5a7b6a71399ca575812942f2"
+      ],
+      "tags": [
+        "short_shipment"
+      ]
+    },
+    {
+      "case_id": "IP04_invoice_packing_partial_shipment",
+      "pair_id": "invoice_packing_slip",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "ps_partial"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143"
+      ],
+      "tags": [
+        "partial_shipment"
+      ]
+    },
+    {
+      "case_id": "IP05_invoice_packing_different_uom",
+      "pair_id": "invoice_packing_slip",
+      "relationship": "fixture",
+      "documents": [
+        "inv_uom_ea",
+        "ps_uom_box"
+      ],
+      "sha256": [
+        "12adcf58be726ef7ce2be9d08e7f46dbfb7e773deb501b5923ba14bfa41cd76a",
+        "62a1031f883f92f2d5655d247abbaf89bd8e86cbdc6438dd8f5d6ab197a28ce5"
+      ],
+      "tags": [
+        "different_uom"
+      ]
+    },
+    {
+      "case_id": "IP06_invoice_packing_missing_link_references",
+      "pair_id": "invoice_packing_slip",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "ps_no_link_refs"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "d26714447f1a4f0a13d94c62c83b6a7b7d1fbf877a1297b101813d9f28c6e464"
+      ],
+      "tags": [
+        "missing_field"
+      ]
+    },
+    {
+      "case_id": "IP07a_invoice_with_first_packing_slip",
+      "pair_id": "invoice_packing_slip",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "ps_partial"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143"
+      ],
+      "tags": [
+        "one_to_many"
+      ]
+    },
+    {
+      "case_id": "IP07b_invoice_with_second_packing_slip",
+      "pair_id": "invoice_packing_slip",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "ps_second_shipment"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "1e5fee232f0c44137e83083889ca8f6bbb7b589c89835ee8e70b906105b4fb5a"
+      ],
+      "tags": [
+        "one_to_many"
+      ]
+    },
+    {
+      "case_id": "IS01_invoice_shipping_order_matched",
+      "pair_id": "invoice_shipping_order",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "so_base"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "7e3b6f82df4e2a97f2d245820b826f135f77450445733a078f2c3cb3e25a322f"
+      ],
+      "tags": [
+        "matching"
+      ]
+    },
+    {
+      "case_id": "IS02_invoice_shipping_order_quantity",
+      "pair_id": "invoice_shipping_order",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "so_qty12"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "38ec5b264462d3e76bf11bae4c3bcc1ca15b481c7fec28c575cbbe294e6a6337"
+      ],
+      "tags": [
+        "quantity_discrepancy"
+      ]
+    },
+    {
+      "case_id": "IS03_invoice_shipping_order_suspicious_row",
+      "pair_id": "invoice_shipping_order",
+      "relationship": "fixture",
+      "documents": [
+        "inv_base",
+        "so_missing_cell"
+      ],
+      "sha256": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "d89b9d87a80742d4cbf89d2a62a6e45c7593ff65a53dd9259988c8ae382fa134"
+      ],
+      "tags": [
+        "suspicious_table_row"
+      ]
+    },
+    {
+      "case_id": "PS01_packing_shipping_order_matched",
+      "pair_id": "packing_slip_shipping_order",
+      "relationship": "fixture",
+      "documents": [
+        "ps_weight",
+        "so_base"
+      ],
+      "sha256": [
+        "14775355651e253bcd023d0c111e7dc0ac69d9be88c3aadebab79c0774128493",
+        "7e3b6f82df4e2a97f2d245820b826f135f77450445733a078f2c3cb3e25a322f"
+      ],
+      "tags": [
+        "matching"
+      ]
+    },
+    {
+      "case_id": "PS02_packing_shipping_order_packages_and_weight",
+      "pair_id": "packing_slip_shipping_order",
+      "relationship": "fixture",
+      "documents": [
+        "ps_weight_two_packages",
+        "so_base"
+      ],
+      "sha256": [
+        "4e95cb9579f2ee73f57771c2c6beb6aea9af015ccf17f313b6be18131837b16e",
+        "7e3b6f82df4e2a97f2d245820b826f135f77450445733a078f2c3cb3e25a322f"
+      ],
+      "tags": [
+        "package_data"
+      ]
+    },
+    {
+      "case_id": "PS03_packing_shipping_order_partial",
+      "pair_id": "packing_slip_shipping_order",
+      "relationship": "fixture",
+      "documents": [
+        "ps_partial",
+        "so_base"
+      ],
+      "sha256": [
+        "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+        "7e3b6f82df4e2a97f2d245820b826f135f77450445733a078f2c3cb3e25a322f"
+      ],
+      "tags": [
+        "partial_shipment"
+      ]
+    },
+    {
+      "case_id": "CI01_credit_note_full",
+      "pair_id": "credit_note_invoice",
+      "relationship": "fixture",
+      "documents": [
+        "cn_full",
+        "inv_base"
+      ],
+      "sha256": [
+        "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+      ],
+      "tags": [
+        "matching"
+      ]
+    },
+    {
+      "case_id": "CI02_credit_note_partial",
+      "pair_id": "credit_note_invoice",
+      "relationship": "fixture",
+      "documents": [
+        "cn_partial",
+        "inv_base"
+      ],
+      "sha256": [
+        "6e0ad86311501dad3da43e28ed0374e576d5d2fe9483fb14d10fdea5cb2253eb",
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+      ],
+      "tags": [
+        "partial_credit"
+      ]
+    },
+    {
+      "case_id": "CI03_credit_note_exceeds_invoice",
+      "pair_id": "credit_note_invoice",
+      "relationship": "fixture",
+      "documents": [
+        "cn_over",
+        "inv_base"
+      ],
+      "sha256": [
+        "8210fbda5043952cae6628885589334d11dd8ae5c5658d60dd4188c4ccb58f36",
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+      ],
+      "tags": [
+        "credit_exceeds_invoice"
+      ]
+    },
+    {
+      "case_id": "CI04_credit_note_other_invoice_reference",
+      "pair_id": "credit_note_invoice",
+      "relationship": "fixture",
+      "documents": [
+        "cn_other_invoice",
+        "inv_base"
+      ],
+      "sha256": [
+        "dcc64e68d47f1dedad7a7aa006cbbc2ecf3d7b2ead1555b3c02a2e7f94c28f87",
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+      ],
+      "tags": [
+        "assumption_is_not_proof"
+      ]
+    },
+    {
+      "case_id": "CI05_credit_note_currency_symbol_differs",
+      "pair_id": "credit_note_invoice",
+      "relationship": "fixture",
+      "documents": [
+        "cn_dollar",
+        "inv_base"
+      ],
+      "sha256": [
+        "3bc000016ab7bb24f99d4c407b3504ab1faf96db9204f6698796738f0aca154f",
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+      ],
+      "tags": [
+        "currency_differs"
+      ]
+    },
+    {
+      "case_id": "U02_unsupported_credit_note_po",
+      "pair_id": null,
+      "relationship": "fixture",
+      "documents": [
+        "cn_full",
+        "po_base"
+      ],
+      "sha256": [
+        "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ],
+      "tags": [
+        "unsupported_pair"
+      ]
+    }
+  ]
+}

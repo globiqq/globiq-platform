@@ -1,0 +1,42 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "G10_grn_suspicious_table_row",
+  "synthetic": true,
+  "pair_id": "grn_po",
+  "intent": "A GRN row lacks its Received cell: the table row is suspicious and must not be called matched.",
+  "tags": [
+    "suspicious_table_row"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "grn_missing_cell",
+      "file": "pdfs/grn_missing_cell.pdf",
+      "sha256": "e34384d87cb37af210aa0766a91a1d2c3be0bdafd1018a4fb792062caf361870",
+      "bytes": 13189,
+      "intended_document_type": "goods_received_note",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "po_base",
+      "file": "pdfs/po_base.pdf",
+      "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "bytes": 14704,
+      "intended_document_type": "purchase_order",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "insufficient_data",
+    "finding_outcomes": {}
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}

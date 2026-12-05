@@ -1,0 +1,48 @@
+{
+  "manifest_version": "1.0",
+  "fixture_id": "cmp-fixtures-0.1",
+  "case_id": "IP01_invoice_packing_same_template",
+  "synthetic": true,
+  "pair_id": "invoice_packing_slip",
+  "intent": "Matching invoice and packing slip printed with the SAME visual template.",
+  "tags": [
+    "matching",
+    "same_template"
+  ],
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values."
+  },
+  "documents": [
+    {
+      "role": "first",
+      "doc_id": "inv_base",
+      "file": "pdfs/inv_base.pdf",
+      "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "bytes": 14657,
+      "intended_document_type": "invoice",
+      "synthetic": true
+    },
+    {
+      "role": "second",
+      "doc_id": "ps_base",
+      "file": "pdfs/ps_base.pdf",
+      "sha256": "9f32da6198c80c95c91da51ed4100cb7e87290b7ef5a3fe1d908886f4fb8f570",
+      "bytes": 12238,
+      "intended_document_type": "packing_slip",
+      "synthetic": true
+    }
+  ],
+  "expected": {
+    "eligibility": "eligible",
+    "refusal_codes": [],
+    "category": "matched_within_checked_scope",
+    "finding_outcomes": {
+      "IP-01": "MATCH",
+      "IP-02": "MATCH",
+      "IP-12:BK-R201": "MATCH",
+      "IP-12:HL-K330": "MATCH"
+    }
+  },
+  "expected_note": "INTENDED result written before running anything; run_comparison_cases.py reports every difference from what the engine really returned."
+}
