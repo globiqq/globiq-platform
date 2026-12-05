@@ -101,21 +101,65 @@ NO_COVERAGE_RECEIPT = (
     "        if not CommittedIntent.objects.filter(\n",
     "        if False and not CommittedIntent.objects.filter(\n",
 )
-NO_PRIOR_LINK_IDENTITY = (
-    "recheck",
-    "    if prior is None or prior.link_id == link.pk:\n",
-    "    if prior is None:\n",
+NO_PRIOR_RECEIPT = (
+    "services",
+    '    _projection_receipt(effect=run, actor_id=run.actor_id, membership_id=run.membership_id,\n'
+    '                        membership_revision=run.membership_revision, operation=OPERATION, purpose=PURPOSE,\n'
+    '                        resource_id=link.pk, resource_revision=link.revision, effect_revision=run.revision,\n'
+    '                        payload=canonical_digest(schema, fields))\n'
+    '    qualified = ("MATCHED", [])\n',
+    '    None and _projection_receipt(effect=run, actor_id=run.actor_id, membership_id=run.membership_id,\n'
+    '                        membership_revision=run.membership_revision, operation=OPERATION, purpose=PURPOSE,\n'
+    '                        resource_id=link.pk, resource_revision=link.revision, effect_revision=run.revision,\n'
+    '                        payload=canonical_digest(schema, fields))\n'
+    '    qualified = ("MATCHED", [])\n',
 )
+NO_SUCCESSOR_LINEAGE = (
+    "recheck",
+    "            != (link.invoice_document_id, link.packing_document_id, link.packing_version_id)):\n",
+    "            != (prior.invoice_document_id, prior.packing_document_id, prior.packing_version_id)):\n",
+)
+NO_SUCCESSOR_LINK_RECEIPT = (
+    "recheck",
+    "    comparison._committed_link_effect(link)\n",
+    "    None and comparison._committed_link_effect(link)\n",
+)
+NO_GRANT_FIELD_SET = (
+    "recheck",
+    "            or type(grant.fields) is not frozenset or grant.fields != fields\n",
+    "",
+)
+EXECUTE_ONLY_DISCLOSES = (
+    "recheck",
+    "                    return dict(authority.ACKNOWLEDGEMENT)\n",
+    "                    return comparison.project(run)\n",
+)
+NO_VERSION_NUMBER = (
+    "links",
+    "    if ((version.fixture_id, version.digest, version.number, version.document.family)\n",
+    "    if ((version.fixture_id, version.digest, number, version.document.family)\n",
+)
+# The first five approved checks are: prior O23 receipt, successor lineage,
+# profile operation gate, O24 result field set and per-endpoint version number.
 MUTANTS = (
+    ("prior_o23_receipt_unchecked", NO_PRIOR_RECEIPT, "test_missing_original_comparison_receipt_denies"),
+    ("successor_lineage_unchecked", NO_SUCCESSOR_LINEAGE,
+     "test_prior_run_from_another_invoice_document_is_denied"),
+    ("profile_operation_gate_removed", "permits", "test_wrong_profile_operation_is_denied_for_both_pairs"),
+    ("grant_field_set_unchecked", NO_GRANT_FIELD_SET,
+     "test_missing_or_revoked_execution_rights_deny_without_effect"),
+    ("execute_only_discloses", EXECUTE_ONLY_DISCLOSES,
+     "test_execute_only_recheck_returns_the_non_disclosing_acknowledgement"),
+    ("version_number_unqualified", NO_VERSION_NUMBER,
+     "test_endpoint_version_number_must_match_the_registered_pair"),
     ("disclosure_audit_not_committed", NO_DISCLOSURE_AUDIT,
      "test_disclosure_audit_is_committed_before_the_protected_result"),
     ("hold_clearance_removed", NO_HOLD_CLEARANCE, "test_held_and_unknown_o35_deny_the_recheck"),
     ("shared_grant_reference_allowed", NO_SHARED_REFERENCE_GUARD,
      "test_shared_reference_and_foreign_recipient_disclosure_deny"),
-    ("coverage_receipt_unchecked", NO_COVERAGE_RECEIPT,
-     "test_missing_committed_coverage_receipt_denies"),
-    ("prior_link_identity_unchecked", NO_PRIOR_LINK_IDENTITY,
-     "test_old_v1_link_is_never_qualified_for_the_successor_pair"),
+    ("coverage_receipt_unchecked", NO_COVERAGE_RECEIPT, "test_missing_committed_coverage_receipt_denies"),
+    ("successor_link_receipt_unchecked", NO_SUCCESSOR_LINK_RECEIPT,
+     "test_missing_successor_link_receipt_denies"),
     ("historical_reconstruction_skipped", "qualify_original_run",
      "test_missing_or_inconsistent_historical_custody_denies"),
 )
@@ -211,12 +255,18 @@ def qualified_product():
 
 def apply_mutant(stack, spec):
     from globiq.capabilities.trade_execution.comparison import recheck, services
+    from globiq.capabilities.trade_execution.links import services as links
+    from globiq.platform.authorization import link_authority
 
+    if spec == "permits":
+        stack.enter_context(patch.object(link_authority.LinkProfile, "permits",
+                                         lambda self, operation: True))
+        return
     if spec == "qualify_original_run":
         stack.enter_context(patch.object(services, "qualify_original_run", return_value=None))
         return
     target, old, new = spec
-    module = recheck if target == "recheck" else services
+    module = {"recheck": recheck, "services": services, "links": links}[target]
     source = Path(module.__file__).read_text(encoding="utf-8")
     need(source.count(old) == 1, f"Mutant anchor is not unique in {target}")
     namespace = {"__name__": module.__name__, "__package__": module.__package__,
@@ -326,8 +376,9 @@ def exercise(cluster, root, inputs):
         killed = []
         for name, spec, test in MUTANTS:
             outcome = run_cases([test], mutant=name)
-            dead = outcome.testsRun == 1 and not outcome.skipped and bool(
-                outcome.failures or outcome.errors)
+            # Only an assertion failure counts. An unrelated error never kills a mutant.
+            dead = (outcome.testsRun == 1 and not outcome.skipped and bool(outcome.failures)
+                    and not outcome.errors)
             detail = (outcome.failures or outcome.errors)
             first = detail[0][1].strip().splitlines()[-1][:300] if detail else None
             print(json.dumps({"mutant": name, "test": test, "killed": dead,

@@ -17,13 +17,14 @@ from dataclasses import replace
 from datetime import timedelta
 import json
 from threading import Event
+from time import monotonic, sleep
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from uuid import uuid4
 
 from django.contrib.auth import get_user_model
-from django.db import DatabaseError, connections, transaction
+from django.db import DatabaseError, connection, connections, transaction
 from django.utils import timezone
 
 from extraction_cases import ExtractionCases
@@ -37,6 +38,7 @@ from globiq.capabilities.trade_execution.documents.scope_review_models import Sc
 from globiq.capabilities.trade_execution.documents.staging import EXTRACTION_FIXTURES
 from globiq.capabilities.trade_execution.links import services as link_services
 from globiq.capabilities.trade_execution.links.models import VersionScopeLink
+from globiq.platform.audit.intents import IntentConflict
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
 from globiq.platform.audit.services import Unavailable
 from globiq.platform.authorization import case_authority, comparison_authority
@@ -45,10 +47,11 @@ from globiq.platform.authorization.review_authority import PersonBinding, Validi
 from globiq.platform.decision_qualification import authority as hold_source
 from globiq.platform.decision_qualification import services as reliance
 from globiq.platform.identity.membership.models import Membership
-from globiq.platform.identity.membership.services import Denied
+from globiq.platform.identity.membership.services import Denied, users_locked
 from globiq.platform.identity.models import AccountSecurity, Person
-from globiq.platform.identity.services import revoke_all, session_digest
+from globiq.platform.identity.services import resolve, revoke_all, session_digest
 from scope_review_cases import snapshot
+from wp_m2_01 import RUNNER
 
 # Artifact identity reference -> disposable actor label. Each label is a
 # distinct account with its own qualified Person, so maker-checker
@@ -70,6 +73,8 @@ ORIGINAL, RECHECK = link_authority.M402_ORIGINAL, link_authority.M402_RECHECK
 PAIR_ENDPOINTS = {ORIGINAL.pair_ref: ("invoice_v1", "packing"), RECHECK.pair_ref: ("invoice_v2", "packing")}
 GROWN_BY_INTAKE = {"identity_documentversion", "identity_uploadintent", "identity_document",
                    "identity_auditdecisionrecord", "identity_committedintent"}
+# Extracting the successor legitimately adds its own attempt and candidates.
+GROWN_BY_SUCCESSOR = GROWN_BY_INTAKE | {"identity_extractionattempt", "identity_fieldcandidate"}
 EXPIRED = {"effective_offset_seconds": -600, "expiry_offset_seconds": -300, "revoked": False}
 
 
@@ -130,6 +135,7 @@ class RecheckCases(unittest.TestCase):
         upload = self.ex.source.intake.opened("PV-01", family=Family.PACKING, client=client)
         self.assertEqual(self.ex.source.intake.finish(upload, client=client).status_code, 204)
         packing = DocumentVersion.objects.get(intent_id=upload)
+        self.org = invoice.organization_id
         self.case_grant(invoice, None)
         for label in REQUESTERS:
             member = self.ex.actors[label]
@@ -278,8 +284,8 @@ class RecheckCases(unittest.TestCase):
         return item if item is not None and item.scope == scope else None
 
     def recheck_grant(self, scope, action):
-        item = self.recheck_grants.get((action, scope.actor_id))
-        return item if item is not None and item.scope == scope else None
+        """Return the issued record unfiltered so the product qualifies its scope."""
+        return self.recheck_grants.get((action, scope.actor_id))
 
     def original_execution(self, run_id):
         return self.custody.get(run_id)
@@ -354,14 +360,14 @@ class RecheckCases(unittest.TestCase):
             (link.invoice_coverage_id, link.packing_coverage_id), comparison.PURPOSE, RULE_ID, RULE_VERSION,
         )
 
-    def provision_comparison(self, link, profile, *, disclose=True, shared=False):
+    def provision_comparison(self, link, profile, *, disclose=True, shared=False, rows_of=None):
         """Bind the independent O23 execution and optional O23_RESULT grants.
 
         An execution grant discloses nothing, so its product `fields` is the
         empty set; the artifact's execute-only response fields are the
         non-disclosing acknowledgement, which is asserted rather than granted.
         """
-        rows = self.rows_for(profile)
+        rows = self.rows_for(rows_of or profile)
         scope = self.comparison_scope(link, profile)
         self.assertEqual(frozenset(rows["O23"]["allowed_result_fields"]),
                          comparison.ACKNOWLEDGEMENT_FIELDS)
@@ -410,13 +416,13 @@ class RecheckCases(unittest.TestCase):
             self.retain_custody(run, ORIGINAL, disclose=disclose)
         return link, run, result
 
-    def successor(self):
+    def successor(self, *, document=None):
         """Intake, extract and bind the approved successor invoice version.
 
         The successor carries its own independent maker, who is neither the
         predecessor's maker nor the qualified reviewer.
         """
-        invoice = self.context["invoice_v1"].version
+        invoice = document or self.context["invoice_v1"].version
         self.ex.source.intake.allow("IV-02", actor="maker_v2")
         client = self.ex.source.intake.login("maker_v2")
         upload = self.ex.source.intake.opened(
@@ -517,7 +523,32 @@ class RecheckCases(unittest.TestCase):
                 self.assertEqual(after[table], rows, table)
 
     def runs(self):
-        return ComparisonRun.objects.count()
+        """Comparison runs of this case's own isolated tenant only."""
+        return ComparisonRun.objects.filter(organization_id=self.org).count()
+
+    def links(self):
+        return VersionScopeLink.objects.filter(organization_id=self.org).count()
+
+    def coverages(self):
+        return ScopeReviewCoverage.objects.filter(organization_id=self.org).count()
+
+    def audit_insert(self, verb):
+        self.cluster.verify_receipt(self.cluster.receipt)
+        preposition = "FROM" if verb == "REVOKE" else "TO"
+        self.cluster.admin(f"{verb} INSERT ON proof.identity_auditdecisionrecord {preposition} {RUNNER}",
+                           database=self.cluster.name)
+
+    def wait_for_blocker(self, waiter, holder, future):
+        """Observe the PostgreSQL blocking relationship; never infer it from timing."""
+        self.assertNotEqual(waiter, holder)
+        end = monotonic() + 15
+        with connections["custody"].cursor() as cursor:
+            while monotonic() < end and not future.done():
+                cursor.execute("SELECT pg_blocking_pids(%s)", (waiter,))
+                if holder in cursor.fetchone()[0]:
+                    return
+                sleep(0.01)
+        self.fail("No PostgreSQL lock wait was observed")
 
     def denied(self, call, *args, exception=Denied, **kwargs):
         before, runs = self.history(), self.runs()
@@ -564,7 +595,7 @@ class RecheckCases(unittest.TestCase):
         self.assertEqual(self.disclosures(run, comparison.O23_DISCLOSURE), (1, 1))
         # Exactly one command receipt per committed comparison effect.
         self.assertEqual(CommittedIntent.objects.filter(effect_id=run.pk).count(), 1)
-        self.assertEqual(self.assess(run)[1], freshness.CURRENT)
+        self.assertEqual(self.assess(run), freshness.CURRENT)
         evidence("original_o23", run=run.pk, link=link.pk, outcome=run.comparison_outcome,
                  disclosure_audits=self.disclosures(run, comparison.O23_DISCLOSURE))
 
@@ -616,14 +647,14 @@ class RecheckCases(unittest.TestCase):
         _, run, _ = self.original_run()
         before, row = self.history(), ComparisonRun.objects.filter(pk=run.pk).values().get()
         version = self.successor()
-        self.assert_preserved(before, self.history(), GROWN_BY_INTAKE)
+        self.assert_preserved(before, self.history(), GROWN_BY_SUCCESSOR)
         self.assertEqual(ComparisonRun.objects.filter(pk=run.pk).values().get(), row)
         self.assertEqual(self.runs(), 1)
-        self.assertEqual(self.assess(run)[1], freshness.STALE)
+        self.assertEqual(self.assess(run), freshness.STALE)
         # No inherited review, no inherited link, and no automatic comparison.
         self.assertFalse(ScopeReviewCoverage.objects.filter(version_id=version.pk).exists())
         self.assertFalse(VersionScopeLink.objects.filter(invoice_version_id=version.pk).exists())
-        evidence("successor_intake", prior_run=run.pk, prior_freshness=self.assess(run)[1],
+        evidence("successor_intake", prior_run=run.pk, prior_freshness=self.assess(run),
                  successor_version=version.pk, number=version.number, runs=self.runs())
 
     def test_successor_review_and_link_share_the_exact_packing_coverage(self):
@@ -639,7 +670,7 @@ class RecheckCases(unittest.TestCase):
         self.assertEqual(ScopeReviewCoverage.objects.filter(version_id=packing.version_id).count(), 1)
         self.assertEqual((successor.line, predecessor.line),
                          ("SYN-INV-LINE-M402-02", "SYN-INV-LINE-M402-01"))
-        self.assertEqual(VersionScopeLink.objects.count(), 2)
+        self.assertEqual(self.links(), 2)
         self.assertEqual(self.runs(), 1)
         evidence("successor_review_and_link", link=link.pk, invoice_coverage=successor.pk,
                  packing_coverage=packing.pk, shared_packing=True)
@@ -655,8 +686,9 @@ class RecheckCases(unittest.TestCase):
     def test_wrong_profile_operation_is_denied_for_both_pairs(self):
         original_link, prior, _ = self.original_run()
         link = self.successor_link()
-        # O23 on the successor pair, then O24 on the original pair. The pair
-        # profile refuses the operation before any grant is even resolved.
+        # O23 on the successor pair is refused by the pair profile even when
+        # otherwise well-formed O23 grants are bound to that exact pair.
+        self.provision_comparison(link, RECHECK, rows_of=ORIGINAL)
         self.denied(self.compare, link, RECHECK)
         self.provision_recheck(link, prior)
         self.denied(self.recheck, original_link, prior)
@@ -678,12 +710,12 @@ class RecheckCases(unittest.TestCase):
         self.assertEqual(Membership.objects.get(pk=run.membership_id).role, "CONTRIBUTOR")
         self.assertEqual(self.runs(), 2)
         self.assertEqual(ComparisonRun.objects.filter(pk=prior.pk).values().get(), before)
-        self.assertEqual(self.assess(prior)[1], freshness.STALE)
-        self.assertEqual(self.assess(run)[1], freshness.CURRENT)
+        self.assertEqual(self.assess(prior), freshness.STALE)
+        self.assertEqual(self.assess(run), freshness.CURRENT)
         self.assertEqual(CommittedIntent.objects.filter(effect_id=run.pk).count(), 1)
         self.assertEqual(self.disclosures(run, recheck.DISCLOSURE_OPERATION), (1, 1))
         evidence("contributor_o24", run=run.pk, prior=prior.pk, outcome=run.comparison_outcome,
-                 prior_freshness=self.assess(prior)[1], new_freshness=self.assess(run)[1],
+                 prior_freshness=self.assess(prior), new_freshness=self.assess(run),
                  disclosure_audits=self.disclosures(run, recheck.DISCLOSURE_OPERATION))
 
     def test_reviewer_recheck_commits_a_distinct_run(self):
@@ -722,6 +754,7 @@ class RecheckCases(unittest.TestCase):
         grant = self.recheck_grants[(recheck_authority.DISCLOSE, self.ex.actors["requester"].user_id)]
         result = self.recheck(link, prior)
         run = ComparisonRun.objects.get(link_id=link.pk)
+        self.assertEqual(self.disclosures(run, recheck.DISCLOSURE_OPERATION), (1, 1))
         audit = AuditDecisionRecord.objects.get(resource_id=run.pk,
                                                 operation=recheck.DISCLOSURE_OPERATION)
         receipt = CommittedIntent.objects.get(audit=audit)
@@ -832,6 +865,8 @@ class RecheckCases(unittest.TestCase):
         _, prior, link = self.staged()
         for label in ("viewer", "admin"):
             self.denied(self.recheck, link, prior, request=self.ex.source.request(label))
+        # The historical reviewer holds valid review evidence but no O24 right.
+        self.denied(self.recheck, link, prior, request=self.request)
 
     def test_held_and_unknown_o35_deny_the_recheck(self):
         _, prior, link = self.staged()
@@ -950,5 +985,189 @@ class RecheckCases(unittest.TestCase):
             self.assertTrue(all(row in after[table] for row in rows), table)
         self.assertEqual(ComparisonRun.objects.filter(pk=prior.pk).values().get(),
                          next(r for r in before["identity_comparisonrun"] if r["id"] == prior.pk))
-        self.assertEqual(ScopeReviewCoverage.objects.count(), 3)
-        self.assertEqual(VersionScopeLink.objects.count(), 2)
+        self.assertEqual((self.coverages(), self.links()), (3, 2))
+
+    # ------------------------------------- lineage, receipts and qualification
+
+    def test_prior_run_from_another_invoice_document_is_denied(self):
+        _, prior, _ = self.original_run()
+        other = self.ex.version("IV-01")
+        self.assertNotEqual(other.document_id, prior.invoice_document_id)
+        self.successor(document=other)
+        self.review("invoice_v2")
+        link = self.linked(RECHECK)
+        self.provision_recheck(link, prior)
+        # Same profile, case and packing version, but not this document's history.
+        self.denied(self.recheck, link, prior)
+        evidence("foreign_document_lineage", prior=prior.pk, prior_document=prior.invoice_document_id,
+                 successor_document=link.invoice_document_id, runs=self.runs())
+
+    def test_missing_successor_link_receipt_denies(self):
+        _, prior, link = self.staged()
+        receipts = CommittedIntent.objects.using("custody").filter(effect_id=link.pk)
+        row = receipts.values().get()
+        self.assertEqual(receipts.delete()[0], 1)
+        self.denied(self.recheck, link, prior)
+        CommittedIntent.objects.using("custody").create(**row)
+        self.assertEqual(self.recheck(link, prior)["representation"], "DETAILED_COMPARISON")
+
+    def test_missing_original_comparison_receipt_denies(self):
+        _, prior, link = self.staged()
+
+        def qualify():
+            with transaction.atomic():
+                comparison.qualify_original_run(prior, ORIGINAL)
+
+        receipts = CommittedIntent.objects.using("custody").filter(effect_id=prior.pk)
+        row = receipts.values().get()
+        self.assertEqual(receipts.delete()[0], 1)
+        for call, args in ((qualify, ()), (self.recheck, (link, prior))):
+            before, runs = self.history(), self.runs()
+            with self.assertRaises((Denied, Unavailable)):
+                call(*args)
+            self.assertEqual(self.runs(), runs)
+            self.assert_preserved(before, self.history())
+        CommittedIntent.objects.using("custody").create(**row)
+        self.assertEqual(self.recheck(link, prior)["representation"], "DETAILED_COMPARISON")
+
+    def test_endpoint_version_number_must_match_the_registered_pair(self):
+        _, _, link = self.staged()
+        invoice = self.context["invoice_v2"]
+
+        def coverage(profile):
+            with transaction.atomic():
+                actor = resolve(self.request)[1]
+                member = Membership.objects.get(pk=self.ex.actors["reviewer"].pk)
+                locked = users_locked(actor.user_id,
+                                      *(m.actor_id for m in self.facts[invoice.scope].makers))
+                _, fixture, family, digest = profile.endpoints[0]
+                return link_services._coverage(invoice.scope, fixture, family, digest, profile.relation[2],
+                                               profile, actor, member, locked, "invoice")
+
+        self.assertEqual(coverage(RECHECK).pk, link.invoice_coverage_id)
+        for numbers in ((1, 1), (3, 1)):
+            with self.assertRaises(Denied):
+                coverage(replace(RECHECK, version_numbers=numbers))
+
+    def test_changed_execution_payload_under_the_same_key_conflicts(self):
+        _, prior, link = self.staged()
+        key = str(uuid4())
+        self.recheck(link, prior, key=key)
+        before, runs = self.history(), self.runs()
+        # A renewed execution grant is a consequential selector of the intent.
+        self.provision_recheck(link, prior)
+        with self.assertRaises(IntentConflict):
+            self.recheck(link, prior, key=key)
+        self.assertEqual(self.runs(), runs)
+        self.assert_preserved(before, self.history())
+
+    def test_revoked_execution_rights_deny_replay(self):
+        _, prior, link = self.staged()
+        key = str(uuid4())
+        self.recheck(link, prior, key=key)
+        self.recheck_grants.pop((recheck_authority.EXECUTE, self.ex.actors["requester"].user_id))
+        self.denied(self.recheck, link, prior, key=key)
+
+    # --------------------------------------------- database audit and locking
+
+    def test_rejected_audit_insert_rolls_back_the_command(self):
+        _, prior, link = self.staged(disclose=False)
+        before, runs = self.history(), self.runs()
+        self.audit_insert("REVOKE")
+        try:
+            with self.assertRaises(Unavailable):
+                self.recheck(link, prior)
+        finally:
+            self.audit_insert("GRANT")
+        self.assertEqual(self.runs(), runs)
+        self.assert_preserved(before, self.history())
+        self.assertEqual(self.recheck(link, prior), recheck_authority.ACKNOWLEDGEMENT)
+        evidence("command_audit_rejected_by_postgresql", runs_after_failure=runs, runs_after_retry=self.runs())
+
+    def test_rejected_disclosure_audit_insert_prevents_disclosure_on_replay(self):
+        _, prior, link = self.staged(disclose=False)
+        key = str(uuid4())
+        self.assertEqual(self.recheck(link, prior, key=key), recheck_authority.ACKNOWLEDGEMENT)
+        run = ComparisonRun.objects.get(link_id=link.pk)
+        actor = self.ex.actors["requester"].user_id
+        execute = self.recheck_grants[(recheck_authority.EXECUTE, actor)]
+        # A later disclosure grant: same execution intent, new mandatory audit.
+        self.recheck_grants[(recheck_authority.DISCLOSE, actor)] = replace(
+            execute, reference=uuid4(), action=recheck_authority.DISCLOSE,
+            fields=recheck_authority.RESULT_FIELDS)
+        before, response = self.history(), None
+        self.audit_insert("REVOKE")
+        try:
+            with self.assertRaises(Unavailable):
+                response = self.recheck(link, prior, key=key)
+        finally:
+            self.audit_insert("GRANT")
+        self.assertIsNone(response)
+        self.assert_preserved(before, self.history())
+        self.assertEqual(self.disclosures(run, recheck.DISCLOSURE_OPERATION), (0, 0))
+        self.assert_result(self.recheck(link, prior, key=key), run)
+        self.assertEqual(self.disclosures(run, recheck.DISCLOSURE_OPERATION), (1, 1))
+        self.assertEqual(CommittedIntent.objects.filter(effect_id=run.pk).count(), 1)
+        evidence("disclosure_audit_rejected_by_postgresql", run=run.pk, disclosed_while_rejected=False)
+
+    def test_observed_lock_wait_then_effect_time_revocation_and_hold(self):
+        _, prior, link = self.staged(disclose=False)
+        actor = self.ex.actors["requester"].user_id
+        invoice = self.context["invoice_v2"]
+        original = recheck.record_applied
+        observed = {}
+        for change in ("REVOKE_EXECUTION", "ACTIVE_HOLD"):
+            execute = self.recheck_grants[(recheck_authority.EXECUTE, actor)]
+            history = self.histories[invoice.scope]
+            entered, release, announced, pids = Event(), Event(), Event(), {}
+            runs = self.runs()
+
+            def pause(*args):
+                receipt = original(*args)  # Run, audit and receipt written but uncommitted.
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT pg_backend_pid()")
+                    pids["holder"] = cursor.fetchone()[0]
+                entered.set()
+                self.assertTrue(release.wait(30))
+                return receipt
+
+            def holder():
+                try:
+                    return self.recheck(link, prior)
+                finally:
+                    connections.close_all()
+
+            def waiter():
+                try:
+                    with connection.cursor() as cursor:
+                        cursor.execute("SELECT pg_backend_pid()")
+                        pids["waiter"] = cursor.fetchone()[0]
+                    announced.set()
+                    return self.recheck(link, prior)
+                finally:
+                    connections.close_all()
+
+            with patch.object(recheck, "record_applied", side_effect=pause), \
+                    ThreadPoolExecutor(max_workers=2) as pool:
+                first = pool.submit(holder)
+                try:
+                    self.assertTrue(entered.wait(30))
+                    second = pool.submit(waiter)
+                    self.assertTrue(announced.wait(30))
+                    self.wait_for_blocker(pids["waiter"], pids["holder"], second)
+                    if change == "REVOKE_EXECUTION":
+                        del self.recheck_grants[(recheck_authority.EXECUTE, actor)]
+                    else:
+                        self.histories[invoice.scope] = next(
+                            h["id"] for h in invoice.coverage["histories"] if h["id"].endswith("held"))
+                finally:
+                    release.set()
+                self.assertEqual(first.result(timeout=60), recheck_authority.ACKNOWLEDGEMENT)
+                with self.assertRaises(Denied):
+                    second.result(timeout=60)
+            # Only the lock holder's effect exists; the waiter requalified and was refused.
+            self.assertEqual(self.runs(), runs + 1)
+            self.recheck_grants[(recheck_authority.EXECUTE, actor)] = execute
+            self.histories[invoice.scope] = history
+            observed[change] = dict(pids)
+        evidence("o24_lock_wait_effect_time", postgres_lock_wait_observed=True, phases=observed)
