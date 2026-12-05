@@ -139,6 +139,12 @@ NO_VERSION_NUMBER = (
     "    if ((version.fixture_id, version.digest, version.number, version.document.family)\n",
     "    if ((version.fixture_id, version.digest, number, version.document.family)\n",
 )
+NO_SEQUENCE_REQUALIFY = (
+    "recheck",
+    "            # beyond the validity of every decision taken above.\n"
+    "            requalify()\n",
+    "            # beyond the validity of every decision taken above.\n",
+)
 # The first five approved checks are: prior O23 receipt, successor lineage,
 # profile operation gate, O24 result field set and per-endpoint version number.
 MUTANTS = (
@@ -160,6 +166,8 @@ MUTANTS = (
     ("coverage_receipt_unchecked", NO_COVERAGE_RECEIPT, "test_missing_committed_coverage_receipt_denies"),
     ("successor_link_receipt_unchecked", NO_SUCCESSOR_LINK_RECEIPT,
      "test_missing_successor_link_receipt_denies"),
+    ("post_sequence_lock_requalification_removed", NO_SEQUENCE_REQUALIFY,
+     "test_revocation_while_blocked_on_the_sequence_lock_is_requalified"),
     ("historical_reconstruction_skipped", "qualify_original_run",
      "test_missing_or_inconsistent_historical_custody_denies"),
 )

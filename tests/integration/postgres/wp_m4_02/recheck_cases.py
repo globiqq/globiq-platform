@@ -629,6 +629,20 @@ class RecheckCases(unittest.TestCase):
         for kwargs in ({"link_read": False}, {"execute": False}):
             self.retain_custody(run, ORIGINAL, **kwargs)
             self.denied(qualify)
+        # Inconsistent retained records are refused as firmly as missing ones.
+        good = self.retain_custody(run, ORIGINAL)
+        for broken in (
+            replace(good, execute=replace(good.execute, reference=uuid4())),
+            replace(good, execute=replace(good.execute, policy_revision=2)),
+            replace(good, execute=replace(good.execute, validity=self.period(EXPIRED, 1))),
+            replace(good, disclose=replace(good.disclose, reference=good.execute.reference)),
+            replace(good, link_read=replace(good.link_read, coverage=good.link_read.coverage[::-1])),
+        ):
+            self.custody[run.pk] = broken
+            before = self.history()
+            with self.assertRaises((Denied, Unavailable)):
+                qualify()
+            self.assert_preserved(before, self.history())
         # An execute-only original run is authorized and still reconstructs.
         self.retain_custody(run, ORIGINAL, disclose=False)
         with transaction.atomic():
@@ -678,6 +692,17 @@ class RecheckCases(unittest.TestCase):
     def test_old_v1_link_is_never_qualified_for_the_successor_pair(self):
         original_link, prior, _ = self.original_run()
         link = self.successor_link()
+        self.provision_recheck(link, prior)
+        # The original profile cannot read or confirm the successor endpoints.
+        for action in ("O22", "LINK_READ"):
+            grant = self.link_grants[(self.scope_of(RECHECK), action)]
+            self.link_grants[(self.scope_of(RECHECK), action)] = replace(grant, relation=ORIGINAL.relation)
+        for call in (link_services.confirm, link_services.read):
+            kwargs = {"mapping_ref": ORIGINAL.mapping_ref, "pair_ref": ORIGINAL.pair_ref}
+            if call is link_services.confirm:
+                kwargs["key"] = str(uuid4())
+            self.denied(call, self.request, self.pair_of(RECHECK), **kwargs)
+        self.provision_link(RECHECK)
         self.provision_recheck(link, prior)
         # The committed original link can never satisfy an O24.
         self.denied(self.recheck, original_link, prior)
@@ -1116,7 +1141,9 @@ class RecheckCases(unittest.TestCase):
         invoice = self.context["invoice_v2"]
         original = recheck.record_applied
         observed = {}
-        for change in ("REVOKE_EXECUTION", "ACTIVE_HOLD"):
+        for change in ("SAME_INTENT", "REVOKE_EXECUTION", "ACTIVE_HOLD"):
+            first_key = str(uuid4())
+            second_key = first_key if change == "SAME_INTENT" else str(uuid4())
             execute = self.recheck_grants[(recheck_authority.EXECUTE, actor)]
             history = self.histories[invoice.scope]
             entered, release, announced, pids = Event(), Event(), Event(), {}
@@ -1133,7 +1160,7 @@ class RecheckCases(unittest.TestCase):
 
             def holder():
                 try:
-                    return self.recheck(link, prior)
+                    return self.recheck(link, prior, key=first_key)
                 finally:
                     connections.close_all()
 
@@ -1143,7 +1170,7 @@ class RecheckCases(unittest.TestCase):
                         cursor.execute("SELECT pg_backend_pid()")
                         pids["waiter"] = cursor.fetchone()[0]
                     announced.set()
-                    return self.recheck(link, prior)
+                    return self.recheck(link, prior, key=second_key)
                 finally:
                     connections.close_all()
 
@@ -1157,17 +1184,82 @@ class RecheckCases(unittest.TestCase):
                     self.wait_for_blocker(pids["waiter"], pids["holder"], second)
                     if change == "REVOKE_EXECUTION":
                         del self.recheck_grants[(recheck_authority.EXECUTE, actor)]
-                    else:
+                    elif change == "ACTIVE_HOLD":
                         self.histories[invoice.scope] = next(
                             h["id"] for h in invoice.coverage["histories"] if h["id"].endswith("held"))
                 finally:
                     release.set()
                 self.assertEqual(first.result(timeout=60), recheck_authority.ACKNOWLEDGEMENT)
-                with self.assertRaises(Denied):
-                    second.result(timeout=60)
-            # Only the lock holder's effect exists; the waiter requalified and was refused.
+                if change == "SAME_INTENT":
+                    # The waiter reconciles the committed effect instead of repeating it.
+                    self.assertEqual(second.result(timeout=60), recheck_authority.ACKNOWLEDGEMENT)
+                else:
+                    with self.assertRaises(Denied):
+                        second.result(timeout=60)
+            # Exactly the lock holder's effect exists in every phase.
             self.assertEqual(self.runs(), runs + 1)
             self.recheck_grants[(recheck_authority.EXECUTE, actor)] = execute
             self.histories[invoice.scope] = history
             observed[change] = dict(pids)
         evidence("o24_lock_wait_effect_time", postgres_lock_wait_observed=True, phases=observed)
+
+    def test_revocation_while_blocked_on_the_sequence_lock_is_requalified(self):
+        """The command has already qualified once when it blocks on this lock."""
+        _, prior, link = self.staged(disclose=False)
+        actor = self.ex.actors["requester"].user_id
+        announced, pids, runs = Event(), {}, self.runs()
+
+        def worker():
+            try:
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT pg_backend_pid()")
+                    pids["waiter"] = cursor.fetchone()[0]
+                announced.set()
+                return self.recheck(link, prior)
+            finally:
+                connections.close_all()
+
+        before = self.history()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with transaction.atomic(using="custody"):
+                with connections["custody"].cursor() as cursor:
+                    cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                                   (f"globiq.comparison.sequence:{link.pk}",))
+                    cursor.execute("SELECT pg_backend_pid()")
+                    pids["holder"] = cursor.fetchone()[0]
+                future = pool.submit(worker)
+                self.assertTrue(announced.wait(30))
+                self.wait_for_blocker(pids["waiter"], pids["holder"], future)
+                del self.recheck_grants[(recheck_authority.EXECUTE, actor)]
+            with self.assertRaises(Denied):
+                future.result(timeout=60)
+        self.assertEqual(self.runs(), runs)
+        self.assert_preserved(before, self.history())
+        evidence("sequence_lock_requalification", postgres_lock_wait_observed=True, pids=pids, runs=runs)
+
+    def test_missing_inconsistent_or_foreign_review_evidence_fails_closed(self):
+        ctx = self.context["invoice_v1"]
+        good = self.facts[ctx.scope]
+        draft = "66e24e981d1bfebf3f54f4729b8b70efdf6356c7b1b50e6611af266ac3d79290"
+        revoked = replace(good.mapping.validity, revoked=True)
+        broken = (
+            None,
+            replace(good, mapping=replace(good.mapping, record_digest=draft)),
+            replace(good, mapping=replace(good.mapping, validity=revoked)),
+            replace(good, mapping=replace(good.mapping, validity=self.period(EXPIRED, 1))),
+            replace(good, mapping=replace(good.mapping, fixture_digest=auth.MAPPING_DIGEST)),
+            replace(good, evidence_digest=auth.EVIDENCE_DIGEST),
+            replace(good, complete_makers=False),
+            replace(good, makers=(good.reviewer,)),
+            replace(good, line="SYN-INV-LINE-M402-02"),
+        )
+        for facts in broken:
+            self.facts[ctx.scope] = facts
+            self.denied(self.review, "invoice_v1")
+        self.facts[ctx.scope] = good
+        # Neither the ambient package nor an unregistered one qualifies M402.
+        for package in (None, "unregistered"):
+            self.denied(self.review, "invoice_v1", package=package)
+        self.assertEqual(self.coverages(), 0)
+        self.review("invoice_v1")
+        self.assertEqual(self.coverages(), 1)
