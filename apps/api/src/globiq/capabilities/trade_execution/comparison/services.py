@@ -831,7 +831,7 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                         or current_link.pk != link.pk or current != rights):
                     raise Denied
 
-            def disclose(run, command_audit_id):
+            def disclose(run, command_receipt):
                 if not rights:
                     return project(run)
                 requalify()
@@ -861,7 +861,7 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                 # The mandatory disclosure audit commits before the protected
                 # result leaves this transaction.
                 return record_disclosure(member=member, run=run, link=link, grant=disclosure, rights=facts,
-                                         operation=O23_DISCLOSURE, command_audit_id=command_audit_id,
+                                         operation=O23_DISCLOSURE, command_audit_id=command_receipt.audit_id,
                                          result=result, qualify=still_qualified)
 
             schema_version, fields = _intent_payload(member.revision, coverage, grant, link, profile, rights)
@@ -879,7 +879,7 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                 ).first()
                 if existing is None:
                     raise Unavailable("Committed comparison receipt is inconsistent")
-                return disclose(existing, receipt.audit_id)
+                return disclose(existing, receipt)
             if reconcile_only:
                 raise UnresolvedIntent
             with connection.cursor() as cursor:
@@ -912,6 +912,6 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                 revision=revision, recorded_at=timezone.now(),
             )
             committed = record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, run.revision, run.pk))
-            return disclose(run, committed.audit_id)
+            return disclose(run, committed)
     except DatabaseError:
         raise Unavailable("Comparison transaction unavailable") from None
