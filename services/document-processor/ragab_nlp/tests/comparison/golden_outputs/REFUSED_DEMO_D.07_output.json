@@ -1,0 +1,285 @@
+{
+  "schema": {
+    "name": "globiq.document_output",
+    "version": "out-0.1",
+    "status": "INTERNAL PROVISIONAL - NLP-internal result contract",
+    "provisional": true,
+    "note": "not the Backend-AI interface, not the Ragab-Asmaa contract (OI-01), not a production schema, API or database contract"
+  },
+  "output_id": "out_4bd009386f836747",
+  "output_status": {
+    "processing_outcome": "not_processed",
+    "reason": "extraction status 'type_unresolved': document type unresolved. Safe refusal: no candidate is delivered",
+    "source_binding": "bound_and_rechecked",
+    "stage_statuses": {
+      "intake": "accepted",
+      "reading": "completed",
+      "understanding": "understood",
+      "extraction": "type_unresolved",
+      "interpretation": "not_interpreted",
+      "evidence": "not_evidenced"
+    },
+    "human_review": null,
+    "note": "processing_outcome describes processing only; it is not approval and not a business judgement"
+  },
+  "document": {
+    "document_id": "doc_41805a06e1d2",
+    "file_name": "REFUSED_DEMO_D.pdf",
+    "page_count": 1,
+    "source": {
+      "local_file": "REFUSED_DEMO_D.pdf",
+      "validated_by_intake": false
+    }
+  },
+  "source_identity": {
+    "document_id": "doc_41805a06e1d2",
+    "source_digest": {
+      "algorithm": "sha256",
+      "value": "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7",
+      "origin": "SHA-256 of the exact PDF bytes, recorded by Intake and carried by Reading"
+    },
+    "evidence_source_version": "sha256:41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7",
+    "application_document_version": null,
+    "note": "the digest is a content token, not a business versioning system; application_document_version is null until the application supplies one",
+    "evidence_file_check": {
+      "status": "verified",
+      "file": "REFUSED_DEMO_D.pdf",
+      "computed_sha256": "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7"
+    },
+    "output_file_check": {
+      "status": "verified",
+      "file": "REFUSED_DEMO_D.pdf",
+      "computed_sha256": "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7"
+    }
+  },
+  "application_supplied": {
+    "attempt_id": null,
+    "document_version_id": null,
+    "processor_profile_revision": null
+  },
+  "classification": {
+    "document_type": null,
+    "type_source": null,
+    "type_status": "unresolved",
+    "declared_type": {
+      "given": null,
+      "canonical": null,
+      "check": "not_given"
+    },
+    "conflict": null,
+    "method": "ml_tfidf_logreg",
+    "status": "unresolved",
+    "reason": "ml_probability_below_threshold",
+    "model_version": "tfidf-logreg-378bf20cb5e6",
+    "predicted_type": "invoice",
+    "score": {
+      "value": 0.2501,
+      "kind": "probability_uncalibrated",
+      "threshold": 0.26,
+      "calibrated": false
+    },
+    "alternatives": [
+      {
+        "type": "invoice",
+        "score": 0.2501
+      },
+      {
+        "type": "receipt",
+        "score": 0.0893
+      },
+      {
+        "type": "quote",
+        "score": 0.0855
+      }
+    ],
+    "decision_rule": {
+      "min_probability": 0.26,
+      "policy": "coverage_floor_on_validation",
+      "probabilities_calibrated": false
+    },
+    "note": "the score is an UNCALIBRATED classifier output: it is not a probability of correctness; below the threshold the document type stays unresolved (no guess, no rules fallback)"
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "status": "text_readable",
+      "needs_ocr": "no",
+      "rotation": 0,
+      "width": 595.2755737304688,
+      "height": 841.8897705078125,
+      "non_space_chars": 721,
+      "text_blocks": 31,
+      "tables": 1,
+      "failure": null
+    }
+  ],
+  "reading_summary": {
+    "page_status_counts": {
+      "text_readable": 1
+    },
+    "failed_pages": [],
+    "pages_needing_ocr": [],
+    "pages_possibly_needing_ocr": [],
+    "total_text_blocks": 31,
+    "total_tables": 1
+  },
+  "header_fields": [],
+  "item_tables": [],
+  "not_covered": {
+    "coverage": null,
+    "unmapped_candidates": [],
+    "note": "fields outside coverage are not covered for this document type (no state is claimed); an unmapped candidate's reference is exactly as Extraction gave it and is NOT validated by Stage 06"
+  },
+  "interpretation_context": null,
+  "attention": {
+    "candidates": 0,
+    "header_candidates": 0,
+    "item_cells": 0,
+    "item_rows": 0,
+    "by_extraction_state": {},
+    "by_interpretation_status": {},
+    "by_evidence_status": {},
+    "needs_attention": [],
+    "unmapped_labels": 0,
+    "pages_needing_ocr": [],
+    "pages_failed": [],
+    "pages_rotated": [],
+    "note": "counts and reasons are mechanical; they are not a verdict, not a success rate and not a quality score"
+  },
+  "consistency_checks": [
+    {
+      "check": "OUT-V1",
+      "result": "pass",
+      "detail": "document ids {'reading': 'doc_41805a06e1d2', 'understanding': 'doc_41805a06e1d2', 'extraction': 'doc_41805a06e1d2', 'interpretation': 'doc_41805a06e1d2', 'evidence': 'doc_41805a06e1d2', 'intake': 'doc_41805a06e1d2'}; digests {'reading': '41805a06e1d2...', 'evidence': '41805a06e1d2...', 'intake': '41805a06e1d2...'}"
+    },
+    {
+      "check": "OUT-V2",
+      "result": "not_applicable",
+      "detail": "no candidates are delivered for this outcome"
+    },
+    {
+      "check": "OUT-V3",
+      "result": "not_applicable",
+      "detail": "no candidates are delivered for this outcome"
+    },
+    {
+      "check": "OUT-V4",
+      "result": "not_applicable",
+      "detail": "no candidates are delivered for this outcome"
+    },
+    {
+      "check": "OUT-V5",
+      "result": "not_applicable",
+      "detail": "no candidates are delivered for this outcome"
+    },
+    {
+      "check": "OUT-V6",
+      "result": "pass",
+      "detail": "the offered PDF re-hashes to the recorded digest"
+    },
+    {
+      "check": "OUT-V7",
+      "result": "pass",
+      "detail": "no key means approval, match, finding, comparison, eligibility or success; human_review is null"
+    },
+    {
+      "check": "OUT-V8",
+      "result": "pass",
+      "detail": "interpretation status 'not_interpreted': candidates delivered 0, Evidence records 0 (both must be 0)"
+    },
+    {
+      "check": "OUT-V9",
+      "result": "not_applicable",
+      "detail": "no candidates are delivered for this outcome"
+    },
+    {
+      "check": "OUT-V10",
+      "result": "pass",
+      "detail": "the document validates against out-0.1.schema.json"
+    }
+  ],
+  "errors": [
+    {
+      "code": "TYPE_UNRESOLVED",
+      "severity": "warning",
+      "stage": "extraction",
+      "detail": "document type unresolved"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "evidence_report_html",
+      "file": "06_evidence_visual/evidence_report.html",
+      "exists": true,
+      "size_bytes": 118013,
+      "sha256": "505bc29cc936ef000bbc0faf13e3b719d22e0cb20fe033145b1cb581af5cbc55",
+      "belongs_to": {
+        "document_id": "doc_41805a06e1d2",
+        "source_digest": "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7"
+      },
+      "note": "listed by the caller as a Stage 06 artifact of this document; Output did not render, validate or open it (the SHA-256 lets a consumer detect a stale file)"
+    },
+    {
+      "kind": "evidence_annotated_pdf",
+      "file": "06_evidence_visual/REFUSED_DEMO_D_evidence_annotated.pdf",
+      "exists": true,
+      "size_bytes": 22693,
+      "sha256": "d9fa2898161637444a6d61e9fcd0986b95f24ab05654501ea7d446a1cb31b122",
+      "belongs_to": {
+        "document_id": "doc_41805a06e1d2",
+        "source_digest": "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7"
+      },
+      "note": "listed by the caller as a Stage 06 artifact of this document; Output did not render, validate or open it (the SHA-256 lets a consumer detect a stale file)"
+    }
+  ],
+  "stage_versions": {
+    "reading": "pymupdf 1.28.2",
+    "understanding": {
+      "method": "ml_tfidf_logreg",
+      "model_version": "tfidf-logreg-378bf20cb5e6",
+      "config_version": "0.4.1"
+    },
+    "extraction": {
+      "version": "0.1",
+      "config_version": "0.4.1"
+    },
+    "interpretation": {
+      "version": "0.1",
+      "rules_version": "interp-0.1.0"
+    },
+    "evidence": {
+      "version": "0.1",
+      "rules_version": "ev-0.1.0"
+    },
+    "output": {
+      "stage_version": "0.1",
+      "rules_version": "out-0.1.0",
+      "schema_version": "out-0.1"
+    }
+  },
+  "semantics": {
+    "processed_is_not_approved": "processing_outcome describes processing only. 'processed' never means approved, commercially correct or human-reviewed.",
+    "values": "raw_value is the text exactly as read; interpreted values come from Stage 05 by named rules; nothing is rounded, merged, corrected or invented here",
+    "location_verified": "source LOCATION support only (the cited block exists in Reading and agrees with the quote and the candidate); NOT factual correctness, NOT human approval",
+    "block_level": "a reference marks the whole text block that contains the value, not the value itself (location_precision 'block')",
+    "value_vs_evidence": "value_status (extraction state, interpretation status) and evidence_status are separate: an ambiguous value with a valid location is still ambiguous",
+    "score": "the classifier score is uncalibrated and is not a probability of correctness",
+    "missing_is_not_zero": "not_present, not_applicable and not_processed_failed are different from an empty or zero value and from each other",
+    "not_covered": "fields not listed under not_covered.coverage are not covered for this document type: no state is claimed (not covered is not missing)",
+    "no_human_review": "human_review is always null here: an application records any human decision separately; Output holds no approval vocabulary",
+    "application_supplied": "attempt_id, document_version_id and processor_profile_revision are echo-only labels passed by a trusted caller; they never replace the SHA-256 digest or the evidence identity and are never generated here",
+    "output_id": "a content identity of the delivered facts (see config/output_rules.json id_scheme); it is not an approval and not a Backend id",
+    "scope": "internal provisional out-0.1: not the Backend-AI interface, not the Ragab-Asmaa contract (OI-01), not a production schema; no comparison, matching or findings are produced",
+    "data": "all documents used so far are synthetic; nothing here is a statement about real-world accuracy",
+    "not_implemented": [
+      "comparison of documents, matching, findings, comparison eligibility",
+      "human review, corrections or approval (human_review is null)",
+      "a Backend adapter, a Backend ingress, any projection to the Backend's flat 12-field schema",
+      "OCR",
+      "a second PDF renderer",
+      "re-validation of evidence",
+      "an application-assigned document version",
+      "production deployment"
+    ]
+  }
+}

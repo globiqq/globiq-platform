@@ -1,0 +1,3928 @@
+{
+  "schema": {
+    "name": "globiq.document_output",
+    "version": "out-0.1",
+    "status": "INTERNAL PROVISIONAL - NLP-internal result contract",
+    "provisional": true,
+    "note": "not the Backend-AI interface, not the Ragab-Asmaa contract (OI-01), not a production schema, API or database contract"
+  },
+  "output_id": "out_aa62164045e2ed81",
+  "output_status": {
+    "processing_outcome": "processed",
+    "reason": "every stage reached its normal status. This is processing only: not approved, not commercially correct, not human-reviewed",
+    "source_binding": "bound_and_rechecked",
+    "stage_statuses": {
+      "intake": "accepted",
+      "reading": "completed",
+      "understanding": "understood",
+      "extraction": "extracted",
+      "interpretation": "interpreted",
+      "evidence": "evidenced"
+    },
+    "human_review": null,
+    "note": "processing_outcome describes processing only; it is not approval and not a business judgement"
+  },
+  "document": {
+    "document_id": "doc_d89b9d87a807",
+    "file_name": "so_missing_cell.pdf",
+    "page_count": 1,
+    "source": {
+      "local_file": "so_missing_cell.pdf",
+      "validated_by_intake": false
+    }
+  },
+  "source_identity": {
+    "document_id": "doc_d89b9d87a807",
+    "source_digest": {
+      "algorithm": "sha256",
+      "value": "d89b9d87a80742d4cbf89d2a62a6e45c7593ff65a53dd9259988c8ae382fa134",
+      "origin": "SHA-256 of the exact PDF bytes, recorded by Intake and carried by Reading"
+    },
+    "evidence_source_version": "sha256:d89b9d87a80742d4cbf89d2a62a6e45c7593ff65a53dd9259988c8ae382fa134",
+    "application_document_version": null,
+    "note": "the digest is a content token, not a business versioning system; application_document_version is null until the application supplies one",
+    "evidence_file_check": {
+      "status": "verified",
+      "file": "so_missing_cell.pdf",
+      "computed_sha256": "d89b9d87a80742d4cbf89d2a62a6e45c7593ff65a53dd9259988c8ae382fa134"
+    },
+    "output_file_check": {
+      "status": "verified",
+      "file": "so_missing_cell.pdf",
+      "computed_sha256": "d89b9d87a80742d4cbf89d2a62a6e45c7593ff65a53dd9259988c8ae382fa134"
+    }
+  },
+  "application_supplied": {
+    "attempt_id": null,
+    "document_version_id": null,
+    "processor_profile_revision": null
+  },
+  "classification": {
+    "document_type": "shipping_order",
+    "type_source": "auto_detected",
+    "type_status": "detected",
+    "declared_type": {
+      "given": null,
+      "canonical": null,
+      "check": "not_given"
+    },
+    "conflict": null,
+    "method": "ml_tfidf_logreg",
+    "status": "detected",
+    "reason": "ml_probability_at_or_above_threshold",
+    "model_version": "tfidf-logreg-378bf20cb5e6",
+    "predicted_type": "shipping_order",
+    "score": {
+      "value": 0.4775,
+      "kind": "probability_uncalibrated",
+      "threshold": 0.26,
+      "calibrated": false
+    },
+    "alternatives": [
+      {
+        "type": "shipping_order",
+        "score": 0.4775
+      },
+      {
+        "type": "packing_slip",
+        "score": 0.0659
+      },
+      {
+        "type": "invoice",
+        "score": 0.0533
+      }
+    ],
+    "decision_rule": {
+      "min_probability": 0.26,
+      "policy": "coverage_floor_on_validation",
+      "probabilities_calibrated": false
+    },
+    "note": "the score is an UNCALIBRATED classifier output: it is not a probability of correctness; below the threshold the document type stays unresolved (no guess, no rules fallback)"
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "status": "text_readable",
+      "needs_ocr": "no",
+      "rotation": 0,
+      "width": 595.2755737304688,
+      "height": 841.8897705078125,
+      "non_space_chars": 752,
+      "text_blocks": 27,
+      "tables": 0,
+      "failure": null
+    }
+  ],
+  "reading_summary": {
+    "page_status_counts": {
+      "text_readable": 1
+    },
+    "failed_pages": [],
+    "pages_needing_ocr": [],
+    "pages_possibly_needing_ocr": [],
+    "total_text_blocks": 27,
+    "total_tables": 0
+  },
+  "header_fields": [
+    {
+      "evidence_id": "ev_8415bb77691e6f16",
+      "target": {
+        "kind": "header_field",
+        "field_id": "document_reference",
+        "path": "header/document_reference"
+      },
+      "raw_value": "NC-EXP-53496",
+      "extraction_state": "extracted",
+      "interpreted": {
+        "status": "passed_through",
+        "value": "NC-EXP-53496",
+        "type": "text",
+        "unit": null,
+        "reason": "outside the interpretation scope: kept unchanged",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-X1",
+        "rule_version": "interp-0.1.0"
+      },
+      "value_status": {
+        "extraction_state": "extracted",
+        "interpretation_status": "passed_through"
+      },
+      "evidence": {
+        "evidence_status": "location_verified",
+        "location_precision": "block",
+        "reference_ids": [
+          "ref_17c46f0ee0c02afb"
+        ],
+        "references": [
+          {
+            "reference_id": "ref_17c46f0ee0c02afb",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                1
+              ],
+              "block_no": 4,
+              "quote": "NC-EXP-53496",
+              "bbox": [
+                374.0,
+                76.75499725341797,
+                475.8441467285156,
+                88.64019775390625
+              ],
+              "location_precision": "block",
+              "zone": "above_table",
+              "region": "metadata",
+              "text_source": "text_layer",
+              "method": "same_block_next_line"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [1] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          }
+        ],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "the reference list is identical to Extraction's"
+          }
+        ]
+      },
+      "navigation": {
+        "available": true,
+        "granularity": "block",
+        "reason": "the whole text block that contains the value (block-level, not word-level)"
+      },
+      "extraction_detail": {
+        "label_quotes": [
+          "Number"
+        ],
+        "method": "same_block_next_line",
+        "definition_source": "record_requirements document_identity"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": [
+            "same_block_next_line"
+          ]
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-X1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_6dd7c32842b760e8",
+      "target": {
+        "kind": "header_field",
+        "field_id": "dates_by_role.date",
+        "path": "header/dates_by_role.date"
+      },
+      "raw_value": "03/15/2025",
+      "extraction_state": "extracted",
+      "interpreted": {
+        "status": "interpreted",
+        "value": "2025-03-15",
+        "type": "date",
+        "unit": null,
+        "reason": "only one order gives a valid date",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-D1",
+        "rule_version": "interp-0.1.0",
+        "order": "mdy"
+      },
+      "value_status": {
+        "extraction_state": "extracted",
+        "interpretation_status": "interpreted"
+      },
+      "evidence": {
+        "evidence_status": "location_verified",
+        "location_precision": "block",
+        "reference_ids": [
+          "ref_273a9a5b79c914f1"
+        ],
+        "references": [
+          {
+            "reference_id": "ref_273a9a5b79c914f1",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                3
+              ],
+              "block_no": 5,
+              "quote": "03/15/2025",
+              "bbox": [
+                374.0,
+                91.75499725341797,
+                447.197509765625,
+                103.64019775390625
+              ],
+              "location_precision": "block",
+              "zone": "above_table",
+              "region": "metadata",
+              "text_source": "text_layer",
+              "method": "same_block_next_line"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [3] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          },
+          {
+            "reference_id": "ref_273a9a5b79c914f1",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                3
+              ],
+              "block_no": 5,
+              "quote": "03/15/2025",
+              "bbox": [
+                374.0,
+                91.75499725341797,
+                447.197509765625,
+                103.64019775390625
+              ],
+              "location_precision": "block",
+              "zone": "above_table",
+              "region": "metadata",
+              "text_source": "text_layer",
+              "method": "same_block_next_line"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [3] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          }
+        ],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "the reference list is identical to Extraction's"
+          }
+        ]
+      },
+      "navigation": {
+        "available": true,
+        "granularity": "block",
+        "reason": "the whole text block that contains the value (block-level, not word-level)"
+      },
+      "extraction_detail": {
+        "label_quotes": [
+          "Date",
+          "Date"
+        ],
+        "method": "same_block_next_line",
+        "definition_source": "P"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": [
+            "same_block_next_line"
+          ]
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-D1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_f5853251022df775",
+      "target": {
+        "kind": "header_field",
+        "field_id": "dates_by_role.delivery_or_pickup_date",
+        "path": "header/dates_by_role.delivery_or_pickup_date"
+      },
+      "raw_value": "03/15/2025",
+      "extraction_state": "extracted",
+      "interpreted": {
+        "status": "interpreted",
+        "value": "2025-03-15",
+        "type": "date",
+        "unit": null,
+        "reason": "only one order gives a valid date",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-D1",
+        "rule_version": "interp-0.1.0",
+        "order": "mdy"
+      },
+      "value_status": {
+        "extraction_state": "extracted",
+        "interpretation_status": "interpreted"
+      },
+      "evidence": {
+        "evidence_status": "location_verified",
+        "location_precision": "block",
+        "reference_ids": [
+          "ref_0832cb7372ef697a"
+        ],
+        "references": [
+          {
+            "reference_id": "ref_0832cb7372ef697a",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                5
+              ],
+              "block_no": 6,
+              "quote": "03/15/2025",
+              "bbox": [
+                374.0,
+                106.75499725341797,
+                473.96929931640625,
+                118.64019775390625
+              ],
+              "location_precision": "block",
+              "zone": "above_table",
+              "region": "metadata",
+              "text_source": "text_layer",
+              "method": "same_block_next_line"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [5] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          }
+        ],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "the reference list is identical to Extraction's"
+          }
+        ]
+      },
+      "navigation": {
+        "available": true,
+        "granularity": "block",
+        "reason": "the whole text block that contains the value (block-level, not word-level)"
+      },
+      "extraction_detail": {
+        "label_quotes": [
+          "Pickup date"
+        ],
+        "method": "same_block_next_line",
+        "definition_source": "P"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": [
+            "same_block_next_line"
+          ]
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-D1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_88ffc806da173992",
+      "target": {
+        "kind": "header_field",
+        "field_id": "dates_by_role.deliver_by_date",
+        "path": "header/dates_by_role.deliver_by_date"
+      },
+      "raw_value": "03/20/2025",
+      "extraction_state": "extracted",
+      "interpreted": {
+        "status": "interpreted",
+        "value": "2025-03-20",
+        "type": "date",
+        "unit": null,
+        "reason": "only one order gives a valid date",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-D1",
+        "rule_version": "interp-0.1.0",
+        "order": "mdy"
+      },
+      "value_status": {
+        "extraction_state": "extracted",
+        "interpretation_status": "interpreted"
+      },
+      "evidence": {
+        "evidence_status": "location_verified",
+        "location_precision": "block",
+        "reference_ids": [
+          "ref_4480e9aeeb9a2ede"
+        ],
+        "references": [
+          {
+            "reference_id": "ref_4480e9aeeb9a2ede",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                6
+              ],
+              "block_no": 7,
+              "quote": "03/20/2025",
+              "bbox": [
+                374.0,
+                121.75499725341797,
+                467.26129150390625,
+                133.64019775390625
+              ],
+              "location_precision": "block",
+              "zone": "above_table",
+              "region": "metadata",
+              "text_source": "text_layer",
+              "method": "same_block_next_line"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [6] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          }
+        ],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "the reference list is identical to Extraction's"
+          }
+        ]
+      },
+      "navigation": {
+        "available": true,
+        "granularity": "block",
+        "reason": "the whole text block that contains the value (block-level, not word-level)"
+      },
+      "extraction_detail": {
+        "label_quotes": [
+          "Deliver by"
+        ],
+        "method": "same_block_next_line",
+        "definition_source": "P"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": [
+            "same_block_next_line"
+          ]
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-D1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_d0934b2e8e3733ab",
+      "target": {
+        "kind": "header_field",
+        "field_id": "sales_order_number",
+        "path": "header/sales_order_number"
+      },
+      "raw_value": "SO70001",
+      "extraction_state": "extracted",
+      "interpreted": {
+        "status": "passed_through",
+        "value": "SO70001",
+        "type": "text",
+        "unit": null,
+        "reason": "outside the interpretation scope: kept unchanged",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-X1",
+        "rule_version": "interp-0.1.0"
+      },
+      "value_status": {
+        "extraction_state": "extracted",
+        "interpretation_status": "passed_through"
+      },
+      "evidence": {
+        "evidence_status": "location_verified",
+        "location_precision": "block",
+        "reference_ids": [
+          "ref_29d183ef448b1a49"
+        ],
+        "references": [
+          {
+            "reference_id": "ref_29d183ef448b1a49",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                7
+              ],
+              "block_no": 8,
+              "quote": "SO70001",
+              "bbox": [
+                374.0,
+                136.7550048828125,
+                458.66131591796875,
+                148.64019775390625
+              ],
+              "location_precision": "block",
+              "zone": "above_table",
+              "region": "metadata",
+              "text_source": "text_layer",
+              "method": "same_block_next_line"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [7] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          }
+        ],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "the reference list is identical to Extraction's"
+          }
+        ]
+      },
+      "navigation": {
+        "available": true,
+        "granularity": "block",
+        "reason": "the whole text block that contains the value (block-level, not word-level)"
+      },
+      "extraction_detail": {
+        "label_quotes": [
+          "Order no."
+        ],
+        "method": "same_block_next_line",
+        "definition_source": "P"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": [
+            "same_block_next_line"
+          ]
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-X1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_227213a9663ff181",
+      "target": {
+        "kind": "header_field",
+        "field_id": "package_count",
+        "path": "header/package_count"
+      },
+      "raw_value": "1",
+      "extraction_state": "extracted",
+      "interpreted": {
+        "status": "interpreted",
+        "value": "1",
+        "type": "decimal",
+        "unit": null,
+        "reason": "plain integer",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-Q1",
+        "rule_version": "interp-0.1.0"
+      },
+      "value_status": {
+        "extraction_state": "extracted",
+        "interpretation_status": "interpreted"
+      },
+      "evidence": {
+        "evidence_status": "location_verified",
+        "location_precision": "block",
+        "reference_ids": [
+          "ref_bd261c366c31f9da"
+        ],
+        "references": [
+          {
+            "reference_id": "ref_bd261c366c31f9da",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                17
+              ],
+              "block_no": 17,
+              "quote": "1",
+              "bbox": [
+                345.0,
+                388.7550048828125,
+                555.6000366210938,
+                400.5714111328125
+              ],
+              "location_precision": "block",
+              "zone": "below_table",
+              "region": "summary",
+              "text_source": "text_layer",
+              "method": "same_block_next_line"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [17] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          }
+        ],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "the reference list is identical to Extraction's"
+          }
+        ]
+      },
+      "navigation": {
+        "available": true,
+        "granularity": "block",
+        "reason": "the whole text block that contains the value (block-level, not word-level)"
+      },
+      "extraction_detail": {
+        "label_quotes": [
+          "Packages"
+        ],
+        "method": "same_block_next_line",
+        "definition_source": "P"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": [
+            "same_block_next_line"
+          ]
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-Q1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_45024d458369f412",
+      "target": {
+        "kind": "header_field",
+        "field_id": "total_weight",
+        "path": "header/total_weight"
+      },
+      "raw_value": "245.00 kg",
+      "extraction_state": "extracted",
+      "interpreted": {
+        "status": "interpreted",
+        "value": "245.00",
+        "type": "mass_kg",
+        "unit": "kg",
+        "reason": "unit kg",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-W1",
+        "rule_version": "interp-0.1.0",
+        "raw_unit": "kg",
+        "factor_to_kg": "1",
+        "evidence_for_unit": null,
+        "raw_number": "245.00"
+      },
+      "value_status": {
+        "extraction_state": "extracted",
+        "interpretation_status": "interpreted"
+      },
+      "evidence": {
+        "evidence_status": "location_verified",
+        "location_precision": "block",
+        "reference_ids": [
+          "ref_0fb65550996524d3"
+        ],
+        "references": [
+          {
+            "reference_id": "ref_0fb65550996524d3",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                18
+              ],
+              "block_no": 18,
+              "quote": "245.00 kg",
+              "bbox": [
+                345.0,
+                409.7550048828125,
+                555.60009765625,
+                421.5714111328125
+              ],
+              "location_precision": "block",
+              "zone": "below_table",
+              "region": "summary",
+              "text_source": "text_layer",
+              "method": "same_block_next_line"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [18] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          }
+        ],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "the reference list is identical to Extraction's"
+          }
+        ]
+      },
+      "navigation": {
+        "available": true,
+        "granularity": "block",
+        "reason": "the whole text block that contains the value (block-level, not word-level)"
+      },
+      "extraction_detail": {
+        "label_quotes": [
+          "Total weight"
+        ],
+        "method": "same_block_next_line",
+        "definition_source": "D"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": [
+            "same_block_next_line"
+          ]
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-W1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_1f98cb57dad36afc",
+      "target": {
+        "kind": "header_field",
+        "field_id": "freight_charge",
+        "path": "header/freight_charge"
+      },
+      "raw_value": "£25.00",
+      "extraction_state": "extracted",
+      "interpreted": {
+        "status": "interpreted",
+        "value": "25.00",
+        "type": "decimal",
+        "unit": null,
+        "reason": "'.' followed by 2 digit(s) is a decimal mark",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-A1",
+        "rule_version": "interp-0.1.0",
+        "currency": {
+          "status": "ambiguous",
+          "code": null,
+          "symbol": "£",
+          "rule_id": "INT-C3",
+          "reason": "the bare symbol '£' does not establish a currency (no code or name is printed)"
+        }
+      },
+      "value_status": {
+        "extraction_state": "extracted",
+        "interpretation_status": "interpreted"
+      },
+      "evidence": {
+        "evidence_status": "location_verified",
+        "location_precision": "block",
+        "reference_ids": [
+          "ref_96879fa9081eca52"
+        ],
+        "references": [
+          {
+            "reference_id": "ref_96879fa9081eca52",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                20
+              ],
+              "block_no": 20,
+              "quote": "£25.00",
+              "bbox": [
+                345.0,
+                450.4070129394531,
+                561.1043701171875,
+                464.039306640625
+              ],
+              "location_precision": "block",
+              "zone": "below_table",
+              "region": "summary",
+              "text_source": "text_layer",
+              "method": "same_block_next_line"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [20] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          }
+        ],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "the reference list is identical to Extraction's"
+          }
+        ]
+      },
+      "navigation": {
+        "available": true,
+        "granularity": "block",
+        "reason": "the whole text block that contains the value (block-level, not word-level)"
+      },
+      "extraction_detail": {
+        "label_quotes": [
+          "Freight"
+        ],
+        "method": "same_block_next_line",
+        "definition_source": "P"
+      },
+      "uncertainty": [
+        {
+          "code": "CURRENCY_AMBIGUOUS",
+          "severity": "warning",
+          "source": "interpretation.currency",
+          "detail": "the bare symbol '£' does not establish a currency (no code or name is printed)"
+        }
+      ],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": [
+            "same_block_next_line"
+          ]
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-A1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_9f7d281b88e8ff51",
+      "target": {
+        "kind": "header_field",
+        "field_id": "carrier",
+        "path": "header/carrier"
+      },
+      "raw_value": "Cargo Transport 5",
+      "extraction_state": "extracted",
+      "interpreted": {
+        "status": "passed_through",
+        "value": "Cargo Transport 5",
+        "type": "text",
+        "unit": null,
+        "reason": "outside the interpretation scope: kept unchanged",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-X1",
+        "rule_version": "interp-0.1.0"
+      },
+      "value_status": {
+        "extraction_state": "extracted",
+        "interpretation_status": "passed_through"
+      },
+      "evidence": {
+        "evidence_status": "location_verified",
+        "location_precision": "block",
+        "reference_ids": [
+          "ref_a827f998f14216ac"
+        ],
+        "references": [
+          {
+            "reference_id": "ref_a827f998f14216ac",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                12
+              ],
+              "quote": "Cargo Transport 5",
+              "bbox": [
+                306.0,
+                225.83499145507812,
+                388.3460693359375,
+                238.91650390625
+              ],
+              "location_precision": "block",
+              "method": "explicit_role_label",
+              "rule": "the heading 'CARRIER' names the role"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [12] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          }
+        ],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "the reference list is identical to Extraction's"
+          }
+        ]
+      },
+      "navigation": {
+        "available": true,
+        "granularity": "block",
+        "reason": "the whole text block that contains the value (block-level, not word-level)"
+      },
+      "extraction_detail": {
+        "role": "carrier",
+        "method": "party_role:explicit_role_label",
+        "definition_source": "P"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": [
+            "explicit_role_label"
+          ]
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-X1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_8f979affd4f5ffba",
+      "target": {
+        "kind": "header_field",
+        "field_id": "consignee",
+        "path": "header/consignee"
+      },
+      "raw_value": "Harbor Components & Co. Ltd",
+      "extraction_state": "extracted",
+      "interpreted": {
+        "status": "passed_through",
+        "value": "Harbor Components & Co. Ltd",
+        "type": "text",
+        "unit": null,
+        "reason": "outside the interpretation scope: kept unchanged",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-X1",
+        "rule_version": "interp-0.1.0"
+      },
+      "value_status": {
+        "extraction_state": "extracted",
+        "interpretation_status": "passed_through"
+      },
+      "evidence": {
+        "evidence_status": "location_verified",
+        "location_precision": "block",
+        "reference_ids": [
+          "ref_8022cdfe1357fd92"
+        ],
+        "references": [
+          {
+            "reference_id": "ref_8022cdfe1357fd92",
+            "reference_status": "location_verified",
+            "as_given": {
+              "document_id": "doc_d89b9d87a807",
+              "document_version": null,
+              "page_number": 1,
+              "block_orders": [
+                13
+              ],
+              "quote": "Harbor Components & Co. Ltd",
+              "bbox": [
+                40.0,
+                225.83499145507812,
+                176.6955108642578,
+                274.5714111328125
+              ],
+              "location_precision": "block",
+              "method": "explicit_role_label",
+              "rule": "the heading 'CONSIGNEE' names the role"
+            },
+            "checks": [
+              {
+                "check": "EV-01",
+                "result": "pass",
+                "detail": "same document id as Reading"
+              },
+              {
+                "check": "EV-02",
+                "result": "pass",
+                "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+              },
+              {
+                "check": "EV-03",
+                "result": "not_applicable",
+                "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+              },
+              {
+                "check": "EV-04",
+                "result": "pass",
+                "detail": "page 1 exists"
+              },
+              {
+                "check": "EV-05",
+                "result": "pass",
+                "detail": "text-layer page"
+              },
+              {
+                "check": "EV-11",
+                "result": "pass",
+                "detail": "rotation 0"
+              },
+              {
+                "check": "EV-06",
+                "result": "pass",
+                "detail": "block(s) [13] exist on page 1"
+              },
+              {
+                "check": "EV-12",
+                "result": "pass",
+                "detail": "one block"
+              },
+              {
+                "check": "EV-07",
+                "result": "pass",
+                "detail": "box inside the page"
+              },
+              {
+                "check": "EV-08",
+                "result": "pass",
+                "detail": "box equals the Reading block box"
+              },
+              {
+                "check": "EV-09",
+                "result": "pass",
+                "detail": "the quote is in the block text"
+              },
+              {
+                "check": "EV-13",
+                "result": "pass",
+                "detail": "the raw value and the quote agree"
+              },
+              {
+                "check": "EV-10",
+                "result": "pass",
+                "detail": "block-level location, as Reading supports"
+              }
+            ]
+          }
+        ],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "the reference list is identical to Extraction's"
+          }
+        ]
+      },
+      "navigation": {
+        "available": true,
+        "granularity": "block",
+        "reason": "the whole text block that contains the value (block-level, not word-level)"
+      },
+      "extraction_detail": {
+        "role": "consignee",
+        "method": "party_role:explicit_role_label",
+        "definition_source": "U"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": [
+            "explicit_role_label"
+          ]
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-X1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_5231a91ecab7b47b",
+      "target": {
+        "kind": "header_field",
+        "field_id": "net_weight",
+        "path": "header/net_weight"
+      },
+      "raw_value": null,
+      "extraction_state": "not_present",
+      "interpreted": {
+        "status": "not_present",
+        "value": null,
+        "type": null,
+        "unit": null,
+        "reason": "none of the configured headings for this field was found on the processed pages (only configured wordings are recognised)",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-S1",
+        "rule_version": "interp-0.1.0"
+      },
+      "value_status": {
+        "extraction_state": "not_present",
+        "interpretation_status": "not_present"
+      },
+      "evidence": {
+        "evidence_status": "not_required",
+        "location_precision": "none",
+        "reference_ids": [],
+        "references": [],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "no reference in either stage"
+          }
+        ]
+      },
+      "navigation": {
+        "available": false,
+        "granularity": "none",
+        "reason": "the value is absent or not applicable: no location is expected"
+      },
+      "extraction_detail": {
+        "definition_source": "D",
+        "basis": "none of the configured headings for this field was found on the processed pages (only configured wordings are recognised)"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": []
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-S1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_a20185cb3ef05fd4",
+      "target": {
+        "kind": "header_field",
+        "field_id": "gross_weight",
+        "path": "header/gross_weight"
+      },
+      "raw_value": null,
+      "extraction_state": "not_present",
+      "interpreted": {
+        "status": "not_present",
+        "value": null,
+        "type": null,
+        "unit": null,
+        "reason": "none of the configured headings for this field was found on the processed pages (only configured wordings are recognised)",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-S1",
+        "rule_version": "interp-0.1.0"
+      },
+      "value_status": {
+        "extraction_state": "not_present",
+        "interpretation_status": "not_present"
+      },
+      "evidence": {
+        "evidence_status": "not_required",
+        "location_precision": "none",
+        "reference_ids": [],
+        "references": [],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "no reference in either stage"
+          }
+        ]
+      },
+      "navigation": {
+        "available": false,
+        "granularity": "none",
+        "reason": "the value is absent or not applicable: no location is expected"
+      },
+      "extraction_detail": {
+        "definition_source": "D",
+        "basis": "none of the configured headings for this field was found on the processed pages (only configured wordings are recognised)"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": []
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-S1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_475430b5db42014d",
+      "target": {
+        "kind": "header_field",
+        "field_id": "declared_value",
+        "path": "header/declared_value"
+      },
+      "raw_value": null,
+      "extraction_state": "not_present",
+      "interpreted": {
+        "status": "not_present",
+        "value": null,
+        "type": null,
+        "unit": null,
+        "reason": "none of the configured headings for this field was found on the processed pages (only configured wordings are recognised)",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-S1",
+        "rule_version": "interp-0.1.0"
+      },
+      "value_status": {
+        "extraction_state": "not_present",
+        "interpretation_status": "not_present"
+      },
+      "evidence": {
+        "evidence_status": "not_required",
+        "location_precision": "none",
+        "reference_ids": [],
+        "references": [],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "no reference in either stage"
+          }
+        ]
+      },
+      "navigation": {
+        "available": false,
+        "granularity": "none",
+        "reason": "the value is absent or not applicable: no location is expected"
+      },
+      "extraction_detail": {
+        "definition_source": "P",
+        "basis": "none of the configured headings for this field was found on the processed pages (only configured wordings are recognised)"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": []
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-S1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    },
+    {
+      "evidence_id": "ev_29b4dfa7dc829541",
+      "target": {
+        "kind": "header_field",
+        "field_id": "incoterms",
+        "path": "header/incoterms"
+      },
+      "raw_value": null,
+      "extraction_state": "not_present",
+      "interpreted": {
+        "status": "not_present",
+        "value": null,
+        "type": null,
+        "unit": null,
+        "reason": "none of the configured headings for this field was found on the processed pages (only configured wordings are recognised)",
+        "alternatives": [],
+        "assumptions": [],
+        "rule_id": "INT-S1",
+        "rule_version": "interp-0.1.0"
+      },
+      "value_status": {
+        "extraction_state": "not_present",
+        "interpretation_status": "not_present"
+      },
+      "evidence": {
+        "evidence_status": "not_required",
+        "location_precision": "none",
+        "reference_ids": [],
+        "references": [],
+        "record_checks": [
+          {
+            "check": "EV-14",
+            "result": "pass",
+            "detail": "raw value and extraction state equal Extraction's"
+          },
+          {
+            "check": "EV-15",
+            "result": "pass",
+            "detail": "no reference in either stage"
+          }
+        ]
+      },
+      "navigation": {
+        "available": false,
+        "granularity": "none",
+        "reason": "the value is absent or not applicable: no location is expected"
+      },
+      "extraction_detail": {
+        "definition_source": "D",
+        "basis": "none of the configured headings for this field was found on the processed pages (only configured wordings are recognised)"
+      },
+      "uncertainty": [],
+      "provenance": {
+        "extraction": {
+          "stage_version": "0.1",
+          "config_version": "0.4.1",
+          "location_methods": []
+        },
+        "interpretation": {
+          "stage_version": "0.1",
+          "rules_version": "interp-0.1.0",
+          "rule_id": "INT-S1"
+        },
+        "reading": {
+          "reader": "pymupdf 1.28.2"
+        },
+        "evidence": {
+          "stage_version": "0.1",
+          "rules_version": "ev-0.1.0"
+        }
+      }
+    }
+  ],
+  "item_tables": [
+    {
+      "table_ids": [
+        "p1_t1"
+      ],
+      "column_ids": [
+        "col_item_code",
+        "col_description",
+        "col_quantity",
+        "col_weight"
+      ],
+      "columns": [
+        {
+          "index": 0,
+          "column": "col_item_code",
+          "label_raw": "Item",
+          "block_order": 14
+        },
+        {
+          "index": 1,
+          "column": "col_description",
+          "label_raw": "Description",
+          "block_order": 14
+        },
+        {
+          "index": 2,
+          "column": "col_quantity",
+          "label_raw": "Qty",
+          "block_order": 14
+        },
+        {
+          "index": 3,
+          "column": "col_weight",
+          "label_raw": "Weight (kg)",
+          "block_order": 14
+        }
+      ],
+      "rows": [
+        {
+          "row_id": "p1_t1_r1",
+          "table_id": "p1_t1",
+          "page_number": 1,
+          "kind": "row",
+          "alignment": "resolved",
+          "alignment_count": 1,
+          "alignment_basis": "one_line_per_cell",
+          "cells": [
+            {
+              "evidence_id": "ev_50ffa27971765770",
+              "target": {
+                "kind": "item_cell",
+                "field_id": "item_code",
+                "table_id": "p1_t1",
+                "row_id": "p1_t1_r1",
+                "column_id": "col_item_code",
+                "original_field_name": "item_code",
+                "column_label": "Item",
+                "path": "item/p1_t1/p1_t1_r1/col_item_code",
+                "catalogued": true
+              },
+              "raw_value": "BK-R201",
+              "extraction_state": "extracted",
+              "interpreted": {
+                "status": "passed_through",
+                "value": "BK-R201",
+                "type": "text",
+                "unit": null,
+                "reason": "outside the interpretation scope: kept unchanged",
+                "alternatives": [],
+                "assumptions": [],
+                "rule_id": "INT-X1",
+                "rule_version": "interp-0.1.0"
+              },
+              "value_status": {
+                "extraction_state": "extracted",
+                "interpretation_status": "passed_through"
+              },
+              "evidence": {
+                "evidence_status": "location_verified",
+                "location_precision": "block",
+                "reference_ids": [
+                  "ref_392e1fc37637a855"
+                ],
+                "references": [
+                  {
+                    "reference_id": "ref_392e1fc37637a855",
+                    "reference_status": "location_verified",
+                    "as_given": {
+                      "document_id": "doc_d89b9d87a807",
+                      "document_version": null,
+                      "page_number": 1,
+                      "block_orders": [
+                        15
+                      ],
+                      "block_no": 15,
+                      "quote": "BK-R201",
+                      "bbox": [
+                        45.0,
+                        326.7550048828125,
+                        552.0000610351562,
+                        338.5714111328125
+                      ],
+                      "location_precision": "block",
+                      "zone": "table",
+                      "region": "item_table",
+                      "text_source": "text_layer",
+                      "method": "column_alignment"
+                    },
+                    "checks": [
+                      {
+                        "check": "EV-01",
+                        "result": "pass",
+                        "detail": "same document id as Reading"
+                      },
+                      {
+                        "check": "EV-02",
+                        "result": "pass",
+                        "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+                      },
+                      {
+                        "check": "EV-03",
+                        "result": "not_applicable",
+                        "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+                      },
+                      {
+                        "check": "EV-04",
+                        "result": "pass",
+                        "detail": "page 1 exists"
+                      },
+                      {
+                        "check": "EV-05",
+                        "result": "pass",
+                        "detail": "text-layer page"
+                      },
+                      {
+                        "check": "EV-11",
+                        "result": "pass",
+                        "detail": "rotation 0"
+                      },
+                      {
+                        "check": "EV-06",
+                        "result": "pass",
+                        "detail": "block(s) [15] exist on page 1"
+                      },
+                      {
+                        "check": "EV-12",
+                        "result": "pass",
+                        "detail": "one block"
+                      },
+                      {
+                        "check": "EV-07",
+                        "result": "pass",
+                        "detail": "box inside the page"
+                      },
+                      {
+                        "check": "EV-08",
+                        "result": "pass",
+                        "detail": "box equals the Reading block box"
+                      },
+                      {
+                        "check": "EV-09",
+                        "result": "pass",
+                        "detail": "the quote is in the block text"
+                      },
+                      {
+                        "check": "EV-13",
+                        "result": "pass",
+                        "detail": "the raw value and the quote agree"
+                      },
+                      {
+                        "check": "EV-10",
+                        "result": "pass",
+                        "detail": "block-level location, as Reading supports"
+                      }
+                    ]
+                  }
+                ],
+                "record_checks": [
+                  {
+                    "check": "EV-14",
+                    "result": "pass",
+                    "detail": "raw value and extraction state equal Extraction's"
+                  },
+                  {
+                    "check": "EV-15",
+                    "result": "pass",
+                    "detail": "the reference list is identical to Extraction's"
+                  },
+                  {
+                    "check": "EV-16",
+                    "result": "pass",
+                    "detail": "table, row, column and page agree with Extraction"
+                  }
+                ]
+              },
+              "navigation": {
+                "available": true,
+                "granularity": "block",
+                "reason": "the whole text block that contains the value (block-level, not word-level)"
+              },
+              "extraction_detail": {
+                "note": null
+              },
+              "uncertainty": [],
+              "provenance": {
+                "extraction": {
+                  "stage_version": "0.1",
+                  "config_version": "0.4.1",
+                  "location_methods": [
+                    "column_alignment"
+                  ]
+                },
+                "interpretation": {
+                  "stage_version": "0.1",
+                  "rules_version": "interp-0.1.0",
+                  "rule_id": "INT-X1"
+                },
+                "reading": {
+                  "reader": "pymupdf 1.28.2"
+                },
+                "evidence": {
+                  "stage_version": "0.1",
+                  "rules_version": "ev-0.1.0"
+                }
+              }
+            },
+            {
+              "evidence_id": "ev_6d0a02f0b8d13f14",
+              "target": {
+                "kind": "item_cell",
+                "field_id": "item_description",
+                "table_id": "p1_t1",
+                "row_id": "p1_t1_r1",
+                "column_id": "col_description",
+                "original_field_name": "item_description",
+                "column_label": "Description",
+                "path": "item/p1_t1/p1_t1_r1/col_description",
+                "catalogued": true
+              },
+              "raw_value": "Road Bike Frame 54cm",
+              "extraction_state": "extracted",
+              "interpreted": {
+                "status": "passed_through",
+                "value": "Road Bike Frame 54cm",
+                "type": "text",
+                "unit": null,
+                "reason": "outside the interpretation scope: kept unchanged",
+                "alternatives": [],
+                "assumptions": [],
+                "rule_id": "INT-X1",
+                "rule_version": "interp-0.1.0"
+              },
+              "value_status": {
+                "extraction_state": "extracted",
+                "interpretation_status": "passed_through"
+              },
+              "evidence": {
+                "evidence_status": "location_verified",
+                "location_precision": "block",
+                "reference_ids": [
+                  "ref_6be7aa886c238f03"
+                ],
+                "references": [
+                  {
+                    "reference_id": "ref_6be7aa886c238f03",
+                    "reference_status": "location_verified",
+                    "as_given": {
+                      "document_id": "doc_d89b9d87a807",
+                      "document_version": null,
+                      "page_number": 1,
+                      "block_orders": [
+                        15
+                      ],
+                      "block_no": 15,
+                      "quote": "Road Bike Frame 54cm",
+                      "bbox": [
+                        45.0,
+                        326.7550048828125,
+                        552.0000610351562,
+                        338.5714111328125
+                      ],
+                      "location_precision": "block",
+                      "zone": "table",
+                      "region": "item_table",
+                      "text_source": "text_layer",
+                      "method": "column_alignment"
+                    },
+                    "checks": [
+                      {
+                        "check": "EV-01",
+                        "result": "pass",
+                        "detail": "same document id as Reading"
+                      },
+                      {
+                        "check": "EV-02",
+                        "result": "pass",
+                        "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+                      },
+                      {
+                        "check": "EV-03",
+                        "result": "not_applicable",
+                        "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+                      },
+                      {
+                        "check": "EV-04",
+                        "result": "pass",
+                        "detail": "page 1 exists"
+                      },
+                      {
+                        "check": "EV-05",
+                        "result": "pass",
+                        "detail": "text-layer page"
+                      },
+                      {
+                        "check": "EV-11",
+                        "result": "pass",
+                        "detail": "rotation 0"
+                      },
+                      {
+                        "check": "EV-06",
+                        "result": "pass",
+                        "detail": "block(s) [15] exist on page 1"
+                      },
+                      {
+                        "check": "EV-12",
+                        "result": "pass",
+                        "detail": "one block"
+                      },
+                      {
+                        "check": "EV-07",
+                        "result": "pass",
+                        "detail": "box inside the page"
+                      },
+                      {
+                        "check": "EV-08",
+                        "result": "pass",
+                        "detail": "box equals the Reading block box"
+                      },
+                      {
+                        "check": "EV-09",
+                        "result": "pass",
+                        "detail": "the quote is in the block text"
+                      },
+                      {
+                        "check": "EV-13",
+                        "result": "pass",
+                        "detail": "the raw value and the quote agree"
+                      },
+                      {
+                        "check": "EV-10",
+                        "result": "pass",
+                        "detail": "block-level location, as Reading supports"
+                      }
+                    ]
+                  }
+                ],
+                "record_checks": [
+                  {
+                    "check": "EV-14",
+                    "result": "pass",
+                    "detail": "raw value and extraction state equal Extraction's"
+                  },
+                  {
+                    "check": "EV-15",
+                    "result": "pass",
+                    "detail": "the reference list is identical to Extraction's"
+                  },
+                  {
+                    "check": "EV-16",
+                    "result": "pass",
+                    "detail": "table, row, column and page agree with Extraction"
+                  }
+                ]
+              },
+              "navigation": {
+                "available": true,
+                "granularity": "block",
+                "reason": "the whole text block that contains the value (block-level, not word-level)"
+              },
+              "extraction_detail": {
+                "note": null
+              },
+              "uncertainty": [],
+              "provenance": {
+                "extraction": {
+                  "stage_version": "0.1",
+                  "config_version": "0.4.1",
+                  "location_methods": [
+                    "column_alignment"
+                  ]
+                },
+                "interpretation": {
+                  "stage_version": "0.1",
+                  "rules_version": "interp-0.1.0",
+                  "rule_id": "INT-X1"
+                },
+                "reading": {
+                  "reader": "pymupdf 1.28.2"
+                },
+                "evidence": {
+                  "stage_version": "0.1",
+                  "rules_version": "ev-0.1.0"
+                }
+              }
+            },
+            {
+              "evidence_id": "ev_46d6240c14c2528f",
+              "target": {
+                "kind": "item_cell",
+                "field_id": "quantity",
+                "table_id": "p1_t1",
+                "row_id": "p1_t1_r1",
+                "column_id": "col_quantity",
+                "original_field_name": "quantity",
+                "column_label": "Qty",
+                "path": "item/p1_t1/p1_t1_r1/col_quantity",
+                "catalogued": true
+              },
+              "raw_value": "10",
+              "extraction_state": "extracted",
+              "interpreted": {
+                "status": "interpreted",
+                "value": "10",
+                "type": "decimal",
+                "unit": null,
+                "reason": "plain integer",
+                "alternatives": [],
+                "assumptions": [],
+                "rule_id": "INT-Q1",
+                "rule_version": "interp-0.1.0"
+              },
+              "value_status": {
+                "extraction_state": "extracted",
+                "interpretation_status": "interpreted"
+              },
+              "evidence": {
+                "evidence_status": "location_verified",
+                "location_precision": "block",
+                "reference_ids": [
+                  "ref_7c5aa56ad83ce478"
+                ],
+                "references": [
+                  {
+                    "reference_id": "ref_7c5aa56ad83ce478",
+                    "reference_status": "location_verified",
+                    "as_given": {
+                      "document_id": "doc_d89b9d87a807",
+                      "document_version": null,
+                      "page_number": 1,
+                      "block_orders": [
+                        15
+                      ],
+                      "block_no": 15,
+                      "quote": "10",
+                      "bbox": [
+                        45.0,
+                        326.7550048828125,
+                        552.0000610351562,
+                        338.5714111328125
+                      ],
+                      "location_precision": "block",
+                      "zone": "table",
+                      "region": "item_table",
+                      "text_source": "text_layer",
+                      "method": "column_alignment"
+                    },
+                    "checks": [
+                      {
+                        "check": "EV-01",
+                        "result": "pass",
+                        "detail": "same document id as Reading"
+                      },
+                      {
+                        "check": "EV-02",
+                        "result": "pass",
+                        "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+                      },
+                      {
+                        "check": "EV-03",
+                        "result": "not_applicable",
+                        "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+                      },
+                      {
+                        "check": "EV-04",
+                        "result": "pass",
+                        "detail": "page 1 exists"
+                      },
+                      {
+                        "check": "EV-05",
+                        "result": "pass",
+                        "detail": "text-layer page"
+                      },
+                      {
+                        "check": "EV-11",
+                        "result": "pass",
+                        "detail": "rotation 0"
+                      },
+                      {
+                        "check": "EV-06",
+                        "result": "pass",
+                        "detail": "block(s) [15] exist on page 1"
+                      },
+                      {
+                        "check": "EV-12",
+                        "result": "pass",
+                        "detail": "one block"
+                      },
+                      {
+                        "check": "EV-07",
+                        "result": "pass",
+                        "detail": "box inside the page"
+                      },
+                      {
+                        "check": "EV-08",
+                        "result": "pass",
+                        "detail": "box equals the Reading block box"
+                      },
+                      {
+                        "check": "EV-09",
+                        "result": "pass",
+                        "detail": "the quote is in the block text"
+                      },
+                      {
+                        "check": "EV-13",
+                        "result": "pass",
+                        "detail": "the raw value and the quote agree"
+                      },
+                      {
+                        "check": "EV-10",
+                        "result": "pass",
+                        "detail": "block-level location, as Reading supports"
+                      }
+                    ]
+                  }
+                ],
+                "record_checks": [
+                  {
+                    "check": "EV-14",
+                    "result": "pass",
+                    "detail": "raw value and extraction state equal Extraction's"
+                  },
+                  {
+                    "check": "EV-15",
+                    "result": "pass",
+                    "detail": "the reference list is identical to Extraction's"
+                  },
+                  {
+                    "check": "EV-16",
+                    "result": "pass",
+                    "detail": "table, row, column and page agree with Extraction"
+                  }
+                ]
+              },
+              "navigation": {
+                "available": true,
+                "granularity": "block",
+                "reason": "the whole text block that contains the value (block-level, not word-level)"
+              },
+              "extraction_detail": {
+                "note": null
+              },
+              "uncertainty": [],
+              "provenance": {
+                "extraction": {
+                  "stage_version": "0.1",
+                  "config_version": "0.4.1",
+                  "location_methods": [
+                    "column_alignment"
+                  ]
+                },
+                "interpretation": {
+                  "stage_version": "0.1",
+                  "rules_version": "interp-0.1.0",
+                  "rule_id": "INT-Q1"
+                },
+                "reading": {
+                  "reader": "pymupdf 1.28.2"
+                },
+                "evidence": {
+                  "stage_version": "0.1",
+                  "rules_version": "ev-0.1.0"
+                }
+              }
+            },
+            {
+              "evidence_id": "ev_f9a7782f550d426f",
+              "target": {
+                "kind": "item_cell",
+                "field_id": "col_weight",
+                "table_id": "p1_t1",
+                "row_id": "p1_t1_r1",
+                "column_id": "col_weight",
+                "original_field_name": null,
+                "column_label": "Weight (kg)",
+                "path": "item/p1_t1/p1_t1_r1/col_weight",
+                "catalogued": false
+              },
+              "raw_value": "125.00",
+              "extraction_state": "extracted",
+              "interpreted": {
+                "status": "unsupported",
+                "value": null,
+                "type": null,
+                "unit": null,
+                "reason": "net weight, gross weight and item-level weight are not Total Weight and have no approved conversion rule; the raw value is kept",
+                "alternatives": [],
+                "assumptions": [],
+                "rule_id": "INT-W6",
+                "rule_version": "interp-0.1.0"
+              },
+              "value_status": {
+                "extraction_state": "extracted",
+                "interpretation_status": "unsupported"
+              },
+              "evidence": {
+                "evidence_status": "location_verified",
+                "location_precision": "block",
+                "reference_ids": [
+                  "ref_3dfbb29c2fc9d3c0"
+                ],
+                "references": [
+                  {
+                    "reference_id": "ref_3dfbb29c2fc9d3c0",
+                    "reference_status": "location_verified",
+                    "as_given": {
+                      "document_id": "doc_d89b9d87a807",
+                      "document_version": null,
+                      "page_number": 1,
+                      "block_orders": [
+                        15
+                      ],
+                      "block_no": 15,
+                      "quote": "125.00",
+                      "bbox": [
+                        45.0,
+                        326.7550048828125,
+                        552.0000610351562,
+                        338.5714111328125
+                      ],
+                      "location_precision": "block",
+                      "zone": "table",
+                      "region": "item_table",
+                      "text_source": "text_layer",
+                      "method": "column_alignment"
+                    },
+                    "checks": [
+                      {
+                        "check": "EV-01",
+                        "result": "pass",
+                        "detail": "same document id as Reading"
+                      },
+                      {
+                        "check": "EV-02",
+                        "result": "pass",
+                        "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+                      },
+                      {
+                        "check": "EV-03",
+                        "result": "not_applicable",
+                        "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+                      },
+                      {
+                        "check": "EV-04",
+                        "result": "pass",
+                        "detail": "page 1 exists"
+                      },
+                      {
+                        "check": "EV-05",
+                        "result": "pass",
+                        "detail": "text-layer page"
+                      },
+                      {
+                        "check": "EV-11",
+                        "result": "pass",
+                        "detail": "rotation 0"
+                      },
+                      {
+                        "check": "EV-06",
+                        "result": "pass",
+                        "detail": "block(s) [15] exist on page 1"
+                      },
+                      {
+                        "check": "EV-12",
+                        "result": "pass",
+                        "detail": "one block"
+                      },
+                      {
+                        "check": "EV-07",
+                        "result": "pass",
+                        "detail": "box inside the page"
+                      },
+                      {
+                        "check": "EV-08",
+                        "result": "pass",
+                        "detail": "box equals the Reading block box"
+                      },
+                      {
+                        "check": "EV-09",
+                        "result": "pass",
+                        "detail": "the quote is in the block text"
+                      },
+                      {
+                        "check": "EV-13",
+                        "result": "pass",
+                        "detail": "the raw value and the quote agree"
+                      },
+                      {
+                        "check": "EV-10",
+                        "result": "pass",
+                        "detail": "block-level location, as Reading supports"
+                      }
+                    ]
+                  }
+                ],
+                "record_checks": [
+                  {
+                    "check": "EV-14",
+                    "result": "pass",
+                    "detail": "raw value and extraction state equal Extraction's"
+                  },
+                  {
+                    "check": "EV-15",
+                    "result": "pass",
+                    "detail": "the reference list is identical to Extraction's"
+                  },
+                  {
+                    "check": "EV-16",
+                    "result": "pass",
+                    "detail": "table, row, column and page agree with Extraction"
+                  }
+                ]
+              },
+              "navigation": {
+                "available": true,
+                "granularity": "block",
+                "reason": "the whole text block that contains the value (block-level, not word-level)"
+              },
+              "extraction_detail": {
+                "note": null
+              },
+              "uncertainty": [
+                {
+                  "code": "VALUE_UNSUPPORTED",
+                  "severity": "info",
+                  "source": "interpretation",
+                  "detail": "net weight, gross weight and item-level weight are not Total Weight and have no approved conversion rule; the raw value is kept"
+                },
+                {
+                  "code": "UNCATALOGUED_COLUMN",
+                  "severity": "info",
+                  "source": "extraction",
+                  "detail": "column 'col_weight' has no catalogue field: only the column id exists"
+                }
+              ],
+              "provenance": {
+                "extraction": {
+                  "stage_version": "0.1",
+                  "config_version": "0.4.1",
+                  "location_methods": [
+                    "column_alignment"
+                  ]
+                },
+                "interpretation": {
+                  "stage_version": "0.1",
+                  "rules_version": "interp-0.1.0",
+                  "rule_id": "INT-W6"
+                },
+                "reading": {
+                  "reader": "pymupdf 1.28.2"
+                },
+                "evidence": {
+                  "stage_version": "0.1",
+                  "rules_version": "ev-0.1.0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "row_id": "p1_t1_r2",
+          "table_id": "p1_t1",
+          "page_number": 1,
+          "kind": "row",
+          "alignment": "ambiguous",
+          "alignment_count": 2,
+          "alignment_basis": "one_line_per_cell+column_starts_learned_from_resolved_rows",
+          "cells": [
+            {
+              "evidence_id": "ev_a4104ef5d51c3623",
+              "target": {
+                "kind": "item_cell",
+                "field_id": "item_code",
+                "table_id": "p1_t1",
+                "row_id": "p1_t1_r2",
+                "column_id": "col_item_code",
+                "original_field_name": "item_code",
+                "column_label": "Item",
+                "path": "item/p1_t1/p1_t1_r2/col_item_code",
+                "catalogued": true
+              },
+              "raw_value": "HL-K330",
+              "extraction_state": "extracted",
+              "interpreted": {
+                "status": "passed_through",
+                "value": "HL-K330",
+                "type": "text",
+                "unit": null,
+                "reason": "outside the interpretation scope: kept unchanged",
+                "alternatives": [],
+                "assumptions": [],
+                "rule_id": "INT-X1",
+                "rule_version": "interp-0.1.0"
+              },
+              "value_status": {
+                "extraction_state": "extracted",
+                "interpretation_status": "passed_through"
+              },
+              "evidence": {
+                "evidence_status": "location_verified",
+                "location_precision": "block",
+                "reference_ids": [
+                  "ref_9c64706599c1ccb1"
+                ],
+                "references": [
+                  {
+                    "reference_id": "ref_9c64706599c1ccb1",
+                    "reference_status": "location_verified",
+                    "as_given": {
+                      "document_id": "doc_d89b9d87a807",
+                      "document_version": null,
+                      "page_number": 1,
+                      "block_orders": [
+                        16
+                      ],
+                      "block_no": 16,
+                      "quote": "HL-K330",
+                      "bbox": [
+                        45.0,
+                        347.7550048828125,
+                        481.9999694824219,
+                        359.5714111328125
+                      ],
+                      "location_precision": "block",
+                      "zone": "table",
+                      "region": "item_table",
+                      "text_source": "text_layer",
+                      "method": "column_alignment"
+                    },
+                    "checks": [
+                      {
+                        "check": "EV-01",
+                        "result": "pass",
+                        "detail": "same document id as Reading"
+                      },
+                      {
+                        "check": "EV-02",
+                        "result": "pass",
+                        "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+                      },
+                      {
+                        "check": "EV-03",
+                        "result": "not_applicable",
+                        "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+                      },
+                      {
+                        "check": "EV-04",
+                        "result": "pass",
+                        "detail": "page 1 exists"
+                      },
+                      {
+                        "check": "EV-05",
+                        "result": "pass",
+                        "detail": "text-layer page"
+                      },
+                      {
+                        "check": "EV-11",
+                        "result": "pass",
+                        "detail": "rotation 0"
+                      },
+                      {
+                        "check": "EV-06",
+                        "result": "pass",
+                        "detail": "block(s) [16] exist on page 1"
+                      },
+                      {
+                        "check": "EV-12",
+                        "result": "pass",
+                        "detail": "one block"
+                      },
+                      {
+                        "check": "EV-07",
+                        "result": "pass",
+                        "detail": "box inside the page"
+                      },
+                      {
+                        "check": "EV-08",
+                        "result": "pass",
+                        "detail": "box equals the Reading block box"
+                      },
+                      {
+                        "check": "EV-09",
+                        "result": "pass",
+                        "detail": "the quote is in the block text"
+                      },
+                      {
+                        "check": "EV-13",
+                        "result": "pass",
+                        "detail": "the raw value and the quote agree"
+                      },
+                      {
+                        "check": "EV-10",
+                        "result": "pass",
+                        "detail": "block-level location, as Reading supports"
+                      }
+                    ]
+                  }
+                ],
+                "record_checks": [
+                  {
+                    "check": "EV-14",
+                    "result": "pass",
+                    "detail": "raw value and extraction state equal Extraction's"
+                  },
+                  {
+                    "check": "EV-15",
+                    "result": "pass",
+                    "detail": "the reference list is identical to Extraction's"
+                  },
+                  {
+                    "check": "EV-16",
+                    "result": "pass",
+                    "detail": "table, row, column and page agree with Extraction"
+                  }
+                ]
+              },
+              "navigation": {
+                "available": true,
+                "granularity": "block",
+                "reason": "the whole text block that contains the value (block-level, not word-level)"
+              },
+              "extraction_detail": {
+                "note": null
+              },
+              "uncertainty": [],
+              "provenance": {
+                "extraction": {
+                  "stage_version": "0.1",
+                  "config_version": "0.4.1",
+                  "location_methods": [
+                    "column_alignment"
+                  ]
+                },
+                "interpretation": {
+                  "stage_version": "0.1",
+                  "rules_version": "interp-0.1.0",
+                  "rule_id": "INT-X1"
+                },
+                "reading": {
+                  "reader": "pymupdf 1.28.2"
+                },
+                "evidence": {
+                  "stage_version": "0.1",
+                  "rules_version": "ev-0.1.0"
+                }
+              }
+            },
+            {
+              "evidence_id": "ev_2ea4e3d05474cce3",
+              "target": {
+                "kind": "item_cell",
+                "field_id": "item_description",
+                "table_id": "p1_t1",
+                "row_id": "p1_t1_r2",
+                "column_id": "col_description",
+                "original_field_name": "item_description",
+                "column_label": "Description",
+                "path": "item/p1_t1/p1_t1_r2/col_description",
+                "catalogued": true
+              },
+              "raw_value": "Helmet Pro, M",
+              "extraction_state": "extracted",
+              "interpreted": {
+                "status": "passed_through",
+                "value": "Helmet Pro, M",
+                "type": "text",
+                "unit": null,
+                "reason": "outside the interpretation scope: kept unchanged",
+                "alternatives": [],
+                "assumptions": [],
+                "rule_id": "INT-X1",
+                "rule_version": "interp-0.1.0"
+              },
+              "value_status": {
+                "extraction_state": "extracted",
+                "interpretation_status": "passed_through"
+              },
+              "evidence": {
+                "evidence_status": "location_verified",
+                "location_precision": "block",
+                "reference_ids": [
+                  "ref_524436f8eced20bb"
+                ],
+                "references": [
+                  {
+                    "reference_id": "ref_524436f8eced20bb",
+                    "reference_status": "location_verified",
+                    "as_given": {
+                      "document_id": "doc_d89b9d87a807",
+                      "document_version": null,
+                      "page_number": 1,
+                      "block_orders": [
+                        16
+                      ],
+                      "block_no": 16,
+                      "quote": "Helmet Pro, M",
+                      "bbox": [
+                        45.0,
+                        347.7550048828125,
+                        481.9999694824219,
+                        359.5714111328125
+                      ],
+                      "location_precision": "block",
+                      "zone": "table",
+                      "region": "item_table",
+                      "text_source": "text_layer",
+                      "method": "column_alignment"
+                    },
+                    "checks": [
+                      {
+                        "check": "EV-01",
+                        "result": "pass",
+                        "detail": "same document id as Reading"
+                      },
+                      {
+                        "check": "EV-02",
+                        "result": "pass",
+                        "detail": "bound to the content digest recorded by Intake; the PDF file was re-hashed and matches"
+                      },
+                      {
+                        "check": "EV-03",
+                        "result": "not_applicable",
+                        "detail": "no application document version is supplied; the content digest is the version token of this MVP"
+                      },
+                      {
+                        "check": "EV-04",
+                        "result": "pass",
+                        "detail": "page 1 exists"
+                      },
+                      {
+                        "check": "EV-05",
+                        "result": "pass",
+                        "detail": "text-layer page"
+                      },
+                      {
+                        "check": "EV-11",
+                        "result": "pass",
+                        "detail": "rotation 0"
+                      },
+                      {
+                        "check": "EV-06",
+                        "result": "pass",
+                        "detail": "block(s) [16] exist on page 1"
+                      },
+                      {
+                        "check": "EV-12",
+                        "result": "pass",
+                        "detail": "one block"
+                      },
+                      {
+                        "check": "EV-07",
+                        "result": "pass",
+                        "detail": "box inside the page"
+                      },
+                      {
+                        "check": "EV-08",
+                        "result": "pass",
+                        "detail": "box equals the Reading block box"
+                      },
+                      {
+                        "check": "EV-09",
+                        "result": "pass",
+                        "detail": "the quote is in the block text"
+                      },
+                      {
+                        "check": "EV-13",
+                        "result": "pass",
+                        "detail": "the raw value and the quote agree"
+                      },
+                      {
+                        "check": "EV-10",
+                        "result": "pass",
+                        "detail": "block-level location, as Reading supports"
+                      }
+                    ]
+                  }
+                ],
+                "record_checks": [
+                  {
+                    "check": "EV-14",
+                    "result": "pass",
+                    "detail": "raw value and extraction state equal Extraction's"
+                  },
+                  {
+                    "check": "EV-15",
+                    "result": "pass",
+                    "detail": "the reference list is identical to Extraction's"
+                  },
+                  {
+                    "check": "EV-16",
+                    "result": "pass",
+                    "detail": "table, row, column and page agree with Extraction"
+                  }
+                ]
+              },
+              "navigation": {
+                "available": true,
+                "granularity": "block",
+                "reason": "the whole text block that contains the value (block-level, not word-level)"
+              },
+              "extraction_detail": {
+                "note": null
+              },
+              "uncertainty": [],
+              "provenance": {
+                "extraction": {
+                  "stage_version": "0.1",
+                  "config_version": "0.4.1",
+                  "location_methods": [
+                    "column_alignment"
+                  ]
+                },
+                "interpretation": {
+                  "stage_version": "0.1",
+                  "rules_version": "interp-0.1.0",
+                  "rule_id": "INT-X1"
+                },
+                "reading": {
+                  "reader": "pymupdf 1.28.2"
+                },
+                "evidence": {
+                  "stage_version": "0.1",
+                  "rules_version": "ev-0.1.0"
+                }
+              }
+            },
+            {
+              "evidence_id": "ev_5f8da37b7041f7a3",
+              "target": {
+                "kind": "item_cell",
+                "field_id": "quantity",
+                "table_id": "p1_t1",
+                "row_id": "p1_t1_r2",
+                "column_id": "col_quantity",
+                "original_field_name": "quantity",
+                "column_label": "Qty",
+                "path": "item/p1_t1/p1_t1_r2/col_quantity",
+                "catalogued": true
+              },
+              "raw_value": null,
+              "extraction_state": "ambiguous",
+              "interpreted": {
+                "status": "ambiguous",
+                "value": null,
+                "type": null,
+                "unit": null,
+                "reason": "the extraction itself is ambiguous: not promoted to a confirmed value (the cells do not match the columns one to one and this cell could belong to more than one column)",
+                "alternatives": [
+                  "20",
+                  null
+                ],
+                "assumptions": [],
+                "rule_id": "INT-S1",
+                "rule_version": "interp-0.1.0"
+              },
+              "value_status": {
+                "extraction_state": "ambiguous",
+                "interpretation_status": "ambiguous"
+              },
+              "evidence": {
+                "evidence_status": "missing_evidence",
+                "location_precision": "none",
+                "reference_ids": [],
+                "references": [],
+                "record_checks": [
+                  {
+                    "check": "EV-14",
+                    "result": "pass",
+                    "detail": "raw value and extraction state equal Extraction's"
+                  },
+                  {
+                    "check": "EV-15",
+                    "result": "pass",
+                    "detail": "no reference in either stage"
+                  },
+                  {
+                    "check": "EV-16",
+                    "result": "pass",
+                    "detail": "table, row, column and page agree with Extraction"
+                  }
+                ],
+                "page_context": {
+                  "page_number": 1,
+                  "meaning": "the page of the row in Extraction: context only, NOT evidence (no box, quote or span exists)"
+                }
+              },
+              "navigation": {
+                "available": false,
+                "granularity": "none",
+                "reason": "no reference exists for this candidate (nothing is invented): page context only"
+              },
+              "extraction_detail": {
+                "ambiguity_reason": "the cells do not match the columns one to one and this cell could belong to more than one column",
+                "alternatives": [
+                  "20",
+                  null
+                ]
+              },
+              "uncertainty": [
+                {
+                  "code": "VALUE_AMBIGUOUS",
+                  "severity": "warning",
+                  "source": "interpretation",
+                  "detail": "the extraction itself is ambiguous: not promoted to a confirmed value (the cells do not match the columns one to one and this cell could belong to more than one column)"
+                },
+                {
+                  "code": "EVIDENCE_MISSING",
+                  "severity": "warning",
+                  "source": "evidence",
+                  "detail": "no source reference exists for this candidate"
+                }
+              ],
+              "provenance": {
+                "extraction": {
+                  "stage_version": "0.1",
+                  "config_version": "0.4.1",
+                  "location_methods": []
+                },
+                "interpretation": {
+                  "stage_version": "0.1",
+                  "rules_version": "interp-0.1.0",
+                  "rule_id": "INT-S1"
+                },
+                "reading": {
+                  "reader": "pymupdf 1.28.2"
+                },
+                "evidence": {
+                  "stage_version": "0.1",
+                  "rules_version": "ev-0.1.0"
+                }
+              }
+            },
+            {
+              "evidence_id": "ev_893ffd31eb5693c0",
+              "target": {
+                "kind": "item_cell",
+                "field_id": "col_weight",
+                "table_id": "p1_t1",
+                "row_id": "p1_t1_r2",
+                "column_id": "col_weight",
+                "original_field_name": null,
+                "column_label": "Weight (kg)",
+                "path": "item/p1_t1/p1_t1_r2/col_weight",
+                "catalogued": false
+              },
+              "raw_value": null,
+              "extraction_state": "ambiguous",
+              "interpreted": {
+                "status": "ambiguous",
+                "value": null,
+                "type": null,
+                "unit": null,
+                "reason": "the extraction itself is ambiguous: not promoted to a confirmed value (the cells do not match the columns one to one and this cell could belong to more than one column)",
+                "alternatives": [
+                  "20",
+                  null
+                ],
+                "assumptions": [],
+                "rule_id": "INT-S1",
+                "rule_version": "interp-0.1.0"
+              },
+              "value_status": {
+                "extraction_state": "ambiguous",
+                "interpretation_status": "ambiguous"
+              },
+              "evidence": {
+                "evidence_status": "missing_evidence",
+                "location_precision": "none",
+                "reference_ids": [],
+                "references": [],
+                "record_checks": [
+                  {
+                    "check": "EV-14",
+                    "result": "pass",
+                    "detail": "raw value and extraction state equal Extraction's"
+                  },
+                  {
+                    "check": "EV-15",
+                    "result": "pass",
+                    "detail": "no reference in either stage"
+                  },
+                  {
+                    "check": "EV-16",
+                    "result": "pass",
+                    "detail": "table, row, column and page agree with Extraction"
+                  }
+                ],
+                "page_context": {
+                  "page_number": 1,
+                  "meaning": "the page of the row in Extraction: context only, NOT evidence (no box, quote or span exists)"
+                }
+              },
+              "navigation": {
+                "available": false,
+                "granularity": "none",
+                "reason": "no reference exists for this candidate (nothing is invented): page context only"
+              },
+              "extraction_detail": {
+                "ambiguity_reason": "the cells do not match the columns one to one and this cell could belong to more than one column",
+                "alternatives": [
+                  "20",
+                  null
+                ]
+              },
+              "uncertainty": [
+                {
+                  "code": "VALUE_AMBIGUOUS",
+                  "severity": "warning",
+                  "source": "interpretation",
+                  "detail": "the extraction itself is ambiguous: not promoted to a confirmed value (the cells do not match the columns one to one and this cell could belong to more than one column)"
+                },
+                {
+                  "code": "EVIDENCE_MISSING",
+                  "severity": "warning",
+                  "source": "evidence",
+                  "detail": "no source reference exists for this candidate"
+                },
+                {
+                  "code": "UNCATALOGUED_COLUMN",
+                  "severity": "info",
+                  "source": "extraction",
+                  "detail": "column 'col_weight' has no catalogue field: only the column id exists"
+                }
+              ],
+              "provenance": {
+                "extraction": {
+                  "stage_version": "0.1",
+                  "config_version": "0.4.1",
+                  "location_methods": []
+                },
+                "interpretation": {
+                  "stage_version": "0.1",
+                  "rules_version": "interp-0.1.0",
+                  "rule_id": "INT-S1"
+                },
+                "reading": {
+                  "reader": "pymupdf 1.28.2"
+                },
+                "evidence": {
+                  "stage_version": "0.1",
+                  "rules_version": "ev-0.1.0"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "not_covered": {
+    "coverage": {
+      "type": "shipping_order",
+      "header": [
+        "document_reference",
+        "dates_by_role",
+        "sales_order_number",
+        "carrier",
+        "consignee",
+        "package_count",
+        "total_weight",
+        "net_weight",
+        "gross_weight",
+        "declared_value",
+        "freight_charge",
+        "incoterms"
+      ],
+      "item": [
+        "item_code",
+        "item_description",
+        "quantity",
+        "uom"
+      ],
+      "not_covered_note": "fields not listed here are not covered for this type: no state is claimed"
+    },
+    "unmapped_candidates": [
+      {
+        "label_id": "lbl_tracking_no",
+        "label_quote": "Tracking no.",
+        "value_raw": "TRK-7731-A1",
+        "page_number": 1,
+        "method": "same_block_next_line",
+        "maps_to": "tracking_number",
+        "evidence": {
+          "document_id": "doc_d89b9d87a807",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            8
+          ],
+          "block_no": 9,
+          "quote": "TRK-7731-A1",
+          "bbox": [
+            374.0,
+            151.7550048828125,
+            486.8349304199219,
+            163.64019775390625
+          ],
+          "location_precision": "block",
+          "zone": "above_table",
+          "region": "metadata",
+          "text_source": "text_layer",
+          "method": "same_block_next_line"
+        }
+      },
+      {
+        "label_id": "lbl_freight_terms",
+        "label_quote": "Freight terms",
+        "value_raw": "Prepaid",
+        "page_number": 1,
+        "method": "same_block_next_line",
+        "maps_to": null,
+        "evidence": {
+          "document_id": "doc_d89b9d87a807",
+          "document_version": null,
+          "page_number": 1,
+          "block_orders": [
+            19
+          ],
+          "block_no": 19,
+          "quote": "Prepaid",
+          "bbox": [
+            345.0,
+            430.7550048828125,
+            555.60009765625,
+            442.5714111328125
+          ],
+          "location_precision": "block",
+          "zone": "below_table",
+          "region": "summary",
+          "text_source": "text_layer",
+          "method": "same_block_next_line"
+        }
+      }
+    ],
+    "note": "fields outside coverage are not covered for this document type (no state is claimed); an unmapped candidate's reference is exactly as Extraction gave it and is NOT validated by Stage 06"
+  },
+  "interpretation_context": {
+    "decimal_mark_from_unambiguous_amounts": ".",
+    "amounts_used_for_that_evidence": 1,
+    "numeric_date_order_by_separator": {
+      "/": "mdy"
+    },
+    "document_currency_code": null,
+    "document_currency_code_note": null
+  },
+  "attention": {
+    "candidates": 22,
+    "header_candidates": 14,
+    "item_cells": 8,
+    "item_rows": 2,
+    "by_extraction_state": {
+      "ambiguous": 2,
+      "extracted": 16,
+      "not_present": 4
+    },
+    "by_interpretation_status": {
+      "ambiguous": 2,
+      "interpreted": 7,
+      "not_present": 4,
+      "passed_through": 8,
+      "unsupported": 1
+    },
+    "by_evidence_status": {
+      "location_verified": 16,
+      "missing_evidence": 2,
+      "not_required": 4
+    },
+    "needs_attention": [
+      {
+        "evidence_id": "ev_1f98cb57dad36afc",
+        "target_path": "header/freight_charge",
+        "reasons": [
+          "interpreted.currency.status=ambiguous"
+        ],
+        "codes": [
+          "CURRENCY_AMBIGUOUS"
+        ]
+      },
+      {
+        "evidence_id": "ev_f9a7782f550d426f",
+        "target_path": "item/p1_t1/p1_t1_r1/col_weight",
+        "reasons": [
+          "interpretation_status=unsupported"
+        ],
+        "codes": []
+      },
+      {
+        "evidence_id": "ev_5f8da37b7041f7a3",
+        "target_path": "item/p1_t1/p1_t1_r2/col_quantity",
+        "reasons": [
+          "extraction_state=ambiguous",
+          "interpretation_status=ambiguous",
+          "evidence_status=missing_evidence"
+        ],
+        "codes": [
+          "VALUE_AMBIGUOUS",
+          "EVIDENCE_MISSING"
+        ]
+      },
+      {
+        "evidence_id": "ev_893ffd31eb5693c0",
+        "target_path": "item/p1_t1/p1_t1_r2/col_weight",
+        "reasons": [
+          "extraction_state=ambiguous",
+          "interpretation_status=ambiguous",
+          "evidence_status=missing_evidence"
+        ],
+        "codes": [
+          "VALUE_AMBIGUOUS",
+          "EVIDENCE_MISSING"
+        ]
+      }
+    ],
+    "unmapped_labels": 2,
+    "pages_needing_ocr": [],
+    "pages_failed": [],
+    "pages_rotated": [],
+    "note": "counts and reasons are mechanical; they are not a verdict, not a success rate and not a quality score"
+  },
+  "consistency_checks": [
+    {
+      "check": "OUT-V1",
+      "result": "pass",
+      "detail": "document ids {'reading': 'doc_d89b9d87a807', 'understanding': 'doc_d89b9d87a807', 'extraction': 'doc_d89b9d87a807', 'interpretation': 'doc_d89b9d87a807', 'evidence': 'doc_d89b9d87a807', 'intake': 'doc_d89b9d87a807'}; digests {'reading': 'd89b9d87a807...', 'evidence': 'd89b9d87a807...', 'intake': 'd89b9d87a807...'}"
+    },
+    {
+      "check": "OUT-V2",
+      "result": "pass",
+      "detail": "22 records appear exactly once; counts equal Evidence's summary and index"
+    },
+    {
+      "check": "OUT-V3",
+      "result": "pass",
+      "detail": "all 22 candidates: raw value and extraction state equal Extraction's"
+    },
+    {
+      "check": "OUT-V4",
+      "result": "pass",
+      "detail": "all 22 candidates: interpreted value, type, unit and status equal Interpretation's and Evidence's"
+    },
+    {
+      "check": "OUT-V5",
+      "result": "pass",
+      "detail": "all 22 evidence ids resolve (Stage 06 resolve()) with the document's own digest and id"
+    },
+    {
+      "check": "OUT-V6",
+      "result": "pass",
+      "detail": "the offered PDF re-hashes to the recorded digest"
+    },
+    {
+      "check": "OUT-V7",
+      "result": "pass",
+      "detail": "no key means approval, match, finding, comparison, eligibility or success; human_review is null"
+    },
+    {
+      "check": "OUT-V8",
+      "result": "not_applicable",
+      "detail": "the document was interpreted (or never reached Interpretation)"
+    },
+    {
+      "check": "OUT-V9",
+      "result": "pass",
+      "detail": "Extraction 22, Interpretation 22, Output 22 candidates"
+    },
+    {
+      "check": "OUT-V10",
+      "result": "pass",
+      "detail": "the document validates against out-0.1.schema.json"
+    }
+  ],
+  "errors": [
+    {
+      "code": "APPLICATION_VERSION_NOT_SUPPLIED",
+      "severity": "info",
+      "stage": "evidence",
+      "detail": "application_document_version is null: the content digest is the only version token of this standalone MVP"
+    },
+    {
+      "code": "UNMAPPED_LABEL",
+      "severity": "info",
+      "stage": "extraction",
+      "detail": "label 'Tracking no.' with value 'TRK-7731-A1' maps to no field of this type",
+      "target": "lbl_tracking_no"
+    },
+    {
+      "code": "UNMAPPED_LABEL",
+      "severity": "info",
+      "stage": "extraction",
+      "detail": "label 'Freight terms' with value 'Prepaid' maps to no field of this type",
+      "target": "lbl_freight_terms"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "evidence_report_html",
+      "file": "06_evidence_visual/evidence_report.html",
+      "exists": true,
+      "size_bytes": 129844,
+      "sha256": "5b8b19c4f817552461c8f011554bfeda49ac0ef13fde78e2bc6de7eb37a4be0c",
+      "belongs_to": {
+        "document_id": "doc_d89b9d87a807",
+        "source_digest": "d89b9d87a80742d4cbf89d2a62a6e45c7593ff65a53dd9259988c8ae382fa134"
+      },
+      "note": "listed by the caller as a Stage 06 artifact of this document; Output did not render, validate or open it (the SHA-256 lets a consumer detect a stale file)"
+    },
+    {
+      "kind": "evidence_annotated_pdf",
+      "file": "06_evidence_visual/so_missing_cell_evidence_annotated.pdf",
+      "exists": true,
+      "size_bytes": 17385,
+      "sha256": "0aec420a5762b8ab2b6e1bb20373861c6cf16d282bc11097818fbaeea05a0ed9",
+      "belongs_to": {
+        "document_id": "doc_d89b9d87a807",
+        "source_digest": "d89b9d87a80742d4cbf89d2a62a6e45c7593ff65a53dd9259988c8ae382fa134"
+      },
+      "note": "listed by the caller as a Stage 06 artifact of this document; Output did not render, validate or open it (the SHA-256 lets a consumer detect a stale file)"
+    }
+  ],
+  "stage_versions": {
+    "reading": "pymupdf 1.28.2",
+    "understanding": {
+      "method": "ml_tfidf_logreg",
+      "model_version": "tfidf-logreg-378bf20cb5e6",
+      "config_version": "0.4.1"
+    },
+    "extraction": {
+      "version": "0.1",
+      "config_version": "0.4.1"
+    },
+    "interpretation": {
+      "version": "0.1",
+      "rules_version": "interp-0.1.0"
+    },
+    "evidence": {
+      "version": "0.1",
+      "rules_version": "ev-0.1.0"
+    },
+    "output": {
+      "stage_version": "0.1",
+      "rules_version": "out-0.1.0",
+      "schema_version": "out-0.1"
+    }
+  },
+  "semantics": {
+    "processed_is_not_approved": "processing_outcome describes processing only. 'processed' never means approved, commercially correct or human-reviewed.",
+    "values": "raw_value is the text exactly as read; interpreted values come from Stage 05 by named rules; nothing is rounded, merged, corrected or invented here",
+    "location_verified": "source LOCATION support only (the cited block exists in Reading and agrees with the quote and the candidate); NOT factual correctness, NOT human approval",
+    "block_level": "a reference marks the whole text block that contains the value, not the value itself (location_precision 'block')",
+    "value_vs_evidence": "value_status (extraction state, interpretation status) and evidence_status are separate: an ambiguous value with a valid location is still ambiguous",
+    "score": "the classifier score is uncalibrated and is not a probability of correctness",
+    "missing_is_not_zero": "not_present, not_applicable and not_processed_failed are different from an empty or zero value and from each other",
+    "not_covered": "fields not listed under not_covered.coverage are not covered for this document type: no state is claimed (not covered is not missing)",
+    "no_human_review": "human_review is always null here: an application records any human decision separately; Output holds no approval vocabulary",
+    "application_supplied": "attempt_id, document_version_id and processor_profile_revision are echo-only labels passed by a trusted caller; they never replace the SHA-256 digest or the evidence identity and are never generated here",
+    "output_id": "a content identity of the delivered facts (see config/output_rules.json id_scheme); it is not an approval and not a Backend id",
+    "scope": "internal provisional out-0.1: not the Backend-AI interface, not the Ragab-Asmaa contract (OI-01), not a production schema; no comparison, matching or findings are produced",
+    "data": "all documents used so far are synthetic; nothing here is a statement about real-world accuracy",
+    "not_implemented": [
+      "comparison of documents, matching, findings, comparison eligibility",
+      "human review, corrections or approval (human_review is null)",
+      "a Backend adapter, a Backend ingress, any projection to the Backend's flat 12-field schema",
+      "OCR",
+      "a second PDF renderer",
+      "re-validation of evidence",
+      "an application-assigned document version",
+      "production deployment"
+    ]
+  }
+}
