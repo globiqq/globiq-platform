@@ -8,6 +8,7 @@ from uuid import UUID, uuid4
 from django.db import DatabaseError, connection, transaction
 from django.http import HttpRequest
 from django.utils import timezone
+from django.utils.crypto import constant_time_compare
 
 from ....platform.audit.intents import Intent, IntentConflict, canonical_digest, positive_revision
 from ....platform.audit.models import CommittedIntent
@@ -17,7 +18,7 @@ from ....platform.identity.membership.models import Membership
 from ....platform.identity.membership.services import Denied, actor_now
 from ..cases.services import UnresolvedIntent, locked_member
 from . import storage_lifecycle
-from .provenance_models import ProvenanceClaim
+from .provenance_models import ProvenanceClaim, ProvenanceGrant
 from .staging import CustodyUnavailable, verify
 
 
@@ -85,12 +86,8 @@ def claim_fields(case_id, document_id, preparer_membership_id, preparer_actor_id
             *unpack("!8I", bytes.fromhex(digest)))
 
 
-def committed_receipt(version, claim):
-    """Return the one committed command receipt that exactly attributes a stored claim.
-
-    Internal consistency evidence only. It confers no authority and says nothing
-    about whether the claim is true. The caller holds the organization lock.
-    """
+def _committed_receipt(version, claim):
+    """The one committed command receipt whose attribution and payload match the claim."""
     receipts = list(CommittedIntent.objects.select_related("audit").filter(effect_id=claim.pk)[:2])
     if len(receipts) != 1:
         raise Unavailable("Committed provenance claim is inconsistent")
@@ -113,6 +110,54 @@ def committed_receipt(version, claim):
                 version.digest,
             ))):
         raise Unavailable("Committed provenance claim is inconsistent")
+    return receipt
+
+
+def _qualify_grant(version, claim):
+    """The claim's own evidence grant, as it stood when the claim was recorded."""
+    grant = claim.evidence_grant
+    scope = rights._scope(version, claim.claimant_membership_id, rights.SUBMIT)
+    if (any(getattr(grant, name) != value for name, value in scope.items())
+            or (grant.issuer, grant.evidence, grant.policy_revision, grant.fixture_id, grant.digest) != (
+                rights.ISSUER, rights.EVIDENCE, rights.POLICY_REVISION, version.fixture_id, version.digest,
+            )
+            or grant.role not in rights.ROLES or grant.revoked
+            or not grant.effective_at <= claim.recorded_at < grant.expires_at
+            or not constant_time_compare(grant.signature, rights._signature(grant))
+            # A later decision already in effect would have superseded this one.
+            or ProvenanceGrant.objects.filter(
+                **scope, revision__gt=grant.revision, effective_at__lte=claim.recorded_at,
+            ).exists()):
+        raise Unavailable("Provenance claim grant history is inconsistent")
+
+
+def _qualify_recording_time(claim, audit):
+    """Submission writes the audit after its claim and succeeds only if the same grant is then still current."""
+    if not claim.recorded_at <= audit.recorded_at < claim.evidence_grant.expires_at:
+        raise Unavailable("Provenance claim timing is inconsistent")
+
+
+def qualified_claim(version, claim):
+    """Qualify one stored claim as it was committed and return its receipt.
+
+    Shared by submission reconciliation and the derived signal. It does not
+    require the historical grant to be current today, confers no authority and
+    says nothing about whether the claim is true. Membership status and role at
+    recording time are not stored, so they are not established here. The caller
+    holds the organization lock.
+    """
+    if ((claim.organization_id, claim.case_id, claim.document_id, claim.version_id, claim.state) != (
+            version.organization_id, version.case_id, version.document_id, version.pk, ProvenanceClaim.PENDING,
+    ) or not all(Membership.objects.filter(
+        pk=membership_id, user_id=actor_id, organization_id=version.organization_id,
+    ).exists() for actor_id, membership_id in (
+        (claim.claimant_actor_id, claim.claimant_membership_id),
+        (claim.preparer_actor_id, claim.preparer_membership_id),
+    ))):
+        raise Unavailable("Committed provenance claim is inconsistent")
+    receipt = _committed_receipt(version, claim)
+    _qualify_grant(version, claim)
+    _qualify_recording_time(claim, receipt.audit)
     return receipt
 
 
@@ -208,7 +253,7 @@ def submit(request, *, case_id, document_id, version_id, preparer_membership_id,
                 preparer_actor_id=preparer.user_id, preparer_membership_id=preparer.pk,
                 revision=expected_revision + 1, state=ProvenanceClaim.PENDING,
             ).first()
-            if claim is None or committed_receipt(version, claim).pk != receipt.pk:
+            if claim is None or qualified_claim(version, claim).pk != receipt.pk:
                 raise Unavailable("Committed provenance claim is inconsistent")
             return
         if reconcile_only:

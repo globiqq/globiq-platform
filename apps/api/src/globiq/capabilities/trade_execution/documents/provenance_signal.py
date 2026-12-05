@@ -13,18 +13,16 @@ from uuid import UUID
 
 from django.db import DatabaseError, connection
 from django.db.models import Q
-from django.utils.crypto import constant_time_compare
 
 from ....platform.audit.models import AuditDecisionRecord
 from ....platform.audit.services import Unavailable
 from ....platform.authorization import provenance_authority as rights
 from ....platform.decision_qualification import services as reliance
-from ....platform.identity.membership.models import Membership
 from ....platform.identity.membership.services import Denied, locked_org
 from ..comparison.models import ComparisonRun
 from ..links.models import VersionScopeLink
-from .provenance import CLAIM_OPERATION, committed_receipt
-from .provenance_models import ProvenanceClaim, ProvenanceGrant
+from .provenance import CLAIM_OPERATION, qualified_claim
+from .provenance_models import ProvenanceClaim
 from .review_models import ReviewEvent
 from .scope_review_models import ScopeReviewCoverage
 
@@ -81,17 +79,11 @@ def _selectors(version):
 
 
 def _claims(version):
-    # Read by version, then require every scope selector, so a row recorded
-    # under another scope is an inconsistency rather than silently omitted.
-    claims = _bounded(ProvenanceClaim.objects.select_related("evidence_grant").filter(
+    # Read by version alone, so a row recorded under another scope fails
+    # qualification below rather than being silently omitted.
+    return _bounded(ProvenanceClaim.objects.select_related("evidence_grant").filter(
         version_id=version.pk,
     ).order_by("revision", "pk"))
-    for claim in claims:
-        if ((claim.organization_id, claim.case_id, claim.document_id) != (
-                version.organization_id, version.case_id, version.document_id,
-        ) or claim.state != ProvenanceClaim.PENDING):
-            raise Unavailable("Committed provenance claim is inconsistent")
-    return claims
 
 
 def _qualify_revisions(claims):
@@ -101,37 +93,13 @@ def _qualify_revisions(claims):
 
 def _qualify_receipts(version, claims):
     """Exactly one committed receipt per claim effect, and no claim audit without one."""
-    receipts = {claim.pk: committed_receipt(version, claim).pk for claim in claims}
+    receipts = {claim.pk: qualified_claim(version, claim).pk for claim in claims}
     audits = set(_bounded(AuditDecisionRecord.objects.filter(
         operation=CLAIM_OPERATION, resource_id=version.pk,
     ).values_list("pk", flat=True)))
     if audits != set(receipts.values()):
         raise Unavailable("Provenance claim audit history is inconsistent")
     return receipts
-
-
-def _qualify_attribution(version, claim):
-    """Qualify the grant as it stood when the claim was recorded, not as it stands now."""
-    for actor_id, membership_id in ((claim.claimant_actor_id, claim.claimant_membership_id),
-                                    (claim.preparer_actor_id, claim.preparer_membership_id)):
-        if not Membership.objects.filter(
-            pk=membership_id, user_id=actor_id, organization_id=version.organization_id,
-        ).exists():
-            raise Unavailable("Provenance claim attribution is inconsistent")
-    grant = claim.evidence_grant
-    scope = rights._scope(version, claim.claimant_membership_id, rights.SUBMIT)
-    if (any(getattr(grant, name) != value for name, value in scope.items())
-            or (grant.issuer, grant.evidence, grant.policy_revision, grant.fixture_id, grant.digest) != (
-                rights.ISSUER, rights.EVIDENCE, rights.POLICY_REVISION, version.fixture_id, version.digest,
-            )
-            or grant.role not in rights.ROLES or grant.revoked
-            or not grant.effective_at <= claim.recorded_at < grant.expires_at
-            or not constant_time_compare(grant.signature, rights._signature(grant))
-            # A later decision already in effect would have superseded this one.
-            or ProvenanceGrant.objects.filter(
-                **scope, revision__gt=grant.revision, effective_at__lte=claim.recorded_at,
-            ).exists()):
-        raise Unavailable("Provenance claim grant history is inconsistent")
 
 
 def _references(version):
@@ -183,8 +151,6 @@ def derive(*, organization_id, case_id, document_id, version_id):
         receipts = _qualify_receipts(version, claims)
         if not claims:
             return None
-        for claim in claims:
-            _qualify_attribution(version, claim)
         return ProvenanceSignal(
             **_selectors(version), digest=version.digest, provenance_revision=claims[-1].revision,
             claims=tuple(ClaimTrace(
