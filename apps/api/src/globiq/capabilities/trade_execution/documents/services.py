@@ -15,7 +15,7 @@ from ..cases.models import TradeCase
 from ..cases.services import UnresolvedIntent, locked_member
 from . import storage_lifecycle
 from .models import Document, DocumentVersion, UploadIntent
-from .staging import CustodyUnavailable, intake_fixture, verify_intake
+from .staging import SUCCESSORS, CustodyUnavailable, intake_fixture, lineage_qualified, verify_intake
 
 def _context(request, case_id):
     if not rights.enabled():
@@ -42,7 +42,7 @@ def _qualify(request, member, case, fixture_id, *, commit):
     return case_revision, tuple(rights.qualified(member, case, fixture_id, action, now) for action in actions)
 
 
-def _target(case, document_id, expected_version, family):
+def _target(case, document_id, expected_version, family, fixture_id):
     if document_id is None:
         return None
     document = Document.objects.filter(
@@ -53,6 +53,12 @@ def _target(case, document_id, expected_version, family):
     latest = DocumentVersion.objects.filter(document=document).order_by("-number").first()
     if latest is None or latest.number != expected_version:
         raise IntentConflict("Stale document")
+    # The exact current predecessor must be the approved synthetic predecessor.
+    predecessor = intake_fixture(latest.fixture_id)
+    if (predecessor is None or not lineage_qualified(latest.fixture_id, fixture_id)
+            or (latest.organization_id, latest.case_id, latest.digest, latest.byte_count)
+            != (case.organization_id, case.pk, predecessor.digest, predecessor.byte_count)):
+        raise Denied
     return document
 
 
@@ -60,7 +66,17 @@ def _family_and_revision(fixture_id, family, expected):
     fixture = intake_fixture(fixture_id)
     if fixture is None or fixture.family != family or fixture.number != expected + 1:
         raise Denied
+    if expected and fixture_id not in SUCCESSORS:
+        raise Denied
     return fixture
+
+
+COMMIT_OPERATION = "commit_document_version"
+
+
+def commit_fields(case_id, upload_id, document_id, number, digest):
+    """The exact O13 commit intent field order, shared with lineage qualification."""
+    return (case_id, upload_id, document_id, number, *_source_words(digest))
 
 
 def _bind(member, operation, resource_id, revision, fields, key):
@@ -107,7 +123,7 @@ def initiate(request, *, case_id, key, fixture_id, family, document_id, expected
             return upload_id, False
 
         # The organization lock serializes version allocation and grant revisions.
-        _target(case, document_id, expected, family)
+        _target(case, document_id, expected, family, fixture_id)
         upload, store = decisions
         UploadIntent.objects.create(
             pk=upload_id, organization_id=case.organization_id, case_id=case.pk, membership_id=member.pk,
@@ -147,8 +163,8 @@ def commit(request, *, upload_id, key, reconcile_only=False):
         _check_snapshot(upload, member, case, case_grant, decisions)
         version_id = upload.version_id
         number = upload.expected_version + 1
-        fields = (case.pk, upload.pk, upload.document_id, number, *_source_words(fixture.digest))
-        intent = _bind(member, "commit_document_version", version_id, number, fields, key)
+        fields = commit_fields(case.pk, upload.pk, upload.document_id, number, fixture.digest)
+        intent = _bind(member, COMMIT_OPERATION, version_id, number, fields, key)
         prior = locked_receipt(intent)
         if prior is None and reconcile_only:
             raise UnresolvedIntent
@@ -165,7 +181,7 @@ def commit(request, *, upload_id, key, reconcile_only=False):
 
         if DocumentVersion.objects.filter(intent=upload).exists():
             raise IntentConflict("Version intent already committed")
-        document = _target(case, upload.document_id, upload.expected_version, upload.family)
+        document = _target(case, upload.document_id, upload.expected_version, upload.family, upload.fixture_id)
         # Rehash bounded local bytes after the locks and immediately before effect.
         _verify_commit_source(upload)
         case_grant, decisions = _qualify(request, member, case, upload.fixture_id, commit=True)

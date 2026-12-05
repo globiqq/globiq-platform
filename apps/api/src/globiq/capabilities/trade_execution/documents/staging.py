@@ -31,6 +31,25 @@ EXTRACTION_FIXTURES = {
 }
 
 
+# Synthetic successor lineage (WP-M4-01). Pinned to the approved S3 oracle in
+# tests/fixtures/synthetic/invoice_pl/scenarios.json ("superseded_by": "IV-02",
+# "prior_scenario": "S1"). Successor fixture -> its only qualified predecessor.
+# No other successor, and no S2 (IV-03/PV-03) successor, is authorized.
+SUCCESSORS = {"IV-02": "IV-01"}
+
+
+def lineage_qualified(predecessor_id, fixture_id):
+    """Qualify one step of a version history: an approved root, or the approved successor pair."""
+    fixture = intake_fixture(fixture_id)
+    if fixture is None:
+        return False
+    if predecessor_id is None:
+        return fixture.number == 1 and fixture_id not in SUCCESSORS
+    predecessor = intake_fixture(predecessor_id)
+    return (predecessor is not None and SUCCESSORS.get(fixture_id) == predecessor_id
+            and predecessor.family == fixture.family and fixture.number == predecessor.number + 1)
+
+
 def extraction_enabled():
     return settings.SYNTHETIC_ORG_BOOTSTRAP and len(settings.EXTRACTION_AUTHORITY_KEY) >= 32
 
