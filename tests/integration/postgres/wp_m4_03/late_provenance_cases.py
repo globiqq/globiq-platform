@@ -429,6 +429,7 @@ class LateProvenanceCases(ComparisonCases):
             ("after_revision", AuditDecisionRecord, audit.pk, {"after_revision": 3}),
             ("policy_revision", AuditDecisionRecord, audit.pk, {"policy_revision": 9}),
             ("membership_revision", AuditDecisionRecord, audit.pk, {"membership_revision": 0}),
+            ("membership_revision_ahead", AuditDecisionRecord, audit.pk, {"membership_revision": 9}),
             ("claim_preparer", ProvenanceClaim, claim.pk,
              {"preparer_actor_id": other.user_id, "preparer_membership_id": other.pk}),
         ):

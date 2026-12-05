@@ -104,6 +104,10 @@ def committed_receipt(version, claim):
             "APPLIED", claim.evidence_grant.revision,
         )
             or not positive_revision(audit.membership_revision)
+            # Revisions only advance, so a receipt cannot name one not yet reached.
+            or not Membership.objects.filter(
+                pk=claim.claimant_membership_id, revision__gte=audit.membership_revision,
+            ).exists()
             or receipt.payload_digest != canonical_digest(CLAIM_SCHEMA, claim_fields(
                 version.case_id, version.document_id, claim.preparer_membership_id, claim.preparer_actor_id,
                 version.digest,
