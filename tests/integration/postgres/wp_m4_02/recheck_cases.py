@@ -1263,3 +1263,45 @@ class RecheckCases(unittest.TestCase):
         self.assertEqual(self.coverages(), 0)
         self.review("invoice_v1")
         self.assertEqual(self.coverages(), 1)
+
+    def test_original_disclosure_audit_attribution_rollback_and_replay(self):
+        """The same mandatory disclosure audit rules apply to O23_RESULT."""
+        link, run, first = self.original_run(disclose=False)
+        self.assertEqual(first, comparison.ACKNOWLEDGEMENT)
+        receipt = CommittedIntent.objects.get(effect_id=run.pk)
+        execute = self.comparison_grants[comparison_authority.EXECUTE]
+        key = str(uuid4())
+        self.assertEqual(self.compare(link, ORIGINAL, key=key), comparison.ACKNOWLEDGEMENT)
+        run = ComparisonRun.objects.filter(link_id=link.pk).order_by("-revision").first()
+        runs = self.runs()
+        self.comparison_grants[comparison_authority.DISCLOSE] = replace(
+            execute, reference=uuid4(), action=comparison_authority.DISCLOSE,
+            fields=comparison_authority.RESULT_FIELDS)
+        before, response = self.history(), None
+        self.audit_insert("REVOKE")
+        try:
+            with self.assertRaises(Unavailable):
+                response = self.compare(link, ORIGINAL, key=key)
+        finally:
+            self.audit_insert("GRANT")
+        self.assertIsNone(response)
+        self.assert_preserved(before, self.history())
+        self.assertEqual(self.disclosures(run, comparison.O23_DISCLOSURE), (0, 0))
+        self.assert_result(self.compare(link, ORIGINAL, key=key), run)
+        self.assertEqual(self.disclosures(run, comparison.O23_DISCLOSURE), (1, 1))
+        audit = AuditDecisionRecord.objects.get(resource_id=run.pk, operation=comparison.O23_DISCLOSURE)
+        self.assertEqual((audit.purpose, audit.decision, audit.organization_id, audit.actor_id,
+                          audit.membership_id, audit.resource_revision),
+                         (comparison.DISCLOSURE_PURPOSE, "APPLIED", run.organization_id, run.actor_id,
+                          run.membership_id, run.revision))
+        self.assertNotEqual(CommittedIntent.objects.get(audit=audit).effect_id, run.pk)
+        # Replay reconciles the same audit; revoked disclosure returns nothing protected.
+        self.assert_result(self.compare(link, ORIGINAL, key=key), run)
+        del self.comparison_grants[comparison_authority.DISCLOSE]
+        self.assertEqual(self.compare(link, ORIGINAL, key=key), comparison.ACKNOWLEDGEMENT)
+        self.assertEqual(self.disclosures(run, comparison.O23_DISCLOSURE), (1, 1))
+        self.assertEqual(self.runs(), runs)
+        self.assertEqual(CommittedIntent.objects.filter(effect_id=run.pk).count(), 1)
+        self.assertTrue(CommittedIntent.objects.filter(pk=receipt.pk).exists())
+        evidence("original_disclosure_audit", run=run.pk, grant_independent=True,
+                 disclosed_while_rejected=False, audits=self.disclosures(run, comparison.O23_DISCLOSURE))
