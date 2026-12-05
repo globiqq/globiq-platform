@@ -5,7 +5,7 @@ from datetime import timedelta
 import json
 from uuid import uuid4
 
-from django.db import connections
+from django.db import connections, transaction
 from django.utils import timezone
 
 from intake_cases import IntakeCases
@@ -311,7 +311,9 @@ class QualifiedSupersessionCases(CaseCreation, ComparisonCases):
                          (v1.organization_id, v1.case_id, v1.document_id, 2, "IV-02"))
         with self.assertRaises(source_read.Denied):
             self.run_comparison(link, key)
-        self.assertEqual(comparison.project(historical.get())["freshness"], "STALE")
+        # O36 derives freshness inside an owning PostgreSQL transaction (WP-M4-01).
+        with transaction.atomic():
+            self.assertEqual(comparison.project(historical.get())["freshness"], "STALE")
         self.assertEqual(list(historical.values()), before)
         self.assertEqual(list(original.values()), original_snapshot)
         self.assertTrue(CommittedIntent.objects.filter(effect_id=v2.pk, audit__operation="commit_document_version",

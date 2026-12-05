@@ -178,6 +178,10 @@ class ComparisonS2Cases(LinkS2Cases):
         link = self.linked_pair()
         key = str(uuid4())
         self.compare(link, key=key)
+        # The same owning transaction derives CURRENT before the custody seed, so
+        # the later failure is caused by the unqualified lineage, not the transaction.
+        with transaction.atomic():
+            self.assertEqual(services.project(ComparisonRun.objects.get(link=link))["freshness"], "CURRENT")
         version = self.context["invoice"].version
         with transaction.atomic(using="custody"):
             intent = UploadIntent.objects.using("custody").get(pk=version.intent_id)
@@ -195,7 +199,12 @@ class ComparisonS2Cases(LinkS2Cases):
         self.denied_comparison(link)
         stored = ComparisonRun.objects.get(link=link)
         self.assertEqual(stored.freshness_at_creation, "CURRENT")
-        self.assertEqual(services.project(stored)["freshness"], "STALE")
+        # WP-M4-01 (Founder GO): this custody-only successor has no committed
+        # O13 receipt and no approved S2 successor exists, so O36 reports the
+        # lineage as unavailable instead of STALE. History is unchanged.
+        with self.assertRaises(Unavailable) as unavailable, transaction.atomic():
+            services.project(stored)
+        self.assertEqual(str(unavailable.exception), "Comparison dependency lineage unavailable")
         self.assertEqual(stored.comparison_outcome, "POTENTIAL_DISCREPANCY")
 
     def test_held_and_unknown_on_each_endpoint(self):

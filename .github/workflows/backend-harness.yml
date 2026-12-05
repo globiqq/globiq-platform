@@ -708,6 +708,34 @@ jobs:
         env:
           GOLDEN_PATH_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
 
+  product-version-freshness-m4-01:
+    name: product-version-freshness-m4-01
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GLOBIQ_ENV: ci-synthetic
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install pinned product wheels
+        run: |
+          python3 -c 'import platform, sys; sys.exit(0 if sys.version_info[:2] == (3, 12) and platform.machine() == "x86_64" else "BLOCKED_ENV: expected CPython 3.12 x86_64")'
+          python3 -m venv "$RUNNER_TEMP/wp-m4-01"
+          "$RUNNER_TEMP/wp-m4-01/bin/pip" install --disable-pip-version-check --no-input             --require-hashes --no-deps --only-binary :all: -r apps/api/requirements.lock
+          "$RUNNER_TEMP/wp-m4-01/bin/pip" check
+
+      - name: Verify O36 version freshness on disposable PostgreSQL
+        run: |
+          printf 'Checkout %s; PR head %s
+' "$GITHUB_SHA" "$FRESHNESS_HEAD"
+          "$RUNNER_TEMP/wp-m4-01/bin/python" tests/integration/postgres/wp_m4_01/run.py             --run-id "${{ github.run_id }}_${{ github.run_attempt }}"
+        env:
+          FRESHNESS_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+
   product-demo-comparison:
     name: product-demo-comparison
     runs-on: ubuntu-24.04
