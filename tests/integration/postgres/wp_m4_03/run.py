@@ -10,6 +10,7 @@ import csv
 from hashlib import sha256
 import importlib
 from importlib.metadata import version
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 from pathlib import Path
@@ -54,6 +55,15 @@ def qualified_content():
                                          "L-018"), f"Fixture inventory qualification differs: {fixture_id}")
 
 
+def qualified_field_review():
+    """The unchanged L-040 artifacts, checked by their own WP-M3-06 qualification code."""
+    spec = spec_from_file_location("wp_m3_06_runner", POSTGRES_DIR / "wp_m3_06/run.py")
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.pinned_fixtures(), {"inventory": module.INVENTORY,
+                                      **{name: pin for name, (_, pin) in module.PINS.items()}}
+
+
 def text_mutation(module, function, old, new):
     """Swap one function's code for a weakened compile of its own source, in memory only."""
     def apply(stack):
@@ -65,7 +75,8 @@ def text_mutation(module, function, old, new):
         exec(compile(source.replace(old, new), f"{namespace['__file__']}::mutant", "exec"), namespace)
         original = target.__code__
         weakened = namespace[function].__code__
-        need(weakened.co_code != original.co_code or weakened.co_consts != original.co_consts,
+        need((weakened.co_code, weakened.co_consts, weakened.co_names)
+             != (original.co_code, original.co_consts, original.co_names),
              f"Mutant did not change the guard: {module}.{function}")
         # Module globals stay live, so a case's own fault injection still applies.
         target.__code__ = weakened
@@ -113,10 +124,17 @@ MUTANTS = (
         "globiq.platform.decision_qualification.services", "_version_scope",
         "provenance or 1, dependency", "1, dependency",
     ), "test_existing_reliance_guard_sees_the_claim_revision"),
+    ("removed_historical_attribution_on_replay", text_mutation(
+        PROVENANCE, "submit", "qualified_claim(version, claim).pk", "_committed_receipt(version, claim).pk",
+    ), "test_inconsistent_original_grant_defeats_replay_despite_a_valid_current_grant"),
+    ("removed_claim_audit_timing_qualification", text_mutation(
+        PROVENANCE, "_qualify_recording_time",
+        'raise Unavailable("Provenance claim timing is inconsistent")', "pass",
+    ), "test_impossible_claim_and_audit_timing_is_unavailable"),
 )
 
 
-def exercise(cluster, root, inputs):
+def exercise(cluster, root, inputs, review_inputs):
     import django
     from django.conf import settings
     from django.core.management import call_command
@@ -191,11 +209,12 @@ def exercise(cluster, root, inputs):
             "GRANT SELECT, INSERT ON proof.identity_scopereviewcoverage, "
             "proof.identity_scopereviewfielddecision, proof.identity_versionscopelink, "
             f"proof.identity_comparisonrun TO {RUNNER}; "
-            f"GRANT SELECT ON proof.identity_reviewevent TO {RUNNER};",
+            f"GRANT SELECT, INSERT ON proof.identity_correctionproposal, proof.identity_reviewevent TO {RUNNER};",
             database=cluster.name,
         )
         switch(runtime, RUNNER, runtime_endpoint)
         suite.root, suite.fixture_dir, suite.cluster, suite.inputs = root, fixture_dir, cluster, inputs
+        suite.review_inputs = review_inputs
 
         def run_cases(tests, *, mutant=None):
             lookup = {test: mutant_keys[mutant] if mutant else test for test in tests}
@@ -239,9 +258,10 @@ def main():
         inputs = qualified_inputs()
         qualified_oracles()
         qualified_content()
+        review_inputs, review_pins = qualified_field_review()
         print(json.dumps({"python": sys.version.split()[0], "django": version("Django"),
                           "psycopg": version("psycopg"), "image": IMAGE, "content_pins": CONTENT_PINS,
-                          "inventory_sha256": INVENTORY[1]}), flush=True)
+                          "inventory_sha256": INVENTORY[1], "l040_sha256": review_pins}), flush=True)
     except ProofError as exc:
         print(exc)
         return 2
@@ -250,7 +270,7 @@ def main():
         with TemporaryDirectory(prefix="wp-m4-03-late-provenance-") as tmp:
             root = Path(tmp)
             try:
-                exercise(cluster, root, inputs)
+                exercise(cluster, root, inputs, review_inputs)
             finally:
                 root.chmod(0o700)
 

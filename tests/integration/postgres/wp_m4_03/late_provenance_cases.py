@@ -11,19 +11,22 @@ from dataclasses import replace
 from datetime import timedelta
 import hashlib
 import json
+from pathlib import Path
 from threading import Event
 from time import sleep
+from types import SimpleNamespace
 from unittest.mock import patch
-from uuid import uuid4
+from uuid import UUID, uuid4
 
-from django.db import connection, connections, transaction
+from django.db import DatabaseError, connection, connections, transaction
 from django.utils import timezone
 
 from comparison_cases import ComparisonCases
 from scope_review_cases import snapshot
 from globiq.capabilities.trade_execution.cases.services import UnresolvedIntent
 from globiq.capabilities.trade_execution.comparison.models import ComparisonRun
-from globiq.capabilities.trade_execution.documents import provenance, provenance_signal
+from globiq.capabilities.trade_execution.documents import provenance, provenance_signal, review
+from globiq.capabilities.trade_execution.documents.extraction_models import FieldCandidate
 from globiq.capabilities.trade_execution.documents.provenance_models import ProvenanceClaim, ProvenanceGrant
 from globiq.capabilities.trade_execution.documents.review_models import CorrectionProposal, ReviewEvent
 from globiq.capabilities.trade_execution.documents.scope_review_models import ScopeReviewCoverage
@@ -32,18 +35,24 @@ from globiq.capabilities.trade_execution.links.models import VersionScopeLink
 from globiq.platform.audit.intents import IntentConflict
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
 from globiq.platform.audit.services import Unavailable
-from globiq.platform.authorization import provenance_authority as rights
+from globiq.platform.authorization import provenance_authority as rights, review_authority
+from globiq.platform.decision_qualification import authority as hold_source
 from globiq.platform.decision_qualification import services as reliance
-from globiq.platform.identity.membership.services import Denied, locked_org
+from globiq.platform.identity.membership.services import Denied
 from globiq.platform.identity.models import AccountSecurity
 from globiq.platform.identity.services import revoke_all
 
 
 OPERATION = "submit_provenance_claim"
+L040_DIR = Path(__file__).resolve().parent.parent / "wp_m3_06" / "fixtures"
 
 
 def report(case, **values):
     print(json.dumps({"evidence": case, **values}, default=str, sort_keys=True), flush=True)
+
+
+def claim_audit(claim):
+    return CommittedIntent.objects.get(effect_id=claim.pk).audit_id
 
 
 class LateProvenanceCases(ComparisonCases):
@@ -129,6 +138,9 @@ class LateProvenanceCases(ComparisonCases):
             for model, row in reversed(saved):
                 values = {f.attname: getattr(row, f.attname) for f in model._meta.concrete_fields}
                 model.objects.using("custody").bulk_create([model(**values)])
+                if "recorded_at" in values:
+                    # auto_now_add would otherwise restamp the restored row.
+                    model.objects.using("custody").filter(pk=row.pk).update(recorded_at=values["recorded_at"])
 
     @contextmanager
     def reject_insert(self, table):
@@ -472,6 +484,258 @@ class LateProvenanceCases(ComparisonCases):
         with self.altered(ProvenanceGrant, superseding.pk, effective_at=grant.effective_at):
             self.unavailable(invoice, "superseded_before_recording")
         self.assertEqual(self.derive(invoice), expected)
+
+    # Historical attribution on replay.
+
+    def denied_replay(self, version, request, key, error=Unavailable):
+        """Both reconciliation forms and the signal fail, and nothing is rewritten or duplicated."""
+        before = self.claim_evidence(version)
+        for reconcile in (False, True):
+            with self.assertRaises(error):
+                self.claim(version, request, key=key, reconcile_only=reconcile)
+        self.assertEqual(self.claim_evidence(version), before)
+
+    def test_replay_accepts_an_intact_original_grant_that_is_no_longer_current(self):
+        invoice = self.version()
+        owner = self.ex.source.request("owner")
+        key = str(uuid4())
+        expires = self.expiring_grant(invoice, 4)
+        self.claim(invoice, owner, key=key)
+        committed = self.claim_evidence(invoice)
+        original = committed[0][0]["evidence_grant_id"]
+        signal = self.derive(invoice)
+        self.sleep_past(expires)
+        self.denied_replay(invoice, owner, key, Denied)
+        current = self.claim_grant(invoice)
+        self.assertNotEqual(current, original)
+        self.assertIsNone(self.claim(invoice, owner, key=key))
+        self.assertIsNone(self.claim(invoice, owner, key=key, reconcile_only=True))
+        self.assertEqual(self.claim_evidence(invoice), committed)
+        self.claim_grant(invoice, revoke=True)
+        self.denied_replay(invoice, owner, key, Denied)
+        self.assertEqual(self.derive(invoice), signal, "A later revocation must not erase the historical claim")
+        report("replay_under_newer_grant", original_grant=original, current_grant=current,
+               original_expired=True, revoked_current="DENIED", claims=len(committed[0]))
+
+    def test_inconsistent_original_grant_defeats_replay_despite_a_valid_current_grant(self):
+        invoice, owner, (claim,), (key,) = self.committed()
+        current = ProvenanceGrant.objects.get(pk=self.claim_grant(invoice))
+        self.assertIsNone(self.claim(invoice, owner, key=key))
+        committed = self.claim_evidence(invoice)
+        grant = ProvenanceGrant.objects.get(pk=claim.evidence_grant_id)
+        later = claim.recorded_at + timedelta(seconds=1)
+        for name, changes, resign in (
+            ("signature", {"signature": "0" * 64}, False),
+            ("role", {"role": "REVIEWER" if grant.role == "CONTRIBUTOR" else "CONTRIBUTOR"}, False),
+            ("revoked", {"revoked": True}, True),
+            ("not_yet_effective", {"effective_at": later, "expires_at": later + timedelta(minutes=1)}, True),
+            ("expired_at_recording", {"expires_at": claim.recorded_at}, True),
+            ("action", {"action": rights.METADATA}, True),
+            ("fixture", {"fixture_id": "PV-01"}, True),
+            ("digest", {"digest": "0" * 64}, True),
+            ("issuer", {"issuer": "another-issuer"}, True),
+            ("evidence", {"evidence": "another-evidence"}, True),
+        ):
+            if resign:
+                changed = ProvenanceGrant.objects.using("custody").get(pk=grant.pk)
+                for field, value in changes.items():
+                    setattr(changed, field, value)
+                changes = {**changes, "signature": rights._signature(changed)}
+            with self.subTest(case=name), self.altered(ProvenanceGrant, grant.pk, **changes):
+                self.denied_replay(invoice, owner, key)
+                self.unavailable(invoice, name)
+        # The newer grant is re-signed so it still authorizes today, yet it was
+        # already in effect when the claim was recorded.
+        changed = ProvenanceGrant.objects.using("custody").get(pk=current.pk)
+        changed.effective_at = grant.effective_at
+        with self.subTest(case="superseded"), self.altered(
+            ProvenanceGrant, current.pk, effective_at=grant.effective_at, signature=rights._signature(changed),
+        ):
+            self.denied_replay(invoice, owner, key)
+            self.unavailable(invoice, "superseded")
+        # The current grant cannot be substituted for the original one.
+        with self.subTest(case="substituted"), self.altered(ProvenanceClaim, claim.pk, evidence_grant_id=current.pk):
+            with self.assertRaises(Unavailable):
+                self.claim(invoice, owner, key=key)
+            self.unavailable(invoice, "substituted")
+        self.assertEqual(self.claim_evidence(invoice), committed)
+        self.assertIsNone(self.claim(invoice, owner, key=key))
+        report("replay_original_grant_inconsistent", valid_current_grant=current.pk, result="UNAVAILABLE")
+
+    def test_wrong_attribution_defeats_replay_and_constraints_prevent_the_rest(self):
+        invoice, owner, (claim,), (key,) = self.committed()
+        committed = self.claim_evidence(invoice)
+        other = self.ex.actors["packing"]
+        grant = claim.evidence_grant_id
+        # PostgreSQL itself refuses these, so no product guard is claimed for them.
+        for name, model, pk, changes in (
+            ("claimant_moved_off_its_grant", ProvenanceClaim, claim.pk,
+             {"claimant_actor_id": other.user_id, "claimant_membership_id": other.pk}),
+            ("claimant_without_membership", ProvenanceClaim, claim.pk, {"claimant_actor_id": other.user_id}),
+            ("grant_member", ProvenanceGrant, grant, {"membership_id": other.pk}),
+            ("grant_document", ProvenanceGrant, grant, {"document_id": self.version("packing").document_id}),
+            ("grant_purpose", ProvenanceGrant, grant, {"purpose": "another_purpose"}),
+            ("grant_policy", ProvenanceGrant, grant, {"policy_revision": 2}),
+        ):
+            with self.subTest(prevented=name), self.assertRaises(DatabaseError):
+                with transaction.atomic(using="custody"):
+                    model.objects.using("custody").filter(pk=pk).update(**changes)
+        # The product detects these.
+        for name, model, pk, changes in (
+            ("preparer", ProvenanceClaim, claim.pk,
+             {"preparer_actor_id": other.user_id, "preparer_membership_id": other.pk}),
+            ("audit_actor", AuditDecisionRecord, claim_audit(claim), {"actor_id": other.user_id}),
+        ):
+            with self.subTest(detected=name), self.altered(model, pk, **changes):
+                with self.assertRaises(Unavailable):
+                    self.claim(invoice, owner, key=key)
+                self.unavailable(invoice, name)
+        self.assertEqual(self.claim_evidence(invoice), committed)
+
+    def test_impossible_claim_and_audit_timing_is_unavailable(self):
+        invoice, owner, (claim,), (key,) = self.committed()
+        committed = self.claim_evidence(invoice)
+        audit = claim_audit(claim)
+        expires = claim.evidence_grant.expires_at
+        second = timedelta(seconds=1)
+        for name, model, pk, changes in (
+            ("audit_before_claim", AuditDecisionRecord, audit, {"recorded_at": claim.recorded_at - second}),
+            ("audit_at_grant_expiry", AuditDecisionRecord, audit, {"recorded_at": expires}),
+            ("claim_after_audit", ProvenanceClaim, claim.pk, {"recorded_at": claim.recorded_at + 60 * second}),
+        ):
+            with self.subTest(case=name), self.altered(model, pk, **changes):
+                with self.assertRaises(Unavailable):
+                    self.claim(invoice, owner, key=key)
+                self.unavailable(invoice, name)
+        self.assertEqual(self.claim_evidence(invoice), committed)
+        self.assertIsNone(self.claim(invoice, owner, key=key))
+
+    # Actual O20 and O21 field-review history under the unchanged L-040 scenario.
+
+    def field_review(self):
+        """Propose and confirm through the product with only the L-040 test authority substituted."""
+        ctx = self.context["invoice"]
+        version = ctx.version
+        policy, fact, coverage = (self.review_inputs[name] for name in
+                                  ("review_authority", "field_evidence", "hold_coverage"))
+        for fixture in (policy, fact, coverage):
+            self.assertEqual((fixture["scope"]["source_sha256"], fixture["scope"]["version_number"]),
+                             (version.digest, version.number))
+        candidate = FieldCandidate.objects.select_related("attempt").get(
+            attempt_id=ctx.target.attempt_id, field_key="quantity",
+        )
+        self.assertEqual((candidate.attempt.revision, candidate.normalized_value, candidate.uom),
+                         (fact["expected_completed_attempt_revision"], fact["expected_extracted"]["value"],
+                          fact["expected_extracted"]["unit"]))
+        bindings = {
+            label: review_authority.PersonBinding(
+                self.ex.actors[label].user_id, self.people_ids[label], self.ex.actors[label].pk,
+                person["membership_revision"], person["identity_evidence_revision"], uuid4(),
+            ) for label, person in zip(("owner", "reviewer", "owner_alt"), policy["people"], strict=True)
+        }
+
+        def validity(revision, value):
+            return review_authority.Validity(
+                revision, self.epoch + timedelta(seconds=value["effective_seconds_from_run_epoch"]),
+                self.epoch + timedelta(seconds=value["expires_seconds_from_run_epoch"]), value["revoked"],
+            )
+
+        digest = hashlib.sha256((L040_DIR / "field_evidence.json").read_bytes()).hexdigest()
+        evidence = review_authority.Evidence(
+            uuid4(), digest, version.digest, candidate.attempt_id, candidate.attempt.result_digest, candidate.pk,
+            fact["field_key"], fact["expected_extracted"]["value"], fact["proposed_correction"]["value"],
+            fact["proposed_correction"]["unit"], self.people_ids["reviewer"],
+        )
+        operations = {"O20": review_authority.PROPOSE, "O21": review_authority.CONFIRM,
+                      "REVIEW_READ": review_authority.READ}
+        facts = review_authority.Facts(
+            ctx.scope, policy["proposed_issuer_ref"], uuid4(), policy["history_revision"], (bindings["owner"],),
+            validity(policy["qualification_revision"], policy["validity"]), policy["complete_maker_set"],
+            tuple(review_authority.Right(
+                bindings["reviewer"], operations[g["operation"]], g["purpose"], g["field_keys"][0],
+                validity(g["revision"], g["validity"]),
+            ) for g in policy["proposed_grants"]),
+            evidence,
+        )
+        expected = reliance.Revisions(**coverage["revisions"])
+        clear = next(row for row in coverage["histories"] if row["id"] == "clear-complete")
+
+        def holds(scope, now):
+            if tuple(scope.selectors().values()) != ctx.scope:
+                return self.hold_facts(scope, now)
+            if scope.revisions != expected:
+                return ()
+            window = validity(1, coverage["validity"])
+            return tuple(SimpleNamespace(
+                digest=scope.version.digest, kind=f["kind"], complete=f["complete"], revision=f["revision"],
+                version_number=expected.version, provenance_revision=expected.provenance,
+                dependency_revision=expected.dependency, policy_revision=expected.policy,
+                effective_at=window.effective_at, expires_at=window.expires_at,
+            ) for f in clear["facts"])
+
+        def review_facts(scope, actor_id):
+            return facts if scope == ctx.scope and actor_id in {b.actor_id for b in bindings.values()} else None
+
+        self.enterContext(patch.object(review_authority, "qualified_facts", side_effect=review_facts))
+        self.enterContext(patch.object(hold_source, "qualified_facts", side_effect=holds))
+        target = review.Target(version.case_id, version.document_id, version.pk, candidate.attempt_id, candidate.pk)
+        options = {"expected": expected, "attempt_revision": candidate.attempt.revision, "review_revision": 1,
+                   "hold_revision": 1, "evidence_ref": evidence.ref, "quantity": evidence.corrected_quantity}
+        proposed = review.propose(self.request, target, key=str(uuid4()), **options)
+        self.assertEqual(proposed["disposition"], "PROPOSED")
+        confirmed = review.confirm(self.request, target, proposal_id=UUID(proposed["reference"]),
+                                   key=str(uuid4()), **{**options, "review_revision": 2})
+        self.assertEqual(confirmed["disposition"], "CONFIRMED")
+        return (CorrectionProposal.objects.get(pk=proposed["reference"]),
+                ReviewEvent.objects.get(pk=confirmed["reference"]))
+
+    def test_actual_field_review_history_is_referenced_and_preserved(self):
+        invoice, packing = self.version(), self.version("packing")
+        proposal, event = self.field_review()
+        self.assertEqual((event.proposal_id, event.quantity, event.version_id), (proposal.pk, 101, invoice.pk))
+        # An unrelated product review on the other version of the same case.
+        self.command("packing")
+        coverage = ScopeReviewCoverage.objects.get(version_id=packing.pk)
+        owner = self.ex.source.request("owner")
+        self.claim_grant(invoice)
+        self.claim_grant(packing)
+        audits = AuditDecisionRecord.objects.filter(
+            resource_id=invoice.pk, operation__in=(review_authority.PROPOSE, review_authority.CONFIRM),
+        ).order_by("pk")
+
+        def review_history():
+            return (
+                list(CorrectionProposal.objects.filter(pk=proposal.pk).values()),
+                list(ReviewEvent.objects.filter(pk=event.pk).values()),
+                list(audits.values()),
+                list(CommittedIntent.objects.filter(audit__in=audits).order_by("pk").values()),
+            )
+
+        history, before = review_history(), self.history()
+        self.assertEqual([len(rows) for rows in history], [1, 1, 2, 2])
+        self.assertEqual({row["effect_id"] for row in history[3]}, {proposal.pk, event.pk})
+
+        self.claim(invoice, owner, preparer="packing")
+        signal = self.derive(invoice)
+        self.assertEqual((signal.field_review_ids, signal.scope_coverage_ids, signal.link_ids,
+                          signal.comparison_run_ids), ((event.pk,), (), (), ()))
+        self.assertFalse(signal.qualified_maker_set_changed)
+        self.assertEqual(review_history(), history)
+        self.assert_history_preserved(before)
+        self.assertIsNone(provenance._history(invoice).qualified_maker_set_revision)
+        stale = self.evaluate("invoice")
+        self.assertEqual((stale.outcome, stale.reason), (reliance.Outcome.UNKNOWN, "revision_unverified"))
+        self.assertIsNone(self.derive(packing))
+        self.assertEqual(self.evaluate("packing").outcome, reliance.Outcome.VERIFIED_NO_HOLD)
+
+        self.claim(packing, owner)
+        other = self.derive(packing)
+        self.assertEqual((other.field_review_ids, other.scope_coverage_ids), ((), (coverage.pk,)))
+        self.assertEqual(self.derive(invoice), signal)
+        self.assertEqual(review_history(), history)
+        report("actual_field_review_history", version_id=invoice.pk, proposal_id=proposal.pk,
+               review_event_id=event.pk, review_audit_ids=[row["id"] for row in history[2]],
+               unrelated_coverage_id=coverage.pk, signal=repr(signal))
 
     # Current authority, replay and source evidence.
 
