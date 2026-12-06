@@ -818,11 +818,24 @@ jobs:
 
       - name: Verify idempotency recovery on disposable PostgreSQL
         run: |
+          set -o pipefail
           printf 'Checkout %s; PR head %s\n' "$GITHUB_SHA" "$RECOVERY_HEAD"
           "$RUNNER_TEMP/wp-m4-06/bin/python" tests/integration/postgres/wp_m4_06/run.py \
-            --run-id "${{ github.run_id }}_${{ github.run_attempt }}"
+            --run-id "${{ github.run_id }}_${{ github.run_attempt }}" 2>&1 | tee "$RUNNER_TEMP/wp-m4-06.log"
         env:
           RECOVERY_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Publish the failure excerpt as annotations
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import os, re
+          text = open(os.path.join(os.environ["RUNNER_TEMP"], "wp-m4-06.log"), errors="replace").read()
+          text = re.sub(r"\x1b\[[0-9;]*m", "", text)[-30000:]
+          for number in range(0, len(text), 3000):
+              chunk = text[number:number + 3000].replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+              print(f"::error title=wp-m4-06 log {number // 3000}::{chunk}")
+          PY
 
   product-demo-comparison:
     name: product-demo-comparison
