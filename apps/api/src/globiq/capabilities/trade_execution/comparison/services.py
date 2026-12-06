@@ -12,7 +12,7 @@ from django.http import HttpRequest
 from django.utils import timezone
 
 from ....platform.audit.intents import Intent, canonical_digest
-from ....platform.audit.models import CommittedIntent
+from ....platform.audit.models import AuditDecisionRecord, CommittedIntent
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
 from ....platform.authorization import case_authority, comparison_authority as authority
 from ....platform.authorization import comparison_projection_authority
@@ -33,6 +33,8 @@ from .freshness import CURRENT, _assess as _assess_freshness
 from .models import ComparisonRun, RULE_ID, RULE_STATUS, RULE_VERSION
 
 OPERATION = "request_demo_comparison"
+# Every command that creates a ComparisonRun, for the exact-link history guard.
+COMMAND_OPERATIONS = ("request_demo_comparison", "request_explicit_recheck")
 PURPOSE = "demo_quantity_lot"
 
 
@@ -798,6 +800,73 @@ def qualify_original_run(run, profile):
     return link, coverage, candidates, link_read
 
 
+def qualify_command_replay(run, intent, *, member, link, profile):
+    """Qualify the committed attribution of one M402 command effect before a replay.
+
+    The receipt lookup proves only that this actor's key was used for the same
+    intent. This also proves that the committed run is the very effect that the
+    receipt and its mandatory audit attribute to this actor, membership, link and
+    revision, and that the stored outcome is what the historical rule produces
+    from the exact committed evidence. It is historical attribution only: the
+    caller still qualifies current execution and disclosure rights separately,
+    and nothing here rewrites, re-dates or re-runs the committed run.
+    """
+    try:
+        if (run.organization_id, run.case_id, run.link_revision, run.membership_revision, run.revision,
+                run.rule_id, run.rule_version, run.rule_status, run.lot_ref, run.freshness_at_creation,
+                run.current_reliance, run.invoice_version_number, run.packing_version_number) != (
+                link.organization_id, link.case_id, link.revision, member.revision, run.revision,
+                RULE_ID, RULE_VERSION, RULE_STATUS, profile.relation[1], "CURRENT", "UNKNOWN",
+                profile.expected_number("invoice"), profile.expected_number("packing")) or run.revision < 1:
+            raise Denied
+        for side in ("invoice", "packing"):
+            for attr in ("document_id", "version_id", "attempt_id", "digest"):
+                if getattr(run, f"{side}_{attr}") != getattr(link, f"{side}_{attr}"):
+                    raise Denied
+        _projection_receipt(effect=run, actor_id=member.user_id, membership_id=member.pk,
+                            membership_revision=run.membership_revision, operation=intent.operation,
+                            purpose=intent.purpose, resource_id=link.pk, resource_revision=link.revision,
+                            effect_revision=run.revision, payload=intent.payload_digest)
+        evidence = [_committed_endpoint(link, profile, definition[0], definition, line)
+                    for definition, line in zip(profile.endpoints, profile.relation[2:], strict=True)]
+        candidates = tuple(candidate for _, candidate in evidence)
+        if (run.comparison_outcome, run.differences) != evaluate_quantity(
+                *candidates, invoice_lot=run.lot_ref, packing_lot=run.lot_ref, requested_lot=run.lot_ref):
+            raise Denied
+    except Denied:
+        raise Unavailable("Committed command evidence is inconsistent") from None
+
+
+def assert_link_history_consistent(link, *, operation, purpose):
+    """Refuse a new effect while this exact link's committed command history is inconsistent.
+
+    Call this only while holding the link's comparison sequence lock. Every run
+    of the link must have exactly one receipt with its own matching APPLIED audit,
+    every command audit and receipt of the link must belong to a run, and
+    revisions must be contiguous. Disclosure audits use their own operations and
+    are never counted. Nothing is repaired, deleted or rewritten: an
+    inconsistent link simply stays unavailable for new effects, and no other link
+    is affected.
+    """
+    try:
+        runs = list(ComparisonRun.objects.filter(link_id=link.pk).order_by("revision"))
+        receipts = list(CommittedIntent.objects.filter(
+            audit__resource_id=link.pk, audit__operation__in=COMMAND_OPERATIONS))
+        audits = AuditDecisionRecord.objects.filter(
+            resource_id=link.pk, operation__in=COMMAND_OPERATIONS).count()
+        if ([run.revision for run in runs] != list(range(1, len(runs) + 1)) or len(receipts) != len(runs)
+                or audits != len(receipts)
+                or {receipt.effect_id for receipt in receipts} != {run.pk for run in runs}):
+            raise Denied
+        for run in runs:
+            _projection_receipt(effect=run, actor_id=run.actor_id, membership_id=run.membership_id,
+                                membership_revision=run.membership_revision, operation=operation,
+                                purpose=purpose, resource_id=link.pk, resource_revision=run.link_revision,
+                                effect_revision=run.revision)
+    except Denied:
+        raise Unavailable("Committed command history of this link is inconsistent") from None
+
+
 def request_comparison(request, *, link_id, key, expected_link_revision,
                        rule_id=RULE_ID, rule_version=RULE_VERSION, reconcile_only=False,
                        mapping_ref=link_authority.MAPPING, pair_ref=None):
@@ -879,12 +948,16 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
                 ).first()
                 if existing is None:
                     raise Unavailable("Committed comparison receipt is inconsistent")
+                if m402:
+                    qualify_command_replay(existing, intent, member=member, link=link, profile=profile)
                 return disclose(existing, receipt)
             if reconcile_only:
                 raise UnresolvedIntent
             with connection.cursor() as cursor:
                 cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
                                (f"globiq.comparison.sequence:{link.pk}",))
+            if m402:
+                assert_link_history_consistent(link, operation=OPERATION, purpose=PURPOSE)
             if rights:
                 requalify()
             invoice_version = _exact_version(link, side="invoice")

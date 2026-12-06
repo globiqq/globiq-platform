@@ -303,12 +303,14 @@ def request_explicit_recheck(request, *, link_id, key, expected_link_revision, p
                 ).first()
                 if existing is None:
                     raise Unavailable("Committed recheck receipt is inconsistent")
+                comparison.qualify_command_replay(existing, intent, member=member, link=link, profile=profile)
                 return respond(existing, receipt.audit_id)
             if reconcile_only:
                 raise UnresolvedIntent
             with connection.cursor() as cursor:
                 cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
                                (f"globiq.comparison.sequence:{link.pk}",))
+            comparison.assert_link_history_consistent(link, operation=OPERATION, purpose=PURPOSE)
             invoice_version = comparison._exact_version(link, side="invoice")
             packing_version = comparison._exact_version(link, side="packing")
             invoice_candidate = comparison._quantity_candidate(link, side="invoice")
