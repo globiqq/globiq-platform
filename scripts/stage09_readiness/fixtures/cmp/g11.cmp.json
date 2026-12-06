@@ -1,0 +1,234 @@
+{
+  "schema": {
+    "name": "globiq.document_comparison",
+    "version": "cmp-0.1",
+    "provisional": true,
+    "note": "INTERNAL provisional comparison result of the NLP workstream. Not the Backend contract, not an approval, not a compliance certification."
+  },
+  "comparison_id": "cmp_1b988b719b9eb709",
+  "engine": {
+    "engine_version": "0.1",
+    "rules_version": "cmp-rules-0.1.0",
+    "rules_file": "config/comparison_rules.json",
+    "pairs_file": "config/comparison_pairs.json",
+    "pairs_config_version": "0.4.1",
+    "options": {
+      "experimental": false,
+      "strict_units": false,
+      "requested_pair_id": null
+    }
+  },
+  "pair": null,
+  "inputs": {
+    "first": {
+      "document_id": "doc_41805a06e1d2",
+      "source_digest": "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7",
+      "document_type": null,
+      "output_id": "out_4bd009386f836747",
+      "file_name": "REFUSED_DEMO_D.pdf",
+      "output_file": "ragab_nlp/tests/comparison/golden_outputs/REFUSED_DEMO_D.07_output.json",
+      "usable": true,
+      "processing_outcome": "not_processed",
+      "artifacts": [
+        {
+          "kind": "evidence_report_html",
+          "file": "06_evidence_visual/evidence_report.html",
+          "exists": true,
+          "sha256": "505bc29cc936ef000bbc0faf13e3b719d22e0cb20fe033145b1cb581af5cbc55"
+        },
+        {
+          "kind": "evidence_annotated_pdf",
+          "file": "06_evidence_visual/REFUSED_DEMO_D_evidence_annotated.pdf",
+          "exists": true,
+          "sha256": "d9fa2898161637444a6d61e9fcd0986b95f24ab05654501ea7d446a1cb31b122"
+        }
+      ]
+    },
+    "second": {
+      "document_id": "doc_e57002c0bb31",
+      "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "document_type": "purchase_order",
+      "output_id": "out_1545da298e67fb9c",
+      "file_name": "po_base.pdf",
+      "output_file": "ragab_nlp/tests/comparison/golden_outputs/po_base.07_output.json",
+      "usable": true,
+      "processing_outcome": "processed",
+      "artifacts": [
+        {
+          "kind": "evidence_report_html",
+          "file": "06_evidence_visual/evidence_report.html",
+          "exists": true,
+          "sha256": "4c18b4c0f325e3d7258a8f46e3795e46018613f786e39451fe8d286e569a564b"
+        },
+        {
+          "kind": "evidence_annotated_pdf",
+          "file": "06_evidence_visual/po_base_evidence_annotated.pdf",
+          "exists": true,
+          "sha256": "b0519cae86d0943f6040632ceb29da279ac433d0f60c9e7af9f6367bf36092bc"
+        }
+      ]
+    }
+  },
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "label": "ASSUMED - synthetic test fixture (trusted fixture assumption, NOT verified)",
+    "basis": "declared by the fixture manifest cmp-fixtures-0.1 (case G11_refused_document); the manifest says the documents are SYNTHETIC and form one test transaction",
+    "source": {
+      "kind": "fixture_manifest",
+      "file": "G11_refused_document.json",
+      "fixture_id": "cmp-fixtures-0.1",
+      "case_id": "G11_refused_document",
+      "synthetic": true,
+      "pair_id": "grn_po",
+      "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values.",
+      "document_digests": [
+        "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ]
+    },
+    "independently_verified": false,
+    "caveats": [
+      "Relationship provenance is separate from field outcomes and from document processing quality.",
+      "A repeated reference number or a similar name is not proof that two documents belong together.",
+      "The assumption makes the comparison runnable. It does not say the contents agree: the extracted values are still compared and real differences are reported."
+    ]
+  },
+  "eligibility": {
+    "status": "refused",
+    "reasons": [
+      {
+        "code": "DOCUMENT_NOT_PROCESSED",
+        "detail": "first document: processing outcome is not_processed (extraction status 'type_unresolved': document type unresolved. Safe refusal: no candidate is delivered); classifier status unresolved, score 0.2501 against threshold 0.26. The refusal is preserved; no value exists to compare."
+      }
+    ]
+  },
+  "processing_quality": {
+    "first": {
+      "processing_outcome": "not_processed",
+      "classification_status": "unresolved",
+      "classifier_score": 0.2501,
+      "classifier_threshold": 0.26,
+      "attention_counts": {
+        "candidates": 0,
+        "by_extraction_state": {},
+        "by_interpretation_status": {},
+        "by_evidence_status": {}
+      },
+      "needs_attention_count": 0,
+      "untrusted_table_rows": [],
+      "compared_values_with_limited_trust": 0,
+      "flags": [
+        "PROCESSING_OUTCOME_NOT_PROCESSED"
+      ],
+      "input_checks": [
+        {
+          "check": "CHK-1",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-2",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-3",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-4",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-5",
+          "result": "pass"
+        }
+      ]
+    },
+    "second": {
+      "processing_outcome": "processed",
+      "classification_status": "detected",
+      "classifier_score": 0.5105,
+      "classifier_threshold": 0.26,
+      "attention_counts": {
+        "candidates": 28,
+        "by_extraction_state": {
+          "ambiguous": 1,
+          "extracted": 24,
+          "not_present": 3
+        },
+        "by_interpretation_status": {
+          "ambiguous": 1,
+          "interpreted": 13,
+          "not_present": 3,
+          "passed_through": 11
+        },
+        "by_evidence_status": {
+          "location_verified": 25,
+          "not_required": 3
+        }
+      },
+      "needs_attention_count": 9,
+      "untrusted_table_rows": [],
+      "compared_values_with_limited_trust": 0,
+      "flags": [],
+      "input_checks": [
+        {
+          "check": "CHK-1",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-2",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-3",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-4",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-5",
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "findings": [],
+  "unresolved_issues": [
+    {
+      "code": "DOCUMENT_NOT_PROCESSED",
+      "severity": "blocking",
+      "rule_id": null,
+      "item_key": null,
+      "detail": "first document: processing outcome is not_processed (extraction status 'type_unresolved': document type unresolved. Safe refusal: no candidate is delivered); classifier status unresolved, score 0.2501 against threshold 0.26. The refusal is preserved; no value exists to compare."
+    }
+  ],
+  "overall_assessment": {
+    "status": "not_run",
+    "result_category": null,
+    "human_review_needed": true,
+    "outcome_counts": {
+      "MATCH": 0,
+      "MISMATCH": 0,
+      "MISSING_VALUE": 0,
+      "AMBIGUOUS": 0,
+      "NOT_COMPARABLE": 0,
+      "REQUIRES_REVIEW": 0
+    },
+    "required_checks": [],
+    "blocking_reasons": [
+      "DOCUMENT_NOT_PROCESSED"
+    ],
+    "qualifiers": [],
+    "statement": "Not run: the comparison was refused (see eligibility). No field was compared and no result category exists.",
+    "separate_axes_note": "Relationship provenance, field outcomes and document processing quality are three separate statements."
+  },
+  "limitations": [
+    "Evidence is block-level only (Stage 06): a reference points at the text block that holds the value, not at the word.",
+    "Stage 07 `processed` does not mean values or table alignment are accurate; this engine adds conservative checks (row alignment, flagged cells, evidence status) but cannot repair Stage 07.",
+    "The shipping-order issuer is not carried by Stage 07 Output: that party check reports MISSING_VALUE until Stage 07 is extended (proposal only).",
+    "No unit is converted, no tolerance is applied, and several documents are never summed against one (each pair is compared separately).",
+    "A comparison result is not an approval and not a compliance certification; relationship provenance is declared, never verified."
+  ]
+}

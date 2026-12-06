@@ -1,0 +1,1073 @@
+{
+  "schema": {
+    "name": "globiq.document_comparison",
+    "version": "cmp-0.1",
+    "provisional": true,
+    "note": "INTERNAL provisional comparison result of the NLP workstream. Not the Backend contract, not an approval, not a compliance certification."
+  },
+  "comparison_id": "cmp_db08f38bef4a345f",
+  "engine": {
+    "engine_version": "0.1",
+    "rules_version": "cmp-rules-0.1.0",
+    "rules_file": "config/comparison_rules.json",
+    "pairs_file": "config/comparison_pairs.json",
+    "pairs_config_version": "0.4.1",
+    "options": {
+      "experimental": false,
+      "strict_units": false,
+      "requested_pair_id": null
+    }
+  },
+  "pair": {
+    "pair_id": "invoice_packing_slip",
+    "label": "Invoice <-> Packing Slip",
+    "types": [
+      "invoice",
+      "packing_slip"
+    ],
+    "A_role": "invoice",
+    "B_role": "packing_slip",
+    "orientation": {
+      "A": "first input",
+      "B": "second input"
+    }
+  },
+  "inputs": {
+    "first": {
+      "document_id": "doc_a1082f697f19",
+      "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "document_type": "invoice",
+      "output_id": "out_1f3988317539e39b",
+      "file_name": "inv_base.pdf",
+      "output_file": "ragab_nlp/tests/comparison/golden_outputs/inv_base.07_output.json",
+      "usable": true,
+      "processing_outcome": "processed",
+      "artifacts": [
+        {
+          "kind": "evidence_report_html",
+          "file": "06_evidence_visual/evidence_report.html",
+          "exists": true,
+          "sha256": "7cb52686db707bb5dccfe33250dc074bd24624eef85e7a0264bbdc273f5799f6"
+        },
+        {
+          "kind": "evidence_annotated_pdf",
+          "file": "06_evidence_visual/inv_base_evidence_annotated.pdf",
+          "exists": true,
+          "sha256": "3e2c363cbfacc8c179cfd03c5fe1bb380e855c72eab7d67a73438d123c1a1ade"
+        }
+      ]
+    },
+    "second": {
+      "document_id": "doc_82d2106dcdda",
+      "source_digest": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+      "document_type": "packing_slip",
+      "output_id": "out_c402b1d76b250547",
+      "file_name": "ps_partial.pdf",
+      "output_file": "ragab_nlp/tests/comparison/golden_outputs/ps_partial.07_output.json",
+      "usable": true,
+      "processing_outcome": "processed",
+      "artifacts": [
+        {
+          "kind": "evidence_report_html",
+          "file": "06_evidence_visual/evidence_report.html",
+          "exists": true,
+          "sha256": "c5c5ba3027e0e268d891f0eafe5caf386043f92dfd6cf5468545f7e6cb7c97e5"
+        },
+        {
+          "kind": "evidence_annotated_pdf",
+          "file": "06_evidence_visual/ps_partial_evidence_annotated.pdf",
+          "exists": true,
+          "sha256": "38ebaf25ace05db3a755124ae247c83f41cd074f4c4003ba63a0dfceccae703d"
+        }
+      ]
+    }
+  },
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "label": "ASSUMED - synthetic test fixture (trusted fixture assumption, NOT verified)",
+    "basis": "declared by the fixture manifest cmp-fixtures-0.1 (case IP04_invoice_packing_partial_shipment); the manifest says the documents are SYNTHETIC and form one test transaction",
+    "source": {
+      "kind": "fixture_manifest",
+      "file": "IP04_invoice_packing_partial_shipment.json",
+      "fixture_id": "cmp-fixtures-0.1",
+      "case_id": "IP04_invoice_packing_partial_shipment",
+      "synthetic": true,
+      "pair_id": "invoice_packing_slip",
+      "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values.",
+      "document_digests": [
+        "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+      ]
+    },
+    "independently_verified": false,
+    "caveats": [
+      "Relationship provenance is separate from field outcomes and from document processing quality.",
+      "A repeated reference number or a similar name is not proof that two documents belong together.",
+      "The assumption makes the comparison runnable. It does not say the contents agree: the extracted values are still compared and real differences are reported."
+    ]
+  },
+  "eligibility": {
+    "status": "eligible",
+    "reasons": []
+  },
+  "processing_quality": {
+    "A": {
+      "processing_outcome": "processed",
+      "classification_status": "detected",
+      "classifier_score": 0.2917,
+      "classifier_threshold": 0.26,
+      "attention_counts": {
+        "candidates": 29,
+        "by_extraction_state": {
+          "ambiguous": 1,
+          "extracted": 24,
+          "not_present": 4
+        },
+        "by_interpretation_status": {
+          "ambiguous": 1,
+          "interpreted": 13,
+          "not_present": 4,
+          "passed_through": 11
+        },
+        "by_evidence_status": {
+          "location_verified": 26,
+          "not_required": 3
+        }
+      },
+      "needs_attention_count": 9,
+      "untrusted_table_rows": [],
+      "compared_values_with_limited_trust": 0,
+      "flags": [],
+      "input_checks": [
+        {
+          "check": "CHK-1",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-2",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-3",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-4",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-5",
+          "result": "pass"
+        }
+      ]
+    },
+    "B": {
+      "processing_outcome": "processed",
+      "classification_status": "detected",
+      "classifier_score": 0.2843,
+      "classifier_threshold": 0.26,
+      "attention_counts": {
+        "candidates": 23,
+        "by_extraction_state": {
+          "extracted": 20,
+          "not_present": 3
+        },
+        "by_interpretation_status": {
+          "interpreted": 8,
+          "not_present": 3,
+          "passed_through": 12
+        },
+        "by_evidence_status": {
+          "location_verified": 20,
+          "not_required": 3
+        }
+      },
+      "needs_attention_count": 0,
+      "untrusted_table_rows": [],
+      "compared_values_with_limited_trust": 0,
+      "flags": [],
+      "input_checks": [
+        {
+          "check": "CHK-1",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-2",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-3",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-4",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-5",
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "IP-01",
+      "rule_id": "IP-01",
+      "check": "Sales order number",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two references are equal after N-REF normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-REF (NFKC, whitespace collapsed, case-folded; separators kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "so70001",
+        "B": "so70001"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "sales_order_number",
+          "present": true,
+          "path": "header/sales_order_number",
+          "evidence_id": "ev_515e19a85305de29",
+          "raw_value": "SO70001",
+          "interpreted_value": "SO70001",
+          "normalized_value": "so70001",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              6
+            ],
+            "block_no": 7,
+            "quote": "SO70001",
+            "location_precision": "block",
+            "reference_id": "ref_65b3203da4a64553",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_82d2106dcdda",
+          "source_digest": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+          "document_type": "packing_slip",
+          "output_id": "out_c402b1d76b250547",
+          "field_id": "sales_order_number",
+          "present": true,
+          "path": "header/sales_order_number",
+          "evidence_id": "ev_bf0f8dddc12c74f3",
+          "raw_value": "SO70001",
+          "interpreted_value": "SO70001",
+          "normalized_value": "so70001",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              5
+            ],
+            "block_no": 6,
+            "quote": "SO70001",
+            "location_precision": "block",
+            "reference_id": "ref_571538c03e38dece",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "IP-02",
+      "rule_id": "IP-02",
+      "check": "Customer PO number",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two references are equal after N-REF normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-REF (NFKC, whitespace collapsed, case-folded; separators kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "po905501",
+        "B": "po905501"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "po_number",
+          "present": true,
+          "path": "header/po_number",
+          "evidence_id": "ev_3a942a15aeb43d87",
+          "raw_value": "PO905501",
+          "interpreted_value": "PO905501",
+          "normalized_value": "po905501",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              8
+            ],
+            "block_no": 9,
+            "quote": "PO905501",
+            "location_precision": "block",
+            "reference_id": "ref_28c3ddc5c1dbc2fc",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_82d2106dcdda",
+          "source_digest": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+          "document_type": "packing_slip",
+          "output_id": "out_c402b1d76b250547",
+          "field_id": "po_number",
+          "present": true,
+          "path": "header/po_number",
+          "evidence_id": "ev_f11c9144ea8e4194",
+          "raw_value": "PO905501",
+          "interpreted_value": "PO905501",
+          "normalized_value": "po905501",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              7
+            ],
+            "block_no": 8,
+            "quote": "PO905501",
+            "location_precision": "block",
+            "reference_id": "ref_425fc808f3dea68e",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "IP-03",
+      "rule_id": "IP-03",
+      "check": "Customer / account id",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two references are equal after N-REF normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-REF (NFKC, whitespace collapsed, case-folded; separators kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "hc00012345",
+        "B": "hc00012345"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "customer_or_account_id",
+          "present": true,
+          "path": "header/customer_or_account_id",
+          "evidence_id": "ev_86bc5fe851329c9f",
+          "raw_value": "HC00012345",
+          "interpreted_value": "HC00012345",
+          "normalized_value": "hc00012345",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              7
+            ],
+            "block_no": 8,
+            "quote": "HC00012345",
+            "location_precision": "block",
+            "reference_id": "ref_8ecf952955f527d1",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_82d2106dcdda",
+          "source_digest": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+          "document_type": "packing_slip",
+          "output_id": "out_c402b1d76b250547",
+          "field_id": "customer_or_account_id",
+          "present": true,
+          "path": "header/customer_or_account_id",
+          "evidence_id": "ev_d645b563d8f06959",
+          "raw_value": "HC00012345",
+          "interpreted_value": "HC00012345",
+          "normalized_value": "hc00012345",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              6
+            ],
+            "block_no": 7,
+            "quote": "HC00012345",
+            "location_precision": "block",
+            "reference_id": "ref_eed19c050b0a194c",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "IP-04",
+      "rule_id": "IP-04",
+      "check": "Supplier (issuer)",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "northgate cycle supply ltd",
+        "B": "northgate cycle supply ltd"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "supplier_name",
+          "present": true,
+          "path": "header/supplier_name",
+          "evidence_id": "ev_7a61637f5db8264e",
+          "raw_value": "Northgate Cycle Supply Ltd",
+          "interpreted_value": "Northgate Cycle Supply Ltd",
+          "normalized_value": "northgate cycle supply ltd",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              2
+            ],
+            "block_no": null,
+            "quote": "Northgate Cycle Supply Ltd",
+            "location_precision": "block",
+            "reference_id": "ref_d3f4f0aeb6263474",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_82d2106dcdda",
+          "source_digest": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+          "document_type": "packing_slip",
+          "output_id": "out_c402b1d76b250547",
+          "field_id": "supplier_name",
+          "present": true,
+          "path": "header/supplier_name",
+          "evidence_id": "ev_78aa899093d67c68",
+          "raw_value": "Northgate Cycle Supply Ltd",
+          "interpreted_value": "Northgate Cycle Supply Ltd",
+          "normalized_value": "northgate cycle supply ltd",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              2
+            ],
+            "block_no": null,
+            "quote": "Northgate Cycle Supply Ltd",
+            "location_precision": "block",
+            "reference_id": "ref_a8626a9f67e96d07",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "IP-05",
+      "rule_id": "IP-05",
+      "check": "Buyer",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "harbor components & co. ltd",
+        "B": "harbor components & co. ltd"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "buyer_name",
+          "present": true,
+          "path": "header/buyer_name",
+          "evidence_id": "ev_202f49f90121467b",
+          "raw_value": "Harbor Components & Co. Ltd",
+          "interpreted_value": "Harbor Components & Co. Ltd",
+          "normalized_value": "harbor components & co. ltd",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              12
+            ],
+            "block_no": null,
+            "quote": "Harbor Components & Co. Ltd",
+            "location_precision": "block",
+            "reference_id": "ref_0b44f3b283fc09e0",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_82d2106dcdda",
+          "source_digest": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+          "document_type": "packing_slip",
+          "output_id": "out_c402b1d76b250547",
+          "field_id": "buyer_name",
+          "present": true,
+          "path": "header/buyer_name",
+          "evidence_id": "ev_c4d4b91f89d76c9f",
+          "raw_value": "Harbor Components & Co. Ltd",
+          "interpreted_value": "Harbor Components & Co. Ltd",
+          "normalized_value": "harbor components & co. ltd",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              13
+            ],
+            "block_no": null,
+            "quote": "Harbor Components & Co. Ltd",
+            "location_precision": "block",
+            "reference_id": "ref_f3a3a5bcfcce3eb2",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "IP-11:BK-R201",
+      "rule_id": "IP-11",
+      "check": "Item description",
+      "scope": "item",
+      "item_key": "BK-R201",
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "road bike frame 54cm",
+        "B": "road bike frame 54cm"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_description",
+          "evidence_id": "ev_4c3175ae1d176382",
+          "raw_value": "Road Bike Frame 54cm",
+          "interpreted_value": "Road Bike Frame 54cm",
+          "normalized_value": "road bike frame 54cm",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              15
+            ],
+            "block_no": 15,
+            "quote": "Road Bike Frame 54cm",
+            "location_precision": "block",
+            "reference_id": "ref_6e304e60dfec8430",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_82d2106dcdda",
+          "source_digest": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+          "document_type": "packing_slip",
+          "output_id": "out_c402b1d76b250547",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_description",
+          "evidence_id": "ev_10e6796870900ce3",
+          "raw_value": "Road Bike Frame 54cm",
+          "interpreted_value": "Road Bike Frame 54cm",
+          "normalized_value": "road bike frame 54cm",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              16
+            ],
+            "block_no": 16,
+            "quote": "Road Bike Frame 54cm",
+            "location_precision": "block",
+            "reference_id": "ref_324bdd5918b5ddc4",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "IP-12:BK-R201",
+      "rule_id": "IP-12",
+      "check": "Invoiced quantity versus shipped quantity",
+      "scope": "item",
+      "item_key": "BK-R201",
+      "materiality": "material",
+      "outcome": "REQUIRES_REVIEW",
+      "result_category": "potential_mismatch",
+      "reason_codes": [
+        "PARTIAL_SHIPMENT_DOCUMENTED"
+      ],
+      "explanation": "Invoiced 10 but shipped 6; the packing slip itself shows a shortfall (PARTIAL_SHIPMENT_DOCUMENTED). A partial or short shipment is not an automatic error: for a human.",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "unit_A": null,
+        "unit_B": null,
+        "policy": "invoice_vs_packing",
+        "conversion": "never",
+        "shipment_shortfall_on_packing_slip": "PARTIAL_SHIPMENT_DOCUMENTED"
+      },
+      "qualifiers": [
+        "UNITS_NOT_STATED"
+      ],
+      "normalized": {
+        "A": "10",
+        "B": "6"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "quantity",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_quantity",
+          "evidence_id": "ev_1f468e46e29c5849",
+          "raw_value": "10",
+          "interpreted_value": "10",
+          "normalized_value": "10",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              15
+            ],
+            "block_no": 15,
+            "quote": "10",
+            "location_precision": "block",
+            "reference_id": "ref_b2eceb97fb4d08dc",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_82d2106dcdda",
+          "source_digest": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+          "document_type": "packing_slip",
+          "output_id": "out_c402b1d76b250547",
+          "field_id": "quantity_shipped",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_shipped",
+          "evidence_id": "ev_43e753c8e438a5e6",
+          "raw_value": "6",
+          "interpreted_value": "6",
+          "normalized_value": "6",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              16
+            ],
+            "block_no": 16,
+            "quote": "6",
+            "location_precision": "block",
+            "reference_id": "ref_3de4d279faf5fcc2",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "IP-11:HL-K330",
+      "rule_id": "IP-11",
+      "check": "Item description",
+      "scope": "item",
+      "item_key": "HL-K330",
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "helmet pro, m",
+        "B": "helmet pro, m"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_description",
+          "evidence_id": "ev_867d69a7a0a93011",
+          "raw_value": "Helmet Pro, M",
+          "interpreted_value": "Helmet Pro, M",
+          "normalized_value": "helmet pro, m",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              16
+            ],
+            "block_no": 16,
+            "quote": "Helmet Pro, M",
+            "location_precision": "block",
+            "reference_id": "ref_84c3f7acdc74b46c",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_82d2106dcdda",
+          "source_digest": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+          "document_type": "packing_slip",
+          "output_id": "out_c402b1d76b250547",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_description",
+          "evidence_id": "ev_e215ad4f271b7a14",
+          "raw_value": "Helmet Pro, M",
+          "interpreted_value": "Helmet Pro, M",
+          "normalized_value": "helmet pro, m",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              17
+            ],
+            "block_no": 17,
+            "quote": "Helmet Pro, M",
+            "location_precision": "block",
+            "reference_id": "ref_32243c2d743c3080",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "IP-12:HL-K330",
+      "rule_id": "IP-12",
+      "check": "Invoiced quantity versus shipped quantity",
+      "scope": "item",
+      "item_key": "HL-K330",
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "Invoiced quantity equals shipped quantity. Neither document prints a unit: only the numbers are equal.",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "unit_A": null,
+        "unit_B": null,
+        "policy": "invoice_vs_packing",
+        "conversion": "never",
+        "shipment_shortfall_on_packing_slip": null
+      },
+      "qualifiers": [
+        "UNITS_NOT_STATED"
+      ],
+      "normalized": {
+        "A": "20",
+        "B": "20"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "quantity",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_quantity",
+          "evidence_id": "ev_a632a224abb551e2",
+          "raw_value": "20",
+          "interpreted_value": "20",
+          "normalized_value": "20",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              16
+            ],
+            "block_no": 16,
+            "quote": "20",
+            "location_precision": "block",
+            "reference_id": "ref_c5cd0451fd552254",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_82d2106dcdda",
+          "source_digest": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143",
+          "document_type": "packing_slip",
+          "output_id": "out_c402b1d76b250547",
+          "field_id": "quantity_shipped",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_shipped",
+          "evidence_id": "ev_17d2b3726bea1e12",
+          "raw_value": "20",
+          "interpreted_value": "20",
+          "normalized_value": "20",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              17
+            ],
+            "block_no": 17,
+            "quote": "20",
+            "location_precision": "block",
+            "reference_id": "ref_5eaaef14f702635a",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "code": "PARTIAL_SHIPMENT_DOCUMENTED",
+      "severity": "blocking",
+      "rule_id": "IP-12",
+      "item_key": "BK-R201",
+      "detail": "REQUIRES_REVIEW: Invoiced 10 but shipped 6; the packing slip itself shows a shortfall (PARTIAL_SHIPMENT_DOCUMENTED). A partial or short shipment is not an automatic error: for a human."
+    }
+  ],
+  "overall_assessment": {
+    "status": "compared",
+    "result_category": "potential_mismatch",
+    "human_review_needed": true,
+    "outcome_counts": {
+      "MATCH": 8,
+      "MISMATCH": 0,
+      "MISSING_VALUE": 0,
+      "AMBIGUOUS": 0,
+      "NOT_COMPARABLE": 0,
+      "REQUIRES_REVIEW": 1
+    },
+    "required_checks": [
+      {
+        "requirement": "any of IP-01, IP-02",
+        "satisfied": true,
+        "detail": "2 finding(s): MATCH"
+      },
+      {
+        "requirement": "IP-12",
+        "satisfied": false,
+        "detail": "2 finding(s): MATCH, REQUIRES_REVIEW"
+      }
+    ],
+    "blocking_reasons": [
+      "a finding reports a difference or a case that needs human review"
+    ],
+    "qualifiers": [
+      "RELATIONSHIP_ASSUMED_BY_FIXTURE",
+      "UNITS_NOT_STATED"
+    ],
+    "statement": "Potential mismatch: at least one difference or unresolved case needs human review. No party is blamed and no financial action is implied.",
+    "separate_axes_note": "Relationship provenance, field outcomes and document processing quality are three separate statements; this category is the field-outcome axis only."
+  },
+  "limitations": [
+    "Evidence is block-level only (Stage 06): a reference points at the text block that holds the value, not at the word.",
+    "Stage 07 `processed` does not mean values or table alignment are accurate; this engine adds conservative checks (row alignment, flagged cells, evidence status) but cannot repair Stage 07.",
+    "The shipping-order issuer is not carried by Stage 07 Output: that party check reports MISSING_VALUE until Stage 07 is extended (proposal only).",
+    "No unit is converted, no tolerance is applied, and several documents are never summed against one (each pair is compared separately).",
+    "A comparison result is not an approval and not a compliance certification; relationship provenance is declared, never verified."
+  ]
+}

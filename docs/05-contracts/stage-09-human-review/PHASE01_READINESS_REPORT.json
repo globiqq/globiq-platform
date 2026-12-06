@@ -1,0 +1,944 @@
+{
+  "baseline": {
+    "backend_root": "apps/api/src/globiq/capabilities/trade_execution",
+    "git_commit": "2ea8f5e5ca13aeb23c514afd9ddb02ef4b77e113",
+    "inspected_file_count": 95,
+    "inspected_files_fingerprint": "526b98a28db044ca9e889eb6ddd6fb17ad82edd06d68b61198b7b8e210ad8e4f",
+    "nlp_root": "services/document-processor/ragab_nlp"
+  },
+  "checks": [
+    {
+      "blocking_dependencies": [],
+      "components": [
+        "stage07"
+      ],
+      "decision_ids": [],
+      "evidence_paths": [
+        "services/document-processor/ragab_nlp/OUTPUT_CONTRACT.md",
+        "services/document-processor/ragab_nlp/output/out-0.1.schema.json"
+      ],
+      "findings": [
+        "schema name/version: globiq.document_output / out-0.1 (provisional const: True)",
+        "semantics requires 'processed_is_not_approved', 'location_verified', 'block_level'"
+      ],
+      "group": "discovery",
+      "id": "DISC-01",
+      "severity": "info",
+      "status": "PASS",
+      "title": "Stage 07 output contract and schema are present"
+    },
+    {
+      "blocking_dependencies": [],
+      "components": [
+        "stage08"
+      ],
+      "decision_ids": [],
+      "evidence_paths": [
+        "services/document-processor/ragab_nlp/comparison/contracts/cmp-0.1.schema.json",
+        "services/document-processor/ragab_nlp/config/comparison_pairs.json",
+        "services/document-processor/ragab_nlp/config/comparison_rules.json"
+      ],
+      "findings": [
+        "schema version const: 'cmp-0.1'; relationship.independently_verified const False: True"
+      ],
+      "group": "discovery",
+      "id": "DISC-02",
+      "severity": "info",
+      "status": "PASS",
+      "title": "Stage 08 (cmp-0.1) schema, rules and pair catalogue are present"
+    },
+    {
+      "blocking_dependencies": [],
+      "components": [
+        "backend"
+      ],
+      "decision_ids": [],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/comparison/freshness.py",
+        "apps/api/src/globiq/capabilities/trade_execution/comparison/models.py",
+        "apps/api/src/globiq/capabilities/trade_execution/comparison/projection_queries.py",
+        "apps/api/src/globiq/capabilities/trade_execution/comparison/recheck.py",
+        "apps/api/src/globiq/capabilities/trade_execution/comparison/services.py",
+        "apps/api/src/globiq/capabilities/trade_execution/documents/evidence_read.py",
+        "apps/api/src/globiq/capabilities/trade_execution/documents/review.py",
+        "apps/api/src/globiq/capabilities/trade_execution/documents/review_models.py",
+        "apps/api/src/globiq/capabilities/trade_execution/findings/models.py",
+        "apps/api/src/globiq/capabilities/trade_execution/findings/services.py",
+        "apps/api/src/globiq/capabilities/trade_execution/links/models.py",
+        "apps/api/src/globiq/capabilities/trade_execution/links/services.py"
+      ],
+      "findings": [
+        "all 12 components present (review, link, comparison, finding, freshness, recheck, projections, evidence read)",
+        "presence is not acceptance: see the ledger-based checks and the PHASE01_COMPATIBILITY_REPORT for status"
+      ],
+      "group": "discovery",
+      "id": "DISC-03",
+      "severity": "info",
+      "status": "PASS",
+      "title": "Backend Human Review components exist in code"
+    },
+    {
+      "blocking_dependencies": [],
+      "components": [
+        "stage09_docs"
+      ],
+      "decision_ids": [
+        "D-02"
+      ],
+      "evidence_paths": [
+        "docs/05-contracts/stage-09-human-review/AUTHORIZATION_AND_AUDIT.md",
+        "docs/05-contracts/stage-09-human-review/CURRENT_BACKEND_CAPABILITIES.md",
+        "docs/05-contracts/stage-09-human-review/DOCUMENT_VERSION_AND_FRESHNESS.md",
+        "docs/05-contracts/stage-09-human-review/HUMAN_REVIEW_ARCHITECTURE.md",
+        "docs/05-contracts/stage-09-human-review/HUMAN_REVIEW_WORKFLOW.md",
+        "docs/05-contracts/stage-09-human-review/IMPLEMENTATION_PLAN.md",
+        "docs/05-contracts/stage-09-human-review/INTEGRATION_GAP_ANALYSIS.md",
+        "docs/05-contracts/stage-09-human-review/OPEN_DECISIONS.md",
+        "docs/05-contracts/stage-09-human-review/README.md",
+        "docs/05-contracts/stage-09-human-review/REVIEW_STATES_AND_TRANSITIONS.md",
+        "docs/05-contracts/stage-09-human-review/STAGE08_TO_BACKEND_CONTRACT_MAPPING.md",
+        "docs/05-contracts/stage-09-human-review/TEST_AND_ACCEPTANCE_PLAN.md"
+      ],
+      "findings": [
+        "all 12 architecture documents present"
+      ],
+      "group": "discovery",
+      "id": "DISC-04",
+      "severity": "info",
+      "status": "PASS",
+      "title": "Stage 09 architecture package is present"
+    },
+    {
+      "blocking_dependencies": [
+        "reviewer read API (S09-WP-3)",
+        "typed DTO contract (S09-WP-1)"
+      ],
+      "components": [
+        "backend"
+      ],
+      "decision_ids": [],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/cases/urls.py",
+        "apps/api/src/globiq/capabilities/trade_execution/documents/urls.py",
+        "apps/api/src/globiq/config/urls.py",
+        "apps/api/src/globiq/platform/identity/membership/urls.py",
+        "apps/api/src/globiq/platform/identity/urls.py"
+      ],
+      "findings": [
+        "routes found in urls modules: 17 (api/v1/, auth/, csrf/, document-uploads/<uuid:upload_id>/commit, invitations/accept/, login/, logout/, membership/, organizations/, organizations/<uuid:org_id>/invitations/, organizations/<uuid:org_id>/members/<uuid:member_id>/role/, organizations/<uuid:org_id>/members/<uuid:member_id>/status/, session/, trade-cases, trade-cases/<uuid:case_id>, trade-cases/<uuid:case_id>/document-uploads)",
+        "no HTTP route exists for review, link, comparison, finding, projection, evidence or advisory operations"
+      ],
+      "group": "discovery",
+      "id": "DISC-05",
+      "severity": "blocking",
+      "status": "GAP",
+      "title": "Backend HTTP surface for Human Review"
+    },
+    {
+      "blocking_dependencies": [
+        "Founder approval of any displayed pair (D-03)",
+        "owner decision on packing_slip / PACKING_LIST equivalence (D-PL, Q8)"
+      ],
+      "components": [
+        "backend",
+        "stage07",
+        "stage08"
+      ],
+      "decision_ids": [
+        "D-03"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/documents/models.py",
+        "services/document-processor/ragab_nlp/BACKEND_AI_INTEGRATION_PROPOSAL.md",
+        "services/document-processor/ragab_nlp/config/comparison_pairs.json",
+        "services/document-processor/ragab_nlp/config/document_types.json"
+      ],
+      "findings": [
+        "Backend families (code): COMMERCIAL_INVOICE, PACKING_LIST",
+        "Stage 08 pair types in use: credit_note, goods_received_note, invoice, packing_slip, purchase_order, shipping_order",
+        "  credit_note -> NO_RECORDED_DECISION",
+        "  goods_received_note -> NO_RECORDED_DECISION",
+        "  invoice -> MAPPED (COMMERCIAL_INVOICE)",
+        "  packing_slip -> DECLINED",
+        "  purchase_order -> NO_RECORDED_DECISION",
+        "  shipping_order -> NO_RECORDED_DECISION",
+        "Stage 08 pairs whose both types have a recorded mapping: 0 of 5",
+        "invoice -> COMMERCIAL_INVOICE is a recorded NLP-owner decision; its acceptance on the Backend side is still an open question in the proposal (BD-7)",
+        "NLP vocabulary also holds 'packing_list' (not used by any Stage 08 pair); no recorded mapping decision for it either: NO_RECORDED_DECISION",
+        "Backend pair Invoice <-> Packing List is not one of the 5 closed Stage 08 pairs"
+      ],
+      "group": "compatibility",
+      "id": "CMP-01",
+      "severity": "blocking",
+      "status": "BLOCKED_POLICY",
+      "title": "Document-type vocabulary: Stage 08 types versus Backend families"
+    },
+    {
+      "blocking_dependencies": [
+        "D-01 advisory-versus-rule decision",
+        "WP-G-04 comparison-rule publisher authority"
+      ],
+      "components": [
+        "backend",
+        "stage08"
+      ],
+      "decision_ids": [
+        "D-01",
+        "D-09"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/comparison/models.py",
+        "services/document-processor/ragab_nlp/comparison/contracts/cmp-0.1.schema.json"
+      ],
+      "findings": [
+        "Backend ComparisonRun outcomes: INCONCLUSIVE, MATCHED, NOT_RUN, POTENTIAL_DISCREPANCY",
+        "cmp-0.1 finding outcomes: AMBIGUOUS, MATCH, MISMATCH, MISSING_VALUE, NOT_COMPARABLE, REQUIRES_REVIEW",
+        "shared outcome names: none",
+        "Backend DB constraints that pin the demo rule / reliance: comparison_demo_rule_fixed, comparison_demo_reliance_unknown",
+        "Backend rule status: DEMO_TEST_ONLY_NOT_QUALIFIED_FOR_TRADE",
+        "Backend code references to cmp-0.1: 0",
+        "note: the Backend builds its own ids 'cmp-syn-<pk>' (2 files); they are unrelated to Stage 08 'cmp_<hash>' ids",
+        "no contract maps a cmp-0.1 result onto a ComparisonRun, and the demo-rule constraints reject any run computed outside the Backend"
+      ],
+      "group": "compatibility",
+      "id": "CMP-02",
+      "severity": "blocking",
+      "status": "BLOCKED_CONTRACT",
+      "title": "cmp-0.1 versus Backend ComparisonRun"
+    },
+    {
+      "blocking_dependencies": [
+        "Founder/contract approval of the value-state mapping (D-04)"
+      ],
+      "components": [
+        "backend",
+        "stage07"
+      ],
+      "decision_ids": [
+        "D-04"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/documents/mock_extractor.py",
+        "docs/05-contracts/stage-09-human-review/OPEN_DECISIONS.md",
+        "services/document-processor/ragab_nlp/config/field_states.json"
+      ],
+      "findings": [
+        "Stage 07 field states: ambiguous, extracted, not_applicable, not_present, not_processed_failed, unreadable",
+        "Backend candidate value states: AMBIGUOUS, MISSING, NOT_APPLICABLE, PRESENT, UNAVAILABLE, UNREADABLE",
+        "Stage 07 states with no entry in the PROPOSED mapping: none",
+        "proposed targets that are not Backend states: none",
+        "guard in the proposal: 'ambiguous' maps to AMBIGUOUS (never PRESENT: True)",
+        "the mapping is a proposal (D-04): OPEN_DECISIONS.md states every row is OPEN: True; this tool applies no mapping"
+      ],
+      "group": "compatibility",
+      "id": "CMP-03",
+      "severity": "blocking",
+      "status": "BLOCKED_CONTRACT",
+      "title": "Value-state vocabulary: Stage 07 versus Backend candidate states"
+    },
+    {
+      "blocking_dependencies": [
+        "extension of Backend reviewable fields (policy-gated, S09-WP-8)"
+      ],
+      "components": [
+        "backend",
+        "stage08"
+      ],
+      "decision_ids": [
+        "D-04",
+        "D-09"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/findings/models.py",
+        "services/document-processor/ragab_nlp/config/comparison_rules.json"
+      ],
+      "findings": [
+        "Stage 08 rule field ids: 24",
+        "Backend finding fields (DB constraint): quantity",
+        "Stage 08 fields with no Backend review/comparison/finding home: 23 of 24",
+        "exact-name overlap only; no field-name equivalence is assumed (for example quantity_shipped is not treated as quantity)"
+      ],
+      "group": "compatibility",
+      "id": "CMP-04",
+      "severity": "blocking",
+      "status": "GAP",
+      "title": "Compared fields versus fields the Backend can review, compare and record as findings"
+    },
+    {
+      "blocking_dependencies": [
+        "Founder decision on unit policy for advisories (D-05)"
+      ],
+      "components": [
+        "backend",
+        "stage08"
+      ],
+      "decision_ids": [
+        "D-05"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/comparison/services.py",
+        "services/document-processor/ragab_nlp/config/comparison_rules.json"
+      ],
+      "findings": [
+        "Stage 08 records UNITS_NOT_STATED and still compares unit-less numbers by default: True",
+        "Stage 08 offers a strict mode that refuses when no unit exists: True",
+        "Backend evaluate_quantity refers to units and returns INCONCLUSIVE otherwise: False",
+        "inspected cmp results carrying UNITS_NOT_STATED: 4 of 6",
+        "per the architecture package the stricter Backend rule governs any Backend outcome; the unit policy for advisories is an open decision (D-05)"
+      ],
+      "group": "compatibility",
+      "id": "CMP-05",
+      "severity": "blocking",
+      "status": "BLOCKED_POLICY",
+      "title": "Unit policy: Stage 08 default versus Backend rule"
+    },
+    {
+      "blocking_dependencies": [
+        "WP-M5-01 storage lifecycle",
+        "WP-M5-03 extraction/evidence contract"
+      ],
+      "components": [
+        "backend",
+        "stage07",
+        "stage08"
+      ],
+      "decision_ids": [
+        "D-10",
+        "D-11"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/documents/evidence_read.py",
+        "apps/api/src/globiq/capabilities/trade_execution/documents/mock_extractor.py",
+        "apps/api/src/globiq/capabilities/trade_execution/documents/models.py",
+        "services/document-processor/ragab_nlp/comparison/contracts/cmp-0.1.schema.json",
+        "services/document-processor/ragab_nlp/output/out-0.1.schema.json"
+      ],
+      "findings": [
+        "Stage 07 evidence id pattern: ^ev_[0-9a-f]{16}$",
+        "cmp-0.1 side requires: document_id, source_digest, document_type, field_id, present, evidence_id, raw_value, normalized_value, evidence_status, location",
+        "Backend DocumentVersion carries a digest field: True",
+        "Backend files that store or resolve a Stage 06 evidence id: 0",
+        "Backend evidence read reports original_locator_status UNAVAILABLE: True",
+        "Backend extraction evidence is the constant FICTIONAL_FIXTURE_NO_SOURCE_PDF: True",
+        "inspected cmp results: present values without an evidence id = 0 (reported, never filled in)",
+        "Stage 08 evidence is block-level only (Stage 06); word-level confirmation is not claimed"
+      ],
+      "group": "compatibility",
+      "id": "CMP-06",
+      "severity": "blocking",
+      "status": "BLOCKED_CONTRACT",
+      "title": "Evidence identity and source digest requirements"
+    },
+    {
+      "blocking_dependencies": [
+        "Backend-supplied exact version ids (O16 request/response binding)",
+        "WP-M5-03 contract"
+      ],
+      "components": [
+        "backend",
+        "stage08"
+      ],
+      "decision_ids": [
+        "D-01",
+        "D-11"
+      ],
+      "evidence_paths": [
+        "tests/fixtures/synthetic/invoice_pl/FIXTURE_INVENTORY.csv"
+      ],
+      "findings": [
+        "Backend-known synthetic digests available to this tool (fixture inventory): 9",
+        "input documents inspected: 12; resolution: UNKNOWN=12",
+        "Stage 08 ids (doc_<hex>, out_<hex>) are NLP ids; Backend ids are UUIDs and dv-syn-* fixture ids; no mapping table exists",
+        "a digest match never makes a version valid: only the Backend can issue and bind an exact document version",
+        "unknown versions are never treated as valid; nothing is sent when a version is unknown"
+      ],
+      "group": "compatibility",
+      "id": "CMP-07",
+      "severity": "blocking",
+      "status": "BLOCKED_CONTRACT",
+      "title": "Document-version identity: Stage 08 inputs versus Backend versions"
+    },
+    {
+      "blocking_dependencies": [],
+      "components": [
+        "backend",
+        "stage08"
+      ],
+      "decision_ids": [
+        "D-15"
+      ],
+      "evidence_paths": [
+        "services/document-processor/ragab_nlp/comparison/contracts/cmp-0.1.schema.json"
+      ],
+      "findings": [
+        "relationship modes in the inspected results: synthetic_fixture_assumed=5, unresolved=1",
+        "results with independently_verified other than False: 0",
+        "no result is treated as a Backend VersionScopeLink; a link can only be created by the independent human act (O22)"
+      ],
+      "group": "compatibility",
+      "id": "CMP-08",
+      "severity": "info",
+      "status": "PASS",
+      "title": "Relationship provenance stays synthetic and unverified"
+    },
+    {
+      "blocking_dependencies": [
+        "explicit scope-mapping decision (gap G-04)"
+      ],
+      "components": [
+        "backend",
+        "stage08"
+      ],
+      "decision_ids": [
+        "D-01"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/comparison/services.py"
+      ],
+      "findings": [
+        "Backend evaluate_quantity requires a requested lot: True",
+        "Stage 08 finding scopes seen in the inspected results: header, item",
+        "Stage 08 aligns items by item code; there is no lot concept in cmp-0.1, and no mapping rule has been defined"
+      ],
+      "group": "compatibility",
+      "id": "CMP-09",
+      "severity": "blocking",
+      "status": "BLOCKED_CONTRACT",
+      "title": "Comparison scope: item code (Stage 08) versus requested lot (Backend)"
+    },
+    {
+      "blocking_dependencies": [
+        "WP-G-01 approved policy"
+      ],
+      "components": [
+        "backend"
+      ],
+      "decision_ids": [
+        "D-06"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/findings/models.py",
+        "docs/10-backend-implementation/Backend-Implementation-Plan/02_Work_Breakdown/06_POLICY_GATED_BACKLOG.md",
+        "docs/10-backend-implementation/source-of-truth/APPROVAL_LEDGER.md"
+      ],
+      "findings": [
+        "Backend Finding allows only disposition OPEN (constraint finding_open_quantity_only): True",
+        "Backend files with finding-disposition operations or CLOSED_* values: 0",
+        "WP-G-01 (Finding disposition policy and actor qualification): gate status BLOCKED_POLICY"
+      ],
+      "group": "policy",
+      "id": "GATE-01",
+      "severity": "blocking",
+      "status": "BLOCKED_POLICY",
+      "title": "Finding disposition (O29/O30)"
+    },
+    {
+      "blocking_dependencies": [
+        "WP-G-04 publisher authority"
+      ],
+      "components": [
+        "backend",
+        "stage08"
+      ],
+      "decision_ids": [
+        "D-01",
+        "D-09"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/comparison/models.py",
+        "docs/10-backend-implementation/Backend-Implementation-Plan/02_Work_Breakdown/06_POLICY_GATED_BACKLOG.md",
+        "docs/10-backend-implementation/source-of-truth/APPROVAL_LEDGER.md"
+      ],
+      "findings": [
+        "Backend comparison rule status: DEMO_TEST_ONLY_NOT_QUALIFIED_FOR_TRADE (demo only)",
+        "WP-G-04 (Production comparison rule publisher authority): gate status BLOCKED_POLICY"
+      ],
+      "group": "policy",
+      "id": "GATE-02",
+      "severity": "blocking",
+      "status": "BLOCKED_POLICY",
+      "title": "Production comparison-rule publisher authority"
+    },
+    {
+      "blocking_dependencies": [
+        "policy decisions for each extension (S09-WP-8)"
+      ],
+      "components": [
+        "backend"
+      ],
+      "decision_ids": [
+        "D-07",
+        "D-08"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/documents/review_models.py"
+      ],
+      "findings": [
+        "Backend model files mentioning comment / escalation / clarification: 0",
+        "no Stage 6 operation exists for free-text comment, reject-extraction, clarification or escalation; no approved policy permits them"
+      ],
+      "group": "policy",
+      "id": "GATE-03",
+      "severity": "blocking",
+      "status": "BLOCKED_POLICY",
+      "title": "Free-text comments, clarification and escalation"
+    },
+    {
+      "blocking_dependencies": [
+        "M5-04 provider boundary",
+        "WP-G-03",
+        "WP-G-07"
+      ],
+      "components": [
+        "backend"
+      ],
+      "decision_ids": [
+        "D-13",
+        "D-16"
+      ],
+      "evidence_paths": [
+        "apps/api/src/globiq/capabilities/trade_execution/documents/extraction_models.py",
+        "apps/api/src/globiq/capabilities/trade_execution/documents/mock_extractor.py",
+        "docs/10-backend-implementation/Backend-Implementation-Plan/02_Work_Breakdown/06_POLICY_GATED_BACKLOG.md",
+        "docs/10-backend-implementation/source-of-truth/M3_EXIT_RECORD.md"
+      ],
+      "findings": [
+        "WP-G-03 (Real-customer data, processor egress and retention rights): gate status BLOCKED_REAL_DATA",
+        "WP-G-07 (Real-customer reviewer confidentiality boundary): gate status BLOCKED_REAL_PILOT",
+        "M3 exit record denies customer-data / provider / production authority: True",
+        "Backend extraction producer id: globiq.local.mock-syn-v1 (a local mock)",
+        "mock extractor source uses file I/O, network or model libraries: no"
+      ],
+      "group": "policy",
+      "id": "GATE-04",
+      "severity": "blocking",
+      "status": "BLOCKED_POLICY",
+      "title": "Real data, provider egress, retention and reviewer confidentiality"
+    },
+    {
+      "blocking_dependencies": [],
+      "components": [
+        "backend",
+        "stage09_docs"
+      ],
+      "decision_ids": [
+        "D-12",
+        "D-17"
+      ],
+      "evidence_paths": [
+        "docs/05-contracts/stage-09-human-review/CURRENT_BACKEND_CAPABILITIES.md",
+        "docs/05-contracts/stage-09-human-review/README.md",
+        "docs/10-backend-implementation/source-of-truth/APPROVAL_LEDGER.md"
+      ],
+      "findings": [
+        "package README names baseline a0d33c0; inspected HEAD is 2ea8f5e: DIFFERENT",
+        "package still describes O24 as Draft PR #76 (not accepted); recheck.py present: True; ledger shows WP-M4-02 FOUNDER_VERIFIED: True",
+        "the package documents are preserved unchanged by Phase 01; drift is reported here and in PHASE01_BASELINE_RECORD.md"
+      ],
+      "group": "baseline",
+      "id": "BASE-01",
+      "severity": "warning",
+      "status": "GAP",
+      "title": "Architecture-package statements versus the current baseline"
+    },
+    {
+      "blocking_dependencies": [],
+      "components": [
+        "stage08"
+      ],
+      "decision_ids": [
+        "D-14"
+      ],
+      "evidence_paths": [
+        "docs/05-contracts/stage-09-human-review/OPEN_DECISIONS.md",
+        "services/document-processor/ragab_nlp/tests/comparison/stage_source_hashes.json"
+      ],
+      "findings": [
+        "pinned files: 56; absent from this checkout: 3",
+        "this tool does not recompute the pinned hashes and does not modify the test, the pins or any NLP stage",
+        "the regression is recorded as deferred by the Founder: True"
+      ],
+      "group": "baseline",
+      "id": "BASE-02",
+      "severity": "warning",
+      "status": "DEFERRED",
+      "title": "Stage 08 stage-hash snapshot test (known regression, deferred)"
+    },
+    {
+      "blocking_dependencies": [],
+      "components": [
+        "tool"
+      ],
+      "decision_ids": [],
+      "evidence_paths": [],
+      "findings": [
+        "imports: argparse, ast, csv, hashlib, io, json, os, re, subprocess, sys",
+        "forbidden imports found: none",
+        "subprocess calls that are not a literal git command: none",
+        "the tool never imports NLP or Backend code; it reads files only"
+      ],
+      "group": "integrity",
+      "id": "INT-01",
+      "severity": "info",
+      "status": "PASS",
+      "title": "The tool uses no network, database or AI libraries and runs only git"
+    },
+    {
+      "blocking_dependencies": [],
+      "components": [
+        "stage07",
+        "stage08"
+      ],
+      "decision_ids": [],
+      "evidence_paths": [
+        "services/document-processor/ragab_nlp/comparison/contracts/cmp-0.1.schema.json",
+        "services/document-processor/ragab_nlp/output/out-0.1.schema.json"
+      ],
+      "findings": [
+        "Stage 07 semantics requires processed_is_not_approved: True",
+        "cmp-0.1 schema declares decision-like property names: none",
+        "cmp-0.1 independently_verified is a constant False: True",
+        "inspected results with structural errors or forbidden keys: 0"
+      ],
+      "group": "integrity",
+      "id": "INT-02",
+      "severity": "info",
+      "status": "PASS",
+      "title": "Semantic guards: processed is not approved; no decision keys; assumed links stay unverified"
+    },
+    {
+      "blocking_dependencies": [],
+      "components": [
+        "tool"
+      ],
+      "decision_ids": [],
+      "evidence_paths": [],
+      "findings": [
+        "fingerprint of 803 protected files (apps/api/src, apps/web/src, tests/fixtures, services/document-processor/ragab_nlp) before and after the run: identical"
+      ],
+      "group": "integrity",
+      "id": "INT-03",
+      "severity": "info",
+      "status": "PASS",
+      "title": "Protected sources are unchanged by the run"
+    }
+  ],
+  "cmp_result_inspection": [
+    {
+      "comparison_id": "cmp_8b2d0a1b6209d9d5",
+      "document_types": [
+        "credit_note",
+        "invoice"
+      ],
+      "evidence_status_counts": {
+        "location_verified": 22
+      },
+      "file": "ci01.cmp.json",
+      "independently_verified": false,
+      "issues": [
+        "DOCUMENT_TYPE_NO_RECORDED_DECISION:credit_note",
+        "DOCUMENT_VERSION_UNKNOWN",
+        "RELATIONSHIP_SYNTHETIC_FIXTURE_ASSUMED",
+        "UNITS_NOT_STATED"
+      ],
+      "outcome_counts": {
+        "MATCH": 11
+      },
+      "overall_status": "compared",
+      "pair_id": "credit_note_invoice",
+      "qualifiers": [
+        "CURRENCY_SYMBOL_ONLY",
+        "RELATIONSHIP_ASSUMED_BY_FIXTURE",
+        "UNITS_NOT_STATED"
+      ],
+      "relationship_mode": "synthetic_fixture_assumed",
+      "result_category": "matched_within_checked_scope",
+      "schema_errors": [],
+      "schema_ok": true,
+      "sha256": "cbc244a05c9c07353757eda939ff97c25cf7a2ac2611b89ae2c6b97914fb7b3c",
+      "sides_present": 22,
+      "sides_present_without_evidence_id": 0,
+      "source_digests_well_formed": true,
+      "type_mapping": {
+        "credit_note": "NO_RECORDED_DECISION",
+        "invoice": "MAPPED"
+      },
+      "version_resolution": {
+        "a1082f697f19": "UNKNOWN",
+        "efc65be08c49": "UNKNOWN"
+      }
+    },
+    {
+      "comparison_id": "cmp_05fd08f3091db9ad",
+      "document_types": [
+        "goods_received_note",
+        "purchase_order"
+      ],
+      "evidence_status_counts": {
+        "None": 1,
+        "location_verified": 23
+      },
+      "file": "g01.cmp.json",
+      "independently_verified": false,
+      "issues": [
+        "DOCUMENT_TYPE_NO_RECORDED_DECISION:goods_received_note",
+        "DOCUMENT_TYPE_NO_RECORDED_DECISION:purchase_order",
+        "DOCUMENT_VERSION_UNKNOWN",
+        "RELATIONSHIP_SYNTHETIC_FIXTURE_ASSUMED",
+        "UNITS_NOT_STATED"
+      ],
+      "outcome_counts": {
+        "MATCH": 11,
+        "MISSING_VALUE": 1
+      },
+      "overall_status": "compared",
+      "pair_id": "grn_po",
+      "qualifiers": [
+        "RELATIONSHIP_ASSUMED_BY_FIXTURE",
+        "UNITS_NOT_STATED"
+      ],
+      "relationship_mode": "synthetic_fixture_assumed",
+      "result_category": "matched_within_checked_scope",
+      "schema_errors": [],
+      "schema_ok": true,
+      "sha256": "96e80d0047188d56af537960db4d45dd04d38eecddcf4c0cee461e350b10c9b3",
+      "sides_present": 23,
+      "sides_present_without_evidence_id": 0,
+      "source_digests_well_formed": true,
+      "type_mapping": {
+        "goods_received_note": "NO_RECORDED_DECISION",
+        "purchase_order": "NO_RECORDED_DECISION"
+      },
+      "version_resolution": {
+        "b894cb9c0c77": "UNKNOWN",
+        "e57002c0bb31": "UNKNOWN"
+      }
+    },
+    {
+      "comparison_id": "cmp_1b988b719b9eb709",
+      "document_types": [
+        null,
+        "purchase_order"
+      ],
+      "evidence_status_counts": {},
+      "file": "g11.cmp.json",
+      "independently_verified": false,
+      "issues": [
+        "DOCUMENT_TYPE_NO_RECORDED_DECISION:purchase_order",
+        "DOCUMENT_VERSION_UNKNOWN",
+        "NOTHING_COMPARED_NOTHING_TO_SEND",
+        "RELATIONSHIP_SYNTHETIC_FIXTURE_ASSUMED"
+      ],
+      "outcome_counts": {},
+      "overall_status": "not_run",
+      "pair_id": null,
+      "qualifiers": [],
+      "relationship_mode": "synthetic_fixture_assumed",
+      "result_category": null,
+      "schema_errors": [],
+      "schema_ok": true,
+      "sha256": "aa35fe18e1a923de6f3d2fceebf0ee4a4e047bcdb6fdeeb19fd6c6db9f707b48",
+      "sides_present": 0,
+      "sides_present_without_evidence_id": 0,
+      "source_digests_well_formed": true,
+      "type_mapping": {
+        "purchase_order": "NO_RECORDED_DECISION"
+      },
+      "version_resolution": {
+        "41805a06e1d2": "UNKNOWN",
+        "e57002c0bb31": "UNKNOWN"
+      }
+    },
+    {
+      "comparison_id": "cmp_461d08661c6ad82d",
+      "document_types": [
+        "goods_received_note",
+        "purchase_order"
+      ],
+      "evidence_status_counts": {},
+      "file": "g13.cmp.json",
+      "independently_verified": false,
+      "issues": [
+        "DOCUMENT_TYPE_NO_RECORDED_DECISION:goods_received_note",
+        "DOCUMENT_TYPE_NO_RECORDED_DECISION:purchase_order",
+        "DOCUMENT_VERSION_UNKNOWN",
+        "NOTHING_COMPARED_NOTHING_TO_SEND",
+        "RELATIONSHIP_UNRESOLVED"
+      ],
+      "outcome_counts": {},
+      "overall_status": "not_run",
+      "pair_id": "grn_po",
+      "qualifiers": [],
+      "relationship_mode": "unresolved",
+      "result_category": null,
+      "schema_errors": [],
+      "schema_ok": true,
+      "sha256": "b4c6ff0b0285d2bcc9c866c450025be4df55c67d1468ca508a567c717fd4f13d",
+      "sides_present": 0,
+      "sides_present_without_evidence_id": 0,
+      "source_digests_well_formed": true,
+      "type_mapping": {
+        "goods_received_note": "NO_RECORDED_DECISION",
+        "purchase_order": "NO_RECORDED_DECISION"
+      },
+      "version_resolution": {
+        "b894cb9c0c77": "UNKNOWN",
+        "e57002c0bb31": "UNKNOWN"
+      }
+    },
+    {
+      "comparison_id": "cmp_3a020585ab632efd",
+      "document_types": [
+        "invoice",
+        "packing_slip"
+      ],
+      "evidence_status_counts": {
+        "location_verified": 18
+      },
+      "file": "ip01.cmp.json",
+      "independently_verified": false,
+      "issues": [
+        "DOCUMENT_TYPE_DECLINED:packing_slip",
+        "DOCUMENT_VERSION_UNKNOWN",
+        "RELATIONSHIP_SYNTHETIC_FIXTURE_ASSUMED",
+        "UNITS_NOT_STATED"
+      ],
+      "outcome_counts": {
+        "MATCH": 9
+      },
+      "overall_status": "compared",
+      "pair_id": "invoice_packing_slip",
+      "qualifiers": [
+        "RELATIONSHIP_ASSUMED_BY_FIXTURE",
+        "UNITS_NOT_STATED"
+      ],
+      "relationship_mode": "synthetic_fixture_assumed",
+      "result_category": "matched_within_checked_scope",
+      "schema_errors": [],
+      "schema_ok": true,
+      "sha256": "c9731e9feec034e34502649fd62c85b6aec9fbb9131ef9a89b0c9b5500dd1683",
+      "sides_present": 18,
+      "sides_present_without_evidence_id": 0,
+      "source_digests_well_formed": true,
+      "type_mapping": {
+        "invoice": "MAPPED",
+        "packing_slip": "DECLINED"
+      },
+      "version_resolution": {
+        "9f32da6198c8": "UNKNOWN",
+        "a1082f697f19": "UNKNOWN"
+      }
+    },
+    {
+      "comparison_id": "cmp_db08f38bef4a345f",
+      "document_types": [
+        "invoice",
+        "packing_slip"
+      ],
+      "evidence_status_counts": {
+        "location_verified": 18
+      },
+      "file": "ip04.cmp.json",
+      "independently_verified": false,
+      "issues": [
+        "DOCUMENT_TYPE_DECLINED:packing_slip",
+        "DOCUMENT_VERSION_UNKNOWN",
+        "RELATIONSHIP_SYNTHETIC_FIXTURE_ASSUMED",
+        "UNITS_NOT_STATED"
+      ],
+      "outcome_counts": {
+        "MATCH": 8,
+        "REQUIRES_REVIEW": 1
+      },
+      "overall_status": "compared",
+      "pair_id": "invoice_packing_slip",
+      "qualifiers": [
+        "RELATIONSHIP_ASSUMED_BY_FIXTURE",
+        "UNITS_NOT_STATED"
+      ],
+      "relationship_mode": "synthetic_fixture_assumed",
+      "result_category": "potential_mismatch",
+      "schema_errors": [],
+      "schema_ok": true,
+      "sha256": "7e0659fbc6d3d14b58cd13d0fbef4bf48e360b0fa5ce908d816f9201378fc9d3",
+      "sides_present": 18,
+      "sides_present_without_evidence_id": 0,
+      "source_digests_well_formed": true,
+      "type_mapping": {
+        "invoice": "MAPPED",
+        "packing_slip": "DECLINED"
+      },
+      "version_resolution": {
+        "82d2106dcdda": "UNKNOWN",
+        "a1082f697f19": "UNKNOWN"
+      }
+    }
+  ],
+  "inputs": {
+    "cmp_results": [
+      {
+        "comparison_id": "cmp_8b2d0a1b6209d9d5",
+        "path": "ci01.cmp.json",
+        "sha256": "cbc244a05c9c07353757eda939ff97c25cf7a2ac2611b89ae2c6b97914fb7b3c"
+      },
+      {
+        "comparison_id": "cmp_05fd08f3091db9ad",
+        "path": "g01.cmp.json",
+        "sha256": "96e80d0047188d56af537960db4d45dd04d38eecddcf4c0cee461e350b10c9b3"
+      },
+      {
+        "comparison_id": "cmp_1b988b719b9eb709",
+        "path": "g11.cmp.json",
+        "sha256": "aa35fe18e1a923de6f3d2fceebf0ee4a4e047bcdb6fdeeb19fd6c6db9f707b48"
+      },
+      {
+        "comparison_id": "cmp_461d08661c6ad82d",
+        "path": "g13.cmp.json",
+        "sha256": "b4c6ff0b0285d2bcc9c866c450025be4df55c67d1468ca508a567c717fd4f13d"
+      },
+      {
+        "comparison_id": "cmp_3a020585ab632efd",
+        "path": "ip01.cmp.json",
+        "sha256": "c9731e9feec034e34502649fd62c85b6aec9fbb9131ef9a89b0c9b5500dd1683"
+      },
+      {
+        "comparison_id": "cmp_db08f38bef4a345f",
+        "path": "ip04.cmp.json",
+        "sha256": "7e0659fbc6d3d14b58cd13d0fbef4bf48e360b0fa5ce908d816f9201378fc9d3"
+      }
+    ]
+  },
+  "integrity": {
+    "protected_file_count": 803,
+    "protected_files_before_after_identical": true,
+    "writes": "only the report files named on the command line"
+  },
+  "report_schema": "globiq.stage09_readiness_report/1",
+  "summary": {
+    "all_checks_pass": false,
+    "blocking_findings": [
+      "CMP-01",
+      "CMP-02",
+      "CMP-03",
+      "CMP-04",
+      "CMP-05",
+      "CMP-06",
+      "CMP-07",
+      "CMP-09",
+      "DISC-05",
+      "GATE-01",
+      "GATE-02",
+      "GATE-03",
+      "GATE-04"
+    ],
+    "status_counts": {
+      "BLOCKED_CONTRACT": 5,
+      "BLOCKED_POLICY": 6,
+      "DEFERRED": 1,
+      "GAP": 3,
+      "NOT_VERIFIED": 0,
+      "PASS": 8
+    }
+  },
+  "tool_version": "0.1.0"
+}

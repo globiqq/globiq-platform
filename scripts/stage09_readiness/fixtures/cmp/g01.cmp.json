@@ -1,0 +1,1339 @@
+{
+  "schema": {
+    "name": "globiq.document_comparison",
+    "version": "cmp-0.1",
+    "provisional": true,
+    "note": "INTERNAL provisional comparison result of the NLP workstream. Not the Backend contract, not an approval, not a compliance certification."
+  },
+  "comparison_id": "cmp_05fd08f3091db9ad",
+  "engine": {
+    "engine_version": "0.1",
+    "rules_version": "cmp-rules-0.1.0",
+    "rules_file": "config/comparison_rules.json",
+    "pairs_file": "config/comparison_pairs.json",
+    "pairs_config_version": "0.4.1",
+    "options": {
+      "experimental": false,
+      "strict_units": false,
+      "requested_pair_id": null
+    }
+  },
+  "pair": {
+    "pair_id": "grn_po",
+    "label": "GRN <-> PO",
+    "types": [
+      "goods_received_note",
+      "purchase_order"
+    ],
+    "A_role": "goods_received_note",
+    "B_role": "purchase_order",
+    "orientation": {
+      "A": "first input",
+      "B": "second input"
+    }
+  },
+  "inputs": {
+    "first": {
+      "document_id": "doc_b894cb9c0c77",
+      "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+      "document_type": "goods_received_note",
+      "output_id": "out_3b0726805a114e5b",
+      "file_name": "grn_base.pdf",
+      "output_file": "ragab_nlp/tests/comparison/golden_outputs/grn_base.07_output.json",
+      "usable": true,
+      "processing_outcome": "processed",
+      "artifacts": [
+        {
+          "kind": "evidence_report_html",
+          "file": "06_evidence_visual/evidence_report.html",
+          "exists": true,
+          "sha256": "6a343aab3709e61fa7eb87064663bdc10a13fbb5b60bd6544ee3927dcb93ecff"
+        },
+        {
+          "kind": "evidence_annotated_pdf",
+          "file": "06_evidence_visual/grn_base_evidence_annotated.pdf",
+          "exists": true,
+          "sha256": "5471300ed4890e631c169431a3052654a0d559f73e682b3a741eac05390d7f14"
+        }
+      ]
+    },
+    "second": {
+      "document_id": "doc_e57002c0bb31",
+      "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "document_type": "purchase_order",
+      "output_id": "out_1545da298e67fb9c",
+      "file_name": "po_base.pdf",
+      "output_file": "ragab_nlp/tests/comparison/golden_outputs/po_base.07_output.json",
+      "usable": true,
+      "processing_outcome": "processed",
+      "artifacts": [
+        {
+          "kind": "evidence_report_html",
+          "file": "06_evidence_visual/evidence_report.html",
+          "exists": true,
+          "sha256": "4c18b4c0f325e3d7258a8f46e3795e46018613f786e39451fe8d286e569a564b"
+        },
+        {
+          "kind": "evidence_annotated_pdf",
+          "file": "06_evidence_visual/po_base_evidence_annotated.pdf",
+          "exists": true,
+          "sha256": "b0519cae86d0943f6040632ceb29da279ac433d0f60c9e7af9f6367bf36092bc"
+        }
+      ]
+    }
+  },
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "label": "ASSUMED - synthetic test fixture (trusted fixture assumption, NOT verified)",
+    "basis": "declared by the fixture manifest cmp-fixtures-0.1 (case G01_grn_po_matched); the manifest says the documents are SYNTHETIC and form one test transaction",
+    "source": {
+      "kind": "fixture_manifest",
+      "file": "G01_grn_po_matched.json",
+      "fixture_id": "cmp-fixtures-0.1",
+      "case_id": "G01_grn_po_matched",
+      "synthetic": true,
+      "pair_id": "grn_po",
+      "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values.",
+      "document_digests": [
+        "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+        "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+      ]
+    },
+    "independently_verified": false,
+    "caveats": [
+      "Relationship provenance is separate from field outcomes and from document processing quality.",
+      "A repeated reference number or a similar name is not proof that two documents belong together.",
+      "The assumption makes the comparison runnable. It does not say the contents agree: the extracted values are still compared and real differences are reported."
+    ]
+  },
+  "eligibility": {
+    "status": "eligible",
+    "reasons": []
+  },
+  "processing_quality": {
+    "A": {
+      "processing_outcome": "processed",
+      "classification_status": "detected",
+      "classifier_score": 0.4906,
+      "classifier_threshold": 0.26,
+      "attention_counts": {
+        "candidates": 19,
+        "by_extraction_state": {
+          "extracted": 19
+        },
+        "by_interpretation_status": {
+          "interpreted": 10,
+          "passed_through": 9
+        },
+        "by_evidence_status": {
+          "location_verified": 19
+        }
+      },
+      "needs_attention_count": 0,
+      "untrusted_table_rows": [],
+      "compared_values_with_limited_trust": 0,
+      "flags": [],
+      "input_checks": [
+        {
+          "check": "CHK-1",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-2",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-3",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-4",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-5",
+          "result": "pass"
+        }
+      ]
+    },
+    "B": {
+      "processing_outcome": "processed",
+      "classification_status": "detected",
+      "classifier_score": 0.5105,
+      "classifier_threshold": 0.26,
+      "attention_counts": {
+        "candidates": 28,
+        "by_extraction_state": {
+          "ambiguous": 1,
+          "extracted": 24,
+          "not_present": 3
+        },
+        "by_interpretation_status": {
+          "ambiguous": 1,
+          "interpreted": 13,
+          "not_present": 3,
+          "passed_through": 11
+        },
+        "by_evidence_status": {
+          "location_verified": 25,
+          "not_required": 3
+        }
+      },
+      "needs_attention_count": 9,
+      "untrusted_table_rows": [],
+      "compared_values_with_limited_trust": 0,
+      "flags": [],
+      "input_checks": [
+        {
+          "check": "CHK-1",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-2",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-3",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-4",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-5",
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "GP-01",
+      "rule_id": "GP-01",
+      "check": "PO reference on the GRN equals the PO number",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two references are equal after N-REF normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-REF (NFKC, whitespace collapsed, case-folded; separators kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "po905501",
+        "B": "po905501"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "po_number",
+          "present": true,
+          "path": "header/po_number",
+          "evidence_id": "ev_64ea1fa908a14863",
+          "raw_value": "PO905501",
+          "interpreted_value": "PO905501",
+          "normalized_value": "po905501",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              7
+            ],
+            "block_no": 10,
+            "quote": "PO905501",
+            "location_precision": "block",
+            "reference_id": "ref_f87b75a156a1355e",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "po_number",
+          "present": true,
+          "path": "header/po_number",
+          "evidence_id": "ev_ee784d486faaa674",
+          "raw_value": "PO905501",
+          "interpreted_value": "PO905501",
+          "normalized_value": "po905501",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              2
+            ],
+            "block_no": 7,
+            "quote": "PO905501",
+            "location_precision": "block",
+            "reference_id": "ref_3593db28e11d89e7",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-02",
+      "rule_id": "GP-02",
+      "check": "Supplier on the GRN equals the supplier (vendor) on the PO",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "northgate cycle supply ltd",
+        "B": "northgate cycle supply ltd"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "supplier_name",
+          "present": true,
+          "path": "header/supplier_name",
+          "evidence_id": "ev_e628a5724840a55e",
+          "raw_value": "Northgate Cycle Supply Ltd",
+          "interpreted_value": "Northgate Cycle Supply Ltd",
+          "normalized_value": "northgate cycle supply ltd",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              12
+            ],
+            "block_no": null,
+            "quote": "Northgate Cycle Supply Ltd",
+            "location_precision": "block",
+            "reference_id": "ref_674adfa5b9718810",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "supplier_name",
+          "present": true,
+          "path": "header/supplier_name",
+          "evidence_id": "ev_124412c7d0e59eed",
+          "raw_value": "Northgate Cycle Supply Ltd",
+          "interpreted_value": "Northgate Cycle Supply Ltd",
+          "normalized_value": "northgate cycle supply ltd",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              14
+            ],
+            "block_no": null,
+            "quote": "Northgate Cycle Supply Ltd",
+            "location_precision": "block",
+            "reference_id": "ref_a901bcf8f896ac27",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-03",
+      "rule_id": "GP-03",
+      "check": "Buyer / receiving party",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MISSING_VALUE",
+      "result_category": "insufficient_data",
+      "reason_codes": [
+        "VALUE_NOT_IN_OUTPUT",
+        "MISSING_ON_A"
+      ],
+      "explanation": "Side A: Output has no candidate for this field.",
+      "comparison_basis": {},
+      "qualifiers": [],
+      "normalized": {
+        "A": null,
+        "B": null
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "buyer_name",
+          "present": false,
+          "path": "header/buyer_name",
+          "evidence_id": null,
+          "raw_value": null,
+          "interpreted_value": null,
+          "normalized_value": null,
+          "extraction_state": null,
+          "interpretation_status": null,
+          "evidence_status": null,
+          "location": null,
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": "Output has no candidate for this field",
+          "trust": null,
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "buyer_name",
+          "present": true,
+          "path": "header/buyer_name",
+          "evidence_id": "ev_b8a474aadbe3f107",
+          "raw_value": "Harbor Components & Co.\nLtd",
+          "interpreted_value": "Harbor Components & Co.\nLtd",
+          "normalized_value": null,
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              3
+            ],
+            "block_no": null,
+            "quote": "Harbor Components & Co.\nLtd",
+            "location_precision": "block",
+            "reference_id": "ref_43d73bb3c7d2fc62",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-04",
+      "rule_id": "GP-04",
+      "check": "Order date printed on the GRN equals the PO date",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two dates are equal (as interpreted by Stage 05).",
+      "comparison_basis": {
+        "normalisation": "N-DATE (Interpretation's ISO date)",
+        "assumptions_A": [],
+        "assumptions_B": []
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "2024-12-18",
+        "B": "2024-12-18"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "dates_by_role.order_date",
+          "present": true,
+          "path": "header/dates_by_role.order_date",
+          "evidence_id": "ev_d0192d184460b0ef",
+          "raw_value": "18 Dec 2024",
+          "interpreted_value": "2024-12-18",
+          "normalized_value": "2024-12-18",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              5
+            ],
+            "block_no": 9,
+            "quote": "18 Dec 2024",
+            "location_precision": "block",
+            "reference_id": "ref_e7765d22b1d13849",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "dates_by_role.date",
+          "present": true,
+          "path": "header/dates_by_role.date",
+          "evidence_id": "ev_3e26d9e29b433e89",
+          "raw_value": "2024-12-18",
+          "interpreted_value": "2024-12-18",
+          "normalized_value": "2024-12-18",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              4
+            ],
+            "block_no": 8,
+            "quote": "2024-12-18",
+            "location_precision": "block",
+            "reference_id": "ref_4066fae3aad64483",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-05",
+      "rule_id": "GP-05",
+      "check": "Receipt date is not earlier than the PO delivery date",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The receipt date is not earlier than the PO delivery date (lateness is not evaluated: no business rule exists).",
+      "comparison_basis": {
+        "rule": "ISO dates compare lexicographically; only an EARLY receipt is flagged",
+        "po_order_date": "2024-12-18"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "2024-12-30",
+        "B": "2024-12-27"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "dates_by_role.date",
+          "present": true,
+          "path": "header/dates_by_role.date",
+          "evidence_id": "ev_bed5c9e3a89fdafc",
+          "raw_value": "30 Dec 2024",
+          "interpreted_value": "2024-12-30",
+          "normalized_value": "2024-12-30",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              4
+            ],
+            "block_no": 8,
+            "quote": "30 Dec 2024",
+            "location_precision": "block",
+            "reference_id": "ref_b588459bc355af71",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "dates_by_role.delivery_or_pickup_date",
+          "present": true,
+          "path": "header/dates_by_role.delivery_or_pickup_date",
+          "evidence_id": "ev_059654299d87ce08",
+          "raw_value": "2024-12-27",
+          "interpreted_value": "2024-12-27",
+          "normalized_value": "2024-12-27",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              5
+            ],
+            "block_no": 9,
+            "quote": "2024-12-27",
+            "location_precision": "block",
+            "reference_id": "ref_082b7d2fac6b3da3",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-06",
+      "rule_id": "GP-06",
+      "check": "Carrier on the GRN equals the carrier on the PO",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "cargo transport 5",
+        "B": "cargo transport 5"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "carrier",
+          "present": true,
+          "path": "header/carrier",
+          "evidence_id": "ev_318d4719661f672b",
+          "raw_value": "Cargo Transport 5",
+          "interpreted_value": "Cargo Transport 5",
+          "normalized_value": "cargo transport 5",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              8
+            ],
+            "block_no": null,
+            "quote": "Cargo Transport 5",
+            "location_precision": "block",
+            "reference_id": "ref_103ddf2363696bb5",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "carrier",
+          "present": true,
+          "path": "header/carrier",
+          "evidence_id": "ev_8e3f3fc64e6c8f83",
+          "raw_value": "Cargo Transport 5",
+          "interpreted_value": "Cargo Transport 5",
+          "normalized_value": "cargo transport 5",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              9
+            ],
+            "block_no": null,
+            "quote": "Cargo Transport 5",
+            "location_precision": "block",
+            "reference_id": "ref_9cb47028b24b7c6f",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-11:TI-M101",
+      "rule_id": "GP-11",
+      "check": "Item description",
+      "scope": "item",
+      "item_key": "TI-M101",
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "road tyre 700x25",
+        "B": "road tyre 700x25"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_description",
+          "evidence_id": "ev_fb7fd7b8f9a28a60",
+          "raw_value": "Road Tyre 700x25",
+          "interpreted_value": "Road Tyre 700x25",
+          "normalized_value": "road tyre 700x25",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              15
+            ],
+            "block_no": 15,
+            "quote": "Road Tyre 700x25",
+            "location_precision": "block",
+            "reference_id": "ref_93b0c03c07ca520c",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_description",
+          "evidence_id": "ev_948d4e8c0c7518f3",
+          "raw_value": "Road Tyre 700x25",
+          "interpreted_value": "Road Tyre 700x25",
+          "normalized_value": "road tyre 700x25",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              18
+            ],
+            "block_no": 18,
+            "quote": "Road Tyre 700x25",
+            "location_precision": "block",
+            "reference_id": "ref_ebb536239fa30ff5",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-12:TI-M101",
+      "rule_id": "GP-12",
+      "check": "Ordered quantity printed on the GRN equals the quantity on the PO",
+      "scope": "item",
+      "item_key": "TI-M101",
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two quantities are equal. Neither document prints a unit: only the numbers are equal.",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "unit_A": null,
+        "unit_B": null,
+        "policy": "equal_strict",
+        "conversion": "never"
+      },
+      "qualifiers": [
+        "UNITS_NOT_STATED"
+      ],
+      "normalized": {
+        "A": "550",
+        "B": "550"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "quantity_ordered",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_ordered",
+          "evidence_id": "ev_e67229f570ee6055",
+          "raw_value": "550",
+          "interpreted_value": "550",
+          "normalized_value": "550",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              15
+            ],
+            "block_no": 15,
+            "quote": "550",
+            "location_precision": "block",
+            "reference_id": "ref_4514da7bbe4590c0",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "quantity",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_quantity",
+          "evidence_id": "ev_f0109666fc17dc73",
+          "raw_value": "550",
+          "interpreted_value": "550",
+          "normalized_value": "550",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              18
+            ],
+            "block_no": 18,
+            "quote": "550",
+            "location_precision": "block",
+            "reference_id": "ref_a2a7a486124b76c8",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-13:TI-M101",
+      "rule_id": "GP-13",
+      "check": "Received quantity versus ordered quantity",
+      "scope": "item",
+      "item_key": "TI-M101",
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "Received equals ordered. Neither document prints a unit: only the numbers are equal.",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "unit_A": null,
+        "unit_B": null,
+        "policy": "received_vs_ordered",
+        "conversion": "never"
+      },
+      "qualifiers": [
+        "UNITS_NOT_STATED"
+      ],
+      "normalized": {
+        "A": "550",
+        "B": "550"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "quantity_received",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_received",
+          "evidence_id": "ev_9c45da2712401e9f",
+          "raw_value": "550",
+          "interpreted_value": "550",
+          "normalized_value": "550",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              15
+            ],
+            "block_no": 15,
+            "quote": "550",
+            "location_precision": "block",
+            "reference_id": "ref_4514da7bbe4590c0",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "quantity",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_quantity",
+          "evidence_id": "ev_f0109666fc17dc73",
+          "raw_value": "550",
+          "interpreted_value": "550",
+          "normalized_value": "550",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              18
+            ],
+            "block_no": 18,
+            "quote": "550",
+            "location_precision": "block",
+            "reference_id": "ref_a2a7a486124b76c8",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-11:TI-M102",
+      "rule_id": "GP-11",
+      "check": "Item description",
+      "scope": "item",
+      "item_key": "TI-M102",
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "mountain tyre 26in",
+        "B": "mountain tyre 26in"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_description",
+          "evidence_id": "ev_53896ceb5b0b79c7",
+          "raw_value": "Mountain Tyre 26in",
+          "interpreted_value": "Mountain Tyre 26in",
+          "normalized_value": "mountain tyre 26in",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              16
+            ],
+            "block_no": 16,
+            "quote": "Mountain Tyre 26in",
+            "location_precision": "block",
+            "reference_id": "ref_73288486be8765bb",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_description",
+          "evidence_id": "ev_8cd0fc707334b23b",
+          "raw_value": "Mountain Tyre 26in",
+          "interpreted_value": "Mountain Tyre 26in",
+          "normalized_value": "mountain tyre 26in",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              19
+            ],
+            "block_no": 19,
+            "quote": "Mountain Tyre 26in",
+            "location_precision": "block",
+            "reference_id": "ref_050d41ebce34a91f",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-12:TI-M102",
+      "rule_id": "GP-12",
+      "check": "Ordered quantity printed on the GRN equals the quantity on the PO",
+      "scope": "item",
+      "item_key": "TI-M102",
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two quantities are equal. Neither document prints a unit: only the numbers are equal.",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "unit_A": null,
+        "unit_B": null,
+        "policy": "equal_strict",
+        "conversion": "never"
+      },
+      "qualifiers": [
+        "UNITS_NOT_STATED"
+      ],
+      "normalized": {
+        "A": "550",
+        "B": "550"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "quantity_ordered",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_ordered",
+          "evidence_id": "ev_be54a7d507402003",
+          "raw_value": "550",
+          "interpreted_value": "550",
+          "normalized_value": "550",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              16
+            ],
+            "block_no": 16,
+            "quote": "550",
+            "location_precision": "block",
+            "reference_id": "ref_197515f7757b9a5e",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "quantity",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_quantity",
+          "evidence_id": "ev_6dc01280005cb3d8",
+          "raw_value": "550",
+          "interpreted_value": "550",
+          "normalized_value": "550",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              19
+            ],
+            "block_no": 19,
+            "quote": "550",
+            "location_precision": "block",
+            "reference_id": "ref_c073899c1ec462d4",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "GP-13:TI-M102",
+      "rule_id": "GP-13",
+      "check": "Received quantity versus ordered quantity",
+      "scope": "item",
+      "item_key": "TI-M102",
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "Received equals ordered. Neither document prints a unit: only the numbers are equal.",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "unit_A": null,
+        "unit_B": null,
+        "policy": "received_vs_ordered",
+        "conversion": "never"
+      },
+      "qualifiers": [
+        "UNITS_NOT_STATED"
+      ],
+      "normalized": {
+        "A": "550",
+        "B": "550"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_b894cb9c0c77",
+          "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+          "document_type": "goods_received_note",
+          "output_id": "out_3b0726805a114e5b",
+          "field_id": "quantity_received",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_received",
+          "evidence_id": "ev_0cc85e2d0f28a815",
+          "raw_value": "550",
+          "interpreted_value": "550",
+          "normalized_value": "550",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              16
+            ],
+            "block_no": 16,
+            "quote": "550",
+            "location_precision": "block",
+            "reference_id": "ref_197515f7757b9a5e",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_e57002c0bb31",
+          "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+          "document_type": "purchase_order",
+          "output_id": "out_1545da298e67fb9c",
+          "field_id": "quantity",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_quantity",
+          "evidence_id": "ev_6dc01280005cb3d8",
+          "raw_value": "550",
+          "interpreted_value": "550",
+          "normalized_value": "550",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              19
+            ],
+            "block_no": 19,
+            "quote": "550",
+            "location_precision": "block",
+            "reference_id": "ref_c073899c1ec462d4",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "code": "VALUE_NOT_IN_OUTPUT",
+      "severity": "info",
+      "rule_id": "GP-03",
+      "item_key": null,
+      "detail": "MISSING_VALUE: Side A: Output has no candidate for this field."
+    }
+  ],
+  "overall_assessment": {
+    "status": "compared",
+    "result_category": "matched_within_checked_scope",
+    "human_review_needed": true,
+    "outcome_counts": {
+      "MATCH": 11,
+      "MISMATCH": 0,
+      "MISSING_VALUE": 1,
+      "AMBIGUOUS": 0,
+      "NOT_COMPARABLE": 0,
+      "REQUIRES_REVIEW": 0
+    },
+    "required_checks": [
+      {
+        "requirement": "GP-01",
+        "satisfied": true,
+        "detail": "1 finding(s): MATCH"
+      },
+      {
+        "requirement": "GP-12",
+        "satisfied": true,
+        "detail": "2 finding(s): MATCH"
+      },
+      {
+        "requirement": "GP-13",
+        "satisfied": true,
+        "detail": "2 finding(s): MATCH"
+      }
+    ],
+    "blocking_reasons": [],
+    "qualifiers": [
+      "RELATIONSHIP_ASSUMED_BY_FIXTURE",
+      "UNITS_NOT_STATED"
+    ],
+    "statement": "Matched within the checked scope only (the checks listed below). This is not an approval and not a statement that the documents are correct.",
+    "separate_axes_note": "Relationship provenance, field outcomes and document processing quality are three separate statements; this category is the field-outcome axis only."
+  },
+  "limitations": [
+    "Evidence is block-level only (Stage 06): a reference points at the text block that holds the value, not at the word.",
+    "Stage 07 `processed` does not mean values or table alignment are accurate; this engine adds conservative checks (row alignment, flagged cells, evidence status) but cannot repair Stage 07.",
+    "The shipping-order issuer is not carried by Stage 07 Output: that party check reports MISSING_VALUE until Stage 07 is extended (proposal only).",
+    "No unit is converted, no tolerance is applied, and several documents are never summed against one (each pair is compared separately).",
+    "A comparison result is not an approval and not a compliance certification; relationship provenance is declared, never verified."
+  ]
+}

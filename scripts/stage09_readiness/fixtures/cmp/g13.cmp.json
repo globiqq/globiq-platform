@@ -1,0 +1,242 @@
+{
+  "schema": {
+    "name": "globiq.document_comparison",
+    "version": "cmp-0.1",
+    "provisional": true,
+    "note": "INTERNAL provisional comparison result of the NLP workstream. Not the Backend contract, not an approval, not a compliance certification."
+  },
+  "comparison_id": "cmp_461d08661c6ad82d",
+  "engine": {
+    "engine_version": "0.1",
+    "rules_version": "cmp-rules-0.1.0",
+    "rules_file": "config/comparison_rules.json",
+    "pairs_file": "config/comparison_pairs.json",
+    "pairs_config_version": "0.4.1",
+    "options": {
+      "experimental": false,
+      "strict_units": false,
+      "requested_pair_id": null
+    }
+  },
+  "pair": {
+    "pair_id": "grn_po",
+    "label": "GRN <-> PO",
+    "types": [
+      "goods_received_note",
+      "purchase_order"
+    ],
+    "A_role": "goods_received_note",
+    "B_role": "purchase_order",
+    "orientation": {
+      "A": "first input",
+      "B": "second input"
+    }
+  },
+  "inputs": {
+    "first": {
+      "document_id": "doc_b894cb9c0c77",
+      "source_digest": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a",
+      "document_type": "goods_received_note",
+      "output_id": "out_3b0726805a114e5b",
+      "file_name": "grn_base.pdf",
+      "output_file": "ragab_nlp/tests/comparison/golden_outputs/grn_base.07_output.json",
+      "usable": true,
+      "processing_outcome": "processed",
+      "artifacts": [
+        {
+          "kind": "evidence_report_html",
+          "file": "06_evidence_visual/evidence_report.html",
+          "exists": true,
+          "sha256": "6a343aab3709e61fa7eb87064663bdc10a13fbb5b60bd6544ee3927dcb93ecff"
+        },
+        {
+          "kind": "evidence_annotated_pdf",
+          "file": "06_evidence_visual/grn_base_evidence_annotated.pdf",
+          "exists": true,
+          "sha256": "5471300ed4890e631c169431a3052654a0d559f73e682b3a741eac05390d7f14"
+        }
+      ]
+    },
+    "second": {
+      "document_id": "doc_e57002c0bb31",
+      "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "document_type": "purchase_order",
+      "output_id": "out_1545da298e67fb9c",
+      "file_name": "po_base.pdf",
+      "output_file": "ragab_nlp/tests/comparison/golden_outputs/po_base.07_output.json",
+      "usable": true,
+      "processing_outcome": "processed",
+      "artifacts": [
+        {
+          "kind": "evidence_report_html",
+          "file": "06_evidence_visual/evidence_report.html",
+          "exists": true,
+          "sha256": "4c18b4c0f325e3d7258a8f46e3795e46018613f786e39451fe8d286e569a564b"
+        },
+        {
+          "kind": "evidence_annotated_pdf",
+          "file": "06_evidence_visual/po_base_evidence_annotated.pdf",
+          "exists": true,
+          "sha256": "b0519cae86d0943f6040632ceb29da279ac433d0f60c9e7af9f6367bf36092bc"
+        }
+      ]
+    }
+  },
+  "relationship": {
+    "mode": "unresolved",
+    "label": "UNRESOLVED - no relationship declared",
+    "basis": "no relationship was declared",
+    "source": {
+      "kind": "none",
+      "reason": "no relationship was declared"
+    },
+    "independently_verified": false,
+    "caveats": [
+      "Relationship provenance is separate from field outcomes and from document processing quality.",
+      "A repeated reference number or a similar name is not proof that two documents belong together."
+    ]
+  },
+  "eligibility": {
+    "status": "refused",
+    "reasons": [
+      {
+        "code": "RELATIONSHIP_UNRESOLVED",
+        "detail": "no declared relationship: the engine does not link documents by their contents and refuses an authoritative comparison"
+      }
+    ]
+  },
+  "processing_quality": {
+    "first": {
+      "processing_outcome": "processed",
+      "classification_status": "detected",
+      "classifier_score": 0.4906,
+      "classifier_threshold": 0.26,
+      "attention_counts": {
+        "candidates": 19,
+        "by_extraction_state": {
+          "extracted": 19
+        },
+        "by_interpretation_status": {
+          "interpreted": 10,
+          "passed_through": 9
+        },
+        "by_evidence_status": {
+          "location_verified": 19
+        }
+      },
+      "needs_attention_count": 0,
+      "untrusted_table_rows": [],
+      "compared_values_with_limited_trust": 0,
+      "flags": [],
+      "input_checks": [
+        {
+          "check": "CHK-1",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-2",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-3",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-4",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-5",
+          "result": "pass"
+        }
+      ]
+    },
+    "second": {
+      "processing_outcome": "processed",
+      "classification_status": "detected",
+      "classifier_score": 0.5105,
+      "classifier_threshold": 0.26,
+      "attention_counts": {
+        "candidates": 28,
+        "by_extraction_state": {
+          "ambiguous": 1,
+          "extracted": 24,
+          "not_present": 3
+        },
+        "by_interpretation_status": {
+          "ambiguous": 1,
+          "interpreted": 13,
+          "not_present": 3,
+          "passed_through": 11
+        },
+        "by_evidence_status": {
+          "location_verified": 25,
+          "not_required": 3
+        }
+      },
+      "needs_attention_count": 9,
+      "untrusted_table_rows": [],
+      "compared_values_with_limited_trust": 0,
+      "flags": [],
+      "input_checks": [
+        {
+          "check": "CHK-1",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-2",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-3",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-4",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-5",
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "findings": [],
+  "unresolved_issues": [
+    {
+      "code": "RELATIONSHIP_UNRESOLVED",
+      "severity": "blocking",
+      "rule_id": null,
+      "item_key": null,
+      "detail": "no declared relationship: the engine does not link documents by their contents and refuses an authoritative comparison"
+    }
+  ],
+  "overall_assessment": {
+    "status": "not_run",
+    "result_category": null,
+    "human_review_needed": true,
+    "outcome_counts": {
+      "MATCH": 0,
+      "MISMATCH": 0,
+      "MISSING_VALUE": 0,
+      "AMBIGUOUS": 0,
+      "NOT_COMPARABLE": 0,
+      "REQUIRES_REVIEW": 0
+    },
+    "required_checks": [],
+    "blocking_reasons": [
+      "RELATIONSHIP_UNRESOLVED"
+    ],
+    "qualifiers": [],
+    "statement": "Not run: the comparison was refused (see eligibility). No field was compared and no result category exists.",
+    "separate_axes_note": "Relationship provenance, field outcomes and document processing quality are three separate statements."
+  },
+  "limitations": [
+    "Evidence is block-level only (Stage 06): a reference points at the text block that holds the value, not at the word.",
+    "Stage 07 `processed` does not mean values or table alignment are accurate; this engine adds conservative checks (row alignment, flagged cells, evidence status) but cannot repair Stage 07.",
+    "The shipping-order issuer is not carried by Stage 07 Output: that party check reports MISSING_VALUE until Stage 07 is extended (proposal only).",
+    "No unit is converted, no tolerance is applied, and several documents are never summed against one (each pair is compared separately).",
+    "A comparison result is not an approval and not a compliance certification; relationship provenance is declared, never verified."
+  ]
+}
