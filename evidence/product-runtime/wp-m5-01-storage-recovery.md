@@ -45,6 +45,75 @@ Two concrete in-memory mutants ran on independently seeded cases. Skipping the q
 
 Migration 0010 clean apply, drift check, empty reverse/reapply, predecessor preservation and populated-history reversal refusal passed. There were no skips or cleanup errors. The first [hosted attempt](https://github.com/globiqq/globiq-platform/actions/runs/47623823289/job/146000657259) exposed a test assertion that hashed device/inode alone. The correction compares the complete sealed file state. No product file changed.
 
+### Independently verified advisory checkpoint (F01)
+
+Reviewed head `adf8fe487cd5e51390b02efb76640b15a9356563`, GitHub-tested merge `8b1eac101cdd4d44b06da5559c4812f086143c96`. Backend Harness [47624298737](https://github.com/globiqq/globiq-platform/actions/runs/47624298737) passed 32/32 jobs, and [Docs Integrity 47624298714](https://github.com/globiqq/globiq-platform/actions/runs/47624298714) passed. The [storage job](https://github.com/globiqq/globiq-platform/actions/runs/47624298737/job/146002224386) passed 13/13 existing methods in 6.893 seconds and 4/4 new methods in 4.126 seconds. Both executed mutants were killed and restored. Migration 0010 checks and all three hosted raw fixture hashes passed, with zero skips or cleanup errors.
+
+| Case | Effective role | PID | Server outcome | Post-fault counts | Final counts |
+| --- | --- | ---: | --- | --- | --- |
+| F5-SEAL | globiq_private_storage_custodian | 615 | Committed | 0/0/1/1 | 0/0/1/1 |
+| F6-SEAL | globiq_private_storage_custodian | 712 | Uncommitted | 0/0/0/0 | 0/0/1/1 |
+| F5-O13 | globiq_m2_runner | 568 | Committed | 1/1/1/1 | 1/1/1/1 |
+| F6-O13 | globiq_m2_runner | 666 | Uncommitted | 0/0/0/0 | 1/1/1/1 |
+
+Counts are documents / versions / operation audits / receipts. All four internal callers received `OperationalError`. All four object-state and byte-preservation assertions passed. This checkpoint is separate from the implementation run above. The advisory evidence correction creates a new head whose CI was pending when this record was written. See the [PR checks](https://github.com/globiqq/globiq-platform/pull/81/checks) for that execution.
+
+### Mutation coverage (F02)
+
+| Executed mutation | Oracle | Targeted assertion message | Restoration |
+| --- | --- | --- | --- |
+| `skip_qualified_seal` | F6-SEAL | `Publication accepted an unqualified seal` | Original restored |
+| `skip_current_evidence_authority` | F5-O13 | `Unqualified evidence was handed off` | Original restored |
+
+Four candidates were left out of the two-mutant run:
+
+- Exact seal attribution filter removal was `NOT_RUN`. The run used direct operation and receipt attribution assertions and inherited scope-denial checks for this evidence.
+- Exact object identity verification removal was `NOT_RUN`. The run used direct file-state and byte assertions and inherited replacement rejection.
+- Seal reconcile-only guard bypass was `NOT_RUN`. The run directly asserted `UnresolvedIntent` and absence of a seal audit and receipt before explicit retry.
+- O13 reconcile-only guard bypass was `NOT_RUN`. The run directly asserted `UnresolvedIntent` and absence of publication, audit and receipt before explicit retry.
+
+These four were omitted from the selected mutation set. Their cited checks are positive or negative assertions and regression evidence. Mutation evidence is limited to the two executions in the table.
+
+### Assertion boundaries (F03)
+
+`assert_command` checks original actor and key, operation, tenant, membership, purpose, resource and resource revision, decision and membership revision, receipt-to-audit relationship, effect ID and canonical payload digest. It does not independently compare every audit grant and policy revision field. After the denied F6-SEAL publication attempt, the test checks document and version absence. It has no separate complete O13 audit and receipt absence assertion at that point.
+
+The pre-publication O15-compatible denial checks do not isolate missing publication from missing evidence authority. F5-O13 separately exercises missing authority, qualified handoff and revoked authority. The existing suite supplies concurrent publication, replacement, revocation and role/privilege regression coverage. Dedicated concurrent recovery and HTTP fault injection were `NOT_RUN`. Recovery across all authorization transitions remains unverified.
+
+### Source-to-test crosswalk (F04)
+
+| Source | Actual evidence and limit |
+| --- | --- |
+| [S4-I07](../../docs/09-backend-architecture/Backend-Architecture/04_Domain_and_Data_Model/registers/STAGE4_INVARIANTS.csv) | The managed O12 upload is upstream setup whose original evidence is checked for preservation. Seal and O13 exercise attributable exact source bytes and identity, preallocated version and maker, and original-key recovery. Full O12 and O13 remain outside this qualification. |
+| [Stage 6 operations and seams](../../docs/09-backend-architecture/Backend-Architecture/06_Interactions_and_API_Contracts/registers/STAGE6_OPERATIONS.csv) and [same-intent reconciliation](../../docs/09-backend-architecture/Backend-Architecture/06_Interactions_and_API_Contracts/docs/11_ERRORS_IDEMPOTENCY_CONCURRENCY.md) | O13/S02/S16 and O41/S14 are exercised through atomic publication, audit and receipt checks after backend settlement. F5 reconciles the committed intent. F6 observes absence before qualified retry. This covers only the exercised O13 and O41 effects. |
+| S4-I17 and S4-I31, O15/S13, Stage 11 P0-AUTH-01 | New internal handoff checks cover the F03 scope. Cross-organization substitution and role/privilege checks are inherited. The public O15 operation and full P0-AUTH-01 matrix remain unqualified. |
+| S4-I30 | Private object preservation is exercised. Retention, deletion and legal-hold policy remain open. |
+| [Stage 11 runtime registry](../../docs/09-backend-architecture/Backend-Architecture/11_Detailed_Backend_Design/registers/STAGE11_RUNTIME_TEST_PLAN.csv) | P0-STORAGE-01 has related exact-object and inherited missing/replacement regression evidence. Its post-restore and reliance paths were not run. P0-AUDIT-01 has analogous O13/O41 atomicity evidence and inherited storage rollback evidence. Its Review audit fault was not run here. P0-DR-01 coordinated database, object, hold and audit restore was `NOT_RUN`. Full Stage 11 qualification remains pending. |
+| [S10-ADR-06](../../docs/09-backend-architecture/Backend-Architecture/10_ADRs_and_Conditional_Baseline/adrs/S10-ADR-06.md) | Disposable Linux custody and PostgreSQL supply bounded engineering evidence. ADR-06 stays `RECOMMENDED_UNVALIDATED`. |
+
+## Proposed residual register
+
+These are proposed for later Founder acceptance. They describe coverage, open qualification gates and design limitations. No product defect was established by the advisory review.
+
+| ID | Proposed residual |
+| --- | --- |
+| RR-01 | HTTP fault injection `NOT_RUN`. |
+| RR-02 | Four candidate guard mutations `NOT_RUN`. |
+| RR-03 | No dedicated concurrent recovery race executed. |
+| RR-04 | Independent audit grant and policy revision attribution is incomplete. |
+| RR-05 | No separate complete O13 audit/receipt absence assertion after the denied F6-SEAL publication attempt. |
+| RR-06 | Pre-publication handoff denial does not isolate missing publication from missing evidence authority. |
+| RR-07 | The reused relay retains its existing reply-handling limitations. Server outcome and backend settlement are checked independently. |
+| RR-08 | Power-loss, crash, restored identity and coordinated filesystem/database restore `NOT_RUN`. |
+| RR-09 | Local PostgreSQL `BLOCKED_ENV`. |
+| RR-10 | Independent human review `NOT_PERFORMED`. Human engineering QA `NOT_PERFORMED` and waived for scope only where L-045 applies. |
+| RR-11 | Provider and operational custody qualification pending. |
+| RR-12 | Real source rights and original PDF/image evidence qualification pending. |
+| RR-13 | Public O15, delivery handles and presigned delivery uncommissioned. |
+| RR-14 | Retention, deletion and legal-hold policy unresolved. |
+| RR-15 | Production failover and disaster recovery unqualified. |
+| RR-16 | Full Stage 11, WP-M5-01 and M5 acceptance pending. ADR-06 stays `RECOMMENDED_UNVALIDATED`. |
+
 ## Acceptance ceiling
 
 Partial synthetic engineering scope. Independent review is NOT_PERFORMED. Human QA is NOT_PERFORMED — WAIVED_FOR_SCOPE where L-045 applies. Full WP-M5-01 remains pending. Provider qualification, operational custody, original evidence rights, public O15, original document delivery, presigned handles, retention and legal holds, production restoration and disaster recovery remain open or NOT_RUN. S10-ADR-06 remains RECOMMENDED_UNVALIDATED.
