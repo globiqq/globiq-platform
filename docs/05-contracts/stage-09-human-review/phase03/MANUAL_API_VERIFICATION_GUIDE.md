@@ -49,7 +49,9 @@ curl -s -b $JAR "$BASE/api/v1/trade-cases/<case>/version-scope-links?invoice_doc
 What to expect and check:
 * **200** with exactly the fields in the specification, `Cache-Control: no-store`, `freshness: "CURRENT"`, `current_reliance: "UNKNOWN"`, `disposition: "OPEN"`.
 * **404** with `{"detail":"Review information unavailable."}` for *every* denial: another organization's id, a wrong role, an unknown id, a wrong revision, a stale run. Compare the bytes of two different denials: they must be identical.
-* **405** for `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`.
+* **401** for `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` without a session.
+* **403** (`CSRF Failed`) for `POST`, `PUT`, `PATCH`, `DELETE` with a session but no valid CSRF token.
+* **405** for `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` with a session and a valid CSRF token.
 * **400** for an extra query parameter, revision `0`, or a malformed link query.
 * After any number of reads, audit events, receipts, comparison runs and findings must not have changed.
 

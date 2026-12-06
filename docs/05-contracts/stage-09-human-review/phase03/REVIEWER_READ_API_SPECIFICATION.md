@@ -18,7 +18,7 @@ Existing HTTP routes on the baseline: `auth/*`, `membership/*`, `POST|GET /api/v
 | 7. review history and audit-safe state | **none** (audit payloads must not be exposed; no safe projection exists) | **NOT IMPLEMENTED** |
 
 ## 2. Endpoints actually implemented
-All are `GET`; every other method (including `HEAD` and `OPTIONS`) returns `405` before any service is called. Responses are `application/json` with `Cache-Control: no-store` (`never_cache`), following the existing views.
+All are `GET`. Every other method is refused by the first failing check, in this order, and no service is called in any case: (1) no valid session → `401` (`WWW-Authenticate: Session`); (2) authenticated `POST`/`PUT`/`PATCH`/`DELETE` without a valid CSRF token → `403` (`CSRF Failed`, DRF `SessionAuthentication` via `VerifiedSession`); (3) authenticated request with a valid CSRF token, or a safe method (`HEAD`/`OPTIONS`) → `405` (`http_method_names = ["get"]`). The earlier wording "every non-GET returns 405" was inaccurate for steps 1 and 2 and is corrected here; the route behaviour itself is unchanged. Responses are `application/json` with `Cache-Control: no-store` (`never_cache`), following the existing views.
 
 | # | Route | Existing read | Returns |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Each response passes through an allowlist (`projections.py`). A service result w
 **4. version metadata:** `{"version_id": "<uuid>", "document_id": "<uuid>", "provenance_revision": <int>, "evidence_availability": "AVAILABLE | UNAVAILABLE", "observed_at": "<ISO-8601>"}`. No bytes, path, digest, locator or storage detail.
 **5. link:** `{"reference": "<uuid>", "revision": <int>, "disposition": "QUALIFIED"}`.
 
-Errors (identical across all five routes): `400` invalid selectors · `401/403` not authenticated (DRF session authentication, as the existing routes) · `404` `{"detail": "Review information unavailable."}` for **every** denial · `405` method · `503` `{"detail": "Review information temporarily unavailable."}` when a dependency (PostgreSQL, transaction, projection qualification) is unavailable.
+Errors (identical across all five routes): `400` invalid selectors · `401` not authenticated (no valid session) · `403` CSRF denial (authenticated unsafe method without a valid CSRF token) · `404` `{"detail": "Review information unavailable."}` for **every** denial · `405` method · `503` `{"detail": "Review information temporarily unavailable."}` when a dependency (PostgreSQL, transaction, projection qualification) is unavailable.
 
 ## 4. Authorization matrix
 The routes add **no** authorization of their own and do not widen any. All of it is enforced by the existing services, which this layer calls with the original Django request and never bypasses. Role/grant requirements below are read from the Backend source.

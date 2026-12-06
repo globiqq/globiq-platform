@@ -15,8 +15,8 @@ Mutation check: seven defects were injected into the HTTP layer one at a time (H
 ## 2. What the 23 local tests establish (evidence by requirement)
 | Requirement | Evidence |
 |---|---|
-| Unauthenticated access | all five routes return 401/403 and call **no** service |
-| Wrong method / zero writes from GET | POST, PUT, PATCH, DELETE, HEAD, OPTIONS → 405 on every route, services not called; the module has no write, audit or persistence call (AST test) |
+| Unauthenticated access | 401 and **no** service call, on every route exercised over HTTP (O25, O26, O28, O31; O22 has no PostgreSQL HTTP case yet, see `tests/integration/postgres/wp_s09_03/README.md`) |
+| Wrong method / zero writes from GET | Authenticated with valid CSRF: POST, PUT, PATCH, DELETE, HEAD, OPTIONS → 405. Authenticated without valid CSRF: POST, PUT, PATCH, DELETE → 403. Unauthenticated: all → 401. No protected service is called and no state changes in any case (spied; state compared per request). The module has no write, audit or persistence call (AST test) |
 | Wrong tenant / wrong case / wrong role / wrong version / missing grant / stale lineage | simulated as the service's `Denied`: **one identical neutral 404** body for every cause on every route; the cause text never reaches the body |
 | Dependency failure | `Unavailable`, `DatabaseError` → neutral 503; host name and "PostgreSQL" never in the body |
 | Real services without PostgreSQL | with **no mocks**, all five routes fail closed (404/503) and disclose nothing |
@@ -35,8 +35,12 @@ Mutation check: seven defects were injected into the HTTP layer one at a time (H
 |---|---|
 | `test_http_detail_and_summary_equal_the_accepted_projection_oracles` | owner and detail reviewer read the exact accepted detail; the viewer reads the exact summary; `no-store`; audit, receipt, run and finding counts unchanged |
 | `test_http_denials_are_one_identical_neutral_404` | viewer→detail, owner→summary, admin, foreign organization, unknown run, wrong revision: **one** identical 404 body |
-| `test_http_unauthenticated_requests_are_refused_without_data` | 401/403, no data |
-| `test_http_methods_other_than_get_are_refused_and_change_nothing` | 405 and no state change |
+| `test_http_unauthenticated_get_requests_are_refused_without_data` | 401, no data |
+| `test_oracle_a_unauthenticated_non_get_is_401_without_data_or_execution` | 401 for every non-GET method, no service call, no state change |
+| `test_oracle_b_authenticated_unsafe_without_valid_csrf_is_403_without_execution` | 403 (CSRF missing and invalid), no service call, no state change |
+| `test_oracle_c_authenticated_valid_csrf_reaches_405_for_every_non_get_method` | 405 for every non-GET method, no service call, no state change |
+| `test_http_version_metadata_positive_has_exact_allowlist_and_no_mutation` | O31 positive, exact allowlist |
+| `test_http_version_metadata_denials_are_one_identical_neutral_404` | O31 wrong role, wrong tenant, unqualified version, unknown ids: one neutral 404 |
 | `test_http_finding_read_is_open_only_and_role_scoped` | the original actor reads `{finding_id, revision, field: quantity, disposition: OPEN}`; viewer, foreign, admin, unknown id and wrong revision are one identical 404 |
 | `test_demonstration_advisory_artifact_is_separate_from_backend_records` | see the integration architecture document |
 

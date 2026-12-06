@@ -2,25 +2,40 @@
 
 They extend the accepted O25/O26/O28 scenario (`wp_m3_10.projection_cases.ProjectionCases`): the same disposable PostgreSQL, the same
 signed fixture grants, the same recipients (owner, detail reviewer, viewer, admin, foreign organization). The new routes are called
-through their real DRF views with the SAME authenticated requests that scenario already uses, because the accepted grants are bound to
-each request's session digest (a fresh login would, correctly, be denied).
+through their real DRF views. Every HTTP method is sent on its own request object, because a failed unsafe request mutates the
+authentication state of the Django request it used (DRF writes AnonymousUser onto the underlying HttpRequest after a CSRF denial).
+Each request still carries the SAME qualified session (identical session digest), so the accepted grants still bind.
+
+Oracles, by request class:
+A. unauthenticated -> 401; B. authenticated, CSRF missing or invalid, unsafe method -> 403; C. authenticated, valid CSRF -> 405.
+Every denial: no protected data, no service execution (spied), no state change.
+
+O22 (exact-pair link state) has NO PostgreSQL HTTP case here: the reader scenario confirms its link under the S2 link profile, while
+the O22 route resolves the S1 profile (the route carries no profile selector). See the README blocker section.
 
 STATUS: authored for CI; NOT executed in the authoring environment (no Docker/PostgreSQL there). Treat as unverified until the
 `product-reviewer-reads-s09` job passes.
 """
 
+from django.conf import settings
+from django.test import Client
+from unittest.mock import patch
 import json
-from pathlib import Path
-import sys
 from uuid import uuid4
 
-from django.test import Client
-
+from globiq.capabilities.trade_execution.comparison import projection_queries
 from globiq.capabilities.trade_execution.comparison.models import ComparisonRun
+from globiq.capabilities.trade_execution.documents import provenance
+from globiq.capabilities.trade_execution.documents.models import DocumentVersion
+from globiq.capabilities.trade_execution.findings import services as finding_services
 from globiq.capabilities.trade_execution.findings.models import Finding
 from globiq.capabilities.trade_execution.reviewer_reads import views
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
+from globiq.platform.authorization import provenance_authority
+from globiq.platform.identity.services import session_digest
 from wp_m3_10.projection_cases import ProjectionCases
+import sys
+from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "packages" / "contracts"))
@@ -28,10 +43,23 @@ import stage09_advisory  # noqa: E402
 
 IP03 = REPO / "tests" / "contracts" / "stage09_advisory" / "fixtures" / "ip03.cmp.json"
 
+UNSAFE = ("POST", "PUT", "PATCH", "DELETE")
+ALL_NON_GET = (*UNSAFE, "HEAD", "OPTIONS")
+# Protected business services that must never execute for a denied request (spied with wraps, behaviour unchanged).
+SERVICES = (
+    (projection_queries, "get_comparison_detail"),
+    (projection_queries, "get_comparison_lifecycle_summary"),
+    (finding_services, "get_finding"),
+    (provenance, "metadata"),
+)
+
 
 class ReaderApiCases(ProjectionCases):
     def call(self, view, label, **kwargs):
-        response = view.as_view()(self.requests[label], **kwargs)
+        return self.invoke(view, self.requests[label], **kwargs)
+
+    def invoke(self, view, request, **kwargs):
+        response = view.as_view()(request, **kwargs)
         response.render()
         return response
 
@@ -56,6 +84,53 @@ class ReaderApiCases(ProjectionCases):
             "comparison_outcome": "POTENTIAL_DISCREPANCY", "freshness": "CURRENT", "current_reliance": "UNKNOWN",
             "differences": [{"field": "quantity", "invoice_value": 100, "packing_list_value": 110, "uom": "carton"}],
         }
+
+    # ----- request construction -------------------------------------------------------------------------------------------
+
+    def fresh_owner(self, method, *, csrf):
+        """An INDEPENDENT request object for the same qualified owner session.
+
+        csrf: "missing" (no token), "invalid" (wrong token) or "valid" (cookie and header carry the real token).
+        """
+        request = self.ex.source.request("owner")  # re-issues GET /auth/session/ on the same logged-in client
+        self.assertIsNot(request, self.requests["owner"])
+        self.assertEqual(session_digest(request), session_digest(self.requests["owner"]), "qualified session binding must hold")
+        request.method = method
+        client = self.ex.source.intake.client
+        if csrf == "valid":
+            token = client.get("/auth/csrf/", secure=True).json()["csrfToken"]
+            request.COOKIES[settings.CSRF_COOKIE_NAME] = client.cookies[settings.CSRF_COOKIE_NAME].value
+            request.META.update(HTTP_X_CSRFTOKEN=token, HTTP_ORIGIN="https://testserver", HTTP_REFERER="https://testserver/")
+        elif csrf == "invalid":
+            request.COOKIES[settings.CSRF_COOKIE_NAME] = client.cookies[settings.CSRF_COOKIE_NAME].value
+            request.META.update(HTTP_X_CSRFTOKEN="x" * 64, HTTP_ORIGIN="https://testserver", HTTP_REFERER="https://testserver/")
+        else:
+            self.assertEqual(csrf, "missing")
+        return request
+
+    def routes(self):
+        """(view, kwargs, unauthenticated path) for every reviewer read route that can be exercised with the scenario's data."""
+        run = self.run_row
+        version = DocumentVersion.objects.get(pk=self.pair.invoice_version)
+        return (
+            (views.ComparisonDetailView, {"run_id": run.pk, "revision": run.revision},
+             f"/api/v1/comparison-runs/{run.pk}/revisions/{run.revision}/detail"),
+            (views.ComparisonSummaryView, {"run_id": run.pk, "revision": run.revision},
+             f"/api/v1/comparison-runs/{run.pk}/revisions/{run.revision}/lifecycle-summary"),
+            (views.FindingView, {"finding_id": self.stored().pk, "revision": 1},
+             f"/api/v1/findings/{self.stored().pk}/revisions/1"),
+            (views.VersionMetadataView, {"case_id": version.case_id, "document_id": version.document_id, "version_id": version.pk},
+             f"/api/v1/trade-cases/{version.case_id}/documents/{version.document_id}/versions/{version.pk}/metadata"),
+        )
+
+    def spies(self):
+        return [self.enterContext(patch.object(module, name, wraps=getattr(module, name))) for module, name in SERVICES]
+
+    def assert_no_service_ran(self, spies):
+        for spy in spies:
+            self.assertEqual(spy.call_count, 0, f"{spy._mock_name or spy} executed for a denied request")
+
+    # ----- accepted behaviour (unchanged oracles) ----------------------------------------------------------------------
 
     def test_http_detail_and_summary_equal_the_accepted_projection_oracles(self):
         before = self.everything()
@@ -83,29 +158,61 @@ class ReaderApiCases(ProjectionCases):
         self.assertEqual(len(bodies), 1, "wrong role, wrong tenant, unknown run and wrong revision must be indistinguishable")
         self.assertEqual(self.everything(), before)
 
-    def test_http_unauthenticated_requests_are_refused_without_data(self):
+    def test_http_unauthenticated_get_requests_are_refused_without_data(self):
         client = Client()
-        for path in (f"/api/v1/comparison-runs/{self.run_row.pk}/revisions/{self.run_row.revision}/detail",
-                     f"/api/v1/comparison-runs/{self.run_row.pk}/revisions/{self.run_row.revision}/lifecycle-summary",
-                     f"/api/v1/findings/{self.stored().pk}/revisions/1"):
-            response = client.get(path, secure=True)
-            self.assertIn(response.status_code, (401, 403), path)
-            self.assertNotIn(b"representation", response.content)
+        for _view, _kwargs, path in self.routes():
+            with self.subTest(path=path):
+                response = client.get(path, secure=True)
+                self.assertEqual(response.status_code, 401)
+                self.assertNotIn(b"representation", response.content)
 
-    def test_http_methods_other_than_get_are_refused_and_change_nothing(self):
+    # ----- non-GET: one oracle per authentication class, every method on an independent request ------------------------
+
+    def test_oracle_a_unauthenticated_non_get_is_401_without_data_or_execution(self):
         before = self.everything()
-        for method in ("post", "put", "patch", "delete"):
-            request = self.requests["owner"]
-            original = request.method
-            try:
-                request.method = method.upper()
-                response = views.ComparisonDetailView.as_view()(request, run_id=self.run_row.pk, revision=self.run_row.revision)
-                response.render()
-                # With real session authentication an unsafe method is refused by CSRF enforcement (403) before method dispatch (405).
-                self.assertIn(response.status_code, (403, 405), method)
-            finally:
-                request.method = original
-        self.assertEqual(self.everything(), before)
+        spies = self.spies()
+        client = Client()
+        for method in ALL_NON_GET:
+            for _view, _kwargs, path in self.routes():
+                with self.subTest(method=method, path=path):
+                    response = client.generic(method, path, secure=True)
+                    self.assertEqual(response.status_code, 401)
+                    self.assertNotIn(b"representation", response.content)
+                    self.assertEqual(self.everything(), before, "no protected mutation after an unauthenticated request")
+        self.assert_no_service_ran(spies)
+
+    def test_oracle_b_authenticated_unsafe_without_valid_csrf_is_403_without_execution(self):
+        before = self.everything()
+        spies = self.spies()
+        for csrf in ("missing", "invalid"):
+            for method in UNSAFE:
+                for view, kwargs, _path in self.routes():
+                    with self.subTest(csrf=csrf, method=method, view=view.__name__):
+                        request = self.fresh_owner(method, csrf=csrf)
+                        response = self.invoke(view, request, **kwargs)
+                        self.assertEqual(response.status_code, 403)
+                        self.assertIn(b"CSRF", response.content)
+                        self.assertNotIn(b"representation", response.content)
+                        self.assertEqual(self.everything(), before, "no protected mutation after a CSRF denial")
+        self.assert_no_service_ran(spies)
+        # The qualified session itself is unaffected by the denied requests: an independent GET still succeeds.
+        self.assertEqual(self.detail("owner").status_code, 200)
+
+    def test_oracle_c_authenticated_valid_csrf_reaches_405_for_every_non_get_method(self):
+        before = self.everything()
+        spies = self.spies()
+        for method in ALL_NON_GET:
+            for view, kwargs, _path in self.routes():
+                with self.subTest(method=method, view=view.__name__):
+                    request = self.fresh_owner(method, csrf="valid")
+                    response = self.invoke(view, request, **kwargs)
+                    self.assertEqual(response.status_code, 405)
+                    self.assertEqual(json.loads(response.content), {"detail": f'Method "{method}" not allowed.'})
+                    self.assertNotIn(b"representation", response.content)
+                    self.assertEqual(self.everything(), before, "no protected mutation after a method refusal")
+        self.assert_no_service_ran(spies)
+
+    # ----- finding read ---------------------------------------------------------------------------------------------------
 
     def test_http_finding_read_is_open_only_and_role_scoped(self):
         before = self.everything()
@@ -119,6 +226,58 @@ class ReaderApiCases(ProjectionCases):
         self.assertEqual({r.status_code for r in denied}, {404})
         self.assertEqual(len({r.content for r in denied}), 1)
         self.assertEqual(self.everything(), before)
+
+    # ----- O31 exact-version metadata: positive and negative PostgreSQL-backed HTTP evidence -----------------------------
+
+    def grant_metadata(self, version):
+        """A legitimately qualified METADATA provenance grant for the owner, provisioned the same way as the accepted provenance cases."""
+        with self.ex.source.intake.custodian(provenance_authority.CUSTODIAN):
+            return provenance_authority.provision(
+                **self.ex.source.grant_args(version, "owner"), action=provenance_authority.METADATA,
+                revoke=False, using="custody",
+            )
+
+    def metadata(self, label, version, **overrides):
+        args = {"case_id": version.case_id, "document_id": version.document_id, "version_id": version.pk, **overrides}
+        return self.call(views.VersionMetadataView, label, **args)
+
+    def test_http_version_metadata_positive_has_exact_allowlist_and_no_mutation(self):
+        version = DocumentVersion.objects.get(pk=self.pair.invoice_version)
+        self.ex.source.grant(version)  # source read authority for the owner (document read)
+        self.grant_metadata(version)
+        before = self.everything()
+        response = self.metadata("owner", version)
+        self.assertEqual(response.status_code, 200)
+        body = json.loads(response.content)
+        self.assertEqual(set(body), {"version_id", "document_id", "provenance_revision", "evidence_availability", "observed_at"})
+        self.assertEqual((body["version_id"], body["document_id"]), (str(version.pk), str(version.document_id)))
+        self.assertIsInstance(body["provenance_revision"], int)
+        self.assertIn(body["evidence_availability"], ("AVAILABLE", "UNAVAILABLE"))
+        self.assertEqual(self.everything(), before, "a metadata read must create no audit event, claim, run or finding")
+
+    def test_http_version_metadata_denials_are_one_identical_neutral_404(self):
+        invoice = DocumentVersion.objects.get(pk=self.pair.invoice_version)
+        packing = DocumentVersion.objects.get(pk=self.pair.packing_version)
+        self.ex.source.grant(invoice)
+        self.grant_metadata(invoice)  # only the invoice version is qualified; the packing version is not
+        before = self.everything()
+        bodies = set()
+        for response in (
+            self.metadata("viewer", invoice),                       # wrong role
+            self.metadata("admin", invoice),                        # wrong role
+            self.metadata("foreign", invoice),                      # wrong tenant
+            self.metadata("owner", packing),                        # same case, no metadata or source qualification
+            self.metadata("owner", invoice, version_id=uuid4()),    # unknown version
+            self.metadata("owner", invoice, document_id=uuid4()),   # unknown document
+            self.metadata("owner", invoice, case_id=uuid4()),       # unknown case
+        ):
+            self.assertEqual(response.status_code, 404)
+            self.assertNotIn(str(invoice.pk).encode(), response.content)
+            bodies.add(response.content)
+        self.assertEqual(len(bodies), 1, "every metadata denial must be the same neutral 404")
+        self.assertEqual(self.everything(), before)
+
+    # ----- advisory / Backend separation demonstration (unchanged) ----------------------------------------------------
 
     def test_demonstration_advisory_artifact_is_separate_from_backend_records(self):
         """A real Stage 08 result is validated at the advisory boundary while the Backend answers from its own reviewed data."""
