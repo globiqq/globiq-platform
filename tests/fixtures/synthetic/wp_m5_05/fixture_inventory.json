@@ -1,0 +1,39 @@
+{
+  "artifacts": [
+    {
+      "byte_count": 744,
+      "name": "manifest.json",
+      "sha256": "76bb06f07fdff98e561ca68b1b9ab87a94ac247b174d4770f9a4a72986a21e2d"
+    },
+    {
+      "byte_count": 889,
+      "name": "cards.json",
+      "sha256": "1bb16ab2ee9e1b98afff74a59b90f94b2f9b576d60f11e080b189e5c47425176"
+    }
+  ],
+  "negative_variant_rules": [
+    "Keep frozen files unchanged and construct single-purpose variants in memory only after explicit approval.",
+    "For integrity negatives retain the original trusted manifest pin. For structural or semantic negatives pin the exact variant independently and update artifact metadata if applicable.",
+    "Record transformation, pins and expected rejection separately before execution."
+  ],
+  "package_id": "wp-m5-05-manual-release-v1",
+  "proposed_accountable_rights_owner": {
+    "role": "Globiq first-party fixture rights owner",
+    "status": "PENDING_EXPLICIT_HUMAN_CONFIRMATION"
+  },
+  "proposed_exclusions": [
+    "Actual publisher or trade-data use",
+    "Producer authority or protected writes",
+    "O37-O40 execution",
+    "Publication, redistribution or deployment",
+    "Real supplier, offer, stock or trade claims"
+  ],
+  "proposed_permitted_purpose": "WP-M5-05 first-party offline validation tests only",
+  "provenance": {
+    "authorship": "Codex, AI-assisted candidate fixture preparation under the Founder scratch-only authorization.",
+    "basis": "Newly invented for Globiq without source datasets, existing fixtures, contract examples or human-supplied records.",
+    "location_note": "NZ is an illustrative supplier location only. The fictional market has no geographical mapping and goods origin is unknown."
+  },
+  "qualification_status": "PENDING",
+  "revision": 1
+}

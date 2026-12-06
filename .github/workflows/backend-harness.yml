@@ -49,6 +49,15 @@ jobs:
         run: |
           "$RUNNER_TEMP/venv/bin/python" tests/harness/run.py --json "$RUNNER_TEMP/harness-report.json"
 
+      - name: Verify first-party offline catalog validator
+        env:
+          CATALOG_PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          PYTHONPATH: apps/api/src
+        run: |
+          printf 'Checkout %s; PR head %s\n' "$GITHUB_SHA" "$CATALOG_PR_HEAD"
+          "$RUNNER_TEMP/venv/bin/python" --version
+          "$RUNNER_TEMP/venv/bin/python" -m unittest discover -s tests/harness -p test_catalog_validation.py -v
+
       - name: Print machine-readable report
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: cat "$RUNNER_TEMP/harness-report.json" || echo "no report written"

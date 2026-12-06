@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "byte_count": 889,
+      "name": "cards.json",
+      "sha256": "1bb16ab2ee9e1b98afff74a59b90f94b2f9b576d60f11e080b189e5c47425176"
+    }
+  ],
+  "catalog_release_id": "wp-m5-05-manual-release-v1",
+  "dataset_kind": "MANUALLY_AUTHORED_SYNTHETIC_FIXTURE",
+  "dataset_version": "manual-fixture-v1",
+  "derivation_method_version": "manual-fixture-v1",
+  "fixture_schema_version": "1",
+  "intended_use": "OFFLINE_CATALOG_VALIDATION_TEST_ONLY",
+  "is_synthetic": true,
+  "provenance": {
+    "authorship": "CODEX_AI_ASSISTED_CANDIDATE",
+    "external_trade_observations": false,
+    "origin": "FIRST_PARTY_FICTIONAL_TEST_SCENARIO",
+    "publisher_records_used": false,
+    "trade_derivation_status": "NOT_PERFORMED"
+  }
+}

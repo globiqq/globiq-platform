@@ -1,0 +1,31 @@
+{
+  "associations": [
+    {
+      "catalog_release_id": "wp-m5-05-manual-release-v1",
+      "synthetic_product_id": "syn-product-m505-a",
+      "synthetic_supplier_id": "syn-supplier-m505-a"
+    }
+  ],
+  "catalog_release_id": "wp-m5-05-manual-release-v1",
+  "products": [
+    {
+      "fictional_label": "DEMO / FICTIONAL",
+      "goods_origin_country": null,
+      "is_synthetic": true,
+      "origin_data_status": "UNKNOWN",
+      "product_name": "Fictional Paper Tide Wheel",
+      "synthetic_product_id": "syn-product-m505-a"
+    }
+  ],
+  "suppliers": [
+    {
+      "fictional_label": "DEMO / FICTIONAL",
+      "is_synthetic": true,
+      "supplier_location_country": "NZ",
+      "supplier_market": "syn-market-m505-a",
+      "synthetic_supplier_id": "syn-supplier-m505-a",
+      "synthetic_supplier_name": "Fictional Nacre Lantern Supply",
+      "verified_supplier": false
+    }
+  ]
+}
