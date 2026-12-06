@@ -60,13 +60,14 @@ export const SEARCH_TABS = [
   { label: 'Compare Suppliers', to: '/dashboard/search/compare', title: 'Compare Suppliers' },
 ]
 
-// The five tabs of "Document Agent"
+// The tabs of "Document Agent"
 export const DOC_TABS = [
   { label: 'Overview', to: '/dashboard/documents', title: 'Document Agent', end: true },
   { label: 'Processing', to: '/dashboard/documents/processing', title: 'Document Processing' },
   { label: 'Validation Results', to: '/dashboard/documents/validation', title: 'Validation Results' },
   { label: 'My Documents', to: '/dashboard/documents/library', title: 'My Documents' },
   { label: 'Review History', to: '/dashboard/documents/history', title: 'Review History' },
+  { label: 'Review Workspace', to: '/dashboard/documents/review', title: 'Review Workspace' },
 ]
 
 // The three tabs of "Company Workspace" (a tab can cover several pages)

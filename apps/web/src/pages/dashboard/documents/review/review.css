@@ -1,0 +1,195 @@
+/* ============================================================
+   Document Agent -> Review Workspace.
+   Two visibly different kinds of content: Backend-owned records (solid green edge) and
+   machine advice (dashed gold edge). Uses the Globiq tokens; works from phone to desktop.
+   ============================================================ */
+
+.rv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.rv-banner {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--gold, #c9a060);
+  border-radius: var(--radius-sm, 10px);
+  background: var(--bg-tint-gold, #f3e6c6);
+  color: var(--text, #2a2320);
+  line-height: 1.5;
+}
+
+.rv-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .rv-grid {
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  }
+}
+
+.rv-col {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.rv-group {
+  margin: 8px 0 -4px;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.15rem;
+}
+
+.rv-group--owner { color: var(--heading-green, #2f4d14); }
+.rv-group--advice { color: var(--maroon, #7b061c); }
+
+.rv-card {
+  padding: 18px;
+  border: 1px solid var(--border, #eadfd2);
+  border-radius: var(--radius-md, 16px);
+  background: var(--bg-elevated, #fffdfa);
+  color: var(--text, #2a2320);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rv-card--owner { border-left: 6px solid var(--green-bright, #5b8a2a); }
+.rv-card--advice { border: 2px dashed var(--gold, #c9a060); }
+
+.rv-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rv-card__head h3 { margin: 0; font-size: 1.1rem; }
+
+.rv-badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.rv-badge--owner { background: var(--bg-tint-green, #eef0d9); color: var(--green, #2f4d14); }
+.rv-badge--advice { background: var(--bg-tint-gold, #f3e6c6); color: var(--maroon-deep, #5a0b14); }
+
+.rv-state {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid var(--border, #eadfd2);
+  line-height: 1.5;
+}
+
+.rv-state ul { margin: 6px 0 0 18px; padding: 0; }
+.rv-state--green { background: var(--bg-tint-green, #eef0d9); }
+.rv-state--gold { background: var(--bg-tint-gold, #f3e6c6); }
+.rv-state--maroon { background: #f8e3e3; border-color: var(--maroon, #7b061c); }
+.rv-state--neutral { background: var(--bg-soft, #f6ede3); }
+
+.rv-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.rv-facts > div {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .rv-facts > div { grid-template-columns: 170px minmax(0, 1fr); gap: 12px; }
+}
+
+.rv-facts dt { font-weight: 600; color: var(--text-muted, #5e554d); }
+.rv-facts dd { margin: 0; }
+.rv-facts--tight { margin: 6px 0 0; }
+
+.rv-note { color: var(--text-muted, #5e554d); font-size: 0.88rem; }
+.rv-missing { color: var(--text-muted, #5e554d); font-style: italic; }
+.rv-flag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--bg-tint-gold, #f3e6c6);
+  font-size: 0.78rem;
+}
+
+.rv-caution {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--maroon, #7b061c);
+  background: var(--bg-soft, #f6ede3);
+  line-height: 1.5;
+}
+
+.rv-table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+
+.rv-table th,
+.rv-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border, #eadfd2);
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.92rem;
+}
+
+.rv-table thead th { background: var(--bg-soft, #f6ede3); white-space: nowrap; }
+.rv-row--attention { background: #fbf2e0; }
+
+.rv-list { margin: 0 0 8px; padding-left: 18px; display: grid; gap: 10px; }
+.rv-list--inline { padding-left: 0; list-style: none; margin: 10px 0; }
+.rv-sub { margin: 12px 0 6px; font-size: 1rem; }
+
+.rv-unavailable { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rv-unavailable li {
+  padding: 10px 12px;
+  border: 1px dashed var(--border-strong, #d9c9b5);
+  border-radius: var(--radius-sm, 10px);
+  color: var(--text-muted, #5e554d);
+}
+
+.rv-form { display: grid; gap: 14px; }
+.rv-form fieldset { margin: 0; padding: 10px 12px; border: 1px solid var(--border, #eadfd2); border-radius: var(--radius-sm, 10px); display: grid; gap: 10px; }
+.rv-form legend { padding: 0 6px; font-weight: 600; }
+.rv-field { display: grid; gap: 4px; }
+.rv-field label { font-weight: 600; font-size: 0.92rem; }
+.rv-field input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong, #d9c9b5);
+  border-radius: var(--radius-sm, 10px);
+  font: inherit;
+  background: #fff;
+  color: inherit;
+}
+.rv-field input:focus-visible,
+.rv-link:focus-visible,
+.rv-submit:focus-visible,
+#rv-advisory-file:focus-visible { outline: 3px solid var(--maroon-bright, #9f122e); outline-offset: 2px; }
+.rv-field small { color: var(--text-muted, #5e554d); }
+.rv-submit { justify-self: start; }
+.rv-label { display: block; margin: 12px 0 6px; font-weight: 600; }
+.rv-link { background: none; border: 0; padding: 6px 0; color: var(--maroon, #7b061c); text-decoration: underline; cursor: pointer; font: inherit; }
