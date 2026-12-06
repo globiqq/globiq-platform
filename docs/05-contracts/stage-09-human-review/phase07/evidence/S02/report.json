@@ -1,0 +1,2629 @@
+{
+  "report_schema": "local-agent-report/1",
+  "content_digest": "c5c0df6cde7897bfb0ffe1d654e5270a47e404b6ef0801809887854a1abedc64",
+  "authority": {
+    "class": "LOCAL_TEST_RUN_NON_AUTHORITATIVE",
+    "backend_record": false,
+    "synthetic_internal_only": true,
+    "relationship_independently_verified": false,
+    "human_review_completed": false,
+    "granted_authority": "NONE"
+  },
+  "deterministic": {
+    "documents": {
+      "first": {
+        "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "size_bytes": 14657,
+        "document_id": "doc_a1082f697f19",
+        "output_id": "out_8cb887d62cae4546",
+        "processing_outcome": "processed",
+        "document_type": "invoice",
+        "type_status": "detected",
+        "classifier_score": 0.2917,
+        "classifier_threshold": 0.26,
+        "stages": [
+          {
+            "stage": "intake",
+            "native_status": "accepted"
+          },
+          {
+            "stage": "reading",
+            "native_status": "completed"
+          },
+          {
+            "stage": "understanding",
+            "native_status": "understood"
+          },
+          {
+            "stage": "extraction",
+            "native_status": "extracted"
+          },
+          {
+            "stage": "interpretation",
+            "native_status": "interpreted"
+          },
+          {
+            "stage": "evidence",
+            "native_status": "evidenced"
+          },
+          {
+            "stage": "output",
+            "native_status": "processed"
+          }
+        ],
+        "failed_stage": null,
+        "issue_codes": [
+          "APPLICATION_VERSION_NOT_SUPPLIED"
+        ]
+      },
+      "second": {
+        "sha256": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+        "size_bytes": 12234,
+        "document_id": "doc_1c71641ddf49",
+        "output_id": "out_d0051a118ab20af8",
+        "processing_outcome": "processed",
+        "document_type": "packing_slip",
+        "type_status": "detected",
+        "classifier_score": 0.2843,
+        "classifier_threshold": 0.26,
+        "stages": [
+          {
+            "stage": "intake",
+            "native_status": "accepted"
+          },
+          {
+            "stage": "reading",
+            "native_status": "completed"
+          },
+          {
+            "stage": "understanding",
+            "native_status": "understood"
+          },
+          {
+            "stage": "extraction",
+            "native_status": "extracted"
+          },
+          {
+            "stage": "interpretation",
+            "native_status": "interpreted"
+          },
+          {
+            "stage": "evidence",
+            "native_status": "evidenced"
+          },
+          {
+            "stage": "output",
+            "native_status": "processed"
+          }
+        ],
+        "failed_stage": null,
+        "issue_codes": [
+          "APPLICATION_VERSION_NOT_SUPPLIED"
+        ]
+      }
+    },
+    "relationship_declared": "declared_synthetic",
+    "comparison": {
+      "comparison_id": "cmp_65780a8e2e3cb209",
+      "eligibility": {
+        "reasons": [],
+        "status": "eligible"
+      },
+      "engine": {
+        "engine_version": "0.1",
+        "options": {
+          "experimental": false,
+          "requested_pair_id": "invoice_packing_slip",
+          "strict_units": false
+        },
+        "pairs_config_version": "0.4.1",
+        "pairs_file": "config/comparison_pairs.json",
+        "rules_file": "config/comparison_rules.json",
+        "rules_version": "cmp-rules-0.1.0"
+      },
+      "findings": [
+        {
+          "check": "Sales order number",
+          "comparison_basis": {
+            "normalisation": "N-REF (NFKC, whitespace collapsed, case-folded; separators kept)"
+          },
+          "explanation": "The two references are equal after N-REF normalisation.",
+          "finding_id": "IP-01",
+          "item_key": null,
+          "materiality": "supporting",
+          "normalized": {
+            "A": "so70001",
+            "B": "so70001"
+          },
+          "outcome": "MATCH",
+          "qualifiers": [],
+          "reason_codes": [],
+          "result_category": "matched_within_checked_scope",
+          "rule_id": "IP-01",
+          "scope": "header",
+          "sides": {
+            "A": {
+              "absence_reason": null,
+              "document_id": "doc_a1082f697f19",
+              "document_type": "invoice",
+              "evidence_id": "ev_515e19a85305de29",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "sales_order_number",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "SO70001",
+              "location": {
+                "block_no": 7,
+                "block_orders": [
+                  6
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "SO70001",
+                "reference_id": "ref_65b3203da4a64553",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "so70001",
+              "output_id": "out_8cb887d62cae4546",
+              "path": "header/sales_order_number",
+              "present": true,
+              "raw_value": "SO70001",
+              "row_alignment": null,
+              "row_id": null,
+              "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            },
+            "B": {
+              "absence_reason": null,
+              "document_id": "doc_1c71641ddf49",
+              "document_type": "packing_slip",
+              "evidence_id": "ev_44a16af8d85c51b8",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "sales_order_number",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "SO70001",
+              "location": {
+                "block_no": 6,
+                "block_orders": [
+                  5
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "SO70001",
+                "reference_id": "ref_c2ef46f21aefa89f",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "so70001",
+              "output_id": "out_d0051a118ab20af8",
+              "path": "header/sales_order_number",
+              "present": true,
+              "raw_value": "SO70001",
+              "row_alignment": null,
+              "row_id": null,
+              "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            }
+          }
+        },
+        {
+          "check": "Customer PO number",
+          "comparison_basis": {
+            "normalisation": "N-REF (NFKC, whitespace collapsed, case-folded; separators kept)"
+          },
+          "explanation": "The two references are equal after N-REF normalisation.",
+          "finding_id": "IP-02",
+          "item_key": null,
+          "materiality": "supporting",
+          "normalized": {
+            "A": "po905501",
+            "B": "po905501"
+          },
+          "outcome": "MATCH",
+          "qualifiers": [],
+          "reason_codes": [],
+          "result_category": "matched_within_checked_scope",
+          "rule_id": "IP-02",
+          "scope": "header",
+          "sides": {
+            "A": {
+              "absence_reason": null,
+              "document_id": "doc_a1082f697f19",
+              "document_type": "invoice",
+              "evidence_id": "ev_3a942a15aeb43d87",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "po_number",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "PO905501",
+              "location": {
+                "block_no": 9,
+                "block_orders": [
+                  8
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "PO905501",
+                "reference_id": "ref_28c3ddc5c1dbc2fc",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "po905501",
+              "output_id": "out_8cb887d62cae4546",
+              "path": "header/po_number",
+              "present": true,
+              "raw_value": "PO905501",
+              "row_alignment": null,
+              "row_id": null,
+              "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            },
+            "B": {
+              "absence_reason": null,
+              "document_id": "doc_1c71641ddf49",
+              "document_type": "packing_slip",
+              "evidence_id": "ev_cb8b6ed24a2154c8",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "po_number",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "PO905501",
+              "location": {
+                "block_no": 8,
+                "block_orders": [
+                  7
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "PO905501",
+                "reference_id": "ref_bb2fca551b1d768c",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "po905501",
+              "output_id": "out_d0051a118ab20af8",
+              "path": "header/po_number",
+              "present": true,
+              "raw_value": "PO905501",
+              "row_alignment": null,
+              "row_id": null,
+              "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            }
+          }
+        },
+        {
+          "check": "Customer / account id",
+          "comparison_basis": {
+            "normalisation": "N-REF (NFKC, whitespace collapsed, case-folded; separators kept)"
+          },
+          "explanation": "The two references are equal after N-REF normalisation.",
+          "finding_id": "IP-03",
+          "item_key": null,
+          "materiality": "supporting",
+          "normalized": {
+            "A": "hc00012345",
+            "B": "hc00012345"
+          },
+          "outcome": "MATCH",
+          "qualifiers": [],
+          "reason_codes": [],
+          "result_category": "matched_within_checked_scope",
+          "rule_id": "IP-03",
+          "scope": "header",
+          "sides": {
+            "A": {
+              "absence_reason": null,
+              "document_id": "doc_a1082f697f19",
+              "document_type": "invoice",
+              "evidence_id": "ev_86bc5fe851329c9f",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "customer_or_account_id",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "HC00012345",
+              "location": {
+                "block_no": 8,
+                "block_orders": [
+                  7
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "HC00012345",
+                "reference_id": "ref_8ecf952955f527d1",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "hc00012345",
+              "output_id": "out_8cb887d62cae4546",
+              "path": "header/customer_or_account_id",
+              "present": true,
+              "raw_value": "HC00012345",
+              "row_alignment": null,
+              "row_id": null,
+              "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            },
+            "B": {
+              "absence_reason": null,
+              "document_id": "doc_1c71641ddf49",
+              "document_type": "packing_slip",
+              "evidence_id": "ev_e6a6393937830c34",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "customer_or_account_id",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "HC00012345",
+              "location": {
+                "block_no": 7,
+                "block_orders": [
+                  6
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "HC00012345",
+                "reference_id": "ref_f2260f21c2330fde",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "hc00012345",
+              "output_id": "out_d0051a118ab20af8",
+              "path": "header/customer_or_account_id",
+              "present": true,
+              "raw_value": "HC00012345",
+              "row_alignment": null,
+              "row_id": null,
+              "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            }
+          }
+        },
+        {
+          "check": "Supplier (issuer)",
+          "comparison_basis": {
+            "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+          },
+          "explanation": "The two names are equal after N-NAME normalisation.",
+          "finding_id": "IP-04",
+          "item_key": null,
+          "materiality": "supporting",
+          "normalized": {
+            "A": "northgate cycle supply ltd",
+            "B": "northgate cycle supply ltd"
+          },
+          "outcome": "MATCH",
+          "qualifiers": [],
+          "reason_codes": [],
+          "result_category": "matched_within_checked_scope",
+          "rule_id": "IP-04",
+          "scope": "header",
+          "sides": {
+            "A": {
+              "absence_reason": null,
+              "document_id": "doc_a1082f697f19",
+              "document_type": "invoice",
+              "evidence_id": "ev_7a61637f5db8264e",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "supplier_name",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "Northgate Cycle Supply Ltd",
+              "location": {
+                "block_no": null,
+                "block_orders": [
+                  2
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "Northgate Cycle Supply Ltd",
+                "reference_id": "ref_d3f4f0aeb6263474",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "northgate cycle supply ltd",
+              "output_id": "out_8cb887d62cae4546",
+              "path": "header/supplier_name",
+              "present": true,
+              "raw_value": "Northgate Cycle Supply Ltd",
+              "row_alignment": null,
+              "row_id": null,
+              "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            },
+            "B": {
+              "absence_reason": null,
+              "document_id": "doc_1c71641ddf49",
+              "document_type": "packing_slip",
+              "evidence_id": "ev_69cbd94374f8716a",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "supplier_name",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "Northgate Cycle Supply Ltd",
+              "location": {
+                "block_no": null,
+                "block_orders": [
+                  2
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "Northgate Cycle Supply Ltd",
+                "reference_id": "ref_6224491b9d266715",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "northgate cycle supply ltd",
+              "output_id": "out_d0051a118ab20af8",
+              "path": "header/supplier_name",
+              "present": true,
+              "raw_value": "Northgate Cycle Supply Ltd",
+              "row_alignment": null,
+              "row_id": null,
+              "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            }
+          }
+        },
+        {
+          "check": "Buyer",
+          "comparison_basis": {
+            "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+          },
+          "explanation": "The two names are equal after N-NAME normalisation.",
+          "finding_id": "IP-05",
+          "item_key": null,
+          "materiality": "supporting",
+          "normalized": {
+            "A": "harbor components & co. ltd",
+            "B": "harbor components & co. ltd"
+          },
+          "outcome": "MATCH",
+          "qualifiers": [],
+          "reason_codes": [],
+          "result_category": "matched_within_checked_scope",
+          "rule_id": "IP-05",
+          "scope": "header",
+          "sides": {
+            "A": {
+              "absence_reason": null,
+              "document_id": "doc_a1082f697f19",
+              "document_type": "invoice",
+              "evidence_id": "ev_202f49f90121467b",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "buyer_name",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "Harbor Components & Co. Ltd",
+              "location": {
+                "block_no": null,
+                "block_orders": [
+                  12
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "Harbor Components & Co. Ltd",
+                "reference_id": "ref_0b44f3b283fc09e0",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "harbor components & co. ltd",
+              "output_id": "out_8cb887d62cae4546",
+              "path": "header/buyer_name",
+              "present": true,
+              "raw_value": "Harbor Components & Co. Ltd",
+              "row_alignment": null,
+              "row_id": null,
+              "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            },
+            "B": {
+              "absence_reason": null,
+              "document_id": "doc_1c71641ddf49",
+              "document_type": "packing_slip",
+              "evidence_id": "ev_2797027c5d7bc96f",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "buyer_name",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "Harbor Components & Co. Ltd",
+              "location": {
+                "block_no": null,
+                "block_orders": [
+                  13
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "Harbor Components & Co. Ltd",
+                "reference_id": "ref_5045a1ef62de0277",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "harbor components & co. ltd",
+              "output_id": "out_d0051a118ab20af8",
+              "path": "header/buyer_name",
+              "present": true,
+              "raw_value": "Harbor Components & Co. Ltd",
+              "row_alignment": null,
+              "row_id": null,
+              "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            }
+          }
+        },
+        {
+          "check": "Item description",
+          "comparison_basis": {
+            "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+          },
+          "explanation": "The two names are equal after N-NAME normalisation.",
+          "finding_id": "IP-11:BK-R201",
+          "item_key": "BK-R201",
+          "materiality": "supporting",
+          "normalized": {
+            "A": "road bike frame 54cm",
+            "B": "road bike frame 54cm"
+          },
+          "outcome": "MATCH",
+          "qualifiers": [],
+          "reason_codes": [],
+          "result_category": "matched_within_checked_scope",
+          "rule_id": "IP-11",
+          "scope": "item",
+          "sides": {
+            "A": {
+              "absence_reason": null,
+              "document_id": "doc_a1082f697f19",
+              "document_type": "invoice",
+              "evidence_id": "ev_4c3175ae1d176382",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "item_description",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "Road Bike Frame 54cm",
+              "location": {
+                "block_no": 15,
+                "block_orders": [
+                  15
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "Road Bike Frame 54cm",
+                "reference_id": "ref_6e304e60dfec8430",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "road bike frame 54cm",
+              "output_id": "out_8cb887d62cae4546",
+              "path": "item/p1_t1/p1_t1_r1/col_description",
+              "present": true,
+              "raw_value": "Road Bike Frame 54cm",
+              "row_alignment": "resolved",
+              "row_id": "p1_t1_r1",
+              "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            },
+            "B": {
+              "absence_reason": null,
+              "document_id": "doc_1c71641ddf49",
+              "document_type": "packing_slip",
+              "evidence_id": "ev_22236383a1ea4780",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "item_description",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "Road Bike Frame 54cm",
+              "location": {
+                "block_no": 16,
+                "block_orders": [
+                  16
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "Road Bike Frame 54cm",
+                "reference_id": "ref_5cd6a2f05f0a92de",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "road bike frame 54cm",
+              "output_id": "out_d0051a118ab20af8",
+              "path": "item/p1_t1/p1_t1_r1/col_description",
+              "present": true,
+              "raw_value": "Road Bike Frame 54cm",
+              "row_alignment": "resolved",
+              "row_id": "p1_t1_r1",
+              "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            }
+          }
+        },
+        {
+          "check": "Invoiced quantity versus shipped quantity",
+          "comparison_basis": {
+            "conversion": "never",
+            "normalisation": "N-DECIMAL (exact, no tolerance)",
+            "policy": "invoice_vs_packing",
+            "shipment_shortfall_on_packing_slip": null,
+            "unit_A": null,
+            "unit_B": null
+          },
+          "explanation": "Invoiced 10 versus shipped 9 and the packing slip shows no shortfall against its own ordered quantity.",
+          "finding_id": "IP-12:BK-R201",
+          "item_key": "BK-R201",
+          "materiality": "material",
+          "normalized": {
+            "A": "10",
+            "B": "9"
+          },
+          "outcome": "MISMATCH",
+          "qualifiers": [
+            "UNITS_NOT_STATED"
+          ],
+          "reason_codes": [
+            "QUANTITY_DIFFERS"
+          ],
+          "result_category": "potential_mismatch",
+          "rule_id": "IP-12",
+          "scope": "item",
+          "sides": {
+            "A": {
+              "absence_reason": null,
+              "document_id": "doc_a1082f697f19",
+              "document_type": "invoice",
+              "evidence_id": "ev_1f468e46e29c5849",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "quantity",
+              "interpretation_status": "interpreted",
+              "interpreted_value": "10",
+              "location": {
+                "block_no": 15,
+                "block_orders": [
+                  15
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "10",
+                "reference_id": "ref_b2eceb97fb4d08dc",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "10",
+              "output_id": "out_8cb887d62cae4546",
+              "path": "item/p1_t1/p1_t1_r1/col_quantity",
+              "present": true,
+              "raw_value": "10",
+              "row_alignment": "resolved",
+              "row_id": "p1_t1_r1",
+              "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            },
+            "B": {
+              "absence_reason": null,
+              "document_id": "doc_1c71641ddf49",
+              "document_type": "packing_slip",
+              "evidence_id": "ev_a838096bb0d5d6b6",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "quantity_shipped",
+              "interpretation_status": "interpreted",
+              "interpreted_value": "9",
+              "location": {
+                "block_no": 16,
+                "block_orders": [
+                  16
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "9",
+                "reference_id": "ref_4a44dda8a28c050f",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "9",
+              "output_id": "out_d0051a118ab20af8",
+              "path": "item/p1_t1/p1_t1_r1/col_shipped",
+              "present": true,
+              "raw_value": "9",
+              "row_alignment": "resolved",
+              "row_id": "p1_t1_r1",
+              "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            }
+          }
+        },
+        {
+          "check": "Item description",
+          "comparison_basis": {
+            "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+          },
+          "explanation": "The two names are equal after N-NAME normalisation.",
+          "finding_id": "IP-11:HL-K330",
+          "item_key": "HL-K330",
+          "materiality": "supporting",
+          "normalized": {
+            "A": "helmet pro, m",
+            "B": "helmet pro, m"
+          },
+          "outcome": "MATCH",
+          "qualifiers": [],
+          "reason_codes": [],
+          "result_category": "matched_within_checked_scope",
+          "rule_id": "IP-11",
+          "scope": "item",
+          "sides": {
+            "A": {
+              "absence_reason": null,
+              "document_id": "doc_a1082f697f19",
+              "document_type": "invoice",
+              "evidence_id": "ev_867d69a7a0a93011",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "item_description",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "Helmet Pro, M",
+              "location": {
+                "block_no": 16,
+                "block_orders": [
+                  16
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "Helmet Pro, M",
+                "reference_id": "ref_84c3f7acdc74b46c",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "helmet pro, m",
+              "output_id": "out_8cb887d62cae4546",
+              "path": "item/p1_t1/p1_t1_r2/col_description",
+              "present": true,
+              "raw_value": "Helmet Pro, M",
+              "row_alignment": "resolved",
+              "row_id": "p1_t1_r2",
+              "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            },
+            "B": {
+              "absence_reason": null,
+              "document_id": "doc_1c71641ddf49",
+              "document_type": "packing_slip",
+              "evidence_id": "ev_dcbdeaf56c79c84a",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "item_description",
+              "interpretation_status": "passed_through",
+              "interpreted_value": "Helmet Pro, M",
+              "location": {
+                "block_no": 17,
+                "block_orders": [
+                  17
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "Helmet Pro, M",
+                "reference_id": "ref_5f25412feaca55af",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "helmet pro, m",
+              "output_id": "out_d0051a118ab20af8",
+              "path": "item/p1_t1/p1_t1_r2/col_description",
+              "present": true,
+              "raw_value": "Helmet Pro, M",
+              "row_alignment": "resolved",
+              "row_id": "p1_t1_r2",
+              "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            }
+          }
+        },
+        {
+          "check": "Invoiced quantity versus shipped quantity",
+          "comparison_basis": {
+            "conversion": "never",
+            "normalisation": "N-DECIMAL (exact, no tolerance)",
+            "policy": "invoice_vs_packing",
+            "shipment_shortfall_on_packing_slip": null,
+            "unit_A": null,
+            "unit_B": null
+          },
+          "explanation": "Invoiced quantity equals shipped quantity. Neither document prints a unit: only the numbers are equal.",
+          "finding_id": "IP-12:HL-K330",
+          "item_key": "HL-K330",
+          "materiality": "material",
+          "normalized": {
+            "A": "20",
+            "B": "20"
+          },
+          "outcome": "MATCH",
+          "qualifiers": [
+            "UNITS_NOT_STATED"
+          ],
+          "reason_codes": [],
+          "result_category": "matched_within_checked_scope",
+          "rule_id": "IP-12",
+          "scope": "item",
+          "sides": {
+            "A": {
+              "absence_reason": null,
+              "document_id": "doc_a1082f697f19",
+              "document_type": "invoice",
+              "evidence_id": "ev_a632a224abb551e2",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "quantity",
+              "interpretation_status": "interpreted",
+              "interpreted_value": "20",
+              "location": {
+                "block_no": 16,
+                "block_orders": [
+                  16
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "20",
+                "reference_id": "ref_c5cd0451fd552254",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "20",
+              "output_id": "out_8cb887d62cae4546",
+              "path": "item/p1_t1/p1_t1_r2/col_quantity",
+              "present": true,
+              "raw_value": "20",
+              "row_alignment": "resolved",
+              "row_id": "p1_t1_r2",
+              "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            },
+            "B": {
+              "absence_reason": null,
+              "document_id": "doc_1c71641ddf49",
+              "document_type": "packing_slip",
+              "evidence_id": "ev_2bc4b1f4691fcbc6",
+              "evidence_status": "location_verified",
+              "extraction_state": "extracted",
+              "field_id": "quantity_shipped",
+              "interpretation_status": "interpreted",
+              "interpreted_value": "20",
+              "location": {
+                "block_no": 17,
+                "block_orders": [
+                  17
+                ],
+                "location_precision": "block",
+                "page_number": 1,
+                "quote": "20",
+                "reference_id": "ref_3430c2474950e4a4",
+                "reference_status": "location_verified"
+              },
+              "normalized_value": "20",
+              "output_id": "out_d0051a118ab20af8",
+              "path": "item/p1_t1/p1_t1_r2/col_shipped",
+              "present": true,
+              "raw_value": "20",
+              "row_alignment": "resolved",
+              "row_id": "p1_t1_r2",
+              "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+              "trust": "verified_location",
+              "trust_reasons": [],
+              "uncertainty_codes": []
+            }
+          }
+        }
+      ],
+      "inputs": {
+        "first": {
+          "document_id": "doc_a1082f697f19",
+          "document_type": "invoice",
+          "file_name": "source.pdf",
+          "output_id": "out_8cb887d62cae4546",
+          "processing_outcome": "processed",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "usable": true
+        },
+        "second": {
+          "document_id": "doc_1c71641ddf49",
+          "document_type": "packing_slip",
+          "file_name": "source.pdf",
+          "output_id": "out_d0051a118ab20af8",
+          "processing_outcome": "processed",
+          "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+          "usable": true
+        }
+      },
+      "limitations": [
+        "Evidence is block-level only (Stage 06): a reference points at the text block that holds the value, not at the word.",
+        "Stage 07 `processed` does not mean values or table alignment are accurate; this engine adds conservative checks (row alignment, flagged cells, evidence status) but cannot repair Stage 07.",
+        "The shipping-order issuer is not carried by Stage 07 Output: that party check reports MISSING_VALUE until Stage 07 is extended (proposal only).",
+        "No unit is converted, no tolerance is applied, and several documents are never summed against one (each pair is compared separately).",
+        "A comparison result is not an approval and not a compliance certification; relationship provenance is declared, never verified."
+      ],
+      "overall_assessment": {
+        "blocking_reasons": [
+          "a finding reports a difference or a case that needs human review"
+        ],
+        "human_review_needed": true,
+        "outcome_counts": {
+          "AMBIGUOUS": 0,
+          "MATCH": 8,
+          "MISMATCH": 1,
+          "MISSING_VALUE": 0,
+          "NOT_COMPARABLE": 0,
+          "REQUIRES_REVIEW": 0
+        },
+        "qualifiers": [
+          "RELATIONSHIP_ASSUMED_BY_FIXTURE",
+          "UNITS_NOT_STATED"
+        ],
+        "required_checks": [
+          {
+            "detail": "2 finding(s): MATCH",
+            "requirement": "any of IP-01, IP-02",
+            "satisfied": true
+          },
+          {
+            "detail": "2 finding(s): MATCH, MISMATCH",
+            "requirement": "IP-12",
+            "satisfied": false
+          }
+        ],
+        "result_category": "potential_mismatch",
+        "separate_axes_note": "Relationship provenance, field outcomes and document processing quality are three separate statements; this category is the field-outcome axis only.",
+        "statement": "Potential mismatch: at least one difference or unresolved case needs human review. No party is blamed and no financial action is implied.",
+        "status": "compared"
+      },
+      "pair": {
+        "A_role": "invoice",
+        "B_role": "packing_slip",
+        "label": "Invoice <-> Packing Slip",
+        "orientation": {
+          "A": "first input",
+          "B": "second input"
+        },
+        "pair_id": "invoice_packing_slip",
+        "types": [
+          "invoice",
+          "packing_slip"
+        ]
+      },
+      "processing_quality": {
+        "A": {
+          "attention_counts": {
+            "by_evidence_status": {
+              "location_verified": 26,
+              "not_required": 3
+            },
+            "by_extraction_state": {
+              "ambiguous": 1,
+              "extracted": 24,
+              "not_present": 4
+            },
+            "by_interpretation_status": {
+              "ambiguous": 1,
+              "interpreted": 13,
+              "not_present": 4,
+              "passed_through": 11
+            },
+            "candidates": 29
+          },
+          "classification_status": "detected",
+          "classifier_score": 0.2917,
+          "classifier_threshold": 0.26,
+          "compared_values_with_limited_trust": 0,
+          "flags": [],
+          "input_checks": [
+            {
+              "check": "CHK-1",
+              "result": "pass"
+            },
+            {
+              "check": "CHK-2",
+              "result": "pass"
+            },
+            {
+              "check": "CHK-3",
+              "result": "pass"
+            },
+            {
+              "check": "CHK-4",
+              "result": "pass"
+            },
+            {
+              "check": "CHK-5",
+              "result": "pass"
+            }
+          ],
+          "needs_attention_count": 9,
+          "processing_outcome": "processed",
+          "untrusted_table_rows": []
+        },
+        "B": {
+          "attention_counts": {
+            "by_evidence_status": {
+              "location_verified": 20,
+              "not_required": 3
+            },
+            "by_extraction_state": {
+              "extracted": 20,
+              "not_present": 3
+            },
+            "by_interpretation_status": {
+              "interpreted": 8,
+              "not_present": 3,
+              "passed_through": 12
+            },
+            "candidates": 23
+          },
+          "classification_status": "detected",
+          "classifier_score": 0.2843,
+          "classifier_threshold": 0.26,
+          "compared_values_with_limited_trust": 0,
+          "flags": [],
+          "input_checks": [
+            {
+              "check": "CHK-1",
+              "result": "pass"
+            },
+            {
+              "check": "CHK-2",
+              "result": "pass"
+            },
+            {
+              "check": "CHK-3",
+              "result": "pass"
+            },
+            {
+              "check": "CHK-4",
+              "result": "pass"
+            },
+            {
+              "check": "CHK-5",
+              "result": "pass"
+            }
+          ],
+          "needs_attention_count": 0,
+          "processing_outcome": "processed",
+          "untrusted_table_rows": []
+        }
+      },
+      "relationship": {
+        "basis": "declared by the fixture manifest local-agent-declaration/1 (case local_a1082f697f19_1c71641ddf49); the manifest says the documents are SYNTHETIC and form one test transaction",
+        "caveats": [
+          "Relationship provenance is separate from field outcomes and from document processing quality.",
+          "A repeated reference number or a similar name is not proof that two documents belong together.",
+          "The assumption makes the comparison runnable. It does not say the contents agree: the extracted values are still compared and real differences are reported."
+        ],
+        "independently_verified": false,
+        "label": "ASSUMED - synthetic test fixture (trusted fixture assumption, NOT verified)",
+        "mode": "synthetic_fixture_assumed",
+        "source": {
+          "case_id": "local_a1082f697f19_1c71641ddf49",
+          "document_digests": [
+            "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+            "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+          ],
+          "file": "declaration.json",
+          "fixture_id": "local-agent-declaration/1",
+          "kind": "fixture_manifest",
+          "pair_id": "invoice_packing_slip",
+          "statement": "The tester declares, through the Local Document Agent, that these two SYNTHETIC test documents form one test transaction (a test assumption). It is NOT independently verified and NOT proof that their contents agree; the engine still compares the extracted values.",
+          "synthetic": true
+        }
+      },
+      "schema": {
+        "name": "globiq.document_comparison",
+        "note": "INTERNAL provisional comparison result of the NLP workstream. Not the Backend contract, not an approval, not a compliance certification.",
+        "provisional": true,
+        "version": "cmp-0.1"
+      },
+      "unresolved_issues": [
+        {
+          "code": "QUANTITY_DIFFERS",
+          "detail": "MISMATCH: Invoiced 10 versus shipped 9 and the packing slip shows no shortfall against its own ordered quantity.",
+          "item_key": "BK-R201",
+          "rule_id": "IP-12",
+          "severity": "blocking"
+        }
+      ]
+    },
+    "advisory": {
+      "advisory_contract": {
+        "name": "globiq.stage09_advisory",
+        "version": "stage09-advisory/1"
+      },
+      "advisory_id": "adv_cdff73ef83bf6499",
+      "authority": {
+        "class": "ADVISORY_NON_AUTHORITATIVE",
+        "backend_comparison_run": false,
+        "backend_finding": false,
+        "human_review_completed": false,
+        "relationship_independently_verified": false,
+        "granted_authority": "NONE"
+      },
+      "source": {
+        "contract": {
+          "name": "globiq.document_comparison",
+          "version": "cmp-0.1"
+        },
+        "comparison_id": "cmp_65780a8e2e3cb209",
+        "engine_rules_version": "cmp-rules-0.1.0",
+        "pair_id": "invoice_packing_slip",
+        "overall_status": "compared",
+        "result_category": "potential_mismatch",
+        "human_review_needed_by_source": true,
+        "qualifiers": [
+          "RELATIONSHIP_ASSUMED_BY_FIXTURE",
+          "UNITS_NOT_STATED"
+        ]
+      },
+      "documents": [
+        {
+          "role": "first",
+          "source_document_id": "doc_a1082f697f19",
+          "source_output_id": "out_8cb887d62cae4546",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "source_document_type": "invoice",
+          "source_processing_outcome": "processed",
+          "usable": true,
+          "family_mapping": {
+            "status": "MAPPED",
+            "backend_target": "COMMERCIAL_INVOICE",
+            "reason": "recorded NLP-owner decision (2026-11-20); Backend acceptance of this mapping is still an open question (BD-7)",
+            "decision_refs": [
+              "BD-7",
+              "D-03"
+            ]
+          },
+          "backend_binding": {
+            "status": "UNRESOLVED",
+            "reason": "NO_BACKEND_VERSION_MAPPING",
+            "document_version_id": null
+          }
+        },
+        {
+          "role": "second",
+          "source_document_id": "doc_1c71641ddf49",
+          "source_output_id": "out_d0051a118ab20af8",
+          "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+          "source_document_type": "packing_slip",
+          "source_processing_outcome": "processed",
+          "usable": true,
+          "family_mapping": {
+            "status": "POLICY_BLOCKED",
+            "backend_target": null,
+            "reason": "owner decision Q8: packing_slip is not mapped to PACKING_LIST; equivalence is undecided (D-PL)",
+            "decision_refs": [
+              "D-03",
+              "Q8"
+            ]
+          },
+          "backend_binding": {
+            "status": "UNRESOLVED",
+            "reason": "NO_BACKEND_VERSION_MAPPING",
+            "document_version_id": null
+          }
+        }
+      ],
+      "relationship": {
+        "mode": "synthetic_fixture_assumed",
+        "label": "ASSUMED - synthetic test fixture (trusted fixture assumption, NOT verified)",
+        "basis": "declared by the fixture manifest local-agent-declaration/1 (case local_a1082f697f19_1c71641ddf49); the manifest says the documents are SYNTHETIC and form one test transaction",
+        "independently_verified": false,
+        "backend_link": {
+          "status": "NOT_A_BACKEND_LINK"
+        }
+      },
+      "findings": [
+        {
+          "source_finding_id": "IP-01",
+          "rule_id": "IP-01",
+          "scope": "header",
+          "item_key": null,
+          "source_outcome": "MATCH",
+          "source_result_category": "matched_within_checked_scope",
+          "reason_codes": [],
+          "qualifiers": [],
+          "review_required_by_source": false,
+          "quantity_semantics": {
+            "applicable": false,
+            "ambiguous": false,
+            "value_absent": false
+          },
+          "sides": {
+            "first": {
+              "field_id": "sales_order_number",
+              "path": "header/sales_order_number",
+              "present": true,
+              "raw_value": "SO70001",
+              "interpreted_value": "SO70001",
+              "normalized_value": "so70001",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_515e19a85305de29",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    6
+                  ],
+                  "block_no": 7,
+                  "quote": "SO70001",
+                  "location_precision": "block",
+                  "reference_id": "ref_65b3203da4a64553",
+                  "reference_status": "location_verified"
+                }
+              }
+            },
+            "second": {
+              "field_id": "sales_order_number",
+              "path": "header/sales_order_number",
+              "present": true,
+              "raw_value": "SO70001",
+              "interpreted_value": "SO70001",
+              "normalized_value": "so70001",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_44a16af8d85c51b8",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    5
+                  ],
+                  "block_no": 6,
+                  "quote": "SO70001",
+                  "location_precision": "block",
+                  "reference_id": "ref_c2ef46f21aefa89f",
+                  "reference_status": "location_verified"
+                }
+              }
+            }
+          },
+          "mappings": {
+            "field": {
+              "first": {
+                "status": "UNMAPPED",
+                "backend_target": null,
+                "reason": "no Backend field with this exact name; no equivalence is assumed",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "UNMAPPED",
+                "backend_target": null,
+                "reason": "no Backend field with this exact name; no equivalence is assumed",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "outcome": {
+              "status": "UNSUPPORTED",
+              "backend_target": null,
+              "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "value_state": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "units": null,
+            "scope": {
+              "status": "UNMAPPED",
+              "backend_target": null,
+              "reason": "scope 'header' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "evidence": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "source_finding_id": "IP-02",
+          "rule_id": "IP-02",
+          "scope": "header",
+          "item_key": null,
+          "source_outcome": "MATCH",
+          "source_result_category": "matched_within_checked_scope",
+          "reason_codes": [],
+          "qualifiers": [],
+          "review_required_by_source": false,
+          "quantity_semantics": {
+            "applicable": false,
+            "ambiguous": false,
+            "value_absent": false
+          },
+          "sides": {
+            "first": {
+              "field_id": "po_number",
+              "path": "header/po_number",
+              "present": true,
+              "raw_value": "PO905501",
+              "interpreted_value": "PO905501",
+              "normalized_value": "po905501",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_3a942a15aeb43d87",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    8
+                  ],
+                  "block_no": 9,
+                  "quote": "PO905501",
+                  "location_precision": "block",
+                  "reference_id": "ref_28c3ddc5c1dbc2fc",
+                  "reference_status": "location_verified"
+                }
+              }
+            },
+            "second": {
+              "field_id": "po_number",
+              "path": "header/po_number",
+              "present": true,
+              "raw_value": "PO905501",
+              "interpreted_value": "PO905501",
+              "normalized_value": "po905501",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_cb8b6ed24a2154c8",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    7
+                  ],
+                  "block_no": 8,
+                  "quote": "PO905501",
+                  "location_precision": "block",
+                  "reference_id": "ref_bb2fca551b1d768c",
+                  "reference_status": "location_verified"
+                }
+              }
+            }
+          },
+          "mappings": {
+            "field": {
+              "first": {
+                "status": "UNSUPPORTED",
+                "backend_target": "po_number",
+                "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "UNSUPPORTED",
+                "backend_target": "po_number",
+                "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "outcome": {
+              "status": "UNSUPPORTED",
+              "backend_target": null,
+              "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "value_state": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "units": null,
+            "scope": {
+              "status": "UNMAPPED",
+              "backend_target": null,
+              "reason": "scope 'header' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "evidence": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "source_finding_id": "IP-03",
+          "rule_id": "IP-03",
+          "scope": "header",
+          "item_key": null,
+          "source_outcome": "MATCH",
+          "source_result_category": "matched_within_checked_scope",
+          "reason_codes": [],
+          "qualifiers": [],
+          "review_required_by_source": false,
+          "quantity_semantics": {
+            "applicable": false,
+            "ambiguous": false,
+            "value_absent": false
+          },
+          "sides": {
+            "first": {
+              "field_id": "customer_or_account_id",
+              "path": "header/customer_or_account_id",
+              "present": true,
+              "raw_value": "HC00012345",
+              "interpreted_value": "HC00012345",
+              "normalized_value": "hc00012345",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_86bc5fe851329c9f",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    7
+                  ],
+                  "block_no": 8,
+                  "quote": "HC00012345",
+                  "location_precision": "block",
+                  "reference_id": "ref_8ecf952955f527d1",
+                  "reference_status": "location_verified"
+                }
+              }
+            },
+            "second": {
+              "field_id": "customer_or_account_id",
+              "path": "header/customer_or_account_id",
+              "present": true,
+              "raw_value": "HC00012345",
+              "interpreted_value": "HC00012345",
+              "normalized_value": "hc00012345",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_e6a6393937830c34",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    6
+                  ],
+                  "block_no": 7,
+                  "quote": "HC00012345",
+                  "location_precision": "block",
+                  "reference_id": "ref_f2260f21c2330fde",
+                  "reference_status": "location_verified"
+                }
+              }
+            }
+          },
+          "mappings": {
+            "field": {
+              "first": {
+                "status": "UNMAPPED",
+                "backend_target": null,
+                "reason": "no Backend field with this exact name; no equivalence is assumed",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "UNMAPPED",
+                "backend_target": null,
+                "reason": "no Backend field with this exact name; no equivalence is assumed",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "outcome": {
+              "status": "UNSUPPORTED",
+              "backend_target": null,
+              "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "value_state": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "units": null,
+            "scope": {
+              "status": "UNMAPPED",
+              "backend_target": null,
+              "reason": "scope 'header' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "evidence": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "source_finding_id": "IP-04",
+          "rule_id": "IP-04",
+          "scope": "header",
+          "item_key": null,
+          "source_outcome": "MATCH",
+          "source_result_category": "matched_within_checked_scope",
+          "reason_codes": [],
+          "qualifiers": [],
+          "review_required_by_source": false,
+          "quantity_semantics": {
+            "applicable": false,
+            "ambiguous": false,
+            "value_absent": false
+          },
+          "sides": {
+            "first": {
+              "field_id": "supplier_name",
+              "path": "header/supplier_name",
+              "present": true,
+              "raw_value": "Northgate Cycle Supply Ltd",
+              "interpreted_value": "Northgate Cycle Supply Ltd",
+              "normalized_value": "northgate cycle supply ltd",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_7a61637f5db8264e",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    2
+                  ],
+                  "block_no": null,
+                  "quote": "Northgate Cycle Supply Ltd",
+                  "location_precision": "block",
+                  "reference_id": "ref_d3f4f0aeb6263474",
+                  "reference_status": "location_verified"
+                }
+              }
+            },
+            "second": {
+              "field_id": "supplier_name",
+              "path": "header/supplier_name",
+              "present": true,
+              "raw_value": "Northgate Cycle Supply Ltd",
+              "interpreted_value": "Northgate Cycle Supply Ltd",
+              "normalized_value": "northgate cycle supply ltd",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_69cbd94374f8716a",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    2
+                  ],
+                  "block_no": null,
+                  "quote": "Northgate Cycle Supply Ltd",
+                  "location_precision": "block",
+                  "reference_id": "ref_6224491b9d266715",
+                  "reference_status": "location_verified"
+                }
+              }
+            }
+          },
+          "mappings": {
+            "field": {
+              "first": {
+                "status": "UNSUPPORTED",
+                "backend_target": "supplier_name",
+                "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "UNSUPPORTED",
+                "backend_target": "supplier_name",
+                "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "outcome": {
+              "status": "UNSUPPORTED",
+              "backend_target": null,
+              "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "value_state": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "units": null,
+            "scope": {
+              "status": "UNMAPPED",
+              "backend_target": null,
+              "reason": "scope 'header' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "evidence": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "source_finding_id": "IP-05",
+          "rule_id": "IP-05",
+          "scope": "header",
+          "item_key": null,
+          "source_outcome": "MATCH",
+          "source_result_category": "matched_within_checked_scope",
+          "reason_codes": [],
+          "qualifiers": [],
+          "review_required_by_source": false,
+          "quantity_semantics": {
+            "applicable": false,
+            "ambiguous": false,
+            "value_absent": false
+          },
+          "sides": {
+            "first": {
+              "field_id": "buyer_name",
+              "path": "header/buyer_name",
+              "present": true,
+              "raw_value": "Harbor Components & Co. Ltd",
+              "interpreted_value": "Harbor Components & Co. Ltd",
+              "normalized_value": "harbor components & co. ltd",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_202f49f90121467b",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    12
+                  ],
+                  "block_no": null,
+                  "quote": "Harbor Components & Co. Ltd",
+                  "location_precision": "block",
+                  "reference_id": "ref_0b44f3b283fc09e0",
+                  "reference_status": "location_verified"
+                }
+              }
+            },
+            "second": {
+              "field_id": "buyer_name",
+              "path": "header/buyer_name",
+              "present": true,
+              "raw_value": "Harbor Components & Co. Ltd",
+              "interpreted_value": "Harbor Components & Co. Ltd",
+              "normalized_value": "harbor components & co. ltd",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_2797027c5d7bc96f",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    13
+                  ],
+                  "block_no": null,
+                  "quote": "Harbor Components & Co. Ltd",
+                  "location_precision": "block",
+                  "reference_id": "ref_5045a1ef62de0277",
+                  "reference_status": "location_verified"
+                }
+              }
+            }
+          },
+          "mappings": {
+            "field": {
+              "first": {
+                "status": "UNSUPPORTED",
+                "backend_target": "buyer_name",
+                "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "UNSUPPORTED",
+                "backend_target": "buyer_name",
+                "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "outcome": {
+              "status": "UNSUPPORTED",
+              "backend_target": null,
+              "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "value_state": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "units": null,
+            "scope": {
+              "status": "UNMAPPED",
+              "backend_target": null,
+              "reason": "scope 'header' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "evidence": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "source_finding_id": "IP-11:BK-R201",
+          "rule_id": "IP-11",
+          "scope": "item",
+          "item_key": "BK-R201",
+          "source_outcome": "MATCH",
+          "source_result_category": "matched_within_checked_scope",
+          "reason_codes": [],
+          "qualifiers": [],
+          "review_required_by_source": false,
+          "quantity_semantics": {
+            "applicable": false,
+            "ambiguous": false,
+            "value_absent": false
+          },
+          "sides": {
+            "first": {
+              "field_id": "item_description",
+              "path": "item/p1_t1/p1_t1_r1/col_description",
+              "present": true,
+              "raw_value": "Road Bike Frame 54cm",
+              "interpreted_value": "Road Bike Frame 54cm",
+              "normalized_value": "road bike frame 54cm",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_4c3175ae1d176382",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    15
+                  ],
+                  "block_no": 15,
+                  "quote": "Road Bike Frame 54cm",
+                  "location_precision": "block",
+                  "reference_id": "ref_6e304e60dfec8430",
+                  "reference_status": "location_verified"
+                }
+              }
+            },
+            "second": {
+              "field_id": "item_description",
+              "path": "item/p1_t1/p1_t1_r1/col_description",
+              "present": true,
+              "raw_value": "Road Bike Frame 54cm",
+              "interpreted_value": "Road Bike Frame 54cm",
+              "normalized_value": "road bike frame 54cm",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_22236383a1ea4780",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    16
+                  ],
+                  "block_no": 16,
+                  "quote": "Road Bike Frame 54cm",
+                  "location_precision": "block",
+                  "reference_id": "ref_5cd6a2f05f0a92de",
+                  "reference_status": "location_verified"
+                }
+              }
+            }
+          },
+          "mappings": {
+            "field": {
+              "first": {
+                "status": "UNSUPPORTED",
+                "backend_target": "item_description",
+                "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "UNSUPPORTED",
+                "backend_target": "item_description",
+                "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "outcome": {
+              "status": "UNSUPPORTED",
+              "backend_target": null,
+              "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "value_state": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "units": null,
+            "scope": {
+              "status": "UNMAPPED",
+              "backend_target": null,
+              "reason": "scope 'item' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "evidence": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "source_finding_id": "IP-12:BK-R201",
+          "rule_id": "IP-12",
+          "scope": "item",
+          "item_key": "BK-R201",
+          "source_outcome": "MISMATCH",
+          "source_result_category": "potential_mismatch",
+          "reason_codes": [
+            "QUANTITY_DIFFERS"
+          ],
+          "qualifiers": [
+            "UNITS_NOT_STATED"
+          ],
+          "review_required_by_source": true,
+          "quantity_semantics": {
+            "applicable": true,
+            "ambiguous": false,
+            "value_absent": false
+          },
+          "sides": {
+            "first": {
+              "field_id": "quantity",
+              "path": "item/p1_t1/p1_t1_r1/col_quantity",
+              "present": true,
+              "raw_value": "10",
+              "interpreted_value": "10",
+              "normalized_value": "10",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_1f468e46e29c5849",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    15
+                  ],
+                  "block_no": 15,
+                  "quote": "10",
+                  "location_precision": "block",
+                  "reference_id": "ref_b2eceb97fb4d08dc",
+                  "reference_status": "location_verified"
+                }
+              }
+            },
+            "second": {
+              "field_id": "quantity_shipped",
+              "path": "item/p1_t1/p1_t1_r1/col_shipped",
+              "present": true,
+              "raw_value": "9",
+              "interpreted_value": "9",
+              "normalized_value": "9",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_a838096bb0d5d6b6",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    16
+                  ],
+                  "block_no": 16,
+                  "quote": "9",
+                  "location_precision": "block",
+                  "reference_id": "ref_4a44dda8a28c050f",
+                  "reference_status": "location_verified"
+                }
+              }
+            }
+          },
+          "mappings": {
+            "field": {
+              "first": {
+                "status": "MAPPED",
+                "backend_target": "quantity",
+                "reason": "exact name; the Backend reviews, compares and records findings for this field",
+                "decision_refs": []
+              },
+              "second": {
+                "status": "UNMAPPED",
+                "backend_target": null,
+                "reason": "no Backend field with this exact name; no equivalence is assumed",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "outcome": {
+              "status": "UNSUPPORTED",
+              "backend_target": null,
+              "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "value_state": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "units": {
+              "status": "POLICY_BLOCKED",
+              "backend_target": null,
+              "reason": "no unit stated: the Backend rule returns INCONCLUSIVE without a present, equal unit (D-05)",
+              "decision_refs": [
+                "D-05"
+              ]
+            },
+            "scope": {
+              "status": "UNMAPPED",
+              "backend_target": null,
+              "reason": "scope 'item' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "evidence": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "source_finding_id": "IP-11:HL-K330",
+          "rule_id": "IP-11",
+          "scope": "item",
+          "item_key": "HL-K330",
+          "source_outcome": "MATCH",
+          "source_result_category": "matched_within_checked_scope",
+          "reason_codes": [],
+          "qualifiers": [],
+          "review_required_by_source": false,
+          "quantity_semantics": {
+            "applicable": false,
+            "ambiguous": false,
+            "value_absent": false
+          },
+          "sides": {
+            "first": {
+              "field_id": "item_description",
+              "path": "item/p1_t1/p1_t1_r2/col_description",
+              "present": true,
+              "raw_value": "Helmet Pro, M",
+              "interpreted_value": "Helmet Pro, M",
+              "normalized_value": "helmet pro, m",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_867d69a7a0a93011",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    16
+                  ],
+                  "block_no": 16,
+                  "quote": "Helmet Pro, M",
+                  "location_precision": "block",
+                  "reference_id": "ref_84c3f7acdc74b46c",
+                  "reference_status": "location_verified"
+                }
+              }
+            },
+            "second": {
+              "field_id": "item_description",
+              "path": "item/p1_t1/p1_t1_r2/col_description",
+              "present": true,
+              "raw_value": "Helmet Pro, M",
+              "interpreted_value": "Helmet Pro, M",
+              "normalized_value": "helmet pro, m",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_dcbdeaf56c79c84a",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    17
+                  ],
+                  "block_no": 17,
+                  "quote": "Helmet Pro, M",
+                  "location_precision": "block",
+                  "reference_id": "ref_5f25412feaca55af",
+                  "reference_status": "location_verified"
+                }
+              }
+            }
+          },
+          "mappings": {
+            "field": {
+              "first": {
+                "status": "UNSUPPORTED",
+                "backend_target": "item_description",
+                "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "UNSUPPORTED",
+                "backend_target": "item_description",
+                "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "outcome": {
+              "status": "UNSUPPORTED",
+              "backend_target": null,
+              "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "value_state": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "units": null,
+            "scope": {
+              "status": "UNMAPPED",
+              "backend_target": null,
+              "reason": "scope 'item' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "evidence": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "source_finding_id": "IP-12:HL-K330",
+          "rule_id": "IP-12",
+          "scope": "item",
+          "item_key": "HL-K330",
+          "source_outcome": "MATCH",
+          "source_result_category": "matched_within_checked_scope",
+          "reason_codes": [],
+          "qualifiers": [
+            "UNITS_NOT_STATED"
+          ],
+          "review_required_by_source": false,
+          "quantity_semantics": {
+            "applicable": true,
+            "ambiguous": false,
+            "value_absent": false
+          },
+          "sides": {
+            "first": {
+              "field_id": "quantity",
+              "path": "item/p1_t1/p1_t1_r2/col_quantity",
+              "present": true,
+              "raw_value": "20",
+              "interpreted_value": "20",
+              "normalized_value": "20",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_a632a224abb551e2",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    16
+                  ],
+                  "block_no": 16,
+                  "quote": "20",
+                  "location_precision": "block",
+                  "reference_id": "ref_c5cd0451fd552254",
+                  "reference_status": "location_verified"
+                }
+              }
+            },
+            "second": {
+              "field_id": "quantity_shipped",
+              "path": "item/p1_t1/p1_t1_r2/col_shipped",
+              "present": true,
+              "raw_value": "20",
+              "interpreted_value": "20",
+              "normalized_value": "20",
+              "extraction_state": "extracted",
+              "evidence": {
+                "evidence_id": "ev_2bc4b1f4691fcbc6",
+                "evidence_status": "location_verified",
+                "trust": "verified_location",
+                "location": {
+                  "page_number": 1,
+                  "block_orders": [
+                    17
+                  ],
+                  "block_no": 17,
+                  "quote": "20",
+                  "location_precision": "block",
+                  "reference_id": "ref_3430c2474950e4a4",
+                  "reference_status": "location_verified"
+                }
+              }
+            }
+          },
+          "mappings": {
+            "field": {
+              "first": {
+                "status": "MAPPED",
+                "backend_target": "quantity",
+                "reason": "exact name; the Backend reviews, compares and records findings for this field",
+                "decision_refs": []
+              },
+              "second": {
+                "status": "UNMAPPED",
+                "backend_target": null,
+                "reason": "no Backend field with this exact name; no equivalence is assumed",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "outcome": {
+              "status": "UNSUPPORTED",
+              "backend_target": null,
+              "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "value_state": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+                "decision_refs": [
+                  "D-04"
+                ]
+              }
+            },
+            "units": {
+              "status": "POLICY_BLOCKED",
+              "backend_target": null,
+              "reason": "no unit stated: the Backend rule returns INCONCLUSIVE without a present, equal unit (D-05)",
+              "decision_refs": [
+                "D-05"
+              ]
+            },
+            "scope": {
+              "status": "UNMAPPED",
+              "backend_target": null,
+              "reason": "scope 'item' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+              "decision_refs": [
+                "D-01"
+              ]
+            },
+            "evidence": {
+              "first": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              },
+              "second": {
+                "status": "REQUIRES_DECISION",
+                "backend_target": null,
+                "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+                "decision_refs": [
+                  "D-10",
+                  "D-11"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "unresolved_issues": [
+        {
+          "code": "QUANTITY_DIFFERS",
+          "severity": "blocking",
+          "detail": "MISMATCH: Invoiced 10 versus shipped 9 and the packing slip shows no shortfall against its own ordered quantity."
+        }
+      ],
+      "mapping_summary": {
+        "counts": {
+          "MAPPED": 3,
+          "UNMAPPED": 15,
+          "UNSUPPORTED": 19,
+          "POLICY_BLOCKED": 3,
+          "REQUIRES_DECISION": 36
+        },
+        "unresolved_backend_bindings": 2,
+        "pair_displayable_against_backend": false,
+        "open_decisions": [
+          "D-01",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-10",
+          "D-11",
+          "Q8"
+        ]
+      },
+      "validation": {
+        "status": "VALID",
+        "source_contract_version": "cmp-0.1",
+        "errors": []
+      }
+    }
+  },
+  "run": {
+    "run_id": "run_3f648f09cc74638e",
+    "created_at": "2026-12-06T12:45:39",
+    "finished_at": "2026-12-06T12:45:45",
+    "agent": {
+      "name": "globiq.local_document_agent",
+      "version": "local-agent/1"
+    },
+    "request": {
+      "pair_id": "invoice_packing_slip",
+      "relationship": "declared_synthetic",
+      "synthetic_attestation": true,
+      "strict_units": false
+    },
+    "outcome": {
+      "code": "COMPARED",
+      "message": "both documents were processed and the comparison ran; category potential_mismatch (machine advice, not an approval)"
+    },
+    "documents": {
+      "first": {
+        "display_name": "inv_base.pdf",
+        "source_kind": "sample",
+        "sample_id": "inv_base"
+      },
+      "second": {
+        "display_name": "ps_short9.pdf",
+        "source_kind": "sample",
+        "sample_id": "ps_short9"
+      }
+    },
+    "comparison_state": {
+      "state": "compared",
+      "exit_code": 0,
+      "result_category": "potential_mismatch",
+      "comparison_id": "cmp_65780a8e2e3cb209",
+      "refusal_codes": [],
+      "detail": "Potential mismatch: at least one difference or unresolved case needs human review. No party is blamed and no financial action is implied."
+    },
+    "advisory_state": {
+      "state": "built",
+      "advisory_valid": true,
+      "errors": []
+    }
+  },
+  "limitations": [
+    "Local, synthetic, internal test only. This is not production approval, regulatory compliance or authorization to process real customer documents.",
+    "The relationship between the two documents is a tester's declaration (a test assumption) or unresolved. It is never independently verified by this tool.",
+    "A comparison result is machine advice. It is not an approval, not a Backend ComparisonRun or Finding, not a Human Review decision and not a statement that the documents are correct.",
+    "The document-type classifier score is uncalibrated. Below its threshold the document type stays unresolved and nothing is compared.",
+    "Evidence locations are block-level: a box marks the text block that contains a value, not the value itself. Where no box exists, source highlighting is unavailable.",
+    "Quantities are compared as numbers; a missing unit of measure is flagged, never assumed. No unit conversion is performed.",
+    "Nothing is stored in the Backend. The run folder is temporary and is deleted automatically."
+  ],
+  "reproducibility": "content_digest covers the `deterministic` block only (documents, comparison result without file locations, advisory). It contains no clock, run id or path."
+}
