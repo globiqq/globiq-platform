@@ -1,0 +1,1065 @@
+{
+ "schema_version": "ocr_response/0.1",
+ "document_id": "d_8664ff6dfc90",
+ "engine": {
+  "name": "tesseract",
+  "version": "5.3.4",
+  "confidence_semantics": "Tesseract 5.3.4 LSTM word confidence, 0-100 (higher = more certain; not a calibrated probability). A line's value is the lowest word confidence among its words.",
+  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass reads different text at the same place (over a cleaned copy of the page; on pages flagged blurry, the line is read from a sharpened copy and checked against a differently sharpened copy), or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups thousands. The text itself is never changed. Threshold and checks chosen on synthetic development documents; not universal."
+ },
+ "pages": [
+  {
+   "page_number": 1,
+   "status": "text_found",
+   "failure": null,
+   "image": {
+    "width": 1241,
+    "height": 1754,
+    "coordinate_system": "image_pixels_top_left"
+   },
+   "quality_flags": [
+    "skewed",
+    "occluded"
+   ],
+   "blocks": [
+    {
+     "block_id": "p1-b0000",
+     "reading_order": 0,
+     "level": "line",
+     "text": "—",
+     "bbox": [
+      1197.2,
+      36.4,
+      1233.7,
+      38.2
+     ],
+     "confidence": 50.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0001",
+     "reading_order": 1,
+     "level": "line",
+     "text": "a",
+     "bbox": [
+      8.2,
+      73.0,
+      25.2,
+      95.9
+     ],
+     "confidence": 58.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0002",
+     "reading_order": 2,
+     "level": "line",
+     "text": "Harbor Velo Co.",
+     "bbox": [
+      1004.1,
+      96.4,
+      1174.4,
+      115.9
+     ],
+     "confidence": 95.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0003",
+     "reading_order": 3,
+     "level": "line",
+     "text": "Ride farther, live lighter with Harbor Velo.",
+     "bbox": [
+      806.1,
+      118.7,
+      1172.8,
+      143.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0004",
+     "reading_order": 4,
+     "level": "line",
+     "text": "88 Elm Avenue",
+     "bbox": [
+      1041.9,
+      154.7,
+      1174.2,
+      171.4
+     ],
+     "confidence": 95.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0005",
+     "reading_order": 5,
+     "level": "line",
+     "text": "ol",
+     "bbox": [
+      7.9,
+      151.0,
+      23.1,
+      160.3
+     ],
+     "confidence": 57.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0006",
+     "reading_order": 6,
+     "level": "line",
+     "text": "CREDIT",
+     "bbox": [
+      194.8,
+      152.9,
+      388.0,
+      192.5
+     ],
+     "confidence": 95.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0007",
+     "reading_order": 7,
+     "level": "line",
+     "text": "Suite 817",
+     "bbox": [
+      1089.4,
+      180.2,
+      1172.7,
+      196.4
+     ],
+     "confidence": 95.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0008",
+     "reading_order": 8,
+     "level": "line",
+     "text": "HV",
+     "bbox": [
+      120.5,
+      186.4,
+      157.3,
+      205.1
+     ],
+     "confidence": 95.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0009",
+     "reading_order": 9,
+     "level": "line",
+     "text": "80202 Denver, CO",
+     "bbox": [
+      1009.9,
+      204.0,
+      1172.6,
+      222.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0010",
+     "reading_order": 10,
+     "level": "line",
+     "text": "NOTE",
+     "bbox": [
+      195.6,
+      214.0,
+      333.8,
+      251.8
+     ],
+     "confidence": 96.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0011",
+     "reading_order": 11,
+     "level": "line",
+     "text": "Phone: (20x",
+     "bbox": [
+      967.7,
+      251.1,
+      1085.2,
+      278.6
+     ],
+     "confidence": 2.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0012",
+     "reading_order": 12,
+     "level": "line",
+     "text": "rete",
+     "bbox": [
+      1109.1,
+      254.1,
+      1172.6,
+      280.4
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0013",
+     "reading_order": 13,
+     "level": "line",
+     "text": "USA",
+     "bbox": [
+      1136.8,
+      232.2,
+      1173.1,
+      246.9
+     ],
+     "confidence": 95.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0014",
+     "reading_order": 14,
+     "level": "line",
+     "text": "LIT (Charborveleicor:",
+     "bbox": [
+      961.8,
+      277.5,
+      1171.1,
+      299.9
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0015",
+     "reading_order": 15,
+     "level": "line",
+     "text": "l'A A1arborvelo:cor il",
+     "bbox": [
+      982.7,
+      301.0,
+      1172.1,
+      325.9
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0016",
+     "reading_order": 16,
+     "level": "line",
+     "text": "ENN 3 07 0 TF4",
+     "bbox": [
+      1028.1,
+      326.4,
+      1169.6,
+      351.9
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0017",
+     "reading_order": 17,
+     "level": "line",
+     "text": "A",
+     "bbox": [
+      0.0,
+      320.4,
+      24.0,
+      377.9
+     ],
+     "confidence": 60.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0018",
+     "reading_order": 18,
+     "level": "line",
+     "text": "NUMBER",
+     "bbox": [
+      121.1,
+      428.4,
+      182.8,
+      440.2
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0019",
+     "reading_order": 19,
+     "level": "line",
+     "text": "DATE",
+     "bbox": [
+      388.0,
+      434.5,
+      422.2,
+      445.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0020",
+     "reading_order": 20,
+     "level": "line",
+     "text": "ORIGINAL INVOICE",
+     "bbox": [
+      654.4,
+      440.1,
+      791.1,
+      453.5
+     ],
+     "confidence": 90.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0021",
+     "reading_order": 21,
+     "level": "line",
+     "text": "CUSTOMER ID",
+     "bbox": [
+      921.4,
+      446.2,
+      1025.1,
+      458.4
+     ],
+     "confidence": 43.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0022",
+     "reading_order": 22,
+     "level": "line",
+     "text": "CN-2025-73476",
+     "bbox": [
+      119.5,
+      452.9,
+      272.7,
+      470.6
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0023",
+     "reading_order": 23,
+     "level": "line",
+     "text": "June 12, 2025",
+     "bbox": [
+      384.8,
+      458.5,
+      522.7,
+      478.9
+     ],
+     "confidence": 94.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0024",
+     "reading_order": 24,
+     "level": "line",
+     "text": "INV0073476",
+     "bbox": [
+      653.9,
+      464.6,
+      774.1,
+      481.1
+     ],
+     "confidence": 82.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0025",
+     "reading_order": 25,
+     "level": "line",
+     "text": "AW00027699",
+     "bbox": [
+      919.8,
+      470.2,
+      1050.6,
+      487.4
+     ],
+     "confidence": 88.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0026",
+     "reading_order": 26,
+     "level": "line",
+     "text": "BILL TO",
+     "bbox": [
+      120.1,
+      544.5,
+      175.8,
+      556.1
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0027",
+     "reading_order": 27,
+     "level": "line",
+     "text": "Rebecca Turner",
+     "bbox": [
+      119.5,
+      569.4,
+      289.3,
+      589.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0028",
+     "reading_order": 28,
+     "level": "line",
+     "text": "110 Katherine Drive",
+     "bbox": [
+      119.5,
+      595.5,
+      295.7,
+      613.6
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0029",
+     "reading_order": 29,
+     "level": "line",
+     "text": "4000 Brisbane, QLD",
+     "bbox": [
+      117.4,
+      619.4,
+      294.2,
+      639.6
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0030",
+     "reading_order": 30,
+     "level": "line",
+     "text": "Australia",
+     "bbox": [
+      116.5,
+      643.4,
+      194.3,
+      659.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0031",
+     "reading_order": 31,
+     "level": "line",
+     "text": "Phone: 1 (11) 500 555-0118",
+     "bbox": [
+      116.9,
+      667.9,
+      366.2,
+      689.6
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0032",
+     "reading_order": 32,
+     "level": "line",
+     "text": "ORIGINAL INVOICE",
+     "bbox": [
+      115.2,
+      758.9,
+      252.3,
+      771.8
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0033",
+     "reading_order": 33,
+     "level": "line",
+     "text": "REASON",
+     "bbox": [
+      646.5,
+      770.5,
+      706.7,
+      781.8
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0034",
+     "reading_order": 34,
+     "level": "line",
+     "text": "INV0073476",
+     "bbox": [
+      114.5,
+      784.4,
+      234.8,
+      800.9
+     ],
+     "confidence": 74.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0035",
+     "reading_order": 35,
+     "level": "line",
+     "text": "Goods past best-before date",
+     "bbox": [
+      645.3,
+      795.5,
+      931.1,
+      819.5
+     ],
+     "confidence": 92.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0036",
+     "reading_order": 36,
+     "level": "line",
+     "text": "—",
+     "bbox": [
+      216.8,
+      856.5,
+      226.8,
+      858.8
+     ],
+     "confidence": 60.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0037",
+     "reading_order": 37,
+     "level": "line",
+     "text": "ef",
+     "bbox": [
+      92.1,
+      853.9,
+      158.4,
+      890.3
+     ],
+     "confidence": 57.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0038",
+     "reading_order": 38,
+     "level": "line",
+     "text": "%",
+     "bbox": [
+      233.6,
+      858.9,
+      245.8,
+      867.6
+     ],
+     "confidence": 57.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0039",
+     "reading_order": 39,
+     "level": "line",
+     "text": "(a",
+     "bbox": [
+      253.0,
+      868.3,
+      337.6,
+      873.6
+     ],
+     "confidence": 8.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0040",
+     "reading_order": 40,
+     "level": "line",
+     "text": "—",
+     "bbox": [
+      324.4,
+      862.8,
+      331.7,
+      876.9
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0041",
+     "reading_order": 41,
+     "level": "line",
+     "text": "SSE",
+     "bbox": [
+      790.8,
+      867.1,
+      859.7,
+      889.0
+     ],
+     "confidence": 37.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0042",
+     "reading_order": 42,
+     "level": "line",
+     "text": "~",
+     "bbox": [
+      811.8,
+      887.0,
+      813.3,
+      888.5
+     ],
+     "confidence": 50.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0043",
+     "reading_order": 43,
+     "level": "line",
+     "text": "—",
+     "bbox": [
+      900.6,
+      891.4,
+      944.8,
+      900.3
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0044",
+     "reading_order": 44,
+     "level": "line",
+     "text": "awe",
+     "bbox": [
+      903.3,
+      869.4,
+      987.7,
+      891.7
+     ],
+     "confidence": 37.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0045",
+     "reading_order": 45,
+     "level": "line",
+     "text": ":",
+     "bbox": [
+      972.3,
+      890.9,
+      973.3,
+      892.4
+     ],
+     "confidence": 57.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0046",
+     "reading_order": 46,
+     "level": "line",
+     "text": "«",
+     "bbox": [
+      989.0,
+      902.7,
+      992.0,
+      904.8
+     ],
+     "confidence": 67.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0047",
+     "reading_order": 47,
+     "level": "line",
+     "text": "ponoure",
+     "bbox": [
+      1072.5,
+      879.5,
+      1159.0,
+      908.8
+     ],
+     "confidence": 0.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0048",
+     "reading_order": 48,
+     "level": "line",
+     "text": "BK-R64Y-40",
+     "bbox": [
+      104.5,
+      906.2,
+      203.8,
+      922.3
+     ],
+     "confidence": 89.0,
+     "quality_flags": [
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0049",
+     "reading_order": 49,
+     "level": "line",
+     "text": "Road-550-W Yellow, 40",
+     "bbox": [
+      243.4,
+      909.1,
+      443.7,
+      928.8
+     ],
+     "confidence": 90.0,
+     "quality_flags": [
+      "low_confidence",
+      "occluded"
+     ]
+    },
+    {
+     "block_id": "p1-b0050",
+     "reading_order": 50,
+     "level": "line",
+     "text": "1",
+     "bbox": [
+      827.3,
+      921.8,
+      835.1,
+      936.0
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0051",
+     "reading_order": 51,
+     "level": "line",
+     "text": "$1,120.49",
+     "bbox": [
+      896.8,
+      923.3,
+      985.1,
+      940.6
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0052",
+     "reading_order": 52,
+     "level": "line",
+     "text": "$1,120.49",
+     "bbox": [
+      1056.7,
+      926.7,
+      1145.5,
+      944.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0053",
+     "reading_order": 53,
+     "level": "line",
+     "text": "Same technology as all of our Road series bikes, but the frame is",
+     "bbox": [
+      242.4,
+      935.1,
+      733.1,
+      959.9
+     ],
+     "confidence": 87.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0054",
+     "reading_order": 54,
+     "level": "line",
+     "text": "sized for a woman. Perfect all-around bike for road or racing",
+     "bbox": [
+      242.0,
+      955.1,
+      694.7,
+      977.6
+     ],
+     "confidence": 95.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0055",
+     "reading_order": 55,
+     "level": "line",
+     "text": "Subtotal",
+     "bbox": [
+      719.8,
+      1040.1,
+      792.6,
+      1056.6
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0056",
+     "reading_order": 56,
+     "level": "line",
+     "text": "$1,120.49",
+     "bbox": [
+      1053.7,
+      1047.6,
+      1142.5,
+      1065.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0057",
+     "reading_order": 57,
+     "level": "line",
+     "text": "Tax 8%",
+     "bbox": [
+      717.9,
+      1083.1,
+      780.7,
+      1098.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0058",
+     "reading_order": 58,
+     "level": "line",
+     "text": "$89.64",
+     "bbox": [
+      1081.3,
+      1090.7,
+      1141.1,
+      1107.4
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0059",
+     "reading_order": 59,
+     "level": "line",
+     "text": "Total",
+     "bbox": [
+      716.9,
+      1129.6,
+      771.7,
+      1147.2
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0060",
+     "reading_order": 60,
+     "level": "line",
+     "text": "$1,210.13",
+     "bbox": [
+      1027.3,
+      1136.6,
+      1140.1,
+      1157.4
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0061",
+     "reading_order": 61,
+     "level": "line",
+     "text": "NOTES",
+     "bbox": [
+      86.7,
+      1186.9,
+      135.4,
+      1197.9
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0062",
+     "reading_order": 62,
+     "level": "line",
+     "text": "This credit will be applied to your account or refunded on request.",
+     "bbox": [
+      85.0,
+      1211.9,
+      672.2,
+      1242.2
+     ],
+     "confidence": 95.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0063",
+     "reading_order": 63,
+     "level": "line",
+     "text": "Thank you for riding with Harbor Velo Co",
+     "bbox": [
+      461.7,
+      1326.8,
+      766.5,
+      1347.7
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0064",
+     "reading_order": 64,
+     "level": "line",
+     "text": "www.harborvelo.com : billing@harborvelo.com (407) 555-9878",
+     "bbox": [
+      373.8,
+      1343.9,
+      856.6,
+      1372.0
+     ],
+     "confidence": 55.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p1-b0065",
+     "reading_order": 65,
+     "level": "line",
+     "text": "Credit Note CN-2025-73476",
+     "bbox": [
+      75.7,
+      1687.8,
+      289.4,
+      1703.2
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p1-b0066",
+     "reading_order": 66,
+     "level": "line",
+     "text": "Page 1/1",
+     "bbox": [
+      1064.4,
+      1709.0,
+      1138.2,
+      1725.0
+     ],
+     "confidence": 89.0,
+     "quality_flags": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+.superpowers/
+__pycache__/
+*.pyc
+eval/
+reports/raw/
+.pytest_cache/
+reports/**/raw/
+reports/sub/
+reports/t2/
+reports/psm/scores_*

@@ -1,0 +1,34 @@
+{
+ "run_id": "synthetic-responses",
+ "split": "heldout",
+ "dataset_source": "synthetic",
+ "git_commit": "84d9c4099d86e2f0d1dfb745644580a910dd636c",
+ "language_hint_sent": false,
+ "git_dirty": false,
+ "thresholds": {
+  "accept_word_conf": 80.0,
+  "text_shape_checks": true,
+  "line_gap_split": 1.2,
+  "sharpen_blurry": true,
+  "fill_from_other_passes": true,
+  "fill_min_confident_chars": 3,
+  "fill_require_agreement": false,
+  "sharpen_gate": false
+ },
+ "limits": {
+  "max_bytes": 26214400,
+  "max_megapixels": 40.0,
+  "page_timeout_s": 60.0
+ },
+ "dataset_name": "SYNTHETIC-ocr_holdout3-holdout",
+ "dataset_version": "0.1",
+ "manifest_sha256": "821981ee7fb7bebb58e0ad31b0061d00e3440a05bd7a249fe583772267f3bafb",
+ "ground_truth_sha256": "6c8a1cf5e5290ede584daf35b5837ad10bc3dfda8a3b5d0ef965e41e59e3035f",
+ "evaluated_at": "2026-11-28T12:56:46+00:00",
+ "bootstrap_seed": 20261128,
+ "bootstrap_resamples": 1000,
+ "tesseract": "5.3.4",
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+ "predictions_reused_from": "import-synthetic"
+}

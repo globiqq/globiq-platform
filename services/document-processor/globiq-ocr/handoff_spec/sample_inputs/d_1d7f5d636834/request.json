@@ -1,0 +1,28 @@
+{
+  "schema_version": "ocr_request/0.1",
+  "document_id": "d_1d7f5d636834",
+  "pages": [
+    {
+      "page_number": 1,
+      "image_file": "d_1d7f5d636834/p0001.png",
+      "image": {
+        "format": "png",
+        "width": 875,
+        "height": 1241,
+        "dpi": 150
+      },
+      "rotation_applied_deg": 0
+    },
+    {
+      "page_number": 2,
+      "image_file": "d_1d7f5d636834/p0002.png",
+      "image": {
+        "format": "png",
+        "width": 875,
+        "height": 1241,
+        "dpi": 150
+      },
+      "rotation_applied_deg": 0
+    }
+  ]
+}

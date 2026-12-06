@@ -1,0 +1,215 @@
+{
+ "schema_version": "ocr_response/0.1",
+ "document_id": "d_7dda193fc895",
+ "engine": {
+  "name": "tesseract",
+  "version": "5.3.4",
+  "confidence_semantics": "Tesseract 5.3.4 LSTM word confidence, 0-100 (higher = more certain; not a calibrated probability). A line's value is the lowest word confidence among its words.",
+  "low_confidence_rule": "Set on a line when the lowest Tesseract LSTM word confidence in the line is below 80 (0-100 scale), or when a second Tesseract pass reads different text at the same place (over a cleaned copy of the page; on pages flagged blurry, the line is read from a sharpened copy and checked against a differently sharpened copy), or when the line's text has a shape that OCR errors produce: a grouped number followed by a space and two digits (41.144 31), a number grouped in the other number convention than the rest of the page uses (1.380 on a page that writes 1,234.56), or a long ungrouped number in a row of two or more numbers on a page that groups thousands. The text itself is never changed. Threshold and checks chosen on synthetic development documents; not universal."
+ },
+ "pages": [
+  {
+   "page_number": 2,
+   "status": "text_found",
+   "failure": null,
+   "image": {
+    "width": 1241,
+    "height": 1754,
+    "coordinate_system": "image_pixels_top_left"
+   },
+   "quality_flags": [],
+   "blocks": [
+    {
+     "block_id": "p2-b0000",
+     "reading_order": 0,
+     "level": "line",
+     "text": "Packages",
+     "bbox": [
+      727.0,
+      190.5,
+      807.0,
+      209.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0001",
+     "reading_order": 1,
+     "level": "line",
+     "text": "Units on hand",
+     "bbox": [
+      726.5,
+      237.5,
+      866.0,
+      254.5
+     ],
+     "confidence": 95.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0002",
+     "reading_order": 2,
+     "level": "line",
+     "text": "Packed by",
+     "bbox": [
+      106.0,
+      438.5,
+      190.5,
+      456.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0003",
+     "reading_order": 3,
+     "level": "line",
+     "text": "Received by",
+     "bbox": [
+      647.5,
+      440.5,
+      747.5,
+      459.0
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0004",
+     "reading_order": 4,
+     "level": "line",
+     "text": "Thank you for your business.",
+     "bbox": [
+      528.0,
+      555.5,
+      728.0,
+      575.5
+     ],
+     "confidence": 77.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0005",
+     "reading_order": 5,
+     "level": "line",
+     "text": "Summit Partners Ltd -",
+     "bbox": [
+      291.0,
+      577.5,
+      440.0,
+      589.5
+     ],
+     "confidence": 42.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0006",
+     "reading_order": 6,
+     "level": "line",
+     "text": "158",
+     "bbox": [
+      447.5,
+      578.0,
+      471.5,
+      595.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0007",
+     "reading_order": 7,
+     "level": "line",
+     "text": "High Street - EC1A 1BB London United",
+     "bbox": [
+      476.5,
+      578.0,
+      756.5,
+      593.0
+     ],
+     "confidence": 83.0,
+     "quality_flags": [
+      "low_confidence"
+     ]
+    },
+    {
+     "block_id": "p2-b0008",
+     "reading_order": 8,
+     "level": "line",
+     "text": "-",
+     "bbox": [
+      704.0,
+      585.5,
+      705.5,
+      587.0
+     ],
+     "confidence": 90.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0009",
+     "reading_order": 9,
+     "level": "line",
+     "text": "Kingdom -",
+     "bbox": [
+      761.5,
+      579.5,
+      830.0,
+      594.0
+     ],
+     "confidence": 80.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0010",
+     "reading_order": 10,
+     "level": "line",
+     "text": "VAT GB885128445",
+     "bbox": [
+      836.5,
+      579.5,
+      968.5,
+      592.0
+     ],
+     "confidence": 86.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0011",
+     "reading_order": 11,
+     "level": "line",
+     "text": "Packing Slip SP-BL-24240",
+     "bbox": [
+      100.5,
+      1690.5,
+      279.5,
+      1710.0
+     ],
+     "confidence": 91.0,
+     "quality_flags": []
+    },
+    {
+     "block_id": "p2-b0012",
+     "reading_order": 12,
+     "level": "line",
+     "text": "Page 2/2",
+     "bbox": [
+      1080.5,
+      1693.5,
+      1149.0,
+      1712.5
+     ],
+     "confidence": 96.0,
+     "quality_flags": []
+    }
+   ]
+  }
+ ]
+}

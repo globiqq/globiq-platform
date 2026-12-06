@@ -1,0 +1,17 @@
+{
+  "schema_version": "ocr_request/0.1",
+  "document_id": "d_8664ff6dfc90",
+  "pages": [
+    {
+      "page_number": 1,
+      "image_file": "d_8664ff6dfc90/p0001.png",
+      "image": {
+        "format": "png",
+        "width": 1241,
+        "height": 1754,
+        "dpi": 150
+      },
+      "rotation_applied_deg": 0
+    }
+  ]
+}

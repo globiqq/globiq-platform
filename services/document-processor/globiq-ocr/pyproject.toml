@@ -1,0 +1,15 @@
+[project]
+name = "globiq-ocr"
+version = "0.5.0"
+description = "Offline OCR/CV component for the Globiq Document Agent"
+requires-python = ">=3.11"
+dependencies = ["opencv-python>=4.8", "numpy>=1.26", "pillow>=10", "pytesseract>=0.3.10"]
+
+[project.optional-dependencies]
+eval = ["pypdfium2>=4", "reportlab>=4"]
+charts = ["matplotlib>=3.7"]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
