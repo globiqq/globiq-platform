@@ -64,6 +64,12 @@ NO_INTENT_LOCK = ("audit", '"SELECT pg_advisory_xact_lock(hashtextextended(%s, 0
 NO_REPLAY_REQUALIFICATION_O24 = (
     "recheck", "            receipt = locked_receipt(intent)\n            requalify()\n",
     "            receipt = locked_receipt(intent)\n")
+SWALLOW_FAILED_TRANSACTION = (
+    M, '    except DatabaseError:\n        raise Unavailable("Comparison transaction unavailable") from None\n',
+    "    except DatabaseError:\n        return None\n")
+SWALLOW_PRE_TRANSACTION_FAILURE = (
+    M, '    except DatabaseError:\n        raise Unavailable("Comparison unavailable") from None\n',
+    "    except DatabaseError:\n        return None\n")
 MUTANTS = (
     ("o23_replay_attribution_unchecked", NO_ATTRIBUTION_O23, "test_tampered_history_fails_closed_o23"),
     ("o24_replay_attribution_unchecked", NO_ATTRIBUTION_O24, "test_tampered_history_fails_closed_o24"),
@@ -79,6 +85,9 @@ MUTANTS = (
     ("intent_advisory_lock_removed", NO_INTENT_LOCK, "test_concurrent_same_intent_o23"),
     ("o24_replay_requalification_removed", NO_REPLAY_REQUALIFICATION_O24,
      "test_replay_requalified_after_intent_wait_o24"),
+    ("failed_transaction_reported_as_no_effect", SWALLOW_FAILED_TRANSACTION, "test_definite_rollback_o23"),
+    ("pre_transaction_database_failure_unclassified", SWALLOW_PRE_TRANSACTION_FAILURE,
+     "test_unreachable_database_and_reconcile_only_o23"),
 )
 
 

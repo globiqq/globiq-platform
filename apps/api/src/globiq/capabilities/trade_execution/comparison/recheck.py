@@ -208,7 +208,7 @@ def _intent_payload(member, link, profile, prior, coverage, execute):
     return 1, fields
 
 
-def request_explicit_recheck(request, *, link_id, key, expected_link_revision, prior_run_id,
+def _request_explicit_recheck(request, *, link_id, key, expected_link_revision, prior_run_id,
                              expected_prior_revision, rule_id=RULE_ID, rule_version=RULE_VERSION,
                              reconcile_only=False):
     """Commit one distinct new comparison for the approved successor pair.
@@ -359,3 +359,12 @@ def request_explicit_recheck(request, *, link_id, key, expected_link_revision, p
             return respond(run, committed.audit_id)
     except DatabaseError:
         raise Unavailable("Explicit recheck transaction unavailable") from None
+
+
+
+def request_explicit_recheck(*args, **kwargs):
+    """Any database failure, including before the owning transaction starts, is Unavailable."""
+    try:
+        return _request_explicit_recheck(*args, **kwargs)
+    except DatabaseError:
+        raise Unavailable("Explicit recheck unavailable") from None

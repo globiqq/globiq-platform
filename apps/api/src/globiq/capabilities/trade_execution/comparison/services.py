@@ -867,7 +867,7 @@ def assert_link_history_consistent(link, *, operation, purpose):
         raise Unavailable("Committed command history of this link is inconsistent") from None
 
 
-def request_comparison(request, *, link_id, key, expected_link_revision,
+def _request_comparison(request, *, link_id, key, expected_link_revision,
                        rule_id=RULE_ID, rule_version=RULE_VERSION, reconcile_only=False,
                        mapping_ref=link_authority.MAPPING, pair_ref=None):
     """Commit one immutable demo comparison with the owning link's rights and O35 guard."""
@@ -988,3 +988,12 @@ def request_comparison(request, *, link_id, key, expected_link_revision,
             return disclose(run, committed)
     except DatabaseError:
         raise Unavailable("Comparison transaction unavailable") from None
+
+
+
+def request_comparison(*args, **kwargs):
+    """Any database failure, including before the owning transaction starts, is Unavailable."""
+    try:
+        return _request_comparison(*args, **kwargs)
+    except DatabaseError:
+        raise Unavailable("Comparison unavailable") from None

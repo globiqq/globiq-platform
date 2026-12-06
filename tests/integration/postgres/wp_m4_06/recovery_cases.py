@@ -33,7 +33,7 @@ from django.db import DatabaseError, OperationalError, connection, connections, 
 
 from commit_relay import COMMITTED_UNACKNOWLEDGED, DROPPED_BEFORE_SERVER, CommitRelay, through
 from globiq.capabilities.trade_execution.cases.services import UnresolvedIntent
-from globiq.capabilities.trade_execution.comparison import recheck, services as comparison
+from globiq.capabilities.trade_execution.comparison import freshness, recheck, services as comparison
 from globiq.capabilities.trade_execution.comparison.models import ComparisonRun
 from globiq.platform.audit.intents import IntentConflict, intent_key_digest
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
@@ -285,8 +285,9 @@ class RecoveryCases(RecheckCases):
         connection.close()
         connection.settings_dict["PORT"] = str(closed_port)
         try:
-            # F8: nothing is claimed. The command fails and writes nothing.
-            self.raised((Unavailable, DatabaseError), scene.call, key=key, reconcile_only=True)
+            # F8: the recovery contract answers Unavailable and claims neither outcome.
+            self.raised(Unavailable, scene.call, key=key, reconcile_only=True)
+            self.raised(Unavailable, scene.call, key=key)
         finally:
             connection.close()
             connection.settings_dict["PORT"] = original
@@ -316,8 +317,14 @@ class RecoveryCases(RecheckCases):
             self.assertEqual(second, scene.ack)
             self.assertEqual(self.effects(scene), (before[0] + 1, before[1] + 1))
         else:
-            self.not_run("T06_o23_other_actor_namespace",
-                         "the approved O23 evidence defines one execution actor; no second O23 actor is qualified")
+            # The approved O23 evidence qualifies one execution actor. A second member who
+            # holds no O23 right cannot use the same key to reach or learn the first result.
+            other = self.session("requester")
+            self.raised(Denied, scene.call, key=key, request=other)
+            self.assertEqual(self.effects(scene), before)
+            self.not_run("T06_o23_second_qualified_actor",
+                         "no second O23 execution actor is qualified by the approved artifacts; "
+                         "unauthorized-actor isolation only")
         evidence("intent_conflicts", kind=kind, effects=self.effects(scene))
 
     # ------------------------------------------------------ T07 current rights
@@ -434,6 +441,32 @@ class RecoveryCases(RecheckCases):
 
     # --------------------------------------------------- T04 reconcile-only
 
+    def case_superseded_version(self, kind):
+        """T14: a replay never presents a superseded comparison as current."""
+        scene = self.scene(kind, disclose=True)
+        key = str(uuid4())
+        first = scene.call(key=key)
+        run = self.link_runs(scene)[0]
+        effects = self.effects(scene)
+        if kind == "o23":
+            self.successor()
+            self.assertEqual(self.assess(run), freshness.STALE)
+            try:
+                replay = scene.call(key=key)
+            except (Denied, Unavailable) as exc:
+                replay = type(exc).__name__
+            if isinstance(replay, dict):
+                # Only a derived, non-current state may be shown for the superseded run.
+                self.assertEqual(replay["freshness"], freshness.STALE)
+            self.assertEqual(first["freshness"], freshness.CURRENT)
+            evidence("superseded_version", kind=kind, replay=replay if isinstance(replay, str) else "DISCLOSED_STALE")
+        else:
+            self.assertEqual(first["freshness"], freshness.CURRENT)
+            self.not_run("T14_o24_superseded_successor",
+                         "no approved third version exists to supersede the successor; the prior-run staleness is "
+                         "covered by the unchanged WP-M4-02 cases")
+        self.assertEqual(self.effects(scene), effects)
+
     def case_reconcile_only(self, kind):
         scene = self.scene(kind)
         key = str(uuid4())
@@ -547,3 +580,4 @@ for _name in ("lost_acknowledgement", "definite_rollback", "ambiguous_commit_com
               "replay_requires_current_authority", "tampered_history_fails_closed", "orphan_guard",
               "reconcile_only", "concurrent_same_intent", "replay_requalified_after_intent_wait"):
     _generate(_name)
+_generate("superseded_version")
