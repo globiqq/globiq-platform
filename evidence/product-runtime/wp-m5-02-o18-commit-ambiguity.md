@@ -23,16 +23,22 @@ The hosted worker workflow provides Ubuntu 24.04, CPython 3.12, Django 5.2.19 an
 
 ## Verification inventory
 
-| Case | Required observation | Status at initial commit |
+| Case | Required observation | Hosted implementation result |
 | --- | --- | --- |
-| `test_o18_reconciles_committed_result_after_commit_ack_loss` | Real `execute()` exception, exact backend settled, one complete O18 result, original O16 and custody unchanged, fresh reconciliation and zero producer calls | NOT_RUN |
-| `test_o18_recovers_after_unforwarded_commit_and_qualified_reclaim` | Real `execute()` exception, exact backend settled, unchanged claimed snapshot, fresh reconciliation, database-clock eligibility, stale generation denied and one replacement-generation result | NOT_RUN |
-| M01 | Scoped verifier bypass detected with a synthetic read seam, restored verifier rejects the seam and ordinary reconciliation succeeds, persisted history unchanged | NOT_RUN |
-| Worker and namespace regressions | Existing 12 methods in each intended job, two new methods in the dedicated worker job only, migration 0011 lifecycle and cleanup | Final-head NOT_RUN |
+| `test_o18_reconciles_committed_result_after_commit_ack_loss` | Real `execute()` exception, exact backend settled, one complete O18 result, original O16 and custody unchanged, fresh reconciliation and zero producer calls | PASS |
+| `test_o18_recovers_after_unforwarded_commit_and_qualified_reclaim` | Real `execute()` exception, exact backend settled, unchanged claimed snapshot, fresh reconciliation, database-clock eligibility, stale generation denied and one replacement-generation result | PASS |
+| M01 | Scoped verifier bypass detected with a synthetic read seam, restored verifier rejects the seam and ordinary reconciliation succeeds, persisted history unchanged | DETECTED AND RESTORED |
+| Worker and namespace regressions | Existing 12 methods in each intended job, two new methods in the dedicated worker job only, migration 0011 lifecycle and cleanup | PASS |
 
 The executor stays on its existing SCRAM login and effective role, separate from the dispatcher. The relay is disarmed for the source read and armed after the real O18 audit and receipt write. Backend settlement and scoped durable row observations establish the fault result. M01 is an in-memory verifier probe with no persisted corruption.
 
-Local PostgreSQL verification is BLOCKED_ENV because the runner requires GitHub-hosted synthetic Linux. Hosted outcomes, commit and tested-merge identities belong in the PR with the corresponding job links once observed.
+On implementation head `fa9b520873ee2cf44011c2af07cb11519a710711` and tested merge `2fa9633b696b909a2226b0833626f416065994e9`, the [worker job](https://github.com/globiqq/globiq-platform/actions/runs/47663907497/job/146127527273) ran 12 existing methods in 31.479 seconds and two new methods in 14.797 seconds. No methods failed or skipped. The [namespace and no-egress job](https://github.com/globiqq/globiq-platform/actions/runs/47663907497/job/146127527016) ran its existing 12 methods in 92.918 seconds with zero new methods. Both jobs reported empty cleanup error lists. The dedicated worker job verified the hosted fixture and relay pins. It proved clean migration 0011 application, no model drift, empty reversal/reapplication, predecessor preservation and populated reversal refusal.
+
+- F5 forwarded the exact COMMIT after disconnecting the executor and withheld the reply. The actual Django and psycopg errors were both `OperationalError`, with no SQLSTATE. Target backend 1982 settled and independent observer 1991 verified generation 1, a revision-2 attempt, 12 exact scoped candidates and one each of O18 audit, receipt and execution-evidence rows. Fresh reconciliation returned COMPLETED without producer calls or duplicate effects.
+- F6 withheld the exact COMMIT and produced the same error classes. Target backend 2119 settled and observer 2128 verified zero O18 effects and the unchanged claimed snapshot. Fresh reconciliation returned LEASED. Database-clock eligibility was reached under the effective 10-second lease, 1-second backoff and three-attempt limit. The stale generation produced `IntentConflict`. Generation 2 committed the single complete result.
+- Both result snapshots verified the service actor, absent human membership attribution, exact O16 linkage, resource and revision, expected intent and result digests, and unchanged source custody and historical scope. M01 detected the scoped verifier bypass, restored the guard and preserved persisted history.
+
+Local `git diff --check`, 29 documentation checker tests and the six Docs Integrity scripts passed. The existing reference harness exited 0 with the recorded contract limitation and the Windows symlink skip. Local product verification remains BLOCKED_ENV because the runner requires GitHub-hosted synthetic Linux. See the implementation [Backend Harness](https://github.com/globiqq/globiq-platform/actions/runs/47663907497) and [Docs Integrity](https://github.com/globiqq/globiq-platform/actions/runs/47663907493). The PR records CI for the documentation closeout head separately.
 
 The [first hosted worker start](https://github.com/globiqq/globiq-platform/actions/runs/47663756485/job/146126965868) on head `930af641682715e9b1b183419d612680019de0c0` reported an `ImportError` before any worker method ran. The runner placed WP-M5-01 first on the import path, and both packages use the name `recovery_cases.py`. The worker runner now selects its own file by exact path. F5, F6 and M01 remained NOT_RUN on that attempt.
 
