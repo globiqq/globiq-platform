@@ -77,6 +77,29 @@ class MissingComponents(TempRepo):
             self.assertEqual(report["baseline"]["nlp_root"], "services/document-processor/" + name)
 
 
+class HttpSurface(TempRepo):
+    """DISC-05 reports the actual routes: no review route is a GAP; a review route is never assumed to be safe or complete."""
+
+    def urls(self, *paths):
+        lines = ["from django.urls import path", "urlpatterns = ["] + ['    path("%s", None),' % p for p in paths] + ["]", ""]
+        body = chr(10).join(lines)
+        write(self.tmp, cr.BACKEND_SRC + "/globiq/capabilities/trade_execution/x/urls.py", body)
+
+    def test_no_review_route_is_a_gap(self):
+        self.urls("trade-cases", "document-uploads/<uuid:upload_id>/commit")
+        c = by_id(cr.build_report(self.tmp, [], [], head=None))["DISC-05"]
+        self.assertEqual(c["status"], "GAP")
+        self.assertTrue(any("no HTTP route exists" in f for f in c["findings"]))
+
+    def test_a_review_route_is_reported_but_not_judged(self):
+        self.urls("trade-cases", "comparison-runs/<uuid:run_id>/revisions/<int:revision>/detail")
+        c = by_id(cr.build_report(self.tmp, [], [], head=None))["DISC-05"]
+        self.assertEqual(c["status"], "NOT_VERIFIED")
+        self.assertNotEqual(c["status"], "PASS")
+        self.assertTrue(any("comparison-runs" in f for f in c["findings"]))
+        self.assertTrue(any("does not assess its authorization" in f for f in c["findings"]))
+
+
 class PolicyGates(TempRepo):
     """4. Unapproved policy decisions remain blocked."""
 
@@ -322,7 +345,9 @@ class ExpectedContracts(unittest.TestCase):
             self.assertEqual(checks[cid]["status"], "PASS", cid)
         self.assertTrue(any("out-0.1" in f for f in checks["DISC-01"]["findings"]))
         self.assertTrue(any("cmp-0.1" in f for f in checks["DISC-02"]["findings"]))
-        self.assertEqual(checks["DISC-05"]["status"], "GAP")
+        # The HTTP surface changes as the Backend evolves (Phase 03 added read routes); the tool must report whichever is true.
+        self.assertIn(checks["DISC-05"]["status"], ("GAP", "NOT_VERIFIED"))
+        self.assertTrue(any("routes found" in f for f in checks["DISC-05"]["findings"]))
 
     def test_bundled_fixtures_are_unmodified_cmp_results(self):
         listed = sorted(n for n in os.listdir(FIXTURES) if n.endswith(".cmp.json"))
