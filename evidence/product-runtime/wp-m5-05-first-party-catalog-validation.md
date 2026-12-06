@@ -111,3 +111,71 @@ Hosted execution used the additive step in the existing locked Backend Harness j
 [Backend Harness 47634269152](https://github.com/globiqq/globiq-platform/actions/runs/47634269152) passed 32/32 jobs and [Docs Integrity 47634269160](https://github.com/globiqq/globiq-platform/actions/runs/47634269160) passed on the implementation head. These are historical run identifiers for that exact head. Documentation-head CI is tracked separately on [Draft PR #84](https://github.com/globiqq/globiq-platform/pull/84/checks). The existing reference runner and PostgreSQL regressions retain their own evidence classifications.
 
 Exactly eight authorized paths are in scope: the validator, its harness test, the three unchanged fixtures, their local Git attributes, the additive Backend Harness step and this record. Local execution is EXECUTED_PRODUCT for the offline validator component only. Producer authority is NOT_GRANTED, private staging NOT_IMPLEMENTED, actual data import NOT_AUTHORIZED, O37–O40 NOT_RUN, and publisher compatibility UNVERIFIED_BY_THIS_SLICE. Full WP-M5-05 and WP-M5-01 acceptance remain PENDING. L-019 stays NOT_QUALIFIED / BLOCKED_POLICY. ADR-11 stays RECOMMENDED_SCOPE_GATED. Independent human review is NOT_PERFORMED. Engineering human QA is NOT_PERFORMED and waived only within L-045/W-002. Publication, real suppliers or offers, external egress, transactions and deployment remain outside scope.
+
+## Advisory evidence corrections
+
+### F01 — Reviewed hosted checkpoint
+
+The historical implementation run above remains a separate execution. The subsequent reviewed head `1d860d1152f94e4f48e3041c51372729217ffe0c` tested merge `3be896aeabb52411f443587cd87b88e158e136dd`. [Backend Harness 47644906387](https://github.com/globiqq/globiq-platform/actions/runs/47644906387) passed 32/32 and [Docs Integrity 47644906343](https://github.com/globiqq/globiq-platform/actions/runs/47644906343) passed. The [hosted component log](https://github.com/globiqq/globiq-platform/actions/runs/47644906387/job/146067484979) shows CPython 3.12.3 and four normal and three mutation unittest methods passed in 0.016 seconds, with zero failures, errors or skips. The 61 registered variant outcomes comprise 58 expected rejections and three successful boundary variants (P11, P13 and P17). All three raw fixture pins were verified in hosted test setup. The targeted purity guards passed, and all three mutants were killed and restored.
+
+The advisory correction creates a separate documentation head. Its CI was pending when this record was written. See the [PR checks](https://github.com/globiqq/globiq-platform/pull/84/checks).
+
+### F02 — Result contract and evaluation order
+
+`validate_catalog` checks the following in order. The result columns are integrity, structure and semantics respectively. `reason` is an internal rejection code. The authority dimensions `source_rights`, `producer_authority`, and `publication_eligibility` are always `NOT_ASSESSED`.
+
+| Stage | Failure result | Actual rejection codes from this stage |
+| --- | --- | --- |
+| 1. Check manifest byte limit, exact artifact membership and artifact byte limit | FAIL / NOT_ASSESSED / NOT_ASSESSED | `manifest_byte_limit`, `artifact_membership`, `artifact_byte_limit` |
+| 2. Verify independent manifest digest and expected release identity format | FAIL / NOT_ASSESSED / NOT_ASSESSED | `manifest_digest_mismatch`, `expected_release_identity` |
+| 3. Decode and structurally validate the manifest | NOT_ASSESSED / FAIL / NOT_ASSESSED | `bom`, `invalid_utf8`, `nesting_limit`, `invalid_json`, `duplicate_key`, `non_finite_number`, `unsupported_number`, `object_fields`, `field_type`, `fixture_schema_version`, `artifact_count`, `artifact_name`, `declared_byte_count`, `declared_artifact_digest` |
+| 4. Verify declared artifact byte count and digest | FAIL / NOT_ASSESSED / NOT_ASSESSED | `artifact_size_mismatch`, `artifact_digest_mismatch` |
+| 5. Decode and structurally validate cards | PASS / FAIL / NOT_ASSESSED | `bom`, `invalid_utf8`, `nesting_limit`, `invalid_json`, `duplicate_key`, `non_finite_number`, `unsupported_number`, `object_fields`, `field_type`, `collection_limit` |
+| 6. Validate semantics and release binding | PASS / PASS / FAIL | `manifest_release_identity`, `artifact_release_identity`, `manual_fixture_version`, `synthetic_flag`, `intended_use`, `provenance_origin`, `external_trade_observations`, `publisher_records_used`, `trade_derivation`, `synthetic_identity`, `duplicate_supplier`, `duplicate_product`, `fictional_label`, `verified_supplier`, `supplier_geography`, `goods_origin`, `association_release_identity`, `supplier_reference`, `product_reference`, `duplicate_association` |
+
+A passing result for all three has no rejection reason. Integrity represents the complete package. A malformed or structurally invalid manifest can produce `NOT_ASSESSED / FAIL / NOT_ASSESSED` after the trusted manifest digest has matched because the artifact binding is still unverified. These dimensions and reasons are component results and carry no canonical O37 state or authority.
+
+### F03 — Geography and provenance
+
+The supplier location check accepts a two-uppercase-letter format. The synthetic market check enforces identifier syntax and the `syn-market-` prefix. Neither runs a country or market registry check or establishes a geographical mapping. The fixture envelope requires goods origin to remain null with status `UNKNOWN`. The component checks the consistency of claims against that envelope. It does not establish the real-world truth of authorship, provenance, ownership or rights. Actual publisher schema compatibility and real-world geography qualification were outside execution.
+
+### F04 — Test boundaries and mutations
+
+P11 and P13 pass complete validation at the exact manifest and artifact byte limits. P17 passes with escaped string content containing brackets. P15 reaches the independent unknown-field guard at the exact depth limit and P16 reaches `nesting_limit` above it. P18–P20 reach duplicate supplier, product or association guards at the exact collection limit. P21–P23 reach `collection_limit` above it. These paths provide no fully valid multi-record suite.
+
+F02 uses an empty label. A separate nonempty incorrect-label variant was not executed. F03 changes the product flag. The suite did not execute dedicated negative variants for every synthetic flag location. Inspection establishes which guards exist. Executed variants establish the tested cases. Property-based testing, fuzzing and production-scale benchmarks are `NOT_RUN`.
+
+| Mutation | Patched function | Oracle and reason | Observed result |
+| --- | --- | --- | --- |
+| M01 | `_verify_artifact_digest` | I03, `artifact_digest_mismatch` | KILLED — RESTORED |
+| M02 | `_verify_association_release` | R03, `association_release_identity` | KILLED — RESTORED |
+| M03 | `_verify_derivation` | F09, `trade_derivation` | KILLED — RESTORED |
+
+With each targeted guard temporarily bypassed, its selected invalid variant returned the complete positive outcome and the intended negative assertion failed. The original behavior and passing positive fixture were checked after each restoration. Comprehensive mutation coverage was `NOT_RUN`.
+
+### F05 — Purity verification ceiling
+
+The harness guards `builtins.open`, `io.open`, `os.open`, `os.listdir`, `socket.socket`, `socket.create_connection` and `sqlite3.connect`, with Django and psycopg imports blocked during invocation. It calls the actual validator on valid bytes and I03 tampered bytes. Static import inspection records `dataclasses`, `hashlib`, `json` and `re`. This is targeted side-effect verification. It does not establish process-level sandboxing, arbitrary code execution protection, coverage of every I/O mechanism or safety of future callers. Repeatability and unchanged input do not prove durable idempotency, transaction recovery or persistent reconciliation.
+
+## Proposed residual register
+
+These are coverage limits, open gates and integration requirements for separate Founder review. The advisory review demonstrated no product defect requiring product modification.
+
+| ID | Proposed residual |
+| --- | --- |
+| RR-01 | Validation is limited to the reviewed first-party fixture envelope. |
+| RR-02 | Complete ISO country and market registry qualification `NOT_VERIFIED`. |
+| RR-03 | Exact collection limits were exercised with duplicates. Full valid multi-record qualification is unverified. |
+| RR-04 | Dedicated semantic negatives do not cover every field location. |
+| RR-05 | Three targeted mutants were executed. Comprehensive mutation coverage `NOT_RUN`. |
+| RR-06 | Property-based tests, fuzzing and production-scale benchmarks `NOT_RUN`. |
+| RR-07 | Targeted purity checks leave exhaustive process isolation unverified. |
+| RR-08 | Durable idempotency and transaction recovery remain unverified. |
+| RR-09 | AI/Data publisher schema compatibility `UNVERIFIED_BY_THIS_SLICE`. |
+| RR-10 | Actual dataset provenance and source-rights qualification pending under L-019. |
+| RR-11 | Producer authority `NOT_GRANTED`. GQ-15 and L2 remain applicable. |
+| RR-12 | Private persistent staging `NOT_IMPLEMENTED`. O37–O40 `NOT_RUN`. |
+| RR-13 | Independent human review `NOT_PERFORMED`. Human engineering QA is waived only within applicable L-045/W-002 scope. |
+| RR-14 | Full WP-M5-05 acceptance `PENDING`. ADR-11 stays `RECOMMENDED_SCOPE_GATED`. |
+| RR-15 | G10-11 remains open, WP-G-05 remains gated, and downstream qualification/publication remains unauthorized. |
+| RR-16 | Operational and production qualification remain absent. PR #83's shared workflow changes require reassessment if merged. |
