@@ -117,3 +117,22 @@ These are proposed for later Founder acceptance. They describe coverage, open qu
 ## Acceptance ceiling
 
 Partial synthetic engineering scope. Independent review is NOT_PERFORMED. Human QA is NOT_PERFORMED — WAIVED_FOR_SCOPE where L-045 applies. Full WP-M5-01 remains pending. Provider qualification, operational custody, original evidence rights, public O15, original document delivery, presigned handles, retention and legal holds, production restoration and disaster recovery remain open or NOT_RUN. S10-ADR-06 remains RECOMMENDED_UNVALIDATED.
+
+## Founder-accepted correction checkpoint and closure
+
+On 2026-12-06 (Africa/Cairo), the Founder accepted the bounded synthetic storage recovery slice at `984fdd04edd8bef44621ca83be55f715385fc379` as `PARTIAL_ENGINEERING_SLICE_ACCEPTED_WITH_LIMITATIONS` and authorized documentation closure. The original scoped GO and separate BA-M501-01 amendment are recorded in L-091 and L-092. L-093 records Founder verification of AI-assisted evidence, L-094 records the bounded risk acceptance, and L-095 records partial slice acceptance. [Approval Ledger](../../docs/10-backend-implementation/source-of-truth/APPROVAL_LEDGER.md)
+
+The accepted checkpoint tested merge `0b3d8217b83e32a16a75f80fea4bfa7ac958a001` against effective baseline `2ea8f5e5ca13aeb23c514afd9ddb02ef4b77e113`. [Backend Harness 47625779275](https://github.com/globiqq/globiq-platform/actions/runs/47625779275) passed 32/32 jobs. [Docs Integrity 47625779171](https://github.com/globiqq/globiq-platform/actions/runs/47625779171) passed. The [storage job 146006780201](https://github.com/globiqq/globiq-platform/actions/runs/47625779275/job/146006780201) passed 13/13 existing tests in 6.729 seconds and 4/4 recovery tests in 3.959 seconds. No failures, errors, skips or cleanup errors were reported. Both concrete mutants were killed by the assertions in F02 and restored. The four omitted candidates remain `NOT_RUN` for the recorded reasons. All three hosted fixture pins matched. Migration 0010 clean apply, model-drift check, empty reversal and reapplication, predecessor preservation and populated-history reversal refusal passed.
+
+| Case | Restricted role and backend PID | Server outcome | Post-fault to final counts | Reconciliation |
+| --- | --- | --- | --- | --- |
+| F5-SEAL | globiq_private_storage_custodian, 616 | Committed | 0/0/1/1 to 0/0/1/1 | SEALED. Original-key reconcile-only recovered the existing seal. |
+| F6-SEAL | globiq_private_storage_custodian, 714 | Uncommitted | 0/0/0/0 to 0/0/1/1 | QUARANTINED. Original lookup was unresolved and unqualified publication denied. Qualified same-key retry sealed the original object. |
+| F5-O13 | globiq_m2_runner, 569 | Committed | 1/1/1/1 to 1/1/1/1 | COMMITTED. Original-key replay retained the exact version. Missing or revoked evidence authority denied handoff. Current independent qualification permitted exact internal JSON. |
+| F6-O13 | globiq_m2_runner, 667 | Uncommitted | 0/0/0/0 to 1/1/1/1 | SEALED. Original lookup was unresolved and handoff denied. Explicit qualified same-key retry published once. |
+
+Counts are documents / versions / operation audits / receipts. Each internal caller received `OperationalError`, and the independent observer confirmed the outcome after backend settlement. All four passed identity, complete file-state, digest, size and byte-preservation assertions for 2,255 approved IV-01 bytes. The F03 attribution limits and F04 coverage ceilings still apply.
+
+The Founder accepted all sixteen residuals in the preceding register solely for this synthetic engineering slice. L-094 preserves the complete accepted list. ChatGPT reviewed the repository and hosted evidence and did not independently execute the tests. Independent human review remains `NOT_PERFORMED`. Human engineering QA remains `NOT_PERFORMED` and waived for scope only where L-045/W-002 applies. Local PostgreSQL remains `BLOCKED_ENV`.
+
+Full WP-M5-01, the five deferred QA areas beyond this evidence, and M5 acceptance remain pending. No new WP-M5-02 prerequisite acceptance applies. ADR-06 remains `RECOMMENDED_UNVALIDATED`. Founder manual merge is pending. Closure-head CI was pending when this record was written. The accepted execution above is separate from the closure-head run, and post-merge verification remains pending. [PR checks](https://github.com/globiqq/globiq-platform/pull/81/checks)
