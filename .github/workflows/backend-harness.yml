@@ -795,6 +795,54 @@ jobs:
         env:
           LATE_PROVENANCE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
 
+  product-recovery-m4-06:
+    name: product-recovery-m4-06
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GLOBIQ_ENV: ci-synthetic
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install pinned product wheels
+        run: |
+          python3 -c 'import platform, sys; sys.exit(0 if sys.version_info[:2] == (3, 12) and platform.machine() == "x86_64" else "BLOCKED_ENV: expected CPython 3.12 x86_64")'
+          python3 -m venv "$RUNNER_TEMP/wp-m4-06"
+          "$RUNNER_TEMP/wp-m4-06/bin/pip" install --disable-pip-version-check --no-input \
+            --require-hashes --no-deps --only-binary :all: -r apps/api/requirements.lock
+          "$RUNNER_TEMP/wp-m4-06/bin/pip" check
+
+      - name: Verify idempotency recovery on disposable PostgreSQL
+        run: |
+          set -o pipefail
+          printf 'Checkout %s; PR head %s\n' "$GITHUB_SHA" "$RECOVERY_HEAD"
+          "$RUNNER_TEMP/wp-m4-06/bin/python" tests/integration/postgres/wp_m4_06/run.py \
+            --run-id "${{ github.run_id }}_${{ github.run_attempt }}" 2>&1 | tee "$RUNNER_TEMP/wp-m4-06.log"
+        env:
+          RECOVERY_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Publish the run evidence as annotations
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          level = "notice" if os.environ["JOB_STATUS"] == "success" else "error"
+          text = open(os.path.join(os.environ["RUNNER_TEMP"], "wp-m4-06.log"), errors="replace").read()
+          text = re.sub(r"\x1b\[[0-9;]*m", "", text)
+          keep = [line for line in text.splitlines() if line.startswith(("{", "Ran ", "OK", "FAILED", "FAIL:", "ERROR:", "Assertion", "Work "))
+                  or "Error" in line]
+          text = "\n".join(keep)[-60000:]
+          for number in range(0, len(text), 6000):
+              chunk = text[number:number + 6000].replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+              print(f"::{level} title=wp-m4-06 evidence {number // 6000}::{chunk}")
+          PY
+
   product-demo-comparison:
     name: product-demo-comparison
     runs-on: ubuntu-24.04
