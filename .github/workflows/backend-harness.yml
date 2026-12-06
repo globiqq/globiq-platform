@@ -825,16 +825,22 @@ jobs:
         env:
           RECOVERY_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
 
-      - name: Publish the failure excerpt as annotations
-        if: failure()
+      - name: Publish the run evidence as annotations
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
           python3 - <<'PY'
           import os, re
+          level = "notice" if os.environ["JOB_STATUS"] == "success" else "error"
           text = open(os.path.join(os.environ["RUNNER_TEMP"], "wp-m4-06.log"), errors="replace").read()
-          text = re.sub(r"\x1b\[[0-9;]*m", "", text)[-30000:]
-          for number in range(0, len(text), 3000):
-              chunk = text[number:number + 3000].replace("%", "%25").replace("\r", "").replace("\n", "%0A")
-              print(f"::error title=wp-m4-06 log {number // 3000}::{chunk}")
+          text = re.sub(r"\x1b\[[0-9;]*m", "", text)
+          keep = [line for line in text.splitlines() if line.startswith(("{", "Ran ", "OK", "FAILED", "FAIL:", "ERROR:", "Assertion", "Work "))
+                  or "Error" in line]
+          text = "\n".join(keep)[-60000:]
+          for number in range(0, len(text), 6000):
+              chunk = text[number:number + 6000].replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+              print(f"::{level} title=wp-m4-06 evidence {number // 6000}::{chunk}")
           PY
 
   product-demo-comparison:

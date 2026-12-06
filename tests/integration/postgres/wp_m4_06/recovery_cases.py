@@ -521,6 +521,16 @@ class RecoveryCases(RecheckCases):
                 self.assertTrue(entered.wait(30))
                 second = pool.submit(run, "waiter")
                 waiters = self.blocked_pids(pids["holder"], second)
+                # The wait must be on this actor/key's own intent lock, not merely on a later lock.
+                lock = f"globiq.audit.intent:{self.actor_of(scene)}:{intent_key_digest(key)}"
+                with connections["custody"].cursor() as cursor:
+                    cursor.execute(
+                        "SELECT count(*) FROM pg_locks l, (SELECT hashtextextended(%s, 0) AS h) k "
+                        "WHERE l.pid = ANY(%s) AND NOT l.granted AND l.locktype = 'advisory' "
+                        "AND l.classid::bigint = ((k.h >> 32) & 4294967295) AND l.objid::bigint = (k.h & 4294967295)",
+                        (lock, sorted(waiters)))
+                    intent_waits = cursor.fetchone()[0]
+                self.assertEqual(intent_waits, 1)
             finally:
                 release.set()
             first.result(timeout=60)
