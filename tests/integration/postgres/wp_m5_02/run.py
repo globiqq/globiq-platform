@@ -100,6 +100,14 @@ def exercise(cluster, root, staging):
     )
     from source_cases import SourceCases, seed
 
+    recovery = None
+    if os.environ.get("GLOBIQ_WP_M5_04_NAMESPACE_PROOF") != "1":
+        recovery_spec = spec_from_file_location("wp_m5_02_recovery_cases", HERE / "recovery_cases.py")
+        recovery = module_from_spec(recovery_spec)
+        recovery_spec.loader.exec_module(recovery)
+        recovery.RecoveryCases.relay_module = recovery.verified_relay()
+        print(json.dumps({"o18_commit_relay_sha256": recovery.RELAY_SHA256}), flush=True)
+
     fixture_dir = identity_runner.ROOT / "tests/fixtures/synthetic/invoice_pl"
     for fixture_id in FIXTURES:
         name = f"{fixture_id}.content.json"
@@ -129,7 +137,7 @@ def exercise(cluster, root, staging):
         call_command("makemigrations", check_changes=True, dry_run=True, interactive=False)
         call_command("migrate", interactive=False, verbosity=0)
         names = unittest.defaultTestLoader.getTestCaseNames(WorkerCases)
-        WorkerCases.fixtures = seed(names)
+        WorkerCases.fixtures = seed([*names, *recovery.METHODS] if recovery is not None else names)
         for role, runner, provision in (
             (case_authority.CUSTODIAN, case_runner, case_runner.setup_roles),
             (document_authority.CUSTODIAN, intake_runner, intake_runner.setup_role),
@@ -185,8 +193,15 @@ def exercise(cluster, root, staging):
             result = unittest.TextTestRunner(verbosity=2).run(
                 unittest.defaultTestLoader.loadTestsFromTestCase(WorkerCases),
             )
-        need(result.wasSuccessful() and not result.skipped and result.testsRun == len(names),
-             "A mandatory worker case failed, skipped or did not run")
+            need(result.wasSuccessful() and not result.skipped and result.testsRun == len(names),
+                 "A mandatory worker case failed, skipped or did not run")
+            if recovery is not None:
+                recovery_result = unittest.TextTestRunner(verbosity=2).run(
+                    unittest.TestSuite(recovery.RecoveryCases(name) for name in recovery.METHODS),
+                )
+                need(recovery_result.wasSuccessful() and not recovery_result.skipped
+                     and recovery_result.testsRun == len(recovery.METHODS),
+                     "A mandatory O18 commit-fault case failed, skipped or did not run")
 
         switch(migrator, MIGRATOR, endpoint)
         models = (*predecessors, ExtractionJob, ExtractionWorker, ExtractionWorkerGrant, ExtractionExecutionEvidence,
@@ -203,6 +218,7 @@ def exercise(cluster, root, staging):
         print("Migration 0011: populated reversal refused and history preserved", flush=True)
         print(json.dumps({
             "wp": "WP-M5-02", "delivery": "PARTIAL_ENGINEERING_SLICE", "passed": result.testsRun,
+            **({"commit_fault_methods_passed": recovery_result.testsRun} if recovery is not None else {}),
             "evidence_class": "EXECUTED_PRODUCT",
             "not_run": ["providers, external queues, real data, production SLAs",
                         "public worker ingress, human QA, full Stage 11"],
