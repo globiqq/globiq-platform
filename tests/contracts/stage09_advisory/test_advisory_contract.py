@@ -480,7 +480,7 @@ class ConstantsAndPurity(unittest.TestCase):
 
     def test_the_package_is_pure(self):
         forbidden = {"socket", "http", "urllib", "requests", "ssl", "sqlite3", "psycopg", "django", "rest_framework", "globiq",
-                     "subprocess", "os", "datetime", "time", "random", "uuid", "secrets", "openai", "anthropic"}
+                     "subprocess", "os", "datetime", "time", "random", "secrets", "openai", "anthropic"}
         for path in glob.glob(os.path.join(CONTRACT_DIR, "*.py")):
             with open(path, encoding="utf-8") as fh:
                 tree = ast.parse(fh.read())
@@ -491,6 +491,12 @@ class ConstantsAndPurity(unittest.TestCase):
                 elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
                     names.add(node.module.split(".")[0])
             self.assertFalse(names & forbidden, (os.path.basename(path), names & forbidden))
+            # Identifiers may be parsed (UUID) but never generated.
+            generators = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)} | {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+            self.assertFalse(generators & {"uuid1", "uuid3", "uuid4", "uuid5"}, os.path.basename(path))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom) and node.module == "uuid":
+                    self.assertEqual([a.name for a in node.names], ["UUID"], os.path.basename(path))
 
     def test_the_stage08_contract_and_phase01_fixtures_are_not_modified_by_this_work(self):
         self.assertTrue(os.path.isdir(PHASE01_FIXTURES))
