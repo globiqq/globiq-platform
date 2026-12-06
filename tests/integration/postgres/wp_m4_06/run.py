@@ -82,7 +82,7 @@ MUTANTS = (
     ("o23_command_receipt_not_recorded", NO_RECEIPT_O23, "test_lost_acknowledgement_o23"),
     ("o24_command_receipt_not_recorded", NO_RECEIPT_O24, "test_lost_acknowledgement_o24"),
     ("intent_payload_comparison_removed", NO_PAYLOAD_COMPARISON, "test_intent_conflicts_o23"),
-    ("intent_advisory_lock_removed", NO_INTENT_LOCK, "test_concurrent_same_intent_o23"),
+    ("intent_advisory_lock_removed", NO_INTENT_LOCK, "test_isolated_intent_lock_o23"),
     ("o24_replay_requalification_removed", NO_REPLAY_REQUALIFICATION_O24,
      "test_replay_requalified_after_intent_wait_o24"),
     ("failed_transaction_reported_as_no_effect", SWALLOW_FAILED_TRANSACTION, "test_definite_rollback_o23"),

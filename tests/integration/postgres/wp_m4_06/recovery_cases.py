@@ -21,7 +21,9 @@ guard fails an assertion instead of surfacing as an unrelated error.
 """
 
 from concurrent.futures import ThreadPoolExecutor
+import inspect
 import json
+import re
 import socket
 from threading import Event
 from time import monotonic, sleep
@@ -37,6 +39,7 @@ from globiq.capabilities.trade_execution.comparison import freshness, recheck, s
 from globiq.capabilities.trade_execution.comparison.models import ComparisonRun
 from globiq.platform.audit.intents import IntentConflict, intent_key_digest
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
+from globiq.platform.audit import services as audit_services
 from globiq.platform.audit.services import Unavailable
 from globiq.platform.authorization import comparison_authority, link_authority, recheck_authority
 from globiq.platform.identity.membership.models import Membership
@@ -521,24 +524,88 @@ class RecoveryCases(RecheckCases):
                 self.assertTrue(entered.wait(30))
                 second = pool.submit(run, "waiter")
                 waiters = self.blocked_pids(pids["holder"], second)
-                # The wait must be on this actor/key's own intent lock, not merely on a later lock.
-                lock = f"globiq.audit.intent:{self.actor_of(scene)}:{intent_key_digest(key)}"
-                with connections["custody"].cursor() as cursor:
-                    cursor.execute(
-                        "SELECT count(*) FROM pg_locks l, (SELECT hashtextextended(%s, 0) AS h) k "
-                        "WHERE l.pid = ANY(%s) AND NOT l.granted AND l.locktype = 'advisory' "
-                        "AND l.classid::bigint = ((k.h >> 32) & 4294967295) AND l.objid::bigint = (k.h & 4294967295)",
-                        (lock, sorted(waiters)))
-                    intent_waits = cursor.fetchone()[0]
-                self.assertEqual(intent_waits, 1)
+                # A generic wait is not proof of the intent lock: record what PostgreSQL shows.
+                identity = self.lock_identity(waiters, {
+                    "intent": self.intent_lock(scene, key),
+                    "sequence": f"globiq.comparison.sequence:{scene.link.pk}"})
             finally:
                 release.set()
             first.result(timeout=60)
             second.result(timeout=60)
         self.assertEqual(outcomes, {"holder": ("ok", scene.ack), "waiter": ("ok", scene.ack)})
         self.assertEqual(self.effects(scene), (1, 1))
+        # Exactly one mandatory command audit for the one committed effect.
+        self.assertEqual(AuditDecisionRecord.objects.using("custody").filter(
+            resource_id=scene.link.pk, operation=scene.operation).count(), 1)
         evidence("concurrent_same_intent", kind=kind, postgres_lock_wait_observed=True,
-                 holder=pids["holder"], waiters=sorted(waiters), effects=self.effects(scene))
+                 holder=pids["holder"], waiters=sorted(waiters), blocked_on=identity,
+                 effects=self.effects(scene))
+
+    def intent_lock(self, scene, key):
+        """The exact actor/key intent lock name, with its namespace read from the product source."""
+        source = inspect.getsource(audit_services)
+        found = re.search(r'\[f"([^"{]*):\{actor_id\}:\{key_digest\}"\]', source)
+        self.assertIsNotNone(found, "intent lock namespace not found in product source")
+        return f"{found.group(1)}:{self.actor_of(scene)}:{intent_key_digest(key)}"
+
+    def lock_identity(self, pids, names):
+        """Classify each ungranted advisory lock of the given backends against known lock names."""
+        with connections["custody"].cursor() as cursor:
+            cursor.execute("SELECT classid::bigint, objid::bigint FROM pg_locks "
+                           "WHERE pid = ANY(%s) AND NOT granted AND locktype = 'advisory'", (sorted(pids),))
+            waits = cursor.fetchall()
+            known = {}
+            for label, name in names.items():
+                cursor.execute("SELECT (h >> 32) & 4294967295, h & 4294967295 FROM "
+                               "(SELECT hashtextextended(%s, 0) AS h) k", (name,))
+                known[cursor.fetchone()] = label
+        return sorted(known.get(tuple(wait), "other_lock") for wait in waits) or ["not_an_advisory_lock"]
+
+    def case_isolated_intent_lock(self, kind):
+        """The product command itself waits on this exact actor/key intent lock, and on nothing else."""
+        scene = self.scene(kind)
+        key = str(uuid4())
+        lock = self.intent_lock(scene, key)
+        announced, pids, state = Event(), {}, {}
+
+        def worker():
+            try:
+                pids["waiter"] = self.backend_pid()
+                announced.set()
+                return scene.call(key=key)
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            # The holder takes only the intent lock: no user, organization, version or sequence lock.
+            with transaction.atomic(using="custody"):
+                with connections["custody"].cursor() as cursor:
+                    cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (lock,))
+                    cursor.execute("SELECT pg_backend_pid()")
+                    pids["holder"] = cursor.fetchone()[0]
+                    cursor.execute("SELECT count(*) FROM pg_locks WHERE pid = %s AND locktype = 'advisory'",
+                                   (pids["holder"],))
+                    self.assertEqual(cursor.fetchone()[0], 1)
+                future = pool.submit(worker)
+                self.assertTrue(announced.wait(30))
+                self.assertNotEqual(pids["waiter"], pids["holder"])
+                end = monotonic() + 20
+                while monotonic() < end and not future.done():
+                    if self.lock_identity([pids["waiter"]], {"intent": lock}) == ["intent"]:
+                        with connections["custody"].cursor() as cursor:
+                            cursor.execute("SELECT pg_blocking_pids(%s)", (pids["waiter"],))
+                            state["blockers"] = cursor.fetchone()[0]
+                        break
+                    sleep(0.01)
+                self.assertEqual(state.get("blockers"), [pids["holder"]],
+                                 "the command never waited on the exact intent lock")
+                state["blocked_on"] = "intent"
+            # Released: the actual command now completes under its current authority checks.
+            self.assertEqual(future.result(timeout=60), scene.ack)
+        self.assertEqual(self.effects(scene), (1, 1))
+        evidence("isolated_intent_lock", kind=kind, postgres_lock_wait_observed=True, lock=lock.rsplit(":", 2)[0],
+                 holder=pids["holder"], waiter=pids["waiter"], blockers=state["blockers"],
+                 blocked_on=state["blocked_on"], effects=self.effects(scene))
 
     def case_replay_requalified_after_intent_wait(self, kind):
         scene = self.scene(kind)
@@ -591,3 +658,4 @@ for _name in ("lost_acknowledgement", "definite_rollback", "ambiguous_commit_com
               "reconcile_only", "concurrent_same_intent", "replay_requalified_after_intent_wait"):
     _generate(_name)
 _generate("superseded_version")
+_generate("isolated_intent_lock")
