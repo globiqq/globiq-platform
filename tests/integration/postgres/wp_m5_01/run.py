@@ -141,6 +141,7 @@ def exercise(cluster, root, staging):
     sys.path.insert(0, str(HERE.parent / "wp_m3_05"))
     from extraction_cases import ExtractionCases
     from storage_cases import StorageCases
+    from recovery_cases import MUTATIONS, RecoveryCases, verify_mutations
     from source_cases import SourceCases, seed
 
     fixture_dir = identity_runner.ROOT / "tests/fixtures/synthetic/invoice_pl"
@@ -172,7 +173,10 @@ def exercise(cluster, root, staging):
         call_command("makemigrations", check_changes=True, dry_run=True, interactive=False)
         call_command("migrate", interactive=False, verbosity=0)
         names = unittest.defaultTestLoader.getTestCaseNames(StorageCases)
-        StorageCases.fixtures = seed(names)
+        recovery_names = unittest.defaultTestLoader.getTestCaseNames(RecoveryCases)
+        need(len(names) == 13 and len(recovery_names) == 4 and not set(names) & set(recovery_names),
+             "Unexpected normal storage or recovery case inventory")
+        StorageCases.fixtures = seed([*names, *recovery_names, *(item[0] for item in MUTATIONS)])
         for role, runner, provision in (
             (case_authority.CUSTODIAN, case_runner, case_runner.setup_roles),
             (document_authority.CUSTODIAN, intake_runner, intake_runner.setup_role),
@@ -224,6 +228,15 @@ def exercise(cluster, root, staging):
         need(result.wasSuccessful() and not result.skipped and result.testsRun == len(names),
              "A mandatory storage case failed, skipped or did not run")
 
+        RecoveryCases.cluster, RecoveryCases.root, RecoveryCases.staging = cluster, root, staging
+        RecoveryCases.fixtures = StorageCases.fixtures
+        recovery = unittest.TextTestRunner(verbosity=2).run(
+            unittest.defaultTestLoader.loadTestsFromTestCase(RecoveryCases),
+        )
+        need(recovery.wasSuccessful() and not recovery.skipped and recovery.testsRun == len(recovery_names),
+             "A mandatory genuine storage recovery case failed, skipped or did not run")
+        verify_mutations()
+
         switch(migrator, MIGRATOR, endpoint)
         models = (*predecessors, EvidenceReadGrant, RelianceFact)
         historical = snapshot(*models)
@@ -237,7 +250,9 @@ def exercise(cluster, root, staging):
         need(snapshot(*models) == historical, "Populated reversal changed historical evidence")
         print("Migration 0010: populated reversal refused and history preserved", flush=True)
         print(json.dumps({
-            "wp": "WP-M5-01", "delivery": "PARTIAL_ENGINEERING_SLICE", "passed": result.testsRun,
+            "wp": "WP-M5-01", "delivery": "PARTIAL_ENGINEERING_SLICE",
+            "passed": result.testsRun + recovery.testsRun, "storage_passed": result.testsRun,
+            "recovery_passed": recovery.testsRun, "mutants_killed": len(MUTATIONS),
             "evidence_classes": ["EXECUTED_PRODUCT", "EXECUTED_TEST_FIXTURE"],
             "not_run": ["provider, real data, original PDF/image evidence", "legal retention and deletion",
                         "public O15, presigned delivery, human QA, full Stage 11"],
@@ -263,6 +278,8 @@ def main():
     paths = {
         "migration": api / f"src/globiq/platform/identity/migrations/{MIGRATION}.py",
         "cases": HERE / "storage_cases.py",
+        "recovery_cases": HERE / "recovery_cases.py",
+        "relay": HERE.parent / "wp_m4_06/commit_relay.py",
         "lock": api / "requirements.lock",
     }
     print(json.dumps({
