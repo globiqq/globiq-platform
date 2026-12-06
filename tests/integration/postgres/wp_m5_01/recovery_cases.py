@@ -54,7 +54,11 @@ class RecoveryCases(unittest.TestCase):
         self.assertEqual(data, self.content)
         self.assertEqual(hashlib.sha256(data).hexdigest(), self.upload.digest)
         self.assertEqual(info.st_size, self.upload.byte_count)
-        return (info.st_dev, info.st_ino, info.st_size, data)
+        stamp = (
+            info.st_dev, info.st_ino, info.st_mode, info.st_uid, info.st_nlink,
+            info.st_size, info.st_mtime_ns, info.st_ctime_ns,
+        )
+        return stamp, data
 
     def records(self, operation, resource_id):
         # Count audit and receipt separately, including a stray audit without a receipt.
@@ -114,7 +118,7 @@ class RecoveryCases(unittest.TestCase):
                 pass
 
     def seal_payload(self, snapshot):
-        identity_words = unpack("!8I", hashlib.sha256(repr(snapshot[:2]).encode("ascii")).digest())
+        identity_words = unpack("!8I", hashlib.sha256(repr(snapshot[0]).encode("ascii")).digest())
         return canonical_digest(1, (
             self.upload.case_id, None, self.upload.version_id, 1,
             *unpack("!8I", bytes.fromhex(self.upload.digest)), self.upload.byte_count, *identity_words,
@@ -275,13 +279,14 @@ class RecoveryCases(unittest.TestCase):
         self.outcome(committed, snapshot, seal=False)
 
     def outcome(self, committed, snapshot, *, seal):
+        stamp, _ = snapshot
         print(json.dumps({
             "recovery_case": self._testMethodName, "server_committed": committed,
             "post_fault": {"documents": int(committed and not seal), "versions": int(committed and not seal),
                            "operation_audits": int(committed), "operation_receipts": int(committed)},
             "final": {"documents": int(not seal), "versions": int(not seal), "operation_audits": 1,
                       "operation_receipts": 1},
-            "object_device": snapshot[0], "object_inode": snapshot[1], "object_size": snapshot[2],
+            "object_device": stamp[0], "object_inode": stamp[1], "object_size": stamp[5],
             "object_sha256": self.upload.digest, "identity_and_bytes_preserved": True,
             "original_intent_and_evidence_verified": True,
         }), flush=True)
