@@ -193,3 +193,5 @@
 .rv-submit { justify-self: start; }
 .rv-label { display: block; margin: 12px 0 6px; font-weight: 600; }
 .rv-link { background: none; border: 0; padding: 6px 0; color: var(--maroon, #7b061c); text-decoration: underline; cursor: pointer; font: inherit; }
+
+.rv-group--local { color: #243f5a; margin-top: 24px; }

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
 import { REVIEW_API_URL } from '../../../../config/review.js'
 import { PageHead } from '../../parts.jsx'
+import LocalRunPanel from '../local/LocalRunPanel.jsx'
 
 import { emptyWorkspace, loadWorkspace } from './loadWorkspace.js'
 import { AdvisoryPanel, ComparisonCard, FindingCard, LimitationsPanel, SelectorForm, VersionsCard } from './ReviewParts.jsx'
@@ -19,8 +20,10 @@ const FORM_KEYS = Object.keys(SELECTOR_KEYS)
 // clearly labelled, machine advice from Stage 08. It cannot approve, reject, comment or close
 // anything: no Backend operation allows it yet.
 // ------------------------------------------------------------
-export default function ReviewWorkspace({ api = loadWorkspace, baseUrl = REVIEW_API_URL }) {
+export default function ReviewWorkspace({ api = loadWorkspace, baseUrl = REVIEW_API_URL, localApi, localBaseUrl }) {
   const [params, setParams] = useSearchParams()
+  // A LOCAL test run (Stage 09 Phase 06) is selected by its own parameter and shown in its own, separate section below.
+  const localRun = String(params.get('local') || '').trim().slice(0, 40)
   const selectors = useMemo(() => parseSelectors(params), [params])
   const [form, setForm] = useState(selectors)
   const [reads, setReads] = useState(emptyWorkspace)
@@ -54,8 +57,9 @@ export default function ReviewWorkspace({ api = loadWorkspace, baseUrl = REVIEW_
       const value = String(form[key] || '').trim()
       if (value) next.set(SELECTOR_KEYS[key], value)
     })
+    if (localRun) next.set('local', localRun)
     setParams(next)
-  }, [form, setParams])
+  }, [form, localRun, setParams])
 
   const onFile = useCallback((event) => {
     const file = event.target.files && event.target.files[0]
@@ -70,6 +74,21 @@ export default function ReviewWorkspace({ api = loadWorkspace, baseUrl = REVIEW_
     }).catch(() => setPreview({ status: 'rejected', errors: ['The file could not be read.'] }))
   }, [])
 
+  const localSection = (
+    <>
+        <h3 className="rv-group rv-group--local" id="local-test-run">Local test run (not a Backend record)</h3>
+        {localRun ? (
+          <LocalRunPanel runId={localRun} {...(localApi ? { api: localApi } : {})} {...(localBaseUrl !== undefined ? { baseUrl: localBaseUrl } : {})} />
+        ) : (
+          <section className="rv-card rv-card--local" aria-labelledby="lr-empty-title">
+            <header className="rv-card__head"><h3 id="lr-empty-title">No local run selected</h3></header>
+            <p>Run two synthetic PDFs through the NLP stages and the comparison on this computer, then read the result here. It stays separate from Backend records.</p>
+            <p><Link to="/dashboard/documents/local-agent">Start a local test run</Link></p>
+          </section>
+        )}
+    </>
+  )
+
   return (
     <>
       <PageHead titleA="Review" titleB="Workspace" text="What the Backend holds about a comparison, and what the machine suggested. Read-only." />
@@ -78,6 +97,8 @@ export default function ReviewWorkspace({ api = loadWorkspace, baseUrl = REVIEW_
         <strong>Synthetic internal slice.</strong> Everything here comes from synthetic test data and is not production evidence.
         You cannot approve, reject, comment or close anything from this page.
       </div>
+
+      {localRun && localSection}
 
       <div className="rv-grid">
         <div className="rv-col">
@@ -102,6 +123,8 @@ export default function ReviewWorkspace({ api = loadWorkspace, baseUrl = REVIEW_
           <AdvisoryPanel preview={preview} onFile={onFile} onClear={() => setPreview({ status: 'none' })} />
         </div>
       </div>
+
+      {!localRun && localSection}
     </>
   )
 }

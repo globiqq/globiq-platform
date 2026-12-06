@@ -1,0 +1,202 @@
+{
+ "run": {
+  "schema": "local-agent-run/1",
+  "agent": {
+   "name": "globiq.local_document_agent",
+   "version": "local-agent/1"
+  },
+  "run_id": "run_67fd69ad3a396ebb",
+  "state": "completed",
+  "created_at": "2026-12-06T12:36:13",
+  "finished_at": "2026-12-06T12:36:13",
+  "authority": {
+   "class": "LOCAL_TEST_RUN_NON_AUTHORITATIVE",
+   "backend_record": false,
+   "synthetic_internal_only": true,
+   "relationship_independently_verified": false,
+   "human_review_completed": false,
+   "granted_authority": "NONE"
+  },
+  "request": {
+   "pair_id": "invoice_packing_slip",
+   "relationship": "declared_synthetic",
+   "synthetic_attestation": true,
+   "strict_units": false
+  },
+  "documents": {
+   "first": {
+    "role": "first",
+    "display_name": "inv_base.pdf",
+    "source_kind": "sample",
+    "sample_id": "inv_base",
+    "synthetic_declared_by": "bundled fixture manifest",
+    "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+    "size_bytes": 14657,
+    "processing": {
+     "state": "failed",
+     "failed_stage": "extraction",
+     "error": {
+      "type": "ValueError",
+      "message": "simulated failure"
+     },
+     "stages": [
+      {
+       "stage": "intake",
+       "ran": true,
+       "native_status": "accepted",
+       "error": null
+      },
+      {
+       "stage": "reading",
+       "ran": true,
+       "native_status": "completed",
+       "error": null
+      },
+      {
+       "stage": "understanding",
+       "ran": true,
+       "native_status": "completed",
+       "error": null
+      },
+      {
+       "stage": "extraction",
+       "ran": true,
+       "native_status": "error",
+       "error": null
+      },
+      {
+       "stage": "interpretation",
+       "ran": false,
+       "native_status": "not_run",
+       "error": null
+      },
+      {
+       "stage": "evidence",
+       "ran": false,
+       "native_status": "not_run",
+       "error": null
+      },
+      {
+       "stage": "output",
+       "ran": false,
+       "native_status": "not_run",
+       "error": null
+      }
+     ]
+    },
+    "output": null
+   },
+   "second": {
+    "role": "second",
+    "display_name": "ps_short9.pdf",
+    "source_kind": "sample",
+    "sample_id": "ps_short9",
+    "synthetic_declared_by": "bundled fixture manifest",
+    "sha256": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+    "size_bytes": 12234,
+    "processing": {
+     "state": "failed",
+     "failed_stage": "extraction",
+     "error": {
+      "type": "ValueError",
+      "message": "simulated failure"
+     },
+     "stages": [
+      {
+       "stage": "intake",
+       "ran": true,
+       "native_status": "accepted",
+       "error": null
+      },
+      {
+       "stage": "reading",
+       "ran": true,
+       "native_status": "completed",
+       "error": null
+      },
+      {
+       "stage": "understanding",
+       "ran": true,
+       "native_status": "completed",
+       "error": null
+      },
+      {
+       "stage": "extraction",
+       "ran": true,
+       "native_status": "error",
+       "error": null
+      },
+      {
+       "stage": "interpretation",
+       "ran": false,
+       "native_status": "not_run",
+       "error": null
+      },
+      {
+       "stage": "evidence",
+       "ran": false,
+       "native_status": "not_run",
+       "error": null
+      },
+      {
+       "stage": "output",
+       "ran": false,
+       "native_status": "not_run",
+       "error": null
+      }
+     ]
+    },
+    "output": null
+   }
+  },
+  "comparison": {
+   "state": "not_run",
+   "exit_code": null,
+   "result_category": null,
+   "comparison_id": null,
+   "refusal_codes": [],
+   "detail": "a document did not finish processing, so there is nothing to compare (no result was manufactured)"
+  },
+  "advisory": {
+   "state": "not_built",
+   "advisory_valid": null,
+   "errors": []
+  },
+  "outcome": {
+   "code": "DOCUMENT_PROCESSING_FAILED",
+   "message": "a document did not finish processing, so there is nothing to compare (no result was manufactured)"
+  },
+  "report": {
+   "state": "built",
+   "content_digest": "06c43ae5db026f18fee465f9c1e10463524593512268f9c3c6e2db5db6c4d1d7"
+  },
+  "files": {
+   "report.json": true,
+   "report.md": true,
+   "comparison.json": false,
+   "comparison_report.md": false,
+   "advisory.json": false,
+   "first.source.pdf": true,
+   "second.source.pdf": true,
+   "first.output.json": false,
+   "second.output.json": false,
+   "first.output_summary.md": false,
+   "second.output_summary.md": false,
+   "first.evidence_report.html": false,
+   "second.evidence_report.html": false,
+   "first.evidence_annotated.pdf": false,
+   "second.evidence_annotated.pdf": false
+  },
+  "limitations": [
+   "Local, synthetic, internal test only. This is not production approval, regulatory compliance or authorization to process real customer documents.",
+   "The relationship between the two documents is a tester's declaration (a test assumption) or unresolved. It is never independently verified by this tool.",
+   "A comparison result is machine advice. It is not an approval, not a Backend ComparisonRun or Finding, not a Human Review decision and not a statement that the documents are correct.",
+   "The document-type classifier score is uncalibrated. Below its threshold the document type stays unresolved and nothing is compared.",
+   "Evidence locations are block-level: a box marks the text block that contains a value, not the value itself. Where no box exists, source highlighting is unavailable.",
+   "Quantities are compared as numbers; a missing unit of measure is flagged, never assumed. No unit conversion is performed.",
+   "Nothing is stored in the Backend. The run folder is temporary and is deleted automatically."
+  ]
+ },
+ "comparison": null,
+ "advisory": null
+}

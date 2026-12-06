@@ -68,6 +68,7 @@ export const DOC_TABS = [
   { label: 'My Documents', to: '/dashboard/documents/library', title: 'My Documents' },
   { label: 'Review History', to: '/dashboard/documents/history', title: 'Review History' },
   { label: 'Review Workspace', to: '/dashboard/documents/review', title: 'Review Workspace' },
+  { label: 'Local Test Run', to: '/dashboard/documents/local-agent', title: 'Local Document Agent' },
 ]
 
 // The three tabs of "Company Workspace" (a tab can cover several pages)

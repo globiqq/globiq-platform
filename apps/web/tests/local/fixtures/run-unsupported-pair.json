@@ -1,0 +1,840 @@
+{
+ "run": {
+  "schema": "local-agent-run/1",
+  "agent": {
+   "name": "globiq.local_document_agent",
+   "version": "local-agent/1"
+  },
+  "run_id": "run_788e69eeab73750a",
+  "state": "completed",
+  "created_at": "2026-12-06T12:36:06",
+  "finished_at": "2026-12-06T12:36:13",
+  "authority": {
+   "class": "LOCAL_TEST_RUN_NON_AUTHORITATIVE",
+   "backend_record": false,
+   "synthetic_internal_only": true,
+   "relationship_independently_verified": false,
+   "human_review_completed": false,
+   "granted_authority": "NONE"
+  },
+  "request": {
+   "pair_id": null,
+   "relationship": "declared_synthetic",
+   "synthetic_attestation": true,
+   "strict_units": false
+  },
+  "documents": {
+   "first": {
+    "role": "first",
+    "display_name": "cn_full.pdf",
+    "source_kind": "sample",
+    "sample_id": "cn_full",
+    "synthetic_declared_by": "bundled fixture manifest",
+    "sha256": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+    "size_bytes": 12047,
+    "processing": {
+     "state": "finished",
+     "failed_stage": null,
+     "error": null,
+     "stages": [
+      {
+       "stage": "intake",
+       "ran": true,
+       "native_status": "accepted",
+       "error": null
+      },
+      {
+       "stage": "reading",
+       "ran": true,
+       "native_status": "completed",
+       "error": null
+      },
+      {
+       "stage": "understanding",
+       "ran": true,
+       "native_status": "understood",
+       "error": null
+      },
+      {
+       "stage": "extraction",
+       "ran": true,
+       "native_status": "extracted",
+       "error": null
+      },
+      {
+       "stage": "interpretation",
+       "ran": true,
+       "native_status": "interpreted",
+       "error": null
+      },
+      {
+       "stage": "evidence",
+       "ran": true,
+       "native_status": "evidenced",
+       "error": null
+      },
+      {
+       "stage": "output",
+       "ran": true,
+       "native_status": "processed",
+       "error": null
+      }
+     ]
+    },
+    "output": {
+     "output_id": "out_96af22c646d53ef0",
+     "document_id": "doc_efc65be08c49",
+     "page_count": 1,
+     "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+     "processing_outcome": "processed",
+     "reason": "every stage reached its normal status. This is processing only: not approved, not commercially correct, not human-reviewed",
+     "stage_statuses": {
+      "intake": "accepted",
+      "reading": "completed",
+      "understanding": "understood",
+      "extraction": "extracted",
+      "interpretation": "interpreted",
+      "evidence": "evidenced"
+     },
+     "document_type": "credit_note",
+     "type_status": "detected",
+     "classifier_method": "ml_tfidf_logreg",
+     "classifier_score": 0.454,
+     "classifier_threshold": 0.26,
+     "classifier_calibrated": false,
+     "candidates": 27,
+     "by_extraction_state": {
+      "ambiguous": 1,
+      "extracted": 23,
+      "not_present": 3
+     },
+     "by_evidence_status": {
+      "location_verified": 24,
+      "not_required": 3
+     },
+     "needs_attention": [
+      {
+       "evidence_id": "ev_ec31f26580508d78",
+       "target_path": "header/subtotal",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_d6faaf119652d2d0",
+       "target_path": "header/freight_charge",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_168b3b44e76eeea6",
+       "target_path": "header/tax_amount",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_a838c6d84e9b2a19",
+       "target_path": "header/total_value",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_4a2d9eec90441e67",
+       "target_path": "header/currency",
+       "reasons": [
+        "extraction_state=ambiguous",
+        "interpretation_status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_bcd0e7f414937e0e",
+       "target_path": "item/p1_t1/p1_t1_r1/col_unit_price",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_65fd9f8b645f0fdf",
+       "target_path": "item/p1_t1/p1_t1_r1/col_amount",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_44dba0a52b06f04b",
+       "target_path": "item/p1_t1/p1_t1_r2/col_unit_price",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_a68da977cfa7f254",
+       "target_path": "item/p1_t1/p1_t1_r2/col_amount",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      }
+     ],
+     "issues": [
+      {
+       "code": "APPLICATION_VERSION_NOT_SUPPLIED",
+       "severity": "info",
+       "stage": "evidence",
+       "detail": "application_document_version is null: the content digest is the only version token of this standalone MVP"
+      }
+     ],
+     "artifacts": [
+      {
+       "kind": "evidence_report_html",
+       "exists": true
+      },
+      {
+       "kind": "evidence_annotated_pdf",
+       "exists": true
+      }
+     ]
+    }
+   },
+   "second": {
+    "role": "second",
+    "display_name": "po_base.pdf",
+    "source_kind": "sample",
+    "sample_id": "po_base",
+    "synthetic_declared_by": "bundled fixture manifest",
+    "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+    "size_bytes": 14704,
+    "processing": {
+     "state": "finished",
+     "failed_stage": null,
+     "error": null,
+     "stages": [
+      {
+       "stage": "intake",
+       "ran": true,
+       "native_status": "accepted",
+       "error": null
+      },
+      {
+       "stage": "reading",
+       "ran": true,
+       "native_status": "completed",
+       "error": null
+      },
+      {
+       "stage": "understanding",
+       "ran": true,
+       "native_status": "understood",
+       "error": null
+      },
+      {
+       "stage": "extraction",
+       "ran": true,
+       "native_status": "extracted",
+       "error": null
+      },
+      {
+       "stage": "interpretation",
+       "ran": true,
+       "native_status": "interpreted",
+       "error": null
+      },
+      {
+       "stage": "evidence",
+       "ran": true,
+       "native_status": "evidenced",
+       "error": null
+      },
+      {
+       "stage": "output",
+       "ran": true,
+       "native_status": "processed",
+       "error": null
+      }
+     ]
+    },
+    "output": {
+     "output_id": "out_d479e038fa37c9fd",
+     "document_id": "doc_e57002c0bb31",
+     "page_count": 1,
+     "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+     "processing_outcome": "processed",
+     "reason": "every stage reached its normal status. This is processing only: not approved, not commercially correct, not human-reviewed",
+     "stage_statuses": {
+      "intake": "accepted",
+      "reading": "completed",
+      "understanding": "understood",
+      "extraction": "extracted",
+      "interpretation": "interpreted",
+      "evidence": "evidenced"
+     },
+     "document_type": "purchase_order",
+     "type_status": "detected",
+     "classifier_method": "ml_tfidf_logreg",
+     "classifier_score": 0.5105,
+     "classifier_threshold": 0.26,
+     "classifier_calibrated": false,
+     "candidates": 28,
+     "by_extraction_state": {
+      "ambiguous": 1,
+      "extracted": 24,
+      "not_present": 3
+     },
+     "by_evidence_status": {
+      "location_verified": 25,
+      "not_required": 3
+     },
+     "needs_attention": [
+      {
+       "evidence_id": "ev_e9bd454d459c1b80",
+       "target_path": "header/subtotal",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_26eea20766e42442",
+       "target_path": "header/freight_charge",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_b7eec8ebf480025e",
+       "target_path": "header/tax_amount",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_0fdb082b66341622",
+       "target_path": "header/total_value",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_60c42aaade720fa1",
+       "target_path": "header/currency",
+       "reasons": [
+        "extraction_state=ambiguous",
+        "interpretation_status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_cc5313644328bb7a",
+       "target_path": "item/p1_t1/p1_t1_r1/col_unit_price",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_2a23b4d5ed309914",
+       "target_path": "item/p1_t1/p1_t1_r1/col_amount",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_7668681ea469bea5",
+       "target_path": "item/p1_t1/p1_t1_r2/col_unit_price",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      },
+      {
+       "evidence_id": "ev_d7e9d2147701c73a",
+       "target_path": "item/p1_t1/p1_t1_r2/col_amount",
+       "reasons": [
+        "interpreted.currency.status=ambiguous"
+       ],
+       "codes": [
+        "CURRENCY_AMBIGUOUS"
+       ]
+      }
+     ],
+     "issues": [
+      {
+       "code": "APPLICATION_VERSION_NOT_SUPPLIED",
+       "severity": "info",
+       "stage": "evidence",
+       "detail": "application_document_version is null: the content digest is the only version token of this standalone MVP"
+      },
+      {
+       "code": "UNMAPPED_LABEL",
+       "severity": "info",
+       "stage": "extraction",
+       "detail": "label 'Requested by' with value 'Linda Meisner' maps to no field of this type"
+      }
+     ],
+     "artifacts": [
+      {
+       "kind": "evidence_report_html",
+       "exists": true
+      },
+      {
+       "kind": "evidence_annotated_pdf",
+       "exists": true
+      }
+     ]
+    }
+   }
+  },
+  "comparison": {
+   "state": "refused",
+   "exit_code": 1,
+   "result_category": null,
+   "comparison_id": "cmp_12376f4dc03ce1b9",
+   "refusal_codes": [
+    "PAIR_NOT_CONFIGURED"
+   ],
+   "detail": "Not run: the comparison was refused (see eligibility). No field was compared and no result category exists."
+  },
+  "advisory": {
+   "state": "built",
+   "advisory_valid": true,
+   "errors": []
+  },
+  "outcome": {
+   "code": "COMPARISON_REFUSED",
+   "message": "the comparison engine refused: PAIR_NOT_CONFIGURED"
+  },
+  "report": {
+   "state": "built",
+   "content_digest": "f6a21cc573ff64aec3d7924bf1b613bb184409c77c6782a3758c1466c7aed8e2"
+  },
+  "files": {
+   "report.json": true,
+   "report.md": true,
+   "comparison.json": true,
+   "comparison_report.md": true,
+   "advisory.json": true,
+   "first.source.pdf": true,
+   "second.source.pdf": true,
+   "first.output.json": true,
+   "second.output.json": true,
+   "first.output_summary.md": true,
+   "second.output_summary.md": true,
+   "first.evidence_report.html": true,
+   "second.evidence_report.html": true,
+   "first.evidence_annotated.pdf": true,
+   "second.evidence_annotated.pdf": true
+  },
+  "limitations": [
+   "Local, synthetic, internal test only. This is not production approval, regulatory compliance or authorization to process real customer documents.",
+   "The relationship between the two documents is a tester's declaration (a test assumption) or unresolved. It is never independently verified by this tool.",
+   "A comparison result is machine advice. It is not an approval, not a Backend ComparisonRun or Finding, not a Human Review decision and not a statement that the documents are correct.",
+   "The document-type classifier score is uncalibrated. Below its threshold the document type stays unresolved and nothing is compared.",
+   "Evidence locations are block-level: a box marks the text block that contains a value, not the value itself. Where no box exists, source highlighting is unavailable.",
+   "Quantities are compared as numbers; a missing unit of measure is flagged, never assumed. No unit conversion is performed.",
+   "Nothing is stored in the Backend. The run folder is temporary and is deleted automatically."
+  ]
+ },
+ "comparison": {
+  "schema": {
+   "name": "globiq.document_comparison",
+   "version": "cmp-0.1",
+   "provisional": true,
+   "note": "INTERNAL provisional comparison result of the NLP workstream. Not the Backend contract, not an approval, not a compliance certification."
+  },
+  "comparison_id": "cmp_12376f4dc03ce1b9",
+  "engine": {
+   "engine_version": "0.1",
+   "rules_version": "cmp-rules-0.1.0",
+   "rules_file": "config/comparison_rules.json",
+   "pairs_file": "config/comparison_pairs.json",
+   "pairs_config_version": "0.4.1",
+   "options": {
+    "experimental": false,
+    "strict_units": false,
+    "requested_pair_id": null
+   }
+  },
+  "pair": null,
+  "inputs": {
+   "first": {
+    "document_id": "doc_efc65be08c49",
+    "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+    "document_type": "credit_note",
+    "output_id": "out_96af22c646d53ef0",
+    "file_name": "source.pdf",
+    "output_file": "first/07_output.json",
+    "usable": true,
+    "processing_outcome": "processed",
+    "artifacts": [
+     {
+      "kind": "evidence_report_html",
+      "file": "06_evidence_visual/evidence_report.html",
+      "exists": true,
+      "sha256": "f88b64edff7007635d62fc813a7a76c06cd81c8aec58d8ea985e0d2221fb1995"
+     },
+     {
+      "kind": "evidence_annotated_pdf",
+      "file": "06_evidence_visual/source_evidence_annotated.pdf",
+      "exists": true,
+      "sha256": "f9096f41733d1007b89a6b9ee33a4e8cf98e1248a953a5c3d1c6cb03c93a1eed"
+     }
+    ]
+   },
+   "second": {
+    "document_id": "doc_e57002c0bb31",
+    "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+    "document_type": "purchase_order",
+    "output_id": "out_d479e038fa37c9fd",
+    "file_name": "source.pdf",
+    "output_file": "second/07_output.json",
+    "usable": true,
+    "processing_outcome": "processed",
+    "artifacts": [
+     {
+      "kind": "evidence_report_html",
+      "file": "06_evidence_visual/evidence_report.html",
+      "exists": true,
+      "sha256": "4c18b4c0f325e3d7258a8f46e3795e46018613f786e39451fe8d286e569a564b"
+     },
+     {
+      "kind": "evidence_annotated_pdf",
+      "file": "06_evidence_visual/source_evidence_annotated.pdf",
+      "exists": true,
+      "sha256": "dd9574cb15f71eabbbd93227bf573d6d3fe38da07af9ac8079658ea36a5b13a2"
+     }
+    ]
+   }
+  },
+  "relationship": {
+   "mode": "synthetic_fixture_assumed",
+   "label": "ASSUMED - synthetic test fixture (trusted fixture assumption, NOT verified)",
+   "basis": "declared by the fixture manifest local-agent-declaration/1 (case local_efc65be08c49_e57002c0bb31); the manifest says the documents are SYNTHETIC and form one test transaction",
+   "source": {
+    "kind": "fixture_manifest",
+    "file": "declaration.json",
+    "fixture_id": "local-agent-declaration/1",
+    "case_id": "local_efc65be08c49_e57002c0bb31",
+    "synthetic": true,
+    "pair_id": null,
+    "statement": "The tester declares, through the Local Document Agent, that these two SYNTHETIC test documents form one test transaction (a test assumption). It is NOT independently verified and NOT proof that their contents agree; the engine still compares the extracted values.",
+    "document_digests": [
+     "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+     "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee"
+    ]
+   },
+   "independently_verified": false,
+   "caveats": [
+    "Relationship provenance is separate from field outcomes and from document processing quality.",
+    "A repeated reference number or a similar name is not proof that two documents belong together.",
+    "The assumption makes the comparison runnable. It does not say the contents agree: the extracted values are still compared and real differences are reported."
+   ]
+  },
+  "eligibility": {
+   "status": "refused",
+   "reasons": [
+    {
+     "code": "PAIR_NOT_CONFIGURED",
+     "detail": "credit_note <-> purchase_order is not a configured comparison pair (configured: invoice<->packing_slip, invoice<->shipping_order, packing_slip<->shipping_order, credit_note<->invoice, goods_received_note<->purchase_order). No pair is added silently."
+    }
+   ]
+  },
+  "processing_quality": {
+   "first": {
+    "processing_outcome": "processed",
+    "classification_status": "detected",
+    "classifier_score": 0.454,
+    "classifier_threshold": 0.26,
+    "attention_counts": {
+     "candidates": 27,
+     "by_extraction_state": {
+      "ambiguous": 1,
+      "extracted": 23,
+      "not_present": 3
+     },
+     "by_interpretation_status": {
+      "ambiguous": 1,
+      "interpreted": 12,
+      "not_present": 3,
+      "passed_through": 11
+     },
+     "by_evidence_status": {
+      "location_verified": 24,
+      "not_required": 3
+     }
+    },
+    "needs_attention_count": 9,
+    "untrusted_table_rows": [],
+    "compared_values_with_limited_trust": 0,
+    "flags": [],
+    "input_checks": [
+     {
+      "check": "CHK-1",
+      "result": "pass"
+     },
+     {
+      "check": "CHK-2",
+      "result": "pass"
+     },
+     {
+      "check": "CHK-3",
+      "result": "pass"
+     },
+     {
+      "check": "CHK-4",
+      "result": "pass"
+     },
+     {
+      "check": "CHK-5",
+      "result": "pass"
+     }
+    ]
+   },
+   "second": {
+    "processing_outcome": "processed",
+    "classification_status": "detected",
+    "classifier_score": 0.5105,
+    "classifier_threshold": 0.26,
+    "attention_counts": {
+     "candidates": 28,
+     "by_extraction_state": {
+      "ambiguous": 1,
+      "extracted": 24,
+      "not_present": 3
+     },
+     "by_interpretation_status": {
+      "ambiguous": 1,
+      "interpreted": 13,
+      "not_present": 3,
+      "passed_through": 11
+     },
+     "by_evidence_status": {
+      "location_verified": 25,
+      "not_required": 3
+     }
+    },
+    "needs_attention_count": 9,
+    "untrusted_table_rows": [],
+    "compared_values_with_limited_trust": 0,
+    "flags": [],
+    "input_checks": [
+     {
+      "check": "CHK-1",
+      "result": "pass"
+     },
+     {
+      "check": "CHK-2",
+      "result": "pass"
+     },
+     {
+      "check": "CHK-3",
+      "result": "pass"
+     },
+     {
+      "check": "CHK-4",
+      "result": "pass"
+     },
+     {
+      "check": "CHK-5",
+      "result": "pass"
+     }
+    ]
+   }
+  },
+  "findings": [],
+  "unresolved_issues": [
+   {
+    "code": "PAIR_NOT_CONFIGURED",
+    "severity": "blocking",
+    "rule_id": null,
+    "item_key": null,
+    "detail": "credit_note <-> purchase_order is not a configured comparison pair (configured: invoice<->packing_slip, invoice<->shipping_order, packing_slip<->shipping_order, credit_note<->invoice, goods_received_note<->purchase_order). No pair is added silently."
+   }
+  ],
+  "overall_assessment": {
+   "status": "not_run",
+   "result_category": null,
+   "human_review_needed": true,
+   "outcome_counts": {
+    "MATCH": 0,
+    "MISMATCH": 0,
+    "MISSING_VALUE": 0,
+    "AMBIGUOUS": 0,
+    "NOT_COMPARABLE": 0,
+    "REQUIRES_REVIEW": 0
+   },
+   "required_checks": [],
+   "blocking_reasons": [
+    "PAIR_NOT_CONFIGURED"
+   ],
+   "qualifiers": [],
+   "statement": "Not run: the comparison was refused (see eligibility). No field was compared and no result category exists.",
+   "separate_axes_note": "Relationship provenance, field outcomes and document processing quality are three separate statements."
+  },
+  "limitations": [
+   "Evidence is block-level only (Stage 06): a reference points at the text block that holds the value, not at the word.",
+   "Stage 07 `processed` does not mean values or table alignment are accurate; this engine adds conservative checks (row alignment, flagged cells, evidence status) but cannot repair Stage 07.",
+   "The shipping-order issuer is not carried by Stage 07 Output: that party check reports MISSING_VALUE until Stage 07 is extended (proposal only).",
+   "No unit is converted, no tolerance is applied, and several documents are never summed against one (each pair is compared separately).",
+   "A comparison result is not an approval and not a compliance certification; relationship provenance is declared, never verified."
+  ]
+ },
+ "advisory": {
+  "advisory_contract": {
+   "name": "globiq.stage09_advisory",
+   "version": "stage09-advisory/1"
+  },
+  "advisory_id": "adv_aef3c6d0290f288c",
+  "authority": {
+   "class": "ADVISORY_NON_AUTHORITATIVE",
+   "backend_comparison_run": false,
+   "backend_finding": false,
+   "human_review_completed": false,
+   "relationship_independently_verified": false,
+   "granted_authority": "NONE"
+  },
+  "source": {
+   "contract": {
+    "name": "globiq.document_comparison",
+    "version": "cmp-0.1"
+   },
+   "comparison_id": "cmp_12376f4dc03ce1b9",
+   "engine_rules_version": "cmp-rules-0.1.0",
+   "pair_id": null,
+   "overall_status": "not_run",
+   "result_category": null,
+   "human_review_needed_by_source": true,
+   "qualifiers": []
+  },
+  "documents": [
+   {
+    "role": "first",
+    "source_document_id": "doc_efc65be08c49",
+    "source_output_id": "out_96af22c646d53ef0",
+    "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+    "source_document_type": "credit_note",
+    "source_processing_outcome": "processed",
+    "usable": true,
+    "family_mapping": {
+     "status": "UNSUPPORTED",
+     "backend_target": null,
+     "reason": "the Backend has no document family for this type (families: COMMERCIAL_INVOICE, PACKING_LIST)",
+     "decision_refs": [
+      "D-03"
+     ]
+    },
+    "backend_binding": {
+     "status": "UNRESOLVED",
+     "reason": "NO_BACKEND_VERSION_MAPPING",
+     "document_version_id": null
+    }
+   },
+   {
+    "role": "second",
+    "source_document_id": "doc_e57002c0bb31",
+    "source_output_id": "out_d479e038fa37c9fd",
+    "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+    "source_document_type": "purchase_order",
+    "source_processing_outcome": "processed",
+    "usable": true,
+    "family_mapping": {
+     "status": "UNSUPPORTED",
+     "backend_target": null,
+     "reason": "the Backend has no document family for this type (families: COMMERCIAL_INVOICE, PACKING_LIST)",
+     "decision_refs": [
+      "D-03"
+     ]
+    },
+    "backend_binding": {
+     "status": "UNRESOLVED",
+     "reason": "NO_BACKEND_VERSION_MAPPING",
+     "document_version_id": null
+    }
+   }
+  ],
+  "relationship": {
+   "mode": "synthetic_fixture_assumed",
+   "label": "ASSUMED - synthetic test fixture (trusted fixture assumption, NOT verified)",
+   "basis": "declared by the fixture manifest local-agent-declaration/1 (case local_efc65be08c49_e57002c0bb31); the manifest says the documents are SYNTHETIC and form one test transaction",
+   "independently_verified": false,
+   "backend_link": {
+    "status": "NOT_A_BACKEND_LINK"
+   }
+  },
+  "findings": [],
+  "unresolved_issues": [
+   {
+    "code": "PAIR_NOT_CONFIGURED",
+    "severity": "blocking",
+    "detail": "credit_note <-> purchase_order is not a configured comparison pair (configured: invoice<->packing_slip, invoice<->shipping_order, packing_slip<->shipping_order, credit_note<->invoice, goods_received_note<->purchase_order). No pair is added silently."
+   }
+  ],
+  "mapping_summary": {
+   "counts": {
+    "MAPPED": 0,
+    "UNMAPPED": 0,
+    "UNSUPPORTED": 2,
+    "POLICY_BLOCKED": 0,
+    "REQUIRES_DECISION": 0
+   },
+   "unresolved_backend_bindings": 2,
+   "pair_displayable_against_backend": false,
+   "open_decisions": [
+    "D-03"
+   ]
+  },
+  "validation": {
+   "status": "VALID",
+   "source_contract_version": "cmp-0.1",
+   "errors": []
+  }
+ }
+}
