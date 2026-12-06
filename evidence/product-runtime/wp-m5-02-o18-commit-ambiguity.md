@@ -43,3 +43,43 @@ Local `git diff --check`, 29 documentation checker tests and the six Docs Integr
 The [first hosted worker start](https://github.com/globiqq/globiq-platform/actions/runs/47663756485/job/146126965868) on head `930af641682715e9b1b183419d612680019de0c0` reported an `ImportError` before any worker method ran. The runner placed WP-M5-01 first on the import path, and both packages use the name `recovery_cases.py`. The worker runner now selects its own file by exact path. F5, F6 and M01 remained NOT_RUN on that attempt.
 
 This evidence is limited to bounded synthetic commit ambiguity. Full WP-M5-01, WP-M5-02 and WP-M5-05 acceptance remain pending. Stage 11 coverage, same-lease resubmission, operational worker qualification, production failover, provider egress and real data remain NOT_RUN. Independent human review remains NOT_PERFORMED. ADR-05 stays RECOMMENDED_UNVALIDATED. GQ-15 and L2 remain in force.
+
+## Advisory evidence corrections
+
+**F01 — Reviewed execution checkpoint.** PR #85 head `4ed9a9af57d714f7bdb764aa264cd67c4c682d00` and tested merge `7cfb2bcf37ce6be35ea05287a035da75582778a9` were verified against the [Backend Harness run](https://github.com/globiqq/globiq-platform/actions/runs/47664347091) with 32/32 successful jobs and [Docs Integrity](https://github.com/globiqq/globiq-platform/actions/runs/47664347053) with a successful result. These runs apply to the reviewed head.
+
+- The [worker job](https://github.com/globiqq/globiq-platform/actions/runs/47664347091/job/146128881076) passed 12 existing methods in 32.606 seconds and two new methods in 14.897 seconds, for 14 distinct methods. M01 was separately reported as detected and restored. There were zero failures, skips or cleanup errors. The qualified fixture and shared relay pins matched. Migration 0011 verification covered clean application, drift, empty reversal/reapplication, predecessor preservation and populated reversal refusal.
+- F5 disconnected the executor, forwarded the COMMIT, and withheld the reply. Django and psycopg each reported `OperationalError` without a SQLSTATE. Backend 1975 settled and observer 1984 verified the committed generation-1 result, revision-2 attempt, 12 candidates and one each of the attributable O18 audit, receipt and execution-evidence records. Reconciliation returned COMPLETED with zero producer calls and no duplicate effect.
+- F6 withheld the COMMIT and produced the same error classes without a SQLSTATE. Backend 2112 settled and observer 2121 verified zero attributable O18 effects before recovery. The original claimed state, O16 evidence and source custody were preserved. Reconciliation returned LEASED. The test waited for database-clock eligibility under the effective 10-second lease, 1-second backoff and three-attempt limit. Qualified reclaim advanced the job to generation 2, where one complete O18 result committed.
+- The [WP-M5-04 namespace and no-egress job](https://github.com/globiqq/globiq-platform/actions/runs/47664347091/job/146128881214) passed its 12 existing methods in 78.293 seconds, with zero new fault methods and empty cleanup errors.
+
+**F02 — Attribution.** The new assertions verify the exact expected candidate values, scoped source identity, result digest, O18 audit attribution, receipt linkage and execution generation. The `result_grant_id` transition lacks a comparison to an independently obtained expected human result grant. The expected intent digests are computed by the existing `Intent.bind_extraction_result` using independently specified fields. The assertions establish scoped binding consistency. Independent validation of the canonical encoding algorithm remains outstanding. These evidence limits establish no product defect.
+
+**F03 — Scoped non-interference.** The snapshots cover the tested job and attempt, candidates, O18 audit, receipt and execution evidence, original O16 receipt and audit, and other audits for the attempt. They also cover the document version, upload intent, custody audits for those resources, exact source bytes and filesystem identity metadata, and correction and review records for the tested document version. Database-wide non-interference remains unverified.
+
+**F04 — Recovery.** After qualified reclaim the old lease yielded `IntentConflict`. The submitted stale envelope carried both the previous owner and previous generation. Isolated owner-only and generation-only rejection cases were outside this new test. Same-lease resubmission and a dedicated concurrent-reclaim race at the ambiguous commit boundary are NOT_RUN. The observed timing and retry values apply to the synthetic run.
+
+**F05 — Mutation and environment.** M01 was a single in-memory probe of the completed-evidence verifier using a synthetic inconsistent observation. The original verifier rejected the observation, the assertion detected the temporary bypass, and restoration reproduced the rejection and normal reconciliation with unchanged persisted evidence. Actual database corruption recovery and comprehensive mutation coverage remain unverified. The no-egress evidence applies to the separate 12-method WP-M5-04 job. F5 and F6 were excluded from that selection. Local product execution remains BLOCKED_ENV.
+
+### Proposed residual limitations for Founder review
+
+| ID | Proposed limitation |
+| --- | --- |
+| RR-01 | Exact managed synthetic IV-01 only. |
+| RR-02 | Same-lease resubmission NOT_RUN. |
+| RR-03 | Dedicated concurrent reclaim during commit ambiguity NOT_RUN. |
+| RR-04 | Independent exact `result_grant_id` attribution remains unverified. |
+| RR-05 | Expected intent digests reuse the existing canonical binder. Independent verification of the algorithm remains outstanding. |
+| RR-06 | Unrelated-effect observations are restricted to the documented snapshot scope. |
+| RR-07 | The stale-lease rejection exercises owner and generation together. Isolated guard cases remain outside this proof. |
+| RR-08 | One targeted M01 mutation. Comprehensive mutation coverage NOT_RUN. |
+| RR-09 | The synthetic read seam leaves persisted database corruption recovery unverified. |
+| RR-10 | The bounded relay covers the two observed COMMIT cases. Exhaustive transport failure coverage remains unverified. |
+| RR-11 | HTTP acknowledgement loss, power loss, database failover and coordinated restore NOT_RUN. |
+| RR-12 | The separate namespace-proof job excludes the new F5/F6 methods. |
+| RR-13 | Local PostgreSQL product execution BLOCKED_ENV. Product evidence comes from hosted synthetic execution. |
+| RR-14 | Independent human review NOT_PERFORMED. L-045/W-002 remains limited to its applicable engineering QA scope. |
+| RR-15 | Full WP-M5-01 and WP-M5-02 acceptance PENDING. ADR-05 RECOMMENDED_UNVALIDATED. |
+| RR-16 | Full Stage 11, production worker qualification, operational custody, provider integration and exactly-once guarantees remain unverified. |
+
+RR-01 through RR-16 await Founder acceptance. Full WP-M5-05 acceptance remains PENDING, with L-100 limited to its recorded slice. L-019, GQ-15, L2, A1/A2, existing deferrals and the canonical dependency graph remain in force. O37–O40 remain NOT_RUN.
