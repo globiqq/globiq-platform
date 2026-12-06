@@ -1,0 +1,1306 @@
+{
+  "schema": {
+    "name": "globiq.document_comparison",
+    "version": "cmp-0.1",
+    "provisional": true,
+    "note": "INTERNAL provisional comparison result of the NLP workstream. Not the Backend contract, not an approval, not a compliance certification."
+  },
+  "comparison_id": "cmp_8b2d0a1b6209d9d5",
+  "engine": {
+    "engine_version": "0.1",
+    "rules_version": "cmp-rules-0.1.0",
+    "rules_file": "config/comparison_rules.json",
+    "pairs_file": "config/comparison_pairs.json",
+    "pairs_config_version": "0.4.1",
+    "options": {
+      "experimental": false,
+      "strict_units": false,
+      "requested_pair_id": null
+    }
+  },
+  "pair": {
+    "pair_id": "credit_note_invoice",
+    "label": "Credit Note <-> Invoice",
+    "types": [
+      "credit_note",
+      "invoice"
+    ],
+    "A_role": "credit_note",
+    "B_role": "invoice",
+    "orientation": {
+      "A": "first input",
+      "B": "second input"
+    }
+  },
+  "inputs": {
+    "first": {
+      "document_id": "doc_efc65be08c49",
+      "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+      "document_type": "credit_note",
+      "output_id": "out_9f8490a578881bc7",
+      "file_name": "cn_full.pdf",
+      "output_file": "ragab_nlp/tests/comparison/golden_outputs/cn_full.07_output.json",
+      "usable": true,
+      "processing_outcome": "processed",
+      "artifacts": [
+        {
+          "kind": "evidence_report_html",
+          "file": "06_evidence_visual/evidence_report.html",
+          "exists": true,
+          "sha256": "f88b64edff7007635d62fc813a7a76c06cd81c8aec58d8ea985e0d2221fb1995"
+        },
+        {
+          "kind": "evidence_annotated_pdf",
+          "file": "06_evidence_visual/cn_full_evidence_annotated.pdf",
+          "exists": true,
+          "sha256": "43c24f8459a047c6fb675f62984e8682c6b01adfb08ba39a924480cb22e0474b"
+        }
+      ]
+    },
+    "second": {
+      "document_id": "doc_a1082f697f19",
+      "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "document_type": "invoice",
+      "output_id": "out_1f3988317539e39b",
+      "file_name": "inv_base.pdf",
+      "output_file": "ragab_nlp/tests/comparison/golden_outputs/inv_base.07_output.json",
+      "usable": true,
+      "processing_outcome": "processed",
+      "artifacts": [
+        {
+          "kind": "evidence_report_html",
+          "file": "06_evidence_visual/evidence_report.html",
+          "exists": true,
+          "sha256": "7cb52686db707bb5dccfe33250dc074bd24624eef85e7a0264bbdc273f5799f6"
+        },
+        {
+          "kind": "evidence_annotated_pdf",
+          "file": "06_evidence_visual/inv_base_evidence_annotated.pdf",
+          "exists": true,
+          "sha256": "3e2c363cbfacc8c179cfd03c5fe1bb380e855c72eab7d67a73438d123c1a1ade"
+        }
+      ]
+    }
+  },
+  "relationship": {
+    "mode": "synthetic_fixture_assumed",
+    "label": "ASSUMED - synthetic test fixture (trusted fixture assumption, NOT verified)",
+    "basis": "declared by the fixture manifest cmp-fixtures-0.1 (case CI01_credit_note_full); the manifest says the documents are SYNTHETIC and form one test transaction",
+    "source": {
+      "kind": "fixture_manifest",
+      "file": "CI01_credit_note_full.json",
+      "fixture_id": "cmp-fixtures-0.1",
+      "case_id": "CI01_credit_note_full",
+      "synthetic": true,
+      "pair_id": "credit_note_invoice",
+      "statement": "The fixture author declares these SYNTHETIC documents to be one test transaction (trusted test-fixture assumption). This is NOT proof that their contents match; the engine still compares the extracted values.",
+      "document_digests": [
+        "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+        "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee"
+      ]
+    },
+    "independently_verified": false,
+    "caveats": [
+      "Relationship provenance is separate from field outcomes and from document processing quality.",
+      "A repeated reference number or a similar name is not proof that two documents belong together.",
+      "The assumption makes the comparison runnable. It does not say the contents agree: the extracted values are still compared and real differences are reported."
+    ]
+  },
+  "eligibility": {
+    "status": "eligible",
+    "reasons": []
+  },
+  "processing_quality": {
+    "A": {
+      "processing_outcome": "processed",
+      "classification_status": "detected",
+      "classifier_score": 0.454,
+      "classifier_threshold": 0.26,
+      "attention_counts": {
+        "candidates": 27,
+        "by_extraction_state": {
+          "ambiguous": 1,
+          "extracted": 23,
+          "not_present": 3
+        },
+        "by_interpretation_status": {
+          "ambiguous": 1,
+          "interpreted": 12,
+          "not_present": 3,
+          "passed_through": 11
+        },
+        "by_evidence_status": {
+          "location_verified": 24,
+          "not_required": 3
+        }
+      },
+      "needs_attention_count": 9,
+      "untrusted_table_rows": [],
+      "compared_values_with_limited_trust": 0,
+      "flags": [],
+      "input_checks": [
+        {
+          "check": "CHK-1",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-2",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-3",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-4",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-5",
+          "result": "pass"
+        }
+      ]
+    },
+    "B": {
+      "processing_outcome": "processed",
+      "classification_status": "detected",
+      "classifier_score": 0.2917,
+      "classifier_threshold": 0.26,
+      "attention_counts": {
+        "candidates": 29,
+        "by_extraction_state": {
+          "ambiguous": 1,
+          "extracted": 24,
+          "not_present": 4
+        },
+        "by_interpretation_status": {
+          "ambiguous": 1,
+          "interpreted": 13,
+          "not_present": 4,
+          "passed_through": 11
+        },
+        "by_evidence_status": {
+          "location_verified": 26,
+          "not_required": 3
+        }
+      },
+      "needs_attention_count": 9,
+      "untrusted_table_rows": [],
+      "compared_values_with_limited_trust": 0,
+      "flags": [],
+      "input_checks": [
+        {
+          "check": "CHK-1",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-2",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-3",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-4",
+          "result": "pass"
+        },
+        {
+          "check": "CHK-5",
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "CI-01",
+      "rule_id": "CI-01",
+      "check": "Original-invoice reference on the credit note equals the invoice number",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two references are equal after N-REF normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-REF (NFKC, whitespace collapsed, case-folded; separators kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "inv-70001",
+        "B": "inv-70001"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "original_invoice_reference",
+          "present": true,
+          "path": "header/original_invoice_reference",
+          "evidence_id": "ev_3d89e3cc971cdcd7",
+          "raw_value": "INV-70001",
+          "interpreted_value": "INV-70001",
+          "normalized_value": "inv-70001",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              6
+            ],
+            "block_no": 7,
+            "quote": "INV-70001",
+            "location_precision": "block",
+            "reference_id": "ref_f223b1d169c106ba",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "invoice_number",
+          "present": true,
+          "path": "header/invoice_number",
+          "evidence_id": "ev_20d9f285563433a0",
+          "raw_value": "INV-70001",
+          "interpreted_value": "INV-70001",
+          "normalized_value": "inv-70001",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              1
+            ],
+            "block_no": 4,
+            "quote": "INV-70001",
+            "location_precision": "block",
+            "reference_id": "ref_b993668c2edd551f",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "CI-02",
+      "rule_id": "CI-02",
+      "check": "Supplier (issuer)",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "northgate cycle supply ltd",
+        "B": "northgate cycle supply ltd"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "supplier_name",
+          "present": true,
+          "path": "header/supplier_name",
+          "evidence_id": "ev_078f950c058f7156",
+          "raw_value": "Northgate Cycle Supply Ltd",
+          "interpreted_value": "Northgate Cycle Supply Ltd",
+          "normalized_value": "northgate cycle supply ltd",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              2
+            ],
+            "block_no": null,
+            "quote": "Northgate Cycle Supply Ltd",
+            "location_precision": "block",
+            "reference_id": "ref_4a773eea5daa8a3a",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "supplier_name",
+          "present": true,
+          "path": "header/supplier_name",
+          "evidence_id": "ev_7a61637f5db8264e",
+          "raw_value": "Northgate Cycle Supply Ltd",
+          "interpreted_value": "Northgate Cycle Supply Ltd",
+          "normalized_value": "northgate cycle supply ltd",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              2
+            ],
+            "block_no": null,
+            "quote": "Northgate Cycle Supply Ltd",
+            "location_precision": "block",
+            "reference_id": "ref_d3f4f0aeb6263474",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "CI-03",
+      "rule_id": "CI-03",
+      "check": "Buyer",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "harbor components & co. ltd",
+        "B": "harbor components & co. ltd"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "buyer_name",
+          "present": true,
+          "path": "header/buyer_name",
+          "evidence_id": "ev_2a588c87de67af51",
+          "raw_value": "Harbor Components & Co. Ltd",
+          "interpreted_value": "Harbor Components & Co. Ltd",
+          "normalized_value": "harbor components & co. ltd",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              10
+            ],
+            "block_no": null,
+            "quote": "Harbor Components & Co. Ltd",
+            "location_precision": "block",
+            "reference_id": "ref_3d2bdaad45830495",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "buyer_name",
+          "present": true,
+          "path": "header/buyer_name",
+          "evidence_id": "ev_202f49f90121467b",
+          "raw_value": "Harbor Components & Co. Ltd",
+          "interpreted_value": "Harbor Components & Co. Ltd",
+          "normalized_value": "harbor components & co. ltd",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              12
+            ],
+            "block_no": null,
+            "quote": "Harbor Components & Co. Ltd",
+            "location_precision": "block",
+            "reference_id": "ref_0b44f3b283fc09e0",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "CI-04",
+      "rule_id": "CI-04",
+      "check": "Currency basis of the credit total and the invoice total",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "Currency basis: the same bare symbol £ on both; a symbol does not establish a currency code.",
+      "comparison_basis": {
+        "A": [
+          "symbol",
+          "£"
+        ],
+        "B": [
+          "symbol",
+          "£"
+        ]
+      },
+      "qualifiers": [
+        "CURRENCY_SYMBOL_ONLY"
+      ],
+      "normalized": {
+        "A": null,
+        "B": null
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "total_value",
+          "present": true,
+          "path": "header/total_value",
+          "evidence_id": "ev_a838c6d84e9b2a19",
+          "raw_value": "£2,239.00",
+          "interpreted_value": "2239.00",
+          "normalized_value": null,
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              17
+            ],
+            "block_no": 17,
+            "quote": "£2,239.00",
+            "location_precision": "block",
+            "reference_id": "ref_89d155cb95764229",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": [
+            "CURRENCY_AMBIGUOUS"
+          ]
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "total_value",
+          "present": true,
+          "path": "header/total_value",
+          "evidence_id": "ev_66169d842ec63f2a",
+          "raw_value": "£2,239.00",
+          "interpreted_value": "2239.00",
+          "normalized_value": null,
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              20
+            ],
+            "block_no": 20,
+            "quote": "£2,239.00",
+            "location_precision": "block",
+            "reference_id": "ref_17540327306c9c0a",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": [
+            "CURRENCY_AMBIGUOUS"
+          ]
+        }
+      }
+    },
+    {
+      "finding_id": "CI-05",
+      "rule_id": "CI-05",
+      "check": "Credit amount versus invoice amount",
+      "scope": "header",
+      "item_key": null,
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two amounts are equal (the same bare symbol £ on both; a symbol does not establish a currency code).",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "currency_basis": "the same bare symbol £ on both; a symbol does not establish a currency code",
+        "currency_A": [
+          "symbol",
+          "£"
+        ],
+        "currency_B": [
+          "symbol",
+          "£"
+        ]
+      },
+      "qualifiers": [
+        "CURRENCY_SYMBOL_ONLY"
+      ],
+      "normalized": {
+        "A": "2239",
+        "B": "2239"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "total_value",
+          "present": true,
+          "path": "header/total_value",
+          "evidence_id": "ev_a838c6d84e9b2a19",
+          "raw_value": "£2,239.00",
+          "interpreted_value": "2239.00",
+          "normalized_value": "2239",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              17
+            ],
+            "block_no": 17,
+            "quote": "£2,239.00",
+            "location_precision": "block",
+            "reference_id": "ref_89d155cb95764229",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": [
+            "CURRENCY_AMBIGUOUS"
+          ]
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "total_value",
+          "present": true,
+          "path": "header/total_value",
+          "evidence_id": "ev_66169d842ec63f2a",
+          "raw_value": "£2,239.00",
+          "interpreted_value": "2239.00",
+          "normalized_value": "2239",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              20
+            ],
+            "block_no": 20,
+            "quote": "£2,239.00",
+            "location_precision": "block",
+            "reference_id": "ref_17540327306c9c0a",
+            "reference_status": "location_verified"
+          },
+          "row_id": null,
+          "row_alignment": null,
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": [
+            "CURRENCY_AMBIGUOUS"
+          ]
+        }
+      }
+    },
+    {
+      "finding_id": "CI-11:BK-R201",
+      "rule_id": "CI-11",
+      "check": "Item description",
+      "scope": "item",
+      "item_key": "BK-R201",
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "road bike frame 54cm",
+        "B": "road bike frame 54cm"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_description",
+          "evidence_id": "ev_6ec3dc55c5bb075b",
+          "raw_value": "Road Bike Frame 54cm",
+          "interpreted_value": "Road Bike Frame 54cm",
+          "normalized_value": "road bike frame 54cm",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              12
+            ],
+            "block_no": 12,
+            "quote": "Road Bike Frame 54cm",
+            "location_precision": "block",
+            "reference_id": "ref_341b3b3e06e0904f",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_description",
+          "evidence_id": "ev_4c3175ae1d176382",
+          "raw_value": "Road Bike Frame 54cm",
+          "interpreted_value": "Road Bike Frame 54cm",
+          "normalized_value": "road bike frame 54cm",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              15
+            ],
+            "block_no": 15,
+            "quote": "Road Bike Frame 54cm",
+            "location_precision": "block",
+            "reference_id": "ref_6e304e60dfec8430",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "CI-12:BK-R201",
+      "rule_id": "CI-12",
+      "check": "Credited quantity versus invoiced quantity",
+      "scope": "item",
+      "item_key": "BK-R201",
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "Credited quantity equals invoiced quantity. Neither document prints a unit: only the numbers are equal.",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "unit_A": null,
+        "unit_B": null,
+        "policy": "credit_vs_invoiced",
+        "conversion": "never"
+      },
+      "qualifiers": [
+        "UNITS_NOT_STATED"
+      ],
+      "normalized": {
+        "A": "10",
+        "B": "10"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "quantity",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_quantity",
+          "evidence_id": "ev_3b24dfe4c0155946",
+          "raw_value": "10",
+          "interpreted_value": "10",
+          "normalized_value": "10",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              12
+            ],
+            "block_no": 12,
+            "quote": "10",
+            "location_precision": "block",
+            "reference_id": "ref_cd5ca177f21b181f",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "quantity",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_quantity",
+          "evidence_id": "ev_1f468e46e29c5849",
+          "raw_value": "10",
+          "interpreted_value": "10",
+          "normalized_value": "10",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              15
+            ],
+            "block_no": 15,
+            "quote": "10",
+            "location_precision": "block",
+            "reference_id": "ref_b2eceb97fb4d08dc",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "CI-13:BK-R201",
+      "rule_id": "CI-13",
+      "check": "Unit price on the credit note versus the invoice",
+      "scope": "item",
+      "item_key": "BK-R201",
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two amounts are equal (the same bare symbol £ on both; a symbol does not establish a currency code).",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "currency_basis": "the same bare symbol £ on both; a symbol does not establish a currency code",
+        "currency_A": [
+          "symbol",
+          "£"
+        ],
+        "currency_B": [
+          "symbol",
+          "£"
+        ]
+      },
+      "qualifiers": [
+        "CURRENCY_SYMBOL_ONLY"
+      ],
+      "normalized": {
+        "A": "140",
+        "B": "140"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "unit_price",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_unit_price",
+          "evidence_id": "ev_bcd0e7f414937e0e",
+          "raw_value": "£140.00",
+          "interpreted_value": "140.00",
+          "normalized_value": "140",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              12
+            ],
+            "block_no": 12,
+            "quote": "£140.00",
+            "location_precision": "block",
+            "reference_id": "ref_d017cbfa61f51246",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": [
+            "CURRENCY_AMBIGUOUS"
+          ]
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "unit_price",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r1/col_unit_price",
+          "evidence_id": "ev_2d5a0009b308f653",
+          "raw_value": "£140.00",
+          "interpreted_value": "140.00",
+          "normalized_value": "140",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              15
+            ],
+            "block_no": 15,
+            "quote": "£140.00",
+            "location_precision": "block",
+            "reference_id": "ref_b3fb8dff9b2dc46e",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r1",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": [
+            "CURRENCY_AMBIGUOUS"
+          ]
+        }
+      }
+    },
+    {
+      "finding_id": "CI-11:HL-K330",
+      "rule_id": "CI-11",
+      "check": "Item description",
+      "scope": "item",
+      "item_key": "HL-K330",
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two names are equal after N-NAME normalisation.",
+      "comparison_basis": {
+        "normalisation": "N-NAME (NFKC, whitespace and line breaks collapsed, case-folded; punctuation and legal suffix kept)"
+      },
+      "qualifiers": [],
+      "normalized": {
+        "A": "helmet pro, m",
+        "B": "helmet pro, m"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_description",
+          "evidence_id": "ev_afae2bd1b5f24e52",
+          "raw_value": "Helmet Pro, M",
+          "interpreted_value": "Helmet Pro, M",
+          "normalized_value": "helmet pro, m",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              13
+            ],
+            "block_no": 13,
+            "quote": "Helmet Pro, M",
+            "location_precision": "block",
+            "reference_id": "ref_bb93da730379ec86",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "item_description",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_description",
+          "evidence_id": "ev_867d69a7a0a93011",
+          "raw_value": "Helmet Pro, M",
+          "interpreted_value": "Helmet Pro, M",
+          "normalized_value": "helmet pro, m",
+          "extraction_state": "extracted",
+          "interpretation_status": "passed_through",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              16
+            ],
+            "block_no": 16,
+            "quote": "Helmet Pro, M",
+            "location_precision": "block",
+            "reference_id": "ref_84c3f7acdc74b46c",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "CI-12:HL-K330",
+      "rule_id": "CI-12",
+      "check": "Credited quantity versus invoiced quantity",
+      "scope": "item",
+      "item_key": "HL-K330",
+      "materiality": "material",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "Credited quantity equals invoiced quantity. Neither document prints a unit: only the numbers are equal.",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "unit_A": null,
+        "unit_B": null,
+        "policy": "credit_vs_invoiced",
+        "conversion": "never"
+      },
+      "qualifiers": [
+        "UNITS_NOT_STATED"
+      ],
+      "normalized": {
+        "A": "20",
+        "B": "20"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "quantity",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_quantity",
+          "evidence_id": "ev_ebf758fa66ea4993",
+          "raw_value": "20",
+          "interpreted_value": "20",
+          "normalized_value": "20",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              13
+            ],
+            "block_no": 13,
+            "quote": "20",
+            "location_precision": "block",
+            "reference_id": "ref_169a5609fdd58431",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "quantity",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_quantity",
+          "evidence_id": "ev_a632a224abb551e2",
+          "raw_value": "20",
+          "interpreted_value": "20",
+          "normalized_value": "20",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              16
+            ],
+            "block_no": 16,
+            "quote": "20",
+            "location_precision": "block",
+            "reference_id": "ref_c5cd0451fd552254",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": []
+        }
+      }
+    },
+    {
+      "finding_id": "CI-13:HL-K330",
+      "rule_id": "CI-13",
+      "check": "Unit price on the credit note versus the invoice",
+      "scope": "item",
+      "item_key": "HL-K330",
+      "materiality": "supporting",
+      "outcome": "MATCH",
+      "result_category": "matched_within_checked_scope",
+      "reason_codes": [],
+      "explanation": "The two amounts are equal (the same bare symbol £ on both; a symbol does not establish a currency code).",
+      "comparison_basis": {
+        "normalisation": "N-DECIMAL (exact, no tolerance)",
+        "currency_basis": "the same bare symbol £ on both; a symbol does not establish a currency code",
+        "currency_A": [
+          "symbol",
+          "£"
+        ],
+        "currency_B": [
+          "symbol",
+          "£"
+        ]
+      },
+      "qualifiers": [
+        "CURRENCY_SYMBOL_ONLY"
+      ],
+      "normalized": {
+        "A": "32.50",
+        "B": "32.50"
+      },
+      "sides": {
+        "A": {
+          "document_id": "doc_efc65be08c49",
+          "source_digest": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee",
+          "document_type": "credit_note",
+          "output_id": "out_9f8490a578881bc7",
+          "field_id": "unit_price",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_unit_price",
+          "evidence_id": "ev_44dba0a52b06f04b",
+          "raw_value": "£32.50",
+          "interpreted_value": "32.50",
+          "normalized_value": "32.50",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              13
+            ],
+            "block_no": 13,
+            "quote": "£32.50",
+            "location_precision": "block",
+            "reference_id": "ref_1fba1f1a8bc43de1",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": [
+            "CURRENCY_AMBIGUOUS"
+          ]
+        },
+        "B": {
+          "document_id": "doc_a1082f697f19",
+          "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+          "document_type": "invoice",
+          "output_id": "out_1f3988317539e39b",
+          "field_id": "unit_price",
+          "present": true,
+          "path": "item/p1_t1/p1_t1_r2/col_unit_price",
+          "evidence_id": "ev_74e84a38b8c5dca4",
+          "raw_value": "£32.50",
+          "interpreted_value": "32.50",
+          "normalized_value": "32.50",
+          "extraction_state": "extracted",
+          "interpretation_status": "interpreted",
+          "evidence_status": "location_verified",
+          "location": {
+            "page_number": 1,
+            "block_orders": [
+              16
+            ],
+            "block_no": 16,
+            "quote": "£32.50",
+            "location_precision": "block",
+            "reference_id": "ref_994c8052992fe370",
+            "reference_status": "location_verified"
+          },
+          "row_id": "p1_t1_r2",
+          "row_alignment": "resolved",
+          "absence_reason": null,
+          "trust": "verified_location",
+          "trust_reasons": [],
+          "uncertainty_codes": [
+            "CURRENCY_AMBIGUOUS"
+          ]
+        }
+      }
+    }
+  ],
+  "unresolved_issues": [],
+  "overall_assessment": {
+    "status": "compared",
+    "result_category": "matched_within_checked_scope",
+    "human_review_needed": false,
+    "outcome_counts": {
+      "MATCH": 11,
+      "MISMATCH": 0,
+      "MISSING_VALUE": 0,
+      "AMBIGUOUS": 0,
+      "NOT_COMPARABLE": 0,
+      "REQUIRES_REVIEW": 0
+    },
+    "required_checks": [
+      {
+        "requirement": "CI-01",
+        "satisfied": true,
+        "detail": "1 finding(s): MATCH"
+      },
+      {
+        "requirement": "CI-04",
+        "satisfied": true,
+        "detail": "1 finding(s): MATCH"
+      },
+      {
+        "requirement": "CI-05",
+        "satisfied": true,
+        "detail": "1 finding(s): MATCH"
+      },
+      {
+        "requirement": "CI-12",
+        "satisfied": true,
+        "detail": "2 finding(s): MATCH"
+      }
+    ],
+    "blocking_reasons": [],
+    "qualifiers": [
+      "CURRENCY_SYMBOL_ONLY",
+      "RELATIONSHIP_ASSUMED_BY_FIXTURE",
+      "UNITS_NOT_STATED"
+    ],
+    "statement": "Matched within the checked scope only (the checks listed below). This is not an approval and not a statement that the documents are correct.",
+    "separate_axes_note": "Relationship provenance, field outcomes and document processing quality are three separate statements; this category is the field-outcome axis only."
+  },
+  "limitations": [
+    "Evidence is block-level only (Stage 06): a reference points at the text block that holds the value, not at the word.",
+    "Stage 07 `processed` does not mean values or table alignment are accurate; this engine adds conservative checks (row alignment, flagged cells, evidence status) but cannot repair Stage 07.",
+    "The shipping-order issuer is not carried by Stage 07 Output: that party check reports MISSING_VALUE until Stage 07 is extended (proposal only).",
+    "No unit is converted, no tolerance is applied, and several documents are never summed against one (each pair is compared separately).",
+    "A comparison result is not an approval and not a compliance certification; relationship provenance is declared, never verified."
+  ]
+}
