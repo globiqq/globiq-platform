@@ -1,0 +1,43 @@
+{
+  "schema_version": "ocr_response/0.1",
+  "document_id": "d_9f2c41a7b3e8",
+  "engine": {
+    "name": "example-engine",
+    "version": "1.0.0",
+    "confidence_semantics": "ILLUSTRATION ONLY: a number between 0 and 1 per line, as reported by this made-up engine",
+    "low_confidence_rule": "ILLUSTRATION ONLY: this made-up engine's rule sets the flag when its confidence is below 0.5"
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "status": "text_found",
+      "failure": null,
+      "image": {"width": 1240, "height": 1755, "coordinate_system": "image_pixels_top_left"},
+      "quality_flags": ["skewed", "low_contrast"],
+      "blocks": [
+        {"block_id": "p1-b0000", "reading_order": 0, "level": "line", "text": "INVOICE",
+         "bbox": [142.0, 463.0, 335.0, 504.0], "confidence": 0.97, "quality_flags": []},
+        {"block_id": "p1-b0001", "reading_order": 1, "level": "line", "text": "1O0O",
+         "bbox": [990.5, 403.3, 1104.6, 420.8], "confidence": 0.41, "quality_flags": ["low_confidence"]},
+        {"block_id": "p1-b0002", "reading_order": 2, "level": "line", "text": "Amount due",
+         "bbox": null, "confidence": null, "quality_flags": []}
+      ]
+    },
+    {
+      "page_number": 2,
+      "status": "no_text_found",
+      "failure": null,
+      "image": {"width": 1240, "height": 1755, "coordinate_system": "image_pixels_top_left"},
+      "quality_flags": [],
+      "blocks": []
+    },
+    {
+      "page_number": 3,
+      "status": "failed",
+      "failure": {"code": "image_unreadable", "message": "the PNG file could not be decoded"},
+      "image": null,
+      "quality_flags": [],
+      "blocks": []
+    }
+  ]
+}

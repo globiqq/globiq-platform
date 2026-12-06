@@ -1,0 +1,265 @@
+{
+ "hidden_with_ocr_text": {
+  "accepted / complete": 24,
+  "accepted / other": 2,
+  "accepted / truncated": 9,
+  "needs_review / complete": 11,
+  "needs_review / other": 6,
+  "needs_review / truncated": 8,
+  "rejected / other": 28,
+  "rejected / truncated": 14
+ },
+ "accepted_values_a_rule_would_send_to_review": {
+  "any value on a page flagged occluded / correct": 602,
+  "any value on a page flagged occluded / wrong or unverifiable": 1,
+  "value touching the image edge on a page flagged cropped_edge / correct": 16,
+  "value touching the image edge on a page flagged cropped_edge / wrong or unverifiable": 34
+ },
+ "accepted_examples": [
+  {
+   "condition": "crop_edge",
+   "value": "amount#0",
+   "printed": "33,313.68",
+   "ocr": "33,313.6",
+   "kind": "truncated"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "amount#1",
+   "printed": "94,320.93",
+   "ocr": "94,320.9",
+   "kind": "truncated"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "amount#1",
+   "printed": "71,124.36",
+   "ocr": "71,124.3€",
+   "kind": "other"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "amount#3",
+   "printed": "288,492.75",
+   "ocr": "288,492.7",
+   "kind": "truncated"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "amount#4",
+   "printed": "264,436.48",
+   "ocr": "264,436.4",
+   "kind": "truncated"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "cbm#1",
+   "printed": "15.58",
+   "ocr": "15.5",
+   "kind": "truncated"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "cbm#2",
+   "printed": "13.54",
+   "ocr": "13.5",
+   "kind": "truncated"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "cbm#4",
+   "printed": "14.44",
+   "ocr": "14.4",
+   "kind": "truncated"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "cbm#5",
+   "printed": "16.95",
+   "ocr": "16.9",
+   "kind": "truncated"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "cbm#1",
+   "printed": "5.65",
+   "ocr": "5",
+   "kind": "truncated"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "cbm#1",
+   "printed": "6.62",
+   "ocr": "6.62",
+   "kind": "complete"
+  },
+  {
+   "condition": "stamp",
+   "value": "cbm#2",
+   "printed": "10.51",
+   "ocr": "0.51",
+   "kind": "other"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#0",
+   "printed": "62.58",
+   "ocr": "62.58",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#1",
+   "printed": "12.20",
+   "ocr": "12.20",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#2",
+   "printed": "83.41",
+   "ocr": "83.41",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#4",
+   "printed": "85.00",
+   "ocr": "85.00",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#5",
+   "printed": "20.09",
+   "ocr": "20.09",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#0",
+   "printed": "30.29",
+   "ocr": "30.29",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#1",
+   "printed": "20.35",
+   "ocr": "20.35",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#2",
+   "printed": "93.96",
+   "ocr": "93.96",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#3",
+   "printed": "77.49",
+   "ocr": "77.49",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#4",
+   "printed": "38.81",
+   "ocr": "38.81",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#5",
+   "printed": "43.36",
+   "ocr": "43.36",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#0",
+   "printed": "41.79",
+   "ocr": "41.79",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#1",
+   "printed": "91.64",
+   "ocr": "91.64",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#2",
+   "printed": "48.85",
+   "ocr": "48.85",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#3",
+   "printed": "15.48",
+   "ocr": "15.48",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#4",
+   "printed": "47.10",
+   "ocr": "47.10",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#5",
+   "printed": "61.70",
+   "ocr": "61.70",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "gross_weight#1",
+   "printed": "25,630.08",
+   "ocr": "25,630.08",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "gross_weight#4",
+   "printed": "19,536.92",
+   "ocr": "19,536.92",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#0",
+   "printed": "52.71",
+   "ocr": "52.71",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#1",
+   "printed": "76.09",
+   "ocr": "76.09",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#2",
+   "printed": "26.08",
+   "ocr": "26.08",
+   "kind": "complete"
+  },
+  {
+   "condition": "crop_edge",
+   "value": "unit_price#3",
+   "printed": "23.44",
+   "ocr": "23.44",
+   "kind": "complete"
+  }
+ ]
+}

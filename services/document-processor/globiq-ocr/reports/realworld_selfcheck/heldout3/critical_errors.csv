@@ -1,0 +1,780 @@
+doc_id,page,field_id,field,field_type,status,gt,got,categories,confidence,ocr_pass,decision,reasons,validation_detected,sent_to_review,silent,equivalent,quality,preprocessing,located_by
+syn_ef70802ed1c9,1,f27,iban,iban,visible,GB07CZIC71498512000210,GB07CZIC7149851 2000210,whitespace,0.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,True,clean_scan,unknown,aligned
+syn_415220dc0d91,1,f27,iban,iban,visible,GB07CZIC71498512000210,GBO7CZIC7 14985 12000210,confused_characters,66.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_62a32dbcc8d4,1,f27,iban,iban,visible,GB07CZIC71498512000210,GB07CZIC7149851 2000210,whitespace,0.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,True,skewed,unknown,aligned
+syn_da9493bb0c0a,1,f27,iban,iban,visible,GB07CZIC71498512000210,GB07CZIC7149851 2000210,whitespace,0.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,True,rotated,unknown,aligned
+syn_0d520cbb1816,1,f27,iban,iban,visible,GB07CZIC71498512000210,GB07CZIC7149851 2000210,whitespace,0.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,True,rotated,unknown,aligned
+syn_215b5574d76c,1,f15,quantity,measure,unreadable,,"3,500",text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_215b5574d76c,1,f27,iban,iban,visible,GB07CZIC71498512000210,GB07CZIC7149851 2000210,whitespace,0.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,True,stamp,unknown,aligned
+syn_f7616ae33255,1,f27,iban,iban,visible,GB07CZIC71498512000210,GB07CZIC7149851 2000210,whitespace,0.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,True,cropped,unknown,aligned
+syn_06019215f557,1,f27,iban,iban,visible,GB07CZIC71498512000210,GBO7CZIC7 1498512000210,confused_characters,9.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_e2b5235463ba,1,f29,iban,iban,visible,GB65DEIV99276690546631,GB65DE1V9927669054663 1,confused_characters,86.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_6ec157bdeaec,1,f11,unit_price,amount,unreadable,,53.19,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_6ec157bdeaec,1,f16,unit_price,amount,unreadable,,83.8,text_where_annotator_could_not_read,96.0,,needs_review,line_arithmetic_mismatch,True,True,False,False,stamp,unknown,block_text
+syn_6ec157bdeaec,1,f17,amount,amount,unreadable,,"751,608.08",text_where_annotator_could_not_read,93.0,,needs_review,line_arithmetic_mismatch;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_6ec157bdeaec,1,f21,unit_price,amount,unreadable,,21.1,text_where_annotator_could_not_read,95.0,,needs_review,line_low_confidence,False,True,False,False,stamp,unknown,block_text
+syn_6ec157bdeaec,1,f27,amount,amount,unreadable,,"45,496.08",text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_beafea49afec,1,f29,iban,iban,visible,GB65DEIV99276690546631,GB6SDEIV99276690546631,confused_characters,77.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_e97a4a2f9ae1,1,f27,unit_price,amount,visible,47.57,4757,missing_decimal_point;merged_cells;incorrect_bbox,94.0,,needs_review,decimals_differ_from_column;line_arithmetic_mismatch;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_e97a4a2f9ae1,1,f32,unit_price,amount,visible,67.21,6721,missing_decimal_point;merged_cells;incorrect_bbox,85.0,,needs_review,decimals_differ_from_column;line_arithmetic_mismatch;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_e97a4a2f9ae1,1,f35,quantity,measure,visible,453,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_e97a4a2f9ae1,1,f42,iban,iban,visible,GB76CSJX19800632775439,GB76CSJX 19800632775439,whitespace,64.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,blurry,unknown,aligned
+syn_4deae97e3276,1,f42,iban,iban,visible,GB76CSJX19800632775439,GB76CSJX1 9800632775439,whitespace,86.0,,accepted,checks_passed,True,False,False,True,low_res_scan,unknown,aligned
+syn_5d887f4e25d2,1,f42,iban,iban,visible,GB76CSJX19800632775439,GB76CSJX1 9800632775439,whitespace,90.0,,accepted,checks_passed,True,False,False,True,noise,unknown,aligned
+syn_96787b2f6045,1,f33,amount,amount,visible,"21,171.15",27115,missing_decimal_point;missing_characters,0.0,,needs_review,decimals_differ_from_column;line_arithmetic_mismatch;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_3b12cbf06dd4,1,f10,cbm,measure,visible,22.50,2250,missing_decimal_point,95.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_3b12cbf06dd4,1,f15,net_weight,measure,visible,"7,211.33",72113,missing_decimal_point;missing_characters,69.0,,needs_review,decimals_differ_from_column;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_3b12cbf06dd4,1,f30,gross_weight,measure,visible,"2,943.54",2.943 54,separator_changed,57.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_3b12cbf06dd4,1,f31,cbm,measure,visible,7.47,747,missing_decimal_point,95.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_7b4312392518,1,f12,quantity,measure,unreadable,,40,text_where_annotator_could_not_read,92.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_7b4312392518,1,f19,quantity,measure,unreadable,,732,text_where_annotator_could_not_read,94.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_40f29e6ae3ba,1,f31,cbm,measure,visible,7.47,747,missing_decimal_point,95.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_78676bf745c0,1,f14,cbm,measure,visible,3.39,339,missing_decimal_point,93.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_78676bf745c0,1,f21,cbm,measure,visible,12.28,1228,missing_decimal_point,96.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_78676bf745c0,1,f35,cbm,measure,visible,2.46,246,missing_decimal_point,94.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_78676bf745c0,1,f41,gross_weight,measure,visible,"7,125.49","7,12549",separator_changed,92.0,,rejected,repair_needs_review;line_low_confidence;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_eb7e153dc34a,1,f26,net_weight,measure,unreadable,,"4,469.12",text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_eb7e153dc34a,1,f33,net_weight,measure,unreadable,,RECEWED,text_where_annotator_could_not_read,83.0,,rejected,bad_format;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_eb7e153dc34a,1,f40,net_weight,measure,unreadable,,"6,597.68",text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_5442e73d585c,1,f12,cbm,measure,visible,9.28,928,missing_decimal_point,95.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_5442e73d585c,1,f24,net_weight,measure,visible,"7,434.48",7AMAB,missing_decimal_point;missing_characters;incorrect_character;confused_characters,61.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_f6f1acd47fbb,1,f11,gross_weight,measure,unreadable,,"6,602.25",text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_f6f1acd47fbb,1,f25,gross_weight,measure,unreadable,,"8,029.24",text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_f6f1acd47fbb,1,f32,gross_weight,measure,unreadable,,"12,872.44",text_where_annotator_could_not_read,94.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_842526473ca6,1,f24,net_weight,measure,visible,"7,434.48",7434.48,separator_changed,75.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,photo,unknown,aligned
+syn_d9c4ef2d7659,1,f27,cbm,measure,visible,14.82,1482,missing_decimal_point,89.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_d9c4ef2d7659,1,f35,cbm,measure,visible,22.54,2254,missing_decimal_point,95.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_a9a60cd5c823,1,f23,cbm,measure,unreadable,,15.32,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_a9a60cd5c823,1,f31,cbm,measure,unreadable,,16.63,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_cbd918305463,1,f8,container_number,container_number,visible,TGHU1409238,TGHU 1409238,whitespace,89.0,,needs_review,page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_cbd918305463,1,f26,cbm,measure,visible,3.44,344,missing_decimal_point,87.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_cbd918305463,1,f30,cbm,measure,visible,11.81,1181,missing_decimal_point,96.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_cbbf66b708b2,1,f8,container_number,container_number,visible,TGHU1409238,T@HU1409238,separator_changed,88.0,,rejected,bad_format,True,True,False,False,skewed,unknown,aligned
+syn_640f748acc0b,1,f18,cbm,measure,visible,7.79,799,missing_decimal_point;incorrect_digit,71.0,,needs_review,decimals_differ_from_column;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_4190925e4942,1,f8,container_number,container_number,visible,TGHU1409238,TGHU 1409238,whitespace,0.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,photo,unknown,aligned
+syn_b8c576be4c75,1,f13,gross_weight,measure,visible,576.27,57627,missing_decimal_point,91.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_b8c576be4c75,1,f18,cbm,measure,visible,4.91,491,missing_decimal_point,92.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_b8c576be4c75,1,f25,gross_weight,measure,visible,"1,988.15","1,968.15",incorrect_digit,77.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_255fd580e47e,1,f13,gross_weight,measure,unreadable,,576.27,text_where_annotator_could_not_read,95.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_255fd580e47e,1,f17,gross_weight,measure,unreadable,,RECERVED,text_where_annotator_could_not_read,85.0,,rejected,bad_format;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_255fd580e47e,1,f21,gross_weight,measure,unreadable,,"2,323.05",text_where_annotator_could_not_read,94.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_255fd580e47e,1,f25,gross_weight,measure,unreadable,,"1,988.15",text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_932dda932ea1,1,f18,cbm,measure,visible,4.91,491,missing_decimal_point,93.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_966bed563ea1,1,f9,hs_code,hs_code,visible,2552.16.50,25521650,separator_changed;merged_cells,91.0,,needs_review,line_low_confidence;page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_966bed563ea1,1,f12,unit_price,amount,visible,82.94,8294,missing_decimal_point;merged_cells;incorrect_bbox,92.0,,needs_review,line_arithmetic_mismatch;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_966bed563ea1,1,f16,hs_code,hs_code,visible,3957.88.19,39578819,separator_changed;merged_cells,68.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,blurry,unknown,aligned
+syn_966bed563ea1,1,f19,unit_price,amount,visible,8.87,887,missing_decimal_point;merged_cells;incorrect_bbox,92.0,,needs_review,line_arithmetic_mismatch;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_966bed563ea1,1,f23,hs_code,hs_code,visible,9748.66.25,97486625,separator_changed;merged_cells,88.0,,needs_review,page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_3ad39a8d42bb,1,f12,unit_price,amount,unreadable,,82.9,text_where_annotator_could_not_read,96.0,,needs_review,line_arithmetic_mismatch;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_3ad39a8d42bb,1,f13,amount,amount,unreadable,,"179,896.86",text_where_annotator_could_not_read,95.0,,needs_review,line_arithmetic_mismatch;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_3ad39a8d42bb,1,f19,unit_price,amount,unreadable,,8.8,text_where_annotator_could_not_read,96.0,,accepted,checks_passed,True,False,True,False,stamp,unknown,block_text
+syn_3ad39a8d42bb,1,f26,unit_price,amount,unreadable,,68.9,text_where_annotator_could_not_read,96.0,,needs_review,line_arithmetic_mismatch;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_3ad39a8d42bb,1,f27,amount,amount,unreadable,,"204,909.87",text_where_annotator_could_not_read,92.0,,needs_review,line_arithmetic_mismatch;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_b3652faa39ab,1,f45,hs_code,hs_code,visible,5838.92.90,5838.92 90,separator_changed;merged_cells;incorrect_bbox,88.0,,needs_review,line_low_confidence;page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_44b2f5b9a29b,1,f35,amount,amount,visible,"65,022.45","65,02245",separator_changed,90.0,,rejected,repair_needs_review;line_low_confidence;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_5de67752d89d,1,f35,amount,amount,visible,"2,426.79",2426.79,separator_changed;merged_cells;incorrect_bbox,82.0,,needs_review,line_low_confidence;page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_8e93906f88bb,1,f10,hs_code,hs_code,unreadable,,9863.93.14,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_8e93906f88bb,1,f11,quantity,measure,unreadable,,10,text_where_annotator_could_not_read,93.0,,needs_review,line_arithmetic_mismatch;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_8e93906f88bb,1,f24,hs_code,hs_code,unreadable,,5871.65.69,text_where_annotator_could_not_read,95.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_8e93906f88bb,1,f25,quantity,measure,unreadable,,",872",text_where_annotator_could_not_read,91.0,,rejected,bad_format;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_8e93906f88bb,1,f31,hs_code,hs_code,unreadable,,8032.18.74,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_8e93906f88bb,1,f32,quantity,measure,unreadable,,123,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_f986b16681d0,1,f3,invoice_number,identifier,visible,INV-2026-3237,INV- 2026-3237,whitespace,0.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;line_low_confidence;confidence_below_threshold,True,True,False,False,clean_scan,unknown,aligned
+syn_f986b16681d0,1,f16,unit_price,amount,visible,80.77,80. 77,whitespace;merged_cells;incorrect_bbox,88.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_f986b16681d0,1,f19,quantity,measure,visible,"3,602","3, 602",whitespace;merged_cells;incorrect_bbox,73.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,clean_scan,unknown,aligned
+syn_f986b16681d0,1,f21,unit_price,amount,visible,80.21,80. 21,whitespace;merged_cells;incorrect_bbox,73.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,clean_scan,unknown,aligned
+syn_f986b16681d0,1,f26,unit_price,amount,visible,67.22,67. 22,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_f986b16681d0,1,f27,amount,amount,visible,"59,086.38","59, 086.38",whitespace,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_f986b16681d0,1,f31,unit_price,amount,visible,48.51,48. 51,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_f986b16681d0,1,f36,unit_price,amount,visible,47.15,47. 15,whitespace;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_f986b16681d0,1,f38,total_value,amount,visible,"EUR 915,241.05","EUR 915, 241.05",whitespace,84.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_a9750712555e,1,f3,invoice_number,identifier,visible,INV-2026-3237,INV- 2026-3237,whitespace,23.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_a9750712555e,1,f27,amount,amount,visible,"59,086.38","59, 086.38",whitespace,68.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_a9750712555e,1,f32,amount,amount,visible,"38,905.02","38, 905.02",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_a9750712555e,1,f37,amount,amount,visible,"38,050.05","38,050 .05",whitespace,5.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_e7588cbd6282,1,f11,unit_price,amount,visible,41.08,41 08,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_e7588cbd6282,1,f14,quantity,measure,visible,"5,886","5, 886",whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_e7588cbd6282,1,f16,unit_price,amount,visible,80.77,80 77,missing_decimal_point;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_e7588cbd6282,1,f21,unit_price,amount,visible,80.21,80 21,missing_decimal_point;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_e7588cbd6282,1,f26,unit_price,amount,visible,67.22,67 22,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_e7588cbd6282,1,f31,unit_price,amount,visible,48.51,48 51,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_e7588cbd6282,1,f36,unit_price,amount,visible,47.15,47 15,missing_decimal_point;merged_cells;incorrect_bbox,93.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_cdb27628777c,1,f11,unit_price,amount,visible,41.08,41 08,missing_decimal_point;merged_cells;incorrect_bbox,94.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_cdb27628777c,1,f16,unit_price,amount,visible,80.77,80 77,missing_decimal_point;merged_cells;incorrect_bbox,85.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_cdb27628777c,1,f19,quantity,measure,visible,"3,602","3, 602",whitespace;merged_cells;incorrect_bbox,74.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,skewed,unknown,aligned
+syn_cdb27628777c,1,f21,unit_price,amount,visible,80.21,80 21,missing_decimal_point;merged_cells;incorrect_bbox,74.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,skewed,unknown,aligned
+syn_cdb27628777c,1,f26,unit_price,amount,visible,67.22,67 22,missing_decimal_point;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_cdb27628777c,1,f31,unit_price,amount,visible,48.51,48 51,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_cdb27628777c,1,f36,unit_price,amount,visible,47.15,47 15,missing_decimal_point;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_cdb27628777c,1,f38,total_value,amount,visible,"EUR 915,241.05","EUR 915, 241.05",whitespace,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_dd3dd6b7aa03,1,f3,invoice_number,identifier,visible,INV-2026-3237,INV- 2026-3237,whitespace,0.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_dd3dd6b7aa03,1,f16,unit_price,amount,visible,80.77,80. 77,whitespace;merged_cells;incorrect_bbox,88.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_dd3dd6b7aa03,1,f19,quantity,measure,visible,"3,602","3, 602",whitespace;merged_cells;incorrect_bbox,73.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_dd3dd6b7aa03,1,f21,unit_price,amount,visible,80.21,80. 21,whitespace;merged_cells;incorrect_bbox,73.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_dd3dd6b7aa03,1,f26,unit_price,amount,visible,67.22,67. 22,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_dd3dd6b7aa03,1,f27,amount,amount,visible,"59,086.38","59, 086.38",whitespace,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_dd3dd6b7aa03,1,f31,unit_price,amount,visible,48.51,48. 51,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_dd3dd6b7aa03,1,f36,unit_price,amount,visible,47.15,47. 15,whitespace;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_dd3dd6b7aa03,1,f38,total_value,amount,visible,"EUR 915,241.05","EUR 915, 241.05",whitespace,84.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_37523e31fd0c,1,f3,invoice_number,identifier,visible,INV-2026-3237,INV- 2026-3237,whitespace,0.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_37523e31fd0c,1,f16,unit_price,amount,visible,80.77,80. 77,whitespace;merged_cells;incorrect_bbox,88.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_37523e31fd0c,1,f19,quantity,measure,visible,"3,602","3, 602",whitespace;merged_cells;incorrect_bbox,73.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_37523e31fd0c,1,f21,unit_price,amount,visible,80.21,80. 21,whitespace;merged_cells;incorrect_bbox,73.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_37523e31fd0c,1,f26,unit_price,amount,visible,67.22,67. 22,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_37523e31fd0c,1,f27,amount,amount,visible,"59,086.38","59, 086.38",whitespace,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_37523e31fd0c,1,f31,unit_price,amount,visible,48.51,48. 51,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_37523e31fd0c,1,f36,unit_price,amount,visible,47.15,47. 15,whitespace;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_37523e31fd0c,1,f38,total_value,amount,visible,"EUR 915,241.05","EUR 915, 241.05",whitespace,84.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_2db797fbbc2d,1,f38,total_value,amount,visible,"EUR 915,241.05","EUR 915, 241.05",whitespace,72.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,noise,unknown,aligned
+syn_501791acee16,1,f16,unit_price,amount,visible,80.77,80. 77,whitespace;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_501791acee16,1,f21,unit_price,amount,visible,80.21,80. 21,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_501791acee16,1,f26,unit_price,amount,visible,67.22,67. 22,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_501791acee16,1,f27,amount,amount,visible,"59,086.38","59, 086.38",whitespace,84.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_501791acee16,1,f31,unit_price,amount,visible,48.51,48. 51,whitespace;merged_cells;incorrect_bbox,90.0,,rejected,repair_needs_review;line_low_confidence,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_501791acee16,1,f36,unit_price,amount,visible,47.15,47. 15,whitespace;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_501791acee16,1,f38,total_value,amount,visible,"EUR 915,241.05","EUR 915, 241.05",whitespace,88.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_449d9ad5413d,1,f19,quantity,measure,visible,"3,602","3, 602",whitespace,73.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,stamp,unknown,aligned
+syn_449d9ad5413d,1,f27,amount,amount,visible,"59,086.38","59, 086.38",whitespace,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_449d9ad5413d,1,f38,total_value,amount,visible,"EUR 915,241.05","EUR 915, 241.05",whitespace,84.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_9cf7713ed3c2,1,f3,invoice_number,identifier,visible,INV-2026-3237,INV- 2026-3237,whitespace,0.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;line_low_confidence;confidence_below_threshold,True,True,False,False,cropped,unknown,aligned
+syn_9cf7713ed3c2,1,f12,amount,amount,unreadable,,"14,870.",text_where_annotator_could_not_read,96.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_9cf7713ed3c2,1,f16,unit_price,amount,visible,80.77,80. 77,whitespace;merged_cells;incorrect_bbox,88.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_9cf7713ed3c2,1,f17,amount,amount,unreadable,,"475,412",text_where_annotator_could_not_read,87.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_9cf7713ed3c2,1,f19,quantity,measure,visible,"3,602","3, 602",whitespace;merged_cells;incorrect_bbox,73.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,cropped,unknown,aligned
+syn_9cf7713ed3c2,1,f21,unit_price,amount,visible,80.21,80. 21,whitespace;merged_cells;incorrect_bbox,73.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,cropped,unknown,aligned
+syn_9cf7713ed3c2,1,f22,amount,amount,unreadable,,"288, 916",text_where_annotator_could_not_read,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,block_text
+syn_9cf7713ed3c2,1,f26,unit_price,amount,visible,67.22,67. 22,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_9cf7713ed3c2,1,f27,amount,amount,unreadable,,"59, 086.",text_where_annotator_could_not_read,83.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_9cf7713ed3c2,1,f31,unit_price,amount,visible,48.51,48. 51,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_9cf7713ed3c2,1,f32,amount,amount,unreadable,,"38,905.",text_where_annotator_could_not_read,95.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_9cf7713ed3c2,1,f36,unit_price,amount,visible,47.15,47. 15,whitespace;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_9cf7713ed3c2,1,f37,amount,amount,unreadable,,"38,050.",text_where_annotator_could_not_read,95.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_79cb5f286904,1,f27,amount,amount,visible,"59,086.38","59,686.38",incorrect_digit,93.0,,needs_review,line_arithmetic_mismatch;line_low_confidence;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_79cb5f286904,1,f32,amount,amount,visible,"38,905.02","38, 905.062",extra_characters,71.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_b15e54937bec,1,f13,unit_price,amount,visible,38.18,38 18,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_b15e54937bec,1,f18,unit_price,amount,visible,75.04,75 04,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_b15e54937bec,1,f23,unit_price,amount,visible,62.96,62 96,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_b15e54937bec,1,f24,amount,amount,visible,"61,448.96","61, 448.96",whitespace,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_b15e54937bec,1,f28,unit_price,amount,visible,29.73,29 73,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_b15e54937bec,1,f33,unit_price,amount,visible,93.68,93 68,missing_decimal_point;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_b15e54937bec,1,f34,amount,amount,visible,"668,313.12","668, 313.12",whitespace,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_b15e54937bec,1,f35,total_value,amount,visible,"USD 1,349,316.75","USD 1,349, 316.75",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,clean_scan,unknown,aligned
+syn_6e17b15983a3,1,f3,invoice_number,identifier,visible,INV-2025-2044,INV- 2025-2044,whitespace,87.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_6e17b15983a3,1,f6,currency,currency,visible,USD,uso,incorrect_currency;separator_changed,89.0,,rejected,unknown_currency;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_6e17b15983a3,1,f34,amount,amount,visible,"668,313.12","668, 313.12",whitespace,94.0,,needs_review,correction_not_auto_accepted;separator_repaired;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_632479029112,1,f34,amount,amount,visible,"668,313.12","668, 313.12",whitespace,76.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,low_res_scan,unknown,aligned
+syn_d1df12ca39ba,1,f13,unit_price,amount,visible,38.18,38. 18,whitespace,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_d1df12ca39ba,1,f18,unit_price,amount,visible,75.04,75. 04,whitespace;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_d1df12ca39ba,1,f23,unit_price,amount,visible,62.96,62. 96,whitespace;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_d1df12ca39ba,1,f28,unit_price,amount,visible,29.73,29. 73,whitespace,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_d1df12ca39ba,1,f33,unit_price,amount,visible,93.68,93. 68,whitespace;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_d1df12ca39ba,1,f34,amount,amount,visible,"668,313.12","668, 313.12",whitespace,41.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,skewed,unknown,aligned
+syn_f677182d4478,1,f13,unit_price,amount,visible,38.18,38 18,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f677182d4478,1,f18,unit_price,amount,visible,75.04,75 04,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f677182d4478,1,f23,unit_price,amount,visible,62.96,62 96,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f677182d4478,1,f24,amount,amount,visible,"61,448.96","61, 448.96",whitespace,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f677182d4478,1,f28,unit_price,amount,visible,29.73,29 73,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f677182d4478,1,f33,unit_price,amount,visible,93.68,93 68,missing_decimal_point;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f677182d4478,1,f34,amount,amount,visible,"668,313.12","668, 313.12",whitespace,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f677182d4478,1,f35,total_value,amount,visible,"USD 1,349,316.75","USD 1,349, 316.75",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_f1ca56f312bb,1,f13,unit_price,amount,visible,38.18,38 18,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f1ca56f312bb,1,f18,unit_price,amount,visible,75.04,75 04,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f1ca56f312bb,1,f23,unit_price,amount,visible,62.96,62 96,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f1ca56f312bb,1,f24,amount,amount,visible,"61,448.96","61, 448.96",whitespace,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f1ca56f312bb,1,f28,unit_price,amount,visible,29.73,29 73,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f1ca56f312bb,1,f33,unit_price,amount,visible,93.68,93 68,missing_decimal_point;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f1ca56f312bb,1,f34,amount,amount,visible,"668,313.12","668, 313.12",whitespace,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f1ca56f312bb,1,f35,total_value,amount,visible,"USD 1,349,316.75","USD 1,349, 316.75",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_c34281b15c26,1,f13,unit_price,amount,visible,38.18,38 18,missing_decimal_point,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,noise,unknown,aligned
+syn_c34281b15c26,1,f18,unit_price,amount,visible,75.04,75 04,missing_decimal_point;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,noise,unknown,aligned
+syn_c34281b15c26,1,f23,unit_price,amount,visible,62.96,62 96,missing_decimal_point;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,noise,unknown,aligned
+syn_c34281b15c26,1,f28,unit_price,amount,visible,29.73,29 73,missing_decimal_point,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,noise,unknown,aligned
+syn_c34281b15c26,1,f33,unit_price,amount,visible,93.68,93 68,missing_decimal_point;merged_cells;incorrect_bbox,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,noise,unknown,aligned
+syn_c34281b15c26,1,f34,amount,amount,visible,"668,313.12","668, 313.12",whitespace,92.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,noise,unknown,aligned
+syn_c34281b15c26,1,f35,total_value,amount,visible,"USD 1,349,316.75","USD 1,349, 316.75",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,noise,unknown,aligned
+syn_c1264d5fea52,1,f13,unit_price,amount,visible,38.18,38 18,missing_decimal_point,96.0,,rejected,repair_needs_review;line_low_confidence,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_c1264d5fea52,1,f18,unit_price,amount,visible,75.04,75 04,missing_decimal_point;merged_cells;incorrect_bbox,90.0,,rejected,repair_needs_review;line_low_confidence,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_c1264d5fea52,1,f19,amount,amount,visible,"527,231.04","527, 231.04",whitespace,94.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_c1264d5fea52,1,f23,unit_price,amount,visible,62.96,62 96,missing_decimal_point;merged_cells;incorrect_bbox,90.0,,rejected,repair_needs_review;line_low_confidence,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_c1264d5fea52,1,f24,amount,amount,visible,"61,448.96","61, 448.96",whitespace,94.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_c1264d5fea52,1,f28,unit_price,amount,visible,29.73,29 73,missing_decimal_point,95.0,,rejected,repair_needs_review;line_low_confidence,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_c1264d5fea52,1,f33,unit_price,amount,visible,93.68,93 68,missing_decimal_point;merged_cells;incorrect_bbox,96.0,,rejected,repair_needs_review;line_low_confidence,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_c1264d5fea52,1,f34,amount,amount,visible,"668,313.12","668, 313.12",whitespace,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_c1264d5fea52,1,f35,total_value,amount,visible,"USD 1,349,316.75","USD 1, 349,316.75",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_aff2dedd68d8,1,f13,unit_price,amount,visible,38.18,38 18,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_aff2dedd68d8,1,f18,unit_price,amount,visible,75.04,75 04,missing_decimal_point;merged_cells;incorrect_bbox,92.0,,rejected,repair_needs_review;line_low_confidence;line_occluded,True,True,False,False,stamp,unknown,aligned
+syn_aff2dedd68d8,1,f21,quantity,measure,unreadable,,976,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_aff2dedd68d8,1,f23,unit_price,amount,visible,62.96,62 96,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_aff2dedd68d8,1,f24,amount,amount,visible,"61,448.96","61, 448.96",whitespace,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_aff2dedd68d8,1,f28,unit_price,amount,visible,29.73,29 73,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_aff2dedd68d8,1,f33,unit_price,amount,visible,93.68,93 68,missing_decimal_point,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_aff2dedd68d8,1,f34,amount,amount,visible,"668,313.12","668, 313.12",whitespace,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_aff2dedd68d8,1,f35,total_value,amount,visible,"USD 1,349,316.75","USD 1,349, 316.75",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,stamp,unknown,aligned
+syn_4a9546fabe33,1,f13,unit_price,amount,visible,38.18,38 18,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_4a9546fabe33,1,f18,unit_price,amount,visible,75.04,75 04,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_4a9546fabe33,1,f19,amount,amount,unreadable,,"527, 231.0",text_where_annotator_could_not_read,40.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,cropped,unknown,block_text
+syn_4a9546fabe33,1,f23,unit_price,amount,visible,62.96,62 96,missing_decimal_point;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_4a9546fabe33,1,f24,amount,amount,unreadable,,"61, 448.96",text_where_annotator_could_not_read,94.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,block_text
+syn_4a9546fabe33,1,f28,unit_price,amount,visible,29.73,29 73,missing_decimal_point,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_4a9546fabe33,1,f29,amount,amount,unreadable,,"84,344.01",text_where_annotator_could_not_read,90.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_4a9546fabe33,1,f33,unit_price,amount,visible,93.68,93 68,missing_decimal_point;merged_cells;incorrect_bbox,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_4a9546fabe33,1,f34,amount,amount,unreadable,,"668, 313.1",text_where_annotator_could_not_read,85.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,block_text
+syn_3be0c8f74e24,1,f29,amount,amount,visible,"84,344.01","84,344.61",incorrect_digit,78.0,,needs_review,line_arithmetic_mismatch;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_23d829918dae,1,f16,amount,amount,visible,"76,437.00","76, 437.00",whitespace,85.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_23d829918dae,1,f21,amount,amount,visible,"550,246.70","550, 246.70",whitespace,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_23d829918dae,1,f23,quantity,measure,visible,"6,879","6, 879",whitespace;merged_cells;incorrect_bbox,86.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_23d829918dae,1,f32,total_value,amount,visible,"AED 1,273,687.94","AED 1, 273,687.94",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,clean_scan,unknown,aligned
+syn_74262c393311,1,f3,invoice_number,identifier,visible,INV-2025-9492,INV- 2025-9492,whitespace,12.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_74262c393311,1,f16,amount,amount,visible,"76,437.00","76, 437.00",whitespace,58.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_dbdedfa1c565,1,f21,amount,amount,visible,"550,246.70","550, 246.70",whitespace,83.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_b0b87ba662aa,1,f21,amount,amount,visible,"550,246.70","550, 246.70",whitespace,94.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_84261609576b,1,f16,amount,amount,visible,"76,437.00","76, 437.00",whitespace,85.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_84261609576b,1,f21,amount,amount,visible,"550,246.70","550, 246.70",whitespace,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_84261609576b,1,f23,quantity,measure,visible,"6,879","6, 879",whitespace;merged_cells;incorrect_bbox,86.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_84261609576b,1,f32,total_value,amount,visible,"AED 1,273,687.94","AED 1, 273,687.94",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_a41e5d65d79c,1,f16,amount,amount,visible,"76,437.00","76, 437.00",whitespace,85.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_a41e5d65d79c,1,f21,amount,amount,visible,"550,246.70","550, 246.70",whitespace,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_a41e5d65d79c,1,f23,quantity,measure,visible,"6,879","6, 879",whitespace;merged_cells;incorrect_bbox,86.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_a41e5d65d79c,1,f32,total_value,amount,visible,"AED 1,273,687.94","AED 1, 273,687.94",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_09e0c9680c69,1,f16,amount,amount,visible,"76,437.00","76, 437.00",whitespace,84.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,noise,unknown,aligned
+syn_09e0c9680c69,1,f21,amount,amount,visible,"550,246.70","550, 246.70",whitespace,85.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,noise,unknown,aligned
+syn_62d6ee487df8,1,f16,amount,amount,visible,"76,437.00","76, 437.00",whitespace,92.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_62d6ee487df8,1,f21,amount,amount,visible,"550,246.70","550, 246.70",whitespace,86.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_62d6ee487df8,1,f32,total_value,amount,visible,"AED 1,273,687.94","AED 1, 273,687.94",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_4d10f15e60aa,1,f11,amount,amount,unreadable,,"{ 490,728.78",text_where_annotator_could_not_read,52.0,,rejected,bad_characters;line_low_confidence;line_occluded;confidence_below_threshold,True,True,False,False,stamp,unknown,block_text
+syn_4d10f15e60aa,1,f16,amount,amount,unreadable,,[| RECEIVED,text_where_annotator_could_not_read,63.0,,rejected,bad_format;line_low_confidence;line_occluded;confidence_below_threshold,True,True,False,False,stamp,unknown,block_text
+syn_4d10f15e60aa,1,f23,quantity,measure,visible,"6,879","6, 879",whitespace;merged_cells;incorrect_bbox,86.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_4d10f15e60aa,1,f31,amount,amount,visible,"87,554.25",PE 25,missing_decimal_point;missing_characters;incorrect_character,18.0,,rejected,bad_format;line_low_confidence;confidence_below_threshold,True,True,False,False,stamp,unknown,aligned
+syn_6aa547c00c00,1,f11,amount,amount,unreadable,,"490, 728",text_where_annotator_could_not_read,92.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,block_text
+syn_6aa547c00c00,1,f16,amount,amount,unreadable,,"76,437.",text_where_annotator_could_not_read,96.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_6aa547c00c00,1,f21,amount,amount,unreadable,,"550,246",text_where_annotator_could_not_read,91.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_6aa547c00c00,1,f26,amount,amount,unreadable,,"68,721.",text_where_annotator_could_not_read,95.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_6aa547c00c00,1,f31,amount,amount,unreadable,,"87,554.",text_where_annotator_could_not_read,96.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_6aa547c00c00,1,f32,total_value,amount,visible,"AED 1,273,687.94","AED 1, 273,687.94",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,cropped,unknown,aligned
+syn_a456b304d8ae,1,f8,quantity,measure,visible,"5,994","5, 994",whitespace;merged_cells;incorrect_bbox,86.0,,needs_review,correction_not_auto_accepted;separator_repaired;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_a456b304d8ae,1,f16,amount,amount,visible,"76,437.00","76, 437.00",whitespace,70.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_2fc89d98ad9c,1,f8,quantity,measure,visible,"9,256","9, 256",whitespace;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_92c04a9ef7fe,1,f2,invoice_number,identifier,visible,INV-2026-6896,INV- 2026-6896,whitespace,6.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_92c04a9ef7fe,1,f8,quantity,measure,visible,"9,256","9, 256",whitespace;merged_cells;incorrect_bbox,82.0,,needs_review,correction_not_auto_accepted;separator_repaired;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_92c04a9ef7fe,1,f18,net_weight,measure,visible,"53,439.96","53, 439.96",whitespace;merged_cells;incorrect_bbox,93.0,,needs_review,correction_not_auto_accepted;separator_repaired;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_92c04a9ef7fe,1,f32,net_weight,measure,visible,"70,744.01","760,744.01",extra_characters;merged_cells;incorrect_bbox,66.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_c1066592b88b,1,f2,invoice_number,identifier,visible,INV-2026-6896,INV- 2026-6896,whitespace,0.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;line_low_confidence;confidence_below_threshold,True,True,False,False,low_res_scan,unknown,aligned
+syn_c1066592b88b,1,f8,quantity,measure,visible,"9,256","9, 256",whitespace;merged_cells;incorrect_bbox,72.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,low_res_scan,unknown,aligned
+syn_c1066592b88b,1,f12,gross_weight,measure,visible,"67,880.37","67, 880.37",whitespace;merged_cells;incorrect_bbox,94.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_b9357d3b4700,1,f8,quantity,measure,visible,"9,256","9, 256",whitespace;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_540e2bb845da,1,f8,quantity,measure,visible,"9,256","9, 256",whitespace;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_fbca2e5b28b3,1,f12,gross_weight,measure,visible,"67,880.37","67, 880.37",whitespace;merged_cells;incorrect_bbox,82.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_7e3247cbc560,1,f8,quantity,measure,visible,"9,256","9, 256",whitespace;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_7e3247cbc560,1,f12,gross_weight,measure,unreadable,,"62,852.19 67, 880.37,",text_where_annotator_could_not_read,84.0,,rejected,bad_format;line_low_confidence;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_7e3247cbc560,1,f19,gross_weight,measure,unreadable,,"53,439.96 57,715.",text_where_annotator_could_not_read,91.0,,rejected,bad_format;line_low_confidence;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_7e3247cbc560,1,f26,gross_weight,measure,unreadable,,"2,003.",text_where_annotator_could_not_read,95.0,,rejected,bad_format,True,True,False,False,stamp,unknown,block_text
+syn_7e3247cbc560,1,f33,gross_weight,measure,unreadable,,"70,744.01 76, 403.",text_where_annotator_could_not_read,89.0,,rejected,bad_format;line_low_confidence;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_d6268775cef6,1,f8,quantity,measure,visible,"9,256","9, 256",whitespace;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_d6268775cef6,1,f12,gross_weight,measure,unreadable,,"62,852.19 67",text_where_annotator_could_not_read,95.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_d6268775cef6,1,f19,gross_weight,measure,unreadable,,"53,439.96 57",text_where_annotator_could_not_read,91.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_d6268775cef6,1,f26,gross_weight,measure,unreadable,,"2,",text_where_annotator_could_not_read,95.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_d6268775cef6,1,f33,gross_weight,measure,unreadable,,"70,744.01 76",text_where_annotator_could_not_read,95.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_23809697d260,1,f32,net_weight,measure,visible,"70,744.01","76,744.01",incorrect_digit;merged_cells;incorrect_bbox,80.0,,needs_review,line_low_confidence;page_blurry,False,True,False,False,photo,unknown,aligned
+syn_769ec932d954,1,f16,gross_weight,measure,visible,"147,887.43","147, 887.43",whitespace;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_4e8315d5ac66,1,f8,net_weight,measure,visible,"2,352.35","2, 352.35",whitespace,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,noise,unknown,aligned
+syn_d2d39dd7df39,1,f10,cbm,measure,visible,7.27,ASP,incorrect_currency;missing_decimal_point;missing_characters;incorrect_character,45.0,,rejected,bad_format;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_a32784715cb1,1,f9,gross_weight,measure,unreadable,,"2,5",text_where_annotator_could_not_read,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,block_text
+syn_a32784715cb1,1,f15,net_weight,measure,visible,"136,932.81","136,932.81 147",extra_characters;merged_cells,91.0,,rejected,bad_format,True,True,False,False,cropped,unknown,aligned
+syn_a32784715cb1,1,f16,gross_weight,measure,unreadable,,"136,932.81 147",text_where_annotator_could_not_read,91.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_a32784715cb1,1,f23,gross_weight,measure,unreadable,,"4,9",text_where_annotator_could_not_read,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,block_text
+syn_512493c97fb1,1,f22,quantity,measure,visible,"9,232","9, 232",whitespace;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,clean_scan,unknown,aligned
+syn_512493c97fb1,1,f33,gross_weight,measure,visible,"19,846.22","19, 846.22",whitespace,74.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,clean_scan,unknown,aligned
+syn_ebe5761f73df,1,f3,invoice_number,identifier,visible,INV-2026-1663,INV- 2026-1663,whitespace,0.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_ebe5761f73df,1,f11,net_weight,measure,visible,"65,889.66","65, 889.66",whitespace,87.0,,needs_review,correction_not_auto_accepted;separator_repaired;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_ebe5761f73df,1,f33,gross_weight,measure,visible,"19,846.22","19, 846.22",whitespace,72.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_646872f2f55b,1,f11,net_weight,measure,visible,"65,889.66","65, 889.66",whitespace,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_646872f2f55b,1,f25,net_weight,measure,visible,"132,681.43","132, 681.43",whitespace;merged_cells;incorrect_bbox,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,low_res_scan,unknown,aligned
+syn_646872f2f55b,1,f26,gross_weight,measure,visible,"143,295.94","143, 295.94",whitespace;merged_cells;incorrect_bbox,0.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,low_res_scan,unknown,aligned
+syn_7d5a5014ebb5,1,f22,quantity,measure,visible,"9,232","9, 232",whitespace;merged_cells;incorrect_bbox,77.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,skewed,unknown,aligned
+syn_7d5a5014ebb5,1,f25,net_weight,measure,visible,"132,681.43","132, 681.43",whitespace;merged_cells;incorrect_bbox,70.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,skewed,unknown,aligned
+syn_f7b086fc3433,1,f22,quantity,measure,visible,"9,232","9, 232",whitespace;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_f7b086fc3433,1,f33,gross_weight,measure,visible,"19,846.22","19, 846.22",whitespace,74.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_1767412072a5,1,f22,quantity,measure,visible,"9,232","9, 232",whitespace;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,rotated,unknown,aligned
+syn_1767412072a5,1,f33,gross_weight,measure,visible,"19,846.22","19, 846.22",whitespace,74.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_7f9d96212cf0,1,f22,quantity,measure,visible,"9,232","9, 232",whitespace;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,noise,unknown,aligned
+syn_2e3eae955a29,1,f20,cbm,measure,visible,12.11,745d ka,missing_decimal_point;extra_characters;incorrect_digit;incorrect_character,9.0,,rejected,bad_format;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_2e3eae955a29,1,f22,quantity,measure,visible,"9,232","9, 232",whitespace;merged_cells;incorrect_bbox,66.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_9c96fa705b37,1,f12,gross_weight,measure,unreadable,,"71,160.83",text_where_annotator_could_not_read,90.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_9c96fa705b37,1,f18,net_weight,measure,unreadable,,"{ 7,687.18",text_where_annotator_could_not_read,50.0,,rejected,bad_characters;line_low_confidence;line_occluded;confidence_below_threshold,True,True,False,False,stamp,unknown,block_text
+syn_9c96fa705b37,1,f19,gross_weight,measure,unreadable,,"8, 302.15",text_where_annotator_could_not_read,23.0,,rejected,repair_needs_review;line_low_confidence;line_occluded;confidence_below_threshold,True,True,False,False,stamp,unknown,block_text
+syn_9c96fa705b37,1,f22,quantity,measure,visible,"9,232","9, 232",whitespace;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_9c96fa705b37,1,f26,gross_weight,measure,unreadable,,"943,295.94 14.70",text_where_annotator_could_not_read,23.0,,rejected,bad_format;line_low_confidence;line_occluded;confidence_below_threshold,True,True,False,False,stamp,unknown,block_text
+syn_9c96fa705b37,1,f33,gross_weight,measure,unreadable,,"19, 846.22",text_where_annotator_could_not_read,76.0,,rejected,repair_needs_review;line_low_confidence;line_occluded;confidence_below_threshold,True,True,False,False,stamp,unknown,block_text
+syn_9c96fa705b37,1,f40,gross_weight,measure,unreadable,,271.30,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_9c96fa705b37,1,f46,net_weight,measure,visible,"72,558.81","72, 886-81",incorrect_character;incorrect_digit;extra_characters;incorrect_bbox,68.0,,rejected,bad_characters;line_low_confidence;line_occluded;confidence_below_threshold,True,True,False,False,stamp,unknown,aligned
+syn_f1431d8e2d84,1,f12,gross_weight,measure,unreadable,,"71,",text_where_annotator_could_not_read,96.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_f1431d8e2d84,1,f19,gross_weight,measure,unreadable,,"8,3",text_where_annotator_could_not_read,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,block_text
+syn_f1431d8e2d84,1,f22,quantity,measure,visible,"9,232","9, 232",whitespace;merged_cells;incorrect_bbox,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,cropped,unknown,aligned
+syn_f1431d8e2d84,1,f25,net_weight,measure,visible,"132,681.43","132,681.43 143",extra_characters;merged_cells,88.0,,rejected,bad_format,True,True,False,False,cropped,unknown,aligned
+syn_f1431d8e2d84,1,f26,gross_weight,measure,unreadable,,"132,681.43 143",text_where_annotator_could_not_read,88.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_f1431d8e2d84,1,f33,gross_weight,measure,unreadable,,"19,",text_where_annotator_could_not_read,96.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_f1431d8e2d84,1,f40,gross_weight,measure,unreadable,,271,text_where_annotator_could_not_read,96.0,,needs_review,decimal_convention_unknown,True,True,False,False,cropped,unknown,block_text
+syn_f1431d8e2d84,1,f47,gross_weight,measure,unreadable,,"78,",text_where_annotator_could_not_read,96.0,,rejected,bad_format,True,True,False,False,cropped,unknown,block_text
+syn_2c8b72d7315c,1,f11,net_weight,measure,visible,"65,889.66","65, 889.66",whitespace,81.0,,needs_review,correction_not_auto_accepted;separator_repaired;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_2c8b72d7315c,1,f41,cbm,measure,visible,10.84,19.84,incorrect_digit,68.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,photo,unknown,aligned
+syn_26f82b640829,1,f21,gross_weight,measure,visible,"36,073.16","36,673.16",incorrect_digit,72.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_ae70429ff3d9,1,f13,gross_weight,measure,visible,"154,269.48","154, 269.48",whitespace;merged_cells,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_49322a828842,2,f25,gross_weight,measure,unreadable,,TOTAL GROS RECENVED197) 540.11 kg,text_where_annotator_could_not_read,0.0,,rejected,bad_format;line_low_confidence;line_occluded;confidence_below_threshold,True,True,False,False,stamp,unknown,block_text
+syn_49322a828842,2,f26,cbm,measure,unreadable,,VOLUME: 47\40,text_where_annotator_could_not_read,79.0,,rejected,bad_characters;line_low_confidence;line_occluded;confidence_below_threshold,True,True,False,False,stamp,unknown,block_text
+syn_b5c0ecc35f17,1,f21,gross_weight,measure,visible,"36,073.16","36,673.16",incorrect_digit,62.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,photo,unknown,aligned
+syn_3ced3354a106,1,f8,container_number,container_number,visible,OOLU7135181,O0LU7135181,confused_characters,72.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;line_low_confidence;confidence_below_threshold,True,True,False,False,clean_scan,unknown,aligned
+syn_3ad3082500c7,1,f7,shipped_on_board_date,date,visible,6 Dec 2025,6 Dec 2625,incorrect_digit;incorrect_date,88.0,,needs_review,line_low_confidence;page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_3ad3082500c7,1,f8,container_number,container_number,visible,OOLU7135181,00LU7135181,confused_characters,86.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_8a69032f8435,1,f8,container_number,container_number,visible,OOLU7135181,00LU7135181,confused_characters,83.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed,True,True,False,False,low_res_scan,unknown,aligned
+syn_5f5468044f3c,1,f8,container_number,container_number,visible,OOLU7135181,00LU7135181,confused_characters,84.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;line_low_confidence,True,True,False,False,skewed,unknown,aligned
+syn_2e48ad018128,1,f8,container_number,container_number,visible,OOLU7135181,O0LU7135181,confused_characters,72.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_b87265d81d51,1,f8,container_number,container_number,visible,OOLU7135181,O0LU7135181,confused_characters,72.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_a1ba58a41f6e,1,f8,container_number,container_number,visible,OOLU7135181,O0LU7135181,confused_characters,52.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_a131110a1a10,1,f8,container_number,container_number,visible,OOLU7135181,O0LU7135181,confused_characters,72.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;line_low_confidence;confidence_below_threshold,True,True,False,False,stamp,unknown,aligned
+syn_a131110a1a10,2,f26,gross_weight,measure,unreadable,,"IGHT: 7,632.53 kg",text_where_annotator_could_not_read,92.0,,rejected,bad_characters,True,True,False,False,stamp,unknown,block_text
+syn_a131110a1a10,2,f27,cbm,measure,unreadable,,VRECEIVED. 40,text_where_annotator_could_not_read,86.0,,rejected,bad_characters;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_3b32a6a7d029,1,f8,container_number,container_number,visible,OOLU7135181,O0LU7135181,confused_characters,72.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;line_low_confidence;confidence_below_threshold,True,True,False,False,cropped,unknown,aligned
+syn_00cff5274668,1,f8,container_number,container_number,visible,OOLU7135181,00LU7135181,confused_characters,90.0,,needs_review,correction_not_auto_accepted;lookalike_checksum_confirmed;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_c4392b70bf93,1,f22,gross_weight,measure,visible,"10,095.03","10,095.63",incorrect_digit,68.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_514f75e5885b,1,f22,gross_weight,measure,visible,"10,095.03","10, 095.03",whitespace,72.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,skewed,unknown,aligned
+syn_0f5000ca6260,1,f15,cbm,measure,visible,22.12,22:12,missing_decimal_point,42.0,,rejected,bad_characters;line_low_confidence;confidence_below_threshold,True,True,False,False,noise,unknown,aligned
+syn_922d1bf379a6,1,f15,cbm,measure,visible,22.12,22:12,missing_decimal_point,37.0,,rejected,bad_characters;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_922d1bf379a6,1,f22,gross_weight,measure,visible,"10,095.03","10, 095.03",whitespace,15.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_922d1bf379a6,1,f27,cbm,measure,visible,22.21,22221,missing_decimal_point;incorrect_character;merged_cells;incorrect_bbox,41.0,,needs_review,decimals_differ_from_column;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_59d471705392,1,f24,hs_code,hs_code,visible,9167.56.70,9167.56.76,incorrect_digit;merged_cells,59.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_59d471705392,1,f28,amount,amount,visible,"17,503.92","17,563.92",incorrect_digit,75.0,,needs_review,line_arithmetic_mismatch;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_80fb83902fdf,1,f21,amount,amount,visible,"653,562.91","653, 562.91",whitespace,72.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,noise,unknown,aligned
+syn_756144c3525a,1,f28,amount,amount,unreadable,,"\27,503.92 J",text_where_annotator_could_not_read,81.0,,rejected,bad_characters;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_c326e494d58c,1,f24,hs_code,hs_code,visible,9167.56.70,9167.56.76,incorrect_digit;merged_cells,68.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,photo,unknown,aligned
+syn_c326e494d58c,1,f28,amount,amount,visible,"17,503.92","17,563.92",incorrect_digit,75.0,,needs_review,line_arithmetic_mismatch;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_57a678dfbfbb,1,f11,hs_code,hs_code,visible,1397.85.62,1397.85 62,separator_changed;merged_cells;incorrect_bbox,89.0,,accepted,checks_passed,True,False,False,True,clean_scan,unknown,aligned
+syn_57a678dfbfbb,1,f18,hs_code,hs_code,visible,1410.82.55,1410.82 55,separator_changed;merged_cells;incorrect_bbox,89.0,,accepted,checks_passed,True,False,False,True,clean_scan,unknown,aligned
+syn_57a678dfbfbb,1,f25,hs_code,hs_code,visible,2727.68.74,2727.68 74,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,clean_scan,unknown,aligned
+syn_57a678dfbfbb,1,f32,hs_code,hs_code,visible,8701.80.66,8701.80 66,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,clean_scan,unknown,aligned
+syn_57a678dfbfbb,1,f39,hs_code,hs_code,visible,1772.87.55,1772.87 55,separator_changed;merged_cells,93.0,,accepted,checks_passed,True,False,False,True,clean_scan,unknown,aligned
+syn_62f986a6375e,1,f11,hs_code,hs_code,visible,1397.85.62,1397.85 62,separator_changed;merged_cells;incorrect_bbox,91.0,,accepted,checks_passed,True,False,False,True,low_res_scan,unknown,aligned
+syn_62f986a6375e,1,f14,unit_price,amount,visible,39.66,39. 66,whitespace;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_62f986a6375e,1,f18,hs_code,hs_code,visible,1410.82.55,1410.82 55,separator_changed;merged_cells;incorrect_bbox,94.0,,accepted,checks_passed,True,False,False,True,low_res_scan,unknown,aligned
+syn_62f986a6375e,1,f21,unit_price,amount,visible,75.12,75. 12,whitespace;merged_cells;incorrect_bbox,94.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_62f986a6375e,1,f25,hs_code,hs_code,visible,2727.68.74,2727.68 74,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,low_res_scan,unknown,aligned
+syn_62f986a6375e,1,f28,unit_price,amount,visible,93.04,93. 04,whitespace;merged_cells;incorrect_bbox,90.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_62f986a6375e,1,f32,hs_code,hs_code,visible,8701.80.66,8701.80 66,separator_changed;merged_cells,96.0,,accepted,checks_passed,True,False,False,True,low_res_scan,unknown,aligned
+syn_62f986a6375e,1,f35,unit_price,amount,visible,85.64,85. 64,whitespace;merged_cells;incorrect_bbox,96.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_62f986a6375e,1,f39,hs_code,hs_code,visible,1772.87.55,1772.87 55,separator_changed;merged_cells,96.0,,accepted,checks_passed,True,False,False,True,low_res_scan,unknown,aligned
+syn_62f986a6375e,1,f42,unit_price,amount,visible,93.11,93. 11,whitespace;merged_cells;incorrect_bbox,91.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,low_res_scan,unknown,aligned
+syn_a75df8b7c5ec,1,f11,hs_code,hs_code,visible,1397.85.62,1397.85 62,separator_changed;merged_cells;incorrect_bbox,91.0,,accepted,checks_passed,True,False,False,True,skewed,unknown,aligned
+syn_a75df8b7c5ec,1,f18,hs_code,hs_code,visible,1410.82.55,1410.82 55,separator_changed;merged_cells;incorrect_bbox,93.0,,accepted,checks_passed,True,False,False,True,skewed,unknown,aligned
+syn_a75df8b7c5ec,1,f25,hs_code,hs_code,visible,2727.68.74,2727.68 74,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,skewed,unknown,aligned
+syn_a75df8b7c5ec,1,f32,hs_code,hs_code,visible,8701.80.66,8701.80 66,separator_changed;merged_cells,96.0,,accepted,checks_passed,True,False,False,True,skewed,unknown,aligned
+syn_a75df8b7c5ec,1,f39,hs_code,hs_code,visible,1772.87.55,1772.87 55,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,skewed,unknown,aligned
+syn_a4e76f367e50,1,f11,hs_code,hs_code,visible,1397.85.62,1397.85 62,separator_changed;merged_cells;incorrect_bbox,89.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_a4e76f367e50,1,f18,hs_code,hs_code,visible,1410.82.55,1410.82 55,separator_changed;merged_cells;incorrect_bbox,89.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_a4e76f367e50,1,f25,hs_code,hs_code,visible,2727.68.74,2727.68 74,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_a4e76f367e50,1,f32,hs_code,hs_code,visible,8701.80.66,8701.80 66,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_a4e76f367e50,1,f39,hs_code,hs_code,visible,1772.87.55,1772.87 55,separator_changed;merged_cells,93.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_fdcedef09ed5,1,f11,hs_code,hs_code,visible,1397.85.62,1397.85 62,separator_changed;merged_cells;incorrect_bbox,89.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_fdcedef09ed5,1,f18,hs_code,hs_code,visible,1410.82.55,1410.82 55,separator_changed;merged_cells;incorrect_bbox,89.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_fdcedef09ed5,1,f25,hs_code,hs_code,visible,2727.68.74,2727.68 74,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_fdcedef09ed5,1,f32,hs_code,hs_code,visible,8701.80.66,8701.80 66,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_fdcedef09ed5,1,f39,hs_code,hs_code,visible,1772.87.55,1772.87 55,separator_changed;merged_cells,93.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_b46f04f8214b,1,f11,hs_code,hs_code,visible,1397.85.62,1397.85 62,separator_changed;merged_cells;incorrect_bbox,93.0,,accepted,checks_passed,True,False,False,True,noise,unknown,aligned
+syn_b46f04f8214b,1,f18,hs_code,hs_code,visible,1410.82.55,1410.82 55,separator_changed;merged_cells;incorrect_bbox,76.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,True,noise,unknown,aligned
+syn_b46f04f8214b,1,f21,unit_price,amount,visible,75.12,15.12,incorrect_digit;merged_cells;incorrect_bbox,76.0,,needs_review,line_arithmetic_mismatch;line_low_confidence;confidence_below_threshold,True,True,False,False,noise,unknown,aligned
+syn_b46f04f8214b,1,f25,hs_code,hs_code,visible,2727.68.74,2727.68 74,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,noise,unknown,aligned
+syn_b46f04f8214b,1,f32,hs_code,hs_code,visible,8701.80.66,8701.80 66,separator_changed;merged_cells,96.0,,accepted,checks_passed,True,False,False,True,noise,unknown,aligned
+syn_b46f04f8214b,1,f39,hs_code,hs_code,visible,1772.87.55,1772.87 55,separator_changed;merged_cells,96.0,,accepted,checks_passed,True,False,False,True,noise,unknown,aligned
+syn_666ca70babfb,1,f11,hs_code,hs_code,visible,1397.85.62,1397 .85 62,separator_changed;merged_cells;incorrect_bbox,84.0,,needs_review,line_low_confidence,False,True,False,True,shadow;low_contrast,unknown,aligned
+syn_666ca70babfb,1,f18,hs_code,hs_code,visible,1410.82.55,1410 .82 55,separator_changed;merged_cells;incorrect_bbox,35.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,True,shadow;low_contrast,unknown,aligned
+syn_666ca70babfb,1,f21,unit_price,amount,visible,75.12,5012,missing_decimal_point;missing_characters;incorrect_character;merged_cells;incorrect_bbox,35.0,,needs_review,decimals_differ_from_column;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_666ca70babfb,1,f22,amount,amount,visible,"593,973.84","593, 973.84",whitespace,9.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_666ca70babfb,1,f25,hs_code,hs_code,visible,2727.68.74,2727 .68 74,separator_changed;merged_cells,88.0,,needs_review,line_low_confidence,False,True,False,True,shadow;low_contrast,unknown,aligned
+syn_666ca70babfb,1,f32,hs_code,hs_code,visible,8701.80.66,8701 .80 66,separator_changed;merged_cells,86.0,,needs_review,line_low_confidence,False,True,False,True,shadow;low_contrast,unknown,aligned
+syn_666ca70babfb,1,f39,hs_code,hs_code,visible,1772.87.55,1772 .87 55,separator_changed;merged_cells,90.0,,needs_review,line_low_confidence,False,True,False,True,shadow;low_contrast,unknown,aligned
+syn_2c1f1f6cc74f,1,f11,hs_code,hs_code,visible,1397.85.62,1397.85 62,separator_changed;merged_cells;incorrect_bbox,89.0,,accepted,checks_passed,True,False,False,True,stamp,unknown,aligned
+syn_2c1f1f6cc74f,1,f18,hs_code,hs_code,visible,1410.82.55,1410.82 55,separator_changed;merged_cells;incorrect_bbox,89.0,,accepted,checks_passed,True,False,False,True,stamp,unknown,aligned
+syn_2c1f1f6cc74f,1,f25,hs_code,hs_code,visible,2727.68.74,2727.68 74,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,stamp,unknown,aligned
+syn_2c1f1f6cc74f,1,f32,hs_code,hs_code,visible,8701.80.66,8701.80 66,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,stamp,unknown,aligned
+syn_2c1f1f6cc74f,1,f39,hs_code,hs_code,visible,1772.87.55,1772.87 55,separator_changed;merged_cells,93.0,,accepted,checks_passed,True,False,False,True,stamp,unknown,aligned
+syn_62e1f075bf85,1,f11,hs_code,hs_code,visible,1397.85.62,1397.85 62,separator_changed;merged_cells;incorrect_bbox,89.0,,accepted,checks_passed,True,False,False,True,cropped,unknown,aligned
+syn_62e1f075bf85,1,f18,hs_code,hs_code,visible,1410.82.55,1410.82 55,separator_changed;merged_cells;incorrect_bbox,89.0,,accepted,checks_passed,True,False,False,True,cropped,unknown,aligned
+syn_62e1f075bf85,1,f25,hs_code,hs_code,visible,2727.68.74,2727.68 74,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,cropped,unknown,aligned
+syn_62e1f075bf85,1,f32,hs_code,hs_code,visible,8701.80.66,8701.80 66,separator_changed;merged_cells,95.0,,accepted,checks_passed,True,False,False,True,cropped,unknown,aligned
+syn_62e1f075bf85,1,f39,hs_code,hs_code,visible,1772.87.55,1772.87 55,separator_changed;merged_cells,93.0,,accepted,checks_passed,True,False,False,True,cropped,unknown,aligned
+syn_ba327d9596d1,1,f15,amount,amount,visible,"81,104.70","81,104.76",incorrect_digit,59.0,,needs_review,line_arithmetic_mismatch;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_ba327d9596d1,1,f32,hs_code,hs_code,visible,8701.80.66,8761.80.66,incorrect_digit;merged_cells,67.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,photo,unknown,aligned
+syn_5fb2edfeb08d,1,f22,amount,amount,visible,"97,240.04","97, 240.04",whitespace,29.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,clean_scan,unknown,aligned
+syn_5fb2edfeb08d,1,f37,total_value,amount,visible,"USD 481,735.90","USD 481, 735.90",whitespace,59.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,clean_scan,unknown,aligned
+syn_d45aea06ad1e,1,f6,currency,currency,visible,USD,uso,incorrect_currency;separator_changed,89.0,,rejected,unknown_currency;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_d45aea06ad1e,1,f36,amount,amount,visible,"315,508.68","315, 508.68",whitespace,52.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_d45aea06ad1e,1,f37,total_value,amount,visible,"USD 481,735.90","USO 481,735.90",incorrect_currency;separator_changed,89.0,,rejected,bad_format;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_b89c15504007,1,f37,total_value,amount,visible,"USD 481,735.90","USD 481, 735.90",whitespace,85.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,skewed,unknown,aligned
+syn_0224ac2d4748,1,f22,amount,amount,visible,"97,240.04","97, 240.04",whitespace,29.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_0224ac2d4748,1,f37,total_value,amount,visible,"USD 481,735.90","USD 481, 735.90",whitespace,59.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_ac36d0b4d9c8,1,f22,amount,amount,visible,"97,240.04","97, 240.04",whitespace,29.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_ac36d0b4d9c8,1,f37,total_value,amount,visible,"USD 481,735.90","USD 481, 735.90",whitespace,59.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,rotated,unknown,aligned
+syn_6cbf94376ca3,1,f36,amount,amount,visible,"315,508.68","315, 508.68",whitespace,65.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,noise,unknown,aligned
+syn_b16c567408c7,1,f22,amount,amount,visible,"97,240.04","97, 240.04",whitespace,74.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_b16c567408c7,1,f37,total_value,amount,visible,"USD 481,735.90","USD 481, 735.90",whitespace,57.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,shadow;low_contrast,unknown,aligned
+syn_fa0d6cf882c1,1,f36,amount,amount,visible,"315,508.68","315, 508.68",whitespace,89.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_fa0d6cf882c1,1,f37,total_value,amount,visible,"USD 481,735.90","USD 481, 735.90",whitespace,88.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,aligned
+syn_436f8a7d7067,1,f37,total_value,amount,visible,"USD 481,735.90","USD 481, 735.90",whitespace,59.0,,rejected,repair_needs_review;line_low_confidence;confidence_below_threshold,True,True,False,False,cropped,unknown,aligned
+syn_648ca655b292,1,f3,invoice_number,identifier,visible,INV-2025-3266,INV-2025- 3266,whitespace,76.0,,needs_review,correction_not_auto_accepted;whitespace_around_separator;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_648ca655b292,1,f10,quantity,measure,visible,617,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_648ca655b292,1,f13,amount,amount,visible,"38,272.51",382725],missing_decimal_point;incorrect_character,69.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_648ca655b292,1,f15,quantity,measure,visible,132,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_648ca655b292,1,f17,unit_price,amount,visible,88.11,san,missing_decimal_point;missing_characters;incorrect_character,50.0,,rejected,bad_format;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_648ca655b292,1,f18,amount,amount,visible,"11,630.52",1163052,missing_decimal_point,47.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_648ca655b292,1,f20,quantity,measure,visible,"5,172",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_648ca655b292,1,f25,quantity,measure,visible,61,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_648ca655b292,1,f27,unit_price,amount,visible,8.22,822,missing_decimal_point,92.0,,needs_review,page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_648ca655b292,1,f28,amount,amount,visible,501.42,SOLA2,missing_decimal_point;missing_characters;incorrect_character,87.0,,rejected,bad_characters;line_low_confidence;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_648ca655b292,1,f32,unit_price,amount,visible,3.31,11,missing_decimal_point;missing_characters;incorrect_digit,15.0,,needs_review,line_arithmetic_mismatch;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_648ca655b292,1,f33,amount,amount,visible,"25,635.95",23659,missing_decimal_point;missing_characters;incorrect_character,58.0,,needs_review,line_arithmetic_mismatch;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_4fa763e69936,1,f20,quantity,measure,unreadable,,"5,172",text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_4fa763e69936,1,f30,quantity,measure,unreadable,,"7,745",text_where_annotator_could_not_read,88.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_f7b348633f45,1,f13,amount,amount,visible,"38,272.51",3827251,missing_decimal_point,59.0,,needs_review,decimals_differ_from_column;line_arithmetic_mismatch;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_f7b348633f45,1,f15,quantity,measure,visible,132,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_f7b348633f45,1,f27,unit_price,amount,visible,8.22,822,missing_decimal_point,84.0,,needs_review,decimals_differ_from_column;line_arithmetic_mismatch;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_f7b348633f45,1,f32,unit_price,amount,visible,3.31,331,missing_decimal_point,88.0,,needs_review,decimals_differ_from_column;line_arithmetic_mismatch;line_low_confidence;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_8fd0161afd99,1,f3,invoice_number,identifier,visible,INV-2025-2028,INV-2025 2028,separator_changed,88.0,,rejected,unexpected_whitespace;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_8fd0161afd99,1,f6,currency,currency,visible,USD,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_8fd0161afd99,1,f9,quantity,measure,visible,191,m,missing_characters;incorrect_character;merged_cells;incorrect_bbox,70.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_8fd0161afd99,1,f11,unit_price,amount,visible,36.12,%2,missing_decimal_point;missing_characters;incorrect_character,39.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_8fd0161afd99,1,f12,amount,amount,visible,"6,898.92",687872,missing_decimal_point;incorrect_digit,28.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_8fd0161afd99,1,f14,quantity,measure,visible,309,39,missing_characters;merged_cells;incorrect_bbox,65.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_8fd0161afd99,1,f16,unit_price,amount,visible,54.16,SA,missing_decimal_point;missing_characters;incorrect_character,52.0,,rejected,bad_format;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_8fd0161afd99,1,f22,amount,amount,visible,"77,522.04",7152204,missing_decimal_point;missing_characters;incorrect_character,75.0,,needs_review,line_arithmetic_mismatch;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_06cd82c1545b,1,f14,quantity,measure,visible,309,,missing_short_numeric,,,missing,,False,False,False,False,low_res_scan,unknown,
+syn_1bd6fcdc27c8,1,f11,unit_price,amount,unreadable,,36.,text_where_annotator_could_not_read,96.0,,rejected,bad_format;line_low_confidence,True,True,False,False,stamp,unknown,block_text
+syn_1bd6fcdc27c8,1,f12,amount,amount,unreadable,,"6,898.92",text_where_annotator_could_not_read,91.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_1bd6fcdc27c8,1,f16,unit_price,amount,unreadable,,54.1,text_where_annotator_could_not_read,96.0,,accepted,checks_passed,True,False,True,False,stamp,unknown,block_text
+syn_1bd6fcdc27c8,1,f17,amount,amount,unreadable,,REGEIVED,text_where_annotator_could_not_read,85.0,,rejected,bad_format;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_1bd6fcdc27c8,1,f21,unit_price,amount,unreadable,,86.04,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_1bd6fcdc27c8,1,f22,amount,amount,unreadable,,"77,522.04",text_where_annotator_could_not_read,92.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_90fb8c813129,1,f3,invoice_number,identifier,visible,INV-2026-8896,INV 2026 88%,incorrect_character;missing_characters,34.0,,rejected,unexpected_whitespace;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_90fb8c813129,1,f6,currency,currency,visible,AED,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_90fb8c813129,1,f9,quantity,measure,visible,997,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_90fb8c813129,1,f11,unit_price,amount,visible,67.50,6750,missing_decimal_point,92.0,,needs_review,page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_90fb8c813129,1,f12,amount,amount,visible,"67,297.50",67297750,missing_decimal_point;incorrect_character,69.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_90fb8c813129,1,f14,quantity,measure,visible,926,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_90fb8c813129,1,f16,unit_price,amount,visible,74.44,7444,missing_decimal_point,90.0,,needs_review,page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_90fb8c813129,1,f17,amount,amount,visible,"68,931.44","68,93L44",missing_characters;incorrect_character,43.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_90fb8c813129,1,f21,unit_price,amount,visible,80.33,8033,missing_decimal_point,86.0,,needs_review,line_arithmetic_mismatch;line_low_confidence;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_90fb8c813129,1,f24,quantity,measure,visible,"9,387",9387,missing_decimal_point,82.0,,needs_review,page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_90fb8c813129,1,f26,unit_price,amount,visible,69.38,6938,missing_decimal_point,71.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_90fb8c813129,1,f27,amount,amount,visible,"651,270.06",65127006,missing_decimal_point,91.0,,needs_review,page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_90fb8c813129,1,f29,quantity,measure,visible,131,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_90fb8c813129,1,f31,unit_price,amount,visible,74.50,7450,missing_decimal_point,95.0,,needs_review,page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_90fb8c813129,1,f36,unit_price,amount,visible,4.10,410,missing_decimal_point,77.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_90fb8c813129,1,f37,amount,amount,visible,"2,259.10",225910,missing_decimal_point,92.0,,needs_review,line_low_confidence;page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_2ed8ac2b7b9d,1,f27,amount,amount,visible,"651,270.06",651270.06,separator_changed,91.0,,needs_review,line_low_confidence,False,True,False,True,skewed,unknown,aligned
+syn_48ae6f08639e,1,f17,amount,amount,visible,"68,931.44","68,93144",separator_changed,88.0,,rejected,repair_needs_review;line_low_confidence,True,True,False,False,noise,unknown,aligned
+syn_674189bcbc7a,1,f11,unit_price,amount,unreadable,,67.5,text_where_annotator_could_not_read,89.0,,needs_review,decimals_differ_from_column;line_low_confidence;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_674189bcbc7a,1,f12,amount,amount,unreadable,,"67,297.50",text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_674189bcbc7a,1,f16,unit_price,amount,unreadable,,74.,text_where_annotator_could_not_read,93.0,,rejected,bad_format;line_low_confidence,True,True,False,False,stamp,unknown,block_text
+syn_674189bcbc7a,1,f21,unit_price,amount,unreadable,,80.,text_where_annotator_could_not_read,96.0,,rejected,bad_format;line_low_confidence,True,True,False,False,stamp,unknown,block_text
+syn_674189bcbc7a,1,f22,amount,amount,unreadable,,"59,765.52",text_where_annotator_could_not_read,92.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_674189bcbc7a,1,f26,unit_price,amount,unreadable,,69.38,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_674189bcbc7a,1,f27,amount,amount,unreadable,,"651,270.06",text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_d8271b4d2d91,1,f3,invoice_number,identifier,visible,INV-2026-8896,INV-2026-88%,missing_characters;incorrect_character,47.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,photo,unknown,aligned
+syn_d8271b4d2d91,1,f9,quantity,measure,visible,997,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_d8271b4d2d91,1,f16,unit_price,amount,visible,74.44,7444,missing_decimal_point,91.0,,needs_review,page_blurry,False,True,False,False,photo,unknown,aligned
+syn_d8271b4d2d91,1,f17,amount,amount,visible,"68,931.44","68,93L44",missing_characters;incorrect_character,83.0,,rejected,bad_characters;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_d8271b4d2d91,1,f21,unit_price,amount,visible,80.33,8033,missing_decimal_point,95.0,,needs_review,line_arithmetic_mismatch;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_d8271b4d2d91,1,f31,unit_price,amount,visible,74.50,7450,missing_decimal_point,91.0,,needs_review,line_arithmetic_mismatch;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_d4ecbd8a382b,1,f7,quantity,measure,visible,"3,908",3908,missing_decimal_point;merged_cells;incorrect_bbox,93.0,,needs_review,page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_d4ecbd8a382b,1,f10,net_weight,measure,visible,"7,281.76",728176,missing_decimal_point,96.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_d4ecbd8a382b,1,f11,gross_weight,measure,visible,"7,864.30",786A 350,missing_decimal_point;incorrect_character;extra_characters,44.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_d4ecbd8a382b,1,f12,cbm,measure,visible,9.95,39,missing_decimal_point;missing_characters;incorrect_character,56.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_d4ecbd8a382b,1,f17,net_weight,measure,visible,"3,853.85",385385,missing_decimal_point;merged_cells,85.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_d4ecbd8a382b,1,f18,gross_weight,measure,visible,"4,162.16",416216,missing_decimal_point;merged_cells;incorrect_bbox,84.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_d4ecbd8a382b,1,f21,quantity,measure,visible,"4,786",4786,missing_decimal_point;merged_cells;incorrect_bbox,86.0,,needs_review,page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_d4ecbd8a382b,1,f25,gross_weight,measure,visible,"94,970.50",497050,missing_decimal_point;missing_characters;merged_cells;incorrect_bbox,33.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_d4ecbd8a382b,1,f26,cbm,measure,visible,14.66,Méé,missing_decimal_point;missing_characters;incorrect_character;merged_cells;incorrect_bbox,33.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_c4cfc0a39ca5,1,f14,quantity,measure,unreadable,,421,text_where_annotator_could_not_read,95.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_215499e40524,1,f10,net_weight,measure,visible,"7,281.76",728176,missing_decimal_point,80.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_215499e40524,1,f11,gross_weight,measure,visible,"7,864.30",7864.30,separator_changed,85.0,,needs_review,line_low_confidence;page_blurry,False,True,False,True,photo,unknown,aligned
+syn_215499e40524,1,f24,net_weight,measure,visible,"87,935.65",8793565,missing_decimal_point,87.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_3367a085e78a,1,f21,net_weight,measure,visible,"1,599.18",1599.18,separator_changed,94.0,,accepted,checks_passed,True,False,False,True,clean_scan,unknown,aligned
+syn_3367a085e78a,1,f22,gross_weight,measure,visible,"1,727.11",1727.11,separator_changed,95.0,,accepted,checks_passed,True,False,False,True,clean_scan,unknown,aligned
+syn_d9f9b73a06d3,1,f4,quantity,measure,visible,137,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f7,net_weight,measure,visible,"1,732.03",1732.03,separator_changed,86.0,,needs_review,page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_d9f9b73a06d3,1,f8,gross_weight,measure,visible,"1,870.59",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f9,cbm,measure,visible,13.25,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f11,quantity,measure,visible,"6,811",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f14,net_weight,measure,visible,"104,184.80","(104,184.80",separator_changed;merged_cells;incorrect_bbox,37.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_d9f9b73a06d3,1,f16,cbm,measure,visible,15.92,572,missing_decimal_point;missing_characters;incorrect_digit;merged_cells;incorrect_bbox,37.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_d9f9b73a06d3,1,f18,quantity,measure,visible,716,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f21,net_weight,measure,visible,"1,599.18",1599.18,separator_changed,79.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,blurry,unknown,aligned
+syn_d9f9b73a06d3,1,f22,gross_weight,measure,visible,"1,727.11",1727.11,separator_changed,71.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,blurry,unknown,aligned
+syn_d9f9b73a06d3,1,f23,cbm,measure,visible,3.36,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f25,quantity,measure,visible,"1,428",1428,missing_decimal_point;merged_cells;incorrect_bbox,66.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,blurry,unknown,aligned
+syn_d9f9b73a06d3,1,f28,net_weight,measure,visible,"8,834.06",= 4.06,missing_characters;incorrect_character;merged_cells;incorrect_bbox,24.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_d9f9b73a06d3,1,f29,gross_weight,measure,visible,"9,540.78",954078,missing_decimal_point,90.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_d9f9b73a06d3,1,f30,cbm,measure,visible,8.38,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f32,quantity,measure,visible,864,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f35,net_weight,measure,visible,"15,592.50",1559250,missing_decimal_point,76.0,,needs_review,decimals_differ_from_column;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_d9f9b73a06d3,1,f36,gross_weight,measure,visible,"16,839.90","16,539.90",incorrect_digit,89.0,,needs_review,page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_d9f9b73a06d3,1,f37,cbm,measure,visible,5.12,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f39,quantity,measure,visible,62,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f43,gross_weight,measure,visible,194.13,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_d9f9b73a06d3,1,f44,cbm,measure,visible,11.16,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_45c103d8fbcc,1,f22,gross_weight,measure,visible,"1,727.11",1727.11,separator_changed,88.0,,needs_review,line_low_confidence,False,True,False,True,low_res_scan,unknown,aligned
+syn_324718599b9b,1,f22,gross_weight,measure,visible,"1,727.11",1727.11,separator_changed,94.0,,needs_review,line_low_confidence,False,True,False,True,skewed,unknown,aligned
+syn_16d94f4685de,1,f21,net_weight,measure,visible,"1,599.18",1599.18,separator_changed,94.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_16d94f4685de,1,f22,gross_weight,measure,visible,"1,727.11",1727.11,separator_changed,95.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_896131c404b8,1,f21,net_weight,measure,visible,"1,599.18",1599.18,separator_changed,94.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_896131c404b8,1,f22,gross_weight,measure,visible,"1,727.11",1727.11,separator_changed,95.0,,accepted,checks_passed,True,False,False,True,rotated,unknown,aligned
+syn_27c43af45a02,1,f8,gross_weight,measure,visible,"1,870.59",1870.59,separator_changed,95.0,,needs_review,line_low_confidence,False,True,False,True,noise,unknown,aligned
+syn_27c43af45a02,1,f21,net_weight,measure,visible,"1,599.18",1599.18,separator_changed,95.0,,accepted,checks_passed,True,False,False,True,noise,unknown,aligned
+syn_27c43af45a02,1,f22,gross_weight,measure,visible,"1,727.11",1727.11,separator_changed,92.0,,accepted,checks_passed,True,False,False,True,noise,unknown,aligned
+syn_27c43af45a02,1,f44,cbm,measure,visible,11.16,1116,missing_decimal_point,94.0,,needs_review,decimals_differ_from_column;line_low_confidence,True,True,False,False,noise,unknown,aligned
+syn_8744a2288c2c,1,f21,net_weight,measure,visible,"1,599.18",1599.18,separator_changed,95.0,,accepted,checks_passed,True,False,False,True,shadow;low_contrast,unknown,aligned
+syn_8744a2288c2c,1,f22,gross_weight,measure,visible,"1,727.11",1727.11,separator_changed,96.0,,accepted,checks_passed,True,False,False,True,shadow;low_contrast,unknown,aligned
+syn_c4c57c18eb4f,1,f21,net_weight,measure,unreadable,,1599.18,text_where_annotator_could_not_read,92.0,,needs_review,line_low_confidence;line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_c4c57c18eb4f,1,f28,net_weight,measure,unreadable,,4.06,text_where_annotator_could_not_read,93.0,,needs_review,line_low_confidence;line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_c4c57c18eb4f,1,f42,net_weight,measure,unreadable,,9.75,text_where_annotator_could_not_read,95.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_b3d267d19813,1,f8,gross_weight,measure,unreadable,,1870.59,text_where_annotator_could_not_read,84.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_b3d267d19813,1,f15,gross_weight,measure,unreadable,,"112,519.58",text_where_annotator_could_not_read,93.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_b3d267d19813,1,f21,net_weight,measure,visible,"1,599.18",1599.18,separator_changed,94.0,,accepted,checks_passed,True,False,False,True,cropped,unknown,aligned
+syn_b3d267d19813,1,f22,gross_weight,measure,unreadable,,"1,727.0",text_where_annotator_could_not_read,84.0,,needs_review,decimals_differ_from_column,True,True,False,False,cropped,unknown,block_text
+syn_b3d267d19813,1,f29,gross_weight,measure,unreadable,,"9,540.78",text_where_annotator_could_not_read,69.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,False,cropped,unknown,block_text
+syn_b3d267d19813,1,f36,gross_weight,measure,unreadable,,"16,839.90",text_where_annotator_could_not_read,49.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,False,cropped,unknown,block_text
+syn_b3d267d19813,1,f43,gross_weight,measure,unreadable,,194.1:,text_where_annotator_could_not_read,89.0,,rejected,bad_characters,True,True,False,False,cropped,unknown,block_text
+syn_896d2b7a3493,1,f4,quantity,measure,visible,137,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_896d2b7a3493,1,f7,net_weight,measure,visible,"1,732.03",173203,missing_decimal_point,92.0,,needs_review,decimals_differ_from_column;line_low_confidence;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_896d2b7a3493,1,f8,gross_weight,measure,visible,"1,870.59",1870.59,separator_changed,88.0,,needs_review,page_blurry,False,True,False,True,photo,unknown,aligned
+syn_896d2b7a3493,1,f9,cbm,measure,visible,13.25,,missing_value,,,missing,,False,False,False,False,photo,unknown,
+syn_896d2b7a3493,1,f11,quantity,measure,visible,"6,811",6811,missing_decimal_point,68.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,photo,unknown,aligned
+syn_896d2b7a3493,1,f21,net_weight,measure,visible,"1,599.18",1599.18,separator_changed,96.0,,needs_review,page_blurry,False,True,False,True,photo,unknown,aligned
+syn_896d2b7a3493,1,f22,gross_weight,measure,visible,"1,727.11",1727.11,separator_changed,94.0,,needs_review,page_blurry,False,True,False,True,photo,unknown,aligned
+syn_896d2b7a3493,1,f23,cbm,measure,visible,3.36,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_896d2b7a3493,1,f29,gross_weight,measure,visible,"9,540.78",9540.78,separator_changed,95.0,,needs_review,page_blurry,False,True,False,True,photo,unknown,aligned
+syn_896d2b7a3493,1,f30,cbm,measure,visible,8.38,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_896d2b7a3493,1,f32,quantity,measure,visible,864,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_896d2b7a3493,1,f35,net_weight,measure,visible,"15,592.50",1559250,missing_decimal_point,57.0,,needs_review,decimals_differ_from_column;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_896d2b7a3493,1,f39,quantity,measure,visible,62,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_32995ce62544,1,f8,quantity,measure,visible,322,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_32995ce62544,1,f11,net_weight,measure,visible,"1,387.45",1387.45,separator_changed,78.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,blurry,unknown,aligned
+syn_32995ce62544,1,f12,gross_weight,measure,visible,"1,498.45",LA9BAS,missing_decimal_point;missing_characters;incorrect_character;confused_characters,40.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_32995ce62544,1,f13,cbm,measure,visible,11.93,193,missing_decimal_point;missing_characters,87.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_32995ce62544,1,f15,quantity,measure,visible,459,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_32995ce62544,1,f19,gross_weight,measure,visible,"7,699.02",7699.02,separator_changed,44.0,,needs_review,decimals_differ_from_column;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,True,blurry,unknown,aligned
+syn_32995ce62544,1,f20,cbm,measure,visible,4.52,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_32995ce62544,1,f22,quantity,measure,visible,278,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_32995ce62544,1,f25,net_weight,measure,visible,"2,575.87",2575.87,separator_changed,91.0,,needs_review,page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_32995ce62544,1,f26,gross_weight,measure,visible,"2,781.94",2781%,missing_decimal_point;missing_characters;incorrect_character,58.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_32995ce62544,1,f27,cbm,measure,visible,15.52,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_32995ce62544,1,f29,quantity,measure,visible,"7,361",7361,missing_decimal_point;merged_cells;incorrect_bbox,76.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,blurry,unknown,aligned
+syn_32995ce62544,1,f32,net_weight,measure,visible,"59,729.45","59,72945",separator_changed;merged_cells,60.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_32995ce62544,1,f33,gross_weight,measure,visible,"64,507.81","64,507 Bl",incorrect_character;confused_characters,77.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_32995ce62544,1,f34,cbm,measure,visible,18.50,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_32995ce62544,1,f36,quantity,measure,visible,721,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_32995ce62544,1,f39,net_weight,measure,visible,"7,158.84",7158.84,separator_changed,64.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,blurry,unknown,aligned
+syn_32995ce62544,1,f40,gross_weight,measure,visible,"7,731.55",773155,missing_decimal_point,91.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_32995ce62544,1,f41,cbm,measure,visible,22.82,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_32995ce62544,1,f43,quantity,measure,visible,60,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_32995ce62544,1,f47,gross_weight,measure,visible,264.38,2438,missing_decimal_point;missing_characters;merged_cells;incorrect_bbox,67.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_32995ce62544,1,f48,cbm,measure,visible,1.28,138,missing_decimal_point;incorrect_digit;merged_cells;incorrect_bbox,67.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_5b10989b6818,1,f48,cbm,measure,visible,1.28,128,missing_decimal_point,96.0,,needs_review,decimals_differ_from_column,True,True,False,False,low_res_scan,unknown,aligned
+syn_bc7b66784a6a,1,f11,net_weight,measure,visible,"1,387.45",1387.45,separator_changed,95.0,,needs_review,line_low_confidence,False,True,False,True,skewed,unknown,aligned
+syn_bc7b66784a6a,1,f25,net_weight,measure,visible,"2,575.87","2,975.87",incorrect_digit,92.0,,accepted,checks_passed,True,False,True,False,skewed,unknown,aligned
+syn_bc7b66784a6a,1,f48,cbm,measure,visible,1.28,128,missing_decimal_point,90.0,,needs_review,decimals_differ_from_column;line_low_confidence,True,True,False,False,skewed,unknown,aligned
+syn_564727ead56b,1,f11,net_weight,measure,visible,"1,387.45",1387.45,separator_changed,90.0,,accepted,checks_passed,True,False,False,True,noise,unknown,aligned
+syn_564727ead56b,1,f13,cbm,measure,visible,11.93,1193,missing_decimal_point,89.0,,needs_review,decimals_differ_from_column,True,True,False,False,noise,unknown,aligned
+syn_4783b9e7b2d7,1,f11,net_weight,measure,visible,"1,387.45",1387.45,separator_changed,94.0,,accepted,checks_passed,True,False,False,True,shadow;low_contrast,unknown,aligned
+syn_36e9491ffabf,1,f8,quantity,measure,unreadable,,322,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_36e9491ffabf,1,f15,quantity,measure,unreadable,,459,text_where_annotator_could_not_read,84.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_36e9491ffabf,1,f29,quantity,measure,unreadable,,"7,361",text_where_annotator_could_not_read,91.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_36e9491ffabf,1,f36,quantity,measure,unreadable,,721,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_38b492e2656d,1,f12,gross_weight,measure,unreadable,,"1,498.4",text_where_annotator_could_not_read,76.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,False,cropped,unknown,block_text
+syn_38b492e2656d,1,f19,gross_weight,measure,unreadable,,"7,699.0",text_where_annotator_could_not_read,95.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_38b492e2656d,1,f26,gross_weight,measure,unreadable,,"2,781.9",text_where_annotator_could_not_read,92.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_38b492e2656d,1,f33,gross_weight,measure,unreadable,,"64,507.",text_where_annotator_could_not_read,24.0,,rejected,bad_format;line_low_confidence;confidence_below_threshold,True,True,False,False,cropped,unknown,block_text
+syn_38b492e2656d,1,f40,gross_weight,measure,unreadable,,"7,731L5",text_where_annotator_could_not_read,52.0,,rejected,bad_characters;line_low_confidence;confidence_below_threshold,True,True,False,False,cropped,unknown,block_text
+syn_38b492e2656d,1,f47,gross_weight,measure,unreadable,,264.3,text_where_annotator_could_not_read,95.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_d9c1325f922a,1,f8,quantity,measure,visible,322,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_d9c1325f922a,1,f11,net_weight,measure,visible,"1,387.45",1387.45,separator_changed,89.0,,needs_review,page_blurry,False,True,False,True,photo,unknown,aligned
+syn_d9c1325f922a,1,f12,gross_weight,measure,visible,"1,498.45",1498.45,separator_changed,85.0,,needs_review,page_blurry,False,True,False,True,photo,unknown,aligned
+syn_d9c1325f922a,1,f13,cbm,measure,visible,11.93,193,missing_decimal_point;missing_characters,85.0,,needs_review,line_low_confidence;page_blurry,False,True,False,False,photo,unknown,aligned
+syn_d9c1325f922a,1,f15,quantity,measure,visible,459,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_d9c1325f922a,1,f20,cbm,measure,visible,4.52,452,missing_decimal_point,96.0,,needs_review,page_blurry,False,True,False,False,photo,unknown,aligned
+syn_d9c1325f922a,1,f22,quantity,measure,visible,278,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_d9c1325f922a,1,f26,gross_weight,measure,visible,"2,781.94","2,78L94",missing_characters;incorrect_character,69.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_d9c1325f922a,1,f27,cbm,measure,visible,15.52,,missing_value,,,missing,,False,False,False,False,photo,unknown,
+syn_d9c1325f922a,1,f29,quantity,measure,visible,"7,361",7361,missing_decimal_point,87.0,,needs_review,page_blurry,False,True,False,True,photo,unknown,aligned
+syn_d9c1325f922a,1,f33,gross_weight,measure,visible,"64,507.81",6450781,missing_decimal_point,79.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_d9c1325f922a,1,f34,cbm,measure,visible,18.50,,missing_value,,,missing,,False,False,False,False,photo,unknown,
+syn_d9c1325f922a,1,f40,gross_weight,measure,visible,"7,731.55","7,73155",separator_changed,68.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_d9c1325f922a,1,f41,cbm,measure,visible,22.82,,missing_value,,,missing,,False,False,False,False,photo,unknown,
+syn_d9c1325f922a,1,f43,quantity,measure,visible,60,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_d9c1325f922a,1,f47,gross_weight,measure,visible,264.38,26438,missing_decimal_point,89.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_d9c1325f922a,1,f48,cbm,measure,visible,1.28,128,missing_decimal_point,91.0,,needs_review,page_blurry,False,True,False,False,photo,unknown,aligned
+syn_881174406c3c,1,f14,gross_weight,measure,visible,"1,133.68",1133.68,separator_changed,95.0,,needs_review,line_low_confidence,False,True,False,True,clean_scan,unknown,aligned
+syn_881174406c3c,1,f18,gross_weight,measure,visible,"2,555.17","2,595.17",incorrect_digit,77.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,False,clean_scan,unknown,aligned
+syn_7c5855cbe324,1,f8,container_number,container_number,visible,OOLU1470639,OOLUM70639,missing_characters;incorrect_character,64.0,,rejected,wrong_length;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_7c5855cbe324,1,f14,gross_weight,measure,visible,"1,133.68",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_7c5855cbe324,1,f15,cbm,measure,visible,17.86,1786,missing_decimal_point,92.0,,needs_review,line_low_confidence;page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_7c5855cbe324,1,f18,gross_weight,measure,visible,"2,555.17",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_7c5855cbe324,1,f19,cbm,measure,visible,17.34,734,missing_decimal_point;missing_characters,79.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_7c5855cbe324,1,f22,gross_weight,measure,visible,703.30,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_7c5855cbe324,1,f23,cbm,measure,visible,16.34,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_7c5855cbe324,1,f26,gross_weight,measure,visible,"71,635.10",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_7c5855cbe324,1,f27,cbm,measure,visible,21.64,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_7c5855cbe324,1,f30,gross_weight,measure,visible,"3,792.57",379257,missing_decimal_point;merged_cells;incorrect_bbox,80.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_7c5855cbe324,1,f31,cbm,measure,visible,24.60,2460,missing_decimal_point;merged_cells;incorrect_bbox,80.0,,needs_review,line_low_confidence;page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_7c5855cbe324,1,f35,cbm,measure,visible,6.28,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_2847e5b9ec26,1,f14,gross_weight,measure,visible,"1,133.68",1133.68,separator_changed,95.0,,needs_review,line_low_confidence,False,True,False,True,rotated,unknown,aligned
+syn_2847e5b9ec26,1,f18,gross_weight,measure,visible,"2,555.17","2,595.17",incorrect_digit,77.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,False,rotated,unknown,aligned
+syn_08f0db6d1ccb,1,f14,gross_weight,measure,visible,"1,133.68",1133.68,separator_changed,95.0,,needs_review,line_low_confidence,False,True,False,True,rotated,unknown,aligned
+syn_08f0db6d1ccb,1,f18,gross_weight,measure,visible,"2,555.17","2,595.17",incorrect_digit,77.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,False,rotated,unknown,aligned
+syn_2f01528ccfc7,1,f14,gross_weight,measure,visible,"1,133.68",1133.68,separator_changed,94.0,,needs_review,line_low_confidence,False,True,False,True,noise,unknown,aligned
+syn_0fa6883f0e72,1,f14,gross_weight,measure,visible,"1,133.68",1133.68,separator_changed,95.0,,needs_review,line_low_confidence,False,True,False,True,stamp,unknown,aligned
+syn_0fa6883f0e72,1,f18,gross_weight,measure,unreadable,,"2,595.17",text_where_annotator_could_not_read,65.0,,needs_review,line_low_confidence;line_occluded;confidence_below_threshold,False,True,False,False,stamp,unknown,block_text
+syn_0fa6883f0e72,1,f23,cbm,measure,unreadable,,16.34,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_0fa6883f0e72,1,f30,gross_weight,measure,unreadable,,"3,79",text_where_annotator_could_not_read,93.0,,rejected,repair_needs_review;line_low_confidence;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_0fa6883f0e72,1,f31,cbm,measure,unreadable,,24.60,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_0fa6883f0e72,1,f34,gross_weight,measure,unreadable,,"3,409.9",text_where_annotator_could_not_read,95.0,,needs_review,decimals_differ_from_column;line_low_confidence;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_5974b1c61e5a,1,f14,gross_weight,measure,visible,"1,133.68",1133.68,separator_changed,95.0,,needs_review,line_low_confidence,False,True,False,True,cropped,unknown,aligned
+syn_5974b1c61e5a,1,f18,gross_weight,measure,visible,"2,555.17","2,595.17",incorrect_digit,77.0,,needs_review,line_low_confidence;confidence_below_threshold,False,True,False,False,cropped,unknown,aligned
+syn_2665a2c0795e,1,f14,gross_weight,measure,visible,"1,133.68",L133.68,missing_characters;incorrect_character,89.0,,rejected,bad_characters;line_low_confidence;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_2665a2c0795e,1,f23,cbm,measure,visible,16.34,1634,missing_decimal_point,92.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_2665a2c0795e,1,f27,cbm,measure,visible,21.64,2164,missing_decimal_point,96.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_2665a2c0795e,1,f35,cbm,measure,visible,6.28,628,missing_decimal_point,94.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_ea2aaf81b089,1,f21,cbm,measure,visible,11.36,1136,missing_decimal_point,96.0,,needs_review,decimals_differ_from_column;line_low_confidence,True,True,False,False,clean_scan,unknown,aligned
+syn_1cf16e933a9a,1,f8,container_number,container_number,visible,CSQU3653144,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_1cf16e933a9a,1,f12,gross_weight,measure,visible,"146,134.99","M6,14.99",missing_characters;incorrect_character,29.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_1cf16e933a9a,1,f13,cbm,measure,visible,15.09,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_1cf16e933a9a,1,f16,gross_weight,measure,visible,"5,283.58",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_1cf16e933a9a,1,f17,cbm,measure,visible,15.08,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_1cf16e933a9a,1,f20,gross_weight,measure,visible,"12,112.08",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_1cf16e933a9a,1,f21,cbm,measure,visible,11.36,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_1cf16e933a9a,1,f24,gross_weight,measure,visible,"11,475.03",1147509,missing_decimal_point;incorrect_digit,53.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_1cf16e933a9a,1,f25,cbm,measure,visible,4.25,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_1cf16e933a9a,1,f29,cbm,measure,visible,6.51,651,missing_decimal_point,83.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_1cf16e933a9a,1,f32,gross_weight,measure,visible,"7,587.41",7587 Al,missing_decimal_point;incorrect_character;confused_characters;merged_cells;incorrect_bbox,49.0,,rejected,bad_format;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_1cf16e933a9a,1,f33,cbm,measure,visible,17.62,1742,missing_decimal_point;incorrect_digit;merged_cells;incorrect_bbox,49.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_2d5c79e60299,1,f21,cbm,measure,visible,11.36,1136,missing_decimal_point,96.0,,needs_review,decimals_differ_from_column,True,True,False,False,low_res_scan,unknown,aligned
+syn_da3189ffa7d9,1,f21,cbm,measure,visible,11.36,1136,missing_decimal_point,96.0,,needs_review,decimals_differ_from_column;line_low_confidence,True,True,False,False,skewed,unknown,aligned
+syn_da3189ffa7d9,1,f32,gross_weight,measure,visible,"7,587.41","7,987.41",incorrect_digit,95.0,,needs_review,line_low_confidence,False,True,False,False,skewed,unknown,aligned
+syn_e8202f346f48,1,f21,cbm,measure,visible,11.36,1136,missing_decimal_point,96.0,,needs_review,decimals_differ_from_column;line_low_confidence,True,True,False,False,rotated,unknown,aligned
+syn_cf7df17ec339,1,f21,cbm,measure,visible,11.36,1136,missing_decimal_point,96.0,,needs_review,decimals_differ_from_column;line_low_confidence,True,True,False,False,rotated,unknown,aligned
+syn_866dd4957160,1,f32,gross_weight,measure,visible,"7,587.41","7,987.41",incorrect_digit,95.0,,needs_review,line_low_confidence,False,True,False,False,shadow;low_contrast,unknown,aligned
+syn_dbd00854a7f2,1,f16,gross_weight,measure,unreadable,,"5,283.5",text_where_annotator_could_not_read,91.0,,needs_review,line_low_confidence;line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_dbd00854a7f2,1,f21,cbm,measure,unreadable,,11.36,text_where_annotator_could_not_read,95.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_dbd00854a7f2,1,f24,gross_weight,measure,unreadable,,"11,4",text_where_annotator_could_not_read,95.0,,needs_review,correction_not_auto_accepted;separator_repaired,True,True,False,False,stamp,unknown,block_text
+syn_dbd00854a7f2,1,f28,gross_weight,measure,unreadable,,"6,48",text_where_annotator_could_not_read,95.0,,rejected,repair_needs_review;line_low_confidence;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_dbd00854a7f2,1,f29,cbm,measure,unreadable,,6.51,text_where_annotator_could_not_read,96.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_dbd00854a7f2,1,f32,gross_weight,measure,unreadable,,"7,987.4",text_where_annotator_could_not_read,94.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_dbd00854a7f2,1,f33,cbm,measure,unreadable,,7.62,text_where_annotator_could_not_read,95.0,,needs_review,line_occluded,False,True,False,False,stamp,unknown,block_text
+syn_a66d04f34878,1,f21,cbm,measure,visible,11.36,1136,missing_decimal_point,96.0,,needs_review,decimals_differ_from_column;line_low_confidence,True,True,False,False,cropped,unknown,aligned
+syn_4c1701886f93,1,f21,cbm,measure,visible,11.36,1136,missing_decimal_point,94.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_4c1701886f93,1,f25,cbm,measure,visible,4.25,425,missing_decimal_point,95.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_4c1701886f93,1,f29,cbm,measure,visible,6.51,651,missing_decimal_point,87.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_4c1701886f93,1,f32,gross_weight,measure,visible,"7,587.41",7587.41,separator_changed,75.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,photo,unknown,aligned
+syn_ddf56bdf5d07,1,f8,container_number,container_number,visible,HLXU4990011,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_ddf56bdf5d07,1,f11,invoice_number,identifier,visible,INV-2026-7992,INV 2026-7972,incorrect_character;incorrect_digit,30.0,,rejected,unexpected_whitespace;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_ddf56bdf5d07,1,f14,gross_weight,measure,visible,"3,611.26",361126,missing_decimal_point;merged_cells;incorrect_bbox,90.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_ddf56bdf5d07,1,f15,cbm,measure,visible,24.30,2430,missing_decimal_point;merged_cells;incorrect_bbox,90.0,,needs_review,decimal_convention_unknown;line_low_confidence;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_ddf56bdf5d07,1,f18,gross_weight,measure,visible,"21,277.56",21.277 Sb,incorrect_character;confused_characters,39.0,,rejected,bad_format;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_ddf56bdf5d07,1,f19,cbm,measure,visible,5.58,558,missing_decimal_point,95.0,,needs_review,decimal_convention_unknown;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_ddf56bdf5d07,1,f23,cbm,measure,visible,12.28,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_ddf56bdf5d07,1,f26,gross_weight,measure,visible,"104,265.84 kg","104,265.54 kg",incorrect_digit,29.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_1ad8b694d097,1,f14,gross_weight,measure,visible,"3,611.26","3,61126",separator_changed,91.0,,rejected,repair_needs_review;line_low_confidence,True,True,False,False,stamp,unknown,aligned
+syn_1ad8b694d097,1,f18,gross_weight,measure,visible,"21,277.56",21277.56,separator_changed,89.0,,needs_review,line_low_confidence,False,True,False,True,stamp,unknown,aligned
+syn_1152b586ce53,1,f18,gross_weight,measure,visible,"21,277.56",2127756,missing_decimal_point,74.0,,needs_review,decimals_differ_from_column;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_1152b586ce53,1,f23,cbm,measure,visible,12.28,,missing_value,,,missing,,False,False,False,False,photo,unknown,
+syn_0226546ff1e2,1,f6,currency,currency,visible,EUR,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f9,hs_code,hs_code,visible,9416.43.15,MI6A4IIS,missing_characters;incorrect_character;confused_characters,38.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_0226546ff1e2,1,f10,quantity,measure,visible,18,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f12,unit_price,amount,visible,81.25,8125,missing_decimal_point,91.0,,needs_review,page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_0226546ff1e2,1,f13,amount,amount,visible,"1,462.50",146250,missing_decimal_point,94.0,,needs_review,page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_0226546ff1e2,1,f16,hs_code,hs_code,visible,3341.46.17,TAL4617,missing_characters;incorrect_character,52.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_0226546ff1e2,1,f17,quantity,measure,visible,558,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f19,unit_price,amount,visible,60.20,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f20,amount,amount,visible,"33,591.60",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f23,hs_code,hs_code,visible,7034.63.54,7094.63.54,incorrect_digit,63.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_0226546ff1e2,1,f24,quantity,measure,visible,934,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f26,unit_price,amount,visible,30.11,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f27,amount,amount,visible,"28,122.74",2812274,missing_decimal_point,75.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_0226546ff1e2,1,f30,hs_code,hs_code,visible,6588.56.30,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f31,quantity,measure,visible,"1,064",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f33,unit_price,amount,visible,3.95,395,missing_decimal_point,73.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_0226546ff1e2,1,f34,amount,amount,visible,"4,202.80",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f37,hs_code,hs_code,visible,9503.10.32,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f38,quantity,measure,visible,383,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f40,unit_price,amount,visible,34.02,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0226546ff1e2,1,f41,amount,amount,visible,"13,029.66","13,029 66",separator_changed,70.0,,rejected,repair_needs_review;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_a42c46c56178,1,f10,quantity,measure,visible,18,,missing_short_numeric,,,missing,,False,False,False,False,low_res_scan,unknown,
+syn_a42c46c56178,1,f12,unit_price,amount,visible,81.25,8125,missing_decimal_point,96.0,,needs_review,decimals_differ_from_column,True,True,False,False,low_res_scan,unknown,aligned
+syn_a42c46c56178,1,f13,amount,amount,visible,"1,462.50",1462.50,separator_changed,95.0,,needs_review,line_low_confidence,False,True,False,True,low_res_scan,unknown,aligned
+syn_a42c46c56178,1,f38,quantity,measure,visible,383,,missing_short_numeric,,,missing,,False,False,False,False,low_res_scan,unknown,
+syn_16a2a853a4e8,1,f13,amount,amount,visible,"1,462.50",1462.50,separator_changed,94.0,,accepted,checks_passed,True,False,False,True,noise,unknown,aligned
+syn_9a046bb4fb9e,1,f10,quantity,measure,visible,18,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_9a046bb4fb9e,1,f12,unit_price,amount,visible,81.25,8125,missing_decimal_point,90.0,,needs_review,decimals_differ_from_column;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_9a046bb4fb9e,1,f16,hs_code,hs_code,visible,3341.46.17,BAL46.17,missing_characters;incorrect_character,19.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_9a046bb4fb9e,1,f17,quantity,measure,visible,558,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_9a046bb4fb9e,1,f19,unit_price,amount,visible,60.20,,missing_value,,,missing,,False,False,False,False,photo,unknown,
+syn_9a046bb4fb9e,1,f20,amount,amount,visible,"33,591.60","33,59L60",missing_characters;incorrect_character,88.0,,rejected,bad_characters;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_9a046bb4fb9e,1,f24,quantity,measure,visible,934,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_9a046bb4fb9e,1,f30,hs_code,hs_code,visible,6588.56.30,,missing_value,,,missing,,False,False,False,False,photo,unknown,
+syn_9a046bb4fb9e,1,f34,amount,amount,visible,"4,202.80","4,20280",separator_changed,91.0,,rejected,repair_needs_review;line_low_confidence;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_9a046bb4fb9e,1,f38,quantity,measure,visible,383,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_0523fddfab2a,1,f6,currency,currency,visible,GBP,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0523fddfab2a,1,f11,hs_code,hs_code,visible,2355.74.42,23557442,separator_changed,56.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,blurry,unknown,aligned
+syn_0523fddfab2a,1,f14,unit_price,amount,visible,36.57,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0523fddfab2a,1,f18,hs_code,hs_code,visible,8174.47.85,81744785,separator_changed,92.0,,needs_review,page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_0523fddfab2a,1,f19,quantity,measure,visible,892,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_0523fddfab2a,1,f21,unit_price,amount,visible,41.62,4162,missing_decimal_point,66.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_0523fddfab2a,1,f25,hs_code,hs_code,visible,4037.18.89,4037 18.89,separator_changed,86.0,,needs_review,page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_0523fddfab2a,1,f26,quantity,measure,visible,981,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_0523fddfab2a,1,f29,amount,amount,visible,"58,134.06","58,14 06",missing_characters;incorrect_character,71.0,,rejected,bad_format;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_0523fddfab2a,1,f33,quantity,measure,visible,277,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_0523fddfab2a,1,f35,unit_price,amount,visible,85.69,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0523fddfab2a,1,f36,amount,amount,visible,"23,736.13",27841,missing_decimal_point;missing_characters;incorrect_digit;incorrect_character,52.0,,needs_review,decimals_differ_from_column;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_0523fddfab2a,1,f39,hs_code,hs_code,visible,7764.21.60,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0523fddfab2a,1,f40,quantity,measure,visible,"6,343",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0523fddfab2a,1,f42,unit_price,amount,visible,12.49,1249,missing_decimal_point,95.0,,needs_review,page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_0523fddfab2a,1,f43,amount,amount,visible,"79,224.07",TPIDAOT,missing_decimal_point;missing_characters;incorrect_character;confused_characters,30.0,,rejected,bad_format;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_0523fddfab2a,1,f46,hs_code,hs_code,visible,3030.74.29,3090.74.29,incorrect_digit,79.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,False,blurry,unknown,aligned
+syn_0523fddfab2a,1,f47,quantity,measure,visible,239,,missing_short_numeric,,,missing,,False,False,False,False,blurry,unknown,
+syn_0523fddfab2a,1,f49,unit_price,amount,visible,34.22,U2,missing_decimal_point;missing_characters;incorrect_character,65.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_0523fddfab2a,1,f50,amount,amount,visible,"8,178.58",,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_0da5e776c29f,1,f21,unit_price,amount,visible,41.62,4162,missing_decimal_point,96.0,,needs_review,decimals_differ_from_column;line_arithmetic_mismatch;line_low_confidence,True,True,False,False,low_res_scan,unknown,aligned
+syn_cff04d9cc682,1,f14,unit_price,amount,unreadable,,36.5,text_where_annotator_could_not_read,95.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_cff04d9cc682,1,f21,unit_price,amount,unreadable,,41.6,text_where_annotator_could_not_read,92.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_cff04d9cc682,1,f28,unit_price,amount,unreadable,,59.2,text_where_annotator_could_not_read,95.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_cff04d9cc682,1,f35,unit_price,amount,unreadable,,85.6,text_where_annotator_could_not_read,96.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_cff04d9cc682,1,f42,unit_price,amount,unreadable,,12.4,text_where_annotator_could_not_read,93.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_cff04d9cc682,1,f49,unit_price,amount,unreadable,,34.2,text_where_annotator_could_not_read,94.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_a5eea73ab356,1,f14,unit_price,amount,visible,36.57,,missing_value,,,missing,,False,False,False,False,photo,unknown,
+syn_a5eea73ab356,1,f21,unit_price,amount,visible,41.62,4162,missing_decimal_point,93.0,,needs_review,line_arithmetic_mismatch;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_a5eea73ab356,1,f33,quantity,measure,visible,277,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_a5eea73ab356,1,f39,hs_code,hs_code,visible,7764.21.60,T76A2L00,incorrect_character;missing_characters;incorrect_digit,48.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_a5eea73ab356,1,f40,quantity,measure,visible,"6,343",,missing_value,,,missing,,False,False,False,False,photo,unknown,
+syn_a5eea73ab356,1,f42,unit_price,amount,visible,12.49,1249,missing_decimal_point,96.0,,needs_review,page_blurry,False,True,False,False,photo,unknown,aligned
+syn_a5eea73ab356,1,f47,quantity,measure,visible,239,,missing_short_numeric,,,missing,,False,False,False,False,photo,unknown,
+syn_a5eea73ab356,1,f49,unit_price,amount,visible,34.22,U2,missing_decimal_point;missing_characters;incorrect_character,66.0,,rejected,bad_characters;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,photo,unknown,aligned
+syn_250a5248bacb,1,f6,currency,currency,visible,AED,,missing_value,,,missing,,False,False,False,False,blurry,unknown,
+syn_250a5248bacb,1,f11,hs_code,hs_code,visible,4436.54.42,4436.54 42,separator_changed,45.0,,needs_review,line_low_confidence;page_blurry;confidence_below_threshold,False,True,False,True,blurry,unknown,aligned
+syn_250a5248bacb,1,f14,unit_price,amount,visible,44.83,Ms,missing_decimal_point;missing_characters;incorrect_character,48.0,,rejected,bad_format;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_250a5248bacb,1,f19,quantity,measure,visible,320,m0,missing_characters;incorrect_character;merged_cells;incorrect_bbox,89.0,,rejected,bad_characters;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_250a5248bacb,1,f21,unit_price,amount,visible,59.21,5921,missing_decimal_point,92.0,,needs_review,page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_250a5248bacb,1,f25,hs_code,hs_code,visible,3909.97.89,3909.97 89,separator_changed,81.0,,needs_review,line_low_confidence;page_blurry,False,True,False,True,blurry,unknown,aligned
+syn_250a5248bacb,1,f26,quantity,measure,visible,"1,246",12%,missing_decimal_point;missing_characters;incorrect_character;merged_cells;incorrect_bbox,91.0,,rejected,bad_characters;page_blurry,True,True,False,False,blurry,unknown,aligned
+syn_250a5248bacb,1,f28,unit_price,amount,visible,42.60,4260,missing_decimal_point,92.0,,needs_review,line_low_confidence;page_blurry,False,True,False,False,blurry,unknown,aligned
+syn_250a5248bacb,1,f29,amount,amount,visible,"53,079.60",5307940,missing_decimal_point;incorrect_digit,63.0,,needs_review,decimals_differ_from_column;line_low_confidence;page_blurry;confidence_below_threshold,True,True,False,False,blurry,unknown,aligned
+syn_9601868bd451,1,f15,amount,amount,unreadable,,46.16,text_where_annotator_could_not_read,95.0,,needs_review,line_low_confidence,False,True,False,False,stamp,unknown,block_text
+syn_9601868bd451,1,f21,unit_price,amount,unreadable,,59.21,text_where_annotator_could_not_read,95.0,,needs_review,line_arithmetic_mismatch;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_9601868bd451,1,f22,amount,amount,unreadable,,47.20,text_where_annotator_could_not_read,94.0,,needs_review,line_arithmetic_mismatch;line_low_confidence,True,True,False,False,stamp,unknown,block_text
+syn_9601868bd451,1,f26,quantity,measure,visible,"1,246",1246,missing_decimal_point,95.0,,needs_review,line_arithmetic_mismatch;line_low_confidence,True,True,False,True,stamp,unknown,aligned
+syn_9601868bd451,1,f28,unit_price,amount,unreadable,,42.60,text_where_annotator_could_not_read,96.0,,needs_review,line_arithmetic_mismatch;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_9601868bd451,1,f29,amount,amount,unreadable,,"3,079.60",text_where_annotator_could_not_read,81.0,,needs_review,line_arithmetic_mismatch;line_occluded,True,True,False,False,stamp,unknown,block_text
+syn_9439f169cefc,1,f14,unit_price,amount,unreadable,,44.8,text_where_annotator_could_not_read,94.0,,needs_review,line_low_confidence,False,True,False,False,cropped,unknown,block_text
+syn_9439f169cefc,1,f21,unit_price,amount,unreadable,,59.2,text_where_annotator_could_not_read,92.0,,accepted,checks_passed,True,False,True,False,cropped,unknown,block_text
+syn_9439f169cefc,1,f28,unit_price,amount,unreadable,,42.6(,text_where_annotator_could_not_read,90.0,,rejected,bad_characters,True,True,False,False,cropped,unknown,block_text
+syn_bd6b0773284f,1,f14,unit_price,amount,visible,44.83,4483,missing_decimal_point,93.0,,needs_review,line_arithmetic_mismatch;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_bd6b0773284f,1,f21,unit_price,amount,visible,59.21,5921,missing_decimal_point,86.0,,needs_review,line_arithmetic_mismatch;page_blurry,True,True,False,False,photo,unknown,aligned
+syn_bd6b0773284f,1,f25,hs_code,hs_code,visible,3909.97.89,3909.97 89,separator_changed,89.0,,needs_review,line_low_confidence;page_blurry,False,True,False,True,photo,unknown,aligned
+syn_bd6b0773284f,1,f26,quantity,measure,visible,"1,246",1246,missing_decimal_point;merged_cells;incorrect_bbox,92.0,,needs_review,line_arithmetic_mismatch;page_blurry,True,True,False,True,photo,unknown,aligned
+syn_bd6b0773284f,1,f28,unit_price,amount,visible,42.60,4260,missing_decimal_point,92.0,,needs_review,line_arithmetic_mismatch;page_blurry,True,True,False,False,photo,unknown,aligned

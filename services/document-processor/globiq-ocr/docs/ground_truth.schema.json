@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "globiq_gt/1.0",
+  "title": "Globiq OCR ground truth for one real document (globiq_gt/1.0)",
+  "description": "Structure only. The evaluator's own check (python -m globiq_ocr.realworld validate) adds the rules a schema cannot express: page numbers and boxes inside the registered page images, a visible value's text inside its annotated line, line ids that exist, unique field ids, verification details. See docs/GROUND_TRUTH_SCHEMA.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "doc_id", "doc_type", "language", "annotation", "pages", "fields"],
+  "properties": {
+    "schema_version": {"const": "globiq_gt/1.0"},
+    "doc_id": {"type": "string", "pattern": "^[A-Za-z0-9_]+$"},
+    "doc_type": {"enum": ["commercial_invoice", "proforma_invoice", "packing_list", "bill_of_lading", "air_waybill",
+                          "certificate_of_origin", "purchase_order", "customs_declaration", "letter_of_credit",
+                          "credit_note", "inspection_certificate", "health_certificate", "other"]},
+    "language": {"type": "string", "minLength": 2},
+    "annotation": {
+      "type": "object",
+      "required": ["status", "annotator"],
+      "properties": {
+        "status": {"enum": ["draft", "verified"]},
+        "annotator": {"type": "string"},
+        "verified_by": {"type": "string"},
+        "verified_on": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "notes": {"type": "string"}
+      },
+      "if": {"properties": {"status": {"const": "verified"}}},
+      "then": {"required": ["verified_by", "verified_on"],
+               "properties": {"annotator": {"minLength": 1}, "verified_by": {"minLength": 1}}}
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page"],
+        "properties": {
+          "page": {"type": "integer", "minimum": 1},
+          "quality": {"type": "array", "items": {"type": "string"}},
+          "lines": {
+            "type": "array",
+            "description": "In reading order of the upright page.",
+            "items": {
+              "type": "object",
+              "required": ["id", "bbox"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "status": {"enum": ["visible", "unreadable"]},
+                "text": {"type": "string"},
+                "bbox": {"$ref": "#/$defs/bbox"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "status"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "page": {"type": ["integer", "null"], "minimum": 1},
+          "name": {"type": "string", "minLength": 1},
+          "row": {"type": "integer", "minimum": 0},
+          "table": {"type": "string"},
+          "status": {"enum": ["visible", "unreadable", "not_present", "ambiguous"]},
+          "text": {"type": ["string", "null"]},
+          "bbox": {"$ref": "#/$defs/bbox"},
+          "line_id": {"type": "string"},
+          "unit": {"type": "string"},
+          "decimals": {"type": "integer", "minimum": 0, "maximum": 6},
+          "note": {"type": "string"}
+        },
+        "allOf": [
+          {"if": {"properties": {"status": {"const": "visible"}}},
+           "then": {"required": ["page", "text"], "properties": {"text": {"type": "string", "minLength": 1}}}},
+          {"if": {"properties": {"status": {"enum": ["unreadable", "ambiguous"]}}}, "then": {"required": ["page"]}}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "bbox": {
+      "description": "[x0, y0, x1, y1] in pixels of the registered page image, origin top-left.",
+      "type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number", "minimum": 0}
+    }
+  }
+}
