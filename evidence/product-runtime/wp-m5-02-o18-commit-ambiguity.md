@@ -34,4 +34,6 @@ The executor stays on its existing SCRAM login and effective role, separate from
 
 Local PostgreSQL verification is BLOCKED_ENV because the runner requires GitHub-hosted synthetic Linux. Hosted outcomes, commit and tested-merge identities belong in the PR with the corresponding job links once observed.
 
+The [first hosted worker start](https://github.com/globiqq/globiq-platform/actions/runs/47663756485/job/146126965868) on head `930af641682715e9b1b183419d612680019de0c0` reported an `ImportError` before any worker method ran. The runner placed WP-M5-01 first on the import path, and both packages use the name `recovery_cases.py`. The worker runner now selects its own file by exact path. F5, F6 and M01 remained NOT_RUN on that attempt.
+
 This evidence is limited to bounded synthetic commit ambiguity. Full WP-M5-01, WP-M5-02 and WP-M5-05 acceptance remain pending. Stage 11 coverage, same-lease resubmission, operational worker qualification, production failover, provider egress and real data remain NOT_RUN. Independent human review remains NOT_PERFORMED. ADR-05 stays RECOMMENDED_UNVALIDATED. GQ-15 and L2 remain in force.
