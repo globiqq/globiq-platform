@@ -10,8 +10,10 @@ Oracles, by request class:
 A. unauthenticated -> 401; B. authenticated, CSRF missing or invalid, unsafe method -> 403; C. authenticated, valid CSRF -> 405.
 Every denial: no protected data, no service execution (spied), no state change.
 
-O22 (exact-pair link state) has NO PostgreSQL HTTP case here: the reader scenario confirms its link under the S2 link profile, while
-the O22 route resolves the S1 profile (the route carries no profile selector). See the README blocker section.
+O22 (exact-pair link state) and the O31 positive/denial cases have NO PostgreSQL HTTP case here. The reader scenario's versions
+(IV-03/PV-03, link profile S2) are not registered in the document-read authority (FIXTURES holds IV-01, PV-01, IV-02), and the O22
+route resolves the S1 profile. Both are blockers reported in the package README. O31 still receives the unauthenticated, CSRF and
+405 oracles (A, B, C) over HTTP.
 
 STATUS: authored for CI; NOT executed in the authoring environment (no Docker/PostgreSQL there). Treat as unverified until the
 `product-reviewer-reads-s09` job passes.
@@ -31,7 +33,6 @@ from globiq.capabilities.trade_execution.findings import services as finding_ser
 from globiq.capabilities.trade_execution.findings.models import Finding
 from globiq.capabilities.trade_execution.reviewer_reads import views
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
-from globiq.platform.authorization import provenance_authority
 from globiq.platform.identity.services import session_digest
 from wp_m3_10.projection_cases import ProjectionCases
 import sys
@@ -225,56 +226,6 @@ class ReaderApiCases(ProjectionCases):
         denied.append(self.call(views.FindingView, "reviewer", finding_id=finding.pk, revision=2))
         self.assertEqual({r.status_code for r in denied}, {404})
         self.assertEqual(len({r.content for r in denied}), 1)
-        self.assertEqual(self.everything(), before)
-
-    # ----- O31 exact-version metadata: positive and negative PostgreSQL-backed HTTP evidence -----------------------------
-
-    def grant_metadata(self, version):
-        """A legitimately qualified METADATA provenance grant for the owner, provisioned the same way as the accepted provenance cases."""
-        with self.ex.source.intake.custodian(provenance_authority.CUSTODIAN):
-            return provenance_authority.provision(
-                **self.ex.source.grant_args(version, "owner"), action=provenance_authority.METADATA,
-                revoke=False, using="custody",
-            )
-
-    def metadata(self, label, version, **overrides):
-        args = {"case_id": version.case_id, "document_id": version.document_id, "version_id": version.pk, **overrides}
-        return self.call(views.VersionMetadataView, label, **args)
-
-    def test_http_version_metadata_positive_has_exact_allowlist_and_no_mutation(self):
-        version = DocumentVersion.objects.get(pk=self.pair.invoice_version)
-        self.ex.source.grant(version)  # source read authority for the owner (document read)
-        self.grant_metadata(version)
-        before = self.everything()
-        response = self.metadata("owner", version)
-        self.assertEqual(response.status_code, 200)
-        body = json.loads(response.content)
-        self.assertEqual(set(body), {"version_id", "document_id", "provenance_revision", "evidence_availability", "observed_at"})
-        self.assertEqual((body["version_id"], body["document_id"]), (str(version.pk), str(version.document_id)))
-        self.assertIsInstance(body["provenance_revision"], int)
-        self.assertIn(body["evidence_availability"], ("AVAILABLE", "UNAVAILABLE"))
-        self.assertEqual(self.everything(), before, "a metadata read must create no audit event, claim, run or finding")
-
-    def test_http_version_metadata_denials_are_one_identical_neutral_404(self):
-        invoice = DocumentVersion.objects.get(pk=self.pair.invoice_version)
-        packing = DocumentVersion.objects.get(pk=self.pair.packing_version)
-        self.ex.source.grant(invoice)
-        self.grant_metadata(invoice)  # only the invoice version is qualified; the packing version is not
-        before = self.everything()
-        bodies = set()
-        for response in (
-            self.metadata("viewer", invoice),                       # wrong role
-            self.metadata("admin", invoice),                        # wrong role
-            self.metadata("foreign", invoice),                      # wrong tenant
-            self.metadata("owner", packing),                        # same case, no metadata or source qualification
-            self.metadata("owner", invoice, version_id=uuid4()),    # unknown version
-            self.metadata("owner", invoice, document_id=uuid4()),   # unknown document
-            self.metadata("owner", invoice, case_id=uuid4()),       # unknown case
-        ):
-            self.assertEqual(response.status_code, 404)
-            self.assertNotIn(str(invoice.pk).encode(), response.content)
-            bodies.add(response.content)
-        self.assertEqual(len(bodies), 1, "every metadata denial must be the same neutral 404")
         self.assertEqual(self.everything(), before)
 
     # ----- advisory / Backend separation demonstration (unchanged) ----------------------------------------------------
