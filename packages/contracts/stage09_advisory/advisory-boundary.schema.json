@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "globiq.stage09_advisory/stage09-advisory/1",
+  "title": "Stage 09 advisory boundary document (CANDIDATE, not approved)",
+  "description": "How a Stage 08 cmp-0.1 result may be represented at the Backend boundary WITHOUT granting Backend authority. It is not a ComparisonRun, not a Finding, not a review, not a verified relationship and not an approval. Backend document-version ids are never generated: an unknown binding is UNRESOLVED.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["advisory_contract", "advisory_id", "authority", "source", "documents", "relationship", "findings", "unresolved_issues", "mapping_summary", "validation"],
+  "allOf": [{"$ref": "#/$defs/noDecisionKeys"}],
+  "properties": {
+    "advisory_contract": {
+      "type": "object", "additionalProperties": false, "required": ["name", "version"],
+      "properties": {"name": {"const": "globiq.stage09_advisory"}, "version": {"const": "stage09-advisory/1"}}
+    },
+    "advisory_id": {"type": "string", "pattern": "^adv_[0-9a-f]{16}$"},
+    "authority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["class", "backend_comparison_run", "backend_finding", "human_review_completed", "relationship_independently_verified", "granted_authority"],
+      "properties": {
+        "class": {"const": "ADVISORY_NON_AUTHORITATIVE"},
+        "backend_comparison_run": {"const": false},
+        "backend_finding": {"const": false},
+        "human_review_completed": {"const": false},
+        "relationship_independently_verified": {"const": false},
+        "granted_authority": {"const": "NONE"}
+      }
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["contract", "comparison_id", "engine_rules_version", "pair_id", "overall_status", "result_category", "human_review_needed_by_source", "qualifiers"],
+      "allOf": [{"$ref": "#/$defs/noDecisionKeys"}],
+      "properties": {
+        "contract": {"type": "object", "additionalProperties": false, "required": ["name", "version"],
+                     "properties": {"name": {"const": "globiq.document_comparison"}, "version": {"const": "cmp-0.1"}}},
+        "comparison_id": {"type": "string", "pattern": "^cmp_[0-9a-f]{16}$"},
+        "engine_rules_version": {"type": ["string", "null"]},
+        "pair_id": {"type": ["string", "null"]},
+        "overall_status": {"enum": ["compared", "not_run", "failed", "not_applicable"]},
+        "result_category": {"enum": ["matched_within_checked_scope", "potential_mismatch", "insufficient_data", "not_comparable", null]},
+        "human_review_needed_by_source": {"type": ["boolean", "null"]},
+        "qualifiers": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "documents": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["role", "source_document_id", "source_output_id", "source_digest", "source_document_type", "source_processing_outcome", "usable", "family_mapping", "backend_binding"],
+        "allOf": [{"$ref": "#/$defs/noDecisionKeys"}],
+        "properties": {
+          "role": {"enum": ["first", "second"]},
+          "source_document_id": {"type": ["string", "null"]},
+          "source_output_id": {"type": ["string", "null"]},
+          "source_digest": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{64}$"}]},
+          "source_document_type": {"type": ["string", "null"]},
+          "source_processing_outcome": {"type": ["string", "null"]},
+          "usable": {"type": "boolean"},
+          "family_mapping": {"$ref": "#/$defs/mapping"},
+          "backend_binding": {
+            "type": "object", "additionalProperties": false, "required": ["status", "reason", "document_version_id"],
+            "properties": {"status": {"const": "UNRESOLVED"}, "reason": {"const": "NO_BACKEND_VERSION_MAPPING"}, "document_version_id": {"const": null}}
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "label", "basis", "independently_verified", "backend_link"],
+      "allOf": [{"$ref": "#/$defs/noDecisionKeys"}],
+      "properties": {
+        "mode": {"enum": ["synthetic_fixture_assumed", "dataset_candidate_unverified", "unresolved"]},
+        "label": {"type": ["string", "null"]},
+        "basis": {"type": ["string", "null"]},
+        "independently_verified": {"const": false},
+        "backend_link": {"type": "object", "additionalProperties": false, "required": ["status"], "properties": {"status": {"const": "NOT_A_BACKEND_LINK"}}}
+      }
+    },
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "unresolved_issues": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["code", "severity", "detail"],
+                "properties": {"code": {"type": ["string", "null"]}, "severity": {"type": ["string", "null"]}, "detail": {"type": ["string", "null"]}}}
+    },
+    "mapping_summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["counts", "unresolved_backend_bindings", "pair_displayable_against_backend", "open_decisions"],
+      "properties": {
+        "counts": {"type": "object", "additionalProperties": false,
+                   "required": ["MAPPED", "UNMAPPED", "UNSUPPORTED", "POLICY_BLOCKED", "REQUIRES_DECISION"],
+                   "properties": {"MAPPED": {"type": "integer", "minimum": 0}, "UNMAPPED": {"type": "integer", "minimum": 0},
+                                  "UNSUPPORTED": {"type": "integer", "minimum": 0}, "POLICY_BLOCKED": {"type": "integer", "minimum": 0},
+                                  "REQUIRES_DECISION": {"type": "integer", "minimum": 0}}},
+        "unresolved_backend_bindings": {"type": "integer", "minimum": 0, "maximum": 2},
+        "pair_displayable_against_backend": {"type": "boolean"},
+        "open_decisions": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "validation": {
+      "type": "object", "additionalProperties": false, "required": ["status", "source_contract_version", "errors"],
+      "properties": {"status": {"const": "VALID"}, "source_contract_version": {"const": "cmp-0.1"}, "errors": {"type": "array", "maxItems": 0}}
+    }
+  },
+  "$defs": {
+    "noDecisionKeys": {
+      "description": "No object may carry an approval, verification, certification, compliance, decision, success or disposition attribute.",
+      "propertyNames": {"not": {"pattern": "^(approved|verified|certified|compliant|decision|success|approved_by|verified_by|disposition)$"}}
+    },
+    "mapping": {
+      "type": "object", "additionalProperties": false, "required": ["status", "backend_target", "reason", "decision_refs"],
+      "properties": {
+        "status": {"enum": ["MAPPED", "UNMAPPED", "UNSUPPORTED", "POLICY_BLOCKED", "REQUIRES_DECISION"]},
+        "backend_target": {"type": ["string", "null"]},
+        "reason": {"type": "string", "minLength": 1},
+        "decision_refs": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false, "required": ["evidence_id", "evidence_status", "trust", "location"],
+      "properties": {
+        "evidence_id": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^ev_[0-9a-f]{16}$"}]},
+        "evidence_status": {"enum": ["location_verified", "location_partially_verified", "invalid_reference", "missing_evidence", "not_required", "not_available", null]},
+        "trust": {"enum": ["verified_location", "limited", null]},
+        "location": {
+          "oneOf": [{"type": "null"}, {
+            "type": "object", "additionalProperties": false,
+            "properties": {"page_number": {}, "block_orders": {}, "block_no": {}, "quote": {}, "location_precision": {}, "reference_id": {}, "reference_status": {}}
+          }]
+        }
+      }
+    },
+    "side": {
+      "type": "object", "additionalProperties": false,
+      "required": ["field_id", "path", "present", "raw_value", "interpreted_value", "normalized_value", "extraction_state", "evidence"],
+      "allOf": [{"$ref": "#/$defs/noDecisionKeys"}],
+      "properties": {
+        "field_id": {"type": ["string", "null"]}, "path": {"type": ["string", "null"]}, "present": {"type": "boolean"},
+        "raw_value": {"type": ["string", "null"]}, "interpreted_value": {"type": ["string", "null"]}, "normalized_value": {"type": ["string", "null"]},
+        "extraction_state": {"type": ["string", "null"]},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      }
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_finding_id", "rule_id", "scope", "item_key", "source_outcome", "source_result_category", "reason_codes", "qualifiers",
+                   "review_required_by_source", "quantity_semantics", "sides", "mappings"],
+      "allOf": [{"$ref": "#/$defs/noDecisionKeys"}],
+      "properties": {
+        "source_finding_id": {"type": "string"}, "rule_id": {"type": "string"}, "scope": {"type": "string"}, "item_key": {"type": ["string", "null"]},
+        "source_outcome": {"enum": ["MATCH", "MISMATCH", "MISSING_VALUE", "AMBIGUOUS", "NOT_COMPARABLE", "REQUIRES_REVIEW"]},
+        "source_result_category": {"enum": ["matched_within_checked_scope", "potential_mismatch", "insufficient_data", "not_comparable"]},
+        "reason_codes": {"type": "array", "items": {"type": "string"}},
+        "qualifiers": {"type": "array", "items": {"type": "string"}},
+        "review_required_by_source": {"type": "boolean"},
+        "quantity_semantics": {"type": "object", "additionalProperties": false, "required": ["applicable", "ambiguous", "value_absent"],
+                               "properties": {"applicable": {"type": "boolean"}, "ambiguous": {"type": "boolean"}, "value_absent": {"type": "boolean"}}},
+        "sides": {"type": "object", "additionalProperties": false, "required": ["first", "second"],
+                  "properties": {"first": {"$ref": "#/$defs/side"}, "second": {"$ref": "#/$defs/side"}}},
+        "mappings": {
+          "type": "object", "additionalProperties": false, "required": ["field", "outcome", "value_state", "units", "scope", "evidence"],
+          "properties": {
+            "field": {"type": "object", "additionalProperties": false, "required": ["first", "second"],
+                      "properties": {"first": {"$ref": "#/$defs/mapping"}, "second": {"$ref": "#/$defs/mapping"}}},
+            "outcome": {"$ref": "#/$defs/mapping"},
+            "value_state": {"type": "object", "additionalProperties": false, "required": ["first", "second"],
+                            "properties": {"first": {"$ref": "#/$defs/mapping"}, "second": {"$ref": "#/$defs/mapping"}}},
+            "units": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/mapping"}]},
+            "scope": {"$ref": "#/$defs/mapping"},
+            "evidence": {"type": "object", "additionalProperties": false, "required": ["first", "second"],
+                         "properties": {"first": {"$ref": "#/$defs/mapping"}, "second": {"$ref": "#/$defs/mapping"}}}
+          }
+        }
+      }
+    }
+  }
+}

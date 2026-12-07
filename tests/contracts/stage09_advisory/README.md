@@ -1,0 +1,5 @@
+# Stage 09 advisory contract tests (Phase 02)
+
+Run: `python3 -m unittest discover -s tests/contracts/stage09_advisory -v` (standard library plus `jsonschema` for the schema cases). `python3 tests/contracts/stage09_advisory/demo_ip03.py` prints the IP03 example at the boundary.
+
+Inputs are real `cmp-0.1` results produced by the unchanged Stage 08 command line: six from `scripts/stage09_readiness/fixtures/cmp/` (Phase 01) and `fixtures/ip03.cmp.json` (IP03: invoice quantity 10 against packing slip 9). `ip03.cmp.json` is byte-for-byte the CLI output **except one field**: `inputs.second.output_file` held an absolute temporary path and was replaced by `<local run folder>/ps_short9/07_output.json`. Stage 08's `comparison_id` excludes input locations (verified by recomputing the same comparison from a different folder: identical id, identical content apart from that field). It was generated from the committed fixture PDF `ps_short9.pdf` and the manifest `IP03_invoice_packing_quantity_discrepancy.json` with the committed golden `inv_base` output.
