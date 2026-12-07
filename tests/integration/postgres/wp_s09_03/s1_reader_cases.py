@@ -229,7 +229,7 @@ class S1ReaderApiCases(LinkCases):
             second.metadata_grant(second.packing, metadata)
             second.assert_metadata(second.packing)
         finally:
-            second.doCleanups()
+            self.assertTrue(second.doCleanups(), "Independent metadata scenario cleanup failed")
 
         for selectors in ({"case": self.foreign.pk}, {"document": self.packing.document_id}, {"version_id": uuid4()}):
             self.read_metadata(self.invoice, denied=True, **selectors)
