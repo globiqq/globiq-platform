@@ -15,7 +15,7 @@ Reproduction: a standalone Django/DRF script that mirrors `VerifiedSession`, `re
 * **Oracle B** (session, CSRF missing or invalid): 403 for POST, PUT, PATCH, DELETE; no service call, no state change; the session still serves a later GET.
 * **Oracle C** (session, valid CSRF): 405 for POST, PUT, PATCH, DELETE, HEAD, OPTIONS; no service call, no state change.
 * Every non-GET request uses an **independent** request object for the same qualified session (the session digest is asserted equal to the setUp request's digest). Protected services are spied with `wraps=`, so behaviour is unchanged and call counts are checked.
-* **O31** (exact-version metadata): positive case with the exact five-key allowlist; denials for wrong role, wrong tenant, a version without METADATA/source qualification, and unknown version, document and case identifiers, all returning one identical neutral 404.
+* **O31** (exact-version metadata): oracles A, B and C only (unauthenticated 401, CSRF 403, valid-CSRF 405). No positive or denial case: see the O31 blocker below.
 
 ## Coverage of the five reviewer read routes
 
@@ -24,16 +24,21 @@ Reproduction: a standalone Django/DRF script that mirrors `VerifiedSession`, `re
 | O25 comparison detail | authored, not run | authored, not run |
 | O26 lifecycle summary | authored, not run | authored, not run |
 | O28 finding read | authored, not run | authored, not run |
-| O31 version metadata | authored, not run | authored, not run |
+| O31 version metadata | **blocked, see below** | **blocked** (A/B/C oracles run in CI, passed) |
 | O22 exact-pair link state | **blocked, see below** | **blocked** |
 
+## O31 blocker (not implemented)
+
+The reader scenario's invoice and packing versions are `IV-03` and `PV-03`. The document-read authority (`document_read_authority.provision`, guard `FIXTURES.get(version.fixture_id)`) registers only `IV-01`, `PV-01` and `IV-02`, so `provision` raises `Denied` for these versions. The first CI run confirmed it: both O31 cases errored at `self.ex.source.grant(...)` with `raise Denied`. A positive case therefore cannot pass legitimately, and a denial case would pass for the wrong reason. Registering `IV-03`/`PV-03` is a product-side fixture authority change and is NOT authorized by the Backend Lead's decisions. Resolution: a reader scenario on the S1 pair (`IV-01`/`PV-01`, mapping `MAPPING`), which also resolves the O22 blocker below.
+
 ## O22 blocker (not implemented)
 
 The reader scenario confirms its link under the **S2** link profile (`LinkS2Cases`, mapping `syn-m307-mapping-b`). The O22 route calls `links.services.read(request, pair)` with default arguments, which resolve the **S1** profile (`mapping_ref=MAPPING`, `pair_ref=None`). The route has no profile selector, so the S2 link cannot be read over HTTP, and a legitimate positive case needs an S1-profile confirmed link plus an S1 `LINK_READ` grant bound to the reader session. That is a different scenario from this file. Adding a negative-only O22 case would pass for the wrong reason, so none was added. Decision needed: a separate S1 scenario for O22, or a documented limitation.
 
 ## Not covered
 
-* O22 over HTTP (above).
+* O22 over HTTP (above).
+* O31 positive and denial over HTTP (above).
 * A stale-lineage case over HTTP.
 
 ## Run
