@@ -1,0 +1,46 @@
+/* ============================================================
+   Local Document Agent run view. Visually distinct from Backend records (solid green edge) and from
+   machine advice (dashed gold edge): local test results have a dotted blue-grey edge and their own badge.
+   Reuses the rv-* building blocks from review.css.
+   ============================================================ */
+
+.rv-card--local { border: 2px dotted #4f6d8c; }
+.rv-badge--local { background: #e4edf6; color: #243f5a; }
+.rv-banner--local { border-color: #4f6d8c; background: #e9f0f7; }
+
+.rv-pill { display: inline-block; padding: 1px 10px; border-radius: var(--radius-pill, 999px); font-size: 0.82rem; font-weight: 600; }
+.rv-pill--green { background: var(--bg-tint-green, #eef0d9); color: var(--green, #2f4d14); }
+.rv-pill--gold { background: var(--bg-tint-gold, #f3e6c6); color: var(--maroon-deep, #5a0b14); }
+.rv-pill--maroon { background: #f8e3e3; color: var(--maroon, #7b061c); }
+.rv-pill--neutral { background: var(--bg-soft, #f6ede3); color: var(--text-muted, #5e554d); }
+.rv-flag--neutral { background: var(--bg-soft, #f6ede3); }
+
+.lr-run { display: grid; gap: 16px; min-width: 0; }
+.lr-docs { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .lr-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.lr-values { display: grid; gap: 2px; margin: 4px 0; }
+.lr-values > div { display: flex; gap: 8px; }
+.lr-values dt { min-width: 84px; color: var(--text-muted, #5e554d); font-size: 0.85rem; }
+.lr-values dd { margin: 0; font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.lr-evidence code { overflow-wrap: anywhere; }
+.lr-findings td, .lr-findings th { min-width: 140px; }
+
+.lr-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.lr-tab {
+  min-height: 40px; padding: 6px 14px; border: 1px solid var(--border-strong, #d9c9b5); border-radius: var(--radius-pill, 999px);
+  background: #fff; color: inherit; font: inherit; cursor: pointer;
+}
+.lr-tab.is-active { background: var(--maroon, #7b061c); color: #fff; border-color: var(--maroon, #7b061c); }
+.lr-tab:focus-visible, .lr-radio input:focus-visible, .lr-check input:focus-visible, .rv-field select:focus-visible { outline: 3px solid var(--maroon-bright, #9f122e); outline-offset: 2px; }
+.lr-sep { color: var(--text-muted, #5e554d); }
+.lr-frame { width: 100%; height: min(70vh, 720px); min-height: 360px; border: 1px solid var(--border, #eadfd2); border-radius: var(--radius-sm, 10px); background: #fff; }
+
+.lr-slot { margin: 0; padding: 10px 12px; border: 1px solid var(--border, #eadfd2); border-radius: var(--radius-sm, 10px); display: grid; gap: 10px; }
+.lr-slot legend { padding: 0 6px; font-weight: 600; }
+.lr-radio, .lr-check { display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
+.lr-check input, .lr-radio input { margin-top: 4px; }
+.rv-field select {
+  width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--border-strong, #d9c9b5);
+  border-radius: var(--radius-sm, 10px); font: inherit; background: #fff; color: inherit;
+}

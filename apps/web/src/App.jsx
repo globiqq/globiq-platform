@@ -33,6 +33,8 @@ import DocProcessing from './pages/dashboard/documents/DocProcessing.jsx'
 import DocValidation from './pages/dashboard/documents/DocValidation.jsx'
 import MyDocuments from './pages/dashboard/documents/MyDocuments.jsx'
 import ReviewHistory from './pages/dashboard/documents/ReviewHistory.jsx'
+import ReviewWorkspace from './pages/dashboard/documents/review/ReviewWorkspace.jsx'
+import LocalAgent from './pages/dashboard/documents/local/LocalAgent.jsx'
 import CaseActivity from './pages/dashboard/workspace/CaseActivity.jsx'
 import CaseDocuments from './pages/dashboard/workspace/CaseDocuments.jsx'
 import CaseOverview from './pages/dashboard/workspace/CaseOverview.jsx'
@@ -203,6 +205,8 @@ export default function App() {
               <Route path="documents/validation" element={<DocValidation />} />
               <Route path="documents/library" element={<MyDocuments />} />
               <Route path="documents/history" element={<ReviewHistory />} />
+              <Route path="documents/review" element={<ReviewWorkspace />} />
+              <Route path="documents/local-agent" element={<LocalAgent />} />
               <Route path="workspace" element={<TradeCases />} />
               <Route path="workspace/new" element={<CreateCase />} />
               <Route path="workspace/case" element={<Navigate to="/dashboard/workspace/case/TC-024" replace />} />

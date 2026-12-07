@@ -1,0 +1,1425 @@
+{
+  "advisory_contract": {
+    "name": "globiq.stage09_advisory",
+    "version": "stage09-advisory/1"
+  },
+  "advisory_id": "adv_ff7d8635cb2716f3",
+  "authority": {
+    "backend_comparison_run": false,
+    "backend_finding": false,
+    "class": "ADVISORY_NON_AUTHORITATIVE",
+    "granted_authority": "NONE",
+    "human_review_completed": false,
+    "relationship_independently_verified": false
+  },
+  "documents": [
+    {
+      "backend_binding": {
+        "document_version_id": null,
+        "reason": "NO_BACKEND_VERSION_MAPPING",
+        "status": "UNRESOLVED"
+      },
+      "family_mapping": {
+        "backend_target": "COMMERCIAL_INVOICE",
+        "decision_refs": [
+          "BD-7",
+          "D-03"
+        ],
+        "reason": "recorded NLP-owner decision (2026-11-20); Backend acceptance of this mapping is still an open question (BD-7)",
+        "status": "MAPPED"
+      },
+      "role": "first",
+      "source_digest": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e",
+      "source_document_id": "doc_a1082f697f19",
+      "source_document_type": "invoice",
+      "source_output_id": "out_1f3988317539e39b",
+      "source_processing_outcome": "processed",
+      "usable": true
+    },
+    {
+      "backend_binding": {
+        "document_version_id": null,
+        "reason": "NO_BACKEND_VERSION_MAPPING",
+        "status": "UNRESOLVED"
+      },
+      "family_mapping": {
+        "backend_target": null,
+        "decision_refs": [
+          "D-03",
+          "Q8"
+        ],
+        "reason": "owner decision Q8: packing_slip is not mapped to PACKING_LIST; equivalence is undecided (D-PL)",
+        "status": "POLICY_BLOCKED"
+      },
+      "role": "second",
+      "source_digest": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a",
+      "source_document_id": "doc_1c71641ddf49",
+      "source_document_type": "packing_slip",
+      "source_output_id": "out_7feb5596dc487f86",
+      "source_processing_outcome": "processed",
+      "usable": true
+    }
+  ],
+  "findings": [
+    {
+      "item_key": null,
+      "mappings": {
+        "evidence": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          }
+        },
+        "field": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "no Backend field with this exact name; no equivalence is assumed",
+            "status": "UNMAPPED"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "no Backend field with this exact name; no equivalence is assumed",
+            "status": "UNMAPPED"
+          }
+        },
+        "outcome": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+          "status": "UNSUPPORTED"
+        },
+        "scope": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "scope 'header' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+          "status": "UNMAPPED"
+        },
+        "units": null,
+        "value_state": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          }
+        }
+      },
+      "qualifiers": [],
+      "quantity_semantics": {
+        "ambiguous": false,
+        "applicable": false,
+        "value_absent": false
+      },
+      "reason_codes": [],
+      "review_required_by_source": false,
+      "rule_id": "IP-01",
+      "scope": "header",
+      "sides": {
+        "first": {
+          "evidence": {
+            "evidence_id": "ev_515e19a85305de29",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 7,
+              "block_orders": [
+                6
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "SO70001",
+              "reference_id": "ref_65b3203da4a64553",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "sales_order_number",
+          "interpreted_value": "SO70001",
+          "normalized_value": "so70001",
+          "path": "header/sales_order_number",
+          "present": true,
+          "raw_value": "SO70001"
+        },
+        "second": {
+          "evidence": {
+            "evidence_id": "ev_44a16af8d85c51b8",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 6,
+              "block_orders": [
+                5
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "SO70001",
+              "reference_id": "ref_c2ef46f21aefa89f",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "sales_order_number",
+          "interpreted_value": "SO70001",
+          "normalized_value": "so70001",
+          "path": "header/sales_order_number",
+          "present": true,
+          "raw_value": "SO70001"
+        }
+      },
+      "source_finding_id": "IP-01",
+      "source_outcome": "MATCH",
+      "source_result_category": "matched_within_checked_scope"
+    },
+    {
+      "item_key": null,
+      "mappings": {
+        "evidence": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          }
+        },
+        "field": {
+          "first": {
+            "backend_target": "po_number",
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+            "status": "UNSUPPORTED"
+          },
+          "second": {
+            "backend_target": "po_number",
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+            "status": "UNSUPPORTED"
+          }
+        },
+        "outcome": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+          "status": "UNSUPPORTED"
+        },
+        "scope": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "scope 'header' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+          "status": "UNMAPPED"
+        },
+        "units": null,
+        "value_state": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          }
+        }
+      },
+      "qualifiers": [],
+      "quantity_semantics": {
+        "ambiguous": false,
+        "applicable": false,
+        "value_absent": false
+      },
+      "reason_codes": [],
+      "review_required_by_source": false,
+      "rule_id": "IP-02",
+      "scope": "header",
+      "sides": {
+        "first": {
+          "evidence": {
+            "evidence_id": "ev_3a942a15aeb43d87",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 9,
+              "block_orders": [
+                8
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "PO905501",
+              "reference_id": "ref_28c3ddc5c1dbc2fc",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "po_number",
+          "interpreted_value": "PO905501",
+          "normalized_value": "po905501",
+          "path": "header/po_number",
+          "present": true,
+          "raw_value": "PO905501"
+        },
+        "second": {
+          "evidence": {
+            "evidence_id": "ev_cb8b6ed24a2154c8",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 8,
+              "block_orders": [
+                7
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "PO905501",
+              "reference_id": "ref_bb2fca551b1d768c",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "po_number",
+          "interpreted_value": "PO905501",
+          "normalized_value": "po905501",
+          "path": "header/po_number",
+          "present": true,
+          "raw_value": "PO905501"
+        }
+      },
+      "source_finding_id": "IP-02",
+      "source_outcome": "MATCH",
+      "source_result_category": "matched_within_checked_scope"
+    },
+    {
+      "item_key": null,
+      "mappings": {
+        "evidence": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          }
+        },
+        "field": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "no Backend field with this exact name; no equivalence is assumed",
+            "status": "UNMAPPED"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "no Backend field with this exact name; no equivalence is assumed",
+            "status": "UNMAPPED"
+          }
+        },
+        "outcome": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+          "status": "UNSUPPORTED"
+        },
+        "scope": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "scope 'header' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+          "status": "UNMAPPED"
+        },
+        "units": null,
+        "value_state": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          }
+        }
+      },
+      "qualifiers": [],
+      "quantity_semantics": {
+        "ambiguous": false,
+        "applicable": false,
+        "value_absent": false
+      },
+      "reason_codes": [],
+      "review_required_by_source": false,
+      "rule_id": "IP-03",
+      "scope": "header",
+      "sides": {
+        "first": {
+          "evidence": {
+            "evidence_id": "ev_86bc5fe851329c9f",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 8,
+              "block_orders": [
+                7
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "HC00012345",
+              "reference_id": "ref_8ecf952955f527d1",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "customer_or_account_id",
+          "interpreted_value": "HC00012345",
+          "normalized_value": "hc00012345",
+          "path": "header/customer_or_account_id",
+          "present": true,
+          "raw_value": "HC00012345"
+        },
+        "second": {
+          "evidence": {
+            "evidence_id": "ev_e6a6393937830c34",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 7,
+              "block_orders": [
+                6
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "HC00012345",
+              "reference_id": "ref_f2260f21c2330fde",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "customer_or_account_id",
+          "interpreted_value": "HC00012345",
+          "normalized_value": "hc00012345",
+          "path": "header/customer_or_account_id",
+          "present": true,
+          "raw_value": "HC00012345"
+        }
+      },
+      "source_finding_id": "IP-03",
+      "source_outcome": "MATCH",
+      "source_result_category": "matched_within_checked_scope"
+    },
+    {
+      "item_key": null,
+      "mappings": {
+        "evidence": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          }
+        },
+        "field": {
+          "first": {
+            "backend_target": "supplier_name",
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+            "status": "UNSUPPORTED"
+          },
+          "second": {
+            "backend_target": "supplier_name",
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+            "status": "UNSUPPORTED"
+          }
+        },
+        "outcome": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+          "status": "UNSUPPORTED"
+        },
+        "scope": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "scope 'header' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+          "status": "UNMAPPED"
+        },
+        "units": null,
+        "value_state": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          }
+        }
+      },
+      "qualifiers": [],
+      "quantity_semantics": {
+        "ambiguous": false,
+        "applicable": false,
+        "value_absent": false
+      },
+      "reason_codes": [],
+      "review_required_by_source": false,
+      "rule_id": "IP-04",
+      "scope": "header",
+      "sides": {
+        "first": {
+          "evidence": {
+            "evidence_id": "ev_7a61637f5db8264e",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": null,
+              "block_orders": [
+                2
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "Northgate Cycle Supply Ltd",
+              "reference_id": "ref_d3f4f0aeb6263474",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "supplier_name",
+          "interpreted_value": "Northgate Cycle Supply Ltd",
+          "normalized_value": "northgate cycle supply ltd",
+          "path": "header/supplier_name",
+          "present": true,
+          "raw_value": "Northgate Cycle Supply Ltd"
+        },
+        "second": {
+          "evidence": {
+            "evidence_id": "ev_69cbd94374f8716a",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": null,
+              "block_orders": [
+                2
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "Northgate Cycle Supply Ltd",
+              "reference_id": "ref_6224491b9d266715",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "supplier_name",
+          "interpreted_value": "Northgate Cycle Supply Ltd",
+          "normalized_value": "northgate cycle supply ltd",
+          "path": "header/supplier_name",
+          "present": true,
+          "raw_value": "Northgate Cycle Supply Ltd"
+        }
+      },
+      "source_finding_id": "IP-04",
+      "source_outcome": "MATCH",
+      "source_result_category": "matched_within_checked_scope"
+    },
+    {
+      "item_key": null,
+      "mappings": {
+        "evidence": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          }
+        },
+        "field": {
+          "first": {
+            "backend_target": "buyer_name",
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+            "status": "UNSUPPORTED"
+          },
+          "second": {
+            "backend_target": "buyer_name",
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+            "status": "UNSUPPORTED"
+          }
+        },
+        "outcome": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+          "status": "UNSUPPORTED"
+        },
+        "scope": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "scope 'header' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+          "status": "UNMAPPED"
+        },
+        "units": null,
+        "value_state": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          }
+        }
+      },
+      "qualifiers": [],
+      "quantity_semantics": {
+        "ambiguous": false,
+        "applicable": false,
+        "value_absent": false
+      },
+      "reason_codes": [],
+      "review_required_by_source": false,
+      "rule_id": "IP-05",
+      "scope": "header",
+      "sides": {
+        "first": {
+          "evidence": {
+            "evidence_id": "ev_202f49f90121467b",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": null,
+              "block_orders": [
+                12
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "Harbor Components & Co. Ltd",
+              "reference_id": "ref_0b44f3b283fc09e0",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "buyer_name",
+          "interpreted_value": "Harbor Components & Co. Ltd",
+          "normalized_value": "harbor components & co. ltd",
+          "path": "header/buyer_name",
+          "present": true,
+          "raw_value": "Harbor Components & Co. Ltd"
+        },
+        "second": {
+          "evidence": {
+            "evidence_id": "ev_2797027c5d7bc96f",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": null,
+              "block_orders": [
+                13
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "Harbor Components & Co. Ltd",
+              "reference_id": "ref_5045a1ef62de0277",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "buyer_name",
+          "interpreted_value": "Harbor Components & Co. Ltd",
+          "normalized_value": "harbor components & co. ltd",
+          "path": "header/buyer_name",
+          "present": true,
+          "raw_value": "Harbor Components & Co. Ltd"
+        }
+      },
+      "source_finding_id": "IP-05",
+      "source_outcome": "MATCH",
+      "source_result_category": "matched_within_checked_scope"
+    },
+    {
+      "item_key": "BK-R201",
+      "mappings": {
+        "evidence": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          }
+        },
+        "field": {
+          "first": {
+            "backend_target": "item_description",
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+            "status": "UNSUPPORTED"
+          },
+          "second": {
+            "backend_target": "item_description",
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+            "status": "UNSUPPORTED"
+          }
+        },
+        "outcome": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+          "status": "UNSUPPORTED"
+        },
+        "scope": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "scope 'item' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+          "status": "UNMAPPED"
+        },
+        "units": null,
+        "value_state": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          }
+        }
+      },
+      "qualifiers": [],
+      "quantity_semantics": {
+        "ambiguous": false,
+        "applicable": false,
+        "value_absent": false
+      },
+      "reason_codes": [],
+      "review_required_by_source": false,
+      "rule_id": "IP-11",
+      "scope": "item",
+      "sides": {
+        "first": {
+          "evidence": {
+            "evidence_id": "ev_4c3175ae1d176382",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 15,
+              "block_orders": [
+                15
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "Road Bike Frame 54cm",
+              "reference_id": "ref_6e304e60dfec8430",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "item_description",
+          "interpreted_value": "Road Bike Frame 54cm",
+          "normalized_value": "road bike frame 54cm",
+          "path": "item/p1_t1/p1_t1_r1/col_description",
+          "present": true,
+          "raw_value": "Road Bike Frame 54cm"
+        },
+        "second": {
+          "evidence": {
+            "evidence_id": "ev_22236383a1ea4780",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 16,
+              "block_orders": [
+                16
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "Road Bike Frame 54cm",
+              "reference_id": "ref_5cd6a2f05f0a92de",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "item_description",
+          "interpreted_value": "Road Bike Frame 54cm",
+          "normalized_value": "road bike frame 54cm",
+          "path": "item/p1_t1/p1_t1_r1/col_description",
+          "present": true,
+          "raw_value": "Road Bike Frame 54cm"
+        }
+      },
+      "source_finding_id": "IP-11:BK-R201",
+      "source_outcome": "MATCH",
+      "source_result_category": "matched_within_checked_scope"
+    },
+    {
+      "item_key": "BK-R201",
+      "mappings": {
+        "evidence": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          }
+        },
+        "field": {
+          "first": {
+            "backend_target": "quantity",
+            "decision_refs": [],
+            "reason": "exact name; the Backend reviews, compares and records findings for this field",
+            "status": "MAPPED"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "no Backend field with this exact name; no equivalence is assumed",
+            "status": "UNMAPPED"
+          }
+        },
+        "outcome": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+          "status": "UNSUPPORTED"
+        },
+        "scope": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "scope 'item' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+          "status": "UNMAPPED"
+        },
+        "units": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-05"
+          ],
+          "reason": "no unit stated: the Backend rule returns INCONCLUSIVE without a present, equal unit (D-05)",
+          "status": "POLICY_BLOCKED"
+        },
+        "value_state": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          }
+        }
+      },
+      "qualifiers": [
+        "UNITS_NOT_STATED"
+      ],
+      "quantity_semantics": {
+        "ambiguous": false,
+        "applicable": true,
+        "value_absent": false
+      },
+      "reason_codes": [
+        "QUANTITY_DIFFERS"
+      ],
+      "review_required_by_source": true,
+      "rule_id": "IP-12",
+      "scope": "item",
+      "sides": {
+        "first": {
+          "evidence": {
+            "evidence_id": "ev_1f468e46e29c5849",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 15,
+              "block_orders": [
+                15
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "10",
+              "reference_id": "ref_b2eceb97fb4d08dc",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "quantity",
+          "interpreted_value": "10",
+          "normalized_value": "10",
+          "path": "item/p1_t1/p1_t1_r1/col_quantity",
+          "present": true,
+          "raw_value": "10"
+        },
+        "second": {
+          "evidence": {
+            "evidence_id": "ev_a838096bb0d5d6b6",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 16,
+              "block_orders": [
+                16
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "9",
+              "reference_id": "ref_4a44dda8a28c050f",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "quantity_shipped",
+          "interpreted_value": "9",
+          "normalized_value": "9",
+          "path": "item/p1_t1/p1_t1_r1/col_shipped",
+          "present": true,
+          "raw_value": "9"
+        }
+      },
+      "source_finding_id": "IP-12:BK-R201",
+      "source_outcome": "MISMATCH",
+      "source_result_category": "potential_mismatch"
+    },
+    {
+      "item_key": "HL-K330",
+      "mappings": {
+        "evidence": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          }
+        },
+        "field": {
+          "first": {
+            "backend_target": "item_description",
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+            "status": "UNSUPPORTED"
+          },
+          "second": {
+            "backend_target": "item_description",
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "exact name of a Backend candidate field, but the Backend does not review, compare or record findings for it",
+            "status": "UNSUPPORTED"
+          }
+        },
+        "outcome": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+          "status": "UNSUPPORTED"
+        },
+        "scope": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "scope 'item' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+          "status": "UNMAPPED"
+        },
+        "units": null,
+        "value_state": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          }
+        }
+      },
+      "qualifiers": [],
+      "quantity_semantics": {
+        "ambiguous": false,
+        "applicable": false,
+        "value_absent": false
+      },
+      "reason_codes": [],
+      "review_required_by_source": false,
+      "rule_id": "IP-11",
+      "scope": "item",
+      "sides": {
+        "first": {
+          "evidence": {
+            "evidence_id": "ev_867d69a7a0a93011",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 16,
+              "block_orders": [
+                16
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "Helmet Pro, M",
+              "reference_id": "ref_84c3f7acdc74b46c",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "item_description",
+          "interpreted_value": "Helmet Pro, M",
+          "normalized_value": "helmet pro, m",
+          "path": "item/p1_t1/p1_t1_r2/col_description",
+          "present": true,
+          "raw_value": "Helmet Pro, M"
+        },
+        "second": {
+          "evidence": {
+            "evidence_id": "ev_dcbdeaf56c79c84a",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 17,
+              "block_orders": [
+                17
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "Helmet Pro, M",
+              "reference_id": "ref_5f25412feaca55af",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "item_description",
+          "interpreted_value": "Helmet Pro, M",
+          "normalized_value": "helmet pro, m",
+          "path": "item/p1_t1/p1_t1_r2/col_description",
+          "present": true,
+          "raw_value": "Helmet Pro, M"
+        }
+      },
+      "source_finding_id": "IP-11:HL-K330",
+      "source_outcome": "MATCH",
+      "source_result_category": "matched_within_checked_scope"
+    },
+    {
+      "item_key": "HL-K330",
+      "mappings": {
+        "evidence": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-10",
+              "D-11"
+            ],
+            "reason": "the Backend has no field for a Stage 06 evidence id and no dereference; block-level evidence is carried unresolved (WP-M5-01, WP-M5-03)",
+            "status": "REQUIRES_DECISION"
+          }
+        },
+        "field": {
+          "first": {
+            "backend_target": "quantity",
+            "decision_refs": [],
+            "reason": "exact name; the Backend reviews, compares and records findings for this field",
+            "status": "MAPPED"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "no Backend field with this exact name; no equivalence is assumed",
+            "status": "UNMAPPED"
+          }
+        },
+        "outcome": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "advisory vocabulary is preserved verbatim; no Backend ComparisonRun outcome is derived from it (Backend outcomes: NOT_RUN, INCONCLUSIVE, MATCHED, POTENTIAL_DISCREPANCY)",
+          "status": "UNSUPPORTED"
+        },
+        "scope": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-01"
+          ],
+          "reason": "scope 'item' is an item/header scope; the Backend lot scope has no mapping rule (gap G-04)",
+          "status": "UNMAPPED"
+        },
+        "units": {
+          "backend_target": null,
+          "decision_refs": [
+            "D-05"
+          ],
+          "reason": "no unit stated: the Backend rule returns INCONCLUSIVE without a present, equal unit (D-05)",
+          "status": "POLICY_BLOCKED"
+        },
+        "value_state": {
+          "first": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          },
+          "second": {
+            "backend_target": null,
+            "decision_refs": [
+              "D-04"
+            ],
+            "reason": "proposed target PRESENT (D-04, not approved); the original state is preserved and nothing is converted",
+            "status": "REQUIRES_DECISION"
+          }
+        }
+      },
+      "qualifiers": [
+        "UNITS_NOT_STATED"
+      ],
+      "quantity_semantics": {
+        "ambiguous": false,
+        "applicable": true,
+        "value_absent": false
+      },
+      "reason_codes": [],
+      "review_required_by_source": false,
+      "rule_id": "IP-12",
+      "scope": "item",
+      "sides": {
+        "first": {
+          "evidence": {
+            "evidence_id": "ev_a632a224abb551e2",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 16,
+              "block_orders": [
+                16
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "20",
+              "reference_id": "ref_c5cd0451fd552254",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "quantity",
+          "interpreted_value": "20",
+          "normalized_value": "20",
+          "path": "item/p1_t1/p1_t1_r2/col_quantity",
+          "present": true,
+          "raw_value": "20"
+        },
+        "second": {
+          "evidence": {
+            "evidence_id": "ev_2bc4b1f4691fcbc6",
+            "evidence_status": "location_verified",
+            "location": {
+              "block_no": 17,
+              "block_orders": [
+                17
+              ],
+              "location_precision": "block",
+              "page_number": 1,
+              "quote": "20",
+              "reference_id": "ref_3430c2474950e4a4",
+              "reference_status": "location_verified"
+            },
+            "trust": "verified_location"
+          },
+          "extraction_state": "extracted",
+          "field_id": "quantity_shipped",
+          "interpreted_value": "20",
+          "normalized_value": "20",
+          "path": "item/p1_t1/p1_t1_r2/col_shipped",
+          "present": true,
+          "raw_value": "20"
+        }
+      },
+      "source_finding_id": "IP-12:HL-K330",
+      "source_outcome": "MATCH",
+      "source_result_category": "matched_within_checked_scope"
+    }
+  ],
+  "mapping_summary": {
+    "counts": {
+      "MAPPED": 3,
+      "POLICY_BLOCKED": 3,
+      "REQUIRES_DECISION": 36,
+      "UNMAPPED": 15,
+      "UNSUPPORTED": 19
+    },
+    "open_decisions": [
+      "D-01",
+      "D-03",
+      "D-04",
+      "D-05",
+      "D-10",
+      "D-11",
+      "Q8"
+    ],
+    "pair_displayable_against_backend": false,
+    "unresolved_backend_bindings": 2
+  },
+  "relationship": {
+    "backend_link": {
+      "status": "NOT_A_BACKEND_LINK"
+    },
+    "basis": "declared by the fixture manifest cmp-fixtures-0.1 (case IP03_invoice_packing_quantity_discrepancy); the manifest says the documents are SYNTHETIC and form one test transaction",
+    "independently_verified": false,
+    "label": "ASSUMED - synthetic test fixture (trusted fixture assumption, NOT verified)",
+    "mode": "synthetic_fixture_assumed"
+  },
+  "source": {
+    "comparison_id": "cmp_fe466858cb328923",
+    "contract": {
+      "name": "globiq.document_comparison",
+      "version": "cmp-0.1"
+    },
+    "engine_rules_version": "cmp-rules-0.1.0",
+    "human_review_needed_by_source": true,
+    "overall_status": "compared",
+    "pair_id": "invoice_packing_slip",
+    "qualifiers": [
+      "RELATIONSHIP_ASSUMED_BY_FIXTURE",
+      "UNITS_NOT_STATED"
+    ],
+    "result_category": "potential_mismatch"
+  },
+  "unresolved_issues": [
+    {
+      "code": "QUANTITY_DIFFERS",
+      "detail": "MISMATCH: Invoiced 10 versus shipped 9 and the packing slip shows no shortfall against its own ordered quantity.",
+      "severity": "blocking"
+    }
+  ],
+  "validation": {
+    "errors": [],
+    "source_contract_version": "cmp-0.1",
+    "status": "VALID"
+  }
+}

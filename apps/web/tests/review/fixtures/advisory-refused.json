@@ -1,0 +1,110 @@
+{
+  "advisory_contract": {
+    "name": "globiq.stage09_advisory",
+    "version": "stage09-advisory/1"
+  },
+  "advisory_id": "adv_1b1e9e8e2c1ccc66",
+  "authority": {
+    "backend_comparison_run": false,
+    "backend_finding": false,
+    "class": "ADVISORY_NON_AUTHORITATIVE",
+    "granted_authority": "NONE",
+    "human_review_completed": false,
+    "relationship_independently_verified": false
+  },
+  "documents": [
+    {
+      "backend_binding": {
+        "document_version_id": null,
+        "reason": "NO_BACKEND_VERSION_MAPPING",
+        "status": "UNRESOLVED"
+      },
+      "family_mapping": {
+        "backend_target": null,
+        "decision_refs": [
+          "D-03"
+        ],
+        "reason": "document type None is not known to this contract",
+        "status": "UNMAPPED"
+      },
+      "role": "first",
+      "source_digest": "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7",
+      "source_document_id": "doc_41805a06e1d2",
+      "source_document_type": null,
+      "source_output_id": "out_4bd009386f836747",
+      "source_processing_outcome": "not_processed",
+      "usable": true
+    },
+    {
+      "backend_binding": {
+        "document_version_id": null,
+        "reason": "NO_BACKEND_VERSION_MAPPING",
+        "status": "UNRESOLVED"
+      },
+      "family_mapping": {
+        "backend_target": null,
+        "decision_refs": [
+          "D-03"
+        ],
+        "reason": "the Backend has no document family for this type (families: COMMERCIAL_INVOICE, PACKING_LIST)",
+        "status": "UNSUPPORTED"
+      },
+      "role": "second",
+      "source_digest": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52",
+      "source_document_id": "doc_e57002c0bb31",
+      "source_document_type": "purchase_order",
+      "source_output_id": "out_1545da298e67fb9c",
+      "source_processing_outcome": "processed",
+      "usable": true
+    }
+  ],
+  "findings": [],
+  "mapping_summary": {
+    "counts": {
+      "MAPPED": 0,
+      "POLICY_BLOCKED": 0,
+      "REQUIRES_DECISION": 0,
+      "UNMAPPED": 1,
+      "UNSUPPORTED": 1
+    },
+    "open_decisions": [
+      "D-03"
+    ],
+    "pair_displayable_against_backend": false,
+    "unresolved_backend_bindings": 2
+  },
+  "relationship": {
+    "backend_link": {
+      "status": "NOT_A_BACKEND_LINK"
+    },
+    "basis": "declared by the fixture manifest cmp-fixtures-0.1 (case G11_refused_document); the manifest says the documents are SYNTHETIC and form one test transaction",
+    "independently_verified": false,
+    "label": "ASSUMED - synthetic test fixture (trusted fixture assumption, NOT verified)",
+    "mode": "synthetic_fixture_assumed"
+  },
+  "source": {
+    "comparison_id": "cmp_1b988b719b9eb709",
+    "contract": {
+      "name": "globiq.document_comparison",
+      "version": "cmp-0.1"
+    },
+    "engine_rules_version": "cmp-rules-0.1.0",
+    "human_review_needed_by_source": true,
+    "overall_status": "not_run",
+    "pair_id": null,
+    "qualifiers": [],
+    "result_category": null
+  },
+  "unresolved_issues": [
+    {
+      "code": "DOCUMENT_NOT_PROCESSED",
+      "detail": "first document: processing outcome is not_processed (extraction status 'type_unresolved': document type unresolved. Safe refusal: no candidate is delivered); classifier status unresolved, score 0.2501 against threshold 0.26. The refusal is preserved; no value exists to compare.",
+      "severity": "blocking"
+    }
+  ],
+  "validation": {
+    "errors": [],
+    "source_contract_version": "cmp-0.1",
+    "status": "VALID"
+  }
+}

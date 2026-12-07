@@ -1,0 +1,2011 @@
+{
+  "schema": "local-agent-acceptance/1",
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "Two compatible documents with matching values",
+      "requirement": "required scenario 1",
+      "expected": "Invoice + Packing Slip (same transaction, same quantities): category matched_within_checked_scope; no MISMATCH finding.",
+      "inputs": [
+        {
+          "label": "IP01",
+          "role": "first",
+          "document": "inv_base.pdf",
+          "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+        },
+        {
+          "label": "IP01",
+          "role": "second",
+          "document": "ps_base.pdf",
+          "sha256": "9f32da6198c80c95c91da51ed4100cb7e87290b7ef5a3fe1d908886f4fb8f570"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARED",
+        "comparison_state": "compared",
+        "result_category": "matched_within_checked_scope",
+        "refusal_codes": [],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "processed",
+            "document_type": "invoice",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "packing_slip",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "3729d67de71c7dcb870d64243725e87801d40a86a15f41723959f92c3def084e"
+      },
+      "assertions": [
+        {
+          "assertion": "both documents processed by all seven stages",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "comparison compared",
+          "passed": true,
+          "detail": "compared"
+        },
+        {
+          "assertion": "category is matched_within_checked_scope",
+          "passed": true,
+          "detail": "matched_within_checked_scope"
+        },
+        {
+          "assertion": "no finding is a MISMATCH",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "the quantity finding IP-12:BK-R201 is MATCH",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "relationship is an assumption, never verified",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "advisory built and non-authoritative",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S01/report.md"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "S02",
+      "title": "Golden path: Invoice quantity 10 versus Packing Slip quantity 9 (IP03)",
+      "requirement": "required scenario 2 / golden path",
+      "expected": "Real processing of both PDFs, Stage 08 outcome potential_mismatch with IP-12:BK-R201 = MISMATCH (invoice 10, packing slip 9, SKU BK-R201); never forced to MATCH.",
+      "inputs": [
+        {
+          "label": "IP03_invoice_packing_quantity_discrepancy",
+          "role": "first",
+          "document": "inv_base.pdf",
+          "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+        },
+        {
+          "label": "IP03_invoice_packing_quantity_discrepancy",
+          "role": "second",
+          "document": "ps_short9.pdf",
+          "sha256": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARED",
+        "comparison_state": "compared",
+        "result_category": "potential_mismatch",
+        "refusal_codes": [],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "processed",
+            "document_type": "invoice",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "packing_slip",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "c5c0df6cde7897bfb0ffe1d654e5270a47e404b6ef0801809887854a1abedc64"
+      },
+      "assertions": [
+        {
+          "assertion": "document digests equal the manifest digests",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "seven stages ran for both documents",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "Output processed for both",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "document types are invoice and packing_slip",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "comparison outcome is potential_mismatch",
+          "passed": true,
+          "detail": "potential_mismatch"
+        },
+        {
+          "assertion": "IP-12:BK-R201 exists and is MISMATCH",
+          "passed": true,
+          "detail": "MISMATCH"
+        },
+        {
+          "assertion": "invoice raw 10 / packing slip raw 9",
+          "passed": true,
+          "detail": "('10', '9')"
+        },
+        {
+          "assertion": "normalized 10 versus 9",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "SKU is BK-R201",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "both sides carry evidence ids with a verified location",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "reason code QUANTITY_DIFFERS",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "the second finding HL-K330 is a MATCH (genuine result for the other item)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "advisory built from the real comparison",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "advisory is non-authoritative and binds no Backend version",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "report.json and report.md exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "the source PDF and the Stage 06 evidence report are available per document",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S02/report.md",
+        "evidence/S02/report.json"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "S03",
+      "title": "Partial shipment (IP04)",
+      "requirement": "required scenario 3",
+      "expected": "Invoice 10 versus packing slip with ordered/shipped/backordered: REQUIRES_REVIEW (never MATCH, never silently MISMATCH).",
+      "inputs": [
+        {
+          "label": "IP04",
+          "role": "first",
+          "document": "inv_base.pdf",
+          "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+        },
+        {
+          "label": "IP04",
+          "role": "second",
+          "document": "ps_partial.pdf",
+          "sha256": "82d2106dcddac17d6974e130d80345d9d66fe5024c7e578042d379c1a8373143"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARED",
+        "comparison_state": "compared",
+        "result_category": "potential_mismatch",
+        "refusal_codes": [],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "processed",
+            "document_type": "invoice",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "packing_slip",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "7653126174792b8aaa81641f2822c8bed578b37a73df49dd59dfe1917c7586d5"
+      },
+      "assertions": [
+        {
+          "assertion": "compared",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "category potential_mismatch",
+          "passed": true,
+          "detail": "potential_mismatch"
+        },
+        {
+          "assertion": "IP-12:BK-R201 is REQUIRES_REVIEW",
+          "passed": true,
+          "detail": "REQUIRES_REVIEW"
+        },
+        {
+          "assertion": "human review is flagged as needed by the engine",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S03/report.md"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "S04",
+      "title": "Missing and ambiguous fields (IP06 and G09)",
+      "requirement": "required scenario 4",
+      "expected": "Missing link references -> MISSING_VALUE and insufficient_data; ambiguous dates stay AMBIGUOUS (no value invented).",
+      "inputs": [
+        {
+          "label": "IP06",
+          "role": "first",
+          "document": "inv_base.pdf",
+          "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+        },
+        {
+          "label": "IP06",
+          "role": "second",
+          "document": "ps_no_link_refs.pdf",
+          "sha256": "d26714447f1a4f0a13d94c62c83b6a7b7d1fbf877a1297b101813d9f28c6e464"
+        },
+        {
+          "label": "G09",
+          "role": "first",
+          "document": "grn_ambiguous_dates.pdf",
+          "sha256": "ba744339dc78a92d0e32827477eeb54e17c45ba337a391d355782b01e9676a73"
+        },
+        {
+          "label": "G09",
+          "role": "second",
+          "document": "po_base.pdf",
+          "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARED",
+        "comparison_state": "compared",
+        "result_category": "insufficient_data",
+        "refusal_codes": [],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "processed",
+            "document_type": "invoice",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "packing_slip",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "c03d1bea0ac541c24bb54199651f5fefbacfcd1bdfc753c11bc28d8d274d2862",
+        "second_run_category": "matched_within_checked_scope"
+      },
+      "assertions": [
+        {
+          "assertion": "IP-01 and IP-02 are MISSING_VALUE",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "category insufficient_data",
+          "passed": true,
+          "detail": "insufficient_data"
+        },
+        {
+          "assertion": "a missing side is absent, not zero or empty text",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "G09: the ambiguous dates stay AMBIGUOUS",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S04/report.md"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "S05",
+      "title": "Unsupported document pair (credit note + purchase order; purchase order + invoice)",
+      "requirement": "required scenario 5",
+      "expected": "The engine refuses: PAIR_NOT_CONFIGURED; no field is compared; no pair is invented.",
+      "inputs": [
+        {
+          "label": "U02",
+          "role": "first",
+          "document": "cn_full.pdf",
+          "sha256": "efc65be08c49936fc9c7d39fcb2f6cfddebe058e74e5f928cf6b765bc5a44bee"
+        },
+        {
+          "label": "U02",
+          "role": "second",
+          "document": "po_base.pdf",
+          "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARISON_REFUSED",
+        "comparison_state": "refused",
+        "result_category": null,
+        "refusal_codes": [
+          "PAIR_NOT_CONFIGURED"
+        ],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "processed",
+            "document_type": "credit_note",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "purchase_order",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "f6a21cc573ff64aec3d7924bf1b613bb184409c77c6782a3758c1466c7aed8e2"
+      },
+      "assertions": [
+        {
+          "assertion": "comparison refused",
+          "passed": true,
+          "detail": "refused"
+        },
+        {
+          "assertion": "refusal code PAIR_NOT_CONFIGURED",
+          "passed": true,
+          "detail": "['PAIR_NOT_CONFIGURED']"
+        },
+        {
+          "assertion": "no findings and no result category",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "the outcome is COMPARISON_REFUSED, not a failure of processing",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "purchase order + invoice is refused too (G12)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "a pair id that does not fit the two types is refused (PAIR_TYPES_MISMATCH)",
+          "passed": true,
+          "detail": "['PAIR_TYPES_MISMATCH']"
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S05/report.md"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "S06",
+      "title": "Classifier refusal (non-trade document, score below the threshold)",
+      "requirement": "required scenario 6",
+      "expected": "Understanding refuses (no guess, no rules fallback); Output says not_processed; the comparison is refused with DOCUMENT_NOT_PROCESSED; the refusal is shown, not hidden.",
+      "inputs": [
+        {
+          "label": "G11",
+          "role": "first",
+          "document": "REFUSED_DEMO_D.pdf",
+          "sha256": "41805a06e1d258d1530486b091aa816e79999c49b1eb463412e152bae3baa9d7"
+        },
+        {
+          "label": "G11",
+          "role": "second",
+          "document": "po_base.pdf",
+          "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARISON_REFUSED",
+        "comparison_state": "refused",
+        "result_category": null,
+        "refusal_codes": [
+          "DOCUMENT_NOT_PROCESSED"
+        ],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "not_processed",
+            "document_type": null,
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "type_unresolved",
+              "interpretation": "not_interpreted",
+              "evidence": "not_evidenced",
+              "output": "not_processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "purchase_order",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "542a4bd6296ba1506e33fcb536bd9d2ea4d86e948d080efea72d1bc1a1e29da5"
+      },
+      "assertions": [
+        {
+          "assertion": "the refused document is not_processed",
+          "passed": true,
+          "detail": "not_processed"
+        },
+        {
+          "assertion": "no document type was assigned",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "score is below the (unchanged) threshold 0.26 and not calibrated",
+          "passed": true,
+          "detail": "(0.2501, 0.26)"
+        },
+        {
+          "assertion": "no candidates were manufactured",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "comparison refused with DOCUMENT_NOT_PROCESSED",
+          "passed": true,
+          "detail": "['DOCUMENT_NOT_PROCESSED']"
+        },
+        {
+          "assertion": "the other document was still processed independently",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S06/report.md"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "S07",
+      "title": "Invalid PDF inputs",
+      "requirement": "required scenario 7",
+      "expected": "Each invalid input is rejected by the EXISTING Intake rules (or the documented local bound) with a stable code; nothing downstream runs; the comparison is refused; no result is manufactured.",
+      "inputs": [
+        {
+          "label": "text file named .pdf",
+          "role": "first",
+          "document": "fake.pdf",
+          "sha256": "bfb3f849ad263b9d7270e814b2d2ad9b1a8b39ead39b823858349e6d1a8291a2"
+        },
+        {
+          "label": "PDF header with garbage body",
+          "role": "first",
+          "document": "broken.pdf",
+          "sha256": "83ae33f58d3a65605b12a603160419d253efc055b7dd72ec972bc7fed3056deb"
+        },
+        {
+          "label": "password-protected PDF",
+          "role": "first",
+          "document": "locked.pdf",
+          "sha256": "6db122aa6fe94c387e8fd240f18b0cd104041f68061334bb0197df85b2669322"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARISON_REFUSED",
+        "comparison_state": "refused",
+        "result_category": null,
+        "refusal_codes": [
+          "DOCUMENT_NOT_PROCESSED"
+        ],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "failed",
+            "document_type": null,
+            "stages": {
+              "intake": "rejected",
+              "reading": "not_run",
+              "understanding": "not_run",
+              "extraction": "not_run",
+              "interpretation": "not_run",
+              "evidence": "not_run",
+              "output": "failed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "purchase_order",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "0b0e9c0e63c4b2b53c26aeea8dd75c354ff5fa863ef81aa6b07b24bbe6638bc7"
+      },
+      "assertions": [
+        {
+          "assertion": "text file named .pdf: Intake rejected it with not_a_pdf",
+          "passed": true,
+          "detail": "{'code': 'not_a_pdf', 'message': \"no '%PDF-' header in the first 1024 bytes\"}"
+        },
+        {
+          "assertion": "text file named .pdf: no later stage ran",
+          "passed": true,
+          "detail": "['rejected', 'not_run', 'not_run', 'not_run', 'not_run', 'not_run', 'failed']"
+        },
+        {
+          "assertion": "text file named .pdf: Output reports failed, zero candidates",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "text file named .pdf: comparison refused (DOCUMENT_NOT_PROCESSED)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "text file named .pdf: the uploaded bytes were not modified",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "PDF header with garbage body: Intake rejected it with corrupted_pdf",
+          "passed": true,
+          "detail": "{'code': 'corrupted_pdf', 'message': 'PDF could not be opened: Failed to open stream'}"
+        },
+        {
+          "assertion": "PDF header with garbage body: no later stage ran",
+          "passed": true,
+          "detail": "['rejected', 'not_run', 'not_run', 'not_run', 'not_run', 'not_run', 'failed']"
+        },
+        {
+          "assertion": "PDF header with garbage body: Output reports failed, zero candidates",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "PDF header with garbage body: comparison refused (DOCUMENT_NOT_PROCESSED)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "PDF header with garbage body: the uploaded bytes were not modified",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "password-protected PDF: Intake rejected it with encrypted_pdf",
+          "passed": true,
+          "detail": "{'code': 'encrypted_pdf', 'message': 'the PDF is encrypted/password protected'}"
+        },
+        {
+          "assertion": "password-protected PDF: no later stage ran",
+          "passed": true,
+          "detail": "['rejected', 'not_run', 'not_run', 'not_run', 'not_run', 'not_run', 'failed']"
+        },
+        {
+          "assertion": "password-protected PDF: Output reports failed, zero candidates",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "password-protected PDF: comparison refused (DOCUMENT_NOT_PROCESSED)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "password-protected PDF: the uploaded bytes were not modified",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "empty file is refused at upload (EMPTY_UPLOAD)",
+          "passed": true,
+          "detail": "EMPTY_UPLOAD"
+        },
+        {
+          "assertion": "file over the size limit is refused at upload (UPLOAD_TOO_LARGE)",
+          "passed": true,
+          "detail": "UPLOAD_TOO_LARGE"
+        },
+        {
+          "assertion": "a PDF over the local page limit is rejected as too_many_pages",
+          "passed": true,
+          "detail": "{'code': 'too_many_pages', 'message': '3 pages exceeds the local limit of 2 pages'}"
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S07/report.md"
+      ],
+      "limitations": [
+        "Structure checks are exactly the existing Intake rules (header, open, encryption, first page). Malware scanning and deep PDF sanitising are not performed; documents are only parsed in a bounded subprocess."
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Missing evidence / unavailable overlays",
+      "requirement": "required scenario 8",
+      "expected": "A missing evidence file is reported as unavailable (never fabricated); an absent value has no evidence id; the metadata that exists is still shown.",
+      "inputs": [
+        {
+          "label": "IP06",
+          "role": "first",
+          "document": "inv_base.pdf",
+          "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+        },
+        {
+          "label": "IP06",
+          "role": "second",
+          "document": "ps_no_link_refs.pdf",
+          "sha256": "d26714447f1a4f0a13d94c62c83b6a7b7d1fbf877a1297b101813d9f28c6e464"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARED",
+        "comparison_state": "compared",
+        "result_category": "insufficient_data",
+        "refusal_codes": [],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "processed",
+            "document_type": "invoice",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "packing_slip",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "c03d1bea0ac541c24bb54199651f5fefbacfcd1bdfc753c11bc28d8d274d2862"
+      },
+      "assertions": [
+        {
+          "assertion": "a value that is absent has no evidence id and no location (nothing fabricated)",
+          "passed": true,
+          "detail": "{'document_id': 'doc_d26714447f1a', 'source_digest': 'd26714447f1a4f0a13d94c62c83b6a7b7d1fbf877a1297b101813d9f28c6e464', 'document_type': 'packing_slip', 'output_id': 'out_b9f88076aa281605', 'field_id': 'sales_order_number', 'present': False, 'path': 'header/sales_order_number', 'evidence_id': None,"
+        },
+        {
+          "assertion": "the deleted overlay is reported unavailable by the run view",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "the other document's overlay is still available",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "serving the missing overlay is refused (FILE_UNAVAILABLE)",
+          "passed": true,
+          "detail": "FILE_UNAVAILABLE"
+        },
+        {
+          "assertion": "the evidence metadata (ids, page, block) is still in the comparison",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S08/report.md"
+      ],
+      "limitations": [
+        "Evidence boxes are block-level only and are drawn by the existing Stage 06; this scenario does not test overlay rendering accuracy."
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Tampered source digest",
+      "requirement": "required scenario 9",
+      "expected": "A fixture whose bytes differ from the manifest digest is never used; a Stage 07 output edited after processing is refused by the engine; a declaration bound to other digests is invalid.",
+      "inputs": [
+        {
+          "label": "IP03",
+          "role": "first",
+          "document": "inv_base.pdf",
+          "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+        },
+        {
+          "label": "IP03",
+          "role": "second",
+          "document": "ps_short9.pdf",
+          "sha256": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARED",
+        "comparison_state": "compared",
+        "result_category": "potential_mismatch",
+        "refusal_codes": [],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "processed",
+            "document_type": "invoice",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "packing_slip",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "c5c0df6cde7897bfb0ffe1d654e5270a47e404b6ef0801809887854a1abedc64",
+        "after_tamper": {
+          "comparison_state": "refused",
+          "refusal_codes": [
+            "INPUT_INVALID"
+          ]
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "a tampered sample is refused (SAMPLE_DIGEST_MISMATCH)",
+          "passed": true,
+          "detail": "SAMPLE_DIGEST_MISMATCH"
+        },
+        {
+          "assertion": "a tampered Stage 07 output is not compared",
+          "passed": true,
+          "detail": "refused"
+        },
+        {
+          "assertion": "the engine names an input problem (not a silent success)",
+          "passed": true,
+          "detail": "['INPUT_INVALID']"
+        },
+        {
+          "assertion": "the declaration is bound to exactly the two SHA-256 digests of the run",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S09/report.md"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "S10",
+      "title": "Unresolved relationship",
+      "requirement": "required scenario 10",
+      "expected": "Without a declared relationship the engine refuses (RELATIONSHIP_UNRESOLVED); the documents are still processed; nothing is linked by their contents; a declaration without the synthetic attestation is refused up front.",
+      "inputs": [
+        {
+          "label": "G13",
+          "role": "first",
+          "document": "grn_base.pdf",
+          "sha256": "b894cb9c0c777a38f798e364af6fdf34183b21eaf3ad064262f138bd89dc128a"
+        },
+        {
+          "label": "G13",
+          "role": "second",
+          "document": "po_base.pdf",
+          "sha256": "e57002c0bb31ba1d271433fd66c923319a3a980a552de577687fefabe5d5ba52"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARISON_REFUSED",
+        "comparison_state": "refused",
+        "result_category": null,
+        "refusal_codes": [
+          "RELATIONSHIP_UNRESOLVED"
+        ],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "processed",
+            "document_type": "goods_received_note",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "purchase_order",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "4180f5b34504cd350a079214d86ec30a1498a0ac821bcda950fb4f7cbe3671af"
+      },
+      "assertions": [
+        {
+          "assertion": "both documents processed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "comparison refused with RELATIONSHIP_UNRESOLVED",
+          "passed": true,
+          "detail": "['RELATIONSHIP_UNRESOLVED']"
+        },
+        {
+          "assertion": "no findings",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "a declared relationship without the attestation is refused (ATTESTATION_REQUIRED)",
+          "passed": true,
+          "detail": "ATTESTATION_REQUIRED"
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S10/report.md"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "S11",
+      "title": "Different units of measure (IP05)",
+      "requirement": "required scenario 11",
+      "expected": "EA versus BOX: NOT_COMPARABLE; no conversion; category not_comparable.",
+      "inputs": [
+        {
+          "label": "IP05",
+          "role": "first",
+          "document": "inv_uom_ea.pdf",
+          "sha256": "12adcf58be726ef7ce2be9d08e7f46dbfb7e773deb501b5923ba14bfa41cd76a"
+        },
+        {
+          "label": "IP05",
+          "role": "second",
+          "document": "ps_uom_box.pdf",
+          "sha256": "62a1031f883f92f2d5655d247abbaf89bd8e86cbdc6438dd8f5d6ab197a28ce5"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARED",
+        "comparison_state": "compared",
+        "result_category": "not_comparable",
+        "refusal_codes": [],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "processed",
+            "document_type": "invoice",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "packing_slip",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "8b4df509c4206317f219cc9f13c57239ba8db72fb6b4912618d6186c143d14de"
+      },
+      "assertions": [
+        {
+          "assertion": "quantity finding is NOT_COMPARABLE",
+          "passed": true,
+          "detail": "NOT_COMPARABLE"
+        },
+        {
+          "assertion": "category not_comparable",
+          "passed": true,
+          "detail": "not_comparable"
+        },
+        {
+          "assertion": "the conversion policy is 'never'",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S11/report.md"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "S12",
+      "title": "Missing or malformed comparison output",
+      "requirement": "required scenario 12",
+      "expected": "A comparison that crashes, writes garbage, writes a structurally wrong result or writes nothing is reported as an error; no advisory is built and no result is served.",
+      "inputs": [
+        {
+          "label": "stub comparison: not JSON",
+          "role": "both",
+          "document": "inv_base.pdf + ps_short9.pdf",
+          "sha256": "a1082f697f19773d + 1c71641ddf495eac"
+        },
+        {
+          "label": "stub comparison: valid JSON, wrong structure",
+          "role": "both",
+          "document": "inv_base.pdf + ps_short9.pdf",
+          "sha256": "a1082f697f19773d + 1c71641ddf495eac"
+        },
+        {
+          "label": "stub comparison: exit code 2",
+          "role": "both",
+          "document": "inv_base.pdf + ps_short9.pdf",
+          "sha256": "a1082f697f19773d + 1c71641ddf495eac"
+        },
+        {
+          "label": "stub comparison: exit 0 but no file",
+          "role": "both",
+          "document": "inv_base.pdf + ps_short9.pdf",
+          "sha256": "a1082f697f19773d + 1c71641ddf495eac"
+        }
+      ],
+      "actual": {
+        "not JSON": "error",
+        "valid JSON, wrong structure": "error",
+        "exit code 2": "error",
+        "exit 0 but no file": "error"
+      },
+      "assertions": [
+        {
+          "assertion": "not JSON: comparison state is error",
+          "passed": true,
+          "detail": "error"
+        },
+        {
+          "assertion": "not JSON: outcome COMPARISON_ERROR",
+          "passed": true,
+          "detail": "COMPARISON_ERROR"
+        },
+        {
+          "assertion": "not JSON: no advisory built, no comparison served",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "not JSON: the documents' own processing results are still reported",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "valid JSON, wrong structure: comparison state is error",
+          "passed": true,
+          "detail": "error"
+        },
+        {
+          "assertion": "valid JSON, wrong structure: outcome COMPARISON_ERROR",
+          "passed": true,
+          "detail": "COMPARISON_ERROR"
+        },
+        {
+          "assertion": "valid JSON, wrong structure: no advisory built, no comparison served",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "valid JSON, wrong structure: the documents' own processing results are still reported",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "exit code 2: comparison state is error",
+          "passed": true,
+          "detail": "error"
+        },
+        {
+          "assertion": "exit code 2: outcome COMPARISON_ERROR",
+          "passed": true,
+          "detail": "COMPARISON_ERROR"
+        },
+        {
+          "assertion": "exit code 2: no advisory built, no comparison served",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "exit code 2: the documents' own processing results are still reported",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "exit 0 but no file: comparison state is error",
+          "passed": true,
+          "detail": "error"
+        },
+        {
+          "assertion": "exit 0 but no file: outcome COMPARISON_ERROR",
+          "passed": true,
+          "detail": "COMPARISON_ERROR"
+        },
+        {
+          "assertion": "exit 0 but no file: no advisory built, no comparison served",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "exit 0 but no file: the documents' own processing results are still reported",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [],
+      "limitations": [
+        "The comparison engine is replaced by stub scripts ONLY in this scenario, to prove the orchestrator's handling of a bad engine; every other scenario uses the real engine."
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Repeat processing and deterministic results",
+      "requirement": "required scenario 13",
+      "expected": "The same two PDFs and the same declaration give identical output ids, comparison id, advisory and report content digest in two independent runs.",
+      "inputs": [
+        {
+          "label": "run 1",
+          "role": "first",
+          "document": "inv_base.pdf",
+          "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+        },
+        {
+          "label": "run 1",
+          "role": "second",
+          "document": "ps_short9.pdf",
+          "sha256": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a"
+        },
+        {
+          "label": "run 2",
+          "role": "first",
+          "document": "inv_base.pdf",
+          "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+        },
+        {
+          "label": "run 2",
+          "role": "second",
+          "document": "ps_short9.pdf",
+          "sha256": "1c71641ddf495eac71288153b301022bd8408bde2d0a527eddb9347ef5b1614a"
+        }
+      ],
+      "actual": {
+        "run_state": "completed",
+        "outcome": "COMPARED",
+        "comparison_state": "compared",
+        "result_category": "potential_mismatch",
+        "refusal_codes": [],
+        "advisory": "built",
+        "documents": {
+          "first": {
+            "processing_outcome": "processed",
+            "document_type": "invoice",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          },
+          "second": {
+            "processing_outcome": "processed",
+            "document_type": "packing_slip",
+            "stages": {
+              "intake": "accepted",
+              "reading": "completed",
+              "understanding": "understood",
+              "extraction": "extracted",
+              "interpretation": "interpreted",
+              "evidence": "evidenced",
+              "output": "processed"
+            }
+          }
+        },
+        "report_content_digest": "c5c0df6cde7897bfb0ffe1d654e5270a47e404b6ef0801809887854a1abedc64"
+      },
+      "assertions": [
+        {
+          "assertion": "the two runs have different run ids",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "output ids equal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "comparison ids equal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "advisory documents are identical",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "report content digests equal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "the same relationship declaration (case id) is produced",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [
+        "evidence/S13/report.md"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "S14",
+      "title": "Failed processing stage",
+      "requirement": "required scenario 14",
+      "expected": "A stage failure, a worker crash and a timeout are each reported against the document; no processed result is manufactured; the comparison is not run.",
+      "inputs": [
+        {
+          "label": "stub worker: stage error in extraction",
+          "role": "first",
+          "document": "inv_base.pdf",
+          "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+        },
+        {
+          "label": "stub worker: worker dies without a status file",
+          "role": "first",
+          "document": "inv_base.pdf",
+          "sha256": "a1082f697f19773dad9253c66536a21f47991005da7114dba7f69de6c392a78e"
+        }
+      ],
+      "actual": {},
+      "assertions": [
+        {
+          "assertion": "stage error in extraction: the document is failed at extraction",
+          "passed": true,
+          "detail": "('failed', 'extraction')"
+        },
+        {
+          "assertion": "stage error in extraction: no Output result was manufactured",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "stage error in extraction: the comparison was not run",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "stage error in extraction: no advisory",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "worker dies without a status file: the document is failed at unknown",
+          "passed": true,
+          "detail": "('failed', 'unknown')"
+        },
+        {
+          "assertion": "worker dies without a status file: no Output result was manufactured",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "worker dies without a status file: the comparison was not run",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "worker dies without a status file: no advisory",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "assertion": "a real worker killed by the timeout is reported as failed (Timeout)",
+          "passed": true,
+          "detail": "{'type': 'Timeout', 'message': 'the document did not finish within 0 seconds and was stopped'}"
+        },
+        {
+          "assertion": "a timed-out document has no Output and the comparison is not run",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "passed": true,
+      "evidence": [],
+      "limitations": [
+        "A failing worker is simulated by stub scripts (extraction failure, crash); the timeout case uses the real worker. A missing ML model is not simulated because the model folder is part of the repository."
+      ]
+    }
+  ],
+  "fixture_sweep": [
+    {
+      "case_id": "CI01_credit_note_full",
+      "pair_id": "credit_note_invoice",
+      "expected_category": "matched_within_checked_scope",
+      "actual_category": "matched_within_checked_scope",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "CI-01": "MATCH",
+        "CI-04": "MATCH",
+        "CI-05": "MATCH",
+        "CI-12:BK-R201": "MATCH",
+        "CI-12:HL-K330": "MATCH"
+      },
+      "actual_finding_outcomes": {
+        "CI-01": "MATCH",
+        "CI-04": "MATCH",
+        "CI-05": "MATCH",
+        "CI-12:BK-R201": "MATCH",
+        "CI-12:HL-K330": "MATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "CI02_credit_note_partial",
+      "pair_id": "credit_note_invoice",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "CI-12:BK-R201": "REQUIRES_REVIEW",
+        "CI-05": "REQUIRES_REVIEW"
+      },
+      "actual_finding_outcomes": {
+        "CI-12:BK-R201": "REQUIRES_REVIEW",
+        "CI-05": "REQUIRES_REVIEW"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "CI03_credit_note_exceeds_invoice",
+      "pair_id": "credit_note_invoice",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "CI-12:BK-R201": "REQUIRES_REVIEW",
+        "CI-05": "REQUIRES_REVIEW"
+      },
+      "actual_finding_outcomes": {
+        "CI-12:BK-R201": "REQUIRES_REVIEW",
+        "CI-05": "REQUIRES_REVIEW"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "CI04_credit_note_other_invoice_reference",
+      "pair_id": "credit_note_invoice",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "CI-01": "MISMATCH"
+      },
+      "actual_finding_outcomes": {
+        "CI-01": "MISMATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "CI05_credit_note_currency_symbol_differs",
+      "pair_id": "credit_note_invoice",
+      "expected_category": "not_comparable",
+      "actual_category": "not_comparable",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "CI-04": "NOT_COMPARABLE",
+        "CI-05": "NOT_COMPARABLE"
+      },
+      "actual_finding_outcomes": {
+        "CI-04": "NOT_COMPARABLE",
+        "CI-05": "NOT_COMPARABLE"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "G01_grn_po_matched",
+      "pair_id": "grn_po",
+      "expected_category": "matched_within_checked_scope",
+      "actual_category": "matched_within_checked_scope",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "GP-01": "MATCH",
+        "GP-12:TI-M101": "MATCH",
+        "GP-13:TI-M101": "MATCH",
+        "GP-12:TI-M102": "MATCH",
+        "GP-13:TI-M102": "MATCH",
+        "GP-03": "MISSING_VALUE"
+      },
+      "actual_finding_outcomes": {
+        "GP-01": "MATCH",
+        "GP-12:TI-M101": "MATCH",
+        "GP-13:TI-M101": "MATCH",
+        "GP-12:TI-M102": "MATCH",
+        "GP-13:TI-M102": "MATCH",
+        "GP-03": "MISSING_VALUE"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "G02_grn_po_different_layouts",
+      "pair_id": "grn_po",
+      "expected_category": "matched_within_checked_scope",
+      "actual_category": "matched_within_checked_scope",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "GP-01": "MATCH",
+        "GP-12:TI-M101": "MATCH",
+        "GP-13:TI-M101": "MATCH"
+      },
+      "actual_finding_outcomes": {
+        "GP-01": "MATCH",
+        "GP-12:TI-M101": "MATCH",
+        "GP-13:TI-M101": "MATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "G03_grn_ordered_quantity_differs",
+      "pair_id": "grn_po",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "GP-12:TI-M101": "MISMATCH",
+        "GP-13:TI-M101": "REQUIRES_REVIEW"
+      },
+      "actual_finding_outcomes": {
+        "GP-12:TI-M101": "MISMATCH",
+        "GP-13:TI-M101": "REQUIRES_REVIEW"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "G04_grn_partial_receipt",
+      "pair_id": "grn_po",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "GP-12:TI-M101": "MATCH",
+        "GP-13:TI-M101": "REQUIRES_REVIEW",
+        "GP-13:TI-M102": "MATCH"
+      },
+      "actual_finding_outcomes": {
+        "GP-12:TI-M101": "MATCH",
+        "GP-13:TI-M101": "REQUIRES_REVIEW",
+        "GP-13:TI-M102": "MATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "G05_grn_over_receipt",
+      "pair_id": "grn_po",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "GP-13:TI-M101": "REQUIRES_REVIEW"
+      },
+      "actual_finding_outcomes": {
+        "GP-13:TI-M101": "REQUIRES_REVIEW"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "G06_grn_missing_po_reference",
+      "pair_id": "grn_po",
+      "expected_category": "insufficient_data",
+      "actual_category": "insufficient_data",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "GP-01": "MISSING_VALUE"
+      },
+      "actual_finding_outcomes": {
+        "GP-01": "MISSING_VALUE"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "G07_grn_other_po_reference",
+      "pair_id": "grn_po",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "GP-01": "MISMATCH"
+      },
+      "actual_finding_outcomes": {
+        "GP-01": "MISMATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "G08_grn_item_not_on_po",
+      "pair_id": "grn_po",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "GP-10:TI-M199": "REQUIRES_REVIEW",
+        "GP-10:TI-M102": "REQUIRES_REVIEW"
+      },
+      "actual_finding_outcomes": {
+        "GP-10:TI-M199": "REQUIRES_REVIEW",
+        "GP-10:TI-M102": "REQUIRES_REVIEW"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "G09_grn_ambiguous_dates",
+      "pair_id": "grn_po",
+      "expected_category": "matched_within_checked_scope",
+      "actual_category": "matched_within_checked_scope",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "GP-04": "AMBIGUOUS",
+        "GP-05": "AMBIGUOUS",
+        "GP-01": "MATCH"
+      },
+      "actual_finding_outcomes": {
+        "GP-04": "AMBIGUOUS",
+        "GP-05": "AMBIGUOUS",
+        "GP-01": "MATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "G10_grn_suspicious_table_row",
+      "pair_id": "grn_po",
+      "expected_category": "insufficient_data",
+      "actual_category": "insufficient_data",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {},
+      "actual_finding_outcomes": {},
+      "as_expected": true
+    },
+    {
+      "case_id": "G11_refused_document",
+      "pair_id": "grn_po",
+      "expected_category": null,
+      "actual_category": null,
+      "comparison_state": "refused",
+      "refusal_codes": [
+        "DOCUMENT_NOT_PROCESSED"
+      ],
+      "expected_finding_outcomes": {},
+      "actual_finding_outcomes": {},
+      "as_expected": true
+    },
+    {
+      "case_id": "G12_unsupported_combination",
+      "pair_id": null,
+      "expected_category": null,
+      "actual_category": null,
+      "comparison_state": "refused",
+      "refusal_codes": [
+        "PAIR_NOT_CONFIGURED"
+      ],
+      "expected_finding_outcomes": {},
+      "actual_finding_outcomes": {},
+      "as_expected": true
+    },
+    {
+      "case_id": "G13_unresolved_relationship",
+      "pair_id": "grn_po",
+      "expected_category": null,
+      "actual_category": null,
+      "comparison_state": "refused",
+      "refusal_codes": [
+        "RELATIONSHIP_UNRESOLVED"
+      ],
+      "expected_finding_outcomes": {},
+      "actual_finding_outcomes": {},
+      "as_expected": true
+    },
+    {
+      "case_id": "IP01_invoice_packing_same_template",
+      "pair_id": "invoice_packing_slip",
+      "expected_category": "matched_within_checked_scope",
+      "actual_category": "matched_within_checked_scope",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IP-01": "MATCH",
+        "IP-02": "MATCH",
+        "IP-12:BK-R201": "MATCH",
+        "IP-12:HL-K330": "MATCH"
+      },
+      "actual_finding_outcomes": {
+        "IP-01": "MATCH",
+        "IP-02": "MATCH",
+        "IP-12:BK-R201": "MATCH",
+        "IP-12:HL-K330": "MATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IP02_invoice_packing_different_layouts",
+      "pair_id": "invoice_packing_slip",
+      "expected_category": "matched_within_checked_scope",
+      "actual_category": "matched_within_checked_scope",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IP-01": "MATCH",
+        "IP-12:BK-R201": "MATCH"
+      },
+      "actual_finding_outcomes": {
+        "IP-01": "MATCH",
+        "IP-12:BK-R201": "MATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IP03_invoice_packing_quantity_discrepancy",
+      "pair_id": "invoice_packing_slip",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IP-12:BK-R201": "MISMATCH",
+        "IP-12:HL-K330": "MATCH"
+      },
+      "actual_finding_outcomes": {
+        "IP-12:BK-R201": "MISMATCH",
+        "IP-12:HL-K330": "MATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IP03b_invoice_packing_short_shipment_no_backorder",
+      "pair_id": "invoice_packing_slip",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IP-12:BK-R201": "REQUIRES_REVIEW"
+      },
+      "actual_finding_outcomes": {
+        "IP-12:BK-R201": "REQUIRES_REVIEW"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IP04_invoice_packing_partial_shipment",
+      "pair_id": "invoice_packing_slip",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IP-12:BK-R201": "REQUIRES_REVIEW",
+        "IP-12:HL-K330": "MATCH"
+      },
+      "actual_finding_outcomes": {
+        "IP-12:BK-R201": "REQUIRES_REVIEW",
+        "IP-12:HL-K330": "MATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IP05_invoice_packing_different_uom",
+      "pair_id": "invoice_packing_slip",
+      "expected_category": "not_comparable",
+      "actual_category": "not_comparable",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IP-12:BK-R201": "NOT_COMPARABLE"
+      },
+      "actual_finding_outcomes": {
+        "IP-12:BK-R201": "NOT_COMPARABLE"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IP06_invoice_packing_missing_link_references",
+      "pair_id": "invoice_packing_slip",
+      "expected_category": "insufficient_data",
+      "actual_category": "insufficient_data",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IP-01": "MISSING_VALUE",
+        "IP-02": "MISSING_VALUE"
+      },
+      "actual_finding_outcomes": {
+        "IP-01": "MISSING_VALUE",
+        "IP-02": "MISSING_VALUE"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IP07a_invoice_with_first_packing_slip",
+      "pair_id": "invoice_packing_slip",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IP-12:BK-R201": "REQUIRES_REVIEW"
+      },
+      "actual_finding_outcomes": {
+        "IP-12:BK-R201": "REQUIRES_REVIEW"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IP07b_invoice_with_second_packing_slip",
+      "pair_id": "invoice_packing_slip",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IP-12:BK-R201": "REQUIRES_REVIEW",
+        "IP-10:HL-K330": "REQUIRES_REVIEW"
+      },
+      "actual_finding_outcomes": {
+        "IP-12:BK-R201": "REQUIRES_REVIEW",
+        "IP-10:HL-K330": "REQUIRES_REVIEW"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IS01_invoice_shipping_order_matched",
+      "pair_id": "invoice_shipping_order",
+      "expected_category": "matched_within_checked_scope",
+      "actual_category": "matched_within_checked_scope",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IS-01": "MATCH",
+        "IS-12:BK-R201": "MATCH",
+        "IS-12:HL-K330": "MATCH",
+        "IS-02": "MISSING_VALUE",
+        "IS-03": "NOT_COMPARABLE"
+      },
+      "actual_finding_outcomes": {
+        "IS-01": "MATCH",
+        "IS-12:BK-R201": "MATCH",
+        "IS-12:HL-K330": "MATCH",
+        "IS-02": "MISSING_VALUE",
+        "IS-03": "NOT_COMPARABLE"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IS02_invoice_shipping_order_quantity",
+      "pair_id": "invoice_shipping_order",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "IS-12:BK-R201": "MISMATCH"
+      },
+      "actual_finding_outcomes": {
+        "IS-12:BK-R201": "MISMATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "IS03_invoice_shipping_order_suspicious_row",
+      "pair_id": "invoice_shipping_order",
+      "expected_category": "insufficient_data",
+      "actual_category": "insufficient_data",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {},
+      "actual_finding_outcomes": {},
+      "as_expected": true
+    },
+    {
+      "case_id": "PS01_packing_shipping_order_matched",
+      "pair_id": "packing_slip_shipping_order",
+      "expected_category": "matched_within_checked_scope",
+      "actual_category": "matched_within_checked_scope",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "PS-01": "MATCH",
+        "PS-12:BK-R201": "MATCH",
+        "PS-03": "MATCH",
+        "PS-04": "MATCH"
+      },
+      "actual_finding_outcomes": {
+        "PS-01": "MATCH",
+        "PS-12:BK-R201": "MATCH",
+        "PS-03": "MATCH",
+        "PS-04": "MATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "PS02_packing_shipping_order_packages_and_weight",
+      "pair_id": "packing_slip_shipping_order",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "PS-03": "REQUIRES_REVIEW",
+        "PS-04": "REQUIRES_REVIEW",
+        "PS-12:BK-R201": "MATCH"
+      },
+      "actual_finding_outcomes": {
+        "PS-03": "REQUIRES_REVIEW",
+        "PS-04": "REQUIRES_REVIEW",
+        "PS-12:BK-R201": "MATCH"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "PS03_packing_shipping_order_partial",
+      "pair_id": "packing_slip_shipping_order",
+      "expected_category": "potential_mismatch",
+      "actual_category": "potential_mismatch",
+      "comparison_state": "compared",
+      "refusal_codes": [],
+      "expected_finding_outcomes": {
+        "PS-12:BK-R201": "REQUIRES_REVIEW"
+      },
+      "actual_finding_outcomes": {
+        "PS-12:BK-R201": "REQUIRES_REVIEW"
+      },
+      "as_expected": true
+    },
+    {
+      "case_id": "U02_unsupported_credit_note_po",
+      "pair_id": null,
+      "expected_category": null,
+      "actual_category": null,
+      "comparison_state": "refused",
+      "refusal_codes": [
+        "PAIR_NOT_CONFIGURED"
+      ],
+      "expected_finding_outcomes": {},
+      "actual_finding_outcomes": {},
+      "as_expected": true
+    }
+  ]
+}

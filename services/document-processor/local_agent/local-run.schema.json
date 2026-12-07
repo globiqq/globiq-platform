@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://globiq.invalid/schemas/local-agent-run/1",
+  "title": "Local Document Agent run state (local-agent-run/1)",
+  "description": "CANDIDATE, LOCAL, NOT A BACKEND CONTRACT. The state of one local test run: which two synthetic PDFs, how each went through the seven NLP stages, what the Stage 08 comparison did and whether a Stage 09 advisory was built. It is the description of a temporary local record. It has no organization, no authorization, no document-version binding and no review state, and it must never be stored as, or mistaken for, a Backend ComparisonRun, Finding, DocumentVersion or Human Review record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "agent", "run_id", "state", "created_at", "finished_at", "authority", "request", "documents", "comparison", "advisory", "outcome", "report", "files", "limitations"],
+  "properties": {
+    "schema": { "const": "local-agent-run/1" },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": { "name": { "const": "globiq.local_document_agent" }, "version": { "type": "string" } }
+    },
+    "run_id": { "type": "string", "pattern": "^run_[0-9a-f]{16}$" },
+    "state": { "enum": ["queued", "running", "completed", "failed"] },
+    "created_at": { "type": "string" },
+    "finished_at": { "type": ["string", "null"] },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "backend_record", "synthetic_internal_only", "relationship_independently_verified", "human_review_completed", "granted_authority"],
+      "properties": {
+        "class": { "const": "LOCAL_TEST_RUN_NON_AUTHORITATIVE" },
+        "backend_record": { "const": false },
+        "synthetic_internal_only": { "const": true },
+        "relationship_independently_verified": { "const": false },
+        "human_review_completed": { "const": false },
+        "granted_authority": { "const": "NONE" }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pair_id", "relationship", "synthetic_attestation", "strict_units"],
+      "properties": {
+        "pair_id": { "type": ["string", "null"], "pattern": "^[a-z0-9_]{1,64}$" },
+        "relationship": { "enum": ["declared_synthetic", "unresolved"] },
+        "synthetic_attestation": { "type": "boolean" },
+        "strict_units": { "type": "boolean" }
+      }
+    },
+    "documents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first", "second"],
+      "properties": { "first": { "$ref": "#/$defs/document" }, "second": { "$ref": "#/$defs/document" } }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "exit_code", "result_category", "comparison_id", "refusal_codes", "detail"],
+      "properties": {
+        "state": { "enum": ["not_run", "compared", "refused", "error"] },
+        "exit_code": { "type": ["integer", "null"] },
+        "result_category": { "enum": ["matched_within_checked_scope", "potential_mismatch", "insufficient_data", "not_comparable", null] },
+        "comparison_id": { "type": ["string", "null"], "pattern": "^cmp_[0-9a-f]{16}$" },
+        "refusal_codes": { "type": "array", "items": { "type": "string" } },
+        "detail": { "type": ["string", "null"] }
+      }
+    },
+    "advisory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "advisory_valid", "errors"],
+      "properties": {
+        "state": { "enum": ["not_built", "built"] },
+        "advisory_valid": { "type": ["boolean", "null"] },
+        "errors": { "type": "array" }
+      }
+    },
+    "outcome": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "message"],
+          "properties": { "code": { "enum": ["COMPARED", "COMPARISON_REFUSED", "COMPARISON_ERROR", "DOCUMENT_PROCESSING_FAILED", "INTERNAL_ERROR"] }, "message": { "type": "string" } }
+        }
+      ]
+    },
+    "report": {
+      "type": "object",
+      "required": ["state", "content_digest"],
+      "properties": { "state": { "enum": ["not_built", "built", "error"] }, "content_digest": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" } }
+    },
+    "files": { "type": "object", "additionalProperties": { "type": "boolean" } },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+  },
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "display_name", "source_kind", "sample_id", "synthetic_declared_by", "sha256", "size_bytes", "processing", "output"],
+      "properties": {
+        "role": { "enum": ["first", "second"] },
+        "display_name": { "type": "string", "maxLength": 80 },
+        "source_kind": { "enum": ["sample", "upload"] },
+        "sample_id": { "type": ["string", "null"] },
+        "synthetic_declared_by": { "enum": ["bundled fixture manifest", "tester attestation"] },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size_bytes": { "type": "integer", "minimum": 1 },
+        "processing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["state", "failed_stage", "error", "stages"],
+          "properties": {
+            "state": { "enum": ["queued", "running", "finished", "failed"] },
+            "failed_stage": { "type": ["string", "null"] },
+            "error": { "type": ["object", "null"] },
+            "stages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["stage", "ran", "native_status"],
+                "properties": {
+                  "stage": { "enum": ["intake", "reading", "understanding", "extraction", "interpretation", "evidence", "output"] },
+                  "ran": { "type": "boolean" },
+                  "native_status": { "type": "string" },
+                  "error": { "type": ["object", "null"] }
+                }
+              }
+            }
+          }
+        },
+        "output": { "type": ["object", "null"] }
+      }
+    }
+  }
+}
