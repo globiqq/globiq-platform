@@ -55,3 +55,17 @@ These cases have **never executed**: they may contain errors that only a real ru
 | F-4 | Python 3.14 is outside the supported range and PostgreSQL was unavailable | environment | local results are not CI results |
 
 No cross-tenant disclosure, no write, no audit mutation and no path acceptance was found in the layer built here. That statement is limited to the evidence above.
+
+## 2026-12-07 hosted evidence reconciliation
+
+The authoring environment did not run PostgreSQL. The initial CI failure involved reuse of a request after CSRF denial. A later [historical job](https://github.com/globiqq/globiq-platform/actions/runs/47656627631/job/146104441288) attempted ten methods. Eight passed and the two O31 methods errored during document-read grant setup on IV-03/PV-03, before any qualified GET assertion. The [corrected PR head](https://github.com/globiqq/globiq-platform/actions/runs/47833553106/job/146678591254) and [post-merge main](https://github.com/globiqq/globiq-platform/actions/runs/47842516444/job/146709603314) each passed eight of eight methods with zero failures, errors, skips or cleanup errors.
+
+The executed unauthenticated GET and method/CSRF matrices cover O25, O26, O28 and O31. The O28 positive reads the OPEN Finding using the qualified Reviewer request. O22 PostgreSQL HTTP and qualified O31 GET were outstanding after those runs.
+
+The five new Mapping A S1 methods are NOT_RUN at authoring time. They exercise the registered O22/O31 GET routes through the verified test-client session, including distinct grant denials, neutral responses, no-store and scoped non-mutation. SR-D11 requires verified S2 teardown before a fresh S1 lifecycle under the same validated GitHub run ID. R-S09-1 remains limited to the exact synthetic test scope. Actual TLS and dedicated stale-lineage HTTP remain NOT_RUN. Independent human review was NOT_PERFORMED. Founder acceptance is pending.
+
+### 2026-12-07 first hosted S1 execution
+
+PR #87 implementation head `4dd6cddea379e6b44183a298bd36c4ded01237a2` ran on tested merge `5ac6b79dfc28100d438849cd438025420b596e8c`. The [Reviewer Reads job](https://github.com/globiqq/globiq-platform/actions/runs/47887997751/job/146870225360) passed S2 8/8 and S1 5/5 on PostgreSQL 17.11, with zero failures, errors, skips or cleanup errors. All nine R-S09-1 pins matched. The enclosing [Backend Harness run](https://github.com/globiqq/globiq-platform/actions/runs/47887997751) and [Docs Integrity run](https://github.com/globiqq/globiq-platform/actions/runs/47887997825) retain the check results for this implementation head. Later PR heads require their own checks.
+
+The tests verified the O22 three-field projection and scope/read-authority denials, and the O31 exact metadata projection, both independent grant denials, and the AVAILABLE → UNAVAILABLE → AVAILABLE custody sequence. Qualified requests reused their setup sessions. The GETs preserved scoped records and private custody state. The logs record separate process, Docker container/network, PostgreSQL system, credential-directory and custody identities under run `47887997751_1`. S1 started after verified S2 teardown. No human acceptance is recorded.

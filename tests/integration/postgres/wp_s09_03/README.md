@@ -44,3 +44,15 @@ The reader scenario confirms its link under the **S2** link profile (`LinkS2Case
 ## Run
 
 CI: `product-reviewer-reads-s09` (`.github/workflows/backend-harness.yml`). Locally with Docker: `GLOBIQ_ENV=ci-synthetic python tests/integration/postgres/wp_s09_03/run.py --run-id <id>`.
+
+## 2026-12-07 evidence reconciliation and S1 follow-up
+
+The authoring-environment result above is historical. The first CI failure arose when a request object was reused after CSRF denial. The later O31 setup failures are recorded in [job 146104441288](https://github.com/globiqq/globiq-platform/actions/runs/47656627631/job/146104441288), where eight methods passed and two errored before their O31 assertions. The corrected [PR job](https://github.com/globiqq/globiq-platform/actions/runs/47833553106/job/146678591254) and [post-merge job](https://github.com/globiqq/globiq-platform/actions/runs/47842516444/job/146709603314) each passed all eight S2 methods. The O28 positive uses the qualified Reviewer request. The unauthenticated GET and method/CSRF matrices cover O25, O26, O28 and O31.
+
+The bounded follow-up registers five new methods on Mapping A S1. They cover exact O22 link state, equivalent scope and independent LINK_READ denials, exact O31 metadata for both versions, independent document-read and metadata denials, and truthful metadata when disposable custody is unavailable. The R-S09-1 qualification covers eight exact synthetic inputs and one separately pinned integrity index. Qualified PostgreSQL GET verification for these methods is NOT_RUN at authoring time.
+
+Under SR-D11 the unchanged hosted command starts S2 and S1 in separate processes, using the same genuine GitHub run ID. S1 starts only after the parent validates the eight S2 methods and verifies teardown. Each profile uses a fresh cluster, credentials and custody root. The parent checks distinct process, container, network, PostgreSQL system and directory identities and requires all thirteen methods and verified cleanup. The existing environment guard limits PostgreSQL execution to synthetic hosted CI.
+
+The new tests use registered Django URLs with secure test-client semantics. Actual network TLS, stale-lineage HTTP and live authorities remain NOT_RUN. Non-mutation assertions are scoped to the tested tenants, resource and custody evidence.
+
+The first hosted execution passed all 13 methods with verified teardown, zero failures, errors or skips, and all nine R-S09-1 pins matching. See the [dated security results](../../../../docs/05-contracts/stage-09-human-review/phase03/SECURITY_TEST_RESULTS.md#2026-12-07-first-hosted-s1-execution) for the implementation head, tested merge and exact run links.
