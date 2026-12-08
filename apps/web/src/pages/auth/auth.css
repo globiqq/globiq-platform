@@ -45,7 +45,7 @@
     linear-gradient(180deg, #f4ede5 0%, #e9dfd4 100%);
   color: var(--a-ink);
   font-family: var(--a-sans);
-  font-size: 16px;
+  font-size: calc((16px) * var(--gq-font-scale, 1));
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
@@ -401,7 +401,7 @@
   left: calc(var(--cx) - 400dp);
   width: 800dp;
   font-family: var(--a-serif);
-  font-size: var(--title-fs);
+  font-size: calc((var(--title-fs)) * var(--gq-font-scale, 1));
   font-weight: 800;
   line-height: var(--title-lh-b);
   letter-spacing: -0.005em;
@@ -421,7 +421,7 @@
 
 .au-brand__title-b {
   translate: var(--title-b-dx, 0) 0;
-  font-size: calc(var(--title-fs) * var(--title-b-scale, 1));
+  font-size: calc((calc(var(--title-fs) * var(--title-b-scale, 1))) * var(--gq-font-scale, 1));
   color: var(--a-maroon);
   animation-delay: 0.3s;
 }
@@ -431,7 +431,7 @@
   top: var(--lead-top);
   left: calc(var(--cx) + var(--lead-dx, 0dp) - var(--lead-w) / 2);
   width: var(--lead-w);
-  font-size: var(--lead-fs);
+  font-size: calc((var(--lead-fs)) * var(--gq-font-scale, 1));
   line-height: var(--lead-lh);
   font-weight: 400;
   text-align: center;
@@ -537,25 +537,25 @@
 .au-brand--signin .au-brand__feature strong,
 .au-brand--forgot .au-brand__feature strong {
   margin-top: 2dp;
-  font-size: 23dp;
+  font-size: calc((23dp) * var(--gq-font-scale, 1));
   line-height: 26dp;
 }
 
 .au-brand--signin .au-brand__feature small {
   margin-top: 0;
-  font-size: 15.300dp;
+  font-size: calc((15.300dp) * var(--gq-font-scale, 1));
   line-height: 20dp;
 }
 
 .au-brand--signup .au-brand__feature strong {
   margin-top: 10dp;
-  font-size: 19.8dp;
+  font-size: calc((19.8dp) * var(--gq-font-scale, 1));
   line-height: 26dp;
 }
 
 .au-brand--signup .au-brand__feature small {
   margin-top: 4dp;
-  font-size: 15.1dp;
+  font-size: calc((15.1dp) * var(--gq-font-scale, 1));
   line-height: 18dp;
 }
 
@@ -567,7 +567,7 @@
 /* Forgot password: tiles with two-line titles */
 .au-brand--forgot .au-brand__feature strong {
   margin-top: 8dp;
-  font-size: 22dp;
+  font-size: calc((22dp) * var(--gq-font-scale, 1));
   line-height: 25dp;
   font-weight: 600;
 }
@@ -585,13 +585,13 @@
 
 .au-brand--reset .au-brand__feature strong {
   margin-top: 5dp;
-  font-size: 24dp;
+  font-size: calc((24dp) * var(--gq-font-scale, 1));
   line-height: 30dp;
 }
 
 .au-brand--reset .au-brand__feature small {
   margin-top: 5dp;
-  font-size: 17dp;
+  font-size: calc((17dp) * var(--gq-font-scale, 1));
   line-height: 21dp;
 }
 
@@ -706,7 +706,7 @@
 }
 
 .au-topbar__text {
-  font-size: var(--top-size);
+  font-size: calc((var(--top-size)) * var(--gq-font-scale, 1));
   font-weight: 500;
   color: var(--a-ink);
   white-space: nowrap;
@@ -724,7 +724,7 @@ a.topbar__text:hover {
   padding: 0 21dp 0 23dp;
   border: 1.600dp solid var(--a-green);
   border-radius: 999dp;
-  font-size: var(--top-size);
+  font-size: calc((var(--top-size)) * var(--gq-font-scale, 1));
   font-weight: 600;
   color: var(--a-green);
   white-space: nowrap;
@@ -748,7 +748,7 @@ a.topbar__text:hover {
   align-items: center;
   gap: 8dp;
   margin-inline-start: -13dp;
-  font-size: calc(var(--top-size) * 1.08);
+  font-size: calc((calc(var(--top-size) * 1.08)) * var(--gq-font-scale, 1));
   font-weight: 700;
   color: var(--a-green);
   white-space: nowrap;
@@ -781,7 +781,7 @@ a.topbar__text:hover {
   box-shadow:
     0 3dp 14dp rgba(35, 30, 25, 0.1),
     0 0 0 1dp rgba(35, 30, 25, 0.04);
-  font-size: var(--top-size);
+  font-size: calc((var(--top-size)) * var(--gq-font-scale, 1));
   font-weight: 500;
   color: var(--a-ink);
   white-space: nowrap;
@@ -835,7 +835,7 @@ a.topbar__text:hover {
   border: 0;
   border-radius: 12dp;
   background: none;
-  font-size: 19dp;
+  font-size: calc((19dp) * var(--gq-font-scale, 1));
   text-align: start;
   color: var(--a-ink);
   white-space: nowrap;
@@ -892,7 +892,7 @@ a.topbar__text:hover {
   justify-content: center;
   gap: 22dp;
   height: 24dp;
-  font-size: var(--eyebrow-size);
+  font-size: calc((var(--eyebrow-size)) * var(--gq-font-scale, 1));
   font-weight: 700;
   letter-spacing: var(--eyebrow-ls, 0.3em);
   text-transform: uppercase;
@@ -915,7 +915,7 @@ a.topbar__text:hover {
 .au-form__title {
   margin-top: var(--m-title);
   font-family: var(--a-serif);
-  font-size: var(--title-size);
+  font-size: calc((var(--title-size)) * var(--gq-font-scale, 1));
   font-weight: 800;
   line-height: var(--title-lh);
   letter-spacing: -0.005em;
@@ -939,13 +939,13 @@ a.topbar__text:hover {
 }
 
 .au-form__title-b {
-  font-size: calc(var(--title-size) * var(--title-b-scale, 1));
+  font-size: calc((calc(var(--title-size) * var(--title-b-scale, 1))) * var(--gq-font-scale, 1));
   color: var(--a-maroon);
 }
 
 .au-form__subtitle {
   margin-top: var(--m-sub);
-  font-size: var(--sub-size);
+  font-size: calc((var(--sub-size)) * var(--gq-font-scale, 1));
   line-height: var(--sub-lh, 31dp);
   font-weight: 400;
   text-align: center;
@@ -1027,7 +1027,7 @@ a.topbar__text:hover {
   border: 0;
   border-radius: 999dp;
   background: transparent;
-  font-size: var(--field-size);
+  font-size: calc((var(--field-size)) * var(--gq-font-scale, 1));
   font-weight: 400;
   color: var(--a-ink);
   outline: 0;
@@ -1071,7 +1071,7 @@ a.topbar__text:hover {
 .au-field__error {
   margin: 8dp 0 0;
   padding-inline: 26dp;
-  font-size: 15.500dp;
+  font-size: calc((15.500dp) * var(--gq-font-scale, 1));
   line-height: 1.35;
   font-weight: 500;
   color: var(--a-maroon);
@@ -1089,7 +1089,7 @@ a.topbar__text:hover {
   padding: 8dp 26dp;
   border-radius: 14dp;
   background: var(--a-tint);
-  font-size: var(--note-size, 19.500dp);
+  font-size: calc((var(--note-size, 19.500dp)) * var(--gq-font-scale, 1));
   line-height: 1.38;
   color: var(--a-ink);
 }
@@ -1123,7 +1123,7 @@ a.topbar__text:hover {
 .auth--signup .au-note--error,
 .auth--signup .au-note--success {
   min-height: 0;
-  font-size: 17dp;
+  font-size: calc((17dp) * var(--gq-font-scale, 1));
 }
 
 .auth--signin .au-note__icon,
@@ -1155,7 +1155,7 @@ a.topbar__text:hover {
   justify-content: space-between;
   gap: 16dp;
   margin-top: var(--m-opts);
-  font-size: var(--opts-size);
+  font-size: calc((var(--opts-size)) * var(--gq-font-scale, 1));
 }
 
 .au-check {
@@ -1225,7 +1225,7 @@ a.topbar__text:hover {
 /* Create account: terms row */
 .au-agree {
   margin-top: var(--m-agree);
-  font-size: var(--small-size);
+  font-size: calc((var(--small-size)) * var(--gq-font-scale, 1));
 }
 
 .au-agree .au-check {
@@ -1258,7 +1258,7 @@ a.topbar__text:hover {
   align-items: center;
   justify-content: center;
   margin-top: var(--m-rules);
-  font-size: var(--rules-size);
+  font-size: calc((var(--rules-size)) * var(--gq-font-scale, 1));
   color: var(--a-ink);
 }
 
@@ -1310,7 +1310,7 @@ a.topbar__text:hover {
   border: 0;
   border-radius: 999dp;
   background: var(--a-maroon-btn);
-  font-size: var(--btn-size);
+  font-size: calc((var(--btn-size)) * var(--gq-font-scale, 1));
   font-weight: 500;
   color: #fff;
   overflow: hidden;
@@ -1371,7 +1371,7 @@ a.topbar__text:hover {
   align-items: center;
   gap: 24dp;
   margin-top: var(--m-div);
-  font-size: var(--divider-size, var(--small-size));
+  font-size: calc((var(--divider-size, var(--small-size))) * var(--gq-font-scale, 1));
   line-height: 24dp;
   color: var(--a-ink);
 }
@@ -1404,7 +1404,7 @@ a.topbar__text:hover {
   box-shadow:
     0 3dp 12dp rgba(40, 30, 20, 0.1),
     0 0 0 1dp rgba(40, 30, 20, 0.04);
-  font-size: var(--social-size);
+  font-size: calc((var(--social-size)) * var(--gq-font-scale, 1));
   font-weight: 500;
   color: var(--a-ink);
   white-space: nowrap;
@@ -1435,7 +1435,7 @@ a.topbar__text:hover {
   justify-content: center;
   gap: 18dp;
   margin-top: var(--m-switch, 30dp);
-  font-size: var(--switch-size);
+  font-size: calc((var(--switch-size)) * var(--gq-font-scale, 1));
   line-height: 30dp;
   color: var(--a-ink);
 }
@@ -1470,16 +1470,16 @@ a.topbar__text:hover {
 
 /* Arabic letters are heavier and taller than Latin ones */
 [dir='rtl'] .au-brand__title-a {
-  font-size: calc(var(--title-fs) * 1);
+  font-size: calc((calc(var(--title-fs) * 1)) * var(--gq-font-scale, 1));
 }
 
 [dir='rtl'] .au-brand__title-b {
-  font-size: calc(var(--title-fs) * var(--title-b-scale, 1) * 1);
+  font-size: calc((calc(var(--title-fs) * var(--title-b-scale, 1) * 1)) * var(--gq-font-scale, 1));
 }
 
 [dir='rtl'] .au-brand__lead {
   line-height: calc(var(--lead-lh) * 1.3);
-  font-size: calc(var(--lead-fs) * 0.94);
+  font-size: calc((calc(var(--lead-fs) * 0.94)) * var(--gq-font-scale, 1));
 }
 
 [dir='rtl'] .au-form__subtitle {
@@ -1768,14 +1768,14 @@ a.topbar__text:hover {
 
   .au-topbar__text,
   .auth--signup .au-topbar__text {
-    font-size: 15dp;
+    font-size: calc((15dp) * var(--gq-font-scale, 1));
   }
 
   .au-topbar__button {
     height: 42dp;
     gap: 8dp;
     padding: 0 16dp;
-    font-size: 14.500dp;
+    font-size: calc((14.500dp) * var(--gq-font-scale, 1));
   }
 
   .au-topbar__button .au-arrow,
@@ -1786,7 +1786,7 @@ a.topbar__text:hover {
 
   .au-topbar__link {
     margin: 0;
-    font-size: 15.500dp;
+    font-size: calc((15.500dp) * var(--gq-font-scale, 1));
   }
 
   .au-lang__button,
@@ -1794,7 +1794,7 @@ a.topbar__text:hover {
     height: 42dp;
     gap: 9dp;
     padding: 0 14dp 0 12dp;
-    font-size: 14.500dp;
+    font-size: calc((14.500dp) * var(--gq-font-scale, 1));
   }
 
   .au-lang__globe,
@@ -1809,7 +1809,7 @@ a.topbar__text:hover {
   }
 
   .au-lang__menu button {
-    font-size: 15dp;
+    font-size: calc((15dp) * var(--gq-font-scale, 1));
   }
 
   .au-form {
@@ -1861,7 +1861,7 @@ a.topbar__text:hover {
   }
 
   .au-field__error {
-    font-size: 13dp;
+    font-size: calc((13dp) * var(--gq-font-scale, 1));
     padding-inline: 18dp;
   }
 
@@ -1881,7 +1881,7 @@ a.topbar__text:hover {
   .auth--signin .au-note,
   .auth--signup .au-note--error,
   .auth--signup .au-note--success {
-    font-size: 14dp;
+    font-size: calc((14dp) * var(--gq-font-scale, 1));
   }
 
   .au-check {
