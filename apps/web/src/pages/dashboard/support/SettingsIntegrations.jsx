@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -194,10 +195,10 @@ export default function SettingsIntegrations() {
                   <label className="ig-env__select">
                     {env}
                     <Icon name="chevronDown" size={18} strokeWidth={2} />
-                    <select value={env} onChange={(event) => setEnv(event.target.value)} aria-label="Environment">
+                    <StyledSelect value={env} onChange={(event) => setEnv(event.target.value)} aria-label="Environment">
                       <option>Production</option>
                       <option>Sandbox</option>
-                    </select>
+                    </StyledSelect>
                   </label>
                 </span>
                 <span className="ig-env__ok">
