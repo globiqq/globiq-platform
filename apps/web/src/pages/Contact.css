@@ -31,19 +31,19 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 4px;
-  font-size: 1.65rem;
+  font-size: calc((1.65rem) * var(--gq-font-scale, 1));
   color: var(--heading-maroon);
 }
 
 .panel__title--small {
-  font-size: 1.2rem;
+  font-size: calc((1.2rem) * var(--gq-font-scale, 1));
   color: var(--heading-green);
 }
 
 .panel__subtitle {
   margin-bottom: 20px;
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: calc((0.95rem) * var(--gq-font-scale, 1));
 }
 
 .panel__button {
@@ -69,7 +69,7 @@
 }
 
 .field label {
-  font-size: 0.88rem;
+  font-size: calc((0.88rem) * var(--gq-font-scale, 1));
   font-weight: 600;
 }
 
@@ -149,12 +149,12 @@
   position: absolute;
   right: 14px;
   bottom: 8px;
-  font-size: 0.78rem;
+  font-size: calc((0.78rem) * var(--gq-font-scale, 1));
   color: var(--text-muted);
 }
 
 .field__error {
-  font-size: 0.82rem;
+  font-size: calc((0.82rem) * var(--gq-font-scale, 1));
   color: #c0392b;
 }
 
@@ -234,7 +234,7 @@
 }
 
 .channel strong {
-  font-size: 0.95rem;
+  font-size: calc((0.95rem) * var(--gq-font-scale, 1));
   color: var(--heading-green);
 }
 
@@ -272,7 +272,7 @@
 
 .panel__title--send {
   color: var(--heading-green);
-  font-size: 1.55rem;
+  font-size: calc((1.55rem) * var(--gq-font-scale, 1));
 }
 
 .panel__title--send svg {
@@ -280,7 +280,7 @@
 }
 
 .panel__subtitle {
-  font-size: 0.92rem;
+  font-size: calc((0.92rem) * var(--gq-font-scale, 1));
 }
 
 .channels {
@@ -320,7 +320,7 @@
 
 .channel .channel__text strong {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: calc((1.05rem) * var(--gq-font-scale, 1));
   color: var(--heading-maroon);
 }
 
@@ -332,7 +332,7 @@
 .channel .channel__text small {
   display: block;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: calc((0.82rem) * var(--gq-font-scale, 1));
 }
 
 .channel .channel__go {
@@ -385,7 +385,7 @@
 .location__title,
 .hours__title {
   margin-bottom: 2px;
-  font-size: 1.15rem;
+  font-size: calc((1.15rem) * var(--gq-font-scale, 1));
   color: var(--heading-maroon);
 }
 
@@ -415,7 +415,7 @@
   gap: 12px;
   margin: 0;
   padding: 6px 0;
-  font-size: 0.92rem;
+  font-size: calc((0.92rem) * var(--gq-font-scale, 1));
 }
 
 .hours__row + .hours__row {
