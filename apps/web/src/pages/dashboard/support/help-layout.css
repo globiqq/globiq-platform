@@ -1,0 +1,165 @@
+/* Help & Support follows the cream, burgundy and olive dashboard references. */
+.db.db--help .db-main .db-page { padding-bottom: 36px; }
+.db.db--help .db-main .db-page :is(.hl-cats,.hl-quick,.hl-three,.hl-art-grid,.hl-art-cols,.hl-tgrid,.hl-contact-grid,.hl-form__grid) { gap: 20px; }
+.db.db--help .db-main .db-page :is(.hl-cats,.hl-quick,.hl-three,.hl-art-grid,.hl-art-cols,.hl-tgrid,.hl-contact-grid,.hl-form__grid) > * { min-width: 0; }
+.db.db--help .db-main .db-page :is(.hl-tmain,.hl-tside,.hl-art-main,.hl-art-side,.hl-contact-side) { min-width: 0; gap: 20px; }
+.db.db--help .db-main .db-page :is(.ws-panel,.hl-form,.hl-urgent,.hl-still,.hl-content,.hl-toc,.hl-thead,.hl-results) { padding: 18px; }
+.db.db--help .db-main .db-page .ws-panel { overflow: visible; }
+.db.db--help .db-main .db-page .ws-panel__head { flex-wrap: wrap; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; }
+.db.db--help .db-main .db-page .ws-panel__title { flex: 1 1 230px; min-width: 0; max-width: 100%; font-size: calc((22px) * var(--gq-font-scale, 1)); line-height: 1.35; overflow-wrap: normal; word-break: normal; }
+.db.db--help .db-main .db-page .ws-panel__title > span { min-width: 0; overflow-wrap: normal; word-break: normal; }
+.db.db--help .db-main .db-page .ws-panel__title > svg { flex-shrink: 0; }
+.db.db--help .db-main .db-page :is(.hl-btn,.hl-wide,.hl-pillbtn,.hl-create,.hl-sendbtn,.hl-search button,.hl-meta button,.hl-filter,.hl-select,.hl-toc button) { min-height: 44px; height: auto; line-height: 1.4; }
+.db.db--help .db-main .db-page :is(.hl-btn,.hl-wide,.hl-pillbtn,.hl-create,.hl-sendbtn,.hl-meta button) { gap: 8px; padding-block: 10px; white-space: normal; text-align: center; }
+.db.db--help .db-main .db-page .hl-search { min-width: 0; max-width: 100%; min-height: 58px; height: auto; gap: 12px; padding-block: 8px; }
+.db.db--help .db-main .db-page .hl-search input { min-width: 0; }
+.db.db--help .db-main .db-page .hl-search > svg { flex-shrink: 0; }
+.db.db--help .db-main .db-page .hl-heading { flex-wrap: wrap; gap: 12px; line-height: 1.4; margin-block: 22px 14px; }
+.db.db--help .db-main .db-page .hl-cat { gap: 12px; padding: 18px 14px; }
+.db.db--help .db-main .db-page .hl-cat__text { min-width: 0; }
+.db.db--help .db-main .db-page .hl-cat__text :is(strong,small) { white-space: normal; line-height: 1.45; overflow-wrap: normal; word-break: normal; }
+.db.db--help .db-main .db-page :is(.hl-cat__icon,.hl-doc,.hl-go,.hl-msg__ava) { flex-shrink: 0; }
+.db.db--help .db-main .db-page .hl-list a { gap: 12px; padding-block: 14px; }
+.db.db--help .db-main .db-page .hl-list__text { min-width: 0; }
+.db.db--help .db-main .db-page .hl-list__text :is(strong,small) { white-space: normal; overflow: visible; line-height: 1.5; overflow-wrap: normal; word-break: normal; }
+.db.db--help .db-main .db-page :is(.hl-contact li,.hl-recent a,.hl-resources a,.hl-details li) { flex-wrap: wrap; gap: 12px; padding-block: 14px; line-height: 1.5; }
+.db.db--help .db-main .db-page .hl-contact li > span:nth-child(2) { min-width: 0; flex: 1 1 150px; }
+.db.db--help .db-main .db-page .hl-contact small { overflow-wrap: anywhere; }
+.db.db--help .db-main .db-page .hl-recent__text { min-width: 0; }
+.db.db--help .db-main .db-page .hl-tiles { gap: 14px; }
+.db.db--help .db-main .db-page .hl-tile { min-width: 0; padding: 18px 12px; line-height: 1.4; }
+.db.db--help .db-main .db-page :is(.hl-lead,.hl-hours,.hl-details) { line-height: 1.55; }
+.db.db--help .db-main .db-page .hl-art-head { min-width: 0; gap: 18px; padding: 22px; }
+.db.db--help .db-main .db-page .hl-art-head__text { min-width: 0; }
+.db.db--help .db-main .db-page .hl-art-head__text h2 { line-height: 1.3; overflow-wrap: normal; word-break: normal; }
+.db.db--help .db-main .db-page .hl-art-head__text p { line-height: 1.55; margin-top: 10px; }
+.db.db--help .db-main .db-page .hl-meta { flex-wrap: wrap; gap: 12px; padding: 14px; }
+.db.db--help .db-main .db-page .hl-meta > span { min-width: 0; line-height: 1.45; }
+.db.db--help .db-main .db-page .hl-content { max-height: none; overflow: visible; }
+.db.db--help .db-main .db-page .hl-content :is(p,li) { line-height: 1.65; }
+.db.db--help .db-main .db-page .hl-content h3 { font-size: calc((25px) * var(--gq-font-scale, 1)); line-height: 1.4; margin-block: 22px 10px; scroll-margin-top: 18px; overflow-wrap: normal; word-break: normal; }
+.db.db--help .db-main .db-page .hl-content h3:first-child { margin-top: 0; }
+.db.db--help .db-main .db-page .hl-takeaway { gap: 14px; padding: 18px; line-height: 1.6; margin-block: 18px; }
+.db.db--help .db-main .db-page .hl-takeaway > svg { flex-shrink: 0; }
+.db.db--help .db-main .db-page .hl-flow { flex-wrap: wrap; gap: 12px; }
+.db.db--help .db-main .db-page .hl-flow li { flex: 1 1 110px; min-width: 0; }
+.db.db--help .db-main .db-page .hl-flow__card { min-height: 150px; padding: 16px 10px; gap: 8px; }
+.db.db--help .db-main .db-page .hl-form__title { font-size: calc((23px) * var(--gq-font-scale, 1)); line-height: 1.4; margin-bottom: 20px; overflow-wrap: normal; word-break: normal; }
+.db.db--help .db-main .db-page .hl-field { min-width: 0; }
+.db.db--help .db-main .db-page .hl-field > label { margin-bottom: 8px; line-height: 1.4; }
+.db.db--help .db-main .db-page .hl-field input { min-height: 46px; min-width: 0; height: auto; padding-block: 10px; }
+.db.db--help .db-main .db-page .hl-field textarea { min-height: 160px; padding: 14px; line-height: 1.6; }
+.db.db--help .db-main .db-page .hl-select { min-width: 0; padding-block: 10px; }
+.db.db--help .db-main .db-page .hl-select > span { white-space: normal; line-height: 1.4; }
+.db.db--help .db-main .db-page .hl-drop { padding: 22px 16px; gap: 12px; }
+.db.db--help .db-main .db-page .hl-drop button { flex-wrap: wrap; min-height: 44px; line-height: 1.5; white-space: normal; }
+.db.db--help .db-main .db-page .hl-drop small { white-space: normal; line-height: 1.5; }
+.db.db--help .db-main .db-page .hl-files li { flex-wrap: wrap; gap: 10px; min-width: 0; }
+.db.db--help .db-main .db-page .hl-files li > span { min-width: 0; overflow-wrap: anywhere; }
+.db.db--help .db-main .db-page .hl-form__actions { flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.db.db--help .db-main .db-page .hl-tstat { padding: 16px; gap: 12px; min-width: 0; min-height: 100px; }
+.db.db--help .db-main .db-page .hl-tstat small { line-height: 1.4; }
+.db.db--help .db-main .db-page .hl-tickets { overflow: visible; }
+.db.db--help .db-main .db-page .ws-table-wrap { max-width: 100%; min-width: 0; overflow: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.db.db--help .db-main .db-page .hl-table { min-width: 1120px; table-layout: auto; }
+.db.db--help .db-main .db-page .hl-table :is(th,td) { padding: 14px 12px; line-height: 1.45; overflow-wrap: normal; word-break: normal; }
+.db.db--help .db-main .db-page .hl-table .hl-subject { min-width: 280px; }
+.db.db--help .db-main .db-page :is(.hl-status,.hl-priority,.hl-id,.hl-thead__status) { width: max-content; max-width: none; white-space: nowrap; overflow-wrap: normal; word-break: normal; flex-shrink: 0; }
+.db.db--help .db-main .db-page .hl-pager { flex-wrap: wrap; gap: 10px; padding: 18px; }
+.db.db--help .db-main .db-page .hl-thead { flex-wrap: wrap; gap: 16px; }
+.db.db--help .db-main .db-page .hl-thead__text { min-width: 0; flex: 1 1 240px; }
+.db.db--help .db-main .db-page .hl-thead__text h3 { line-height: 1.4; overflow-wrap: normal; word-break: normal; }
+.db.db--help .db-main .db-page .hl-thead__text p { line-height: 1.5; margin-top: 6px; }
+.db.db--help .db-main .db-page .hl-msgs { gap: 22px; }
+.db.db--help .db-main .db-page .hl-msg__body { min-width: 0; }
+.db.db--help .db-main .db-page .hl-msg__body header { flex-wrap: wrap; gap: 8px 14px; margin-bottom: 10px; line-height: 1.4; }
+.db.db--help .db-main .db-page .hl-msg__row { flex-wrap: wrap; gap: 12px; }
+.db.db--help .db-main .db-page .hl-msg__row p { padding: 14px; max-width: 100%; line-height: 1.6; overflow-wrap: anywhere; }
+.db.db--help .db-main .db-page .hl-file { min-width: 0; max-width: 100%; gap: 10px; }
+.db.db--help .db-main .db-page .hl-file > span { min-width: 0; }
+.db.db--help .db-main .db-page .hl-file b { white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+.db.db--help .db-main .db-page .hl-file button { flex-shrink: 0; }
+.db.db--help .db-main .db-page .hl-editor { margin-top: 20px; }
+.db.db--help .db-main .db-page .hl-editor__bar { flex-wrap: wrap; gap: 6px; padding: 8px; }
+.db.db--help .db-main .db-page .hl-editor__input { min-height: 130px; padding: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.db.db--help .db-main .db-page .hl-editor__field { min-height: 190px; }
+.db.db--help .db-main .db-page .hl-editor__send { flex-wrap: wrap; gap: 10px; padding: 10px; }
+.db.db--help .db-main .db-page .hl-attached { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.db.db--help .db-main .db-page .hl-info { gap: 12px 18px; line-height: 1.5; }
+.db.db--help .db-main .db-page :is(.hl-info dt,.hl-info dd) { min-width: 0; overflow-wrap: normal; word-break: normal; }
+.db.db--help .db-main .db-page :is(button,a,input,textarea,select,[role=region],[contenteditable]):focus-visible,
+.db.db--help .db-main .db-page :is(.hl-select,.hl-filter,.st-select):focus-within { outline: 2px solid #64852b; outline-offset: 3px; }
+
+@media (max-width: 1099px) {
+  .db.db--help .db-main { min-width: 0; width: 100%; }
+  .db.db--help .db-main .db-top { display: grid; grid-template-columns: 40px minmax(0,1fr) auto; height: auto; min-height: 0; padding: 14px 20px; gap: 12px; }
+  .db.db--help .db-top__menu { grid-column: 1; grid-row: 1; width: 40px; height: 40px; }
+  .db.db--help .db-top__title { grid-column: 2; grid-row: 1; font-size: calc((25px) * var(--gq-font-scale, 1)); white-space: normal; line-height: 1.2; }
+  .db.db--help .db-top__tools { grid-column: 3; grid-row: 1; gap: 10px; }
+  .db.db--help .db-top__rule { display: none; }
+  .db.db--help .db-top .db-tabs { grid-column: 1 / -1; grid-row: 2; display: flex; width: 100%; max-width: 100%; overflow-x: auto; justify-content: flex-start; padding: 4px; gap: 4px; border-radius: 18px; }
+  .db.db--help .db-top .db-tabs__tab { flex: 1 0 auto; min-height: 42px; padding: 11px 14px; font-size: calc((15px) * var(--gq-font-scale, 1)); white-space: nowrap; }
+  .db.db--help .db-main .db-page { padding: 0 20px 32px; }
+  .db.db--help .db-main .db-page .ws-head { margin-inline: -20px; padding: 26px 20px 30px; min-height: 190px; }
+  .db.db--help .db-main .db-page .db-head__title { font-size: calc((30px) * var(--gq-font-scale, 1)) !important; line-height: 1.3; flex-wrap: wrap; }
+  .db.db--help .db-main .db-page .db-head__sub { font-size: calc((16px) * var(--gq-font-scale, 1)) !important; line-height: 1.5; margin-top: 10px; }
+  .db.db--help .db-main .db-page :is(.hl-three,.hl-art-grid,.hl-art-cols,.hl-contact-grid,.hl-tgrid) { grid-template-columns: minmax(0,1fr); }
+  .db.db--help .db-main .db-page :is(.hl-cats,.hl-quick,.hl-tstats) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .db.db--help .db-main .db-page .hl-create { grid-column: 1 / -1; }
+  .db.db--help .db-main .db-page .hl-art-head__text { max-width: 100%; }
+  .db.db--help .db-main .db-page .hl-toc { position: static; }
+  .db.db--help .db-main .db-page .hl-toc ol { display: flex; gap: 8px; max-width: 100%; overflow-x: auto; padding-bottom: 6px; }
+  .db.db--help .db-main .db-page .hl-toc li { flex: 0 0 auto; border: 0; }
+  .db.db--help .db-main .db-page .hl-filters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .db.db--help .db-main .db-page .hl-filters__search { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .db.db--help .db-main .db-top { padding: 10px 14px; gap: 8px; }
+  .db.db--help .db-top__title { font-size: calc((22px) * var(--gq-font-scale, 1)); }
+  .db.db--help .db-top__tools { gap: 6px; }
+  .db.db--help .db-top__tools :is(.db-mode,.db-lang,.db-user__text,.db-user__chevron) { display: none; }
+  .db.db--help .db-main .db-page { padding: 0 14px 28px; }
+  .db.db--help .db-main .db-page .ws-head { position: relative; isolation: isolate; margin-inline: -14px; padding: 26px 14px 30px; }
+  .db.db--help .db-main .db-page .db-head__text { position: relative; z-index: 2; max-width: 100%; }
+  .db.db--help .db-main .db-page .ws-head .db-head__art { position: absolute; inset: 0 0 auto auto; margin: 0; width: 100%; height: 190px; opacity: .22; }
+  .db.db--help .db-main .db-page .db-head__title { font-size: calc((clamp(26px,6.8vw,32px)) * var(--gq-font-scale, 1)) !important; }
+  .db.db--help .db-main .db-page :is(.ws-crumbs,.hl-backbar) { flex-wrap: wrap; gap: 8px; line-height: 1.5; }
+  .db.db--help .db-main .db-page .hl-search { display: grid; grid-template-columns: 24px minmax(0,1fr); padding: 14px; gap: 12px; border-radius: 20px; }
+  .db.db--help .db-main .db-page .hl-search input { width: 100%; font-size: calc((16px) * var(--gq-font-scale, 1)); min-height: 32px; }
+  .db.db--help .db-main .db-page .hl-search button { grid-column: 1 / -1; width: 100%; min-height: 44px; }
+  .db.db--help .db-main .db-page :is(.hl-cats,.hl-quick,.hl-form__grid,.hl-filters) { grid-template-columns: minmax(0,1fr); }
+  .db.db--help .db-main .db-page .hl-filters > * { min-width: 0; width: 100%; min-height: 44px; }
+  .db.db--help .db-main .db-page .hl-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .db.db--help .db-main .db-page :is(.ws-panel,.hl-form,.hl-urgent,.hl-still,.hl-content,.hl-toc,.hl-thead,.hl-results) { padding: 16px; border-radius: 20px; }
+  .db.db--help .db-main .db-page .ws-panel__title { flex-basis: 100%; }
+  .db.db--help .db-main .db-page .hl-list a { flex-wrap: wrap; }
+  .db.db--help .db-main .db-page .hl-list__text { flex: 1 1 140px; }
+  .db.db--help .db-main .db-page .hl-date { margin-left: auto; }
+  .db.db--help .db-main .db-page .hl-art-head { flex-wrap: wrap; padding: 18px; }
+  .db.db--help .db-main .db-page .hl-art-head__text { flex: 1 1 100%; }
+  .db.db--help .db-main .db-page .hl-art-head__text h2 { font-size: calc((27px) * var(--gq-font-scale, 1)); }
+  .db.db--help .db-main .db-page .hl-meta > span { border: 0; padding: 0; flex-basis: 100%; }
+  .db.db--help .db-main .db-page .hl-flow { flex-direction: column; }
+  .db.db--help .db-main .db-page .hl-flow li { flex: 0 1 auto; width: 100%; }
+  .db.db--help .db-main .db-page .hl-flow__card { min-height: 120px; }
+  .db.db--help .db-main .db-page :is(input,textarea,[contenteditable]) { font-size: calc((16px) * var(--gq-font-scale, 1)); }
+  .db.db--help .db-main .db-page .hl-form__actions { display: grid; grid-template-columns: minmax(0,1fr); }
+  .db.db--help .db-main .db-page .hl-form__actions > * { width: 100%; min-width: 0; }
+  .db.db--help .db-main .db-page .hl-tstats { gap: 12px; }
+  .db.db--help .db-main .db-page .hl-tstat { display: block; min-height: 145px; padding: 14px; }
+  .db.db--help .db-main .db-page .hl-tstat__icon { width: 42px; height: 42px; margin-bottom: 10px; }
+  .db.db--help .db-main .db-page .hl-tstat__icon svg { width: 25px; height: 25px; }
+  .db.db--help .db-main .db-page .hl-pager > span { flex-basis: 100%; }
+  .db.db--help .db-main .db-page .hl-thead__text { flex-basis: 100%; }
+  .db.db--help .db-main .db-page .hl-msg { gap: 10px; }
+  .db.db--help .db-main .db-page .hl-msg__ava { width: 36px; height: 36px; font-size: calc((16px) * var(--gq-font-scale, 1)); }
+  .db.db--help .db-main .db-page .hl-msg__row p { flex-basis: 100%; padding: 12px; }
+  .db.db--help .db-main .db-page .hl-msg__body header time { white-space: normal; }
+  .db.db--help .db-main .db-page .hl-file { width: 100%; padding: 10px; }
+  .db.db--help .db-main .db-page .hl-file > span { flex: 1; }
+  .db.db--help .db-main .db-page .hl-info { grid-template-columns: minmax(0,1fr); gap: 5px; }
+  .db.db--help .db-main .db-page .hl-info dd { margin-bottom: 12px; }
+  .db.db--help .db-main .db-page :is(.hl-tool,.hl-file button,.hl-attach,.hl-pager__num,.hl-pager__arrow,.hl-actions > *) { min-width: 44px; min-height: 44px; }
+  .db.db--help .db-main .db-page .hl-editor__send { padding: 10px; }
+  .db.db--help .db-main .db-page .hl-sendbtn { flex: 1 1 160px; }
+}
