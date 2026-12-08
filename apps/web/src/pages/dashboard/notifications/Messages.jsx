@@ -45,6 +45,7 @@ export default function Messages() {
   const [toast, setToast] = useState(location.state?.sent ? 'Message sent.' : '')
   const input = useRef(null)
   const bottom = useRef(null)
+  const threadPanel = useRef(null)
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -61,7 +62,8 @@ export default function Messages() {
   const allFiles = current.messages.flatMap((m) => m.files || [])
 
   useEffect(() => {
-    bottom.current?.scrollIntoView({ block: 'end' })
+    const messagesPanel = bottom.current?.parentElement
+    if (messagesPanel) messagesPanel.scrollTop = messagesPanel.scrollHeight
   }, [current.messages.length, current.id])
 
   const send = (event) => {
@@ -75,11 +77,14 @@ export default function Messages() {
   const open = (id) => {
     setSelectedId(id)
     notifActions.readConversation(id)
+    if (window.matchMedia('(max-width: 1099px)').matches) {
+      requestAnimationFrame(() => threadPanel.current?.scrollIntoView({ block: 'start' }))
+    }
   }
 
   return (
     <>
-      <TeamHead height={165} overlay="chatshield" titleSize={34} subSize={19} titleA="Messages &" titleB="Conversations" text="Communicate with trade partners, internal teams, and compliance stakeholders." />
+      <TeamHead height={165} overlay="chatshield" titleSize={40} subSize={19} titleA="Messages &" titleB="Conversations" text="Communicate with trade partners, internal teams, and compliance stakeholders." />
 
       <div className="ws-body tm-body">
         <div className="nt-msg">
@@ -120,7 +125,7 @@ export default function Messages() {
             </ul>
           </section>
 
-          <section className="db-card nt-thread" style={{ '--d': '0.12s' }}>
+          <section ref={threadPanel} className="db-card nt-thread" style={{ '--d': '0.12s' }}>
             <header className="nt-thread__head">
               <span className="nt-conv__icon nt-conv__icon--big">
                 <Icon name={current.icon || 'building'} size={30} strokeWidth={1.5} />
