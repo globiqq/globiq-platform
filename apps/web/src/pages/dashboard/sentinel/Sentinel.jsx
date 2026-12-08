@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import Icon from '../../../components/common/Icon.jsx'
@@ -7,12 +8,23 @@ import { base, datasets, metrics, pages } from './data.js'
 import { SecurityActions, InvestigationActions, VerifyFiles } from './SecurityActions.jsx'
 import { loadList } from './storage.js'
 import './sentinel.css'
+import './sentinel-layout.css'
 
 function saved(key, initial) {
   try { return JSON.parse(localStorage.getItem(key)) ?? initial } catch { return initial }
 }
 function Lines({items}) {
   return <ul className="sx-lines">{items.map(item => <li key={item}>{item}</li>)}</ul>
+}
+function Person({name,sub}) {
+  return <span className="sx-person"><span className="sx-avatar" aria-hidden="true">{name.split(' ').map(word=>word[0]).slice(0,2).join('')}</span><span><strong>{name}</strong>{sub && <small>{sub}</small>}</span></span>
+}
+function Cell({slug,row,index,value}) {
+  if (slug==='activity' && index===0) return <Person name={value}/>
+  if (slug==='policies' && index===4) return <span className="sx-compliance"><b>{value}</b><progress aria-label={`${row[0]} compliance`} max="100" value={parseFloat(value) || 0}/></span>
+  if (slug==='integrity' && index===0) return <span className="sx-document"><Icon name="fileText" size={24}/><strong>{value}</strong></span>
+  if (slug==='integrity' && index===3) return <code className="sx-checksum">{value}</code>
+  return value
 }
 function Overview({documents}) {
   return <>
@@ -35,14 +47,44 @@ function Details({row,onUpdate}) {
   const [draft,setDraft]=useState('')
   const invoice=row[0]==='ALR-88421'
   return <div className="sx-grid sx-detail-grid">
-    <Panel className="sx-summary" icon="shieldPlus" title={invoice?'Suspicious Document Pattern':row[1]}><Lines items={[row[0]+' · '+row[3],row[2]+' severity · '+row[5],'Assigned to '+row[6],invoice?'Invoice INV-88421 shows unusual structure and possible changes compared with the related packing list and purchase order.':row[1]+' detected in '+row[3]]}/></Panel>
-    <Panel icon="clock" className="sx-timeline" title="Timeline / Activity" link={{label:"View Full History",to:base+"/activity"}}><Lines items={['Alert created · '+row[4],'Auto analysis completed','Assigned for investigation · '+row[6],row[5]]}/></Panel>
-    {invoice && <><Panel icon="layers" title="Affected Documents"><Lines items={['INV-88421_v3.pdf · Invoice · 1.8 MB','PackingList_PL-1024.pdf · Packing list · 1.7 MB','PO-7783.pdf · Purchase order · 1.2 MB']}/></Panel>
-    <Panel icon="briefcase" title="Related Trade Case"><Lines items={['TC-1024 · Import of Industrial Equipment','BlueWave Trading · Shanghai → Alexandria','USD 245,000 · Document Review']}/></Panel></>}
-    <Panel className="sx-stakeholders" icon="users" title="Related Stakeholders"><Lines items={['Amina Hassan · Case Owner','Mostafa Khaled · Investigator','Youssef Salem · Reviewer']}/></Panel>
-    <Panel className="sx-response" icon="shieldPlus" title="Recommended Response"><Lines items={['Request an original copy from the supplier for verification.','Review the document checksum and metadata.','Place the trade case on hold until verification is complete.']}/></Panel>
+    <Panel className="sx-summary" icon="alert" title={invoice?'Suspicious Document Pattern':row[1]}>
+      <p className="sx-lead">{invoice?'Invoice INV-88421 shows unusual structure and potential tampering.':`${row[1]} detected in ${row[3]}.`}</p>
+      <dl className="sx-facts">
+        { [['Alert ID',row[0]],['Source',row[3]],...(invoice?[['Trade Case','TC-1024']]:[]),['Detected At',row[4]],['Severity',row[2]],['Status',row[5]]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{['Status','Severity'].includes(label)?<span className="sx-tag" data-status={value}>{value}</span>:value}</dd></div>) }
+      </dl>
+      <h4 className="sx-section-label"><Icon name="fileText" size={22}/> Description</h4>
+      <p>{invoice?'The system detected an unusual pattern in invoice INV-88421, including possible content modification and inconsistent values compared with the related packing list and purchase order.':`${row[1]} requires review by ${row[6]}. Review the affected system and related records before resolving this alert.`}</p>
+    </Panel>
+    <Panel icon="clock" className="sx-timeline" title="Timeline / Activity" link={{label:'View Full History',to:base+'/activity'}}>
+      <ol className="sx-event-list">{[
+        ['Alert Created',`Suspicious activity detected in ${row[3]}.`,row[4]],
+        ['Auto Analysis Completed','Document integrity and structure checked.',''],
+        ['Assigned for Investigation',`Assigned to ${row[6]}.`,''],
+        [row[5]==='Resolved'?'Alert Resolved':'Investigation In Progress',row[5]==='Resolved'?'This alert has been marked as resolved.':'Reviewing document sources and metadata.','']
+      ].map(([title,text,time])=><li key={title}><i/><div><strong>{title}</strong><small>{text}</small></div>{time && <time>{time}</time>}</li>)}</ol>
+    </Panel>
+    {invoice && <>
+      <Panel className="sx-documents" icon="fileText" title="Affected Documents (3)">
+        <ul className="sx-file-list">{[['INV-88421_v3.pdf','Invoice (Current Version)','1.8 MB'],['PackingList_PL-1024.pdf','Packing List (Reference)','1.7 MB'],['PO-7783.pdf','Purchase Order (Reference)','1.2 MB']].map(([name,type,size])=><li key={name}><span className="sx-document"><Icon name="fileText" size={24}/><span><strong>{name}</strong><small>{type}</small></span></span><small>{size}</small><Link to="/dashboard/documents/validation" aria-label={`View ${name}`}><Icon name="eye" size={22}/></Link></li>)}</ul>
+      </Panel>
+      <Panel className="sx-related-case" icon="briefcase" title="Related Trade Case">
+        <dl className="sx-case-facts">{[['Case ID','TC-1024'],['Case Title','Import of Industrial Equipment'],['Counterparty','BlueWave Trading'],['Trade Route','Shanghai, CN → Alexandria, EG'],['Shipment Value','USD 245,000.00'],['Current Stage','Document Review']].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        <Link to="/dashboard/workspace/case/TC-1024" className="sx-text-link">Open Trade Case Details <Icon name="arrowRight" size={18}/></Link>
+      </Panel>
+    </>}
+    <Panel className="sx-stakeholders" icon="users" title="Related Stakeholders">
+      <ul className="sx-people-list">{[[row[6],'Investigator'],['Amina Hassan','Case Owner'],['Youssef Salem','Reviewer']].filter(([name],index,all)=>all.findIndex(item=>item[0]===name)===index).map(([name,role])=><li key={name}><Person name={name}/><span className="sx-tag">{role}</span></li>)}</ul>
+    </Panel>
     <InvestigationActions row={row} onUpdate={onUpdate}/>
-    <Panel className="sx-notes" icon="list" title="Investigation Notes"><Lines items={notes}/><form onSubmit={e=>{e.preventDefault();if(!draft.trim())return;const next=[...notes,'Mohamed Ragab · '+draft.trim()];localStorage.setItem(key,JSON.stringify(next));setNotes(next);setDraft('')}}><input aria-label="Investigation note" placeholder="Add an investigation note…" value={draft} onChange={e=>setDraft(e.target.value)}/><button>Add Note</button></form></Panel>
+    <Panel className="sx-notes" icon="comment" title={`Investigation Notes (${notes.length})`}>
+      <ul className="sx-note-list">{notes.map((note,index)=>{const [name,...text]=note.split(' · ');return <li key={index}><Person name={name}/><p>{text.join(' · ') || note}</p></li>})}</ul>
+      <form className="sx-note-form" onSubmit={e=>{e.preventDefault();if(!draft.trim())return;const next=[...notes,'Mohamed Ragab · '+draft.trim()];localStorage.setItem(key,JSON.stringify(next));setNotes(next);setDraft('')}}>
+        <input aria-label="Investigation note" placeholder="Add an investigation note…" value={draft} onChange={e=>setDraft(e.target.value)}/><button type="submit" aria-label="Add investigation note"><Icon name="send" size={20}/></button>
+      </form>
+    </Panel>
+    <Panel className="sx-response" icon="shieldPlus" title="Recommended Response">
+      <ul className="sx-response-list">{[['checkCircle','Request an original copy from the supplier for verification.'],['fileText','Re-run document integrity checks (hash and metadata).'],['alert','Place the trade case on hold until verification is complete.']].map(([icon,text])=><li key={text}><Icon name={icon} size={24}/><span>{text}</span></li>)}</ul>
+    </Panel>
   </div>
 }
 function Builder({policy,onSave}) {
@@ -52,14 +94,32 @@ function Builder({policy,onSave}) {
   const [message,setMessage]=useState('')
   const [step,setStep]=useState(0)
   const field=(name,value)=>{setRule({...rule,[name]:value});setMessage('')}
-  return <Panel icon="settings" title={policy?'Policy Builder':'Integrity Check Rule'}><div className="sx-builder"><nav aria-label="Builder sections">{[policy?'Policy Details':'Rule Details','Conditions (If)','Actions (Then)'].map((label,i)=><button key={label} aria-pressed={step===i} onClick={()=>setStep(i)}>{label}</button>)}</nav><div><h4>{policy?'Editing Policy: '+policy[0]:'Editing Rule: Detect Document Tampering'}</h4><form onSubmit={e=>{e.preventDefault();localStorage.setItem(key,JSON.stringify(rule));onSave?.(rule.enabled);setMessage('Changes saved')}}>
-    <label hidden={step===2}>If <input required value={rule.condition} onChange={e=>field('condition',e.target.value)}/></label>
-    <label hidden={step===1}>Then <input required value={rule.action} onChange={e=>field('action',e.target.value)}/></label>
-    <label><input type="checkbox" checked={rule.enabled} onChange={e=>field('enabled',e.target.checked)}/> Active</label>
-    {!policy && <fieldset><legend>Notify</legend>{['Case Owner','Compliance Lead'].map(person=><label key={person}><input type="checkbox" checked={(rule.recipients || ['Case Owner','Compliance Lead']).includes(person)} onChange={e=>{const recipients=rule.recipients || ['Case Owner','Compliance Lead'];field('recipients',e.target.checked?[...recipients,person]:recipients.filter(v=>v!==person))}}/>{person}</label>)}</fieldset>}
-    <button type="button" onClick={()=>{setRule(saved(key,initial));setMessage('Changes discarded')}}>Cancel</button><button>Save Changes</button><span role="status">{message}</span>
-  </form></div></div></Panel>
+  return <Panel className="sx-builder-panel" icon="workflow" title={policy?'Policy Builder':'Integrity Check Rule'}>
+    <p className="sx-builder-help">{policy?'Create and customize security policies using rules and conditions.':'Define rules to detect document tampering or unauthorized changes.'}</p>
+    <div className="sx-builder">
+      <nav aria-label="Builder sections">{[[policy?'Policy Details':'Rule Details','pen'],['Conditions (If)','layers'],['Actions (Then)','arrowRight']].map(([label,icon],index)=><button type="button" key={label} aria-pressed={step===index} onClick={()=>setStep(index)}><Icon name={icon} size={22}/>{label}</button>)}</nav>
+      <div>
+        <form className="sx-builder-form" noValidate onSubmit={event=>{
+          event.preventDefault()
+          if (!rule.condition.trim()) { setStep(1); setMessage('Enter a rule condition.'); return }
+          if (!rule.action.trim()) { setStep(2); setMessage('Enter a rule action.'); return }
+          localStorage.setItem(key,JSON.stringify(rule));onSave?.(rule.enabled);setMessage('Changes saved')
+        }}>
+          <div className="sx-builder-top"><h4>{policy?'Editing Policy: '+policy[0]:'Editing Rule: Detect Document Tampering'}</h4><label className="sx-enabled"><input type="checkbox" role="switch" checked={rule.enabled} onChange={event=>field('enabled',event.target.checked)}/>{policy?'Enforcement':'Active'}</label></div>
+          <div className="sx-rule-flow">
+            <label className="sx-rule-field" hidden={step===2}><span className="sx-rule-badge">If</span><input required aria-label="Rule condition" value={rule.condition} onChange={event=>field('condition',event.target.value)}/></label>
+            {step===0 && <Icon className="sx-rule-arrow" name="arrowRight" size={26}/>}
+            <label className="sx-rule-field sx-rule-field--then" hidden={step===1}><span className="sx-rule-badge">Then</span><input required aria-label="Rule action" value={rule.action} onChange={event=>field('action',event.target.value)}/></label>
+          </div>
+          {!policy && <fieldset className="sx-notify"><legend>Notify</legend>{['Case Owner','Compliance Lead'].map(person=><label key={person}><input type="checkbox" checked={(rule.recipients || ['Case Owner','Compliance Lead']).includes(person)} onChange={event=>{const recipients=rule.recipients || ['Case Owner','Compliance Lead'];field('recipients',event.target.checked?[...recipients,person]:recipients.filter(value=>value!==person))}}/>{person}</label>)}</fieldset>}
+          <div className="sx-builder-buttons"><button type="button" onClick={()=>{setRule(saved(key,initial));setMessage('Changes discarded')}}>Cancel</button><button type="submit" className="sx-primary"><Icon name="check" size={20}/>Save Changes</button></div>
+          {message && <p className="sx-feedback" role="status">{message}</p>}
+        </form>
+      </div>
+    </div>
+  </Panel>
 }
+
 function inDateRange(label, period) {
   if (period === 'All Time' || label.startsWith('Today')) return true
   if (label.startsWith('Yesterday')) return period !== 'Today'
@@ -103,9 +163,9 @@ function Listing({slug,rows,update,append}) {
   }
   return <><div className="sx-actions"><h3>{slug==='activity'?'Filters':'Quick Actions'}</h3>
     {slug==='activity' && <>
-      <select aria-label="Date range" value={period} onChange={e=>setPeriod(e.target.value)}><option>Last 7 Days</option><option>Today</option><option>All Time</option></select>
-      <select aria-label="User" value={user} onChange={e=>setUser(e.target.value)}><option value="">All Users</option>{[...new Set(rows.map(r=>r[0]))].map(v=><option key={v}>{v}</option>)}</select>
-      <select aria-label="Action" value={action} onChange={e=>setAction(e.target.value)}><option value="">All Actions</option>{[...new Set(rows.map(r=>r[1]))].map(v=><option key={v}>{v}</option>)}</select>
+      <StyledSelect aria-label="Date range" value={period} onChange={e=>setPeriod(e.target.value)}><option>Last 7 Days</option><option>Today</option><option>All Time</option></StyledSelect>
+      <StyledSelect aria-label="User" value={user} onChange={e=>setUser(e.target.value)}><option value="">All Users</option>{[...new Set(rows.map(r=>r[0]))].map(v=><option key={v}>{v}</option>)}</StyledSelect>
+      <StyledSelect aria-label="Action" value={action} onChange={e=>setAction(e.target.value)}><option value="">All Actions</option>{[...new Set(rows.map(r=>r[1]))].map(v=><option key={v}>{v}</option>)}</StyledSelect>
     </>}
     {slug==='integrity' && <VerifyFiles/>}
     {slug==='alerts' && <><Link to={base+'/details?id='+row[0]}>Investigate</Link><button onClick={()=>update(index,5,'Resolved')}>Mark as Resolved</button></>}
@@ -117,10 +177,10 @@ function Listing({slug,rows,update,append}) {
     </>}
     <button onClick={download}>Export Report</button>
     <input type="search" aria-label={'Search '+title} placeholder={'Search '+title.toLowerCase()+'…'} value={query} onChange={e=>setQuery(e.target.value)}/>
-    <select aria-label={headers[column]} value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All {headers[column]}</option>{Array.from(new Set(rows.map(r=>r[column]))).map(v=><option key={v}>{v}</option>)}</select></div>
+    <StyledSelect aria-label={headers[column]} value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All {headers[column]}</option>{Array.from(new Set(rows.map(r=>r[column]))).map(v=><option key={v}>{v}</option>)}</StyledSelect></div>
     {creating && <form onSubmit={addRecord}><input autoFocus required aria-label="Name" placeholder="Name" value={name} onChange={e=>setName(e.target.value)}/><button>Create</button><button type="button" onClick={()=>setCreating(false)}>Cancel</button></form>}
-    <Panel icon="list" title={title}>
-      {slug==='alerts' && <div className="sx-status-tabs" aria-label="Alert status">{['','Open','In Progress','Resolved'].map(status=><button key={status} aria-pressed={filter===status} onClick={()=>setFilter(status)}>{status || 'All Alerts'}</button>)}</div>}<div className="sx-scroll"><table><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{visible.map(r=><tr key={r.join('|')} className={r===row && ['alerts','policies'].includes(slug)?'selected':''}>{r.map((v,i)=><td key={i}>{i===0 && ['alerts','policies'].includes(slug)?<button onClick={()=>setIndex(rows.indexOf(r))}>{v}</button>:i===column?<span className="sx-tag" data-status={v}>{v}</span>:slug==='alerts' && i===2?<span className="sx-tag" data-status={v}>{v}</span>:v}</td>)}</tr>)}</tbody></table>{!visible.length && <p>No matching records.</p>}</div></Panel>
+    <Panel className="sx-tablecard" icon="list" title={title}>
+      {slug==='alerts' && <div className="sx-status-tabs" aria-label="Alert status">{['','Open','In Progress','Resolved'].map(status=><button key={status} aria-pressed={filter===status} onClick={()=>setFilter(status)}>{status || 'All Alerts'}</button>)}</div>}<div className="sx-scroll" role="region" aria-label={`${title}, scroll horizontally to view all columns`} tabIndex={0}><table data-kind={slug}><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{visible.map(r=><tr key={r.join('|')} className={r===row && ['alerts','policies'].includes(slug)?'selected':''}>{r.map((v,i)=><td key={i}>{i===0 && ['alerts','policies'].includes(slug)?<button onClick={()=>setIndex(rows.indexOf(r))}>{v}</button>:i===column?<span className="sx-tag" data-status={v}>{v}</span>:slug==='alerts' && i===2?<span className="sx-tag" data-status={v}>{v}</span>:<Cell slug={slug} row={r} index={i} value={v}/>}</td>)}</tr>)}</tbody></table>{!visible.length && <p>No matching records.</p>}</div></Panel>
     {slug==='alerts' && <div className="sx-alert-preview"><nav aria-label="Alert information">{['Alert Details','Related Events','Affected Resources','Investigation','Resolution'].map(label=><button key={label} aria-pressed={panel===label} onClick={()=>setPanel(label)}>{label}</button>)}</nav><Panel icon="shieldPlus" title={row[0]+' · '+row[1]}><dl className="sx-facts">{[['Severity',row[2]],['Affected System',row[3]],['Detected At',row[4]],['Assigned To',row[6]]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       {panel==='Related Events' && <p>Alert created · {row[4]} · {row[3]}</p>}
       {panel==='Affected Resources' && <p>{row[3]}{row[0]==='ALR-88421' && ' · BlueWave Trading · TC-1024 · Invoice INV-88421 (v3)'}</p>}
