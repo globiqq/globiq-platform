@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6f9a3c" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#e8c06a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#e8c06a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="r" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#6f9a3c" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#e8c06a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#e8c06a" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="g" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <g fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke">
+    <path d="M-10 175 C 110 320 270 440 440 515" stroke="url(#l)" stroke-width="1" opacity="0.45"/>
+    <path d="M-10 385 C 150 470 320 520 500 538" stroke="url(#l)" stroke-width="2" filter="url(#g)" opacity="0.8"/>
+    <path d="M-10 385 C 150 470 320 520 500 538" stroke="url(#l)" stroke-width="1.5"/>
+    <path d="M-10 455 C 150 500 300 530 430 538" stroke="url(#l)" stroke-width="1" opacity="0.5"/>
+    <path d="M1610 175 C 1490 320 1330 440 1160 515" stroke="url(#r)" stroke-width="1" opacity="0.45"/>
+    <path d="M1610 385 C 1450 470 1280 520 1100 538" stroke="url(#r)" stroke-width="2" filter="url(#g)" opacity="0.8"/>
+    <path d="M1610 385 C 1450 470 1280 520 1100 538" stroke="url(#r)" stroke-width="1.5"/>
+    <path d="M1610 455 C 1450 500 1300 530 1170 538" stroke="url(#r)" stroke-width="1" opacity="0.5"/>
+  </g>
+</svg>
