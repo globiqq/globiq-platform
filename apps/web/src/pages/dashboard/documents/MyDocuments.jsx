@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -16,11 +17,11 @@ function ToolSelect({ icon, value, options, onChange, label }) {
       <Icon name={icon} size={20} strokeWidth={1.7} />
       <span>{value}</span>
       <Icon name="chevronDown" size={16} />
-      <select value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
+      <StyledSelect value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
         {options.map((option) => (
           <option key={option}>{option}</option>
         ))}
-      </select>
+      </StyledSelect>
     </label>
   )
 }
@@ -102,7 +103,7 @@ export default function MyDocuments() {
       </div>
 
       <section className="db-card dc-library" style={{ '--d': '0.3s' }}>
-        <div className="dc-table-wrap">
+        <div className="dc-table-wrap" role="region" aria-label="Trade documents, scroll horizontally to view all columns" tabIndex={0}>
           <table className="dc-table dc-table--library">
             <thead>
               <tr>
@@ -207,11 +208,11 @@ export default function MyDocuments() {
             Showing {rows.length ? (current - 1) * perPage + 1 : 0} – {Math.min(current * perPage, rows.length)} of {rows.length} documents
           </span>
           <span className="db-mini-select dc-pager__size">
-            <select value={perPage} onChange={(event) => (setPerPage(Number(event.target.value)), setPage(1))} aria-label="Documents per page">
+            <StyledSelect value={perPage} onChange={(event) => (setPerPage(Number(event.target.value)), setPage(1))} aria-label="Documents per page">
               <option value={6}>6 per page</option>
               <option value={10}>10 per page</option>
               <option value={20}>20 per page</option>
-            </select>
+            </StyledSelect>
             <Icon name="chevronDown" size={14} />
           </span>
           <nav className="dc-pager__pages" aria-label="Pages">
