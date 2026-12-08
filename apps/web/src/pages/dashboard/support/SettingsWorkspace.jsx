@@ -165,6 +165,7 @@ export default function SettingsWorkspace() {
               </Link>
             }
           >
+            <div className="settings-table-scroll" role="region" aria-label="Workspace member permissions, scroll horizontally to view all columns" tabIndex={0}>
             <table className="wk-table">
               <thead>
                 <tr>
@@ -208,6 +209,7 @@ export default function SettingsWorkspace() {
                 ))}
               </tbody>
             </table>
+            </div>
           </WsPanel>
 
           <WsPanel icon="settings" title="Workspace Preferences" delay={0.18}>
