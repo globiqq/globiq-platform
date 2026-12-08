@@ -20,6 +20,8 @@ datasets/
 **/private-evidence/
 artifacts/
 models/
+# Re-include the Stage 08 NLP comparison source package (a bare 'models/' rule excluded it)
+!services/document-processor/ragab_nlp/comparison/models/
 checkpoints/
 *.safetensors
 *.ckpt
