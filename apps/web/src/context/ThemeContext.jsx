@@ -1,121 +1,45 @@
-import { flushSync } from 'react-dom'
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
-
-const STORAGE_KEY = 'globiq-theme'
-
-// How long (ms) the colour fade class stays on the page.
-const FADE_MS = 600
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { APPEARANCE_KEY, applyAppearance, FONT_SCALES, PUBLIC_THEME_KEY, readAppearancePreference, resolveTheme, saveAppearancePreference } from './publicAppearance.js'
 
 const ThemeContext = createContext(null)
 
-// Night mode is switched off for now: the site is always in day mode.
-// Set NIGHT_MODE_ENABLED to true (and put the toggles back) to bring it back.
-const NIGHT_MODE_ENABLED = false
-
-function readInitialTheme() {
-  if (!NIGHT_MODE_ENABLED) {
-    document.documentElement.setAttribute('data-theme', 'light')
-    try {
-      localStorage.removeItem(STORAGE_KEY)
-    } catch (error) {
-      // ignore
-    }
-    return 'light'
-  }
-
-  const fromDom = document.documentElement.getAttribute('data-theme')
-  return fromDom === 'dark' ? 'dark' : 'light'
-}
-
-function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(readInitialTheme)
-  const timerRef = useRef(0)
+  const { pathname } = useLocation()
+  const [appearance, setPreference] = useState(readAppearancePreference)
+  const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
+  const theme = resolveTheme(appearance.theme, systemDark)
 
-  // Remove the pending timer when the provider unmounts.
+  useLayoutEffect(() => { applyAppearance(pathname, theme, appearance) }, [pathname, theme, appearance])
+
   useEffect(() => {
-    return () => window.clearTimeout(timerRef.current)
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const follow = event => setSystemDark(event.matches)
+    const sync = event => {
+      if ([PUBLIC_THEME_KEY, APPEARANCE_KEY, null].includes(event.key)) setPreference(readAppearancePreference())
+    }
+    media.addEventListener('change', follow)
+    window.addEventListener('storage', sync)
+    return () => { media.removeEventListener('change', follow); window.removeEventListener('storage', sync) }
   }, [])
 
-  // The browser takes a picture of the old page and of the new page and
-  // cross-fades the two on the graphics card. The page is never covered
-  // and no element has to animate its own colours, so it stays smooth
-  // even on slow computers. Browsers without this feature switch with a
-  // short, light colour fade instead.
-  const toggleTheme = useCallback(() => {
-    if (!NIGHT_MODE_ENABLED) return
-
-    const root = document.documentElement
-    const next = theme === 'dark' ? 'light' : 'dark'
-
-    const apply = () => {
-      root.setAttribute('data-theme', next)
-
-      try {
-        localStorage.setItem(STORAGE_KEY, next)
-      } catch (error) {
-        // Storage can be blocked. The theme still works for this visit.
-      }
-
-      flushSync(() => setTheme(next))
-    }
-
-    if (prefersReducedMotion()) {
-      apply()
-      return
-    }
-
-    window.clearTimeout(timerRef.current)
-
-    if (typeof document.startViewTransition === 'function') {
-      root.classList.add('theme-switching')
-
-      const transition = document.startViewTransition(apply)
-
-      transition.finished.finally(() => {
-        root.classList.remove('theme-switching')
-      })
-
-      return
-    }
-
-    root.classList.add('theme-fade')
-    apply()
-
-    timerRef.current = window.setTimeout(() => {
-      root.classList.remove('theme-fade')
-    }, FADE_MS)
-  }, [theme])
-
-  const value = useMemo(
-    () => ({
-      theme,
-      isDark: theme === 'dark',
-      toggleTheme,
-    }),
-    [theme, toggleTheme],
-  )
-
+  const setAppearance = useCallback(patch => {
+    setPreference(current => {
+      const next = { ...current, ...patch }
+      if (!['light', 'dark', 'system'].includes(next.theme)) next.theme = current.theme
+      if (!Object.hasOwn(FONT_SCALES, next.fontSize)) next.fontSize = current.fontSize
+      saveAppearancePreference(next)
+      return next
+    })
+  }, [])
+  const setTheme = useCallback(next => setAppearance({ theme: next }), [setAppearance])
+  const toggleTheme = useCallback(() => setTheme(theme === 'dark' ? 'light' : 'dark'), [theme, setTheme])
+  const value = useMemo(() => ({ theme, isDark: theme === 'dark', toggleTheme, setTheme, appearance, setAppearance }), [theme, toggleTheme, setTheme, appearance, setAppearance])
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
 
 export function useTheme() {
   const context = useContext(ThemeContext)
-
-  if (!context) {
-    throw new Error('useTheme must be used inside <ThemeProvider>')
-  }
-
+  if (!context) throw new Error('useTheme must be used inside <ThemeProvider>')
   return context
 }
