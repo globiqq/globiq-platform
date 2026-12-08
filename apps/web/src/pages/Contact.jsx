@@ -1,3 +1,4 @@
+import StyledSelect from '../components/common/StyledSelect.jsx'
 import { useState } from 'react'
 
 import Button from '../components/common/Button.jsx'
@@ -175,14 +176,14 @@ function ContactForm() {
         <span className="input">
           <Icon name="tag" size={18} />
 
-          <select id="cf-type" value={values.type} onChange={update('type')}>
+          <StyledSelect id="cf-type" value={values.type} onChange={update('type')}>
             <option value="">Select an option</option>
             {INQUIRY_TYPES.map((type) => (
               <option key={type} value={type}>
                 {type}
               </option>
             ))}
-          </select>
+          </StyledSelect>
 
           <Icon name="chevronDown" size={16} />
         </span>
