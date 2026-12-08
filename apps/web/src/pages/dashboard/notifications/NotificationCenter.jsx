@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
+import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import Icon from '../../../components/common/Icon.jsx'
@@ -16,6 +17,7 @@ const fmt = (n) => n.toLocaleString('en-US')
 // Notifications -> Notification Center
 // ------------------------------------------------------------
 export default function NotificationCenter() {
+  const detailPanel = useRef(null)
   const navigate = useNavigate()
   const { notifications, totalBase, resolvedBase } = useNotif()
   const [query, setQuery] = useState('')
@@ -45,7 +47,7 @@ export default function NotificationCenter() {
 
   return (
     <>
-      <TeamHead height={205} overlay="bellshield" titleSize={33} subSize={19} titleA="Notification" titleB="Center" text="Stay updated on shipments, documents, compliance, and trade operations." />
+      <TeamHead height={205} overlay="bellshield" titleSize={42} subSize={19} titleA="Notification" titleB="Center" text="Stay updated on shipments, documents, compliance, and trade operations." />
 
       <div className="ws-body tm-body">
         <StatTiles
@@ -75,11 +77,11 @@ export default function NotificationCenter() {
                 <span className="tm-filter__box">
                   <Icon name="calendar" size={18} strokeWidth={1.7} /> {range}
                   <Icon name="chevronDown" size={15} strokeWidth={2.4} />
-                  <select value={range} onChange={(event) => setRange(event.target.value)} aria-label="Date range">
+                  <StyledSelect value={range} onChange={(event) => setRange(event.target.value)} aria-label="Date range">
                     {RANGES.map((r) => (
                       <option key={r}>{r}</option>
                     ))}
-                  </select>
+                  </StyledSelect>
                 </span>
               </label>
             </div>
@@ -87,7 +89,12 @@ export default function NotificationCenter() {
             <ul className="nt-items">
               {list.map((n) => (
                 <li key={n.id}>
-                  <button type="button" className={`nt-item${selected && selected.id === n.id ? ' is-selected' : ''}`} onClick={() => setSelectedId(n.id)} aria-pressed={selected && selected.id === n.id}>
+                  <button type="button" className={`nt-item${selected && selected.id === n.id ? ' is-selected' : ''}`} onClick={() => {
+                    setSelectedId(n.id)
+                    if (window.matchMedia('(max-width: 1099px)').matches) {
+                      requestAnimationFrame(() => detailPanel.current?.scrollIntoView({ block: 'start' }))
+                    }
+                  }} aria-pressed={selected && selected.id === n.id}>
                     <span className={`nt-item__icon nt-tone--${n.priority === 'High' ? 'rose' : 'green'}`}>
                       <Icon name={TYPE_ICON[n.type] || 'bell'} size={26} strokeWidth={1.5} />
                     </span>
@@ -106,7 +113,7 @@ export default function NotificationCenter() {
           </section>
 
           {selected && (
-            <section className="db-card nt-detail" style={{ '--d': '0.18s' }} key={selected.id}>
+            <section ref={detailPanel} className="db-card nt-detail" style={{ '--d': '0.18s' }} key={selected.id}>
               <header>
                 <span className="nt-detail__icon">
                   <Icon name={TYPE_ICON[selected.type] || 'bell'} size={34} strokeWidth={1.5} />
