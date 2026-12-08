@@ -16,7 +16,7 @@
 }
 
 .impact__benefits .tile__title {
-  font-size: 1.05rem;
+  font-size: calc((1.05rem) * var(--gq-font-scale, 1));
 }
 
 @media (max-width: 900px) {

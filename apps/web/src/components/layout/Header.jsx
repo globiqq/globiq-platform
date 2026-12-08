@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 
 import { NAV_ITEMS } from '../../data/navigation.js'
 import BrandLogo from '../brand/LogoMark.jsx'
 import Button from '../common/Button.jsx'
 import Icon from '../common/Icon.jsx'
+
+import ThemeToggle from '../theme/ThemeToggle.jsx'
 
 import './Header.css'
 
@@ -51,21 +53,22 @@ function DesktopNavItem({ item, pathname }) {
   )
 }
 
-function LanguageMenu() {
+function LanguageMenu({ compact = false }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="lang" onBlur={() => setOpen(false)}>
+    <div className={`lang ${compact ? 'lang--compact' : ''}`} onBlur={() => setOpen(false)}>
       <button
         type="button"
         className="lang__button"
+        aria-label={compact ? 'Language' : undefined}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
-        <Icon name="globe" size={20} />
-        <span>EN</span>
-        <Icon name="chevronDown" size={14} />
+        <Icon name="globe" size={compact ? 22 : 20} />
+        {!compact && <span>EN</span>}
+        {!compact && <Icon name="chevronDown" size={14} />}
       </button>
 
       {open && (
@@ -85,16 +88,67 @@ function LanguageMenu() {
 // "Company" sits in the right pill (next to Explore Trade), the other items in the left pill
 const RIGHT_ITEMS = ['Company']
 
+function MobileNavItem({ item, pathname, menuOpen }) {
+  const active = isItemActive(item, pathname)
+  const [expanded, setExpanded] = useState(active)
+  const submenuId = 'mobile-' + item.label.toLowerCase()
+  return (
+    <li>
+      <div className="mobile-menu__row">
+        <Link to={item.to} className={'mobile-menu__link' + (active ? ' is-active' : '')}
+          aria-current={pathname === item.to ? 'page' : undefined} tabIndex={menuOpen ? 0 : -1}>
+          {item.label}
+        </Link>
+        {item.children && (
+          <button type="button" className="mobile-menu__expand"
+            aria-label={(expanded ? 'Collapse ' : 'Expand ') + item.label}
+            aria-expanded={expanded} aria-controls={submenuId}
+            tabIndex={menuOpen ? 0 : -1} onClick={() => setExpanded(value => !value)}>
+            <Icon name="chevronDown" size={18} />
+          </button>
+        )}
+      </div>
+      {item.children && (
+        <ul id={submenuId} className="mobile-menu__children" hidden={!expanded}>
+          {item.children.map(child => (
+            <li key={child.label}>
+              <Link to={child.to} tabIndex={menuOpen && expanded ? 0 : -1}
+                aria-current={pathname === child.to ? 'page' : undefined}>{child.label}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  )
+}
+
 export default function Header() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef(null)
 
   const onExplorePage = pathname.startsWith('/explore')
 
   // Close the mobile menu after every navigation.
   useEffect(() => {
     setMenuOpen(false)
-  }, [pathname])
+  }, [pathname, hash])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const dismiss = event => {
+      if (event.key === 'Escape' || (event.type === 'pointerdown' && !event.target.closest('.site-header'))) {
+        setMenuOpen(false)
+        if (event.key === 'Escape') menuButton.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', dismiss)
+    window.addEventListener('pointerdown', dismiss)
+    return () => {
+      window.removeEventListener('keydown', dismiss)
+      window.removeEventListener('pointerdown', dismiss)
+    }
+  }, [menuOpen])
 
   return (
     <header className="site-header">
@@ -117,6 +171,7 @@ export default function Header() {
 
         {/* ---------- Right: tools ---------- */}
         <div className="pill pill--tools">
+          <ThemeToggle />
           <LanguageMenu />
 
           <Button
@@ -140,19 +195,26 @@ export default function Header() {
           </Button>
         </div>
 
-        {/* ---------- Mobile controls ---------- */}
-        <div className="site-header__mobile">
-
-          <button
-            type="button"
-            className="menu-button"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((value) => !value)}
-          >
-            <Icon name={menuOpen ? 'x' : 'menu'} size={24} />
+        {/* ---------- Mobile, left: menu, search, language ---------- */}
+        <div className="site-header__mobile site-header__mobile--start">
+          <button ref={menuButton} type="button" className="menu-button"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}
+            aria-controls="mobile-menu" onClick={() => setMenuOpen(value => !value)}>
+            <Icon name={menuOpen ? 'x' : 'menu'} size={22} />
           </button>
+          <Link to="/explore" className="mobile-explore" aria-label="Explore Trade"
+            aria-current={onExplorePage ? 'page' : undefined}>
+            <Icon name="search" size={22} />
+          </Link>
+          <LanguageMenu compact />
+        </div>
+
+        {/* ---------- Mobile, right: sign in and night mode ---------- */}
+        <div className="site-header__mobile site-header__mobile--end">
+          <Link to="/sign-in" className="mobile-signin" aria-label="Sign In">
+            <Icon name="user" size={22} />
+          </Link>
+          <ThemeToggle />
         </div>
       </div>
 
@@ -161,18 +223,11 @@ export default function Header() {
         id="mobile-menu"
         className={`mobile-menu ${menuOpen ? 'is-open' : ''}`}
         aria-hidden={!menuOpen}
+        onClick={event => { if (event.target.closest('a')) setMenuOpen(false) }}
       >
         <ul className="mobile-menu__list">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.label}>
-              <NavLink
-                to={item.to}
-                className={`mobile-menu__link ${isItemActive(item, pathname) ? 'is-active' : ''}`}
-                tabIndex={menuOpen ? 0 : -1}
-              >
-                {item.label}
-              </NavLink>
-            </li>
+          {NAV_ITEMS.map(item => (
+            <MobileNavItem key={item.label + pathname} item={item} pathname={pathname} menuOpen={menuOpen} />
           ))}
         </ul>
 

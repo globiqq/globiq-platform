@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
@@ -20,11 +21,11 @@ function Filter({ value, all, options, onChange, icon, label }) {
       {icon && <Icon name={icon} size={22} strokeWidth={1.6} />}
       <span>{value}</span>
       <Icon name="chevronDown" size={18} strokeWidth={2} />
-      <select value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
+      <StyledSelect value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
         {[all, ...options].filter(Boolean).map((option) => (
           <option key={option}>{option}</option>
         ))}
-      </select>
+      </StyledSelect>
     </label>
   )
 }
@@ -105,7 +106,7 @@ export default function MyTickets() {
         </div>
 
         <section className="db-card hl-tickets" style={{ '--d': '0.3s' }}>
-          <div className="ws-table-wrap">
+          <div className="ws-table-wrap" role="region" aria-label="Support tickets, scroll horizontally to view all columns" tabIndex={0}>
             <table className="hl-table">
               <thead>
                 <tr>

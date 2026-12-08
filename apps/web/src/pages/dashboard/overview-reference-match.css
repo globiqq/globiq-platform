@@ -1,0 +1,16 @@
+/* Both modes use the same layout, fonts, spacing, navigation and card sizes.
+   These reference images supply decorative art only. */
+html[data-theme='dark'] .db.db--overview { --night-reference: url('./night-reference/overview.png'); }
+html[data-theme='dark'] .db.db--overview:has(.db-page[data-design='activity']) { --night-reference: url('./night-reference/activity.png'); }
+html[data-theme='dark'] .db.db--overview:has(.db-page[data-design='tasks']) { --night-reference: url('./night-reference/tasks.png'); }
+html[data-theme='dark'] .db.db--overview:has(.db-page[data-design='insights']) { --night-reference: url('./night-reference/insights.png'); }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head .db-head__art {
+  background-image:var(--night-reference); background-repeat:no-repeat;
+  background-size:187.57396% 488.66995%; background-position:right 11.0266%;
+}
+html[data-theme='dark'] .db.db--overview .db-main .db-page[data-design='activity'] .db-head .db-head__art { background-size:208.55263% 597.59036%; background-position:right 10.53269%; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page[data-design='tasks'] .db-head .db-head__art { background-size:187.57396% 474.64115%; background-position:right 11.11111%; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page[data-design='insights'] .db-head .db-head__art { background-size:187.57396% 511.3402%; background-position:right 10.90226%; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head .db-head__art::after { opacity:0; }
+html[data-theme='dark'] .db.db--overview .db-main > .db-foot { background-image:var(--night-reference); background-size:121.45594% 1102.22222%; background-position:right bottom; }
+html[data-theme='dark'] .db.db--overview .db-main > .db-foot > * { visibility:hidden; }

@@ -2,8 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 
 import Icon from '../../components/common/Icon.jsx'
+import DashboardThemeToggle from './DashboardThemeToggle.jsx'
 
 import { tabs as sentinelTabs } from './sentinel/data.js'
+import { DotGlobe } from './Charts.jsx'
 import { USER } from './dashboardData.js'
 import { useNotif } from './notifications/notifData.js'
 
@@ -13,11 +15,29 @@ import '@fontsource/roboto-condensed/latin-500.css'
 import '@fontsource/roboto-condensed/latin-600.css'
 import '@fontsource/roboto-condensed/latin-700.css'
 
-import globiqLogo from './sidebar-logo.png'
+import globiqLogo from './globiq-logo.png'
 import './dashboard.css'
-import referenceLayouts from './referenceLayout.json'
+import sourceReferenceLayouts from './referenceLayout.json'
 import './reference-layout.css'
-import './shell.css'
+import './overview-layout.css'
+import './overview-night.css'
+import './overview-reference-match.css'
+import './search/search-layout.css'
+import './search/search-night.css'
+import './documents/documents-layout.css'
+import './documents/documents-night.css'
+import './team/team-layout.css'
+import './team/team-night.css'
+import './notifications/notifications-layout.css'
+import './notifications/notifications-night.css'
+import './workspace/workspace-layout.css'
+import './support/settings-layout.css'
+import './support/help-layout.css'
+import './sentinel/sentinel-night.css'
+import './shared-sidebar.css'
+
+// Keep the visible sidebar width identical while each page retains its own canvas.
+const referenceLayouts = Object.fromEntries(Object.entries(sourceReferenceLayouts).map(([key, layout]) => [key, { ...layout, rail: layout.width * 278 / 1586 }]))
 
 // ------------------------------------------------------------
 // Frame of every dashboard page:
@@ -26,20 +46,19 @@ import './shell.css'
 //   the page itself
 // ------------------------------------------------------------
 
-// `y` is the vertical centre of each row in the side menu design (2156 units tall)
 const MENU = [
-  { icon: 'home', label: 'Overview', to: '/dashboard', overview: true, y: 493 },
-  { icon: 'search', label: 'Intelligent Search', to: '/dashboard/search', y: 617 },
-  { icon: 'layers', label: 'Document Agent', to: '/dashboard/documents', y: 737 },
-  { icon: 'briefcase', label: 'Company Workspace /', sub: 'Trade Cases', to: '/dashboard/workspace', y: 869 },
-  { icon: 'users', label: 'Team Access', to: '/dashboard/team', y: 1003 },
-  { icon: 'bell', label: 'Notifications', to: '/dashboard/notifications', count: 3, y: 1124 },
-  { icon: 'shieldPlus', label: 'SentinelX', to: '/dashboard/sentinelx', badge: 'Beta', y: 1264 },
+  { icon: 'home', label: 'Overview', to: '/dashboard', overview: true },
+  { icon: 'search', label: 'Intelligent Search', to: '/dashboard/search' },
+  { icon: 'layers', label: 'Document Agent', to: '/dashboard/documents' },
+  { icon: 'briefcase', label: 'Company Workspace', sub: 'Trade Cases', to: '/dashboard/workspace' },
+  { icon: 'users', label: 'Team Access', to: '/dashboard/team' },
+  { icon: 'bell', label: 'Notifications', to: '/dashboard/notifications', count: 3 },
+  { icon: 'shieldPlus', label: 'SentinelX', to: '/dashboard/sentinelx', badge: 'Beta' },
 ]
 
 const MENU_BOTTOM = [
-  { icon: 'settings', label: 'Settings', to: '/dashboard/settings', y: 1397 },
-  { icon: 'help', label: 'Help & Support', to: '/dashboard/help', y: 1519 },
+  { icon: 'settings', label: 'Settings', to: '/dashboard/settings' },
+  { icon: 'help', label: 'Help & Support', to: '/dashboard/help' },
 ]
 
 // The four tabs of "Overview"
@@ -60,15 +79,13 @@ export const SEARCH_TABS = [
   { label: 'Compare Suppliers', to: '/dashboard/search/compare', title: 'Compare Suppliers' },
 ]
 
-// The tabs of "Document Agent"
+// The five tabs of "Document Agent"
 export const DOC_TABS = [
   { label: 'Overview', to: '/dashboard/documents', title: 'Document Agent', end: true },
   { label: 'Processing', to: '/dashboard/documents/processing', title: 'Document Processing' },
   { label: 'Validation Results', to: '/dashboard/documents/validation', title: 'Validation Results' },
   { label: 'My Documents', to: '/dashboard/documents/library', title: 'My Documents' },
   { label: 'Review History', to: '/dashboard/documents/history', title: 'Review History' },
-  { label: 'Review Workspace', to: '/dashboard/documents/review', title: 'Review Workspace' },
-  { label: 'Local Test Run', to: '/dashboard/documents/local-agent', title: 'Local Document Agent' },
 ]
 
 // The three tabs of "Company Workspace" (a tab can cover several pages)
@@ -137,36 +154,31 @@ function headerArtwork(path) {
   return 'notifications-' + (page === 'view' ? 'detail' : page || 'center')
 }
 function tabGroup(pathname) {
-  if (pathname.startsWith('/dashboard/sentinelx')) return { title: 'SentinelX', tabs: sentinelTabs, label: 'SentinelX' }
+  if (pathname.startsWith('/dashboard/sentinelx')) return { title: 'SentinelX', tabs: sentinelTabs, label: 'SentinelX', brand: true }
   if (OVERVIEW_PATHS.includes(pathname)) return { title: 'Overview', tabs: OVERVIEW_TABS, label: 'Overview' }
   if (pathname.startsWith('/dashboard/documents')) return { title: 'Document Agent', tabs: DOC_TABS, label: 'Document Agent' }
-  if (pathname.startsWith('/dashboard/notifications')) return { title: 'Notifications & Messaging', tabs: NOTIF_TABS, label: 'Notifications & Messaging' }
-  if (pathname.startsWith('/dashboard/team')) return { title: 'Team Access', tabs: TEAM_TABS, label: 'Team Access' }
-  if (pathname.startsWith('/dashboard/workspace')) return { title: 'Company Workspace', tabs: WORKSPACE_TABS, label: 'Company Workspace' }
-  if (pathname.startsWith('/dashboard/settings')) return { title: 'Settings', tabs: SETTINGS_TABS, label: 'Settings' }
+  if (pathname.startsWith('/dashboard/notifications')) return { title: 'Notifications & Messaging', tabs: NOTIF_TABS, label: 'Notifications & Messaging', brand: true }
+  if (pathname.startsWith('/dashboard/team')) return { title: 'Team Access', tabs: TEAM_TABS, label: 'Team Access', brand: true }
+  if (pathname.startsWith('/dashboard/workspace')) return { title: 'Company Workspace', tabs: WORKSPACE_TABS, label: 'Company Workspace', brand: true }
+  if (pathname.startsWith('/dashboard/settings')) return { title: 'Settings', tabs: SETTINGS_TABS, label: 'Settings', brand: true }
   if (pathname.startsWith('/dashboard/help/tickets/')) {
     const tabs = [...HELP_TABS.slice(0, 3), { label: 'Ticket Details', to: pathname, title: 'Ticket Details', match: () => true }]
-    return { title: 'Help & Support', tabs, label: 'Help & Support' }
+    return { title: 'Help & Support', tabs, label: 'Help & Support', brand: true }
   }
-  if (pathname.startsWith('/dashboard/help')) return { title: 'Help & Support', tabs: HELP_TABS, label: 'Help & Support' }
-  if (pathname.startsWith('/dashboard/search')) return { title: 'Intelligent Search', tabs: SEARCH_TABS, label: 'Intelligent Search' }
+  if (pathname.startsWith('/dashboard/help')) return { title: 'Help & Support', tabs: HELP_TABS, label: 'Help & Support', brand: true }
+  if (pathname.startsWith('/dashboard/search')) return { title: 'Globiq', tabs: SEARCH_TABS, label: 'Intelligent Search', brand: true }
   return null
 }
 
 // ------------------------------------------------------------
-// Desktop layout (window at least DESKTOP pixels wide):
-//   - the side menu is fixed: same width on every page, full screen
-//     height, it never scrolls (see shell.css)
-//   - the right part keeps the proportions of the designs: it is zoomed
-//     so the design width of the page fills what the side menu leaves,
-//     and its content scrolls normally
-// Below DESKTOP pixels wide the normal responsive layout is used and
-// the side menu becomes a drawer.
+// Desktop layout:
+//   - the side menu is fixed: always SIDE_W real pixels wide, full height,
+//     always visible (it never zooms or scrolls with the page)
+//   - the right part keeps the proportions of the designs: the designs are
+//     DESIGN_W wide (side menu included), so the right part is zoomed to the
+//     width the designs give it, and its content scrolls normally
+// Below DESKTOP pixels wide the normal responsive layout is used.
 // ------------------------------------------------------------
-const DESKTOP = 1100
-const SIDE_DESIGN = 278 // side menu width in a 1672 px wide design
-const SIDE_DESIGN_SCREEN = 1672
-
 function layoutFor(pathname) {
   const route = pathname.replace(/^\/dashboard\/?/, '')
   const key = route
@@ -179,12 +191,9 @@ function useCanvas(layout) {
   const [fit, setFit] = useState(null)
   useLayoutEffect(() => {
     const update = () => {
-      const width = window.innerWidth
-      if (width < DESKTOP) return setFit(null)
-      const side = Math.round(Math.min(Math.max((width * SIDE_DESIGN) / SIDE_DESIGN_SCREEN, 240), 360))
-      const designWidth = layout.width - layout.rail
-      const s = (width - side) / designWidth
-      setFit({ s, side, w: designWidth, h: window.innerHeight / s })
+      if (window.innerWidth < 1100) return setFit(null)
+      const s = window.innerWidth / layout.width
+      setFit({ s, w: layout.width - layout.rail, h: window.innerHeight / s })
     }
     update()
     window.addEventListener('resize', update)
@@ -197,7 +206,6 @@ function MenuLink({ item, active, onNavigate }) {
     <Link
       to={item.to}
       className={`db-menu__link${active ? ' is-active' : ''}`}
-      style={{ '--y': item.y }}
       aria-current={active ? 'page' : undefined}
       onClick={onNavigate}
     >
@@ -272,6 +280,13 @@ export default function DashboardLayout() {
   const mainRef = useRef(null)
   const inOverview = OVERVIEW_PATHS.includes(pathname)
   const group = tabGroup(pathname)
+  const inSearch = pathname === '/dashboard/search' || pathname.startsWith('/dashboard/search/')
+  const inDocuments = pathname === '/dashboard/documents' || pathname.startsWith('/dashboard/documents/')
+  const inTeamAccess = pathname === '/dashboard/team' || pathname.startsWith('/dashboard/team/')
+  const inWorkspace = pathname === '/dashboard/workspace' || pathname.startsWith('/dashboard/workspace/')
+  const inSentinel = pathname === '/dashboard/sentinelx' || pathname.startsWith('/dashboard/sentinelx/')
+  const inSettings = pathname === '/dashboard/settings' || pathname.startsWith('/dashboard/settings/')
+  const inHelp = pathname === '/dashboard/help' || pathname.startsWith('/dashboard/help/')
   const activity = pathname === '/dashboard/activity'
 
   // the page title in the browser tab
@@ -294,36 +309,50 @@ export default function DashboardLayout() {
 
   return (
     <div
-      style={fit ? { '--db-side-w': fit.side + 'px' } : undefined}
-      className={`db${menuOpen ? ' is-menu-open' : ''}${fit ? ' db--fit' : ''}${wide ? ' db--wide' : ''}${team ? ' db--team' : ''}${notif ? ' db--notif' : ''}${inOverview ? ' db--overview' : ''}${activity ? ' db--overview-activity' : ''}`}
+      className={`db${menuOpen ? ' is-menu-open' : ''}${fit ? ' db--fit' : ''}${wide ? ' db--wide' : ''}${team ? ' db--team' : ''}${notif ? ' db--notif' : ''}${inOverview ? ' db--overview' : ''}${inSearch ? ' db--search' : ''}${inDocuments ? ' db--documents' : ''}${inTeamAccess ? ' db--team-access' : ''}${inWorkspace ? ' db--workspace' : ''}${inSentinel ? ' db--sentinel' : ''}${inSettings ? ' db--settings' : ''}${inHelp ? ' db--help' : ''}${activity ? ' db--overview-activity' : ''}`}
     >
-      {/* ---------- Side menu (fixed) ---------- */}
-      <aside className="db-side" aria-label="Dashboard">
-        <div className="db-side__inner">
-          <div className="db-side__art" aria-hidden="true" />
+      {/* ---------- Side menu ---------- */}
+      <aside
+        className="db-side"
+        data-dashboard-rail="" data-reference={layout.art}
+        aria-label="Dashboard"
+        style={{
+          '--rail-art-height': layout.bottom + '%',
+          '--rail-left': layout.colors[0], '--rail-right': layout.colors[1],
 
-          <Link to="/" className="db-brand" aria-label="Globiq home">
-            <img className="db-brand__logo" src={globiqLogo} alt="Globiq" draggable="false" />
-          </Link>
+          ...(fit && { zoom: fit.s, width: layout.rail, height: fit.h }),
+        }}
+      >
+        <Link to="/" className="db-brand" aria-label="Globiq home">
+          <span style={{ position: 'relative', display: 'block', width: '100%', height: '100%' }}>
+            <img className="db-brand__logo" src={globiqLogo} alt="Globiq" draggable="false" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+            <img className="db-brand__logo" src={globiqLogo} alt="" aria-hidden="true" draggable="false" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', filter: 'brightness(0) invert(1)', clipPath: 'polygon(34% 0,100% 0,100% 81%,88% 81%,88% 69%,34% 69%)', pointerEvents: 'none' }} />
+          </span>
+        </Link>
 
-          <span className="db-side__rule db-side__rule--top" aria-hidden="true" />
+        <nav className="db-menu">
+          {MENU.map((item) => (
+            <MenuLink
+              key={item.label}
+              item={item.to === '/dashboard/notifications' ? { ...item, count: unread } : item}
+              active={item.overview ? inOverview : ['/dashboard/search', '/dashboard/documents', '/dashboard/workspace', '/dashboard/team', '/dashboard/notifications', '/dashboard/sentinelx'].includes(item.to) ? pathname.startsWith(item.to) : pathname === item.to}
+              onNavigate={() => setMenuOpen(false)}
+            />
+          ))}
 
-          <nav className="db-menu">
-            {MENU.map((item) => (
-              <MenuLink
-                key={item.label}
-                item={item.to === '/dashboard/notifications' ? { ...item, count: unread } : item}
-                active={item.overview ? inOverview : ['/dashboard/search', '/dashboard/documents', '/dashboard/workspace', '/dashboard/team', '/dashboard/notifications', '/dashboard/sentinelx'].includes(item.to) ? pathname.startsWith(item.to) : pathname === item.to}
-                onNavigate={() => setMenuOpen(false)}
-              />
-            ))}
+          <span className="db-menu__rule" aria-hidden="true" />
 
-            {MENU_BOTTOM.map((item) => (
-              <MenuLink key={item.label} item={item} active={pathname === item.to || pathname.startsWith(`${item.to}/`)} onNavigate={() => setMenuOpen(false)} />
-            ))}
-          </nav>
+          {MENU_BOTTOM.map((item) => (
+            <MenuLink key={item.label} item={item} active={pathname === item.to || pathname.startsWith(`${item.to}/`)} onNavigate={() => setMenuOpen(false)} />
+          ))}
+        </nav>
 
-          <span className="db-side__rule db-side__rule--bottom" aria-hidden="true" />
+        <div className="db-side__art" aria-hidden="true">
+          <DotGlobe />
+          <svg className="db-side__waves" viewBox="0 0 280 120" preserveAspectRatio="none">
+            <path d="M0 40C80 70 170 98 280 104V120H0Z" fill="#f2e6d8" />
+            <path d="M0 64C90 92 180 110 280 112V120H0Z" fill="#3d6119" />
+          </svg>
         </div>
       </aside>
 
@@ -336,17 +365,17 @@ export default function DashboardLayout() {
         data-lenis-prevent
         style={fit ? { '--db-content-zoom': fit.s, zoom: fit.s, width: `${fit.w}px`, height: `${fit.h}px` } : undefined}
       >
-        <header className="db-top">
+        <header className="db-top" style={fit ? { height: layout.top, minHeight: layout.top } : undefined}>
           <button type="button" className="db-top__menu" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
             <Icon name="menu" size={24} />
           </button>
 
-          <h1 className="db-top__title">{section}</h1>
+          <h1 className={`db-top__title${group && group.brand ? ' db-top__title--brand' : ''}`}>{section}</h1>
 
           {group && (
             <>
               <span className="db-top__rule" aria-hidden="true" />
-              <nav className={`db-tabs${group.tabs.length > 5 ? " db-tabs--many" : ""}`} aria-label={group.label}>
+              <nav className={`db-tabs${group.tabs.length > 4 ? " db-tabs--many" : ""}`} aria-label={group.label}>
                 {group.tabs.map((tab) => (
                   <NavLink
                     key={tab.to}
@@ -367,10 +396,7 @@ export default function DashboardLayout() {
               <i className="db-icon-btn__dot" />
             </Link>
 
-              <span className="db-mode" role="img" aria-label="Light mode">
-                <span aria-hidden="true">☀</span>
-                <span aria-hidden="true" />
-              </span>
+            <DashboardThemeToggle />
             <button type="button" className="db-lang" aria-label="Language">
               <Icon name="globe" size={22} strokeWidth={1.7} />
               <span>EN</span>

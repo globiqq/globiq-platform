@@ -175,7 +175,7 @@ export default function CompareSuppliers() {
             })}
           </div>
 
-          <div className="db-card cmp-table-wrap" style={{ '--d': '0.35s' }}>
+          <div role="region" aria-label="Supplier comparison, scroll horizontally to view all suppliers" tabIndex={0} className="db-card cmp-table-wrap" style={{ '--d': '0.35s' }}>
             <table className="cmp-table">
               <thead>
                 <tr>

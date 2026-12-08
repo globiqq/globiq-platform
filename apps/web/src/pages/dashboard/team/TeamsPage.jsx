@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -76,7 +77,7 @@ export default function TeamsPage() {
 
   return (
     <>
-      <TeamHead height={139} titleSize={42} subSize={18.5} titleA="Teams" text="Organize your organization's members into work groups and departments." />
+      <TeamHead height={139} titleSize={42} subSize={18.5} titleA={<>Team<em>s</em></>} text="Organize your organization's members into work groups and departments." />
 
       <div className="ws-body tm-body">
         <div className="tm-grid tm-grid--teams">
@@ -107,6 +108,7 @@ export default function TeamsPage() {
             </div>
 
             <section className="db-card tm-table-card" style={{ '--d': '0.16s' }}>
+              <div className="tm-table-scroll" role="region" aria-label="Teams, scroll horizontally to view all columns" tabIndex={0}>
               <table className="tm-table tm-table--teams">
                 <thead>
                   <tr>
@@ -175,6 +177,7 @@ export default function TeamsPage() {
                   )}
                 </tbody>
               </table>
+              </div>
               <Pager total={sorted.length} page={current} per={PER_PAGE} onPage={setPage} noun="teams" />
             </section>
           </div>
@@ -201,13 +204,13 @@ export default function TeamsPage() {
               <input value={draft.name} onChange={(event) => (setDraft({ ...draft, name: event.target.value }), setError(''))} placeholder="e.g. Customs Clearance" autoFocus />
             </DialogField>
             <DialogField label="Team lead">
-              <select value={draft.lead} onChange={(event) => setDraft({ ...draft, lead: event.target.value })}>
+              <StyledSelect value={draft.lead} onChange={(event) => setDraft({ ...draft, lead: event.target.value })}>
                 {members
                   .filter((m) => m.status === 'Active')
                   .map((m) => (
                     <option key={m.id}>{m.name}</option>
                   ))}
-              </select>
+              </StyledSelect>
             </DialogField>
             <DialogField label="Primary responsibility">
               <input value={draft.text} onChange={(event) => setDraft({ ...draft, text: event.target.value })} placeholder="What this team is responsible for" />

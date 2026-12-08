@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -94,14 +95,14 @@ export default function ContactSupport() {
                   <Icon name="layers" size={22} strokeWidth={1.6} />
                   <span className={form.category ? '' : 'is-empty'}>{form.category || 'Select a category'}</span>
                   <Icon name="chevronDown" size={20} strokeWidth={2} />
-                  <select id="hl-category" value={form.category} onChange={(event) => set('category')(event.target.value)}>
+                  <StyledSelect id="hl-category" value={form.category} onChange={(event) => set('category')(event.target.value)}>
                     <option value="" disabled>
                       Select a category
                     </option>
                     {TICKET_CATEGORIES.map(([name]) => (
                       <option key={name}>{name}</option>
                     ))}
-                  </select>
+                  </StyledSelect>
                 </span>
                 {errors.category && <span className="ws-error">{errors.category}</span>}
               </div>
@@ -114,11 +115,11 @@ export default function ContactSupport() {
                   <i className={`hl-dot hl-dot--${form.priority.toLowerCase()}`} />
                   <span>{form.priority}</span>
                   <Icon name="chevronDown" size={20} strokeWidth={2} />
-                  <select id="hl-priority" value={form.priority} onChange={(event) => set('priority')(event.target.value)}>
+                  <StyledSelect id="hl-priority" value={form.priority} onChange={(event) => set('priority')(event.target.value)}>
                     {PRIORITIES.map((p) => (
                       <option key={p}>{p}</option>
                     ))}
-                  </select>
+                  </StyledSelect>
                 </span>
               </div>
             </div>

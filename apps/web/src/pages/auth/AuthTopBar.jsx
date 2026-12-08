@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
 
+import ThemeToggle from '../../components/theme/ThemeToggle.jsx'
+
 import { AUTH_LANGS, AUTH_TEXT } from './authI18n.js'
 import { ArrowRightIcon, ChevronDownIcon, GlobeIcon } from './AuthIcons.jsx'
 import { AuthLink, useAuth } from './authContext.jsx'
@@ -80,6 +82,7 @@ export default function AuthTopBar({ variant }) {
   return (
     <header className="au-topbar">
       <div className="au-topbar__left">
+        <div className="au-theme"><ThemeToggle /></div>
         <LanguageMenu />
       </div>
 

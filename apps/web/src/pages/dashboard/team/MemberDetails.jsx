@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
@@ -228,11 +229,11 @@ export default function MemberDetails() {
               <input value={draft.phone} onChange={(event) => setDraft({ ...draft, phone: event.target.value })} />
             </DialogField>
             <DialogField label="Department">
-              <select value={draft.department} onChange={(event) => setDraft({ ...draft, department: event.target.value })}>
+              <StyledSelect value={draft.department} onChange={(event) => setDraft({ ...draft, department: event.target.value })}>
                 {DEPARTMENTS.map((d) => (
                   <option key={d}>{d}</option>
                 ))}
-              </select>
+              </StyledSelect>
             </DialogField>
             <DialogField label="Location">
               <input value={draft.location} onChange={(event) => setDraft({ ...draft, location: event.target.value })} />
@@ -253,11 +254,11 @@ export default function MemberDetails() {
         <Dialog title="Change Role" onClose={() => setDialog(null)}>
           <form className="tm-dform" onSubmit={saveRole}>
             <DialogField label="Role">
-              <select value={draft.role} onChange={(event) => setDraft({ ...draft, role: event.target.value })}>
+              <StyledSelect value={draft.role} onChange={(event) => setDraft({ ...draft, role: event.target.value })}>
                 {[...new Set([member.role, ...roles.map((r) => r.name), 'Trade Operations Lead'])].map((r) => (
                   <option key={r}>{r}</option>
                 ))}
-              </select>
+              </StyledSelect>
             </DialogField>
             <div className="tm-dform__actions">
               <button type="button" className="tm-btn tm-btn--outline tm-btn--neutral" onClick={() => setDialog(null)}>

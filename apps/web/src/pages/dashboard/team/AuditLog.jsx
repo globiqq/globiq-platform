@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -61,17 +62,17 @@ export default function AuditLog() {
       <TeamHead height={139} titleSize={42} subSize={18.5} titleA="Audit" titleB="Log" text="Track all team access changes and administrative actions across Globiq." />
 
       <div className="ws-body tm-body">
+        <StatTiles
+          items={[
+            ['Total Events', audit.length, 'layers', 'rose'],
+            ['Role Changes', 42 + countNew('Role Updated'), 'users', 'green'],
+            ['Invitations Sent', 28 + countNew('Invite Sent'), 'mail', 'gold'],
+            ['Approvals Processed', 36 + countNew('Request Approved'), 'checkCircle', 'violet'],
+          ]}
+          className="tm-stats--audit"
+        />
         <div className="tm-grid tm-grid--audit">
           <div className="tm-main">
-            <StatTiles
-              items={[
-                ['Total Events', audit.length, 'layers', 'rose'],
-                ['Role Changes', 42 + countNew('Role Updated'), 'users', 'green'],
-                ['Invitations Sent', 28 + countNew('Invite Sent'), 'mail', 'gold'],
-                ['Approvals Processed', 36 + countNew('Request Approved'), 'checkCircle', 'violet'],
-              ]}
-              className="tm-stats--audit"
-            />
 
             <div className="tm-filters tm-filters--audit">
               <FilterSelect label="Event Type" value={type} options={['All Event Types', ...EVENT_TYPES]} onChange={reset(setType)} />
@@ -81,6 +82,7 @@ export default function AuditLog() {
             </div>
 
             <section className="db-card tm-table-card" style={{ '--d': '0.16s' }}>
+              <div className="tm-table-scroll" role="region" aria-label="Audit log, scroll horizontally to view all columns" tabIndex={0}>
               <table className="tm-table tm-table--audit">
                 <thead>
                   <tr>
@@ -171,6 +173,7 @@ export default function AuditLog() {
                   )}
                 </tbody>
               </table>
+              </div>
               <Pager total={sorted.length} page={current} per={PER_PAGE} onPage={setPage} noun="events" />
             </section>
           </div>
@@ -196,11 +199,11 @@ export default function AuditLog() {
                     <label className="tm-fsummary__value">
                       {value}
                       <Icon name="chevronDown" size={16} strokeWidth={2.2} />
-                      <select value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
+                      <StyledSelect value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
                         {options.map((o) => (
                           <option key={o}>{o}</option>
                         ))}
-                      </select>
+                      </StyledSelect>
                     </label>
                   </li>
                 ))}

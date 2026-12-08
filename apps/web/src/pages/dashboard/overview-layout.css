@@ -1,0 +1,218 @@
+/* Overview, activity, tasks and insights retain the reference's shared rhythm. */
+.db.db--overview .db-page {
+  --overview-gap: 20px;
+  padding-bottom: 36px;
+}
+.db.db--overview .db-page :is(.db-stat, .db-panel, .db-quick__item) { min-width: 0; }
+.db.db--overview .db-page :is(.db-panel__title, .db-section-title) { line-height: 1.3; }
+.db.db--overview .db-page .db-panel { padding: 18px; }
+.db.db--overview .db-page .db-panel__head {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+}
+.db.db--overview .db-page .db-panel__title { margin: 0; font-size: calc((21px) * var(--gq-font-scale, 1)); }
+.db.db--overview .db-page .db-panel__link { flex-shrink: 0; }
+.db.db--overview .db-page :is(.db-grid, .db-stack) { gap: var(--overview-gap); }
+.db.db--overview .db-page .db-stat { min-height: 98px; padding: 16px; gap: 14px; }
+.db.db--overview .db-page .db-stat__label {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.3;
+}
+.db.db--overview .db-page .db-stat__row { flex-wrap: wrap; gap: 6px 10px; margin-top: 6px; }
+.db.db--overview .db-page .db-stat__value { font-size: calc((34px) * var(--gq-font-scale, 1)); line-height: 1.1; }
+.db.db--overview .db-page .db-quick__item { min-height: 80px; padding: 16px; gap: 14px; }
+.db.db--overview .db-page .db-quick__text { min-width: 0; }
+.db.db--overview .db-page .db-quick__text strong { white-space: normal; line-height: 1.3; }
+.db.db--overview .db-page .db-quick__text small { margin-top: 4px; line-height: 1.4; }
+.db.db--overview .db-page .db-quick__go { flex: none; }
+.db.db--overview .db-page :is(.db-timeline__text, .db-feed__main, .db-tasks__main, .db-opps__text) { min-width: 0; }
+.db.db--overview .db-page :is(.db-feed__main, .db-tasks__main, .db-timeline__text, .db-opps__text) strong {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.35;
+}
+.db.db--overview .db-page :is(.db-feed__main, .db-tasks__main, .db-timeline__text, .db-opps__text) small {
+  display: block;
+  margin-top: 4px;
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.4;
+}
+.db.db--overview .db-page .db-timeline__row { padding-block: 12px; }
+.db.db--overview .db-page .db-feed__row { min-height: 60px; padding-block: 12px; gap: 10px; }
+.db.db--overview .db-page .db-tasks__row { min-height: 76px; padding-block: 14px; gap: 12px; }
+.db.db--overview .db-page :is(.db-feed__who, .db-tasks__who) { white-space: normal; }
+.db.db--overview .db-page :is(.db-status, .db-priority, .db-chip) { line-height: 1.3; height: auto; }
+.db.db--overview .db-page .db-task-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.db.db--overview .db-page .db-donut-row { gap: 20px; padding-block: 8px; flex-wrap: wrap; }
+.db.db--overview .db-page .db-legend { flex: 1 1 160px; min-width: 0; }
+.db.db--overview .db-page .db-legend li { gap: 8px; padding-block: 6px; line-height: 1.4; }
+.db.db--overview .db-page .db-legend li span { min-width: 0; white-space: normal; }
+.db.db--overview .db-page .db-ai__list li { line-height: 1.5; margin-block: 8px; }
+.db.db--overview .db-page .db-ai__alerts a { gap: 10px; padding-block: 12px; }
+.db.db--overview .db-page .db-opps a { padding-block: 14px; gap: 12px; flex-wrap: wrap; }
+.db.db--overview .db-page :is(button, select, input, a):focus-visible { outline: 2px solid #64852b; outline-offset: 3px; }
+
+@media (max-width: 1099px) {
+  .db.db--overview .db-main { width: 100%; min-width: 0; margin-left: 0; }
+  .db.db--overview .db-main .db-top {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    height: auto;
+    min-height: 0;
+    padding: 14px 20px;
+    gap: 12px;
+  }
+  .db.db--overview .db-top__menu { grid-column: 1; grid-row: 1; width: 40px; height: 40px; }
+  .db.db--overview .db-top__title { grid-column: 2; grid-row: 1; font-size: calc((24px) * var(--gq-font-scale, 1)); }
+  .db.db--overview .db-top__tools { grid-column: 3; grid-row: 1; gap: 10px; }
+  .db.db--overview .db-top__rule { display: none; }
+  .db.db--overview .db-top .db-tabs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 4px;
+    gap: 4px;
+    border-radius: 18px;
+  }
+  .db.db--overview .db-top .db-tabs__tab {
+    flex: 1 0 auto;
+    min-height: 42px;
+    padding: 11px 14px;
+    font-size: calc((15px) * var(--gq-font-scale, 1));
+    text-align: center;
+    white-space: nowrap;
+  }
+  .db.db--overview .db-page { padding: 0 20px 32px; }
+  .db.db--overview .db-page .db-head {
+    min-height: 190px;
+    height: auto;
+    margin-inline: -20px;
+    padding: 28px 20px 36px;
+  }
+  .db.db--overview .db-head__text { position: relative; z-index: 2; max-width: 72%; }
+  .db.db--overview .db-head__title { font-size: calc((clamp(26px, 4vw, 36px)) * var(--gq-font-scale, 1)); line-height: 1.2; flex-wrap: wrap; }
+  .db.db--overview .db-head__sub { font-size: calc((16px) * var(--gq-font-scale, 1)); line-height: 1.5; margin-top: 10px; }
+  .db.db--overview .db-page .db-grid--overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db.db--overview .db-page :is(.db-grid--activity, .db-grid--tasks) { grid-template-columns: minmax(0, 1fr); }
+  .db.db--overview .db-page .db-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db.db--overview .db-page .db-feed__row {
+    grid-template-columns: 40px minmax(0, 1.6fr) minmax(70px, .6fr) minmax(100px, 1fr) auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .db.db--overview .db-page { --overview-gap: 16px; padding: 0 14px 28px; }
+  .db.db--overview .db-main .db-top { padding: 10px 14px; gap: 8px; }
+  .db.db--overview .db-top__title { font-size: calc((22px) * var(--gq-font-scale, 1)); }
+  .db.db--overview .db-top__tools { gap: 6px; }
+  .db.db--overview .db-top__tools :is(.db-mode, .db-lang, .db-user__text, .db-user__chevron) { display: none; }
+  .db.db--overview .db-top .db-tabs { border-radius: 14px; }
+  .db.db--overview .db-top .db-tabs__tab { font-size: calc((14px) * var(--gq-font-scale, 1)); padding-inline: 12px; }
+  .db.db--overview .db-page .db-head { margin-inline: -14px; padding: 26px 14px 30px; min-height: 190px; }
+  .db.db--overview .db-head__text { max-width: 100%; }
+  .db.db--overview .db-head__art { opacity: .25; width: 100%; }
+  .db.db--overview .db-head__title { font-size: calc((clamp(25px, 6.7vw, 32px)) * var(--gq-font-scale, 1)); gap: 8px; }
+  .db.db--overview .db-head__sub { max-width: 42ch; text-wrap: pretty; }
+  .db.db--overview .db-page .db-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .db.db--overview .db-page .db-stat { display: block; padding: 14px; min-height: 155px; }
+  .db.db--overview .db-page .db-stat__icon { width: 42px; height: 42px; margin-bottom: 10px; }
+  .db.db--overview .db-page .db-stat__icon svg { width: 25px; height: 25px; }
+  .db.db--overview .db-page .db-stat__label { font-size: calc((15px) * var(--gq-font-scale, 1)); }
+  .db.db--overview .db-page .db-stat__value { font-size: calc((30px) * var(--gq-font-scale, 1)); }
+  .db.db--overview .db-page .db-chip { font-size: calc((12px) * var(--gq-font-scale, 1)); padding: 4px 7px; }
+  .db.db--overview .db-page .db-quick { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .db.db--overview .db-page .db-quick__item { min-height: 80px; }
+  .db.db--overview .db-page :is(.db-grid--overview, .db-stack) { grid-template-columns: minmax(0, 1fr); }
+  .db.db--overview .db-page .db-grid--overview > :last-child { grid-column: auto; }
+  .db.db--overview .db-page .db-grid--insights {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'a' 'b' 'd' 'e' 'c';
+  }
+  .db.db--overview .db-page .db-panel { padding: 16px; border-radius: 20px; }
+  .db.db--overview .db-page .db-panel__title { font-size: calc((20px) * var(--gq-font-scale, 1)); gap: 8px; }
+  .db.db--overview .db-page .db-panel__head { align-items: flex-start; }
+  .db.db--overview .db-page .db-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .db.db--overview .db-page .db-filters > :first-child,
+  .db.db--overview .db-page .db-search { grid-column: 1 / -1; }
+  .db.db--overview .db-page .db-search input { font-size: calc((16px) * var(--gq-font-scale, 1)); min-width: 0; }
+  .db.db--overview .db-page .db-task-filters { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db.db--overview .db-task-filters > svg { display: none; }
+  .db.db--overview .db-page .db-feed__row {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    grid-template-areas: 'icon main main' '. ref status' '. who who' '. time time';
+    gap: 8px 10px;
+    padding: 16px 0 16px 14px;
+    align-items: start;
+  }
+  .db.db--overview .db-feed__row > .db-act-icon { grid-area: icon; }
+  .db.db--overview .db-feed__main { grid-area: main; }
+  .db.db--overview .db-feed__ref { grid-area: ref; padding: 0; border: 0; }
+  .db.db--overview .db-feed__who { grid-area: who; display: flex; }
+  .db.db--overview .db-feed__time { grid-area: time; display: block; font-size: calc((13px) * var(--gq-font-scale, 1)); }
+  .db.db--overview .db-feed__row > .db-status { grid-area: status; justify-self: end; }
+  .db.db--overview .db-page .db-tasks__row {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    grid-template-areas: 'check main main' '. priority status' '. who who' '. due due';
+    gap: 10px;
+    padding: 18px 0;
+    align-items: start;
+  }
+  .db.db--overview .db-tasks__check { grid-area: check; }
+  .db.db--overview .db-tasks__main { grid-area: main; }
+  .db.db--overview .db-tasks__row > .db-priority { grid-area: priority; justify-self: start; }
+  .db.db--overview .db-tasks__row > .db-status { grid-area: status; justify-self: end; white-space: normal; text-align: center; }
+  .db.db--overview .db-tasks__who { grid-area: who; display: flex; }
+  .db.db--overview .db-tasks__due { grid-area: due; display: flex; flex-wrap: wrap; gap: 6px; }
+  .db.db--overview .db-page .db-timeline__row { grid-template-columns: 38px minmax(0, 1fr); gap: 8px 12px; }
+  .db.db--overview .db-timeline__time { grid-column: 2; justify-self: start; }
+  .db.db--overview .db-page .db-checklist li { flex-wrap: wrap; gap: 10px; padding-block: 14px; }
+  .db.db--overview .db-checklist label { flex: 1 1 100%; min-width: 0; }
+  .db.db--overview .db-checklist .db-status { margin-left: 34px; }
+  .db.db--overview .db-page .db-donut-row { justify-content: center; gap: 16px; }
+  .db.db--overview .db-page .db-legend { flex-basis: 100%; }
+  .db.db--overview .db-page .db-legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; font-size: calc((14px) * var(--gq-font-scale, 1)); }
+  .db.db--overview .db-page .db-opps a { display: grid; grid-template-columns: 36px minmax(0, 1fr) 30px; }
+  .db.db--overview .db-opps__text { grid-column: 2; }
+  .db.db--overview .db-opps .db-status { grid-column: 2; justify-self: start; }
+  .db.db--overview .db-opps .db-round-go { grid-column: 3; grid-row: 1; }
+}
+
+@media (max-width: 700px) {
+  .db.db--overview .db-page .db-head { position: relative; isolation: isolate; }
+  .db.db--overview .db-page .db-head__art {
+    position: absolute;
+    inset: 0 0 auto auto;
+    margin: 0;
+    height: 190px;
+    width: 100%;
+    pointer-events: none;
+  }
+  .db.db--overview .db-page .db-deadlines li {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 14px;
+  }
+  .db.db--overview .db-deadlines__text { min-width: 0; }
+  .db.db--overview .db-deadlines__text strong { white-space: normal; line-height: 1.4; }
+  .db.db--overview .db-deadlines li > .db-status { grid-column: 2; justify-self: start; }
+  .db.db--overview .db-page .db-mini-select { min-width: 0; max-width: 100%; }
+  .db.db--overview .db-page .db-mini-select select { max-width: 100%; min-height: 40px; }
+  .db.db--overview .db-page .db-panel:has(> :is(.db-line, .db-bars)) {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .db.db--overview .db-page .db-panel > :is(.db-line, .db-bars) { min-width: 380px; }
+  .db.db--overview .db-page :is(.db-line__tick, .db-bars__value) { font-size: calc((16px) * var(--gq-font-scale, 1)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .db.db--overview :is(.db-stat, .db-quick__item, .db-feed__row, .db-tasks__row) { animation: none; transition: none; }
+}

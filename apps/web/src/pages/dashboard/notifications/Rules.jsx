@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useRef, useState } from 'react'
 
 import Icon from '../../../components/common/Icon.jsx'
@@ -16,11 +17,11 @@ function Select({ value, options, onChange, label, pill }) {
     <label className={`nt-bselect${pill ? ` nt-bselect--${pill}` : ''}`}>
       <span>{value}</span>
       <Icon name="chevronDown" size={18} strokeWidth={2.2} />
-      <select value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
+      <StyledSelect value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
         {options.map((o) => (
           <option key={o}>{o}</option>
         ))}
-      </select>
+      </StyledSelect>
     </label>
   )
 }
@@ -73,7 +74,7 @@ export default function Rules() {
 
   return (
     <>
-      <TeamHead height={173} overlay="bellshield" titleSize={33} subSize={18} titleA="Notification" titleB="Rules" text="Create and manage automated notification rules to stay informed about critical trade events." />
+      <TeamHead height={173} overlay="bellshield" titleSize={40} subSize={18} titleA="Notification" titleB="Rules" text="Create and manage automated notification rules to stay informed about critical trade events." />
 
       <div className="ws-body tm-body">
         <StatTiles
@@ -111,7 +112,7 @@ export default function Rules() {
               <FilterSelect label="" value={channel} options={['All Channels', ...CHANNELS]} onChange={setChannel} />
               <FilterSelect label="" value={status} options={['All Statuses', 'Active', 'Paused']} onChange={setStatus} />
             </div>
-            <div className="nt-rtable">
+            <div className="nt-rtable nt-table-scroll" role="region" aria-label="Notification rules, scroll horizontally to view all columns" tabIndex={0}>
               <table>
                 <thead>
                   <tr>

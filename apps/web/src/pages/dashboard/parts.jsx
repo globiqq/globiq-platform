@@ -1,3 +1,4 @@
+import StyledSelect from '../../components/common/StyledSelect.jsx'
 import { Link } from 'react-router-dom'
 
 import Icon from '../../components/common/Icon.jsx'
@@ -96,11 +97,11 @@ export function MiniSelect({ value, options, onChange, label }) {
   return (
     <label className="db-mini-select">
       <span className="sr-only">{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
+      <StyledSelect value={value} onChange={(event) => onChange(event.target.value)}>
         {options.map((option) => (
           <option key={option}>{option}</option>
         ))}
-      </select>
+      </StyledSelect>
       <Icon name="chevronDown" size={14} />
     </label>
   )

@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
@@ -297,13 +298,13 @@ export default function RequestDetails() {
         <Dialog title="Assign Reviewer" onClose={() => setDialog(false)}>
           <form className="tm-dform" onSubmit={choose}>
             <DialogField label="Reviewer">
-              <select value={reviewer} onChange={(event) => setReviewer(event.target.value)}>
+              <StyledSelect value={reviewer} onChange={(event) => setReviewer(event.target.value)}>
                 {members
                   .filter((m) => m.status === 'Active')
                   .map((m) => (
                     <option key={m.id}>{m.name}</option>
                   ))}
-              </select>
+              </StyledSelect>
             </DialogField>
             <div className="tm-dform__actions">
               <button type="button" className="tm-btn tm-btn--outline tm-btn--neutral" onClick={() => setDialog(false)}>

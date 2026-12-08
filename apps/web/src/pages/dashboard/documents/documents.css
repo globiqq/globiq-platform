@@ -24,7 +24,7 @@
   padding-inline: 4px;
   background: none;
   color: var(--db-ink);
-  font-size: var(--db-readable-label, 16px);
+  font-size: calc((var(--db-readable-label, 16px)) * var(--gq-font-scale, 1));
   font-weight: 500;
 }
 
@@ -85,7 +85,7 @@
   flex: 1;
   justify-items: center;
   gap: 6px;
-  font-size: var(--db-readable-caption, 12.5px);
+  font-size: calc((var(--db-readable-caption, 12.5px)) * var(--gq-font-scale, 1));
   text-align: center;
   line-height: 1.2;
   animation: db-rise 0.5s var(--db-ease) var(--d, 0s) both;
@@ -96,7 +96,7 @@
   position: absolute;
   left: -6px;
   top: 12px;
-  font-size: 22px;
+  font-size: calc((22px) * var(--gq-font-scale, 1));
   color: var(--db-muted);
 }
 
@@ -170,18 +170,18 @@
 
 .dc-insights__list strong {
   display: block;
-  font-size: var(--db-readable-body, 15.5px);
+  font-size: calc((var(--db-readable-body, 15.5px)) * var(--gq-font-scale, 1));
   font-weight: 600;
 }
 
 .dc-insights__list small {
   display: block;
-  font-size: var(--db-readable-caption, 13px);
+  font-size: calc((var(--db-readable-caption, 13px)) * var(--gq-font-scale, 1));
   color: #3b3431;
 }
 
 .dc-insights__list em {
-  font-size: var(--db-readable-body, 15px);
+  font-size: calc((var(--db-readable-body, 15px)) * var(--gq-font-scale, 1));
   font-style: normal;
   font-weight: 600;
 }
@@ -206,7 +206,7 @@
   gap: 12px;
   margin-bottom: 8px;
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: calc((22px) * var(--gq-font-scale, 1));
   color: var(--db-maroon);
 }
 
@@ -215,7 +215,7 @@
 }
 
 .dc-human p {
-  font-size: var(--db-readable-body, 14.5px);
+  font-size: calc((var(--db-readable-body, 14.5px)) * var(--gq-font-scale, 1));
   line-height: 1.5;
 }
 
@@ -255,14 +255,14 @@
 
 .dc-steps strong {
   display: block;
-  font-size: var(--db-readable-body, 15.5px);
+  font-size: calc((var(--db-readable-body, 15.5px)) * var(--gq-font-scale, 1));
   font-weight: 600;
   color: var(--db-maroon);
 }
 
 .dc-steps small {
   display: block;
-  font-size: var(--db-readable-caption, 13px);
+  font-size: calc((var(--db-readable-caption, 13px)) * var(--gq-font-scale, 1));
 }
 
 .dc-steps__arrow {
@@ -316,14 +316,14 @@
 }
 
 .dc-drop strong {
-  font-size: var(--db-readable-label, 17px);
+  font-size: calc((var(--db-readable-label, 17px)) * var(--gq-font-scale, 1));
 }
 
 .dc-drop small {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: var(--db-readable-caption, 12.5px);
+  font-size: calc((var(--db-readable-caption, 12.5px)) * var(--gq-font-scale, 1));
   color: var(--db-muted);
 }
 
@@ -344,7 +344,7 @@
   gap: 8px;
   margin-bottom: 10px;
   font-family: var(--font-heading);
-  font-size: 19px;
+  font-size: calc((19px) * var(--gq-font-scale, 1));
   color: var(--db-green-2);
 }
 
@@ -352,7 +352,7 @@
   display: flex;
   gap: 10px;
   padding: 4px 0;
-  font-size: var(--db-readable-caption, 13.5px);
+  font-size: calc((var(--db-readable-caption, 13.5px)) * var(--gq-font-scale, 1));
 }
 
 .dc-guide li svg {
@@ -368,7 +368,7 @@
   border-radius: 12px;
   background: #eef2e1;
   color: var(--db-green-2);
-  font-size: var(--db-readable-body, 14px);
+  font-size: calc((var(--db-readable-body, 14px)) * var(--gq-font-scale, 1));
   font-weight: 600;
   animation: db-rise 0.4s var(--db-ease) both;
 }
@@ -379,7 +379,7 @@
   background: #eef2e1;
   color: var(--db-green-2);
   font-family: var(--font-body);
-  font-size: var(--db-readable-caption, 13px);
+  font-size: calc((var(--db-readable-caption, 13px)) * var(--gq-font-scale, 1));
   font-weight: 600;
 }
 
@@ -395,7 +395,7 @@
 .dc-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--db-readable-caption, 13.5px);
+  font-size: calc((var(--db-readable-caption, 13.5px)) * var(--gq-font-scale, 1));
 }
 
 .dc-table th {
@@ -435,7 +435,7 @@
 .dc-table--compact th,
 .dc-table--compact td {
   padding: 6px 8px;
-  font-size: var(--db-readable-caption, 13px);
+  font-size: calc((var(--db-readable-caption, 13px)) * var(--gq-font-scale, 1));
 }
 
 .dc-check {
@@ -465,7 +465,7 @@
 
 .dc-file small {
   display: block;
-  font-size: var(--db-readable-caption, 12px);
+  font-size: calc((var(--db-readable-caption, 12px)) * var(--gq-font-scale, 1));
   color: var(--db-muted);
 }
 
@@ -478,7 +478,7 @@
   border-radius: 4px 10px 4px 4px;
   background: linear-gradient(160deg, #e4423a, #b5241f);
   color: #fff;
-  font-size: var(--db-readable-caption, 9px);
+  font-size: calc((var(--db-readable-caption, 9px)) * var(--gq-font-scale, 1));
   font-weight: 800;
   letter-spacing: 0.04em;
   box-shadow: 0 3px 8px rgba(181, 36, 31, 0.3);
@@ -491,7 +491,7 @@
 }
 
 .dc-progress b {
-  font-size: var(--db-readable-caption, 13px);
+  font-size: calc((var(--db-readable-caption, 13px)) * var(--gq-font-scale, 1));
 }
 
 .dc-progress i,
@@ -553,7 +553,7 @@
 
 .dc-batch strong {
   font-family: 'DM Serif Display', var(--font-heading);
-  font-size: 40px;
+  font-size: calc((40px) * var(--gq-font-scale, 1));
   font-weight: 400;
   line-height: 1;
   color: var(--db-green-2);
@@ -561,7 +561,7 @@
 
 .dc-batch span:nth-child(2) {
   flex: 1;
-  font-size: var(--db-readable-body, 14px);
+  font-size: calc((var(--db-readable-body, 14px)) * var(--gq-font-scale, 1));
 }
 
 .dc-spinner {
@@ -596,7 +596,7 @@
   gap: 12px;
   padding: 8px 0;
   border-bottom: 1px solid #f4ece5;
-  font-size: var(--db-readable-body, 14px);
+  font-size: calc((var(--db-readable-body, 14px)) * var(--gq-font-scale, 1));
 }
 
 .dc-batch__steps li:last-child {
@@ -640,7 +640,7 @@
   align-items: center;
   gap: 12px;
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: calc((22px) * var(--gq-font-scale, 1));
   color: var(--db-maroon);
 }
 
@@ -655,7 +655,7 @@
 }
 
 .dc-review-card p {
-  font-size: var(--db-readable-body, 15px);
+  font-size: calc((var(--db-readable-body, 15px)) * var(--gq-font-scale, 1));
 }
 
 /* ---------- validation ---------- */
@@ -690,7 +690,7 @@
   gap: 8px;
   padding: 0 22px;
   border-left: 1px solid #ece2d9;
-  font-size: var(--db-readable-body, 15px);
+  font-size: calc((var(--db-readable-body, 15px)) * var(--gq-font-scale, 1));
   white-space: nowrap;
 }
 
@@ -700,7 +700,7 @@
 
 .dc-case__item--main {
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: calc((18px) * var(--gq-font-scale, 1));
   color: var(--db-maroon);
 }
 
@@ -712,7 +712,7 @@
   margin-left: auto;
   padding: 8px 18px;
   border-radius: 999px;
-  font-size: var(--db-readable-body, 15px);
+  font-size: calc((var(--db-readable-body, 15px)) * var(--gq-font-scale, 1));
   font-weight: 700;
 }
 
@@ -740,12 +740,12 @@
 
 .dc-doc strong {
   display: block;
-  font-size: var(--db-readable-label, 16px);
+  font-size: calc((var(--db-readable-label, 16px)) * var(--gq-font-scale, 1));
   font-weight: 600;
 }
 
 .dc-doc small {
-  font-size: var(--db-readable-caption, 12.5px);
+  font-size: calc((var(--db-readable-caption, 12.5px)) * var(--gq-font-scale, 1));
   color: var(--db-muted);
 }
 
@@ -761,7 +761,7 @@
 .dc-doc--add {
   min-width: 0;
   gap: 10px;
-  font-size: var(--db-readable-label, 16px);
+  font-size: calc((var(--db-readable-label, 16px)) * var(--gq-font-scale, 1));
   font-weight: 600;
 }
 
@@ -786,12 +786,12 @@
 }
 
 .dc-summary .db-donut__center strong {
-  font-size: 32px;
+  font-size: calc((32px) * var(--gq-font-scale, 1));
 }
 
 .dc-summary .db-donut__center small {
   max-width: 80px;
-  font-size: 13px;
+  font-size: calc((13px) * var(--gq-font-scale, 1));
   line-height: 1.2;
 }
 
@@ -804,12 +804,12 @@
   align-items: center;
   gap: 10px;
   padding: 5px 0;
-  font-size: var(--db-readable-body, 14.5px);
+  font-size: calc((var(--db-readable-body, 14.5px)) * var(--gq-font-scale, 1));
 }
 
 .dc-summary__side b {
   margin-left: auto;
-  font-size: var(--db-readable-label, 16px);
+  font-size: calc((var(--db-readable-label, 16px)) * var(--gq-font-scale, 1));
 }
 
 .dc-summary__side p {
@@ -827,7 +827,7 @@
   margin-top: 8px;
   padding: 10px 14px;
   border-radius: 999px;
-  font-size: var(--db-readable-label, 17px);
+  font-size: calc((var(--db-readable-label, 17px)) * var(--gq-font-scale, 1));
   font-weight: 700;
 }
 
@@ -845,7 +845,7 @@
   gap: 5px;
   padding: 3px 8px;
   border-radius: 6px;
-  font-size: var(--db-readable-caption, 12px);
+  font-size: calc((var(--db-readable-caption, 12px)) * var(--gq-font-scale, 1));
   font-weight: 600;
 }
 
@@ -865,7 +865,7 @@
   align-items: center;
   gap: 12px;
   padding: 8px 0;
-  font-size: var(--db-readable-body, 14px);
+  font-size: calc((var(--db-readable-body, 14px)) * var(--gq-font-scale, 1));
 }
 
 .dc-confidence em {
@@ -882,7 +882,7 @@
   align-items: center;
   gap: 10px;
   padding: 6px 0;
-  font-size: var(--db-readable-caption, 13.5px);
+  font-size: calc((var(--db-readable-caption, 13.5px)) * var(--gq-font-scale, 1));
 }
 
 .dc-checks .sr-tick {
@@ -909,11 +909,11 @@
 
 .dc-findings strong {
   display: block;
-  font-size: var(--db-readable-body, 15px);
+  font-size: calc((var(--db-readable-body, 15px)) * var(--gq-font-scale, 1));
 }
 
 .dc-findings small {
-  font-size: var(--db-readable-caption, 12.5px);
+  font-size: calc((var(--db-readable-caption, 12.5px)) * var(--gq-font-scale, 1));
 }
 
 .dc-findings em {
@@ -948,7 +948,7 @@
 
 .dc-human-actions .sr-btn {
   padding: 0 12px;
-  font-size: var(--db-readable-body, 14px);
+  font-size: calc((var(--db-readable-body, 14px)) * var(--gq-font-scale, 1));
 }
 
 .dc-decision {
@@ -959,7 +959,7 @@
   margin-top: 12px;
   padding: 10px 14px;
   border-radius: 12px;
-  font-size: var(--db-readable-caption, 13.5px);
+  font-size: calc((var(--db-readable-caption, 13.5px)) * var(--gq-font-scale, 1));
   font-weight: 600;
   animation: db-rise 0.4s var(--db-ease) both;
 }
@@ -985,7 +985,7 @@
   border-radius: 12px;
   background: #fffdfb;
   font: inherit;
-  font-size: var(--db-readable-body, 14px);
+  font-size: calc((var(--db-readable-body, 14px)) * var(--gq-font-scale, 1));
   resize: vertical;
 }
 
@@ -1005,7 +1005,7 @@
   padding: 8px 10px;
   border-radius: 10px;
   background: #f8f2ec;
-  font-size: var(--db-readable-caption, 13px);
+  font-size: calc((var(--db-readable-caption, 13px)) * var(--gq-font-scale, 1));
 }
 
 /* ---------- my documents ---------- */
@@ -1033,7 +1033,7 @@
   border-radius: 999px;
   background: #fffdfb;
   box-shadow: 0 2px 6px rgba(90, 40, 30, 0.06);
-  font-size: var(--db-readable-body, 14.5px);
+  font-size: calc((var(--db-readable-body, 14.5px)) * var(--gq-font-scale, 1));
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -1058,14 +1058,14 @@
   border: 0;
   background: none;
   color: var(--db-maroon);
-  font-size: var(--db-readable-body, 15px);
+  font-size: calc((var(--db-readable-body, 15px)) * var(--gq-font-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
 
 .dc-toolbar__upload {
   min-height: 46px;
-  font-size: var(--db-readable-label, 16px);
+  font-size: calc((var(--db-readable-label, 16px)) * var(--gq-font-scale, 1));
 }
 
 .dc-library {
@@ -1118,7 +1118,7 @@
 
 .dc-owner small {
   display: block;
-  font-size: var(--db-readable-caption, 12px);
+  font-size: calc((var(--db-readable-caption, 12px)) * var(--gq-font-scale, 1));
   color: var(--db-muted);
 }
 
@@ -1130,7 +1130,7 @@
   margin-top: 8px;
   padding: 12px 8px 0;
   border-top: 1px solid var(--db-line);
-  font-size: var(--db-readable-body, 14px);
+  font-size: calc((var(--db-readable-body, 14px)) * var(--gq-font-scale, 1));
 }
 
 .dc-pager > span:first-child {
@@ -1195,7 +1195,7 @@
 
 .dc-lsel__label {
   padding-left: 14px;
-  font-size: var(--db-readable-caption, 12px);
+  font-size: calc((var(--db-readable-caption, 12px)) * var(--gq-font-scale, 1));
   font-weight: 600;
   color: var(--db-muted);
 }
@@ -1264,7 +1264,7 @@
   display: flex;
   gap: 10px;
   max-width: 300px;
-  font-size: var(--db-readable-caption, 13px);
+  font-size: calc((var(--db-readable-caption, 13px)) * var(--gq-font-scale, 1));
   line-height: 1.4;
 }
 
@@ -1378,6 +1378,11 @@
   }
 }
 
+.db-tabs--many .db-tabs__tab {
+  padding-inline: 14px;
+  font-size: calc((14.5px) * var(--gq-font-scale, 1));
+}
+
 .dc-nowrap svg {
   display: inline-block;
   margin-right: 6px;
@@ -1388,7 +1393,7 @@
   min-height: 44px;
   white-space: normal;
   line-height: 1.2;
-  font-size: var(--db-readable-caption, 13.5px);
+  font-size: calc((var(--db-readable-caption, 13.5px)) * var(--gq-font-scale, 1));
 }
 
 .dc-status .db-legend span {

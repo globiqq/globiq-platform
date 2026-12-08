@@ -32,12 +32,14 @@ export default function ThreadDetails() {
   const [draft, setDraft] = useState('')
   const [toast, setToast] = useState('')
   const bottom = useRef(null)
+  const threadPanel = useRef(null)
 
   useEffect(() => {
     setMessages(THREAD_MESSAGES)
   }, [thread.id])
   useEffect(() => {
-    bottom.current?.scrollIntoView({ block: 'end' })
+    const messagesPanel = bottom.current?.parentElement
+    if (messagesPanel) messagesPanel.scrollTop = messagesPanel.scrollHeight
   }, [messages.length])
 
   const q = query.trim().toLowerCase()
@@ -58,7 +60,7 @@ export default function ThreadDetails() {
         overlay="bellshield"
         crumbs={[['Messages', '/dashboard/notifications/messages'], ['Conversation Details', '']]}
         noHome
-        titleSize={28}
+        titleSize={36}
         subSize={0}
         titleA={thread.title.split(' – ')[0]}
         titleB={thread.title.includes(' – ') ? `– ${thread.title.split(' – ').slice(1).join(' – ')}` : ''}
@@ -84,7 +86,11 @@ export default function ThreadDetails() {
             <ul className="nt-convlist nt-convlist--threads">
               {list.map((t) => (
                 <li key={t.id}>
-                  <Link to={`/dashboard/notifications/messages/thread/${t.id}`} className={`nt-conv nt-conv--thread${thread.id === t.id ? ' is-selected' : ''}`}>
+                  <Link to={`/dashboard/notifications/messages/thread/${t.id}`} onClick={() => {
+                    if (window.matchMedia('(max-width: 1099px)').matches) {
+                      requestAnimationFrame(() => threadPanel.current?.scrollIntoView({ block: 'start' }))
+                    }
+                  }} className={`nt-conv nt-conv--thread${thread.id === t.id ? ' is-selected' : ''}`}>
                     <span className="nt-conv__icon">
                       <Icon name={t.icon} size={26} strokeWidth={1.5} />
                     </span>
@@ -104,7 +110,7 @@ export default function ThreadDetails() {
             </ul>
           </section>
 
-          <section className="db-card nt-thread" style={{ '--d': '0.12s' }}>
+          <section ref={threadPanel} className="db-card nt-thread" style={{ '--d': '0.12s' }}>
             <header className="nt-thread__head">
               <span className="nt-conv__icon nt-conv__icon--big">
                 <Icon name={thread.icon} size={30} strokeWidth={1.5} />

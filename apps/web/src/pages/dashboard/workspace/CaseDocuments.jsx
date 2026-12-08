@@ -80,6 +80,7 @@ export default function CaseDocuments() {
             </button>
           }
         >
+          <div className="ws-table-wrap" role="region" aria-label="Case documents, scroll horizontally to view all columns" tabIndex={0}>
           <table className="ws-table ws-table--docs">
             <thead>
               <tr>
@@ -158,6 +159,7 @@ export default function CaseDocuments() {
               })}
             </tbody>
           </table>
+          </div>
           <input ref={inputRef} type="file" hidden accept=".pdf,.jpg,.jpeg,.png" onChange={(event) => (upload(event.target.files[0]), (event.target.value = ''))} />
         </WsPanel>
 

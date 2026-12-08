@@ -1,0 +1,43 @@
+/* Shared dimensions: switching modes changes only paint and transforms. */
+.db .db-mode {
+  position:relative; isolation:isolate; overflow:hidden; width:80px; height:37px;
+  padding:2px; cursor:pointer; border:1px solid #cbbcab; border-radius:999px;
+  background:#526e29; box-shadow:0 2px 5px #30201626;
+  transition:background-color .4s ease,border-color .4s ease;
+}
+.db .db-mode__track-icon { position:absolute; top:9px; width:18px; height:18px; pointer-events:none; transition:opacity .35s ease,transform .5s ease; }
+.db .db-mode__track-icon--sun { left:10px; color:#fff1b6; opacity:.3; }
+.db .db-mode__track-icon--moon { right:10px; color:#e7cc8c; opacity:.7; }
+.db .db-mode__thumb {
+  position:absolute; z-index:1; inset:2px auto auto 2px; width:31px; height:31px;
+  border-radius:50%; background:#fff7e5; box-shadow:0 2px 6px #0004;
+  transform:translateX(0); transition:transform .46s cubic-bezier(.22,1,.36,1),background-color .4s ease;
+}
+.db .db-mode__face { position:absolute; inset:6px; width:19px; height:19px; color:#bd8420; transition:opacity .26s ease,transform .46s cubic-bezier(.22,1,.36,1); }
+.db .db-mode__face--sun { opacity:1; transform:rotate(0) scale(1); }
+.db .db-mode__face--moon { opacity:0; transform:rotate(-80deg) scale(.45); }
+.db .db-mode[aria-checked='true'] { background:#141e29; border-color:#6e737c; }
+.db .db-mode[aria-checked='true'] .db-mode__thumb { transform:translateX(43px); background:#ffedb9; }
+.db .db-mode[aria-checked='true'] .db-mode__face--sun { opacity:0; transform:rotate(100deg) scale(.45); }
+.db .db-mode[aria-checked='true'] .db-mode__face--moon { opacity:1; transform:rotate(0) scale(1); }
+.db .db-mode[aria-checked='true'] .db-mode__track-icon--sun { opacity:.5; transform:rotate(90deg); }
+.db .db-mode[aria-checked='true'] .db-mode__track-icon--moon { opacity:.15; }
+.db .db-mode:focus-visible { outline:2px solid #a2c65c; outline-offset:4px; }
+@media (prefers-reduced-motion:reduce) { .db .db-mode,.db .db-mode * { transition:none; } }
+
+/* Small-screen menu button (opens the sidebar). */
+.db .db-top .db-top__menu { flex:none; padding:0; background:#fff7ea; border:1px solid #d9c4ac; color:#7a1028; box-shadow:0 2px 6px #30201622; }
+.db .db-top .db-top__menu svg { display:block; width:24px; height:24px; }
+.db .db-top .db-top__menu:focus-visible { outline:2px solid #a2c65c; outline-offset:2px; }
+html[data-theme='dark'] .db .db-top .db-top__menu { background:linear-gradient(#14282d,#010e13); border-color:#8b9995; color:#ffe287; box-shadow:inset 0 1px #ffffff12,0 2px 6px #0005; }
+
+/* Keep the mode switch on phones, in a compact size. */
+@media (max-width:640px) {
+  .db .db-main .db-top .db-top__tools .db-mode { display:block; flex:none; width:58px; min-width:58px; height:30px; min-height:30px; }
+  .db .db-top .db-mode__thumb { width:24px; height:24px; }
+  .db .db-top .db-mode__face { inset:4px; width:16px; height:16px; }
+  .db .db-top .db-mode__track-icon { top:7px; width:14px; height:14px; }
+  .db .db-top .db-mode__track-icon--sun { left:7px; }
+  .db .db-top .db-mode__track-icon--moon { right:7px; }
+  .db .db-top .db-mode[aria-checked='true'] .db-mode__thumb { transform:translateX(28px); }
+}

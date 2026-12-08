@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -107,14 +108,14 @@ export default function InviteMember() {
                   <Icon name="workflow" size={20} strokeWidth={1.5} />
                   <span className={form.department ? '' : 'is-empty'}>{form.department || 'Select department or team'}</span>
                   <Icon name="chevronDown" size={18} strokeWidth={2} />
-                  <select value={form.department} onChange={(event) => set('department')(event.target.value)} aria-label="Department or team">
+                  <StyledSelect value={form.department} onChange={(event) => set('department')(event.target.value)} aria-label="Department or team">
                     <option value="" disabled>
                       Select department or team
                     </option>
                     {DEPARTMENTS.map((d) => (
                       <option key={d}>{d}</option>
                     ))}
-                  </select>
+                  </StyledSelect>
                 </span>
                 {errors.department && <em className="ws-error">{errors.department}</em>}
               </label>
@@ -126,14 +127,14 @@ export default function InviteMember() {
                   <Icon name="layers" size={20} strokeWidth={1.5} />
                   <span className={form.role ? '' : 'is-empty'}>{form.role || 'Select a role'}</span>
                   <Icon name="chevronDown" size={18} strokeWidth={2} />
-                  <select value={form.role} onChange={(event) => set('role')(event.target.value)} aria-label="Role">
+                  <StyledSelect value={form.role} onChange={(event) => set('role')(event.target.value)} aria-label="Role">
                     <option value="" disabled>
                       Select a role
                     </option>
                     {roleNames.map((r) => (
                       <option key={r}>{r}</option>
                     ))}
-                  </select>
+                  </StyledSelect>
                 </span>
               </label>
             </div>

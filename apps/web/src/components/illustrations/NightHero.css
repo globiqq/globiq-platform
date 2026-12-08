@@ -1,0 +1,124 @@
+.hero__night-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: #08101b;
+  pointer-events: none;
+}
+
+.hero__night-image {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  width: 100%;
+  height: max(100%, calc(100cqw * 860 / 1024));
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero__rising-moon {
+  position: absolute;
+  left: 81%;
+  top: clamp(16%, calc(100cqh - min(100cqh, 51.07cqw) * .67), 46%);
+  width: min(7.23cqw, 14.15cqh);
+  aspect-ratio: 1;
+}
+
+.hero__moon-x,
+.hero__moon-y {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__moon-x {
+  animation: public-moon-x 3.8s cubic-bezier(.3, .1, .2, 1) both;
+}
+
+.hero__moon-y {
+  animation: public-moon-y 3.8s cubic-bezier(.16, .84, .34, 1) both;
+}
+
+.hero__moon-y img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 7px rgb(255 230 190 / .7));
+}
+
+.hero__moon-glow {
+  position: absolute;
+  inset: -85%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 220 170 / .4) 18%, rgb(255 170 130 / .16) 33%, rgb(190 70 90 / .07) 50%, transparent 68%);
+}
+
+@keyframes public-moon-x {
+  from { transform: translateX(-90%); }
+}
+
+@keyframes public-moon-y {
+  from { transform: translateY(210%) scale(.7) rotate(-24deg); opacity: 0; }
+  30% { opacity: .75; }
+}
+
+/* The 404 numeral is part of the nighttime illustration. */
+html[data-public-site] .hero[data-night-scene='404'] .nf-404 {
+  visibility: hidden;
+}
+
+@media (max-width: 899px) {
+  .hero__night-image {
+    height: max(57%, min(135vw, 640px));
+  }
+
+  .hero--left .hero__night-image {
+    object-position: 76% bottom;
+  }
+
+  .hero__rising-moon {
+    left: 78%;
+    top: 59%;
+    width: 14%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__moon-x,
+  .hero__moon-y {
+    animation: none;
+  }
+}
+
+/* Artwork and text share the reference's 1024-wide coordinate system. */
+@media(min-width:900px){
+.public-site .hero[data-night-scene]{--h:var(--hh);--k:1;--navb:calc(160 * min(1px,100vw / 1440));height:min(100svh,calc(var(--navb) + 10px + (var(--h) - var(--y0) * var(--k)) * 100vw / 1024));min-height:0;padding:0;container-type:size}
+html[data-theme='dark'] .public-site .hero[data-night-scene]{--h:var(--hn);--k:var(--yk)}
+.public-site .hero[data-night-scene='home']{height:100svh;min-height:480px}
+.public-site .hero[data-night-scene] .hero__night-art{--sx:calc(100cqw / 1024);--A:clamp(calc(var(--h) * var(--sx) * .86),max(min(100cqh,var(--h) * var(--sx)),calc(100cqh + var(--y0) * var(--k) * var(--sx) - var(--navb) - 10px)),calc(var(--h) * var(--sx)))}
+.public-site .hero[data-night-scene] .hero__night-image{height:calc(var(--A) * 860 / var(--h));object-fit:fill}
+.public-site .hero[data-night-scene] .hero__content{--sx:calc(100cqw / 1024);--A:clamp(calc(var(--h) * var(--sx) * .86),min(100cqh,var(--h) * var(--sx)),calc(var(--h) * var(--sx)));--u:min(calc(var(--A) / var(--h)),calc((100cqh - var(--navb)) / (var(--h) - var(--y0) * var(--k))));--base:calc(100cqh - var(--h) * var(--u));position:absolute;inset:0;width:100%;max-width:none;margin:0;padding:0;display:block}
+.public-site .hero[data-night-scene] .hero__content > *{position:absolute;left:50%;translate:-50% 0;margin:0}
+.public-site .hero[data-night-scene] .hero__tag{top:calc(var(--base) + (var(--badge-y) * var(--k) - 15) * var(--u))}
+.public-site .hero[data-night-scene] .hero__title{top:calc(var(--base) + (var(--title-y) * var(--k) - var(--title-lh) / 2) * var(--u));font-size:calc((calc(var(--title-lh) * .94 * var(--u))) * var(--gq-font-scale, 1));line-height:1.08;width:max-content;max-width:94%}
+.public-site .hero[data-night-scene] .hero__text{top:calc(var(--base) + (var(--lede-y) * var(--k) - 10) * var(--u));font-size:calc((clamp(13px,1.42vw,21px)) * var(--gq-font-scale, 1));max-width:72%;width:calc(680 * var(--u))}
+.public-site .hero[data-night-scene] .hero__actions{top:calc(var(--base) + (var(--actions-y) * var(--k)) * var(--u))}
+.public-site .hero[data-night-scene] .ask-bar-wrap{top:calc(var(--base) + (var(--search-y) * var(--k) - 24) * var(--u));width:62%}
+.public-site .hero[data-night-scene] .hero__meta{top:calc(var(--base) + var(--meta-y) * var(--k) * var(--u))}
+.public-site .hero[data-night-scene] .hero__underline{display:none}
+.public-site .hero--left[data-night-scene] .hero__content > *{left:4.3%;translate:0 0;text-align:left}
+.public-site .hero--left[data-night-scene] .hero__text{max-width:48%}
+}
+
+@media(max-width:899px){
+.public-site .hero[data-night-scene]{display:flex;flex-direction:column;height:auto;min-height:0;padding-top:var(--header-height)}
+.public-site .hero[data-night-scene] .hero__content{order:1;flex:none;gap:14px;align-items:center;position:relative;width:100%;max-width:none;margin:0;padding:14px 18px 6px;text-align:center}
+.public-site .hero[data-night-scene] .hero__content > *{margin:0;max-width:100%}
+.public-site .hero[data-night-scene] .hero__night-art{order:2;position:relative;inset:auto;z-index:0;flex:0 0 clamp(190px,50vw,340px);width:100%;mask-image:linear-gradient(transparent,#000 16%)}
+.public-site .hero[data-night-scene] .hero__night-image{height:max(100%,min(135vw,640px));max-width:none}
+.public-site .hero[data-night-scene=home]{min-height:100svh}
+.public-site .hero[data-night-scene=home] .hero__night-art{flex-grow:1}
+.public-site .hero[data-night-scene] .hero__rising-moon{top:30%}
+}

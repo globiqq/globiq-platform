@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -22,11 +23,11 @@ function LabeledSelect({ label, icon, value, options, onChange }) {
         <Icon name={icon} size={20} strokeWidth={1.7} />
         <span>{value}</span>
         <Icon name="chevronDown" size={16} />
-        <select value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
+        <StyledSelect value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
           {options.map((option) => (
             <option key={option}>{option}</option>
           ))}
-        </select>
+        </StyledSelect>
       </label>
     </div>
   )
@@ -111,7 +112,7 @@ export default function ReviewHistory() {
           </button>
         </header>
 
-        <div className="dc-table-wrap">
+        <div className="dc-table-wrap" role="region" aria-label="Review history, scroll horizontally to view all columns" tabIndex={0}>
           <table className="dc-table dc-table--history">
             <thead>
               <tr>

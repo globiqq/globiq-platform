@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 
 
+import ThemeToggle from '../../../components/theme/ThemeToggle.jsx'
+
 import { CheckIcon, UserIcon } from '../AuthIcons.jsx'
 import { LanguageMenu } from '../AuthTopBar.jsx'
 import { AuthContext } from '../authContext.jsx'
@@ -12,6 +14,7 @@ import { ONB_TEXT } from './onboardText.js'
 import '../auth.css'
 import './onboarding.css'
 import '../forms.css'
+import '../night-reference.css'
 
 // ------------------------------------------------------------
 // Frame of the pages after sign up:
@@ -118,6 +121,7 @@ export default function OnboardLayout() {
           </Link>
 
           <div className="onb-header__tools">
+            <div className="au-theme"><ThemeToggle /></div>
             <LanguageMenu />
 
             <Link to="/sign-in" className="onb-signin">

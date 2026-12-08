@@ -1,7 +1,10 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useState } from 'react'
 
 import Flag from '../../../components/common/Flag.jsx'
 import Icon from '../../../components/common/Icon.jsx'
+import Picture from '../../../components/common/Picture.jsx'
+import { useTheme } from '../../../context/ThemeContext.jsx'
 
 import { FILTERS } from './searchData.js'
 
@@ -21,9 +24,11 @@ export function Verified({ size = 22 }) {
 
 // Round company logo (logo picture, or a fruit photo for companies without one)
 export function CompanyLogo({ src, size = 64, square = false }) {
+  const { isDark } = useTheme()
+  const image = isDark && src === '/img/profile-logo.png' ? '/img/public-night/profile-logo-night.webp' : src
   return (
     <span className={`sr-logo${square ? ' sr-logo--square' : ''}`} style={{ width: size, height: size }}>
-      <img src={src} alt="" draggable="false" />
+      <Picture src={image} alt="" sizes={`${size}px`} style={src.endsWith('.png') ? { objectFit: 'contain', padding: '10%' } : undefined} />
     </span>
   )
 }
@@ -110,12 +115,12 @@ export function SearchBox({ query, onQuery, onSubmit, filters, onFilter, withLab
               {withLabels ? `${filter.short || filter.label}: ${filters[filter.id] || 'Any'}` : filters[filter.id] || filter.label}
             </span>
             <Icon name="chevronDown" size={16} />
-            <select value={filters[filter.id] || ''} onChange={(event) => onFilter(filter.id, event.target.value)} aria-label={filter.label}>
+            <StyledSelect value={filters[filter.id] || ''} onChange={(event) => onFilter(filter.id, event.target.value)} aria-label={filter.label}>
               <option value="">{`Any ${filter.label.toLowerCase()}`}</option>
               {filter.options.map((option) => (
                 <option key={option}>{option}</option>
               ))}
-            </select>
+            </StyledSelect>
           </label>
         ))}
       </div>

@@ -42,7 +42,7 @@
 }
 
 .use-case__title {
-  font-size: 1.3rem;
+  font-size: calc((1.3rem) * var(--gq-font-scale, 1));
   color: var(--heading-maroon);
 }
 
@@ -50,7 +50,7 @@
   padding-left: 22px;
   border-left: 1px solid var(--border-strong);
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: calc((0.95rem) * var(--gq-font-scale, 1));
 }
 
 .use-case__arrow {

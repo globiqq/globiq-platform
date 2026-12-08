@@ -93,3 +93,76 @@
     clip-path: inset(0 0 0 0);
   }
 }
+
+html[data-public-site][data-theme='dark'] .route-loader--night {
+  background: radial-gradient(ellipse at 48% 45%, #28151e, #0c1016 53%, #05080d);
+  animation: public-night-overlay var(--rl-ms) ease-out both;
+}
+
+html[data-public-site][data-theme='dark'] .route-loader--night .route-loader__logo {
+  animation: public-night-logo 420ms ease-out both;
+}
+
+html[data-public-site][data-theme='dark'] .route-loader--night .route-loader__fill {
+  animation-duration: calc(var(--rl-ms) * 0.55);
+  animation-delay: 35ms;
+}
+
+html[data-public-site][data-theme='dark'] .page .page-enter {
+  animation: public-night-page 450ms ease backwards;
+}
+
+html[data-public-site][data-theme='dark'] .page .hero__content > * {
+  animation: public-night-hero 700ms ease-out 100ms backwards;
+}
+
+/* Fall back to visible content until the scroll observer registers a unit. */
+html[data-public-site][data-theme='dark'] .page .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html[data-public-site][data-theme='dark'] .page [data-public-reveal='wait'] {
+  opacity: 0;
+}
+
+html[data-public-site][data-theme='dark'] .page [data-public-reveal='in'] {
+  animation: public-night-rise 700ms ease-out var(--public-reveal-delay, 0ms) backwards;
+}
+
+@keyframes public-night-overlay {
+  0%, 54% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes public-night-logo {
+  from { opacity: 0.6; transform: translateY(5px); }
+}
+
+@keyframes public-night-page {
+  from { opacity: 0.001; }
+}
+
+@keyframes public-night-hero {
+  from { opacity: 0; translate: 0 10px; }
+}
+
+@keyframes public-night-rise {
+  from { opacity: 0; translate: 0 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-public-site][data-theme='dark'] .route-loader--night { display: none; }
+  html[data-public-site][data-theme='dark'] .page :is(.page-enter, .hero__content > *, [data-public-reveal]) {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media print {
+  html[data-public-site][data-theme='dark'] .page [data-public-reveal] {
+    animation: none;
+    opacity: 1;
+  }
+}

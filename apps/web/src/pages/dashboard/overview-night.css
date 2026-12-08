@@ -1,0 +1,87 @@
+/* The four Overview pages share the supplied midnight navy / burgundy palette. */
+html[data-theme='dark'] .db.db--overview {
+  --db-bg: #030d14; --db-card: #09131c; --db-ink: #f6f3ef; --db-muted: #d1d4d7;
+  --db-line: #29343e; --db-maroon: #ec2949; --db-maroon-2: #ff6c78;
+  --db-green: #a8d449; --db-green-2: #c3e878;
+  --overview-gold: #f2d7a5; --db-chart-line: #b6e35f;
+  --db-chart-4d7326: #638c1a; --db-chart-5f8f33: #82ac27;
+  --db-chart-f2b225: #ffc500; --db-chart-8a1630: #c90031; --db-chart-c9c4bf: #919498;
+  background: #030d14;
+}
+html[data-theme='dark'] .db.db--overview .db-main { background: radial-gradient(ellipse at 70% 65%,#0b1a26,#030d14 75%); }
+html[data-theme='dark'] .db.db--overview .db-main .db-page { background: transparent; color: #f6f3ef; }
+html[data-theme='dark'] .db.db--overview .db-main .db-top { background: linear-gradient(110deg,#050b10,#020f18); border-color: #45515a; box-shadow: 0 3px 14px #0005; }
+html[data-theme='dark'] .db.db--overview .db-top .db-top__title { color: #f5f0eb; }
+html[data-theme='dark'] .db.db--overview .db-top .db-tabs { background: linear-gradient(#131c24,#071019); box-shadow: inset 0 1px #ffffff12,0 4px 10px #0005; }
+html[data-theme='dark'] .db.db--overview .db-top .db-tabs__tab { color: #f5f1ed; }
+html[data-theme='dark'] .db.db--overview .db-top .db-tabs__tab.is-active { background: linear-gradient(#ac1739,#710b24); border-color: #ed5370; color: #fff; box-shadow: inset 0 1px #ffacb83d,0 3px 8px #0006; }
+.db-globe__route { display: none; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head { background: transparent; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head__title { color: #f8f4ef; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head__title em { color: #eb2948; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head__sub { color: #e0e3e4; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head__icon { color: #ef2949; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head__bar { background: #93c239; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head:has(.db-wave) .db-head__bar { background: #e59f22; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head .db-head__art {
+  background: url('/img/hero-explore-night.webp') right center / cover no-repeat;
+  opacity: 1;
+}
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head .db-head__art > * { visibility: hidden; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-card {
+  background: linear-gradient(150deg,#15212c99,#071119 65%,#0a151d); border-top-color: #737e8a99;
+  box-shadow: inset 0 1px #ffffff09,0 7px 20px #0006;
+}
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-panel__title,.db-section-title) { color: var(--overview-gold); }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-panel__title,.db-section-title) svg { color: #ee294b; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-panel__head { border-color: #33404a; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-stat__label,.db-stat__value,.db-donut__center,.db-legend,.db-legend b) { color: #f6f3ef; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-tone--green { color: #bce36e; background: radial-gradient(at 30% 15%,#4a642c,#14260f); }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-tone--maroon { color: #ffd3b2; background: radial-gradient(at 30% 15%,#7c2635,#360c1e); }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-tone--gold { color: #f6d16c; background: radial-gradient(at 30% 15%,#73501d,#271b11); }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-chip--green,.db-status--green,.db-priority--low) { background: #1d3014; color: #c5e77b; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-chip--maroon,.db-status--maroon,.db-priority--high) { background: #430f20; color: #ff8b8b; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-chip--gold,.db-status--gold,.db-priority--medium) { background: #35250d; color: #ffd16a; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-status--violet { background: #2b2141; color: #e1d0ff; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-status--blue { background: #0f293e; color: #c9e6ff; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-status--grey,.db-status--neutral) { background: #30343a; color: #ece9e5; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-mini-select,.db-filter,.db-search,.db-task-filters select) { background: linear-gradient(#18212a,#071018); color: #f4f0eb; border-color: #5b626c; box-shadow: 0 2px 5px #0005; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-mini-select,.db-filter,.db-search) select { background: transparent; color: #f4f0eb; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-mini-select,.db-filter) > svg { color: #ff8567; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-quick__item.is-primary { background: linear-gradient(120deg,#bd193a,#72091f); border-color: #ed5470; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-quick__item :is(strong,small) { color: #f4f1eb; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-quick__go,.db-round-go) { background: #14212b; color: #f3d6a5; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-quick__item.is-primary .db-quick__go { background: #ffe3ae; color: #8b0a25; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-feed__row,.db-tasks__row,.db-timeline__row,.db-checklist li,.db-deadlines li,.db-opps li,.db-ai__alerts li) { border-color: #253039; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-feed__main,.db-tasks__main,.db-timeline__text,.db-opps__text,.db-deadlines__text) strong { color: #f5f3ee; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-feed__main,.db-tasks__main,.db-timeline__text,.db-opps__text,.db-deadlines__text) small { color: #cbd2d8; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-feed__time,.db-timeline__time,.db-tasks__due,.db-checklist__title) { color: #f0efed; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-avatar { color: #fff0e8; background: linear-gradient(135deg,#8a3c3b,#461a24); }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-act-icon--ok { background: #1b3212; color: #c1e676; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-act-icon--warn { background: #49320c; color: #ffcf40; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-act-icon--case,.db-act-icon--team,.db-act-icon--alert) { background: #421021; color: #ffc2a1; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-check { background: #071018; border-color: #aeb8bf; box-shadow: inset 0 2px 4px #0008; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page input:checked + .db-check { background: linear-gradient(#8cba45,#4b711f); color: #fff; border-color: #9fce5a; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-text--gold { color: #ffcb4b; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-text--maroon { color: #ff6d79; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-text--green { color: #b8df66; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-panel__link { color: #bfe95d; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-ai__list li::before { background: #8cb52b; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-line__grid { stroke: #35414c; stroke-opacity: .65; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-line__tick,.db-bars__value) { fill: #f0f1ed; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-line__path { stroke: #b5e05a; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-line__dot { fill: #d9f78e; stroke: #638b29; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-line__bubble rect { fill: #4b771e; stroke: #8bbd35; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-donut svg > circle:first-child { stroke: #343b43; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-ai__box { background: #07121b; border-color: #29353e; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-ai__box--green h4 { background: #22341d; color: #c4e77d; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page .db-ai__box--rose h4 { background: #351d2a; color: #f6d6a4; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-ai__alerts a,.db-opps a):hover { background: #15232e; }
+html[data-theme='dark'] .db.db--overview .db-main .db-page :is(.db-feed__row,.db-tasks__row):hover { background: #11212c; }
+html[data-theme='dark'] .db.db--overview .db-main > .db-foot path:first-child { fill: #091723; stroke: #53626d; stroke-width: 1; }
+html[data-theme='dark'] .db.db--overview .db-main > .db-foot path:nth-child(2) { fill: #300a17; stroke: #c38d90; stroke-width: 1; }
+html[data-theme='dark'] .db.db--overview .db-main > .db-foot path:last-child { fill: #344e24; stroke: #ead4ae; stroke-width: 1; }
+@media (max-width: 700px) {
+  html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head .db-head__art { opacity: .34; }
+  html[data-theme='dark'] .db.db--overview .db-main .db-page .db-head__text { text-shadow: 0 2px 9px #030d14; }
+}

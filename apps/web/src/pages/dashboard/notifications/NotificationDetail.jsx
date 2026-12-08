@@ -44,7 +44,7 @@ export default function NotificationDetail() {
 
   return (
     <>
-      <TeamHead height={190} overlay="shield" titleSize={n.mismatch ? 31 : 30} subSize={17.5} back={['Back to Notification Center', '/dashboard/notifications']} titleA={headA} titleB={headB} text={n.mismatch ? 'A mismatch was found between Commercial Invoice INV-88421 and Packing List PL-88421 for shipment SHP-88421.' : n.text} />
+      <TeamHead height={190} overlay="shield" titleSize={37} subSize={17.5} back={['Back to Notification Center', '/dashboard/notifications']} titleA={headA} titleB={headB} text={n.mismatch ? 'A mismatch was found between Commercial Invoice INV-88421 and Packing List PL-88421 for shipment SHP-88421.' : n.text} />
 
       <div className="ws-body tm-body">
         <div className="db-card nt-metabar" style={{ '--d': '0.06s' }}>
@@ -78,6 +78,7 @@ export default function NotificationDetail() {
             <p>{n.mismatch ? 'Key data in Commercial Invoice INV-88421 does not match the corresponding values in Packing List PL-88421 for shipment SHP-88421. Please review the differences below.' : n.summary}</p>
 
             {n.mismatch ? (
+              <div className="nt-table-scroll" role="region" aria-label="Document differences, scroll horizontally to view all columns" tabIndex={0}>
               <table className="nt-diff">
                 <thead>
                   <tr>
@@ -118,6 +119,7 @@ export default function NotificationDetail() {
                   </tr>
                 </tbody>
               </table>
+              </div>
             ) : (
               <ul className="nt-bullets">
                 {n.findings.map((f) => (

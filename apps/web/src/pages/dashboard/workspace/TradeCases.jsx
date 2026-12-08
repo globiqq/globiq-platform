@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
@@ -19,11 +20,11 @@ function FilterSelect({ label, value, options, onChange }) {
       <span className="ws-filter__box">
         {value}
         <Icon name="chevronDown" size={16} strokeWidth={2.2} />
-        <select value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
+        <StyledSelect value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
           {options.map((option) => (
             <option key={option}>{option}</option>
           ))}
-        </select>
+        </StyledSelect>
       </span>
     </label>
   )
@@ -121,7 +122,7 @@ export default function TradeCases() {
       </div>
 
       <WsPanel icon="list" title="My Trade Cases" sub="An organized view of your company's international trade activity." className="ws-cases" delay={0.3}>
-        <div className="ws-table-wrap">
+        <div className="ws-table-wrap" role="region" aria-label="Trade cases, scroll horizontally to view all columns" tabIndex={0}>
           <table className="ws-table ws-table--cases">
             <thead>
               <tr>

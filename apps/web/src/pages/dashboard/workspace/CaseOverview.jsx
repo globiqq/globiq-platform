@@ -96,7 +96,8 @@ export default function CaseOverview() {
           </WsPanel>
 
           <WsPanel icon="fileText" title="Case Documents" delay={0.26}>
-            <table className="ws-table ws-table--mini">
+            <div className="ws-table-wrap" role="region" aria-label="Case documents overview, scroll horizontally to view all columns" tabIndex={0}>
+          <table className="ws-table ws-table--mini">
               <thead>
                 <tr>
                   <th>Document Name</th>
@@ -136,6 +137,7 @@ export default function CaseOverview() {
                 ))}
               </tbody>
             </table>
+          </div>
           </WsPanel>
         </div>
 

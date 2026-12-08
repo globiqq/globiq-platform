@@ -1,4 +1,6 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useRef, useState } from 'react'
+import { useTheme } from '../../../context/ThemeContext.jsx'
 
 import Icon from '../../../components/common/Icon.jsx'
 import { Toast, WsHead, WsPanel } from '../workspace/wsParts.jsx'
@@ -41,6 +43,8 @@ function Labeled({ label, required, icon, children, error }) {
 // Settings -> My Profile
 // ------------------------------------------------------------
 export default function SettingsProfile() {
+  const { appearance, setTheme } = useTheme()
+  const themeLabel = THEMES[{ light: 0, dark: 1, system: 2 }[appearance.theme]]
   const [saved, setSaved] = usePersist('globiq-profile', PROFILE_DEFAULT)
   const [form, setForm] = useState(saved)
   const [editing, setEditing] = useState(false)
@@ -213,11 +217,11 @@ export default function SettingsProfile() {
                   <span className="pf-select">
                     {form.department}
                     <Icon name="chevronDown" size={20} strokeWidth={2} />
-                    <select value={form.department} onChange={set('department')} disabled={readonly} aria-label="Department">
+                    <StyledSelect value={form.department} onChange={set('department')} disabled={readonly} aria-label="Department">
                       {DEPARTMENTS.map((d) => (
                         <option key={d}>{d}</option>
                       ))}
-                    </select>
+                    </StyledSelect>
                   </span>
                 </Labeled>
                 <Labeled label="Location" icon="pin">
@@ -274,28 +278,28 @@ export default function SettingsProfile() {
                     <label className="pf-select pf-select--box">
                       {saved.language}
                       <Icon name="chevronDown" size={20} strokeWidth={2} />
-                      <select value={saved.language} onChange={(event) => (setSaved({ language: event.target.value }), setForm((f) => ({ ...f, language: event.target.value })), setToast('Language preference saved.'))} aria-label="Language">
+                      <StyledSelect value={saved.language} onChange={(event) => (setSaved({ language: event.target.value }), setForm((f) => ({ ...f, language: event.target.value })), setToast('Language preference saved.'))} aria-label="Language">
                         {LANGUAGES.map((l) => (
                           <option key={l}>{l}</option>
                         ))}
-                      </select>
+                      </StyledSelect>
                     </label>
                   </li>
                   <li>
                     <Icon name="lightning" size={28} strokeWidth={1.4} />
                     <strong>Theme</strong>
                     <label className="pf-select pf-select--box">
-                      {THEMES[0]}
+                      {themeLabel}
                       <Icon name="chevronDown" size={20} strokeWidth={2} />
-                      <select
-                        value={THEMES[0]}
-                        onChange={() => setToast('Dark mode will be available soon. Daytime stays on for now.')}
+                      <StyledSelect
+                        value={themeLabel}
+                        onChange={event => { setTheme(['light', 'dark', 'system'][THEMES.indexOf(event.target.value)]); setToast('Theme saved on this device.') }}
                         aria-label="Theme"
                       >
                         {THEMES.map((t) => (
                           <option key={t}>{t}</option>
                         ))}
-                      </select>
+                      </StyledSelect>
                     </label>
                   </li>
                   <li>

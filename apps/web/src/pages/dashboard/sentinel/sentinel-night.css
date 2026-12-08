@@ -1,0 +1,48 @@
+/* Night palette for SentinelX, matched to the design images. */
+html[data-theme='dark'] .db.db--sentinel .db-main { background:radial-gradient(at 68% 70%,#082124,#010b11 72%); }
+html[data-theme='dark'] .db.db--sentinel .db-main .db-page { background:transparent; color:#fff8eb; }
+html[data-theme='dark'] .db.db--sentinel .db-main .db-top { background:#020c11; border-color:#9b876299; }
+html[data-theme='dark'] .db.db--sentinel .db-main .db-tabs { background:#06151b; border-color:#3b4e54; }
+html[data-theme='dark'] .db.db--sentinel .db-main .db-tabs__tab { color:#faf4e9; }
+html[data-theme='dark'] .db.db--sentinel .db-main .db-tabs__tab.is-active { background:linear-gradient(#f51b41,#9d001f 60%,#750015); color:#fff9e8; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-head { background:transparent; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-head__title { color:#ffe18b; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-head__title em { color:#fa2445; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-head p { color:#fbf8ec; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-head__art { opacity:1; clip-path:none; background:var(--sx-art) right center / cover no-repeat; -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%); mask-image:linear-gradient(90deg,transparent,#000 14%); }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-head__art > *, html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-head__art::after { visibility:hidden; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-card, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-workflow, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-alert-preview nav { background:linear-gradient(155deg,#14262b,#031318 45%,#010c11); border-color:#9aa59a66; color:#fff8eb; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx h3, html[data-theme='dark'] .db.db--sentinel .db-main .sx h4, html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-panel__title, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-actions h3 { color:#ffe18b; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx p, html[data-theme='dark'] .db.db--sentinel .db-main .sx li, html[data-theme='dark'] .db.db--sentinel .db-main .sx td, html[data-theme='dark'] .db.db--sentinel .db-main .sx dd, html[data-theme='dark'] .db.db--sentinel .db-main .sx strong, html[data-theme='dark'] .db.db--sentinel .db-main .sx label, html[data-theme='dark'] .db.db--sentinel .db-main .sx legend, html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-stat { color:#fff8eb; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx small, html[data-theme='dark'] .db.db--sentinel .db-main .sx time, html[data-theme='dark'] .db.db--sentinel .db-main .sx dt { color:#c9d6d1; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx th { background:#0a1c22; color:#ffe286; border-color:#35494b; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx td, html[data-theme='dark'] .db.db--sentinel .db-main .sx li, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-lines li, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-alert-list li, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-builder nav, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-builder fieldset { border-color:#35494b; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx tr.selected { background:#2a1019; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-facts { background:#041419; border-color:#71878155; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx button, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-actions a, html[data-theme='dark'] .db.db--sentinel .db-main .sx input:not([type=checkbox]), html[data-theme='dark'] .db.db--sentinel .db-main .sx select, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-builder-buttons button { background:#07151a; border-color:#8d9a8877; color:#fff3d6; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx input::placeholder { color:#b9c7c2; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-actions a:first-of-type, html[data-theme='dark'] .db.db--sentinel .db-main .sx form button, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-status-tabs button[aria-pressed=true], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-builder-buttons .sx-primary { background:linear-gradient(#e0183a,#8d001b); border-color:#ff647c; color:#fff9e5; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-workflow .sx-actions button:first-child { background:linear-gradient(#4a7000,#1d3a00); border-color:#a9c92a; color:#f3ffd0; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx td button { background:transparent; border:0; color:#fff8eb; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-alert-preview nav button, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-builder nav button { background:transparent; border-color:transparent; color:#fff8eb; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-alert-preview nav button[aria-pressed=true], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-builder nav button[aria-pressed=true] { background:#1d3a05; color:#e4ff97; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-panel > a, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-text-link, html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-link, html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-panel__link { color:#c9f023; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Open], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Enforced], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Verified], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Resolved], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-avatar, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-gauge span, html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-stat__icon.db-tone--green, html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-chip--green { background:#1d3a05; color:#d9ff6b; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=High], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Tampered], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Security], html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-stat__icon.db-tone--maroon, html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-chip--maroon { background:#4a0c1d; color:#ffb9b0; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Medium], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Changed], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Paused], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status='In Progress'], html[data-theme='dark'] .db.db--sentinel .db-main .sx .db-stat__icon.db-tone--gold { background:#453300; color:#ffe48a; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Info], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Access], html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status=Authentication] { background:#08304f; color:#9fd4ff; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-tag[data-status='User Management'] { background:#33184f; color:#f0d5ff; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-document > svg, html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-alert-list svg { color:#ff4d62; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-response-list svg { color:#c9f023; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-event-list li > i { background:#abdf00; box-shadow:0 0 0 4px #82b50033; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-score { border-color:#7bd000; }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx .sx-coverage img { mix-blend-mode:screen; filter:invert(1) brightness(.75); }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx code { color:#d4dfdb; }
+html[data-theme='dark'] .db.db--sentinel:has(.db-tabs__tab.is-active[href$='/sentinelx']) { --sx-art:url('./night-art/overview.webp'); }
+html[data-theme='dark'] .db.db--sentinel:has(.db-tabs__tab.is-active[href$='/sentinelx/alerts']) { --sx-art:url('./night-art/alerts.webp'); }
+html[data-theme='dark'] .db.db--sentinel:has(.db-tabs__tab.is-active[href$='/sentinelx/details']) { --sx-art:url('./night-art/details.webp'); }
+html[data-theme='dark'] .db.db--sentinel:has(.db-tabs__tab.is-active[href$='/sentinelx/integrity']) { --sx-art:url('./night-art/integrity.webp'); }
+html[data-theme='dark'] .db.db--sentinel:has(.db-tabs__tab.is-active[href$='/sentinelx/activity']) { --sx-art:url('./night-art/activity.webp'); }
+html[data-theme='dark'] .db.db--sentinel:has(.db-tabs__tab.is-active[href$='/sentinelx/policies']) { --sx-art:url('./night-art/policies.webp'); }
+html[data-theme='dark'] .db.db--sentinel .db-main .sx tbody tr:not(.selected), html[data-theme='dark'] .db.db--sentinel .db-main .sx tbody tr:not(.selected) td { background:transparent; }
+html[data-theme='dark'] .db.db--sentinel .db-main .db-top__title { color:#fff8eb; }

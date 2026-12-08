@@ -23,6 +23,7 @@ export const SECURITY_DEFAULT = {
   suspicious: true,
   locationCheck: false,
   autoLogout: '30 Minutes',
+  password: 'Gl0biq#2026!',
   changed: 'Nov 10, 2026 at 02:14 PM',
 }
 

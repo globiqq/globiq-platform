@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -157,10 +158,10 @@ export default function CompanyView() {
               <label className="ws-mini ws-mini--green">
                 {markets}
                 <Icon name="chevronDown" size={16} strokeWidth={2.4} />
-                <select value={markets} onChange={(event) => setMarkets(event.target.value)} aria-label="Markets">
+                <StyledSelect value={markets} onChange={(event) => setMarkets(event.target.value)} aria-label="Markets">
                   <option>Export Markets</option>
                   <option>Import Markets</option>
-                </select>
+                </StyledSelect>
               </label>
             }
           >

@@ -2,6 +2,8 @@ import { useMemo } from 'react'
 
 import { WORLD_DOTS } from '../../data/worldDots.js'
 
+const chartColor = (color) => /^#[0-9a-f]{6}$/i.test(color) ? `var(--db-chart-${color.slice(1).toLowerCase()}, ${color})` : color
+
 // ------------------------------------------------------------
 // Small charts drawn with SVG (no chart library needed).
 // Every chart draws itself in with a short animation (see dashboard.css).
@@ -34,7 +36,7 @@ export function Donut({ data, size = 168, thickness = 24 }) {
             cy={size / 2}
             r={r}
             fill="none"
-            stroke={arc.color}
+            stroke={chartColor(arc.color)}
             strokeWidth={thickness}
             strokeDasharray={`${arc.dash} ${c}`}
             strokeDashoffset={-arc.offset}
@@ -60,7 +62,7 @@ export function Legend({ data }) {
     <ul className="db-legend">
       {data.parts.map((part) => (
         <li key={part.label}>
-          <i style={{ background: part.color }} />
+          <i style={{ background: chartColor(part.color) }} />
           <span>{part.label}</span>
           <b>{part.text || `${part.value} (${((part.value / sum) * 100).toFixed(1)}%)`}</b>
         </li>
@@ -95,8 +97,8 @@ export function LineChart({ data, height = 200, width = 480, label }) {
     <svg className="db-line" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
       <defs>
         <linearGradient id="db-line-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#6f9a3c" stopOpacity="0.32" />
-          <stop offset="1" stopColor="#6f9a3c" stopOpacity="0.02" />
+          <stop offset="0" stopColor="var(--db-chart-line, #6f9a3c)" stopOpacity="0.32" />
+          <stop offset="1" stopColor="var(--db-chart-line, #6f9a3c)" stopOpacity="0.02" />
         </linearGradient>
       </defs>
 
@@ -175,7 +177,7 @@ export function BarChart({ data, max = 600, step = 100, label }) {
               width={barW}
               height={top + innerH - y(bar.value)}
               rx="3"
-              fill={shades[i % shades.length]}
+              fill={chartColor(shades[i % shades.length])}
               style={{ '--d': `${i * 0.08}s` }}
             />
             <text x={bx + barW / 2} y={y(bar.value) - 6} textAnchor="middle" className="db-bars__value">
@@ -240,6 +242,10 @@ export function DotGlobe({ lon0 = 18, lat0 = 22, className = '' }) {
       <circle cx="110" cy="110" r="102" fill="url(#db-globe-shade)" />
       <circle cx="110" cy="110" r="101" fill="none" stroke="rgba(255,255,255,0.18)" />
       <path d={path} fill="rgba(255, 236, 232, 0.72)" />
+      <g className="db-globe__route" fill="#ffd17a">
+        <path d="M25 98Q106 24 193 92" fill="none" stroke="#e9a441" strokeWidth="1.5" />
+        {[ [25,98], [70,65], [113,59], [157,69], [193,92] ].map(([cx,cy]) => <g key={cx}><circle cx={cx} cy={cy} r="7" opacity=".16" /><circle cx={cx} cy={cy} r="2.5" /></g>)}
+      </g>
     </svg>
   )
 }

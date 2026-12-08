@@ -1,3 +1,4 @@
+import { useTheme } from '../context/ThemeContext.jsx'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
@@ -72,6 +73,7 @@ function NotFound() {
 }
 
 export default function BusinessProfile() {
+  const { isDark } = useTheme()
   const { slug } = useParams()
   const supplier = findSupplier(slug)
   const [saved, setSaved] = useState(false)
@@ -91,7 +93,7 @@ export default function BusinessProfile() {
         <Reveal>
           <div className="profile-card">
             <div className="profile-card__logo">
-              <img src="/img/profile-logo.png" alt="" />
+              <img src={isDark ? '/img/public-night/profile-logo-night.webp' : '/img/public-night/profile-logo-day.webp'} alt="" />
             </div>
 
             <div className="profile-card__info">

@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useEffect, useRef, useState } from 'react'
 
 import Flag from '../../../components/common/Flag.jsx'
@@ -23,11 +24,11 @@ export function PillSelect({ value, options, onChange, icon, label, className = 
       {flagCode ? <Flag code={flagCode} /> : icon && <Icon name={icon} size={20} strokeWidth={1.6} />}
       <span>{value}</span>
       <Icon name="chevronDown" size={18} strokeWidth={2} className="st-select__chev" />
-      <select value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
+      <StyledSelect value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
         {options.map((option) => (
           <option key={option}>{option}</option>
         ))}
-      </select>
+      </StyledSelect>
     </label>
   )
 }

@@ -18,7 +18,7 @@ export default function PageShell({ offset = false, children }) {
   const { pathname } = useLocation()
 
   return (
-    <div className="page">
+    <div className="page public-site">
       <a href="#main" className="skip-link">
         Skip to content
       </a>

@@ -8,7 +8,6 @@ import { PageHead, Panel } from '../parts.jsx'
 import { CASE, CASE_DOCS, CHECKS, COMPARISON, CONFIDENCE, EXTRACTED, FINDINGS, SUMMARY } from './docData.js'
 
 import './documents.css'
-import './review/review.css'
 
 const DECISIONS = {
   approve: { label: 'Approved', tone: 'green', text: 'Documents approved. The trade case can move to the next stage.' },
@@ -31,11 +30,6 @@ export default function DocValidation() {
   return (
     <>
       <PageHead titleA="Validation" titleB="Results" text="AI validation and cross-document comparison results." />
-
-      <div className="rv-banner" role="note">
-        <strong>Sample data.</strong> The values and the decision buttons on this page are a design sample. They are not read from the Backend and
-        nothing you click here is recorded. For real Backend review data, open the <Link to="/dashboard/documents/review">Review Workspace</Link>.
-      </div>
 
       <div className="db-card dc-case" style={{ '--d': '0.1s' }}>
         <Link to="/dashboard/documents/processing" className="dc-case__back" aria-label="Back to processing">
@@ -103,6 +97,7 @@ export default function DocValidation() {
         </Panel>
 
         <Panel icon="swap" title="Document Comparison" className="dc-v-compare" delay={0.34}>
+          <div className="dc-table-wrap" role="region" aria-label="Document comparison, scroll horizontally to view all columns" tabIndex={0}>
           <table className="dc-table dc-table--compact">
             <thead>
               <tr>
@@ -128,6 +123,7 @@ export default function DocValidation() {
               ))}
             </tbody>
           </table>
+          </div>
         </Panel>
 
         <div className="db-stack dc-v-side">
@@ -176,7 +172,7 @@ export default function DocValidation() {
         </Panel>
 
         <Panel icon="list" title="Extracted Fields (All)" className="dc-v-fields" delay={0.48}>
-          <div className="dc-scroll">
+          <div className="dc-scroll" role="region" aria-label="Extracted fields, scroll to view all fields and columns" tabIndex={0}>
             <table className="dc-table dc-table--compact">
               <thead>
                 <tr>

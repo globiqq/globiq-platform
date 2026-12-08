@@ -89,6 +89,7 @@ export default function AccessRequests() {
             </div>
 
             <section className="db-card tm-table-card" style={{ '--d': '0.16s' }}>
+              <div className="tm-table-scroll" role="region" aria-label="Access requests, scroll horizontally to view all columns" tabIndex={0}>
               <table className="tm-table tm-table--requests">
                 <thead>
                   <tr>
@@ -185,6 +186,7 @@ export default function AccessRequests() {
                   )}
                 </tbody>
               </table>
+              </div>
               <Pager total={sorted.length} page={current} per={PER_PAGE} onPage={setPage} noun="requests" />
             </section>
           </div>

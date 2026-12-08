@@ -1,0 +1,71 @@
+.public-demo.modal {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
+}
+.public-demo:not([open]) { display: none; }
+.public-demo::backdrop { background: transparent; }
+html[data-public-site][data-theme='dark'] .public-demo {
+  padding: 12px;
+  background: transparent;
+  backdrop-filter: none;
+}
+html[data-public-site][data-theme='dark'] .public-demo::backdrop {
+  background: rgba(3, 5, 10, .76);
+  backdrop-filter: blur(8px);
+  animation: modal-fade .35s ease-out;
+}
+html[data-public-site][data-theme='dark'] .public-demo .modal__card {
+  width: min(94vw, 1040px, max(560px, calc((100dvh - 250px) * 16 / 9)));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  background: linear-gradient(145deg, rgba(28, 32, 39, .98), rgba(13, 17, 22, .98));
+  border: 1px solid rgba(255, 116, 144, .32);
+  box-shadow: 0 28px 90px #000a, inset 0 1px 0 #ffffff12;
+  padding: clamp(16px, 2.5vw, 30px);
+  text-align: start;
+  animation: public-demo-enter .45s cubic-bezier(.16, 1, .3, 1) both;
+}
+.public-demo .modal__card h2 { margin: 0 50px 16px 0; font-size: calc((clamp(1.4rem, 3vw, 2rem)) * var(--gq-font-scale, 1)); color: #fff4ed; }
+html[data-public-site][data-theme='dark'] .public-demo .modal__close {
+  top: 14px;
+  right: 14px;
+  color: #fff4ed;
+  background: #29252c;
+}
+html[data-public-site][data-theme='dark'] .public-demo .modal__video {
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  color: white;
+  background: radial-gradient(ellipse, #1e060e18, #1e060e90), url('/img/public-night/home-night.webp') center / cover;
+}
+html[data-public-site][data-theme='dark'] .public-demo .modal__play {
+  position: relative;
+  width: clamp(50px, 6vw, 78px);
+  height: auto;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #c12244, #750c2b);
+}
+.public-demo__soon { padding: 4px 12px; border-radius: 20px; background: #150710ca; font-weight: 600; }
+html[data-public-site][data-theme='dark'] .public-demo .modal__card p { max-width: none; margin: 0; color: #d8cdd1; }
+@keyframes public-demo-enter { from { opacity: 0; transform: translateY(26px) scale(.96); } }
+@keyframes public-demo-ring { from { opacity: .75; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-public-site][data-theme='dark'] .public-demo .modal__play::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #ff859c;
+    border-radius: inherit;
+    animation: public-demo-ring 2.2s ease-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-demo, .public-demo::backdrop, html[data-public-site][data-theme='dark'] .public-demo .modal__card { animation: none; }
+}

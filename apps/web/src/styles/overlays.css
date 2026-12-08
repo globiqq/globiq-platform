@@ -1,0 +1,42 @@
+/* Shared popup surfaces, including menus rendered outside the scaled dashboard. */
+.gq-select-menu {
+  position: fixed; z-index: 100000; box-sizing: border-box; overflow: auto;
+  padding: 7px; border: 1px solid #e5d7cb; border-radius: 16px;
+  background: #fffdf9; color: #332b29; box-shadow: 0 16px 44px #39131e26, 0 3px 10px #39131e12;
+  font: 500 15px/1.45 'Inter', sans-serif; font-size: calc(15px * var(--gq-font-scale, 1)); text-align: start; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #c9b9af transparent;
+  animation: gq-popup-in .14s ease-out;
+}
+.gq-select-option { display: flex; align-items: center; gap: 16px; justify-content: space-between; padding: 11px 12px; min-height: 44px; box-sizing: border-box; border-radius: 10px; cursor: pointer; }
+.gq-select-option > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.gq-select-option.is-active { background: #f5ede6; color: #800b25; }
+.gq-select-option[aria-selected='true'] { background: #eaf1dc; color: #365b16; font-weight: 600; }
+.gq-select-option[aria-selected='true'].is-active { background: #dfecc9; }
+.gq-select-option[aria-disabled='true'] { color: #a69a91; cursor: not-allowed; background: transparent; }
+.gq-select-check { flex: 0 0 18px; font-size: calc((18px) * var(--gq-font-scale, 1)); }
+.gq-select-group { padding: 12px 12px 5px; color: #857369; font-size: calc((12px) * var(--gq-font-scale, 1)); font-weight: 700; letter-spacing: .04em; }
+body .ig-modal { background: #24131e66; backdrop-filter: blur(5px); padding: 20px; overflow-y: auto; }
+body .ig-modal .ig-dialog { box-sizing: border-box; border: 1px solid #eadbd1; border-radius: 24px; background: #fffdf9; box-shadow: 0 28px 90px #29101d40; padding: 24px; max-height: calc(100dvh - 40px); overflow-y: auto; }
+body .ig-modal .ig-dialog > header { gap: 18px; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid #eee1d7; align-items: flex-start; }
+body .ig-modal .ig-dialog > header h3 { color: #800b25; font-size: calc((25px) * var(--gq-font-scale, 1)); line-height: 1.35; overflow-wrap: normal; word-break: normal; }
+body .ig-modal .ig-dialog > header > button { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; padding: 8px; border: 1px solid #eadcd1; border-radius: 12px; background: #faf3ed; color: #800b25; cursor: pointer; }
+body .ig-modal .ig-dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { min-height: 44px; border-radius: 12px; border-color: #ddcec3; background-color: #fffdfb; line-height: 1.5; }
+body .ig-modal .ig-dialog textarea { min-height: 110px; }
+body .ig-modal .ig-dialog :is(input,select,textarea,button):focus-visible { outline: 2px solid #729142; outline-offset: 3px; }
+body :is(.db-pop,.lang__menu,.au-lang__menu) { border: 1px solid #e7d9cf; border-radius: 16px; padding: 7px; box-shadow: 0 16px 44px #39131e26; }
+body :is(.db-pop,.lang__menu,.au-lang__menu) :is(button,a) { border-radius: 10px; min-height: 40px; line-height: 1.4; }
+body :is(.db-pop,.lang__menu,.au-lang__menu) :is(button,a):hover { background: #eaf1dc; color: #365b16; }
+body .modal .modal__card { border-radius: 24px; max-height: calc(100dvh - 32px); overflow-y: auto; }
+[data-theme='dark'] .gq-select-menu { background: #30262b; color: #f9eee4; border-color: #5c454e; }
+[data-theme='dark'] .gq-select-option.is-active { background: #49313b; color: #fff0e5; }
+[data-theme='dark'] .gq-select-option[aria-selected='true'] { background: #394d28; color: #edf6dc; }
+[data-theme='dark'] body .ig-modal .ig-dialog { background: #30262b; color: #f9eee4; border-color: #5c454e; }
+[data-theme='dark'] body .ig-modal .ig-dialog > header h3 { color: #ffd9de; }
+@keyframes gq-popup-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 600px) {
+  .gq-select-menu { font-size: calc((16px) * var(--gq-font-scale, 1)); border-radius: 14px; }
+  body .ig-modal { padding: 12px; }
+  body .ig-modal .ig-dialog { padding: 18px; border-radius: 20px; max-height: calc(100dvh - 24px); }
+  body .ig-modal .ig-dialog > header h3 { font-size: calc((22px) * var(--gq-font-scale, 1)); }
+}
+@media (prefers-reduced-motion: reduce) { .gq-select-menu { animation: none; } }
