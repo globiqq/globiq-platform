@@ -34,7 +34,7 @@
     linear-gradient(180deg, #fdf6f2 0%, #faf1ec 100%);
   color: var(--a-ink);
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
-  font-size: 16px;
+  font-size: calc((16px) * var(--gq-font-scale, 1));
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
@@ -107,7 +107,7 @@
 }
 
 .onb-brand__tagline {
-  font-size: 20.5dp;
+  font-size: calc((20.5dp) * var(--gq-font-scale, 1));
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -129,7 +129,7 @@
   padding: 0 30dp;
   border: 1.6dp solid var(--a-maroon);
   border-radius: 999dp;
-  font-size: 21dp;
+  font-size: calc((21dp) * var(--gq-font-scale, 1));
   font-weight: 600;
   color: var(--a-maroon);
   white-space: nowrap;
@@ -254,7 +254,7 @@
   border: 1.6dp solid #cdc8c3;
   border-radius: 50%;
   background: #fff;
-  font-size: 23dp;
+  font-size: calc((23dp) * var(--gq-font-scale, 1));
   font-weight: 600;
   color: #3a3a3b;
   transition:
@@ -283,7 +283,7 @@
 }
 
 .onb-step__label {
-  font-size: 18.5dp;
+  font-size: calc((18.5dp) * var(--gq-font-scale, 1));
   color: var(--a-ink);
   text-align: center;
   transition: color 0.4s;
@@ -374,7 +374,7 @@
 .onb-title {
   margin-top: -8dp;
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: var(--title-size);
+  font-size: calc((var(--title-size)) * var(--gq-font-scale, 1));
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.005em;
@@ -396,7 +396,7 @@
 
 .onb-subtitle {
   margin-top: 4dp;
-  font-size: var(--sub-size);
+  font-size: calc((var(--sub-size)) * var(--gq-font-scale, 1));
   line-height: 1.3;
   text-align: center;
 }
@@ -473,7 +473,7 @@
 .onb-field__label {
   display: block;
   margin-bottom: 7dp;
-  font-size: var(--label-size);
+  font-size: calc((var(--label-size)) * var(--gq-font-scale, 1));
   font-weight: 700;
 }
 
@@ -533,7 +533,7 @@
   border: 0;
   border-radius: 13dp;
   background: transparent;
-  font-size: var(--field-size);
+  font-size: calc((var(--field-size)) * var(--gq-font-scale, 1));
   color: var(--a-ink);
   outline: 0;
 }
@@ -569,7 +569,7 @@ select.onb-field__input option {
 
 .onb-field__error {
   margin-top: 5dp;
-  font-size: 15.5dp;
+  font-size: calc((15.5dp) * var(--gq-font-scale, 1));
   font-weight: 500;
   color: var(--a-maroon);
   animation: onb-fade 0.25s ease both;
@@ -637,7 +637,7 @@ select.onb-field__input option {
 
 .onb-choice__body strong {
   display: block;
-  font-size: 17dp;
+  font-size: calc((17dp) * var(--gq-font-scale, 1));
   font-weight: 700;
   line-height: 1.25;
 }
@@ -645,7 +645,7 @@ select.onb-field__input option {
 .onb-choice__body small {
   display: block;
   margin-top: 2dp;
-  font-size: 13.5dp;
+  font-size: calc((13.5dp) * var(--gq-font-scale, 1));
   line-height: 1.3;
 }
 
@@ -705,12 +705,12 @@ select.onb-field__input option {
 }
 
 .onb-choices--big .onb-choice__body strong {
-  font-size: 22dp;
+  font-size: calc((22dp) * var(--gq-font-scale, 1));
 }
 
 .onb-choices--big .onb-choice__body small {
   margin-top: 6dp;
-  font-size: 17.5dp;
+  font-size: calc((17.5dp) * var(--gq-font-scale, 1));
 }
 
 .onb-choices--big .onb-choice__radio {
@@ -739,7 +739,7 @@ select.onb-field__input option {
   border: 0;
   border-radius: 999dp;
   background: var(--a-maroon);
-  font-size: var(--btn-size);
+  font-size: calc((var(--btn-size)) * var(--gq-font-scale, 1));
   font-weight: 600;
   color: #fff;
   overflow: hidden;
@@ -813,7 +813,7 @@ select.onb-field__input option {
   display: inline-flex;
   align-items: center;
   gap: 14dp;
-  font-size: 24dp;
+  font-size: calc((24dp) * var(--gq-font-scale, 1));
   font-weight: 700;
   color: var(--a-green);
   transition: color 0.2s;
@@ -856,7 +856,7 @@ select.onb-field__input option {
 
 .onb-message {
   margin-top: 12dp;
-  font-size: 16dp;
+  font-size: calc((16dp) * var(--gq-font-scale, 1));
   font-weight: 500;
   text-align: center;
   color: var(--a-maroon);
@@ -875,7 +875,7 @@ select.onb-field__input option {
   padding: 0 28dp;
   border-radius: 999dp;
   background: #f7ebe3;
-  font-size: 25dp;
+  font-size: calc((25dp) * var(--gq-font-scale, 1));
   font-weight: 600;
 }
 
@@ -912,7 +912,7 @@ select.onb-field__input option {
   border: 1.6dp solid #d6d1cc;
   border-radius: 16dp;
   background: #fffdfb;
-  font-size: 44dp;
+  font-size: calc((44dp) * var(--gq-font-scale, 1));
   font-weight: 700;
   text-align: center;
   color: #2c5f1d;
@@ -1045,7 +1045,7 @@ select.onb-field__input option {
 .onb-otp-status {
   min-height: 30dp;
   margin-top: 12dp;
-  font-size: 19dp;
+  font-size: calc((19dp) * var(--gq-font-scale, 1));
   font-weight: 500;
   text-align: center;
   color: var(--a-muted);
@@ -1063,7 +1063,7 @@ select.onb-field__input option {
 
 .onb-resend {
   margin-top: 4dp;
-  font-size: 22dp;
+  font-size: calc((22dp) * var(--gq-font-scale, 1));
   text-align: center;
 }
 
@@ -1089,7 +1089,7 @@ select.onb-field__input option {
   padding: 4dp 14dp;
   border-radius: 999dp;
   background: #f4f1e4;
-  font-size: 15dp;
+  font-size: calc((15dp) * var(--gq-font-scale, 1));
   color: var(--a-muted);
 }
 
@@ -1160,7 +1160,7 @@ select.onb-field__input option {
 .onb-upload__text strong {
   display: block;
   overflow: hidden;
-  font-size: 20dp;
+  font-size: calc((20dp) * var(--gq-font-scale, 1));
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1168,7 +1168,7 @@ select.onb-field__input option {
 
 .onb-upload__text small {
   display: block;
-  font-size: 16.5dp;
+  font-size: calc((16.5dp) * var(--gq-font-scale, 1));
   color: var(--a-muted);
 }
 
@@ -1182,7 +1182,7 @@ select.onb-field__input option {
   display: flex;
   align-items: center;
   gap: 14dp;
-  font-size: 16.5dp;
+  font-size: calc((16.5dp) * var(--gq-font-scale, 1));
   line-height: 1.3;
 }
 
@@ -1237,7 +1237,7 @@ select.onb-field__input option {
 }
 
 .onb-feature strong {
-  font-size: 21dp;
+  font-size: calc((21dp) * var(--gq-font-scale, 1));
   font-weight: 700;
   line-height: 1.25;
 }
@@ -1442,7 +1442,7 @@ select.onb-field__input option {
   .onb-signin {
     height: 42dp;
     padding: 0 11dp;
-    font-size: 14.5dp;
+    font-size: calc((14.5dp) * var(--gq-font-scale, 1));
     gap: 0;
   }
 
@@ -1467,7 +1467,7 @@ select.onb-field__input option {
     height: 42dp;
     gap: 9dp;
     padding: 0 12dp;
-    font-size: 14.5dp;
+    font-size: calc((14.5dp) * var(--gq-font-scale, 1));
   }
 
   .au-lang__globe {
@@ -1503,7 +1503,7 @@ select.onb-field__input option {
   .onb-step__dot {
     width: 34dp;
     height: 34dp;
-    font-size: 16dp;
+    font-size: calc((16dp) * var(--gq-font-scale, 1));
   }
 
   .onb-step__check {
@@ -1512,7 +1512,7 @@ select.onb-field__input option {
   }
 
   .onb-step__label {
-    font-size: 11.5dp;
+    font-size: calc((11.5dp) * var(--gq-font-scale, 1));
     line-height: 1.2;
   }
 
@@ -1563,19 +1563,19 @@ select.onb-field__input option {
   }
 
   .onb-choice__body strong {
-    font-size: 16dp;
+    font-size: calc((16dp) * var(--gq-font-scale, 1));
   }
 
   .onb-choice__body small {
-    font-size: 13dp;
+    font-size: calc((13dp) * var(--gq-font-scale, 1));
   }
 
   .onb-choices--big .onb-choice__body strong {
-    font-size: 19dp;
+    font-size: calc((19dp) * var(--gq-font-scale, 1));
   }
 
   .onb-choices--big .onb-choice__body small {
-    font-size: 14.5dp;
+    font-size: calc((14.5dp) * var(--gq-font-scale, 1));
   }
 
   .onb-choices--big .onb-choice__icon svg {
@@ -1600,13 +1600,13 @@ select.onb-field__input option {
   }
 
   .onb-back__link {
-    font-size: 16dp;
+    font-size: calc((16dp) * var(--gq-font-scale, 1));
   }
 
   .onb-email-chip {
     height: 44dp;
     padding: 0 18dp;
-    font-size: 15dp;
+    font-size: calc((15dp) * var(--gq-font-scale, 1));
   }
 
   .onb-email-chip svg {
@@ -1626,7 +1626,7 @@ select.onb-field__input option {
 
   .onb-otp__box {
     border-radius: 11dp;
-    font-size: 25dp;
+    font-size: calc((25dp) * var(--gq-font-scale, 1));
   }
 
   .onb-otp__track,
@@ -1650,11 +1650,11 @@ select.onb-field__input option {
   }
 
   .onb-otp-status {
-    font-size: 14.5dp;
+    font-size: calc((14.5dp) * var(--gq-font-scale, 1));
   }
 
   .onb-resend {
-    font-size: 15dp;
+    font-size: calc((15dp) * var(--gq-font-scale, 1));
   }
 
   .onb-photo__row {
@@ -1686,6 +1686,6 @@ select.onb-field__input option {
   }
 
   .onb-feature strong {
-    font-size: 16dp;
+    font-size: calc((16dp) * var(--gq-font-scale, 1));
   }
 }
