@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
@@ -107,11 +108,11 @@ export default function EditRole() {
                   <span className="tm-eselect">
                     {scope}
                     <Icon name="chevronDown" size={18} strokeWidth={2} />
-                    <select value={scope} onChange={(event) => setScope(event.target.value)} aria-label="Team scope">
+                    <StyledSelect value={scope} onChange={(event) => setScope(event.target.value)} aria-label="Team scope">
                       {['Organization', ...DEPARTMENTS].map((d) => (
                         <option key={d}>{d}</option>
                       ))}
-                    </select>
+                    </StyledSelect>
                   </span>
                 </label>
                 <p className="tm-ehead__info">
