@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -71,7 +72,7 @@ export default function History() {
 
   return (
     <>
-      <TeamHead height={156} overlay="bellshield" titleSize={29} subSize={17.5} titleA="Notification" titleB="History" text="View and analyze past notifications, track delivery status, and audit communication history." />
+      <TeamHead height={156} overlay="bellshield" titleSize={37} subSize={17.5} titleA="Notification" titleB="History" text="View and analyze past notifications, track delivery status, and audit communication history." />
 
       <div className="ws-body tm-body">
         <StatTiles
@@ -91,29 +92,29 @@ export default function History() {
           <label className="nt-hselect">
             <Icon name="calendar" size={20} strokeWidth={1.6} /> {range}
             <Icon name="chevronDown" size={16} strokeWidth={2.4} />
-            <select value={range} onChange={(event) => reset(setRange)(event.target.value)} aria-label="Date range">
+            <StyledSelect value={range} onChange={(event) => reset(setRange)(event.target.value)} aria-label="Date range">
               {RANGES.map((r) => (
                 <option key={r}>{r}</option>
               ))}
-            </select>
+            </StyledSelect>
           </label>
           <label className="nt-hselect">
             {category}
             <Icon name="chevronDown" size={16} strokeWidth={2.4} />
-            <select value={category} onChange={(event) => reset(setCategory)(event.target.value)} aria-label="Category">
+            <StyledSelect value={category} onChange={(event) => reset(setCategory)(event.target.value)} aria-label="Category">
               {['All Categories', ...Object.keys(CATEGORY_TONE)].map((c) => (
                 <option key={c}>{c}</option>
               ))}
-            </select>
+            </StyledSelect>
           </label>
           <label className="nt-hselect">
             {status}
             <Icon name="chevronDown" size={16} strokeWidth={2.4} />
-            <select value={status} onChange={(event) => reset(setStatus)(event.target.value)} aria-label="Status">
+            <StyledSelect value={status} onChange={(event) => reset(setStatus)(event.target.value)} aria-label="Status">
               {['All Statuses', 'Delivered', 'Opened', 'Clicked', 'Failed'].map((c) => (
                 <option key={c}>{c}</option>
               ))}
-            </select>
+            </StyledSelect>
           </label>
           <button type="button" className="nt-export" onClick={exportCsv}>
             <Icon name="download" size={20} strokeWidth={1.8} /> Export History
@@ -136,6 +137,7 @@ export default function History() {
                 <Icon name="chevronDown" size={18} strokeWidth={2.4} className="is-right" />
               </button>
             </header>
+            <div className="nt-table-scroll" role="region" aria-label="Notification history, scroll horizontally to view all columns" tabIndex={0}>
             <table>
               <thead>
                 <tr>
@@ -198,6 +200,7 @@ export default function History() {
                 )}
               </tbody>
             </table>
+            </div>
           </section>
 
           <section className="db-card nt-hactivity" style={{ '--d': '0.18s' }}>
