@@ -6,7 +6,7 @@ import {
 } from '../../config/brand.js'
 import { useReducedMotion } from '../../hooks/useReducedMotion.js'
 
-import LogoEmblem, { SPLASH_IMAGES } from './LogoEmblem.jsx'
+import LogoEmblem, { getSplashImages, isNightSplash, splashImage } from './LogoEmblem.jsx'
 import { buildCssVars, getExitStart, getPrepareAt } from './splashTimeline.js'
 
 import './LogoEmblem.css'
@@ -19,7 +19,7 @@ const PRELOAD_TIMEOUT_MS = 3500
 // of the animation, so nothing has to be decoded while things move.
 // This is what keeps the intro smooth on slower computers.
 function preloadSplashAssets() {
-  const images = SPLASH_IMAGES.map((src) => {
+  const images = getSplashImages().map((src) => {
     const image = new Image()
     image.src = src
 
@@ -102,7 +102,7 @@ function SplashStage({ brand, prefix, reducedMotion, onPrepare, onExit }) {
 
       <img
         className="splash__tagline"
-        src="/splash/tagline.webp"
+        src={splashImage('tagline', isNightSplash())}
         alt="Global Trade. Simplified."
         draggable="false"
       />
