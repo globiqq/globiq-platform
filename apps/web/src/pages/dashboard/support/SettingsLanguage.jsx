@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { useTheme } from '../../../context/ThemeContext.jsx'
 
 import Flag from '../../../components/common/Flag.jsx'
 import Icon from '../../../components/common/Icon.jsx'
 import { Toast, WsHead, WsPanel } from '../workspace/wsParts.jsx'
 
 import { APPEARANCE_DEFAULT, APPEARANCE_OPTIONS, REGION_FLAGS } from './settingsData.js'
-import { PillSelect, Toggle, usePersist } from './supportParts.jsx'
+import { PillSelect, Toggle } from './supportParts.jsx'
 
 import './support.css'
 import './settings.css'
@@ -49,14 +50,15 @@ function Segmented({ value, options, onChange, label }) {
 // Settings -> Language & Appearance (changes are saved as you make them)
 // ------------------------------------------------------------
 export default function SettingsLanguage() {
-  const [prefs, setPrefs] = usePersist('globiq-appearance', APPEARANCE_DEFAULT)
+  const { appearance, setAppearance: setPrefs } = useTheme()
+  const prefs = { ...APPEARANCE_DEFAULT, ...appearance }
   const [toast, setToast] = useState('')
   const change = (patch, message = 'Preference saved.') => {
     setPrefs(patch)
     setToast(message)
   }
   const pickTheme = (id) => {
-    if (id !== 'light') setToast('Dark mode will be available soon. Daytime stays on for now.')
+    change({ theme: id }, 'Theme saved on this device.')
   }
 
   return (
@@ -83,13 +85,13 @@ export default function SettingsLanguage() {
             <ul className="ap-themes" role="radiogroup" aria-label="Theme">
               {THEMES.map(([id, title, text, icon]) => (
                 <li key={id}>
-                  <button type="button" role="radio" aria-checked={id === 'light'} className={`ap-theme${id === 'light' ? ' is-on' : ''}`} onClick={() => pickTheme(id)}>
+                  <button type="button" role="radio" aria-checked={id === prefs.theme} className={`ap-theme${id === prefs.theme ? ' is-on' : ''}`} onClick={() => pickTheme(id)}>
                     <Icon name={icon} size={34} strokeWidth={1.4} />
                     <span>
                       <strong>{title}</strong>
                       <small>{text}</small>
                     </span>
-                    <i>{id === 'light' && <Icon name="check" size={16} strokeWidth={3.2} />}</i>
+                    <i>{id === prefs.theme && <Icon name="check" size={16} strokeWidth={3.2} />}</i>
                   </button>
                 </li>
               ))}
