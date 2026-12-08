@@ -101,6 +101,7 @@ export default function TeamMembers() {
             </div>
 
             <section className="db-card tm-table-card" style={{ '--d': '0.2s' }}>
+              <div className="tm-table-scroll" role="region" aria-label="Team members, scroll horizontally to view all columns" tabIndex={0}>
               <table className="tm-table tm-table--members">
                 <thead>
                   <tr>
@@ -184,6 +185,7 @@ export default function TeamMembers() {
                   )}
                 </tbody>
               </table>
+              </div>
               <Pager total={sorted.length} page={current} per={PER_PAGE} onPage={setPage} noun="members" />
             </section>
           </div>
