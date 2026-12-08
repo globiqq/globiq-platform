@@ -1,4 +1,94 @@
-.db.db--fit .db-main .db-page[data-design='workspace'] { --design-row-offset:-8.7px; --design-body-scale:1.047; }
+.db .db-side[data-reference][data-dashboard-rail] {
+  background: var(--rail-art) center bottom / 100% var(--rail-art-height) no-repeat,
+              linear-gradient(110deg,var(--rail-left),var(--rail-right));
+}
+.db .db-side[data-reference][data-dashboard-rail] .db-brand {
+  background: transparent; top: 1%; height: 10.5%; padding: 0 10%;
+}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link {
+  opacity: 1; display:flex; align-items:center; transform:translateY(-50%);
+  left:8%; width:87%; height:5.2%; padding:0 4% 0 9%; gap:7cqw;
+  color:#fffaf2; background:transparent; box-shadow:none;
+}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link.is-active {
+  color:#800b20; background:linear-gradient(90deg,#517426 0 3%,#fffaf6 3%,#f7efe8);
+  font-family:var(--font-heading); font-weight:700;
+}
+.db .db-side[data-reference] .db-menu__link.is-active::before {display:none}
+.db .db-side[data-reference] .db-menu__link:hover {text-decoration:underline}
+.db .db-side[data-reference] .db-menu__link svg {width:9cqw;height:9cqw}
+.db .db-side[data-reference] .db-menu__link:focus-visible {outline:2px solid #eccb93}
+.db .db-side[data-reference] .db-menu__rule {
+  display:block; position:absolute; left:10%; width:80%; height:1px;
+  top:calc((var(--menu-y-7) + var(--menu-y-8)) / 2); background:#cfaa91;
+}
+.db .db-side[data-reference]:is([data-reference^=search],[data-reference=overview],[data-reference=tasks],[data-reference=insights],[data-reference=activity]) .db-menu__badge {display:block}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(1) {top:var(--menu-y-1)}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(2) {top:var(--menu-y-2)}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(3) {top:var(--menu-y-3)}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(4) {top:var(--menu-y-4)}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(5) {top:var(--menu-y-5)}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(6) {top:var(--menu-y-6)}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(7) {top:var(--menu-y-7)}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(8) {top:var(--menu-y-8)}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(9) {top:var(--menu-y-9)}
+.db-side[data-reference='activity'] {--rail-art:url('./rail-art/activity.jpg')}
+.db-side[data-reference='documents-history'] {--rail-art:url('./rail-art/documents-history.jpg')}
+.db-side[data-reference='documents-library'] {--rail-art:url('./rail-art/documents-library.jpg')}
+.db-side[data-reference='documents-processing'] {--rail-art:url('./rail-art/documents-processing.jpg')}
+.db-side[data-reference='documents-validation'] {--rail-art:url('./rail-art/documents-validation.jpg')}
+.db-side[data-reference='documents'] {--rail-art:url('./rail-art/documents.jpg')}
+.db-side[data-reference='help-article-id'] {--rail-art:url('./rail-art/help-article-id.jpg')}
+.db-side[data-reference='help-center'] {--rail-art:url('./rail-art/help-center.jpg')}
+.db-side[data-reference='help-contact'] {--rail-art:url('./rail-art/help-contact.jpg')}
+.db-side[data-reference='help-knowledge'] {--rail-art:url('./rail-art/help-knowledge.jpg')}
+.db-side[data-reference='help-tickets-id'] {--rail-art:url('./rail-art/help-tickets-id.jpg')}
+.db-side[data-reference='help-tickets'] {--rail-art:url('./rail-art/help-tickets.jpg')}
+.db-side[data-reference='help'] {--rail-art:url('./rail-art/help.jpg')}
+.db-side[data-reference='insights'] {--rail-art:url('./rail-art/insights.jpg')}
+.db-side[data-reference='notifications-history'] {--rail-art:url('./rail-art/notifications-history.jpg')}
+.db-side[data-reference='notifications-messages-new'] {--rail-art:url('./rail-art/notifications-messages-new.jpg')}
+.db-side[data-reference='notifications-messages-thread-id'] {--rail-art:url('./rail-art/notifications-messages-thread-id.jpg')}
+.db-side[data-reference='notifications-messages'] {--rail-art:url('./rail-art/notifications-messages.jpg')}
+.db-side[data-reference='notifications-preferences'] {--rail-art:url('./rail-art/notifications-preferences.jpg')}
+.db-side[data-reference='notifications-rules'] {--rail-art:url('./rail-art/notifications-rules.jpg')}
+.db-side[data-reference='notifications-view-id'] {--rail-art:url('./rail-art/notifications-view-id.jpg')}
+.db-side[data-reference='notifications'] {--rail-art:url('./rail-art/notifications.jpg')}
+.db-side[data-reference='overview'] {--rail-art:url('./rail-art/overview.jpg')}
+.db-side[data-reference='search-company'] {--rail-art:url('./rail-art/search-company.jpg')}
+.db-side[data-reference='search-compare'] {--rail-art:url('./rail-art/search-compare.jpg')}
+.db-side[data-reference='search-results'] {--rail-art:url('./rail-art/search-results.jpg')}
+.db-side[data-reference='search'] {--rail-art:url('./rail-art/search.jpg')}
+.db-side[data-reference='sentinelx-activity'] {--rail-art:url('./rail-art/sentinelx-activity.jpg')}
+.db-side[data-reference='sentinelx-alerts'] {--rail-art:url('./rail-art/sentinelx-alerts.jpg')}
+.db-side[data-reference='sentinelx-details'] {--rail-art:url('./rail-art/sentinelx-details.jpg')}
+.db-side[data-reference='sentinelx-integrity'] {--rail-art:url('./rail-art/sentinelx-integrity.jpg')}
+.db-side[data-reference='sentinelx-policies'] {--rail-art:url('./rail-art/sentinelx-policies.jpg')}
+.db-side[data-reference='sentinelx'] {--rail-art:url('./rail-art/sentinelx.jpg')}
+.db-side[data-reference='settings-integrations'] {--rail-art:url('./rail-art/settings-integrations.jpg')}
+.db-side[data-reference='settings-language'] {--rail-art:url('./rail-art/settings-language.jpg')}
+.db-side[data-reference='settings-profile'] {--rail-art:url('./rail-art/settings-profile.jpg')}
+.db-side[data-reference='settings-security'] {--rail-art:url('./rail-art/settings-security.jpg')}
+.db-side[data-reference='settings-workspace'] {--rail-art:url('./rail-art/settings-workspace.jpg')}
+.db-side[data-reference='settings'] {--rail-art:url('./rail-art/settings.jpg')}
+.db-side[data-reference='tasks'] {--rail-art:url('./rail-art/tasks.jpg')}
+.db-side[data-reference='team-audit'] {--rail-art:url('./rail-art/team-audit.jpg')}
+.db-side[data-reference='team-invite'] {--rail-art:url('./rail-art/team-invite.jpg')}
+.db-side[data-reference='team-member-id'] {--rail-art:url('./rail-art/team-member-id.jpg')}
+.db-side[data-reference='team-requests-id'] {--rail-art:url('./rail-art/team-requests-id.jpg')}
+.db-side[data-reference='team-requests'] {--rail-art:url('./rail-art/team-requests.jpg')}
+.db-side[data-reference='team-roles-id-edit'] {--rail-art:url('./rail-art/team-roles-id-edit.jpg')}
+.db-side[data-reference='team-roles'] {--rail-art:url('./rail-art/team-roles.jpg')}
+.db-side[data-reference='team-teams'] {--rail-art:url('./rail-art/team-teams.jpg')}
+.db-side[data-reference='team'] {--rail-art:url('./rail-art/team.jpg')}
+.db-side[data-reference='workspace-case-id-activity'] {--rail-art:url('./rail-art/workspace-case-id-activity.jpg')}
+.db-side[data-reference='workspace-case-id-documents'] {--rail-art:url('./rail-art/workspace-case-id-documents.jpg')}
+.db-side[data-reference='workspace-case-id-edit'] {--rail-art:url('./rail-art/workspace-case-id-edit.jpg')}
+.db-side[data-reference='workspace-case-id'] {--rail-art:url('./rail-art/workspace-case-id.jpg')}
+.db-side[data-reference='workspace-company-edit'] {--rail-art:url('./rail-art/workspace-company-edit.jpg')}
+.db-side[data-reference='workspace-company'] {--rail-art:url('./rail-art/workspace-company.jpg')}
+.db-side[data-reference='workspace-new'] {--rail-art:url('./rail-art/workspace-new.jpg')}
+.db-side[data-reference='workspace'] {--rail-art:url('./rail-art/workspace.jpg')}.db.db--fit .db-main .db-page[data-design='workspace'] { --design-row-offset:-8.7px; --design-body-scale:1.047; }
 .db.db--fit .db-main .db-page[data-design='workspace-new'] { --design-row-offset:-25.6px; --design-body-scale:1.005; }
 .db.db--fit .db-main .db-page[data-design='workspace-case-id'] { --design-row-offset:-3.6px; --design-body-scale:0.977; }
 .db.db--fit .db-main .db-page[data-design='workspace-case-id-edit'] { --design-row-offset:-9.6px; --design-body-scale:0.969; }
@@ -26,23 +116,23 @@
 .db.db--fit .db-main .db-page[data-design='settings-language'] { --design-row-offset:-1.8px; --design-body-scale:1.05; }
 .db.db--fit .db-main .db-page[data-design='settings-workspace'] { --design-row-offset:-12.9px; --design-body-scale:0.869; }
 .db.db--fit .db-main .db-page[data-design='settings-integrations'] { --design-row-offset:-0.6px; --design-body-scale:0.887; }
-.db.db--fit .db-main .db-page[data-design='notifications'] { --design-row-offset:1px; --design-body-scale:0.992; }
-.db.db--fit .db-main .db-page[data-design='notifications-view-id'] { --design-row-offset:3px; --design-body-scale:1.05; }
-.db.db--fit .db-main .db-page[data-design='notifications-messages'] { --design-row-offset:8px; --design-body-scale:1.006; }
-.db.db--fit .db-main .db-page[data-design='notifications-messages-thread-id'] { --design-row-offset:8px; --design-body-scale:1.006; }
-.db.db--fit .db-main .db-page[data-design='notifications-messages-new'] { --design-row-offset:12px; --design-body-scale:0.99; }
-.db.db--fit .db-main .db-page[data-design='notifications-preferences'] { --design-row-offset:7px; --design-body-scale:1.015; }
-.db.db--fit .db-main .db-page[data-design='notifications-history'] { --design-row-offset:8px; --design-body-scale:0.918; }
-.db.db--fit .db-main .db-page[data-design='notifications-rules'] { --design-row-offset:7px; --design-body-scale:0.972; }
-.db.db--fit .db-main .db-page[data-design='team'] { --design-row-offset:8px; --design-body-scale:0.96; }
-.db.db--fit .db-main .db-page[data-design='team-invite'] { --design-row-offset:10px; --design-body-scale:1.02; }
-.db.db--fit .db-main .db-page[data-design='team-member-id'] { --design-row-offset:8px; --design-body-scale:1.05; }
-.db.db--fit .db-main .db-page[data-design='team-requests'] { --design-row-offset:9px; --design-body-scale:0.869; }
-.db.db--fit .db-main .db-page[data-design='team-requests-id'] { --design-row-offset:6.1px; --design-body-scale:0.892; }
-.db.db--fit .db-main .db-page[data-design='team-roles'] { --design-row-offset:8px; --design-body-scale:0.937; }
-.db.db--fit .db-main .db-page[data-design='team-roles-id-edit'] { --design-row-offset:0px; --design-body-scale:0.944; }
-.db.db--fit .db-main .db-page[data-design='team-teams'] { --design-row-offset:10px; --design-body-scale:0.969; }
-.db.db--fit .db-main .db-page[data-design='team-audit'] { --design-row-offset:12px; --design-body-scale:0.811; }
+.db.db--fit .db-main .db-page[data-design='notifications'] { --design-row-offset:1px; }
+.db.db--fit .db-main .db-page[data-design='notifications-view-id'] { --design-row-offset:3px; }
+.db.db--fit .db-main .db-page[data-design='notifications-messages'] { --design-row-offset:8px; }
+.db.db--fit .db-main .db-page[data-design='notifications-messages-thread-id'] { --design-row-offset:8px; }
+.db.db--fit .db-main .db-page[data-design='notifications-messages-new'] { --design-row-offset:12px; }
+.db.db--fit .db-main .db-page[data-design='notifications-preferences'] { --design-row-offset:7px; }
+.db.db--fit .db-main .db-page[data-design='notifications-history'] { --design-row-offset:8px; }
+.db.db--fit .db-main .db-page[data-design='notifications-rules'] { --design-row-offset:7px; }
+.db.db--fit .db-main .db-page[data-design='team'] { --design-row-offset:8px; }
+.db.db--fit .db-main .db-page[data-design='team-invite'] { --design-row-offset:10px; }
+.db.db--fit .db-main .db-page[data-design='team-member-id'] { --design-row-offset:8px; }
+.db.db--fit .db-main .db-page[data-design='team-requests'] { --design-row-offset:9px; }
+.db.db--fit .db-main .db-page[data-design='team-requests-id'] { --design-row-offset:6.1px; }
+.db.db--fit .db-main .db-page[data-design='team-roles'] { --design-row-offset:8px; }
+.db.db--fit .db-main .db-page[data-design='team-roles-id-edit'] { --design-row-offset:0px; }
+.db.db--fit .db-main .db-page[data-design='team-teams'] { --design-row-offset:10px; }
+.db.db--fit .db-main .db-page[data-design='team-audit'] { --design-row-offset:12px; }
 .db.db--fit .db-main .db-page[data-design='documents-library'] { --design-row-offset:18px; --design-body-scale:1.05; }
 .db.db--fit .db-main .db-page[data-design='documents-history'] { --design-row-offset:51px; --design-body-scale:0.875; }
 .db.db--fit .db-main .db-page[data-design='documents'] { --design-row-offset:50px; --design-body-scale:0.942; }
@@ -60,7 +150,183 @@
 .db.db--fit .db-main .db-page[data-design] > :is(.ws-body,.sx-grid,.sx-tablecard,.cp-grid,.sr-results,.cmp-layout,.db-grid,.dc-grid) {
   zoom:var(--design-body-scale,1);
 }
-.db.db--fit .db-main .db-page[data-design='team-requests-id'] .tm-rrow .tm-card h3,
-.db.db--fit .db-main .db-page[data-design='team-requests-id'] .tm-rhead h3 {margin-block:0 5px}
-.db.db--fit .db-main .db-page[data-design='team-requests-id'] .tm-rrow .tm-card {padding-block:9px}
-.db.db--fit .db-main .db-page[data-design='team-audit'] tbody td {padding-block:6px}
+
+/* Shared navigation panel, measured against the supplied Globiq artwork. */
+.db .db-side[data-reference][data-dashboard-rail] {
+  background: #660820 url('./panel-background.jpg') center / 100% 100% no-repeat;
+  border-radius: 16px;
+  --menu-y-1:18.8%; --menu-y-2:24%; --menu-y-3:29%;
+  --menu-y-4:34.7%; --menu-y-5:40.5%; --menu-y-6:45.7%;
+  --menu-y-7:51.8%; --menu-y-8:60%; --menu-y-9:65%;
+}
+.db .db-side[data-reference][data-dashboard-rail] .db-brand {
+  inset:2% auto auto 7.1%; width:86.5%; height:12.1%; padding:0;
+}
+.db .db-side[data-reference][data-dashboard-rail] .db-brand__logo {object-fit:fill}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link {
+  left:5.5%; width:89%; height:5.6%; min-height:0; padding:0 5% 0 8%;
+  gap:8cqw; border-radius:5cqw; font:400 6.35cqw/1.1 Arial,sans-serif;
+}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link.is-active {
+  background:linear-gradient(90deg,#55731b 0 2.6%,#fffaf4 2.6%,#fbefe2);
+  color:#800c26; font:700 7cqw/1.1 Georgia,serif;
+}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__label {flex:0 1 auto;min-width:0;white-space:normal}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__label small {font:inherit}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link svg {width:8.7cqw;height:8.7cqw}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__rule,
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__badge {display:none}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__count {
+  position:static; display:inline-grid; place-items:center; margin:0 0 0 2%;
+  width:8cqw; min-width:8cqw; height:8cqw; font:700 5cqw/1 Arial,sans-serif;
+}
+
+.db .db-main .db-top .db-top__title {font-size:calc((clamp(20px,1.55vw,25px)) * var(--gq-font-scale, 1));line-height:1.1}
+.db .db-main .db-top .db-user__button {gap:7px}
+.db .db-main .db-top .db-user__button .db-avatar {width:34px;height:34px;font-size:calc((14px) * var(--gq-font-scale, 1))}
+.db .db-main .db-top .db-user__text strong {font-size:calc((14px) * var(--gq-font-scale, 1));line-height:1.15}
+.db .db-main .db-top .db-user__text small {font-size:calc((12px) * var(--gq-font-scale, 1));line-height:1.15}
+.db .db-main .db-top .db-lang {gap:5px;font-size:calc((14px) * var(--gq-font-scale, 1))}
+.db .db-main .db-top .db-lang svg:first-child {width:19px;height:19px}
+.db.db--fit .db-main .db-top {gap:14px;padding-inline:24px 16px}
+.db.db--fit .db-main .db-top__tools {gap:12px;margin-inline-start:auto}
+.db.db--fit .db-main .db-top .db-tabs {flex:0 1 auto;overflow:visible;scrollbar-width:none}
+.db.db--fit .db-main .db-top .db-tabs__tab {flex:0 0 auto;padding:8px 15px;font-size:calc((16px) * var(--gq-font-scale, 1))}
+.db.db--fit .db-main .db-top .db-tabs--many .db-tabs__tab {padding-inline:9px;font-size:calc((14px) * var(--gq-font-scale, 1))}
+@media(max-width:1099px){
+  .db .db-main .db-top .db-tabs {display:flex;flex-wrap:wrap;overflow:visible;width:auto;max-width:100%}
+  .db .db-main .db-top:has(.db-tabs) {height:auto;flex-wrap:wrap}
+  .db .db-main .db-top .db-tabs__tab {padding:5px 8px;white-space:nowrap}
+}
+.db .db-side[data-reference][data-dashboard-rail] .db-brand__logo {object-fit:contain}
+.db .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(4) .db-menu__label {white-space:nowrap;font-size:calc((5.9cqw) * var(--gq-font-scale, 1))}
+.db.db--fit .db-main .db-page .db-stat__body {flex:1 1 0;min-width:0}
+.db.db--fit .db-main .db-page .db-stat__body > div {flex-wrap:wrap;row-gap:2px}
+
+/* Keep the value and change together even when a translated label needs another line. */
+.db .db-main .db-stat__row {display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0}
+.db .db-main .db-stat__value,.db .db-main .tm-stat__text strong {font-variant-numeric:tabular-nums}
+.db .db-main .sr-item__actions,.db .db-main .sr-item__actions > div {min-width:0;max-width:100%;width:100%}
+.db .db-main .sr-item__actions > div {display:flex;flex-wrap:wrap;gap:6px}
+.db .db-main .sr-item__actions .sr-btn {min-width:0;max-width:100%;box-sizing:border-box;padding-inline:10px}
+.db .db-main .tm-roleopts > div {flex-wrap:wrap}
+
+.db .db-main .nt-msg > section {min-width:0}
+.db .db-main .nt-cdetails__actions {grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))}
+.db .db-main .nt-cdetails__actions .tm-btn {min-width:0;white-space:normal;height:auto}
+@media(max-width:800px){
+  .db .db-main .tm-stats .tm-stat:has(.tm-trend) {display:grid;grid-template-columns:auto minmax(0,1fr);height:auto}
+  .db .db-main .tm-stat > .tm-trend {grid-column:1 / -1;justify-self:end;margin:0;position:static}
+  .db .db-main .cp-tabs {display:flex;flex-wrap:wrap;height:auto}
+  .db .db-main .cp-tabs button {flex:1 1 115px;min-width:0}
+  .db .db-main .ws-finding-box {display:flex;flex-wrap:wrap}
+  .db .db-main .ws-tags {flex-wrap:wrap;min-width:0}
+  .db .db-main .ws-form--trade {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1100px){
+  .db .db-main .nt-msg > .nt-cdetails {max-height:none}
+}
+@media(max-width:800px){
+  .db .db-main .tm-stats--five {grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr)) !important}
+  .db .db-main .ws-grid.ws-grid--docs {grid-template-columns:minmax(0,1fr)}
+  .db .db-main .ws-grid--docs > * {min-width:0}
+  .db .db-main .ws-grid--docs .ws-panel:has(table) {overflow-x:auto}
+}
+
+/* The five section links share the available space between the title and account tools. */
+.db--team .db-main .db-top .db-top__title {
+  font-size: calc((29px) * var(--gq-font-scale, 1));
+  line-height: 1.1;
+}
+
+.db--team.db--fit .db-main .db-top {
+  gap: 20px;
+}
+
+.db--team.db--fit .db-main .db-top .db-tabs {
+  flex: 0 1 655px;
+  gap: 0;
+  padding: 2px;
+}
+
+.db--notif.db--fit .db-main .db-top .db-tabs {
+  flex-basis: 555px;
+}
+
+.db--team.db--fit .db-main .db-top .db-tabs--many .db-tabs__tab {
+  flex: 1 0 auto;
+  padding: 7px 12px;
+  text-align: center;
+  font-size: calc((clamp(16px, calc(14px / var(--db-content-zoom)), 21px)) * var(--gq-font-scale, 1));
+  line-height: 1.2;
+}
+
+.db--team .db-side[data-reference][data-dashboard-rail] .db-menu__link {
+  font: 400 7.5cqw/1.1 'Roboto Condensed', sans-serif;
+  gap: 7cqw;
+}
+
+.db--team .db-side[data-reference][data-dashboard-rail] .db-menu__link.is-active {
+  font: 700 7.1cqw/1.1 Georgia, serif;
+}
+
+.db--team .db-side[data-reference][data-dashboard-rail] .db-menu__link:nth-of-type(4) .db-menu__label {
+  font-size: calc((6.9cqw) * var(--gq-font-scale, 1));
+}
+
+.db--team .db-side[data-reference][data-dashboard-rail] .db-menu__link > svg {
+  flex: none;
+  width: 9.4cqw;
+  height: 9.4cqw;
+}
+
+@media (max-width: 1099px) {
+  .db--team .db-main .db-top:has(.db-tabs) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    padding: 12px 16px;
+  }
+
+  .db--team .db-main .db-top .db-top__title {
+    font-size: calc((clamp(20px, 4vw, 26px)) * var(--gq-font-scale, 1));
+    white-space: normal;
+  }
+
+  .db--team .db-main .db-top .db-top__tools {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .db--team .db-main .db-top .db-tabs {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: min(100%, 655px);
+  }
+
+  .db--team .db-main .db-top .db-tabs__tab {
+    flex: 1 1 auto;
+    padding: 8px 12px;
+    font: 500 16px/1.2 'Roboto Condensed', sans-serif;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .db--team .db-main .db-top:has(.db-tabs) {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .db--team .db-main .db-top .db-top__tools {
+    gap: 6px;
+  }
+
+  .db--team .db-main .db-top .db-tabs {
+    border-radius: 16px;
+  }
+
+  .db--team .db-main .db-top .db-tabs__tab {
+    font-size: calc((15px) * var(--gq-font-scale, 1));
+  }
+}
