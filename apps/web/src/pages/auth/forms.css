@@ -77,11 +77,11 @@
   .au-topbar__button {
     gap: 6dp;
     padding: 0 12dp;
-    font-size: 13.500dp;
+    font-size: calc((13.500dp) * var(--gq-font-scale, 1));
   }
 
   .au-topbar__link {
-    font-size: 14dp;
+    font-size: calc((14dp) * var(--gq-font-scale, 1));
   }
 
   .au-theme,
@@ -182,7 +182,7 @@
   }
 
   .onb .onb-field__error {
-    font-size: 16.5dp;
+    font-size: calc((16.5dp) * var(--gq-font-scale, 1));
   }
 
   .onb .onb-otp__cell {
@@ -195,7 +195,7 @@
   }
 
   .onb .onb-otp__box {
-    font-size: 47dp;
+    font-size: calc((47dp) * var(--gq-font-scale, 1));
   }
 }
 
