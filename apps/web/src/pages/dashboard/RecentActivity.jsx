@@ -1,3 +1,4 @@
+import StyledSelect from '../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 
 import Icon from '../../components/common/Icon.jsx'
@@ -30,11 +31,11 @@ function FilterSelect({ icon, value, options, onChange, label, sub }) {
         {sub && <small>{sub}</small>}
       </span>
       <Icon name="chevronDown" size={18} className="db-filter__chevron" />
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
+      <StyledSelect value={value} onChange={(event) => onChange(event.target.value)}>
         {options.map((option) => (
           <option key={option}>{option}</option>
         ))}
-      </select>
+      </StyledSelect>
     </label>
   )
 }
