@@ -109,7 +109,7 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: calc(27 * var(--u));
+  font-size: calc((calc(27 * var(--u))) * var(--gq-font-scale, 1));
   font-weight: 600;
   letter-spacing: 0.34em;
   text-transform: uppercase;
@@ -159,7 +159,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(158 * var(--u));
+  font-size: calc((calc(158 * var(--u))) * var(--gq-font-scale, 1));
   line-height: 1.05;
   letter-spacing: -0.015em;
 }
@@ -231,7 +231,7 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.6);
   color: #6b5a58;
-  font-size: 0.85rem;
+  font-size: calc((0.85rem) * var(--gq-font-scale, 1));
   font-weight: 500;
   transition:
     color 0.2s,
@@ -278,92 +278,89 @@
   }
 }
 
-/* ---------- Night mode: the same intro on a deep navy stage ---------- */
+/* ---------- Night mode ----------
+   Deep teal-navy stage with a faint world map and two gold-to-green arcs
+   at the sides. Colours follow the supplied welcome-screen design.
+   Only colours and still backdrops change here; all motion stays as it was. */
 
 [data-theme='dark'] .splash {
-  --splash-bg: #0e0f11;
-  --splash-maroon-top: #f1d3d9;
-  --splash-maroon-bottom: #dca3b0;
+  --splash-bg: #001426;
+  --splash-maroon-top: #fcf9ef;
+  --splash-maroon-bottom: #f3ead2;
   background:
-    radial-gradient(ellipse 60% 50% at 50% 42%, #1a2447 0%, rgba(26, 36, 71, 0) 72%),
-    linear-gradient(180deg, #0e0f11 0%, #171218 100%);
+    radial-gradient(ellipse 42% 52% at 50% 36%, rgba(14, 92, 118, 0.62) 0%, rgba(8, 62, 90, 0.28) 48%, transparent 76%),
+    radial-gradient(ellipse 100% 70% at 50% 100%, rgba(0, 10, 27, 0.85) 0%, transparent 70%),
+    linear-gradient(180deg, #011f2f 0%, #00192a 45%, #000f20 100%);
 }
 
-[data-theme='dark'] .splash__light {
-  background:
-    radial-gradient(ellipse 50% 42% at 50% 44%, rgba(231, 201, 162, 0.18) 0%, transparent 70%),
-    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(179, 38, 72, 0.16) 0%, transparent 70%);
+/* faint world map */
+[data-theme='dark'] .splash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('/splash/worldmap.svg') center 22% / cover no-repeat;
+  opacity: 0.045;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 30%, transparent 100%);
 }
 
-[data-theme='dark'] .splash__vignette {
-  background: radial-gradient(ellipse at 50% 46%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
-}
-
-[data-theme='dark'] .splash__kicker {
-  color: #e7c9a2;
-}
-
-[data-theme='dark'] .splash__tagline {
-  filter: brightness(1.9) saturate(0.8);
-}
-
-[data-theme='dark'] .splash__skip {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #c9cfe2;
-}
-
-[data-theme='dark'] .splash__skip:hover {
-  color: #fff;
-  border-color: #e497a6;
-}
-
-/* stars in the night sky, twinkling slowly */
-[data-theme='dark'] .splash::before,
+/* gold and green arcs sweeping in from both sides */
 [data-theme='dark'] .splash::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(1.4px 1.4px at 12% 18%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 22% 72%, #dfe6ff 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 34% 30%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 46% 86%, #dfe6ff 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 63% 14%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 74% 64%, #dfe6ff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 86% 26%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 92% 80%, #dfe6ff 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 6% 52%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 55% 44%, #dfe6ff 50%, transparent 51%);
-  animation: splash-twinkle 3.6s ease-in-out infinite alternate;
+  background: url('/splash/arcs-dark.svg') center 8% / 100% 100% no-repeat;
 }
 
-[data-theme='dark'] .splash::after {
-  transform: translate(3.3%, 7%) scale(1.1);
-  opacity: 0.6;
-  animation-delay: -1.8s;
+[data-theme='dark'] .splash__light {
+  background: radial-gradient(ellipse 34% 30% at 50% 40%, rgba(120, 210, 220, 0.14) 0%, transparent 74%);
 }
 
-@keyframes splash-twinkle {
-  from {
-    opacity: 0.35;
-  }
-
-  to {
-    opacity: 1;
-  }
+[data-theme='dark'] .splash__vignette {
+  background: radial-gradient(ellipse at 50% 44%, transparent 55%, rgba(0, 6, 16, 0.55) 100%);
 }
 
-/* "Welcome to" in moonlit silver-gold, the brand name in soft rose with a silver glint */
+/* the glow that stays behind the finished logo */
+[data-theme='dark'] .emblem::before {
+  width: 100%;
+  aspect-ratio: 1.12;
+  background: radial-gradient(ellipse, rgba(60, 170, 185, 0.2) 0%, rgba(60, 170, 185, 0.07) 48%, transparent 70%);
+}
+
+[data-theme='dark'] .splash__kicker {
+  color: #fcda80;
+}
+
+[data-theme='dark'] .splash__kicker::before {
+  background: linear-gradient(90deg, rgba(232, 192, 106, 0), #e8c06a);
+}
+
+[data-theme='dark'] .splash__kicker::after {
+  background: linear-gradient(90deg, #e8c06a, rgba(232, 192, 106, 0));
+}
+
+/* "Globiq" in warm cream; the one-time glint keeps its timing, in soft gold */
 [data-theme='dark'] .splash__char {
   background-image: linear-gradient(
     100deg,
-    #f6dde3 0%,
-    #e2a7b4 40%,
-    #ffffff 50%,
-    #e2a7b4 60%,
-    #f6dde3 100%
+    #fcf9ef 0%,
+    #fcf9ef 40%,
+    #ffe7a0 50%,
+    #fcf9ef 60%,
+    #fcf9ef 100%
   );
-  filter: drop-shadow(0 0 18px rgba(226, 167, 180, 0.28));
+}
+
+[data-theme='dark'] .splash__skip {
+  background: rgba(0, 20, 38, 0.55);
+  border: 1.5px solid #e8c06a;
+  color: #fff;
+}
+
+[data-theme='dark'] .splash__skip:hover {
+  background: rgba(232, 192, 106, 0.14);
+  color: #fff;
+  border-color: #fcda80;
 }
