@@ -1,0 +1,228 @@
+/* Team Access keeps the reference palette and gives text room to reflow. */
+.db.db--team-access .db-main .db-page { padding-bottom: 32px; }
+.db.db--team-access .db-main .db-page :is(.tm-grid, .tm-iform-grid, .tm-mgrid, .tm-rgrid, .tm-egrid, .tm-rrow) { gap: 20px; }
+.db.db--team-access .db-main .db-page :is(.tm-main, .tm-side, .tm-iside, .tm-mcol, .tm-rmain, .tm-rside, .tm-emain, .tm-eside) { gap: 18px; min-width: 0; }
+.db.db--team-access .db-main .db-page :is(.tm-card, .tm-iform, .tm-mhead, .tm-rhead, .tm-ehead, .tm-eperms) { padding: 18px; min-width: 0; }
+.db.db--team-access .db-main .db-page .tm-card__head { flex-wrap: wrap; gap: 10px 14px; padding-bottom: 12px; margin-bottom: 12px; }
+.db.db--team-access .db-main .db-page .tm-card__head h3 { gap: 10px; font-size: calc((21px) * var(--gq-font-scale, 1)); line-height: 1.3; min-width: 0; }
+.db.db--team-access .db-main .db-page .tm-card__head small { margin-top: 6px; line-height: 1.5; }
+.db.db--team-access .db-main .db-page :is(.tm-btn, .tm-chip, .tm-act) { height: auto; min-height: 42px; padding-block: 9px; line-height: 1.35; white-space: normal; text-align: center; }
+.db.db--team-access .db-main .db-page .tm-btn { gap: 8px; }
+.db.db--team-access .db-main .db-page :is(.tm-actions, .tm-eactions, .tm-iform__actions, .tm-mhead__actions, .tm-rhead__actions) { flex-wrap: wrap; gap: 12px; }
+.db.db--team-access .db-main .db-page .tm-stat { min-width: 0; min-height: 96px; padding: 16px; gap: 12px; }
+.db.db--team-access .db-main .db-page .tm-stat__text { min-width: 0; }
+.db.db--team-access .db-main .db-page[data-design] .tm-stat__text small { white-space: normal; overflow: visible; line-height: 1.35; }
+.db.db--team-access .db-main .db-page .tm-stat strong { margin-top: 5px; }
+.db.db--team-access .db-main .db-page .tm-filters { flex-wrap: wrap; gap: 12px; padding: 14px; }
+.db.db--team-access .db-main .db-page .tm-search { min-height: 44px; height: auto; flex: 1 1 250px; }
+.db.db--team-access .db-main .db-page .tm-filter { flex-wrap: wrap; gap: 6px 8px; line-height: 1.35; }
+.db.db--team-access .db-main .db-page .tm-filter__box { min-height: 42px; height: auto; padding-block: 8px; }
+.db.db--team-access .db-main .db-page .tm-table-card { overflow: visible; padding: 8px 12px 12px; min-width: 0; }
+.db.db--team-access .db-main .db-page .tm-table-scroll { overflow: auto; max-width: 100%; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: 8px; }
+.db.db--team-access .db-main .db-page .tm-table-scroll:has(.st-dots__pop) { padding-bottom: 160px; }
+.db.db--team-access .db-main .db-page .tm-table :is(th, td) { padding: 12px 10px; line-height: 1.45; }
+.db.db--team-access .db-main .db-page[data-design='team-audit'] .tm-table td { padding: 12px 10px; line-height: 1.45; }
+.db.db--team-access .db-main .db-page :is(.tm-person, .tm-team, .tm-role) { min-width: 145px; gap: 10px; }
+.db.db--team-access .db-main .db-page :is(.tm-person b, .tm-person small, .tm-role small, .tm-team small) { white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.4; }
+.db.db--team-access .db-main .db-page :is(.tm-person small, .tm-role small, .tm-team small) { margin-top: 3px; }
+.db.db--team-access .db-main .db-page :is(.tm-pill, .tm-status, .tm-scope) { height: auto; white-space: normal; line-height: 1.35; }
+.db.db--team-access .db-main .db-page .tm-decide { flex-wrap: wrap; gap: 8px; }
+.db.db--team-access .db-main .db-page .tm-col-decide { min-width: 230px; }
+.db.db--team-access .db-main .db-page .tm-roledist__body { flex-wrap: wrap; justify-content: center; gap: 20px; }
+.db.db--team-access .db-main .db-page .tm-legend { min-width: 210px; gap: 10px; }
+.db.db--team-access .db-main .db-page .tm-legend li { gap: 8px; grid-template-columns: 12px minmax(0, 1fr) auto auto; line-height: 1.4; }
+.db.db--team-access .db-main .db-page .tm-legend span { white-space: normal; }
+.db.db--team-access .db-main .db-page .tm-legend em { min-width: 0; }
+.db.db--team-access .db-main .db-page :is(.tm-timeline li, .tm-invites li, .tm-stake li, .tm-perms li, .tm-assigned li, .tm-similar li, .tm-enotes li) { padding-block: 12px; }
+.db.db--team-access .db-main .db-page .tm-timeline__text strong { line-height: 1.4; }
+.db.db--team-access .db-main .db-page .tm-timeline__text small { line-height: 1.5; }
+.db.db--team-access .db-main .db-page :is(.tm-invites__text, .tm-stake__text, .tm-similar__text, .tm-perms__text) { min-width: 0; overflow-wrap: anywhere; }
+.db.db--team-access .db-main .db-page :is(.tm-avatar, .tm-mod, .tm-card__head h3 > svg, .tm-roledist__body .db-donut) { flex-shrink: 0; }
+.db.db--team-access .db-main .db-page .tm-input { min-height: 46px; height: auto; }
+.db.db--team-access .db-main .db-page :is(.tm-input input, .tm-efield input, .tm-eselect) { min-height: 44px; height: auto; }
+.db.db--team-access .db-main .db-page .tm-input input { padding-block: 10px; }
+.db.db--team-access .db-main .db-page .tm-input textarea { min-height: 110px; padding-block: 10px; }
+.db.db--team-access .db-main .db-page .tm-iform__grid { gap: 18px 24px; }
+.db.db--team-access .db-main .db-page .tm-iform__head { gap: 14px; padding-bottom: 16px; margin-bottom: 18px; }
+.db.db--team-access .db-main .db-page .tm-iform__head p { margin-top: 6px; line-height: 1.5; }
+.db.db--team-access .db-main .db-page .tm-roleopts > div { flex-wrap: wrap; gap: 10px; }
+.db.db--team-access .db-main .db-page .tm-preview { margin-top: 20px; padding: 16px; }
+.db.db--team-access .db-main .db-page .tm-preview header { flex-wrap: wrap; gap: 12px; }
+.db.db--team-access .db-main .db-page .tm-preview ul { gap: 12px 18px; margin-top: 16px; }
+.db.db--team-access .db-main .db-page .tm-preview li { line-height: 1.5; }
+.db.db--team-access .db-main .db-page .tm-selected { white-space: normal; line-height: 1.4; }
+.db.db--team-access .db-main .db-page .tm-iform__actions { padding-top: 18px; margin-top: 20px; }
+.db.db--team-access .db-main .db-page .tm-mhead__top { flex-wrap: wrap; gap: 18px; padding-bottom: 18px; }
+.db.db--team-access .db-main .db-page :is(.tm-mhead__who p, .tm-mhead__who h3) { overflow-wrap: anywhere; line-height: 1.4; }
+.db.db--team-access .db-main .db-page .tm-mhead__actions { margin-top: 16px; }
+.db.db--team-access .db-main .db-page .tm-rhead__top { gap: 14px; padding-bottom: 18px; }
+.db.db--team-access .db-main .db-page .tm-rhead__body { padding-top: 16px; margin-top: 0; gap: 20px; }
+.db.db--team-access .db-main .db-page .tm-rinfo dl { gap: 8px 14px; line-height: 1.5; }
+.db.db--team-access .db-main .db-page .tm-just p { padding: 14px; line-height: 1.6; }
+.db.db--team-access .db-main .db-page .tm-rhead__actions { margin-top: 16px; padding-top: 16px; }
+.db.db--team-access .db-main .db-page .tm-rperms li { padding-block: 7px; line-height: 1.5; }
+.db.db--team-access .db-main .db-page .tm-notes ul li { padding-block: 12px; gap: 6px 10px; }
+.db.db--team-access .db-main .db-page .tm-notes small { line-height: 1.5; overflow-wrap: anywhere; }
+.db.db--team-access .db-main .db-page .tm-ehead__row { gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+.db.db--team-access .db-main .db-page .tm-efield { flex: 1 1 220px; gap: 8px; }
+.db.db--team-access .db-main .db-page .tm-efield--desc { flex: 1.5 1 300px; }
+.db.db--team-access .db-main .db-page .tm-efield textarea { min-height: 76px; padding: 10px 12px; }
+.db.db--team-access .db-main .db-page .tm-ehead__row--scope { padding-top: 18px; margin-top: 18px; }
+.db.db--team-access .db-main .db-page .tm-ehead__info { flex: 1 1 280px; line-height: 1.5; }
+.db.db--team-access .db-main .db-page .tm-eperms > header { flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+.db.db--team-access .db-main .db-page .tm-eperms > header > span:nth-child(2) { min-width: 0; flex: 1 1 220px; }
+.db.db--team-access .db-main .db-page .tm-eperms header p { margin-top: 6px; line-height: 1.5; }
+.db.db--team-access .db-main .db-page .tm-tiers { flex-wrap: wrap; gap: 10px; margin: 0; }
+.db.db--team-access .db-main .db-page .tm-tiers button { min-height: 40px; }
+.db.db--team-access .db-main .db-page .tm-mods { gap: 16px; }
+.db.db--team-access .db-main .db-page .tm-mod-card { padding: 16px; }
+.db.db--team-access .db-main .db-page .tm-mod-card header { align-items: flex-start; gap: 12px; }
+.db.db--team-access .db-main .db-page .tm-mod-card small { line-height: 1.5; margin-top: 5px; }
+.db.db--team-access .db-main .db-page .tm-mod-card ul { flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; }
+.db.db--team-access .db-main .db-page .tm-mod-card li label { min-height: 36px; gap: 8px; line-height: 1.4; }
+.db.db--team-access .db-main .db-page .tm-mod-card li input:focus-visible + span { outline: 2px solid #64852b; outline-offset: 3px; }
+.db.db--team-access .db-main .db-page .tm-mod-card .st-toggle { flex-shrink: 0; }
+.db.db--team-access .db-main .db-page .tm-epreview__body { flex-wrap: wrap; gap: 16px; }
+.db.db--team-access .db-main .db-page .tm-epreview__body ul { flex: 1 1 190px; min-width: 0; }
+.db.db--team-access .db-main .db-page .tm-epreview__body li { gap: 10px; padding-block: 10px; }
+.db.db--team-access .db-main .db-page .tm-epreview__body li > span { min-width: 0; overflow-wrap: anywhere; }
+.db.db--team-access .db-main .db-page :is(.tm-contact li, .tm-fsummary li) { flex-wrap: wrap; gap: 10px; line-height: 1.5; }
+.db.db--team-access .db-main :is(button, a, input, select, textarea, [role='region']):focus-visible,
+.db.db--team-access .db-main :is(.tm-filter__box, .tm-input, .tm-eselect):focus-within { outline: 2px solid #64852b; outline-offset: 3px; }
+.db.db--team-access .ig-modal { padding: 20px; overflow-y: auto; }
+.db.db--team-access .tm-dialog { width: min(100%, 600px); max-height: calc(100dvh - 40px); overflow-y: auto; margin-block: auto; }
+.db.db--team-access .tm-dialog.is-wide { width: min(100%, 780px); }
+.db.db--team-access .tm-dialog :is(input, select, textarea) { min-height: 44px; }
+.db.db--team-access .tm-dialog .tm-dform__actions { flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 1099px) {
+  .db.db--team-access .db-main { min-width: 0; width: 100%; }
+  .db.db--team-access .db-main .db-top { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; height: auto; min-height: 0; padding: 14px 20px; gap: 12px; }
+  .db.db--team-access .db-top__menu { grid-column: 1; grid-row: 1; width: 40px; height: 40px; }
+  .db.db--team-access .db-top__title { grid-column: 2; grid-row: 1; font-size: calc((25px) * var(--gq-font-scale, 1)); }
+  .db.db--team-access .db-top__tools { grid-column: 3; grid-row: 1; gap: 10px; }
+  .db.db--team-access .db-top__rule { display: none; }
+  .db.db--team-access .db-top .db-tabs { grid-column: 1 / -1; grid-row: 2; display: flex; width: 100%; max-width: 100%; overflow-x: auto; justify-content: flex-start; padding: 4px; gap: 4px; border-radius: 18px; }
+  .db.db--team-access .db-top .db-tabs__tab { flex: 1 0 auto; min-height: 42px; padding: 11px 14px; font-size: calc((15px) * var(--gq-font-scale, 1)); white-space: nowrap; text-align: center; }
+  .db.db--team-access .db-main .db-page { padding: 0 20px 32px; }
+  .db.db--team-access .db-main .db-page .ws-head { margin-inline: -20px; padding: 26px 20px 30px; min-height: 175px; }
+  .db.db--team-access .db-head__title { font-size: calc((30px) * var(--gq-font-scale, 1)) !important; line-height: 1.25; flex-wrap: wrap; }
+  .db.db--team-access .db-main .db-page .db-head__sub { font-size: calc((16px) * var(--gq-font-scale, 1)) !important; line-height: 1.5; margin-top: 10px; }
+  .db.db--team-access .db-main .db-page .tm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; width: 100%; }
+  .db.db--team-access .db-main .db-page :is(.tm-side, .tm-iside, .tm-eside) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db.db--team-access .db-main .db-page .tm-table { min-width: 850px; }
+  .db.db--team-access .db-main .db-page .tm-table--requests { min-width: 1120px; }
+  .db.db--team-access .db-main .db-page .tm-table--audit { min-width: 1060px; }
+  .db.db--team-access .db-main .db-page .tm-table--roles { min-width: 800px; }
+  .db.db--team-access .db-main .db-page .tm-rhead__cell { border: 0; padding: 0; }
+  .db.db--team-access .db-main .db-page .tm-contact ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .db.db--team-access .db-main .db-page .tm-contact li { padding: 0; border: 0; }
+}
+
+@media (max-width: 700px) {
+  .db.db--team-access .db-main .db-top { padding: 10px 14px; gap: 8px; }
+  .db.db--team-access .db-top__title { font-size: calc((clamp(20px, 5vw, 25px)) * var(--gq-font-scale, 1)); white-space: normal; }
+  .db.db--team-access .db-top__tools { gap: 6px; }
+  .db.db--team-access .db-top__tools :is(.db-mode, .db-lang, .db-user__text, .db-user__chevron) { display: none; }
+  .db.db--team-access .db-main .db-page { padding: 0 14px 28px; }
+  .db.db--team-access .db-main .db-page .ws-head { position: relative; isolation: isolate; margin-inline: -14px; padding: 26px 14px 30px; min-height: 190px; }
+  .db.db--team-access .db-head__text { position: relative; z-index: 2; max-width: 100%; }
+  .db.db--team-access .db-main .db-page .ws-head .db-head__art { position: absolute; inset: 0 0 auto auto; margin: 0; width: 100%; height: 190px; opacity: .22; pointer-events: none; }
+  .db.db--team-access .db-head__title { font-size: calc((clamp(26px, 6.8vw, 32px)) * var(--gq-font-scale, 1)) !important; }
+  .db.db--team-access .db-main .db-page :is(.ws-crumbs, .tm-crumbs) { flex-wrap: wrap; gap: 8px; line-height: 1.5; }
+  .db.db--team-access .db-main .db-page .tm-stats { gap: 12px; }
+  .db.db--team-access .db-main .db-page .tm-stat { display: block; min-height: 145px; padding: 14px; }
+  .db.db--team-access .db-main .db-page .tm-stat__icon { width: 42px; height: 42px; margin-bottom: 10px; }
+  .db.db--team-access .tm-stat__icon svg { width: 25px; height: 25px; }
+  .db.db--team-access .db-main .db-page .tm-stat__text small { font-size: calc((15px) * var(--gq-font-scale, 1)); }
+  .db.db--team-access .db-main .db-page .tm-stat strong { font-size: calc((30px) * var(--gq-font-scale, 1)); }
+  .db.db--team-access .db-main .db-page :is(.tm-side, .tm-iside, .tm-eside, .tm-rside, .tm-iform__grid, .tm-mods, .tm-preview ul, .tm-contact ul, .tm-rrow, .tm-mgrid) { grid-template-columns: minmax(0, 1fr); }
+  .db.db--team-access .db-main .db-page :is(.tm-card, .tm-iform, .tm-mhead, .tm-rhead, .tm-ehead, .tm-eperms) { padding: 16px; border-radius: 20px; }
+  .db.db--team-access .db-main .db-page :is(.tm-actions, .tm-grid--members .tm-actions, .tm-eactions, .tm-iform__actions, .tm-mhead__actions, .tm-rhead__actions) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .db.db--team-access .db-main .db-page .tm-btn { min-width: 0; width: 100%; min-height: 46px; }
+  .db.db--team-access .db-main .db-page .tm-filters { display: grid; grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .db.db--team-access .db-main .db-page .tm-filter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; white-space: normal; }
+  .db.db--team-access .db-main .db-page .tm-filter__box { width: 100%; justify-content: space-between; min-width: 0; min-height: 44px; }
+  .db.db--team-access .db-main .db-page .tm-table-card { padding: 8px 10px 12px; }
+  .db.db--team-access .db-main .db-page .tm-pager { flex-wrap: wrap; gap: 8px; padding-inline: 0; }
+  .db.db--team-access .db-main .db-page .tm-pager > span:first-child { flex-basis: 100%; margin-bottom: 6px; }
+  .db.db--team-access .db-main .db-page :is(.tm-pager__num, .tm-pager__arrow) { min-width: 36px; height: 44px; }
+  .db.db--team-access .db-main .db-page .tm-legend { min-width: 0; width: 100%; flex-basis: 100%; }
+  .db.db--team-access .db-main .db-page .tm-roledist__body { justify-content: center; }
+  .db.db--team-access .db-main .db-page .tm-timeline li { grid-template-columns: 20px minmax(0, 1fr); grid-template-areas: 'marker content' 'marker timestamp'; gap: 6px 10px; }
+  .db.db--team-access .db-main .db-page .tm-timeline li > i { grid-area: marker; }
+  .db.db--team-access .db-main .db-page .tm-timeline__text { display: block; grid-area: content; min-width: 0; }
+  .db.db--team-access .db-main .db-page .tm-timeline time { grid-area: timestamp; white-space: normal; font-size: calc((13px) * var(--gq-font-scale, 1)); }
+  .db.db--team-access .db-main .db-page :is(.tm-invites li, .tm-stake li, .tm-assigned li, .tm-similar li) { flex-wrap: wrap; gap: 10px; }
+  .db.db--team-access .db-main .db-page :is(.tm-invites__text, .tm-stake__text, .tm-similar__text) { flex: 1 1 150px; }
+  .db.db--team-access .db-main .db-page .tm-iform__head { flex-wrap: wrap; }
+  .db.db--team-access .db-main .db-page .tm-roleopts > div { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .db.db--team-access .db-main .db-page .tm-chip { justify-content: flex-start; min-height: 44px; }
+  .db.db--team-access .db-main .db-page :is(.tm-input input, .tm-input textarea, .tm-efield input, .tm-efield textarea) { font-size: calc((16px) * var(--gq-font-scale, 1)); }
+  .db.db--team-access .db-main .db-page .tm-preview { padding: 14px; }
+  .db.db--team-access .db-main .db-page .tm-mhead__top { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 16px; }
+  .db.db--team-access .db-main .db-page .tm-mhead__top > .tm-avatar { width: 68px !important; height: 68px !important; font-size: calc((26px) * var(--gq-font-scale, 1)) !important; }
+  .db.db--team-access .db-main .db-page .tm-mhead__who { min-width: 0; }
+  .db.db--team-access .db-main .db-page .tm-mhead__who h3 { font-size: calc((24px) * var(--gq-font-scale, 1)); }
+  .db.db--team-access .db-main .db-page .tm-mhead__cell { grid-column: 1 / -1; }
+  .db.db--team-access .db-main .db-page .tm-perms li { flex-wrap: wrap; gap: 12px; }
+  .db.db--team-access .db-main .db-page .tm-perms__text { flex: 1 1 170px; }
+  .db.db--team-access .db-main .db-page .tm-rhead__top { grid-template-columns: 56px minmax(0, 1fr); }
+  .db.db--team-access .db-main .db-page .tm-rhead__who { grid-column: 2; grid-row: 1; margin: 0; }
+  .db.db--team-access .db-main .db-page .tm-rhead__cell { grid-column: 1 / -1; gap: 10px; }
+  .db.db--team-access .db-main .db-page .tm-rhead__status { grid-column: 1 / -1; flex-wrap: wrap; }
+  .db.db--team-access .db-main .db-page .tm-rinfo { border: 0; padding: 0; }
+  .db.db--team-access .db-main .db-page .tm-rinfo dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .db.db--team-access .db-main .db-page .tm-rinfo dd { margin-bottom: 10px; }
+  .db.db--team-access .db-main .db-page .tm-notes ul li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: 'avatar content menu' '. timestamp .'; gap: 8px; }
+  .db.db--team-access .db-main .db-page .tm-notes li > .tm-avatar { grid-area: avatar; }
+  .db.db--team-access .db-main .db-page .tm-notes__text { display: block; grid-area: content; min-width: 0; }
+  .db.db--team-access .db-main .db-page .tm-notes li > time { grid-area: timestamp; white-space: normal; }
+  .db.db--team-access .db-main .db-page .tm-notes li > :last-child { grid-area: menu; }
+  .db.db--team-access .db-main .db-page .tm-ehead__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .db.db--team-access .db-main .db-page .tm-ehead__info { border: 0; padding: 0; }
+  .db.db--team-access .db-main .db-page .tm-efield { width: 100%; }
+  .db.db--team-access .db-main .db-page .tm-eperms .tm-tiers { width: 100%; margin: 0; }
+  .db.db--team-access .db-main .db-page .tm-tiers b { flex-basis: 100%; }
+  .db.db--team-access .db-main .db-page .tm-tiers button { min-height: 44px; }
+  .db.db--team-access .db-main .db-page .tm-mod-card ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .db.db--team-access .db-main .db-page .tm-mod-card li label { min-height: 44px; }
+  .db.db--team-access .db-main .db-page .tm-mod-card li label > span { flex-shrink: 0; }
+  .db.db--team-access .db-main .db-page .tm-mod-card .st-toggle::before { content: ''; position: absolute; inset: -12px -4px; }
+  .db.db--team-access .db-main .db-page :is(.tm-pencil, .tm-mail, .tm-roundbtn) { width: 44px; height: 44px; flex-shrink: 0; }
+  .db.db--team-access .db-main .db-page .st-dots__btn { min-width: 44px; min-height: 44px; }
+  .db.db--team-access .db-main .db-page .tm-act { min-height: 44px; }
+  .db.db--team-access .db-main .db-page .tm-fsummary li { display: grid; grid-template-columns: 32px minmax(0, 1fr); }
+  .db.db--team-access .db-main .db-page .tm-fsummary__value { grid-column: 2; min-width: 0; flex-wrap: wrap; }
+  .db.db--team-access .ig-modal { padding: 12px; }
+  .db.db--team-access .tm-dialog { max-height: calc(100dvh - 24px); padding: 18px; }
+  .db.db--team-access .tm-dialog .tm-dform { grid-template-columns: minmax(0, 1fr); }
+  .db.db--team-access .tm-dialog .tm-dform__actions > * { flex: 1 1 100%; }
+}
+
+/* Tables retain readable columns even when the desktop sidebar reduces their space. */
+.db.db--team-access .db-main .db-page .tm-table { table-layout: auto; }
+.db.db--team-access .db-main .db-page .tm-table--members { min-width: 1060px; }
+.db.db--team-access .db-main .db-page .tm-table .tm-person { width: max-content; min-width: 0; max-width: none; }
+.db.db--team-access .db-main .db-page .tm-table .tm-person :is(b, small) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.db.db--team-access .db-main .db-page .tm-table :is(.tm-status, .tm-pill, .tm-scope) {
+  width: max-content;
+  max-width: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.db.db--team-access .db-main .db-page .tm-table .tm-status { min-width: 88px; gap: 7px; }
+.db.db--team-access .db-main .db-page .tm-table .tm-status i { flex-shrink: 0; }
+.db.db--team-access .db-main .db-page .tm-table .tm-sort { white-space: nowrap; overflow-wrap: normal; }
+.db.db--team-access .db-main .db-page .tm-table--members :is(th, td):nth-child(2) { min-width: 245px; }
+.db.db--team-access .db-main .db-page .tm-table--members :is(th, td):nth-child(3) { min-width: 175px; }
+.db.db--team-access .db-main .db-page .tm-table--members :is(th, td):nth-child(4) { min-width: 150px; word-break: normal; overflow-wrap: normal; }
+.db.db--team-access .db-main .db-page .tm-table--members :is(th, td):nth-child(5) { min-width: 108px; }
+.db.db--team-access .db-main .db-page .tm-table--members :is(th, td):nth-child(6) { min-width: 160px; word-break: normal; overflow-wrap: normal; }
+.db.db--team-access .db-main .db-page .tm-table--members :is(th, td):last-child { min-width: 105px; }
