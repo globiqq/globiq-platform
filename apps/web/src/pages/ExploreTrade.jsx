@@ -1,3 +1,4 @@
+import StyledSelect from '../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -320,13 +321,13 @@ export default function ExploreTrade() {
                 <label className="sort">
                   <span>Sort by:</span>
 
-                  <select value={sort} onChange={(event) => setSort(event.target.value)}>
+                  <StyledSelect value={sort} onChange={(event) => setSort(event.target.value)}>
                     {SORT_OPTIONS.map((option) => (
                       <option key={option.id} value={option.id}>
                         {option.label}
                       </option>
                     ))}
-                  </select>
+                  </StyledSelect>
 
                   <Icon name="chevronDown" size={16} />
                 </label>
