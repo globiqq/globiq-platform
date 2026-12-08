@@ -2,14 +2,17 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
 import { isFlowPath } from '../../config/auth.js'
+import { isPublicPath } from '../../context/publicAppearance.js'
+import { useTheme } from '../../context/ThemeContext.jsx'
 import { LOGO_ASPECT } from '../brand/LogoMark.jsx'
+import usePublicReveals from './usePublicReveals.js'
 
 import './RouteLoader.css'
 
 // How long the loader stays on screen (ms). The word fills with colour
 // like a progress bar, then the whole loader fades away.
-// Keep this equal to --rl-ms in RouteLoader.css.
 const LOADER_MS = 2400
+const NIGHT_LOADER_MS = 720
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -36,10 +39,12 @@ function LoaderLogo() {
 
 export default function RouteLoader() {
   const { pathname } = useLocation()
+  const { isDark } = useTheme()
+  usePublicReveals(pathname, isDark && isPublicPath(pathname))
 
   const [lastPath, setLastPath] = useState(pathname)
   const [run, setRun] = useState(0)
-  const [active, setActive] = useState(false)
+  const [variant, setVariant] = useState(null)
 
   // Page changed: show the loader in the SAME render that shows the new
   // page, so the new page never flashes before the loader covers it.
@@ -51,28 +56,31 @@ export default function RouteLoader() {
     // Inside the dashboard the tabs and menu change instantly, without the big logo.
     const insideDashboard = lastPath.startsWith('/dashboard') && pathname.startsWith('/dashboard')
 
-    if (!prefersReducedMotion() && !insideAuth && !insideDashboard) {
+    if (prefersReducedMotion() || insideAuth || insideDashboard) {
+      setVariant(null)
+    } else {
       setRun((value) => value + 1)
-      setActive(true)
+      setVariant(isDark && isPublicPath(lastPath) && isPublicPath(pathname) ? 'night' : 'standard')
     }
   }
 
+  const duration = variant === 'night' ? NIGHT_LOADER_MS : LOADER_MS
   useEffect(() => {
-    if (!active) {
+    if (!variant) {
       return undefined
     }
 
-    const timer = window.setTimeout(() => setActive(false), LOADER_MS)
+    const timer = window.setTimeout(() => setVariant(null), duration)
 
     return () => window.clearTimeout(timer)
-  }, [active, run])
+  }, [variant, run, duration])
 
-  if (!active) {
+  if (!variant) {
     return null
   }
 
   return (
-    <div className="route-loader" key={run} aria-hidden="true">
+    <div className={`route-loader route-loader--${variant}`} key={run} style={{ '--rl-ms': `${duration}ms` }} aria-hidden="true">
       <LoaderLogo />
     </div>
   )
