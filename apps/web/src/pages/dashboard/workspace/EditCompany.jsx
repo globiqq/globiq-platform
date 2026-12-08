@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -184,7 +185,7 @@ export default function EditCompany() {
                 ))}
                 <label className="ws-tag-more" aria-label="Add market">
                   <Icon name="chevronDown" size={18} strokeWidth={2} />
-                  <select
+                  <StyledSelect
                     value=""
                     onChange={(event) => event.target.value && !markets.includes(event.target.value) && setMarkets((list) => [...list, event.target.value])}
                   >
@@ -194,7 +195,7 @@ export default function EditCompany() {
                       .map((m) => (
                         <option key={m}>{m}</option>
                       ))}
-                  </select>
+                  </StyledSelect>
                 </label>
               </div>
             </div>
@@ -229,6 +230,7 @@ export default function EditCompany() {
             </button>
           }
         >
+          <div className="ws-table-wrap" role="region" aria-label="Company documents, scroll horizontally to view all columns" tabIndex={0}>
           <table className="ws-table ws-table--mini">
             <thead>
               <tr>
@@ -267,6 +269,7 @@ export default function EditCompany() {
               ))}
             </tbody>
           </table>
+          </div>
         </WsPanel>
 
         <WsPanel icon="editBox" title="Additional Information" delay={0.32} className="ws-c-about">
