@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -18,7 +19,7 @@ export function TeamHead({ height = 137, ...props }) {
 export function Avatar({ name, initials, size = 40, tone }) {
   const short = initials || name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
   return (
-    <span className="tm-avatar" style={{ width: size, height: size, fontSize: Math.round(size * 0.36), background: tone || avatarTone(name || short) }}>
+    <span className="tm-avatar" data-who={short} style={{ width: size, height: size, fontSize: Math.round(size * 0.36), background: tone || avatarTone(name || short) }}>
       {short}
     </span>
   )
@@ -71,11 +72,11 @@ export function FilterSelect({ label, value, options, onChange }) {
       <span className="tm-filter__box">
         {value}
         <Icon name="chevronDown" size={15} strokeWidth={2.4} />
-        <select value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
+        <StyledSelect value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
           {options.map((option) => (
             <option key={option}>{option}</option>
           ))}
-        </select>
+        </StyledSelect>
       </span>
     </label>
   )
@@ -232,12 +233,35 @@ export function Card({ icon, title, sub, link, className = '', delay = 0, childr
 // modal window (Escape and the dark backdrop close it)
 export function Dialog({ title, onClose, children, wide = false }) {
   const ref = useRef(null)
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
   useEffect(() => {
-    const esc = (event) => event.key === 'Escape' && onClose()
-    document.addEventListener('keydown', esc)
+    const previousFocus = document.activeElement
+    const keyboard = (event) => {
+      if (event.key === 'Escape') closeRef.current()
+      if (event.key !== 'Tab') return
+      const focusable = [...(ref.current?.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]') || [])]
+        .filter((element) => element.getClientRects().length > 0)
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (!first) {
+        event.preventDefault()
+        ref.current?.focus()
+      } else if (event.shiftKey && (document.activeElement === first || document.activeElement === ref.current)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === ref.current)) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', keyboard)
     ref.current?.focus()
-    return () => document.removeEventListener('keydown', esc)
-  }, [onClose])
+    return () => {
+      document.removeEventListener('keydown', keyboard)
+      if (previousFocus?.isConnected) previousFocus.focus()
+    }
+  }, [])
   return (
     <div className="ig-modal" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <div className={`ig-dialog tm-dialog${wide ? ' is-wide' : ''}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}>
