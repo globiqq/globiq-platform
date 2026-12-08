@@ -63,7 +63,7 @@
   border: 0;
   background: transparent;
   outline: none;
-  font-size: 0.95rem;
+  font-size: calc((0.95rem) * var(--gq-font-scale, 1));
   color: var(--text);
 }
 
@@ -109,7 +109,7 @@
   backdrop-filter: blur(18px) saturate(1.5);
   box-shadow: 0 12px 32px rgba(90, 40, 20, 0.18);
   color: var(--heading-green);
-  font-size: 0.92rem;
+  font-size: calc((0.92rem) * var(--gq-font-scale, 1));
   font-weight: 600;
   text-align: center;
   animation: ask-notice 0.35s var(--ease-out);
