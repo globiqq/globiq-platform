@@ -1,103 +1,315 @@
-import Picture from '../common/Picture.jsx'
+import { useRef } from 'react'
+import useHeroSpacing from './useHeroSpacing.js'
+import { useLocation } from 'react-router-dom'
+
+import { useTheme } from '../../context/ThemeContext.jsx'
+
 
 import './Hero.css'
+import './NightHero.css'
 
-// Fixed star positions so the night sky never jumps around.
-const STARS = [
-  [6, 14, 2], [12, 36, 3], [18, 10, 2], [24, 28, 2], [31, 16, 3],
-  [38, 38, 2], [44, 8, 2], [52, 24, 3], [58, 12, 2], [65, 34, 2],
-  [72, 10, 3], [79, 26, 2], [85, 14, 2], [91, 36, 3], [96, 20, 2],
-  [9, 52, 2], [27, 48, 2], [47, 44, 2], [69, 50, 2], [88, 54, 2],
-]
+// Several public pages share a daytime image. Each has its own nighttime scene.
+const HERO_GEOMETRY = {
+  "404": {
+    "h": 390,
+    "hn": 387,
+    "k": 0.99,
+    "badge": null,
+    "title": 248,
+    "lh": 46,
+    "lede": 289,
+    "actions": 349,
+    "search": null,
+    "meta": null,
+    "left": false
+  },
+  "home": {
+    "h": 612,
+    "hn": 523,
+    "k": 0.89,
+    "badge": 106,
+    "title": 160,
+    "lh": 46,
+    "lede": 257,
+    "actions": 379,
+    "search": 321,
+    "meta": null,
+    "left": false
+  },
+  "about": {
+    "h": 395,
+    "hn": 372,
+    "k": 0.97,
+    "badge": 98,
+    "title": 143,
+    "lh": 48,
+    "lede": 180,
+    "actions": 252,
+    "search": null,
+    "meta": null,
+    "left": false
+  },
+  "solutions": {
+    "h": 376,
+    "hn": 374,
+    "k": 0.93,
+    "badge": 102,
+    "title": 145,
+    "lh": 37,
+    "lede": 218,
+    "actions": 291,
+    "search": null,
+    "meta": null,
+    "left": false
+  },
+  "importers": {
+    "h": 558,
+    "hn": 546,
+    "k": 0.94,
+    "badge": 109,
+    "title": 165,
+    "lh": 44,
+    "lede": 269,
+    "actions": 357,
+    "search": null,
+    "meta": null,
+    "left": false
+  },
+  "exporters": {
+    "h": 438,
+    "hn": 434,
+    "k": 0.96,
+    "badge": 94,
+    "title": 146,
+    "lh": 52,
+    "lede": 187,
+    "actions": 268,
+    "search": null,
+    "meta": null,
+    "left": false
+  },
+  "trade-teams": {
+    "h": 453,
+    "hn": 392,
+    "k": 0.885,
+    "badge": 106,
+    "title": 153,
+    "lh": 40,
+    "lede": 230,
+    "actions": 300,
+    "search": null,
+    "meta": null,
+    "left": false
+  },
+  "insights": {
+    "h": 383,
+    "hn": 368,
+    "k": 0.92,
+    "badge": 107,
+    "title": 156,
+    "lh": 42,
+    "lede": 238,
+    "actions": 321,
+    "search": null,
+    "meta": null,
+    "left": true
+  },
+  "knowledge": {
+    "h": 397,
+    "hn": 380,
+    "k": 0.92,
+    "badge": 110,
+    "title": 157,
+    "lh": 41,
+    "lede": 241,
+    "actions": 329,
+    "search": null,
+    "meta": null,
+    "left": true
+  },
+  "contact": {
+    "h": 308,
+    "hn": 286,
+    "k": 0.9,
+    "badge": 100,
+    "title": 143,
+    "lh": 42,
+    "lede": 178,
+    "actions": null,
+    "search": null,
+    "meta": 252,
+    "left": true
+  },
+  "explore": {
+    "h": 356,
+    "hn": 352,
+    "k": 0.92,
+    "badge": 125,
+    "title": 178,
+    "lh": 43,
+    "lede": 260,
+    "actions": null,
+    "search": null,
+    "meta": null,
+    "left": true
+  },
+  "privacy": {
+    "h": 284,
+    "hn": 286,
+    "k": 0.92,
+    "badge": 100,
+    "title": 150,
+    "lh": 46,
+    "lede": 189,
+    "actions": null,
+    "search": null,
+    "meta": 232,
+    "left": true
+  },
+  "terms": {
+    "h": 326,
+    "hn": 306,
+    "k": 0.9,
+    "badge": 103,
+    "title": 155,
+    "lh": 46,
+    "lede": 195,
+    "actions": null,
+    "search": null,
+    "meta": 243,
+    "left": true
+  },
+  "cookies": {
+    "h": 339,
+    "hn": 339,
+    "k": 1,
+    "badge": 99,
+    "title": 147,
+    "lh": 37,
+    "lede": 221,
+    "actions": 298,
+    "search": null,
+    "meta": null,
+    "left": true
+  },
+  "features": {
+    "h": 525,
+    "hn": 479,
+    "k": 0.915,
+    "badge": 113,
+    "title": 154,
+    "lh": 38,
+    "lede": 226,
+    "actions": 282,
+    "search": null,
+    "meta": null,
+    "left": false
+  },
+  "security": {
+    "h": 528,
+    "hn": 526,
+    "k": 0.94,
+    "badge": 106,
+    "title": 150,
+    "lh": 41,
+    "lede": 226,
+    "actions": 284,
+    "search": null,
+    "meta": null,
+    "left": false
+  },
+  "how-it-works": {
+    "h": 452,
+    "hn": 379,
+    "k": 0.9,
+    "badge": 108,
+    "title": 163,
+    "lh": 50,
+    "lede": 206,
+    "actions": 282,
+    "search": null,
+    "meta": null,
+    "left": false
+  },
+  "resources": {
+    "h": 425,
+    "hn": 403,
+    "k": 0.935,
+    "badge": 96,
+    "title": 138,
+    "lh": 38,
+    "lede": 212,
+    "actions": null,
+    "search": 270,
+    "meta": null,
+    "left": false
+  },
+  "help": {
+    "h": 315,
+    "hn": 315,
+    "k": 0.97,
+    "badge": 110,
+    "title": 154,
+    "lh": 40,
+    "lede": 196,
+    "actions": null,
+    "search": 257,
+    "meta": null,
+    "left": false
+  },
+  "guides": {
+    "h": 342,
+    "hn": 339,
+    "k": 0.98,
+    "badge": 98,
+    "title": 145,
+    "lh": 40,
+    "lede": 221,
+    "actions": 282,
+    "search": null,
+    "meta": null,
+    "left": true
+  }
+}
 
-// ---------- Sky: sun by day, moon by night ----------
+const NIGHT_SCENES = new Map([
+  ['/', 'home'],
+  ['/about', 'about'],
+  ['/features', 'features'],
+  ['/security', 'security'],
+  ['/how-it-works', 'how-it-works'],
+  ['/solutions', 'solutions'],
+  ['/solutions/importers', 'importers'],
+  ['/solutions/exporters', 'exporters'],
+  ['/solutions/trade-teams', 'trade-teams'],
+  ['/resources', 'resources'],
+  ['/resources/help', 'help'],
+  ['/resources/documents', 'knowledge'],
+  ['/resources/insights', 'insights'],
+  ['/resources/guides', 'guides'],
+  ['/explore', 'explore'],
+  ['/contact', 'contact'],
+  ['/legal/privacy', 'privacy'],
+  ['/legal/terms', 'terms'],
+  ['/legal/cookies', 'cookies'],
+])
 
-function Celestial() {
+function HeroArtwork({ src, moon, dark }) {
   return (
-    <div className="hero__celestial" aria-hidden="true">
-      <span className="hero__sun" />
-      <span className="hero__halo" />
-
-      <svg className="hero__moon" viewBox="0 0 120 120">
-        <defs>
-          <linearGradient id="hero-moon-fill" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#fdf7e3" />
-            <stop offset="100%" stopColor="#dcd2b4" />
-          </linearGradient>
-
-          <mask id="hero-moon-mask">
-            <rect width="120" height="120" fill="#fff" />
-            <circle cx="80" cy="42" r="37" fill="#000" />
-          </mask>
-        </defs>
-
-        <circle cx="56" cy="62" r="40" fill="url(#hero-moon-fill)" mask="url(#hero-moon-mask)" />
-      </svg>
+    <div className="hero__night-art" aria-hidden="true">
+      <img className="hero__night-image" data-theme-img={dark ? 'dark' : 'light'} src={src} alt="" decoding="async" fetchPriority="high" />
+      {moon && (
+        <div className="hero__rising-moon">
+          <div className="hero__moon-x">
+            <div className="hero__moon-y">
+              <span className="hero__moon-glow" />
+              <img src="/img/public-night/moon.webp" alt="" width="640" height="640" decoding="async" />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
-}
-
-function Stars() {
-  return (
-    <div className="hero__stars" aria-hidden="true">
-      {STARS.map(([left, top, size], index) => (
-        <span
-          key={index}
-          className="hero__star"
-          style={{
-            left: `${left}%`,
-            top: `${top}%`,
-            width: `${size}px`,
-            height: `${size}px`,
-            animationDelay: `${(index % 7) * 0.45}s`,
-          }}
-        />
-      ))}
-    </div>
-  )
-}
-
-function Clouds() {
-  return (
-    <div className="hero__clouds" aria-hidden="true">
-      <span className="hero__cloud hero__cloud--1" />
-      <span className="hero__cloud hero__cloud--2" />
-      <span className="hero__cloud hero__cloud--3" />
-    </div>
-  )
-}
-
-// ---------- Curved bottom edge (maroon + green swooshes) ----------
-
-function BottomCurve() {
-  return (
-    <svg
-      className="hero__curve"
-      viewBox="0 0 1440 120"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M0 44C260 96 640 118 1000 92C1200 78 1340 52 1440 30V120H0Z"
-        fill="var(--maroon)"
-      />
-      <path
-        d="M0 74C300 110 700 120 1020 106C1200 98 1340 78 1440 56V120H0Z"
-        fill="var(--green-mid)"
-        opacity="0.95"
-      />
-      <path
-        d="M0 92C340 120 760 124 1060 116C1220 112 1350 98 1440 84V120H0Z"
-        fill="var(--hill)"
-      />
-    </svg>
-  )
-}
-
-// "/img/hero-home.jpg" -> "/img/hero-home-night.jpg"
-function nightSrc(src) {
-  return src.replace(/(\.\w+)$/, '-night$1')
 }
 
 // ------------------------------------------------------------
@@ -117,9 +329,16 @@ export default function Hero({
   bottomCurve = true,
   children,
 }) {
+  const { pathname } = useLocation()
+  const contentRef = useRef(null)
+  const { isDark } = useTheme()
+  useHeroSpacing(contentRef, pathname, isDark)
+  const scene = NIGHT_SCENES.get(pathname.replace(/\/+$/, '').toLowerCase() || '/') || '404'
+  const geometry = HERO_GEOMETRY[scene]
+  const nightSrc = `/img/public-night/${scene}-night.webp`
   const classes = [
     'hero',
-    `hero--${align}`,
+    `hero--${geometry?.left ? 'left' : align}`,
     tall ? 'hero--tall' : '',
     short ? 'hero--short' : '',
     image ? 'hero--photo' : '',
@@ -129,83 +348,12 @@ export default function Hero({
     .join(' ')
 
   return (
-    <section className={classes}>
-      {/* Full-width photo hero (Home, Solutions, Features ...) */}
-      {image && (
-        <>
-          <Picture
-            src={image}
-            alt=""
-            aria-hidden="true"
-            priority
-            sizes="100vw"
-            pictureClassName="hero__photo hero__photo--day"
-            className="hero__photo-img"
-          />
-          <Picture
-            src={nightSrc(image)}
-            alt=""
-            aria-hidden="true"
-            priority
-            sizes="100vw"
-            pictureClassName="hero__photo hero__photo--night"
-            className="hero__photo-img"
-          />
-        </>
-      )}
+    <section className={classes} data-night-src={nightSrc} data-night-scene={scene} style={geometry ? {'--hh': geometry.h, '--hn': geometry.hn, '--yk': geometry.k, '--y0': geometry.badge ? geometry.badge - 16 : geometry.title - geometry.lh / 2, '--title-y': geometry.title, '--title-lh': geometry.lh, '--badge-y': geometry.badge, '--lede-y': geometry.lede, '--actions-y': geometry.actions, '--search-y': geometry.search, '--meta-y': geometry.meta} : undefined}>
+      <HeroArtwork src={isDark ? nightSrc : nightSrc.replace('-night.webp', '-day.webp')} dark={isDark} moon={isDark && scene === 'home'} />
 
-      {!image && <div className="hero__sky" aria-hidden="true" />}
+      <div ref={contentRef} className="hero__content container">{children}</div>
 
-      <Stars />
-      <Celestial />
-      {!image && !photo && <Clouds />}
-
-      {Scene && !image && <Scene />}
-
-      {/* Photo on the right with curved edge (Contact, Explore) */}
-      {photo && (
-        <>
-          <Picture
-            src={photo}
-            alt=""
-            aria-hidden="true"
-            priority
-            sizes="(max-width: 860px) 100vw, 66vw"
-            pictureClassName="hero__cutout hero__cutout--day"
-            className="hero__cutout-img"
-          />
-          <Picture
-            src={nightSrc(photo)}
-            alt=""
-            aria-hidden="true"
-            sizes="(max-width: 860px) 100vw, 66vw"
-            pictureClassName="hero__cutout hero__cutout--night"
-            className="hero__cutout-img"
-          />
-          <SideSwooshes />
-        </>
-      )}
-
-      <div className="hero__content container">{children}</div>
-
-      {bottomCurve && !image && !photo && <BottomCurve />}
     </section>
-  )
-}
-
-// Green and maroon ribbons on the left edge, used with the cutout photo.
-function SideSwooshes() {
-  return (
-    <svg
-      className="hero__ribbons"
-      viewBox="0 0 400 200"
-      preserveAspectRatio="xMinYMax meet"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M0 40C60 70 150 120 250 190C160 170 70 130 0 110Z" fill="var(--green-mid)" />
-      <path d="M0 120C80 150 190 185 330 200H0Z" fill="var(--maroon)" />
-    </svg>
   )
 }
 
