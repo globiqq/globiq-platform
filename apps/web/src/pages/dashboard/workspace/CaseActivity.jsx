@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
@@ -86,20 +87,20 @@ export default function CaseActivity() {
               <label className="ws-mini">
                 {type}
                 <Icon name="chevronDown" size={16} strokeWidth={2.2} />
-                <select value={type} onChange={(event) => setType(event.target.value)} aria-label="Activity type">
+                <StyledSelect value={type} onChange={(event) => setType(event.target.value)} aria-label="Activity type">
                   {TYPES.map((t) => (
                     <option key={t}>{t}</option>
                   ))}
-                </select>
+                </StyledSelect>
               </label>
               <label className="ws-mini">
                 <Icon name="calendar" size={18} strokeWidth={1.7} /> {range}
                 <Icon name="chevronDown" size={16} strokeWidth={2.2} />
-                <select value={range} onChange={(event) => setRange(event.target.value)} aria-label="Time range">
+                <StyledSelect value={range} onChange={(event) => setRange(event.target.value)} aria-label="Time range">
                   {RANGES.map((t) => (
                     <option key={t}>{t}</option>
                   ))}
-                </select>
+                </StyledSelect>
               </label>
             </span>
           }
