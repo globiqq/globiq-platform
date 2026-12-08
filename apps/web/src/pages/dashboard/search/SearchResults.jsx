@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
@@ -128,11 +129,11 @@ export default function SearchResults() {
             <label className="sr-sort">
               Sort by:
               <span className="db-mini-select">
-                <select value={sort} onChange={(event) => setSort(event.target.value)}>
+                <StyledSelect value={sort} onChange={(event) => setSort(event.target.value)}>
                   <option value="relevance">Relevance</option>
                   <option value="match">Match score</option>
                   <option value="name">Name (A–Z)</option>
-                </select>
+                </StyledSelect>
                 <Icon name="chevronDown" size={14} />
               </span>
             </label>
