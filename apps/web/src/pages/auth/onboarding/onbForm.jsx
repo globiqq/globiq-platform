@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useId } from 'react'
 
 import { ArrowRightIcon } from '../AuthIcons.jsx'
@@ -77,14 +78,14 @@ export function Field({
 
         {isSelect ? (
           <>
-            <select className={`onb-field__input${value ? '' : ' is-empty'}`} {...shared}>
+            <StyledSelect className={`onb-field__input${value ? '' : ' is-empty'}`} {...shared}>
               <option value="">{placeholder}</option>
               {options.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
               ))}
-            </select>
+            </StyledSelect>
             <ChevronIcon className="onb-field__chevron" />
           </>
         ) : (
