@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useCallback, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { base } from './data.js'
@@ -46,7 +47,7 @@ export function SecurityActions({documents}) {
   }
   return <><div className="sx-actions"><h3>Quick Actions</h3>
     <Link to={base+'/policies?create=1'}><Icon name="plus" size={18}/> Create Rule</Link>
-    <button onClick={scan}>Run Security Scan</button><button onClick={()=>setBlocking(true)}>Block Entity</button><button onClick={report}>Generate Report</button>
+    <button onClick={scan}><Icon name="layers" size={20}/>Run Security Scan</button><button onClick={()=>setBlocking(true)}><Icon name="shieldPlus" size={20}/>Block Entity</button><button onClick={report}><Icon name="fileText" size={20}/>Generate Report</button>
   </div>{feedback && <p role="status">{feedback}</p>}
   {blocking && <Dialog title="Block Entity" onClose={closeBlock}><form onSubmit={block}><label>Entity name <input required value={entity} onChange={e=>setEntity(e.target.value)}/></label><button>Block Entity</button></form></Dialog>}</>
 }
@@ -73,7 +74,7 @@ export function InvestigationActions({row,onUpdate}) {
     {['Assign Investigation','Create Task','Escalate Alert'].map(label=><button key={label} onClick={()=>{setDialog(label);setName(label==='Assign Investigation'?row[6]:label==='Create Task'?'Review '+row[0]:'')}}>{label}</button>)}
   </div>{result && <p role="status">{result} <Link to="/dashboard/tasks">My Tasks</Link></p>}
   {dialog && <Dialog title={dialog} onClose={closeDialog}><form onSubmit={submit}><label>{dialog==='Assign Investigation'?'Investigator':dialog==='Create Task'?'Task title':'Escalation reason'}
-    {dialog==='Assign Investigation'?<select value={name} onChange={e=>setName(e.target.value)}>{['Amina Hassan','Mostafa Khaled','Youssef Salem'].map(v=><option key={v}>{v}</option>)}</select>:<input required value={name} onChange={e=>setName(e.target.value)}/>}</label><button>{dialog}</button></form></Dialog>}</div>
+    {dialog==='Assign Investigation'?<StyledSelect value={name} onChange={e=>setName(e.target.value)}>{['Amina Hassan','Mostafa Khaled','Youssef Salem'].map(v=><option key={v}>{v}</option>)}</StyledSelect>:<input required value={name} onChange={e=>setName(e.target.value)}/>}</label><button>{dialog}</button></form></Dialog>}</div>
 }
 
 export function VerifyFiles() {
