@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useState } from 'react'
 
 import Icon from '../../../components/common/Icon.jsx'
@@ -43,7 +44,7 @@ export default function Preferences() {
 
   return (
     <>
-      <TeamHead height={180} overlay="bellshield" titleSize={33} subSize={18} titleA="Notification" titleB="Preferences" text="Customize how and when you receive notifications across trade, documents, security, and compliance." />
+      <TeamHead height={180} overlay="bellshield" titleSize={40} subSize={18} titleA="Notification" titleB="Preferences" text="Customize how and when you receive notifications across trade, documents, security, and compliance." />
 
       <div className="ws-body tm-body">
         <div className="tm-stats nt-pstats">
@@ -98,7 +99,7 @@ export default function Preferences() {
             <h3>
               <Icon name="settings" size={26} strokeWidth={1.7} /> Notification Settings by Category
             </h3>
-            <table>
+            <table role="table" aria-label="Notification settings by category">
               <thead>
                 <tr>
                   <th>Category</th>
@@ -133,19 +134,19 @@ export default function Preferences() {
                       ['inApp', 'In-App'],
                       ['push', 'Push'],
                     ].map(([key, label]) => (
-                      <td key={key}>
+                      <td key={key} data-label={label}>
                         <Toggle checked={prefs[c.id][key]} onChange={(v) => set(c.id, { [key]: v })} label={`${c.name} ${label}`} />
                       </td>
                     ))}
-                    <td>
+                    <td data-label="Frequency">
                       <label className="nt-freq">
                         {prefs[c.id].freq}
                         <Icon name="chevronDown" size={16} strokeWidth={2.2} />
-                        <select value={prefs[c.id].freq} onChange={(event) => set(c.id, { freq: event.target.value })} aria-label={`${c.name} frequency`}>
+                        <StyledSelect value={prefs[c.id].freq} onChange={(event) => set(c.id, { freq: event.target.value })} aria-label={`${c.name} frequency`}>
                           {FREQUENCIES.map((f) => (
                             <option key={f}>{f}</option>
                           ))}
-                        </select>
+                        </StyledSelect>
                       </label>
                     </td>
                   </tr>
@@ -210,18 +211,18 @@ export default function Preferences() {
               <Toggle checked={draft.on} onChange={(on) => setDraft({ ...draft, on })} label="Quiet hours" />
             </label>
             <DialogField label="From">
-              <select value={draft.from} onChange={(event) => setDraft({ ...draft, from: event.target.value })}>
+              <StyledSelect value={draft.from} onChange={(event) => setDraft({ ...draft, from: event.target.value })}>
                 {['8:00 PM', '9:00 PM', '10:00 PM', '11:00 PM'].map((t) => (
                   <option key={t}>{t}</option>
                 ))}
-              </select>
+              </StyledSelect>
             </DialogField>
             <DialogField label="To">
-              <select value={draft.to} onChange={(event) => setDraft({ ...draft, to: event.target.value })}>
+              <StyledSelect value={draft.to} onChange={(event) => setDraft({ ...draft, to: event.target.value })}>
                 {['6:00 AM', '7:00 AM', '8:00 AM', '9:00 AM'].map((t) => (
                   <option key={t}>{t}</option>
                 ))}
-              </select>
+              </StyledSelect>
             </DialogField>
             <div className="tm-dform__actions">
               <button type="button" className="tm-btn tm-btn--outline tm-btn--neutral" onClick={() => setDialog(null)}>
