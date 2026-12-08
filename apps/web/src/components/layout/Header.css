@@ -78,7 +78,7 @@
   gap: 4px;
   padding: 9px 15px;
   border-radius: var(--radius-pill);
-  font-size: 0.9rem;
+  font-size: calc((0.9rem) * var(--gq-font-scale, 1));
   font-weight: 500;
   color: var(--text);
   white-space: nowrap;
@@ -168,7 +168,7 @@
   display: block;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  font-size: 0.9rem;
+  font-size: calc((0.9rem) * var(--gq-font-scale, 1));
   color: var(--text);
   transition: background-color 0.2s;
 }
@@ -269,7 +269,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
-  font-size: 0.9rem;
+  font-size: calc((0.9rem) * var(--gq-font-scale, 1));
   font-weight: 500;
 }
 
@@ -363,7 +363,7 @@
 
   .nav-link {
     padding-inline: 10px;
-    font-size: 0.82rem;
+    font-size: calc((0.82rem) * var(--gq-font-scale, 1));
   }
 
   .pill {
@@ -377,11 +377,7 @@
   }
 }
 
-@media (max-width: 1150px) {
-  .tools__explore {
-    display: none;
-  }
-}
+
 
 @media (max-width: 1060px) {
   .site-header__bar {
@@ -431,7 +427,7 @@
 
 .nav-link {
   padding: 11px 19px;
-  font-size: 1rem;
+  font-size: calc((1rem) * var(--gq-font-scale, 1));
   font-weight: 600;
   letter-spacing: -0.01em;
   color: #1f1a1c;
@@ -454,7 +450,7 @@
   border-color: #1f7a26;
   background: #fff;
   color: #1f7a26;
-  font-size: 1rem;
+  font-size: calc((1rem) * var(--gq-font-scale, 1));
   font-weight: 700;
 }
 
@@ -466,13 +462,13 @@
   min-height: 44px;
   padding-inline: 22px;
   background: linear-gradient(180deg, #c3102f 0%, #8a0820 100%);
-  font-size: 1rem;
+  font-size: calc((1rem) * var(--gq-font-scale, 1));
   font-weight: 700;
   box-shadow: 0 8px 18px rgba(160, 10, 40, 0.3);
 }
 
 .lang__button {
-  font-size: 1rem;
+  font-size: calc((1rem) * var(--gq-font-scale, 1));
   font-weight: 600;
   color: #1f1a1c;
 }
@@ -489,13 +485,13 @@
 @media (max-width: 1360px) {
   .nav-link {
     padding-inline: 13px;
-    font-size: 0.94rem;
+    font-size: calc((0.94rem) * var(--gq-font-scale, 1));
   }
 
   .pill--tools .tools__explore,
   .pill--tools .tools__signin {
     padding-inline: 16px;
-    font-size: 0.94rem;
+    font-size: calc((0.94rem) * var(--gq-font-scale, 1));
   }
 
   .site-header__brand {
@@ -511,4 +507,40 @@
 .site-header svg {
   flex-shrink: 0;
   max-width: none;
+}
+
+/* Reserve each pill its own column and keep the brand centered. */
+.site-header__bar {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+}
+.site-header__brand { justify-self: center; }
+.pill--nav, .pill--tools { max-width: 100%; }
+.mobile-menu { max-height: calc(100dvh - var(--header-height) - 12px); overflow-y: auto; }
+.mobile-menu:not(.is-open) { visibility: hidden; }
+.mobile-menu__children { display: grid; padding: 0 12px 6px; }
+.mobile-menu__children a { padding: 10px 14px; font-size: calc((.9rem) * var(--gq-font-scale, 1)); border-radius: 10px; }
+.mobile-menu__children a:hover { background: var(--bg-tint-green); }
+@media (min-width: 1061px) and (max-width: 1440px) {
+  .site-header__bar { gap: 8px; }
+  .site-header__brand { gap: 14px; padding-inline: 0; }
+  .site-header .nav-link { padding-inline: 10px; font-size: calc((.9rem) * var(--gq-font-scale, 1)); }
+  .site-header .pill--tools { gap: 6px; padding-inline: 8px; }
+  .site-header .pill--tools .btn { padding-inline: 12px; font-size: calc((.88rem) * var(--gq-font-scale, 1)); gap: 7px; }
+  .site-header .lang__button { padding-inline: 5px; font-size: calc((.88rem) * var(--gq-font-scale, 1)); gap: 5px; }
+}
+@media (min-width: 1061px) and (max-width: 1220px) {
+  .site-header .nav-link { padding-inline: 7px; font-size: calc((.82rem) * var(--gq-font-scale, 1)); }
+  .site-header .pill--tools { gap: 3px; }
+  .site-header .pill--tools .btn { padding-inline: 9px; font-size: calc((.8rem) * var(--gq-font-scale, 1)); gap: 5px; }
+  .site-header .lang__button { font-size: calc((.8rem) * var(--gq-font-scale, 1)); }
+  .site-header .theme-toggle { width: 34px; height: 40px; }
+  .site-header__brand { gap: 6px; }
+}
+@media (max-width: 1060px) {
+  .site-header__bar { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+  .site-header__brand { justify-self: start; gap: 0; }
+  .site-header__mobile { align-items: center; }
+  .site-header .logo-mark-wrap { width: 78px !important; height: 68px !important; }
+  .site-header .logo-mark { width: 78px; height: 68px; }
 }
