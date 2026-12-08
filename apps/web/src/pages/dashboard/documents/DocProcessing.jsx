@@ -178,7 +178,7 @@ export default function DocProcessing() {
               </div>
             }
           >
-            <div className="dc-table-wrap">
+            <div className="dc-table-wrap" role="region" aria-label="Processing queue, scroll horizontally to view all columns" tabIndex={0}>
               <table className="dc-table">
                 <thead>
                   <tr>
