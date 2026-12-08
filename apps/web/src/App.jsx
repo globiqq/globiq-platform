@@ -33,8 +33,6 @@ import DocProcessing from './pages/dashboard/documents/DocProcessing.jsx'
 import DocValidation from './pages/dashboard/documents/DocValidation.jsx'
 import MyDocuments from './pages/dashboard/documents/MyDocuments.jsx'
 import ReviewHistory from './pages/dashboard/documents/ReviewHistory.jsx'
-import ReviewWorkspace from './pages/dashboard/documents/review/ReviewWorkspace.jsx'
-import LocalAgent from './pages/dashboard/documents/local/LocalAgent.jsx'
 import CaseActivity from './pages/dashboard/workspace/CaseActivity.jsx'
 import CaseDocuments from './pages/dashboard/workspace/CaseDocuments.jsx'
 import CaseOverview from './pages/dashboard/workspace/CaseOverview.jsx'
@@ -93,6 +91,9 @@ import HowItWorks from './pages/HowItWorks.jsx'
 import Resources from './pages/Resources.jsx'
 import Solutions from './pages/Solutions.jsx'
 
+import './styles/public-night.css'
+import './styles/public-responsive.css'
+
 const SPLASH_KEY = 'globiq-splash-seen'
 
 // The intro plays once per browser tab.
@@ -149,131 +150,131 @@ export default function App() {
   }, [phase])
 
   return (
-    <ThemeProvider>
-      {phase !== 'splash' && (
-        <BrowserRouter>
-          <RouteLoader />
+    <BrowserRouter>
+      <ThemeProvider>
+        {phase !== 'splash' && (
+          <>
+            <RouteLoader />
 
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/solutions" element={<Solutions />} />
-            <Route path="/solutions/:slug" element={<SolutionDetail />} />
-            <Route path="/security" element={<Security />} />
-            <Route path="/features" element={<Features />} />
-            <Route path="/how-it-works" element={<HowItWorks />} />
-            <Route path="/resources" element={<Resources />} />
-            <Route path="/resources/help" element={<HelpCenter />} />
-            <Route path="/resources/guides" element={<Guides />} />
-            <Route path="/resources/documents" element={<KnowledgeBase />} />
-            <Route path="/resources/insights" element={<TradeInsights />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/explore" element={<ExploreTrade />} />
-            <Route path="/explore/:slug" element={<BusinessProfile />} />
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/solutions" element={<Solutions />} />
+              <Route path="/solutions/:slug" element={<SolutionDetail />} />
+              <Route path="/security" element={<Security />} />
+              <Route path="/features" element={<Features />} />
+              <Route path="/how-it-works" element={<HowItWorks />} />
+              <Route path="/resources" element={<Resources />} />
+              <Route path="/resources/help" element={<HelpCenter />} />
+              <Route path="/resources/guides" element={<Guides />} />
+              <Route path="/resources/documents" element={<KnowledgeBase />} />
+              <Route path="/resources/insights" element={<TradeInsights />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/explore" element={<ExploreTrade />} />
+              <Route path="/explore/:slug" element={<BusinessProfile />} />
 
-            {/* Sign in / sign up / password reset: one split screen, with the plane animation between pages */}
-            <Route element={<AuthLayout />}>
-              <Route path="/sign-in" element={<SignIn />} />
-              <Route path="/sign-up" element={<SignUp />} />
-              <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route path="/reset-password" element={<ResetPassword />} />
-            </Route>
+              {/* Sign in / sign up / password reset: one split screen, with the plane animation between pages */}
+              <Route element={<AuthLayout />}>
+                <Route path="/sign-in" element={<SignIn />} />
+                <Route path="/sign-up" element={<SignUp />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
+              </Route>
 
-            {/* After sign up: verify the e-mail, set up the company, complete the profile */}
-            <Route element={<OnboardLayout />}>
-              <Route path="/verify-email" element={<VerifyEmail />} />
-              <Route path="/company-setup" element={<CompanySetup />} />
-              <Route path="/company/create" element={<CompanyCreate />} />
-              <Route path="/company/join" element={<CompanyJoin />} />
-              <Route path="/complete-profile" element={<CompleteProfile />} />
-              <Route path="/all-set" element={<AllSet />} />
-            </Route>
+              {/* After sign up: verify the e-mail, set up the company, complete the profile */}
+              <Route element={<OnboardLayout />}>
+                <Route path="/verify-email" element={<VerifyEmail />} />
+                <Route path="/company-setup" element={<CompanySetup />} />
+                <Route path="/company/create" element={<CompanyCreate />} />
+                <Route path="/company/join" element={<CompanyJoin />} />
+                <Route path="/complete-profile" element={<CompleteProfile />} />
+                <Route path="/all-set" element={<AllSet />} />
+              </Route>
 
-            {/* Dashboard (after sign in): Overview with its four tabs, the other sections follow */}
-            <Route path="/dashboard" element={<DashboardLayout />}>
-              <Route index element={<Overview />} />
-              <Route path="activity" element={<RecentActivity />} />
-              <Route path="tasks" element={<MyTasks />} />
-              <Route path="insights" element={<Insights />} />
-              <Route path="search" element={<SearchWorkspace />} />
-              <Route path="search/results" element={<SearchResults />} />
-              <Route path="search/company" element={<CompanyProfile />} />
-              <Route path="search/company/:slug" element={<CompanyProfile />} />
-              <Route path="search/compare" element={<CompareSuppliers />} />
-              <Route path="documents" element={<DocOverview />} />
-              <Route path="documents/processing" element={<DocProcessing />} />
-              <Route path="documents/validation" element={<DocValidation />} />
-              <Route path="documents/library" element={<MyDocuments />} />
-              <Route path="documents/history" element={<ReviewHistory />} />
-              <Route path="documents/review" element={<ReviewWorkspace />} />
-              <Route path="documents/local-agent" element={<LocalAgent />} />
-              <Route path="workspace" element={<TradeCases />} />
-              <Route path="workspace/new" element={<CreateCase />} />
-              <Route path="workspace/case" element={<Navigate to="/dashboard/workspace/case/TC-024" replace />} />
-              <Route path="workspace/case/:id" element={<CaseOverview />} />
-              <Route path="workspace/case/:id/documents" element={<CaseDocuments />} />
-              <Route path="workspace/case/:id/activity" element={<CaseActivity />} />
-              <Route path="workspace/case/:id/edit" element={<EditCase />} />
-              <Route path="workspace/company" element={<CompanyView />} />
-              <Route path="workspace/company/edit" element={<EditCompany />} />
-              <Route path="notifications" element={<NotificationCenter />} />
-              <Route path="notifications/view/:id" element={<NotificationDetail />} />
-              <Route path="notifications/messages" element={<Messages />} />
-              <Route path="notifications/messages/new" element={<NewMessage />} />
-              <Route path="notifications/messages/thread" element={<Navigate to="/dashboard/notifications/messages/thread/t1" replace />} />
-              <Route path="notifications/messages/thread/:id" element={<ThreadDetails />} />
-              <Route path="notifications/preferences" element={<Preferences />} />
-              <Route path="notifications/history" element={<History />} />
-              <Route path="notifications/rules" element={<Rules />} />
-              <Route path="team" element={<TeamMembers />} />
-              <Route path="team/invite" element={<InviteMember />} />
-              <Route path="team/member" element={<Navigate to="/dashboard/team/member/m2" replace />} />
-              <Route path="team/member/:id" element={<MemberDetails />} />
-              <Route path="team/requests" element={<AccessRequests />} />
-              <Route path="team/requests/:id" element={<RequestDetails />} />
-              <Route path="team/roles" element={<RolesPermissions />} />
-              <Route path="team/roles/:id/edit" element={<EditRole />} />
-              <Route path="team/teams" element={<TeamsPage />} />
-              <Route path="team/audit" element={<AuditLog />} />
-              <Route path="settings" element={<SettingsGeneral />} />
-              <Route path="settings/profile" element={<SettingsProfile />} />
-              <Route path="settings/security" element={<SettingsSecurity />} />
-              <Route path="settings/language" element={<SettingsLanguage />} />
-              <Route path="settings/workspace" element={<SettingsWorkspace />} />
-              <Route path="settings/integrations" element={<SettingsIntegrations />} />
-              <Route path="settings/:tab" element={<SettingsTab />} />
-              <Route path="help" element={<HelpOverview />} />
-              <Route path="help/center" element={<DashHelpCenter />} />
-              <Route path="help/knowledge" element={<DashKnowledgeBase />} />
-              <Route path="help/article" element={<Navigate to="/dashboard/help/article/lc-compliance" replace />} />
-              <Route path="help/article/:slug" element={<ArticleDetails />} />
-              <Route path="help/tickets" element={<MyTickets />} />
-              <Route path="help/tickets/:id" element={<TicketDetails />} />
-              <Route path="help/contact" element={<ContactSupport />} />
-              <Route path="sentinelx/*" element={<Sentinel />} />
-              <Route path=":section" element={<ComingSoon />} />
-            </Route>
+              {/* Dashboard (after sign in): Overview with its four tabs, the other sections follow */}
+              <Route path="/dashboard" element={<DashboardLayout />}>
+                <Route index element={<Overview />} />
+                <Route path="activity" element={<RecentActivity />} />
+                <Route path="tasks" element={<MyTasks />} />
+                <Route path="insights" element={<Insights />} />
+                <Route path="search" element={<SearchWorkspace />} />
+                <Route path="search/results" element={<SearchResults />} />
+                <Route path="search/company" element={<CompanyProfile />} />
+                <Route path="search/company/:slug" element={<CompanyProfile />} />
+                <Route path="search/compare" element={<CompareSuppliers />} />
+                <Route path="documents" element={<DocOverview />} />
+                <Route path="documents/processing" element={<DocProcessing />} />
+                <Route path="documents/validation" element={<DocValidation />} />
+                <Route path="documents/library" element={<MyDocuments />} />
+                <Route path="documents/history" element={<ReviewHistory />} />
+                <Route path="workspace" element={<TradeCases />} />
+                <Route path="workspace/new" element={<CreateCase />} />
+                <Route path="workspace/case" element={<Navigate to="/dashboard/workspace/case/TC-024" replace />} />
+                <Route path="workspace/case/:id" element={<CaseOverview />} />
+                <Route path="workspace/case/:id/documents" element={<CaseDocuments />} />
+                <Route path="workspace/case/:id/activity" element={<CaseActivity />} />
+                <Route path="workspace/case/:id/edit" element={<EditCase />} />
+                <Route path="workspace/company" element={<CompanyView />} />
+                <Route path="workspace/company/edit" element={<EditCompany />} />
+                <Route path="notifications" element={<NotificationCenter />} />
+                <Route path="notifications/view/:id" element={<NotificationDetail />} />
+                <Route path="notifications/messages" element={<Messages />} />
+                <Route path="notifications/messages/new" element={<NewMessage />} />
+                <Route path="notifications/messages/thread" element={<Navigate to="/dashboard/notifications/messages/thread/t1" replace />} />
+                <Route path="notifications/messages/thread/:id" element={<ThreadDetails />} />
+                <Route path="notifications/preferences" element={<Preferences />} />
+                <Route path="notifications/history" element={<History />} />
+                <Route path="notifications/rules" element={<Rules />} />
+                <Route path="team" element={<TeamMembers />} />
+                <Route path="team/invite" element={<InviteMember />} />
+                <Route path="team/member" element={<Navigate to="/dashboard/team/member/m2" replace />} />
+                <Route path="team/member/:id" element={<MemberDetails />} />
+                <Route path="team/requests" element={<AccessRequests />} />
+                <Route path="team/requests/:id" element={<RequestDetails />} />
+                <Route path="team/roles" element={<RolesPermissions />} />
+                <Route path="team/roles/:id/edit" element={<EditRole />} />
+                <Route path="team/teams" element={<TeamsPage />} />
+                <Route path="team/audit" element={<AuditLog />} />
+                <Route path="settings" element={<SettingsGeneral />} />
+                <Route path="settings/profile" element={<SettingsProfile />} />
+                <Route path="settings/security" element={<SettingsSecurity />} />
+                <Route path="settings/language" element={<SettingsLanguage />} />
+                <Route path="settings/workspace" element={<SettingsWorkspace />} />
+                <Route path="settings/integrations" element={<SettingsIntegrations />} />
+                <Route path="settings/:tab" element={<SettingsTab />} />
+                <Route path="help" element={<HelpOverview />} />
+                <Route path="help/center" element={<DashHelpCenter />} />
+                <Route path="help/knowledge" element={<DashKnowledgeBase />} />
+                <Route path="help/article" element={<Navigate to="/dashboard/help/article/lc-compliance" replace />} />
+                <Route path="help/article/:slug" element={<ArticleDetails />} />
+                <Route path="help/tickets" element={<MyTickets />} />
+                <Route path="help/tickets/:id" element={<TicketDetails />} />
+                <Route path="help/contact" element={<ContactSupport />} />
+                <Route path="sentinelx/*" element={<Sentinel />} />
+                <Route path=":section" element={<ComingSoon />} />
+              </Route>
 
-            {/* "Get Started" buttons all over the site lead to the sign up page */}
-            <Route path="/get-started" element={<Navigate to="/sign-up" replace />} />
+              {/* "Get Started" buttons all over the site lead to the sign up page */}
+              <Route path="/get-started" element={<Navigate to="/sign-up" replace />} />
 
-            <Route path="/legal/privacy" element={<PrivacyPolicy />} />
-            <Route path="/legal/terms" element={<TermsOfService />} />
-            <Route path="/legal/cookies" element={<CookiePolicy />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      )}
+              <Route path="/legal/privacy" element={<PrivacyPolicy />} />
+              <Route path="/legal/terms" element={<TermsOfService />} />
+              <Route path="/legal/cookies" element={<CookiePolicy />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </>
+        )}
 
-      {phase !== 'splash' && <ScrollIndicator />}
+        {phase !== 'splash' && <ScrollIndicator />}
 
-      {phase !== 'done' && (
-        <SplashScreen
-          onPrepare={handlePrepare}
-          onLeaving={handleLeaving}
-          onFinish={handleFinish}
-        />
-      )}
-    </ThemeProvider>
+        {phase !== 'done' && (
+          <SplashScreen
+            onPrepare={handlePrepare}
+            onLeaving={handleLeaving}
+            onFinish={handleFinish}
+          />
+        )}
+      </ThemeProvider>
+    </BrowserRouter>
   )
 }
