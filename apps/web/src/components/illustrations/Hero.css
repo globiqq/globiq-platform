@@ -208,14 +208,14 @@
   border-radius: var(--radius-pill);
   background: var(--bg-tint-gold);
   box-shadow: var(--shadow-sm);
-  font-size: 0.85rem;
+  font-size: calc((0.85rem) * var(--gq-font-scale, 1));
   font-weight: 600;
   color: var(--heading-green);
 }
 
 .hero__title {
   max-width: 980px;
-  font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+  font-size: calc((clamp(2.2rem, 4.8vw, 3.6rem)) * var(--gq-font-scale, 1));
   text-shadow: 0 2px 18px rgba(255, 250, 240, 0.55);
 }
 
@@ -247,7 +247,7 @@
 .hero__text {
   max-width: 640px;
   margin-top: 16px;
-  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+  font-size: calc((clamp(0.98rem, 1.5vw, 1.1rem)) * var(--gq-font-scale, 1));
   color: var(--text);
 }
 
@@ -470,7 +470,7 @@
 
 .hero--cutout.hero--left .hero__title {
   max-width: min(100%, 560px);
-  font-size: clamp(1.75rem, min(4.2vw, 6.2svh), 3.4rem);
+  font-size: calc((clamp(1.75rem, min(4.2vw, 6.2svh), 3.4rem)) * var(--gq-font-scale, 1));
 }
 
 [data-theme='dark'] .hero--cutout.hero--left .hero__text {
@@ -479,7 +479,7 @@
 
 .hero--photo .hero__title,
 .hero--cutout .hero__title {
-  font-size: clamp(1.75rem, min(4.8vw, 6.6svh), 3.6rem);
+  font-size: calc((clamp(1.75rem, min(4.8vw, 6.6svh), 3.6rem)) * var(--gq-font-scale, 1));
 }
 
 .hero--photo .hero__tag,
@@ -490,7 +490,7 @@
 .hero--photo .hero__text,
 .hero--cutout .hero__text {
   margin-top: clamp(8px, 1.8svh, 16px);
-  font-size: clamp(0.9rem, min(1.5vw, 2.2svh), 1.1rem);
+  font-size: calc((clamp(0.9rem, min(1.5vw, 2.2svh), 1.1rem)) * var(--gq-font-scale, 1));
 }
 
 .hero--photo .hero__actions,
@@ -642,7 +642,7 @@
   justify-content: inherit;
   gap: 14px;
   margin-top: 16px;
-  font-size: 0.9rem;
+  font-size: calc((0.9rem) * var(--gq-font-scale, 1));
   font-weight: 500;
   color: var(--text);
 }
