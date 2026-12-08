@@ -42,7 +42,7 @@
 }
 
 .icon-card--head .card__title {
-  font-size: 1.12rem;
+  font-size: calc((1.12rem) * var(--gq-font-scale, 1));
 }
 
 .icon-card__icon {
@@ -98,7 +98,7 @@
   background: var(--btn-primary-bg);
   color: #fff;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: calc((0.9rem) * var(--gq-font-scale, 1));
 }
 
 .step-card .icon-card__icon {
@@ -108,7 +108,7 @@
 
 .step-card .card__title {
   text-align: center;
-  font-size: 1.1rem;
+  font-size: calc((1.1rem) * var(--gq-font-scale, 1));
 }
 
 .step-card .card__text {
@@ -134,7 +134,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  font-size: 0.82rem;
+  font-size: calc((0.82rem) * var(--gq-font-scale, 1));
 }
 
 .step-card--compact .icon-card__icon {
@@ -151,14 +151,14 @@
   grid-area: title;
   align-self: end;
   text-align: left;
-  font-size: 1rem;
+  font-size: calc((1rem) * var(--gq-font-scale, 1));
 }
 
 .step-card--compact .card__text {
   grid-area: text;
   align-self: start;
   text-align: left;
-  font-size: 0.82rem;
+  font-size: calc((0.82rem) * var(--gq-font-scale, 1));
   line-height: 1.4;
 }
 
