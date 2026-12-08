@@ -1,0 +1,17 @@
+/* Every dashboard route uses the same sidebar artwork and navigation geometry.
+   The dark palette is applied to the background layer, never the live logo/text. */
+html[data-theme='dark'] .db .db-side[data-reference][data-dashboard-rail] {
+  isolation:isolate; background:#290610;
+}
+html[data-theme='dark'] .db .db-side[data-reference][data-dashboard-rail]::before {
+  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  border-radius:inherit; background:#660820 url('./panel-background.jpg') center / 100% 100% no-repeat;
+  filter:brightness(.56) saturate(.75);
+}
+html[data-theme='dark'] .db .db-side[data-reference][data-dashboard-rail] .db-menu__link { color:#f5ece6; }
+html[data-theme='dark'] .db .db-side[data-reference][data-dashboard-rail] .db-menu__link.is-active {
+  background:linear-gradient(90deg,#638233 0 2.6%,#35212a 2.6%,#28151f);
+  color:#fff2dc; box-shadow:inset 0 0 0 1px #d9c4ac42;
+}
+html[data-theme='dark'] .db .db-side[data-reference][data-dashboard-rail] .db-menu__count { background:#496827; color:#f9f5e8; }
+html[data-theme='dark'] .db .db-side[data-reference][data-dashboard-rail] .db-menu__link:focus-visible { outline-color:#d1e6a2; }
