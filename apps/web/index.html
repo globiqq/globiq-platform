@@ -12,21 +12,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>Globiq | Global Trade. Simplified.</title>
 
-    <!--
-      Apply the saved theme BEFORE React mounts,
-      so the page never flashes the wrong colors.
-    -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('globiq-theme')
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-          var theme = saved || (prefersDark ? 'dark' : 'light')
-          document.documentElement.setAttribute('data-theme', theme)
-        } catch (error) {
-          document.documentElement.setAttribute('data-theme', 'light')
-        }
-      })()
+    <script type="module" blocking="render">
+      import { applyAppearance, readPublicPreference } from '/src/context/publicAppearance.js'
+      applyAppearance(location.pathname, readPublicPreference())
     </script>
   </head>
 
