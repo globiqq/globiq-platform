@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { Fragment, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
@@ -68,7 +69,7 @@ export function WsHead({ crumbs, back, kicker, badge, titleA, titleB, text, line
 
         {kicker && <p className="ws-kicker">{kicker}</p>}
 
-        <h2 className={`db-head__title ws-head__title${line ? ' ws-head__title--line' : ''}`} style={titleSize ? { fontSize: `${titleSize}px` } : undefined}>
+        <h2 className={`db-head__title ws-head__title${line ? ' ws-head__title--line' : ''}`} style={titleSize ? { fontSize: `calc(${titleSize}px * var(--gq-font-scale, 1))` } : undefined}>
           {iconLeft && <Icon name={iconLeft} size={48} strokeWidth={1.4} className="ws-title-icon ws-title-icon--left" />}
           {badge && (
             <span className={`ws-badge ws-badge--${badge}`}>
@@ -80,7 +81,7 @@ export function WsHead({ crumbs, back, kicker, badge, titleA, titleB, text, line
           </span>
           {icon && <Icon name={icon} size={44} strokeWidth={1.5} className="ws-title-icon" />}
         </h2>
-        <p className="db-head__sub" style={subSize ? { fontSize: `${subSize}px`, maxWidth: subWidth ? `${subWidth}px` : undefined } : undefined}>
+        <p className="db-head__sub" style={subSize ? { fontSize: `calc(${subSize}px * var(--gq-font-scale, 1))`, maxWidth: subWidth ? `${subWidth}px` : undefined } : undefined}>
           {text}
         </p>
         <span className="db-head__bar" aria-hidden="true" />
@@ -259,7 +260,7 @@ export function SelectField({ label, required, optional, icon, flag, options, pl
         {flag && <Flag code={flag} />}
         {tone ? <span className={`ws-pill ws-pill--${tone}`}>{value}</span> : <span className="ws-input__value">{value || placeholder}</span>}
         <Icon name="chevronDown" size={18} strokeWidth={2} className="ws-input__chev" />
-        <select id={id} value={value} onChange={(event) => onChange(event.target.value)}>
+        <StyledSelect id={id} value={value} onChange={(event) => onChange(event.target.value)}>
           {placeholder && (
             <option value="" disabled>
               {placeholder}
@@ -268,7 +269,7 @@ export function SelectField({ label, required, optional, icon, flag, options, pl
           {options.map((option) => (
             <option key={option}>{option}</option>
           ))}
-        </select>
+        </StyledSelect>
       </span>
       {error && <span className="ws-error">{error}</span>}
     </div>
