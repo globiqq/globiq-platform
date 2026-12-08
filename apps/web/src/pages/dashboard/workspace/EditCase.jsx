@@ -125,6 +125,7 @@ export default function EditCase() {
             </button>
           }
         >
+          <div className="ws-table-wrap" role="region" aria-label="Edit case documents, scroll horizontally to view all columns" tabIndex={0}>
           <table className="ws-table ws-table--mini">
             <thead>
               <tr>
@@ -165,6 +166,7 @@ export default function EditCase() {
               ))}
             </tbody>
           </table>
+          </div>
         </WsPanel>
 
         <div className="ws-form-actions ws-form-actions--edit">
