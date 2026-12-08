@@ -11,7 +11,7 @@
 
 .nf-404 span {
   font-family: var(--font-heading);
-  font-size: clamp(5.5rem, 17vw, 12.5rem);
+  font-size: calc((clamp(5.5rem, 17vw, 12.5rem)) * var(--gq-font-scale, 1));
   font-weight: 900;
   font-variant-numeric: lining-nums;
   line-height: 0.8;
