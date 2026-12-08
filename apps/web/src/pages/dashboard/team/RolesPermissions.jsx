@@ -1,3 +1,4 @@
+import StyledSelect from '../../../components/common/StyledSelect.jsx'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -95,6 +96,7 @@ export default function RolesPermissions() {
             </div>
 
             <section className="db-card tm-table-card" style={{ '--d': '0.16s' }}>
+              <div className="tm-table-scroll" role="region" aria-label="Roles and permissions, scroll horizontally to view all columns" tabIndex={0}>
               <table className="tm-table tm-table--roles">
                 <thead>
                   <tr>
@@ -176,6 +178,7 @@ export default function RolesPermissions() {
                   )}
                 </tbody>
               </table>
+              </div>
               <Pager total={sorted.length} page={current} per={PER_PAGE} onPage={setPage} noun="roles" />
             </section>
           </div>
@@ -226,11 +229,11 @@ export default function RolesPermissions() {
               <input value={draft.desc} onChange={(event) => setDraft({ ...draft, desc: event.target.value })} placeholder="What this role is for" />
             </DialogField>
             <DialogField label="Access scope">
-              <select value={draft.scope} onChange={(event) => setDraft({ ...draft, scope: event.target.value })}>
+              <StyledSelect value={draft.scope} onChange={(event) => setDraft({ ...draft, scope: event.target.value })}>
                 {[...SCOPES, ...DEPARTMENTS.filter((d) => !SCOPES.includes(d))].map((s) => (
                   <option key={s}>{s}</option>
                 ))}
-              </select>
+              </StyledSelect>
             </DialogField>
             <div className="tm-dform__actions">
               <button type="button" className="tm-btn tm-btn--outline tm-btn--neutral" onClick={() => (setDialog(false), setError(''))}>
