@@ -1,0 +1,14 @@
+# Financial calculation limitations
+
+1. **Exact decimals.** Every quantity, price and amount is a `Decimal`. Binary floats from the file are converted through their shortest round-trip text (`12.375` stays `12.375`). Sums and differences are exact. The only tolerance is the documented `XR-NUM-FLOAT-PRECISION` note (≤ 0.000001 where a side is a stored binary float), and such a case is reported, not hidden.
+2. **Measures are never mixed.** A comparison is quantity vs quantity, unit price vs unit price, or amount vs amount. The only cross-measure arithmetic is in clearly labelled places: the `XR-CALC-PRODUCT` check (typed amount vs quantity × unit cost, an *assumption*) and the `XE-*-DRIVES-AMOUNT` / `XE-RETURN-AMOUNT-EQUALS-DIFF` possible explanations.
+3. **Currency is never read from the file.** Number formats in the discovery workbooks carried a locale tag (`[$-10409]`), not a currency, and symbols are not trusted. Currency is either declared by the tester for a workbook or unresolved.
+   * Unresolved on either side → numeric differences are shown, every monetary finding carries `financial_conclusion: WITHHELD_CURRENCY_UNRESOLVED` and the financial summary is `WITHHELD`.
+   * Declared and different → `NOT_COMPARABLE`; no exchange rate is applied.
+   * Declared and equal → financial totals are shown.
+4. **What a financial total is.** For PO, received and outstanding amounts: the sum of positive differences and the sum of negative differences (B − A), each with its count, **never netted**, only for fields mapped in both workbooks (otherwise "not compared"). They are *observed differences in recorded amounts* — not a settlement, a claim, an approved amount or an accounting adjustment.
+5. **No business formula is assumed.** Whether returns reduce received or outstanding quantities, whether a TOTAL column means "received", and whether scheduled quantities belong in a balance are unresolved; no figure is adjusted for them. Where the workbook's own formula reveals its composition (e.g. `TOTAL = SUM(H:O)` including return columns) this is reported as a finding.
+6. **Units.** Unit of measure is declared or unresolved. Unresolved units are stated next to every quantity finding and recorded as an assumption in the calculation breakdown; declared different units are `NOT_COMPARABLE` (no conversion).
+7. **Stored results.** Formulas are not executed. A stored formula result is used as recorded; a recognised formula is re-checked exactly and an inconsistency is a `CALCULATION_CHECK` finding. A formula without a stored result is `NOT_COMPARABLE`.
+
+In the synthetic golden run (currency `XTS`, the ISO 4217 code reserved for testing, declared for both): PO amount differences +3384.6 (6 items) and −1282 (6 items), shown separately; received and outstanding amounts "not compared: mapped in B only".

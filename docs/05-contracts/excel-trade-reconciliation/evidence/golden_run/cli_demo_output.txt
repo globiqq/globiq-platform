@@ -1,0 +1,7 @@
+content digest  cfb0ba063fc2e59be6f6f8f40725c58c23a1167153c30680660dbecd990047bd
+findings        105  (quantity 49, monetary 17, missing/duplicate 23, returns/exceptions 10, unresolved 8)
+by category     {"MISSING_ITEM": 21, "DUPLICATE_ITEM": 2, "QUANTITY_MISMATCH": 13, "FINANCIAL_DIFFERENCE": 17, "OUTSTANDING_DIFFERENCE": 36, "RETURN_EXCEPTION": 8, "CALCULATION_CHECK": 2, "DATA_QUALITY": 6}
+items           {"rows_a": 313, "rows_b": 310, "distinct_items_a": 312, "distinct_items_b": 309, "in_both": 300, "only_in_a": 12, "only_in_b": 9, "duplicate_codes_a": 1, "duplicate_codes_b": 1, "rows_without_identifier_a": 0, "rows_without_identifier_b": 1, "fully_matched_items": 253}
+evidence check  616/616 references verified against an independent re-parse
+financial       SHOWN XTS
+outputs written to D:/gq_tmp_xl/demo_final

@@ -5,6 +5,7 @@ import { LOCAL_AGENT_URL } from '../../../../config/localAgent.js'
 import { createRun, getCatalog, uploadPdf } from '../../../../services/localAgentApi.js'
 import { PageHead } from '../../parts.jsx'
 
+import WorkflowSwitch from '../excel/WorkflowSwitch.jsx'
 import { LocalBadge, LocalBanner, LocalLimitations, LocalStateNotice } from './LocalParts.jsx'
 import { applyScenario, buildRequest, emptySlot, formErrors } from './startModel.js'
 
@@ -95,6 +96,7 @@ export default function LocalAgent({ api = { getCatalog, uploadPdf, createRun },
   return (
     <>
       <PageHead titleA="Local" titleB="Document Agent" text="Run two synthetic PDFs through the real NLP stages and the Stage 08 comparison on this computer." />
+      <WorkflowSwitch active="pdf" />
       <LocalBanner />
       <div className="rv-grid">
         <div className="rv-col">

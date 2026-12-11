@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-10 17:20",
+  "checks": [
+    {
+      "check": "both workflows are offered",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "uploaded workbooks were inspected",
+      "pass": true,
+      "detail": "xrun_1c3f06d4d991d3b0"
+    },
+    {
+      "check": "item code proposed from the header",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "dated columns start unresolved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "B's sheet is left to the tester (tie)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "summary tiles equal the engine headline",
+      "pass": true,
+      "detail": {
+        "ui": {
+          "total_discrepancies": 105,
+          "quantity_discrepancies": 49,
+          "monetary_discrepancies": 17,
+          "missing_or_duplicate_items": 23,
+          "returns_or_exceptions": 10,
+          "unresolved_cases": 8
+        },
+        "engine": {
+          "total_discrepancies": 105,
+          "quantity_discrepancies": 49,
+          "monetary_discrepancies": 17,
+          "missing_or_duplicate_items": 23,
+          "returns_or_exceptions": 10,
+          "unresolved_cases": 8
+        }
+      }
+    },
+    {
+      "check": "navigator lists every finding and only findings",
+      "pass": true,
+      "detail": 105
+    },
+    {
+      "check": "identity of A shown as a typed, unverified label",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "identity of B confirmed from its labelled cell",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "highlighted cells are exactly the finding's primary cells, with the source values",
+      "pass": true,
+      "detail": {
+        "ui": [
+          [
+            [
+              "E12",
+              "48"
+            ]
+          ],
+          [
+            [
+              "F3",
+              "60"
+            ]
+          ]
+        ],
+        "evidence": [
+          [
+            [
+              "E12",
+              "48"
+            ]
+          ],
+          [
+            [
+              "F3",
+              "60"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "check": "no supporting outline until asked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "detail shows A, B and B \u2212 A",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source rows of the finding are focused in both panes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "supporting cells on demand, mismatch cells unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "recorded reason and possible explanation are visually distinct",
+      "pass": true,
+      "detail": [
+        "solid/rgba(0, 0, 0, 0)",
+        "solid/rgb(243, 230, 198)",
+        "dashed/rgb(231, 238, 246)"
+      ]
+    },
+    {
+      "check": "returns timeline lists recorded returns with reasons",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "matching values are shown only on request and never highlighted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "three exports download",
+      "pass": true,
+      "detail": [
+        "200 application/json; charset=utf-8",
+        "200 text/markdown; charset=utf-8",
+        "200 text/csv; charset=utf-8"
+      ]
+    },
+    {
+      "check": "no horizontal overflow at 1440 px",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "the viewer, not the splash intro, is what is measured at 390 px",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no horizontal overflow at 390 px",
+      "pass": true,
+      "detail": [
+        390,
+        390
+      ]
+    },
+    {
+      "check": "PDF Document Comparison page renders its existing form",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "deleting the run removes it from the agent",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no console errors or exceptions",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

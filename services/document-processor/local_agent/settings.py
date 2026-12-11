@@ -21,6 +21,15 @@ RUN_TTL_S = 2 * 60 * 60                    # a run folder is deleted after two h
 MAX_JSON_BODY = 16 * 1024                  # request bodies other than a PDF upload
 MAX_OUTPUT_READ = 24 * 1024 * 1024         # largest stage file the server will read back
 
+# Excel Trade Reconciliation (the spreadsheet path). Local safety bounds only.
+EXCEL_PACKAGE_DIR = PROCESSOR_DIR / "excel_reconciliation"
+EXCEL_FIXTURES_DIR = EXCEL_PACKAGE_DIR / "fixtures" / "synthetic"
+MAX_XLSX_BYTES = 5 * 1024 * 1024            # per workbook (the engine's own intake limit is the same)
+MAX_STAGED_XLSX = 8
+XL_WORKER_TIMEOUT_S = 90                    # inspection or reconciliation of two workbooks
+XL_MAX_CONCURRENT_WORKERS = 2
+MAX_XL_JSON_BODY = 64 * 1024                # a mapping confirmation for two workbooks
+
 DEFAULT_HOST = "127.0.0.1"                 # loopback only; the server refuses any other bind address
 DEFAULT_PORT = 8765
 ALLOWED_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173")

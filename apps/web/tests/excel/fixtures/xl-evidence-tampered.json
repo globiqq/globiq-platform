@@ -1,0 +1,1 @@
+{"finding_id":"XF-0024","integrity":{"ok":false,"problems":[{"doc":"b","code":"GRID_DIGEST_MISMATCH"}]},"documents":{"a":{"status":"UNAVAILABLE","reason":"the stored source or its snapshot no longer matches the recorded digest"},"b":{"status":"UNAVAILABLE","reason":"the stored source or its snapshot no longer matches the recorded digest"}}}

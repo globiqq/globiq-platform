@@ -11,6 +11,19 @@ Bound to the LOOPBACK interface only. Routes (all JSON unless stated; no route a
     GET    /api/local/runs/<run_id>/files/<key>     one allowlisted artifact (report.json, report.md, first.source.pdf, first.evidence_report.html, ...)
     DELETE /api/local/runs/<run_id>                 delete the run folder
 
+  Excel Trade Reconciliation (the spreadsheet path, see excel_flow.py):
+    GET    /api/local/xl/catalog                              bundled synthetic workbooks, role vocabulary, limits, limitations
+    POST   /api/local/xl/uploads                              raw .xlsx body (X-File-Name: label) -> staged upload id
+    POST   /api/local/xl/runs                                 JSON {sources: {a, b}, synthetic_attestation: true} -> 201 run inspected (proposals ready)
+    GET    /api/local/xl/runs                                 recent Excel runs
+    GET    /api/local/xl/runs/<xrun_id>                       {run, inspection, result (without the comparison list)}
+    POST   /api/local/xl/runs/<xrun_id>/reconcile             JSON {documents: {a: mapping, b: mapping}} -> the run after reconciliation
+    GET    /api/local/xl/runs/<xrun_id>/comparisons           ?status=MATCH&item=&offset=&limit= (audit list, includes matching values)
+    GET    /api/local/xl/runs/<xrun_id>/evidence/<XF-0001>    bounded source windows of both workbooks, every reference re-verified
+    GET    /api/local/xl/runs/<xrun_id>/grid/<a|b>?top=N      a bounded window of one workbook's mapped sheet
+    GET    /api/local/xl/runs/<xrun_id>/files/<key>           reconciliation.json | report.md | findings.csv (downloads)
+    DELETE /api/local/xl/runs/<xrun_id>                       delete the run folder
+
 Browser protections: the Host header must be the loopback name, a browser Origin must be on the allowlist (the Vite dev ports), mutating requests need a non-simple content type, bodies are size
 capped, every file response carries nosniff / no-store / a sandboxing CSP, and error text never contains a file path or document content.
 """
@@ -19,9 +32,10 @@ import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from . import AGENT_NAME, AGENT_VERSION, settings
+from . import excel_flow as XL
 from . import samples as SAMPLES
 from .orchestrator import AUTHORITY, LIMITATIONS, Orchestrator, RunError
 from .store import RUN_ID_RE, RunStore, StoreError
@@ -32,6 +46,9 @@ MAX_QUEUED_RUNS = 4
 MIME = {".json": "application/json; charset=utf-8", ".md": "text/markdown; charset=utf-8", ".html": "text/html; charset=utf-8", ".pdf": "application/pdf"}
 ROUTE_RUN = re.compile(r"^/api/local/runs/(?P<run>[^/]+)$")
 ROUTE_FILE = re.compile(r"^/api/local/runs/(?P<run>[^/]+)/files/(?P<key>[a-z_.]{1,60})$")
+XL_RUN = re.compile(r"^/api/local/xl/runs/(?P<run>[^/]+)$")
+XL_SUB = re.compile(r"^/api/local/xl/runs/(?P<run>[^/]+)/(?P<what>reconcile|comparisons|evidence|grid|files)(?:/(?P<arg>[A-Za-z0-9_.\-]{1,40}))?$")
+XLSX_TYPES = ("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/octet-stream")
 
 
 def pair_catalogue():
@@ -48,8 +65,9 @@ def pair_catalogue():
 class AgentState:
     """Shared by the request handlers: the orchestrator, one worker thread for runs, a bounded queue."""
 
-    def __init__(self, orchestrator):
+    def __init__(self, orchestrator, xl=None):
         self.orchestrator = orchestrator
+        self.xl = xl
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="local-agent-run")
         self.pending = 0
         self.lock = threading.Lock()
@@ -154,7 +172,10 @@ class Handler(BaseHTTPRequestHandler):
         path = self._path()
         orch = self.agent.orchestrator
         if path == "/api/local/health":
-            return self._json(200, {"status": "ok", "agent": {"name": AGENT_NAME, "version": AGENT_VERSION}, "authority": AUTHORITY, "backend_connected": False})
+            return self._json(200, {"status": "ok", "agent": {"name": AGENT_NAME, "version": AGENT_VERSION}, "authority": AUTHORITY, "backend_connected": False,
+                                    "capabilities": ["pdf_document_comparison", "excel_trade_reconciliation"]})
+        if path.startswith("/api/local/xl/"):
+            return self._xl_get(path)
         if path == "/api/local/catalog":
             return self._json(200, {"agent": {"name": AGENT_NAME, "version": AGENT_VERSION}, "authority": AUTHORITY, "samples": SAMPLES.public_catalogue(orch.catalogue), "pairs": pair_catalogue(),
                                     "limits": {"max_upload_bytes": settings.MAX_UPLOAD_BYTES, "max_pages": settings.MAX_PAGES, "worker_timeout_seconds": settings.WORKER_TIMEOUT_S},
@@ -189,12 +210,103 @@ class Handler(BaseHTTPRequestHandler):
             headers["Content-Disposition"] = 'attachment; filename="%s"' % key.replace('"', "")
         self._send(200, data, MIME.get(suffix, "application/octet-stream"), headers)
 
+    # -- Excel Trade Reconciliation
+    def _xl_error(self, err):
+        return self._error(err.status, err.code, err.message)
+
+    def _query(self):
+        q = parse_qs(urlsplit(self.path).query, max_num_fields=8)
+        return {k: v[0][:80] for k, v in q.items() if v}
+
+    def _xl_get(self, path):
+        xl = self.agent.xl
+        try:
+            if path == "/api/local/xl/catalog":
+                sys_path_vocab = self._vocabulary()
+                return self._json(200, {"agent": {"name": AGENT_NAME, "version": AGENT_VERSION}, "authority": XL.XL_AUTHORITY, "samples": XL.sample_catalogue(),
+                                        "golden_mapping": XL.golden_mapping(), "vocabulary": sys_path_vocab,
+                                        "limits": {"max_upload_bytes": settings.MAX_XLSX_BYTES, "worker_timeout_seconds": settings.XL_WORKER_TIMEOUT_S},
+                                        "limitations": XL.XL_LIMITATIONS})
+            if path == "/api/local/xl/runs":
+                return self._json(200, {"runs": xl.store.list_runs()})
+            m = XL_RUN.match(path)
+            if m:
+                return self._json(200, xl.run_view(m.group("run")))
+            m = XL_SUB.match(path)
+            if m:
+                run, what, arg, q = m.group("run"), m.group("what"), m.group("arg"), self._query()
+                if what == "comparisons" and arg is None:
+                    status = q.get("status")
+                    if status not in (None, "MATCH", "MISMATCH", "MISSING", "AMBIGUOUS", "NOT_COMPARABLE", "REQUIRES_REVIEW"):
+                        return self._error(400, "BAD_QUERY", "unknown status filter")
+                    try:
+                        offset, limit = int(q.get("offset", "0")), int(q.get("limit", "200"))
+                    except ValueError:
+                        return self._error(400, "BAD_QUERY", "offset and limit must be integers")
+                    return self._json(200, xl.comparisons(run, status, offset, limit, q.get("item")))
+                if what == "evidence" and arg:
+                    return self._json(200, xl.evidence(run, arg))
+                if what == "grid" and arg:
+                    try:
+                        top = int(self._query().get("top", "1"))
+                    except ValueError:
+                        return self._error(400, "BAD_QUERY", "top must be an integer")
+                    return self._json(200, xl.grid(run, arg, top))
+                if what == "files" and arg:
+                    fpath, mime = xl.file_path(run, arg)
+                    data = fpath.read_bytes()
+                    frame = "frame-ancestors %s" % " ".join(settings.ALLOWED_ORIGINS)
+                    return self._send(200, data, mime, {"Content-Security-Policy": "sandbox; default-src 'none'; " + frame,
+                                                        "Content-Disposition": 'attachment; filename="%s_%s"' % (run, arg)})
+        except XL.XlError as err:
+            return self._xl_error(err)
+        return self._error(404, "NOT_FOUND", "no such route")
+
+    @staticmethod
+    def _vocabulary():
+        import sys
+        sys.path.insert(0, str(settings.PROCESSOR_DIR))
+        from excel_reconciliation.pipeline import vocabulary          # pure data; parses no workbook
+        return vocabulary()
+
+    def _xl_post(self, path, ctype):
+        xl = self.agent.xl
+        try:
+            if path == "/api/local/xl/uploads":
+                if ctype not in XLSX_TYPES:
+                    return self._error(415, "CONTENT_TYPE_REFUSED", "send the workbook as application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                data = self._body(settings.MAX_XLSX_BYTES)
+                if data is None:
+                    return
+                return self._json(201, xl.store.stage_upload(data, unquote(self.headers.get("X-File-Name") or "")))
+            if ctype != "application/json":
+                return self._error(415, "CONTENT_TYPE_REFUSED", "send JSON as application/json")
+            raw = self._body(settings.MAX_XL_JSON_BODY)
+            if raw is None:
+                return
+            try:
+                request = json.loads(raw.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError):
+                return self._error(400, "BAD_JSON", "the body is not valid JSON")
+            if path == "/api/local/xl/runs":
+                run_id, state = xl.create_run(request)
+                return self._json(201, {"run_id": run_id, "state": state["state"]})
+            m = XL_SUB.match(path)
+            if m and m.group("what") == "reconcile" and m.group("arg") is None:
+                state = xl.reconcile(m.group("run"), request)
+                return self._json(200, {"run_id": state["run_id"], "state": state["state"], "result": state["result"]})
+        except XL.XlError as err:
+            return self._xl_error(err)
+        return self._error(404, "NOT_FOUND", "no such route")
+
     def do_POST(self):
         if not self._guard(True):
             return
         path = self._path()
         orch = self.agent.orchestrator
         ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        if path.startswith("/api/local/xl/"):
+            return self._xl_post(path, ctype)
         if path == "/api/local/uploads":
             if ctype not in ("application/pdf", "application/octet-stream"):
                 return self._error(415, "CONTENT_TYPE_REFUSED", "send the PDF as application/pdf")
@@ -228,6 +340,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_DELETE(self):
         if not self._guard(True):
             return
+        mx = XL_RUN.match(self._path())
+        if mx:
+            try:
+                self.agent.xl.store.delete_run(mx.group("run"))
+            except XL.XlError as err:
+                return self._xl_error(err)
+            return self._json(200, {"deleted": True})
         m = ROUTE_RUN.match(self._path())
         if not m or not RUN_ID_RE.match(m.group("run")):
             return self._error(404, "NOT_FOUND", "no such route")
@@ -238,11 +357,13 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(200, {"deleted": True})
 
 
-def make_server(host=settings.DEFAULT_HOST, port=settings.DEFAULT_PORT, orchestrator=None, purge=True):
+def make_server(host=settings.DEFAULT_HOST, port=settings.DEFAULT_PORT, orchestrator=None, purge=True, xl=None):
     if host not in ("127.0.0.1", "localhost", "::1"):
         raise ValueError("the Local Document Agent only binds to the loopback interface")
     orchestrator = orchestrator or Orchestrator(RunStore())
+    xl = xl or XL.XlOrchestrator(XL.XlStore(orchestrator.store.base))
     if purge:
         orchestrator.store.purge_all()                    # ephemeral: nothing from an earlier session survives
-    handler = type("BoundHandler", (Handler,), {"agent": AgentState(orchestrator)})
+        xl.store.purge_all()
+    handler = type("BoundHandler", (Handler,), {"agent": AgentState(orchestrator, xl)})
     return ThreadingHTTPServer((host, port), handler)
