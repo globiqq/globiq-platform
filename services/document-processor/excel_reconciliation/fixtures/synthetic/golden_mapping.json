@@ -1,0 +1,130 @@
+{
+  "note": "The tester's confirmations for the synthetic golden path: dated columns H-K are declared receipts and L-M schedules; XTS is the ISO 4217 code reserved for testing, declared for both workbooks so that financial totals can be shown; units and the A date order are left unresolved on purpose.",
+  "a": {
+    "sheet": "PO Outstanding",
+    "mapping_confirmed": true,
+    "date_order": null,
+    "currency": "XTS",
+    "unit_of_measure": null,
+    "identity": {
+      "organization_label": "Synthetic Buyer Co. (test label)",
+      "role": "BUYER"
+    },
+    "columns": {
+      "A": {
+        "role": "SECONDARY_IDENTIFIER"
+      },
+      "B": {
+        "role": "DESCRIPTION"
+      },
+      "C": {
+        "role": "PRODUCT_CATEGORY"
+      },
+      "D": {
+        "role": "ITEM_CODE"
+      },
+      "E": {
+        "role": "PO_QUANTITY"
+      },
+      "F": {
+        "role": "UNIT_COST"
+      },
+      "G": {
+        "role": "PO_AMOUNT"
+      },
+      "H": {
+        "role": "DATED_QUANTITY",
+        "event_kind": "RECEIPT"
+      },
+      "I": {
+        "role": "DATED_QUANTITY",
+        "event_kind": "RECEIPT"
+      },
+      "J": {
+        "role": "DATED_QUANTITY",
+        "event_kind": "RECEIPT"
+      },
+      "K": {
+        "role": "DATED_QUANTITY",
+        "event_kind": "RECEIPT"
+      },
+      "L": {
+        "role": "DATED_QUANTITY",
+        "event_kind": "SCHEDULE"
+      },
+      "M": {
+        "role": "DATED_QUANTITY",
+        "event_kind": "SCHEDULE"
+      },
+      "N": {
+        "role": "DATED_QUANTITY",
+        "event_kind": "RETURN"
+      },
+      "O": {
+        "role": "DATED_QUANTITY",
+        "event_kind": "RETURN"
+      },
+      "P": {
+        "role": "RECORDED_TOTAL_QUANTITY"
+      },
+      "Q": {
+        "role": "OUTSTANDING_QUANTITY"
+      },
+      "R": {
+        "role": "MONETARY_AMOUNT_UNRESOLVED"
+      },
+      "U": {
+        "role": "RETURN_EXPRESSION"
+      },
+      "V": {
+        "role": "RETURN_EXPRESSION"
+      }
+    }
+  },
+  "b": {
+    "sheet": "SYN-PO-2526-0001",
+    "mapping_confirmed": true,
+    "date_order": null,
+    "currency": "XTS",
+    "unit_of_measure": null,
+    "identity": {
+      "confirm_source_candidate": true,
+      "role": "SUPPLIER"
+    },
+    "columns": {
+      "A": {
+        "role": "ITEM_CODE"
+      },
+      "B": {
+        "role": "DESCRIPTION"
+      },
+      "C": {
+        "role": "SECONDARY_IDENTIFIER"
+      },
+      "D": {
+        "role": "UNIT_RETAIL_PRICE"
+      },
+      "E": {
+        "role": "UNIT_COST"
+      },
+      "F": {
+        "role": "PO_QUANTITY"
+      },
+      "G": {
+        "role": "PO_AMOUNT"
+      },
+      "H": {
+        "role": "RECEIVED_QUANTITY"
+      },
+      "I": {
+        "role": "RECEIVED_AMOUNT"
+      },
+      "J": {
+        "role": "OUTSTANDING_QUANTITY"
+      },
+      "K": {
+        "role": "OUTSTANDING_AMOUNT"
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "xl-synthetic-manifest/0.1",
+  "seed": 20261210,
+  "synthetic": true,
+  "statement": "Every value in these workbooks is invented. The cases below were injected by the generator; the engine never reads this manifest.",
+  "workbook_a": {
+    "file": "SYN-A_po_outstanding_details.xlsx",
+    "data_rows": 313,
+    "last_data_row": 314,
+    "sheet": "PO Outstanding",
+    "items": 312,
+    "sha256": "273803942b2c550a053ada4672f6023581868829aab0112d242325bdf40d3eec"
+  },
+  "workbook_b": {
+    "file": "SYN-B_pending_received.xlsx",
+    "data_rows": 311,
+    "last_data_row": 313,
+    "sheet": "SYN-PO-2526-0001",
+    "sha256": "6434ab851804912036b996b3b23e56398cbe475641c0f6ed62a6ffca37508257"
+  },
+  "cases": {
+    "po_quantity_changed": {
+      "SYN-10010010": 12,
+      "SYN-10010020": -24,
+      "SYN-10010030": 24,
+      "SYN-10010040": -12,
+      "SYN-10010050": 48,
+      "SYN-10010060": -36
+    },
+    "unit_cost_changed": {
+      "SYN-10010015": "0.25",
+      "SYN-10010025": "-1.5",
+      "SYN-10010035": "2",
+      "SYN-10010045": "-0.125",
+      "SYN-10010055": "5"
+    },
+    "received_reduced_by_recorded_return_in_b": {
+      "SYN-10010070": {
+        "return": 48,
+        "reason": "wrong barcode"
+      },
+      "SYN-10010071": {
+        "return": 58,
+        "reason": "different package"
+      },
+      "SYN-10010072": {
+        "return": 24,
+        "reason": "wrong barcode"
+      },
+      "SYN-10010073": {
+        "return": 12,
+        "reason": "damaged in transit"
+      }
+    },
+    "return_recorded_not_deducted": {
+      "SYN-10010080": {
+        "return": 6,
+        "reason": "wrong barcode"
+      },
+      "SYN-10010081": {
+        "return": 10,
+        "reason": "different package"
+      }
+    },
+    "return_recorded_twice_inconsistently_in_a": {
+      "SYN-10010074": {
+        "number": 30,
+        "expression": 36
+      }
+    },
+    "received_changed_without_reason": {
+      "SYN-10010090": 6,
+      "SYN-10010091": -10,
+      "SYN-10010092": 3
+    },
+    "scheduled_quantities_in_a": [
+      "SYN-10010100",
+      "SYN-10010101",
+      "SYN-10010102",
+      "SYN-10010103",
+      "SYN-10010104",
+      "SYN-10010105",
+      "SYN-10010106",
+      "SYN-10010107",
+      "SYN-10010108",
+      "SYN-10010109",
+      "SYN-10010110",
+      "SYN-10010111",
+      "SYN-10010112",
+      "SYN-10010113",
+      "SYN-10010114",
+      "SYN-10010115",
+      "SYN-10010116",
+      "SYN-10010117",
+      "SYN-10010118",
+      "SYN-10010119"
+    ],
+    "duplicate_in_a": "SYN-10010130",
+    "duplicate_in_b": "SYN-10010140",
+    "stale_cached_amount_in_a": "SYN-10010150",
+    "formula_without_cache_in_a": "SYN-10010151",
+    "error_unit_cost_in_b": "SYN-10010160",
+    "po_quantity_as_text_in_b": "SYN-10010165",
+    "ambiguous_number_text_in_b": "SYN-10010166",
+    "typed_received_amount_wrong_in_b": "SYN-10010170",
+    "unparsed_return_in_a": "SYN-10010175",
+    "case_and_space_variant_key_in_b": "SYN-10010180",
+    "float_precision_only": "SYN-10010185",
+    "only_in_a": [
+      "SYN-10010300",
+      "SYN-10010301",
+      "SYN-10010302",
+      "SYN-10010303",
+      "SYN-10010304",
+      "SYN-10010305",
+      "SYN-10010306",
+      "SYN-10010307",
+      "SYN-10010308",
+      "SYN-10010309",
+      "SYN-10010310",
+      "SYN-10010311"
+    ],
+    "only_in_b_count": 8,
+    "key_variant": {
+      "a": "SYN-10010305",
+      "b": "SYN 10010305"
+    },
+    "row_without_item_code_in_b": 1
+  }
+}
