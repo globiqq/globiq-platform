@@ -20,6 +20,8 @@ python -m local_agent run --first-sample inv_base --second-sample ps_short9 --de
 | `samples.py` | the bundled synthetic fixtures, selectable by id, digest-checked |
 | `report.py` | `report.json` / `report.md`, reproducible |
 | `server.py` | loopback HTTP API for the web app |
+| `excel_flow.py` | Excel Trade Reconciliation runs: staged workbooks, inspection, confirmed mapping, reconciliation, digest-checked evidence (`/api/local/xl/*`) |
+| `excel_worker.py` | runs the `excel_reconciliation` engine on one run folder in its own process |
 | `local-run.schema.json` | the run state vocabulary (`local-agent-run/1`); local only |
 | `tests/` | security, boundary and end-to-end tests, the Phase 07 acceptance scenarios |
 
