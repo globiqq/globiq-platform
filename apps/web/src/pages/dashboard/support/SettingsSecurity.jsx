@@ -17,7 +17,6 @@ const TIMEOUTS = ['15 Minutes', '30 Minutes', '1 Hour', '4 Hours']
 export default function SettingsSecurity() {
   const [sec, setSec] = usePersist('globiq-security', SECURITY_DEFAULT)
   const [sessions, setSessions] = useState(SESSIONS)
-  const [reveal, setReveal] = useState(false)
   const [changing, setChanging] = useState(false)
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' })
   const [errors, setErrors] = useState({})
@@ -33,12 +32,12 @@ export default function SettingsSecurity() {
   const submitPassword = (event) => {
     event.preventDefault()
     const next = {}
-    if (pw.current !== sec.password) next.current = 'Current password is not correct'
+    if (!pw.current) next.current = 'Enter your current password'
     if (pw.next.length < 8 || !/\d/.test(pw.next) || !/[A-Za-z]/.test(pw.next)) next.next = 'Use at least 8 characters with letters and a number'
     if (pw.confirm !== pw.next) next.confirm = 'Passwords do not match'
     setErrors(next)
     if (Object.keys(next).length) return
-    setSec({ password: pw.next, changed: 'Just now' })
+    setSec({ changed: 'Just now' })
     setPw({ current: '', next: '', confirm: '' })
     setChanging(false)
     note('Password changed.')
@@ -85,10 +84,7 @@ export default function SettingsSecurity() {
                 <span className="sc-label">Password</span>
                 <div className="sc-pwrow">
                   <span className="sc-pwfield">
-                    <span>{reveal ? sec.password : '•'.repeat(sec.password.length + 2)}</span>
-                    <button type="button" aria-label={reveal ? 'Hide password' : 'Show password'} aria-pressed={reveal} onClick={() => setReveal(!reveal)}>
-                      <Icon name="eye" size={22} strokeWidth={1.6} />
-                    </button>
+                    <span>{'•'.repeat(12)}</span>
                   </span>
                   <button type="button" className="sc-change" onClick={() => setChanging(true)}>
                     Change Password
