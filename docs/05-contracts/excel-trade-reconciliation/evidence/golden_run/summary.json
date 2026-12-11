@@ -1,0 +1,341 @@
+{
+ "schema": "xl-reconciliation-result/0.1",
+ "engine": {
+  "name": "globiq.excel_reconciliation",
+  "version": "xl-recon/0.1.0",
+  "ruleset": "xl-rules/0.1",
+  "llm_used": false
+ },
+ "content_digest": "cfb0ba063fc2e59be6f6f8f40725c58c23a1167153c30680660dbecd990047bd",
+ "summary": {
+  "headline": {
+   "total_discrepancies": 105,
+   "quantity_discrepancies": 49,
+   "monetary_discrepancies": 17,
+   "missing_or_duplicate_items": 23,
+   "returns_or_exceptions": 10,
+   "unresolved_cases": 8
+  },
+  "findings_by_category": {
+   "MISSING_ITEM": 21,
+   "DUPLICATE_ITEM": 2,
+   "QUANTITY_MISMATCH": 13,
+   "FINANCIAL_DIFFERENCE": 17,
+   "OUTSTANDING_DIFFERENCE": 36,
+   "RETURN_EXCEPTION": 8,
+   "CALCULATION_CHECK": 2,
+   "DATA_QUALITY": 6
+  },
+  "findings_by_status": {
+   "AMBIGUOUS": 3,
+   "MISMATCH": 66,
+   "MISSING": 22,
+   "NOT_COMPARABLE": 3,
+   "REQUIRES_REVIEW": 11
+  },
+  "items": {
+   "rows_a": 313,
+   "rows_b": 310,
+   "distinct_items_a": 312,
+   "distinct_items_b": 309,
+   "in_both": 300,
+   "only_in_a": 12,
+   "only_in_b": 9,
+   "duplicate_codes_a": 1,
+   "duplicate_codes_b": 1,
+   "rows_without_identifier_a": 0,
+   "rows_without_identifier_b": 1,
+   "fully_matched_items": 253
+  },
+  "comparisons_by_status": {
+   "AMBIGUOUS": 1,
+   "MATCH": 1420,
+   "MISMATCH": 66,
+   "NOT_COMPARABLE": 3
+  },
+  "comparisons_total": 1490
+ },
+ "financial_summary": {
+  "direction": "B_MINUS_A",
+  "statement": "Observed differences in RECORDED amounts (B - A). Positive and negative differences are shown separately and never netted. Not a settlement or approved amount.",
+  "state": "SHOWN",
+  "currency": "XTS",
+  "currency_basis": "DECLARED_BY_USER_FOR_BOTH_WORKBOOKS",
+  "fields": [
+   {
+    "rule_id": "XR-AMT-PO",
+    "label": "PO amount",
+    "compared": true,
+    "note": null,
+    "positive_total": "3384.6",
+    "positive_count": 6,
+    "negative_total": "-1282",
+    "negative_count": 6,
+    "not_compared": 2
+   },
+   {
+    "rule_id": "XR-AMT-RECEIVED",
+    "label": "Received amount",
+    "compared": false,
+    "note": "not compared: mapped in B only",
+    "positive_total": null,
+    "positive_count": 0,
+    "negative_total": null,
+    "negative_count": 0,
+    "not_compared": 0
+   },
+   {
+    "rule_id": "XR-AMT-OUTSTANDING",
+    "label": "Outstanding amount",
+    "compared": false,
+    "note": "not compared: mapped in B only",
+    "positive_total": null,
+    "positive_count": 0,
+    "negative_total": null,
+    "negative_count": 0,
+    "not_compared": 0
+   }
+  ]
+ },
+ "coverage": [
+  {
+   "rule_id": "XR-QTY-PO",
+   "field": "PO_QUANTITY",
+   "label": "PO quantity",
+   "mapped_in_a": true,
+   "mapped_in_b": true,
+   "compared": true,
+   "note": null
+  },
+  {
+   "rule_id": "XR-PRICE-UNIT-COST",
+   "field": "UNIT_COST",
+   "label": "Unit cost",
+   "mapped_in_a": true,
+   "mapped_in_b": true,
+   "compared": true,
+   "note": null
+  },
+  {
+   "rule_id": "XR-PRICE-RETAIL",
+   "field": "UNIT_RETAIL_PRICE",
+   "label": "Unit retail price",
+   "mapped_in_a": false,
+   "mapped_in_b": true,
+   "compared": false,
+   "note": "not compared: mapped in B only"
+  },
+  {
+   "rule_id": "XR-AMT-PO",
+   "field": "PO_AMOUNT",
+   "label": "PO amount",
+   "mapped_in_a": true,
+   "mapped_in_b": true,
+   "compared": true,
+   "note": null
+  },
+  {
+   "rule_id": "XR-QTY-RECEIVED",
+   "field": "RECEIVED",
+   "label": "Received quantity",
+   "mapped_in_a": true,
+   "mapped_in_b": true,
+   "compared": true,
+   "note": null
+  },
+  {
+   "rule_id": "XR-AMT-RECEIVED",
+   "field": "RECEIVED_AMOUNT",
+   "label": "Received amount",
+   "mapped_in_a": false,
+   "mapped_in_b": true,
+   "compared": false,
+   "note": "not compared: mapped in B only"
+  },
+  {
+   "rule_id": "XR-QTY-OUTSTANDING",
+   "field": "OUTSTANDING_QUANTITY",
+   "label": "Outstanding quantity",
+   "mapped_in_a": true,
+   "mapped_in_b": true,
+   "compared": true,
+   "note": null
+  },
+  {
+   "rule_id": "XR-AMT-OUTSTANDING",
+   "field": "OUTSTANDING_AMOUNT",
+   "label": "Outstanding amount",
+   "mapped_in_a": false,
+   "mapped_in_b": true,
+   "compared": false,
+   "note": "not compared: mapped in B only"
+  },
+  {
+   "rule_id": "XR-QTY-RECORDED-TOTAL",
+   "field": "RECORDED_TOTAL_QUANTITY",
+   "label": "Recorded total quantity",
+   "mapped_in_a": true,
+   "mapped_in_b": false,
+   "compared": false,
+   "note": "not compared: mapped in A only"
+  }
+ ],
+ "formula_checks": {
+  "a": {
+   "checked": 1252,
+   "consistent": 1250,
+   "inconsistent": 1,
+   "not_verifiable": 1,
+   "unsupported": 0,
+   "unsupported_examples": []
+  },
+  "b": {
+   "checked": 929,
+   "consistent": 925,
+   "inconsistent": 0,
+   "not_verifiable": 4,
+   "unsupported": 0,
+   "unsupported_examples": []
+  }
+ },
+ "evidence_self_check": {
+  "checked": 616,
+  "verified": 616,
+  "failed": [],
+  "digest_ok": {
+   "a": true,
+   "b": true
+  },
+  "method": "independent re-parse of each workbook; digest, sheet, coordinate, stored value and formula compared for every reference"
+ },
+ "documents": {
+  "a": {
+   "display_name": "SYN-A_po_outstanding_details.xlsx",
+   "sha256": "273803942b2c550a053ada4672f6023581868829aab0112d242325bdf40d3eec",
+   "sheet": "PO Outstanding",
+   "header_row": 1,
+   "identity": {
+    "represented_company": {
+     "label": "Synthetic Buyer Co. (test label)",
+     "status": "USER_PROVIDED_LABEL_UNVERIFIED",
+     "evidence": []
+    },
+    "company_role": "BUYER",
+    "issuer": {
+     "label": null,
+     "status": "UNRESOLVED",
+     "evidence": []
+    },
+    "filename_used": false
+   },
+   "currency": {
+    "code": "XTS",
+    "status": "DECLARED_BY_USER"
+   },
+   "unit_of_measure": {
+    "code": null,
+    "status": "UNRESOLVED"
+   },
+   "date_order": {
+    "value": null,
+    "status": "UNRESOLVED"
+   },
+   "document_type": {
+    "type": "PO_OUTSTANDING_SCHEDULE",
+    "label": "PO outstanding / delivery schedule (discovery label)",
+    "status": "PROPOSED",
+    "rule": "XI-HEADER-SIGNATURE",
+    "evidence_cells": [
+     "D1",
+     "E1",
+     "H1",
+     "I1",
+     "J1",
+     "K1",
+     "L1",
+     "M1",
+     "N1",
+     "O1",
+     "P1",
+     "U1",
+     "V1"
+    ],
+    "note": "A discovery label from the columns present; not an approved accounting definition."
+   },
+   "rows": {
+    "data_rows": 313,
+    "rows_without_identifier": 0,
+    "excluded": [
+     {
+      "row": 315,
+      "reason": "TOTAL_ROW",
+      "detail": "a totals row (column SUM formulas or a 'Total' label); not an item"
+     },
+     {
+      "row": 317,
+      "reason": "NON_DATA_ROW",
+      "detail": "text without an item code (e.g. a note); not an item"
+     }
+    ],
+    "last_row": 317
+   }
+  },
+  "b": {
+   "display_name": "SYN-B_pending_received.xlsx",
+   "sha256": "6434ab851804912036b996b3b23e56398cbe475641c0f6ed62a6ffca37508257",
+   "sheet": "SYN-PO-2526-0001",
+   "header_row": 2,
+   "identity": {
+    "represented_company": {
+     "label": "SYNTHETIC SUPPLIER TRADING CO (TEST DATA)",
+     "status": "USER_CONFIRMED_FROM_SOURCE",
+     "evidence": [
+      {
+       "sheet": "SYN-PO-2526-0001",
+       "cell": "A1"
+      }
+     ]
+    },
+    "company_role": "SUPPLIER",
+    "issuer": {
+     "label": null,
+     "status": "UNRESOLVED",
+     "evidence": []
+    },
+    "filename_used": false
+   },
+   "currency": {
+    "code": "XTS",
+    "status": "DECLARED_BY_USER"
+   },
+   "unit_of_measure": {
+    "code": null,
+    "status": "UNRESOLVED"
+   },
+   "date_order": {
+    "value": null,
+    "status": "UNRESOLVED"
+   },
+   "document_type": {
+    "type": "PO_RECEIPT_STATUS",
+    "label": "PO received / pending status (discovery label)",
+    "status": "PROPOSED",
+    "rule": "XI-HEADER-SIGNATURE",
+    "evidence_cells": [
+     "A2",
+     "F2",
+     "H2",
+     "J2",
+     "K2"
+    ],
+    "note": "A discovery label from the columns present; not an approved accounting definition."
+   },
+   "rows": {
+    "data_rows": 310,
+    "rows_without_identifier": 1,
+    "excluded": [],
+    "last_row": 313
+   }
+  }
+ }
+}
