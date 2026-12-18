@@ -124,6 +124,7 @@ def main(argv=None):
         run_module('fixtures', 'test_fixtures', needs=('jsonschema', 'referencing')),
         run_module('extraction-interface', 'test_extraction_interface'),
         run_module('extraction-result', 'test_extraction_result', needs=('jsonschema', 'referencing')),
+        run_module('extraction-scorer', 'test_extraction_scorer', needs=('jsonschema', 'referencing')),
         run_module('environment', 'test_environment'),
         product_suite(),
     ]

@@ -43,3 +43,28 @@ authorization for exact dataset identities and hashes, permitted operations,
 evaluation outputs, independent labels, methodology and accountable AI/Data
 ownership. No provider access, dataset transfer or model scores are authorized
 by the Backend interface slice.
+
+### Reference scorer (WP-M5-03 S2): what it measures, and what it does not prove
+
+The protocol status above is unchanged. S2 adds test code only: a deterministic
+reference scorer ([definitions](extraction-scorer-v1.md), code in
+`tests/harness/extraction_scorer_v1.py`, run by the `extraction-scorer` suite of the
+[harness](../harness/README.md)) and a committed
+[worked report](extraction-scorer-v1.worked-report.txt) over IV-01, IV-02 and PV-01.
+
+- **What is measured.** Per-field exact match on state and on normalized value and unit; a six-state confusion
+  matrix; evidence status and reason counts and locator claims; version-echo and contract-valid counts; rejection
+  counts per declared negative class; and a count of forbidden keys in accepted messages, which must be zero by
+  construction.
+- **How.** Every message first passes the S1 reference oracle. A rejected message is counted as a rejection only and
+  never scored partially. A zero denominator prints `NOT_SCORABLE`, never 0 or 1.
+- **On what data.** Only the existing L-018 pairs. All labels are `NOT_INDEPENDENT`. No GQ-02 claim.
+- **Tautology.** The worked messages are test-code projections of the labels, so the field metrics over accepted
+  messages are perfect by construction. The scorer's tests, not the worked numbers, show that a wrong, partial,
+  reordered or malformed answer moves the metrics. Never present a worked number as evidence of extraction quality.
+- **What it does not prove.** Extraction accuracy of any real or mock producer on any independent document; evidence
+  correctness (`NOT_SCORABLE`: no original source exists); anything about `PACKING_LIST` (outside
+  `extraction_result/1`, so PV-01 is rejected by the oracle); that the contract is agreed (it is `PROPOSED`).
+- **Open (no threshold is defined).** Any threshold, target or acceptance level (Founder and AI owner); independent
+  labels, label owner and held-out split (Founder and AI owner, GQ-02); the equality rule for normalized values
+  (`"2500"` vs `"2500.00"`); `PACKING_LIST` in the contract (AI owner, D-PL / BD-7).
