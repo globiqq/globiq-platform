@@ -6,7 +6,7 @@
 Should Backend error responses change their **body** from `{"detail": "..."}` to `{"error": {"code", "message", "request_id"}}`, with **status codes unchanged**?
 
 ## Founder input (session message, 2026-12-18; not a signature)
-Keep current statuses (404 for denial, 409 intent conflict, 503 unavailable). Change the body only. The frontend impact is the single function identified in the addendum.
+Keep current statuses (404 for denial, 409 intent conflict, 503 unavailable). Change the body only. The frontend impact is the single function listed under Facts below (`authApi.js` `post()`).
 
 ## Facts
 - **[Verified]** The code emits `{"detail": ...}` at 16 explicit sites: `cases/views.py` (5), `documents/views.py` (4), `membership/views.py` (3), `reviewer_reads/views.py` (2), `identity/views.py` (2). `REST_FRAMEWORK` in `config/settings.py` sets no `EXCEPTION_HANDLER`, so DRF's own 400, 401, 403 and 405 bodies are separate. Django's CSRF failure page is not JSON **[Inferred]**.
