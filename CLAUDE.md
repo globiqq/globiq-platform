@@ -13,6 +13,11 @@ Guidance for the agent. The real controls are CI, the maintainer's manual merge 
 - Never edit files under `docs/09-backend-architecture/Backend-Architecture/` or `docs/10-backend-implementation/Backend-Implementation-Plan/`, which hold the protected originals. Never promote a decision status, and never mark a skipped check or a review as passed. In Backend records, independent review that did not happen is recorded as `NOT_PERFORMED`.
 - Backend work needs a Work Package or task the maintainer has authorized, within its stated scope. Approval ledger events are appended; never edit or delete a past event.
 
+## Engineering conventions
+@docs/10-backend-implementation/source-of-truth/ENGINEERING_CONVENTIONS.md
+
+Follow it for structure, naming, locks, audit, tests and migrations. It records how the code works today; it grants no authority and changes no rule above.
+
 ## Verification and review
 For **every** change: use a reviewable PR; never report a skipped, blocked or unrun check as passed; never approve, merge or deploy; AI review is assistive only; never write, imply or pre-fill a maintainer's verification, approval or risk acceptance.
 
