@@ -28,7 +28,7 @@
 
 ## 4. Errors
 
-- Domain exceptions bubble to the view. Observed mapping: denial becomes **404** with a fixed body that does not reveal why; an intent conflict becomes **409**; an unavailable dependency or database error becomes **503**; invalid input becomes **400**. Examples: `reviewer_reads/views.py:34-39`, `membership/views.py` (`handle_exception`: 404, 409, 503).
+- Domain exceptions bubble to the view. Observed mapping: denial becomes **404** with a fixed body that does not reveal why; an intent conflict becomes **409**; an unavailable dependency or database error becomes **503**; invalid input becomes **400**. Examples: `reviewer_reads/views.py:38-43`, `membership/views.py` (`handle_exception`: 404, 409, 503).
 - The body today is `{"detail": "<fixed message>"}` with no code and no request id. The documented candidate body `{"error":{"code","message","request_id"}}` is **not implemented**; see the proposed decision note N-1 (error envelope; PROPOSED, in its own docs PR). Do not invent a second style in a new route.
 
 ## 5. Database access, locks and transactions
@@ -48,7 +48,7 @@ The rule is: authority is qualified before the effect and **again after any wait
   - `findings/services.py` calls `_qualify(...)` before the intent (`:91`), after the advisory lock (`:103`) and after the effect (`:123`).
   - `comparison/services.py` and `comparison/recheck.py` use a local `requalify()` closure (`comparison/services.py:894`; `comparison/recheck.py:239,254`).
   - `review.py`, `scope_review.py`, `storage_lifecycle.py`: the mechanism was **not read** **[Unknown]**. `extraction_jobs.py` has a `_qualify(worker, job, version, attempt)` (`:134`).
-- **One known asymmetry (not yet fixed):** the legacy S1 comparison path skips the post-wait re-qualification (`comparison/services.py:961`, `if rights: requalify()`). A separate governed WP is planned for it. Do not copy that line as a pattern.
+- **One known asymmetry (not fixed):** the legacy S1 comparison path skips the post-wait re-qualification (`comparison/services.py:961`, `if rights:` followed by `requalify()`). **DEV-1 is a finding recorded only in a local audit addendum (not in the repository); no Work Package exists for it and the Founder has not decided whether to fix or document it.** Do not copy that line as a pattern. **PROPOSED rule (not an existing rule; needs the Founder's decision):** no HTTP route may expose this path until it is fixed.
 - Authority modules are `platform/authorization/<thing>_authority.py` (signed-grant resolvers with a `PURPOSE` constant, e.g. `finding_authority.py:11`). `def enabled()` exists in 6 of the 14 `*_authority.py` files only (`case`, `document`, `document_read`, `evidence`, `extraction_worker`, `provenance`).
 - `UNKNOWN` is never `ALLOW`. Examples: `platform/authorization/services.py:37-44,70,76,91,104` (returns `Decision.UNKNOWN` for naive times, unqualified rights, unavailable dependencies); `links/services.py:127` requires exactly `VERIFIED_NO_HOLD`. Every caller of `Decision` was **not** traced **[Unknown]**.
 - Tenant and role come from the server only: the organization is taken from the session user's membership (`links/services.py:137`) and every lookup filters by it (`links/services.py:165-170`). Views accept identifiers from the path or query, never an organization.
@@ -76,13 +76,13 @@ The rule is: authority is qualified before the effect and **again after any wait
   - **Absent in 15**: `wp_m2_01`, `wp_m2_03`, `wp_m2_04`, `wp_m2_06`, `wp_m3_01`, `wp_m3_02`, `wp_m3_04`, `wp_m3_05`, `wp_m3_06`, `wp_m3_08`, `wp_m3_09`, `wp_m3_10`, `wp_m3_11`, `wp_m3_12`, `wp_m5_04`.
   - Style, where present: a `MUTANTS` tuple of `(name, source-text patch, test name)` applied in memory (`wp_m4_06/run.py:73-105`). Patches match exact source text, so reformatting a patched line breaks its mutant.
 - Reference harness conventions (`tests/harness/README.md:47-49`): name negatives `test_neg_<oracle>` and tag `@p0`/`@p1`; a `@p0` test is not skipped or marked XFAIL without a `@waived("L-NNN")` that names an existing ledger waiver.
-- A new WP adds a CI job to `.github/workflows/backend-harness.yml` (34 job keys at the time of writing) and an evidence file under `evidence/product-runtime/` (e.g. `wp-m4-06.md`).
+- A new WP adds a CI job to `.github/workflows/backend-harness.yml` (33 job keys under `jobs:` on `origin/main` `016e573`, counted 2026-12-18) and an evidence file under `evidence/product-runtime/` (e.g. `wp-m4-06.md`).
 - Frontend and AI tests are outside this document.
 
 ## 10. Config and logging
 
 - Environment variables carry a `GLOBIQ_` prefix; names only are documented, never values. `GLOBIQ_ENV=ci-synthetic` turns on `SYNTHETIC_ORG_BOOTSTRAP` (`config/settings.py:43`). Never read or create a real `.env` (CLAUDE.md).
-- There is no `LOGGING` configuration, no request id, no throttling and no metrics in `apps/api` (searched). Only one module imports `logging` (`comparison/projection_queries.py:3,20`).
+- There is no `LOGGING` configuration, no request id, no throttling and no metrics in `apps/api` (searched). Only one file imports `logging`: `comparison/projection_queries.py:3` (`logger` at `:20`). Method: `git grep -nE '^\s*(import logging|from logging)' origin/main -- apps/api` returned that one line, and `git grep -nE 'logging\.|getLogger|LOGGING' origin/main -- apps/api` found no use elsewhere (2026-12-18).
 
 ## 11. Commits, branches and documents
 
