@@ -65,7 +65,7 @@ Over every candidate of every scored case:
 A **negative input case** carries a **declared class**. The scorer counts, per class: `submitted`, `rejected_as_expected`, `wrongly_accepted`. The class is declared by the case, never inferred from the oracle's error text. `wrongly_accepted` is the number that must be able to move. Classes (closed list, sorted when printed): `CLOSED_STATUS_OR_CODE`, `DECIMAL_FORMAT`, `ECHO_MISMATCH`, `FAMILY_OUTSIDE_V1`, `FORBIDDEN_KEY`, `INVENTED_LOCATOR`, `ORDER_DUPLICATE_OR_UNKNOWN_KEY`, `PARTIAL_PAYLOAD`, `STATE_OR_NULL_INCONSISTENCY`. The worked report generates its negatives in code by one-rule mutations of the IV-01 and IV-02 projections. Each class first checks that the unmutated message is accepted (positive control), and each negative breaks exactly one rule.
 
 ### M6. Forbidden keys
-`forbidden_keys_in_scored`: the number of keys, at any depth, matching the S1 oracle's `FORBIDDEN_KEY` pattern in **scored** (accepted) messages. It must be 0 by construction, because the oracle rejects such keys. It is a tripwire for a broken gate, not a quality measure. A message carrying such a key is counted in `rejected` and in class `FORBIDDEN_KEY`, and **not** here.
+`forbidden_keys_in_accepted`: the number of keys, at any depth, matching the S1 oracle's `FORBIDDEN_KEY` pattern in **accepted** messages (`ACCEPTED_COMPLETED` and `ACCEPTED_FAILED`). It must be 0 by construction, because the oracle rejects such keys. It is a tripwire for a broken gate, not a quality measure. A message carrying such a key is counted in `rejected` and in class `FORBIDDEN_KEY`, and **not** here.
 
 ## 4. Determinism and output
 
