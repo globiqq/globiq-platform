@@ -95,7 +95,7 @@ for _fn in shared.EXTRA_CHECKS:
         return test
     _label = _fn.__name__.removeprefix("check_")
     _test = _make(_fn)
-    if _label in ("converter", "converter_bound_is_exact", "allow_list", "synthetic_gate_in_validate",
+    if _label in ("recheck_rejects_a_forged_result", "converter", "converter_bound_is_exact", "allow_list", "synthetic_gate_in_validate",
                   "expected_is_the_backends_own_type", "decision_scan_rejects_alone"):
         setattr(BackendParity, f"test_neg_{_label}", p0(_test))
     else:

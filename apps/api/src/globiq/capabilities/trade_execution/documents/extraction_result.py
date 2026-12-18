@@ -183,3 +183,37 @@ def validate(expected, message, *, synthetic):
         raise InvalidResult("A result must carry exactly the candidates its family defines; a partial is an error")
     converted = tuple(_candidate(candidate, key, expected.document_type) for key, candidate in zip(keys, candidates))
     return ValidatedResult(**fields, processing_status=status, candidates=converted, error_code="")
+
+
+def _wire_candidate(candidate):
+    value = candidate.normalized_value
+    if candidate.field_key in NUMERIC_FIELDS and candidate.value_state == "PRESENT" and type(value) is int:
+        value = str(value)
+    return {"field_key": candidate.field_key, "value_state": candidate.value_state, "raw_value": candidate.raw_value,
+            "normalized_value": value, "uom": candidate.uom, "value_reason": candidate.value_reason,
+            "evidence": {"status": candidate.evidence_status, "reason": candidate.evidence_reason}}
+
+
+def recheck(expected, result, *, synthetic):
+    """Validate a ValidatedResult again, as if it had just arrived, and require the same value back.
+
+    The type is forgeable by construction, so a consumer must not treat it as proof. The result is turned back into the
+    wire form (integers as decimal strings) and validated against the Backend's own record. Anything that is not
+    byte-for-byte what validation would have produced is rejected.
+    """
+    if (type(result) is not ValidatedResult or type(result.candidates) is not tuple
+            or any(type(candidate) is not mock_extractor.Candidate for candidate in result.candidates)):
+        raise InvalidResult("Not a validated result")
+    message = {"contract_version": CONTRACT_VERSION, "attempt_id": result.attempt_id,
+               "document_version_id": result.document_version_id, "source_digest": result.source_digest,
+               "document_type": result.document_type, "family_profile_revision": result.family_profile_revision,
+               "pipeline_version": result.pipeline_version, "processing_status": result.processing_status}
+    if result.processing_status == "COMPLETED":
+        message["field_candidates"] = [_wire_candidate(candidate) for candidate in result.candidates]
+    else:
+        message["error"] = {"code": result.error_code}
+    fresh = validate(expected, message, synthetic=synthetic)
+    if fresh != result:
+        raise InvalidResult("The result differs from what validation produces")
+    return fresh
+

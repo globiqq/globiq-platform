@@ -23,7 +23,7 @@ class BackendMutants(unittest.TestCase):
 
     def test_there_are_mutants_for_every_rule_family(self):
         rules = " ".join(rule for _name, rule, _edits, _equivalent in mutants.MUTANTS)
-        for family in ("allow-list", "decision-key", "echo", "digest", "error", "candidate", "evidence",
+        for family in ("recheck", "allow-list", "decision-key", "echo", "digest", "error", "candidate", "evidence",
                        "converter", "NOT_APPLICABLE", "UNREADABLE", "twelve"):
             self.assertIn(family, rules)
 

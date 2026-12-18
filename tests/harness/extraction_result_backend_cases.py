@@ -463,10 +463,44 @@ def check_constants_match_the_oracle_and_the_mock(module):
           "allow-list pins the harness fixture pipeline")
 
 
+def check_recheck_rejects_a_forged_result(module):
+    expected, message = base.projected("IV-01")
+    wire = backend_expected(expected, module)
+    result = module.validate(wire, message, synthetic=True)
+    _must(module.recheck(wire, result, synthetic=True) == result, "recheck keeps a validated result")
+    failed = module.validate(wire, base.failed(expected), synthetic=True)
+    _must(module.recheck(wire, failed, synthetic=True) == failed, "recheck keeps a validated error")
+    items = list(result.candidates)
+    at = next(i for i, item in enumerate(items) if item.field_key == "quantity")
+
+    def with_candidate(**changes):
+        return replace(result, candidates=tuple(replace(item, **changes) if i == at else item
+                                                for i, item in enumerate(items)))
+
+    forged = (
+        with_candidate(normalized_value=100.0), with_candidate(normalized_value="100.5"),
+        with_candidate(normalized_value="100"), with_candidate(normalized_value=True),
+        with_candidate(normalized_value=-1), with_candidate(normalized_value=10**12 + 1),
+        with_candidate(evidence_reason="BACKEND_CANNOT_BIND_LOCATOR"), with_candidate(evidence_status="AVAILABLE"),
+        with_candidate(value_state="GUESSED"), with_candidate(field_key="buyer_name"),
+        replace(result, candidates=result.candidates[:-1]), replace(result, candidates=list(result.candidates)),
+        replace(result, candidates=({},) * 12), replace(result, error_code="PARTIAL_RESULT"),
+        replace(result, attempt_id="not-the-attempt"), replace(result, source_digest=result.source_digest.upper()),
+        replace(result, pipeline_version="other-pipeline-v1"), replace(result, processing_status="UNKNOWN"),
+        replace(failed, error_code="UNSUPPORTED_INPUT"), replace(failed, candidates=result.candidates),
+    )
+    for item in forged:
+        _rejects(module, module.recheck, wire, item, synthetic=True)
+    for wrong in (None, message, vars(result), "x"):
+        _rejects(module, module.recheck, wire, wrong, synthetic=True)
+    _rejects(module, module.recheck, wire, result, synthetic=False)
+
+
 EXTRA_CHECKS = (
     check_converter, check_converter_bound_is_exact, check_allow_list, check_synthetic_gate_in_validate,
     check_expected_is_the_backends_own_type, check_converted_result_is_the_stored_form, check_partial_result_shape,
     check_decision_scan_rejects_alone, check_constants_match_the_oracle_and_the_mock,
+    check_recheck_rejects_a_forged_result,
 )
 CHECKS = (*[(f"case:{case.name}", check_corpus_case(case)) for case in CASES],
           *[(f"check:{fn.__name__}", fn) for fn in EXTRA_CHECKS])
