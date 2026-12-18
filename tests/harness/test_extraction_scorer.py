@@ -123,6 +123,8 @@ class FieldMetrics(ScorerBase):
             others = sum(sum(row) for row in report["confusion"]["matrix"]) - 12
             self.assertEqual(others, 0, state)
             self.assertEqual(report["state_exact"]["numerator"], 11, state)
+            # An ambiguous answer may keep the raw text; it is still not a correct PRESENT value.
+            self.assertEqual((report["value_raw_exact"]["numerator"], report["value_normalized_exact"]["numerator"]), (11, 11), state)
 
     def test_value_denominator_is_label_present_fields_only(self):
         self.positive_control()
@@ -133,6 +135,15 @@ class FieldMetrics(ScorerBase):
         self.assertEqual((report["value_normalized_exact"]["numerator"], report["value_normalized_exact"]["denominator"]), (11, 11))
         self.assertEqual(report["state_exact"]["denominator"], 12)
         self.assertEqual(cell(report, MISSING, MISSING), 1)
+
+    def test_a_non_present_prediction_never_matches_a_value_label(self):
+        # Even a label with no normalized value and no unit is not matched by a MISSING prediction (None == None).
+        labels = list(labels_of("IV-01"))
+        index = [label.field_key for label in labels].index("po_number")
+        labels[index] = scorer.Label("po_number", PRESENT, None, None, None)
+        report = scorer.score([make_case(labels=tuple(labels), mutate=lambda m: as_missing(m, "po_number"))])
+        self.assertEqual((report["value_normalized_exact"]["numerator"], report["value_normalized_exact"]["denominator"]), (11, 12))
+        self.assertEqual(report["value_raw_exact"]["numerator"], 11)
 
     def test_label_state_other_than_present_is_state_scored_only(self):
         labels = list(labels_of("IV-01"))
@@ -255,7 +266,7 @@ class Integrity(ScorerBase):
     def test_neg_duplicate_candidate_keys_in_an_accepted_message_are_refused(self):
         case = make_case()
         duplicate = deepcopy(case.message)
-        duplicate["field_candidates"][1] = deepcopy(duplicate["field_candidates"][0])
+        duplicate["field_candidates"].append(deepcopy(duplicate["field_candidates"][0]))
         with mock.patch.object(contract, "validate_message", accept_everything):
             with self.assertRaises(scorer.ScorerError):
                 scorer.score([scorer.Case(case.fixture_id, case.expected, case.labels, duplicate, case.expectation_sha256)])
