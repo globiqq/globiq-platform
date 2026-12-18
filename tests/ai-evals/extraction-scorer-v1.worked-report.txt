@@ -1,0 +1,212 @@
+# extraction scorer report (extraction_scorer/1)
+# NOT_INDEPENDENT: labels are hand-authored L-018 expectations (IV-01, IV-02, PV-01). No GQ-02 claim.
+# TAUTOLOGICAL: the worked messages are test-code projections of those same labels, so every field score over an accepted message is perfect by construction.
+# NOT_EVIDENCE: no number here is evidence of the extraction quality of any producer.
+# NO_THRESHOLD: this report measures and reports. It defines no threshold, target or acceptance level.
+# STATUS: offline extraction protocol PROPOSED_NOT_AUTHORIZED / NOT_RUN; contract extraction_result/1 is PROPOSED.
+{
+  "case_counts": {
+    "accepted_completed": 2,
+    "accepted_failed": 0,
+    "rejected": 1,
+    "scored": 2,
+    "submitted": 3
+  },
+  "cases": [
+    {
+      "expectation_sha256": "b04bc85f9f8f930c261a9a526ed16f9443b5b119583ee4a6e74c167cd566d06e",
+      "fixture_id": "IV-01",
+      "label_status": "NOT_INDEPENDENT",
+      "outcome": "ACCEPTED_COMPLETED",
+      "state_exact": {
+        "denominator": 12,
+        "numerator": 12,
+        "value": "1.0000"
+      },
+      "version_echo_exact": true
+    },
+    {
+      "expectation_sha256": "255f466e398cea4efa1294616047db25af3ed742c45a01cf438c6888e215dd68",
+      "fixture_id": "IV-02",
+      "label_status": "NOT_INDEPENDENT",
+      "outcome": "ACCEPTED_COMPLETED",
+      "state_exact": {
+        "denominator": 12,
+        "numerator": 12,
+        "value": "1.0000"
+      },
+      "version_echo_exact": true
+    },
+    {
+      "expectation_sha256": "562cbd93e526972d9e7ca2faa6d7be8e83ce70059457f8417946ce21f599b532",
+      "fixture_id": "PV-01",
+      "label_status": "NOT_INDEPENDENT",
+      "outcome": "REJECTED",
+      "state_exact": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": "NOT_SCORABLE"
+      },
+      "version_echo_exact": true
+    }
+  ],
+  "confusion": {
+    "matrix": [
+      [
+        24,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "order": [
+      "PRESENT",
+      "AMBIGUOUS",
+      "MISSING",
+      "NOT_APPLICABLE",
+      "UNREADABLE",
+      "UNAVAILABLE"
+    ]
+  },
+  "contract_valid": {
+    "denominator": 3,
+    "numerator": 2,
+    "value": "0.6667"
+  },
+  "disclosure": [
+    "NOT_INDEPENDENT: labels are hand-authored L-018 expectations (IV-01, IV-02, PV-01). No GQ-02 claim.",
+    "TAUTOLOGICAL: the worked messages are test-code projections of those same labels, so every field score over an accepted message is perfect by construction.",
+    "NOT_EVIDENCE: no number here is evidence of the extraction quality of any producer.",
+    "NO_THRESHOLD: this report measures and reports. It defines no threshold, target or acceptance level.",
+    "STATUS: offline extraction protocol PROPOSED_NOT_AUTHORIZED / NOT_RUN; contract extraction_result/1 is PROPOSED."
+  ],
+  "evidence": {
+    "fabrication": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": "NOT_SCORABLE"
+    },
+    "locator_claims_emitted": 0,
+    "locator_claims_fabricated": 0,
+    "locator_correctness": "NOT_SCORABLE",
+    "locator_coverage": "NOT_SCORABLE",
+    "reason_counts": {
+      "FICTIONAL_FIXTURE_NO_SOURCE_PDF": 24
+    },
+    "status_counts": {
+      "UNAVAILABLE": 24
+    }
+  },
+  "forbidden_keys_in_accepted": 0,
+  "label_status": "NOT_INDEPENDENT",
+  "rejections_by_class": {
+    "CLOSED_STATUS_OR_CODE": {
+      "rejected_as_expected": 4,
+      "submitted": 4,
+      "wrongly_accepted": 0
+    },
+    "DECIMAL_FORMAT": {
+      "rejected_as_expected": 4,
+      "submitted": 4,
+      "wrongly_accepted": 0
+    },
+    "ECHO_MISMATCH": {
+      "rejected_as_expected": 6,
+      "submitted": 6,
+      "wrongly_accepted": 0
+    },
+    "FAMILY_OUTSIDE_V1": {
+      "rejected_as_expected": 1,
+      "submitted": 1,
+      "wrongly_accepted": 0
+    },
+    "FORBIDDEN_KEY": {
+      "rejected_as_expected": 4,
+      "submitted": 4,
+      "wrongly_accepted": 0
+    },
+    "INVENTED_LOCATOR": {
+      "rejected_as_expected": 4,
+      "submitted": 4,
+      "wrongly_accepted": 0
+    },
+    "ORDER_DUPLICATE_OR_UNKNOWN_KEY": {
+      "rejected_as_expected": 6,
+      "submitted": 6,
+      "wrongly_accepted": 0
+    },
+    "PARTIAL_PAYLOAD": {
+      "rejected_as_expected": 4,
+      "submitted": 4,
+      "wrongly_accepted": 0
+    },
+    "STATE_OR_NULL_INCONSISTENCY": {
+      "rejected_as_expected": 6,
+      "submitted": 6,
+      "wrongly_accepted": 0
+    }
+  },
+  "scorer_version": "extraction_scorer/1",
+  "state_exact": {
+    "denominator": 24,
+    "numerator": 24,
+    "value": "1.0000"
+  },
+  "value_normalized_exact": {
+    "denominator": 24,
+    "numerator": 24,
+    "value": "1.0000"
+  },
+  "value_raw_exact": {
+    "denominator": 24,
+    "numerator": 24,
+    "value": "1.0000"
+  },
+  "version_echo_exact": {
+    "denominator": 3,
+    "numerator": 3,
+    "value": "1.0000"
+  }
+}
