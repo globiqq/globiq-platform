@@ -7,7 +7,9 @@ crash. Every rejection also asserts that nothing was written: the attempt, job, 
 execution evidence are compared before and after.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from threading import Barrier
 from time import sleep
 import unittest
 from uuid import UUID, uuid4
@@ -31,6 +33,9 @@ from globiq.platform.identity.membership.services import Denied
 from worker_cases import WorkerCases
 from worker_transport import EXECUTOR, WORKER
 
+LEASE = override_settings(EXTRACTION_WORKER_LEASE_SECONDS=50)
+LOST = "Extraction lease lost"
+CONFLICT = "Intent does not match"
 UNAUTHORISED = ("", "x", PRODUCER.upper(), PRODUCER + " ", " " + PRODUCER, PRODUCER[:-1], None, 5)
 
 
@@ -40,6 +45,7 @@ class ReceiveCases(WorkerCases):
         with self.connection_as():
             lease = self.claim()
             source = jobs.read_input(lease)
+        self.assertEqual(lease.job_id, attempt)
         return version, attempt, lease, source
 
     def wire(self, source, version, attempt):
@@ -87,10 +93,12 @@ class ReceiveCases(WorkerCases):
                          (0, 1, 1, 0))
         return snapshot
 
-    def rejected(self, expected, call, *args, **kwargs):
+    def rejected(self, expected, call, *args, message_is=None, **kwargs):
         try:
             call(*args, **kwargs)
-        except expected:
+        except expected as exc:
+            if message_is is not None and str(exc) != message_is:
+                self.fail(f"right exception, wrong message: {str(exc)!r} != {message_is!r}")
             return
         except Exception as exc:
             self.fail(f"wrong exception {type(exc).__module__}.{type(exc).__name__}: {exc}")
@@ -102,6 +110,7 @@ class ReceiveCases(WorkerCases):
 
     # --- Positive controls ---------------------------------------------------------------------------------------
 
+    @LEASE
     def test_receive_stores_what_accept_stores_and_reconcile_verifies_it(self):
         version, attempt, lease, source = self.ready()
         second_version, second, second_lease, second_source = self.ready()
@@ -129,6 +138,7 @@ class ReceiveCases(WorkerCases):
         self.assertEqual(self.snap(attempt)["evidence"], 1)
         self.assertEqual(self.snap(attempt)["intents"], 2)
 
+    @LEASE
     def test_neg_replay_duplicate_and_conflicting_delivery_have_no_second_effect(self):
         version, attempt, lease, source = self.ready()
         message = self.wire(source, version, attempt)
@@ -142,15 +152,17 @@ class ReceiveCases(WorkerCases):
         message["field_candidates"][0]["normalized_value"] = "Conflicting synthetic result"
         altered = self.validated(version, attempt, message)
         with self.connection_as():
-            self.rejected(IntentConflict, rx.receive, lease, altered, producer=PRODUCER)
-            self.rejected(IntentConflict, rx.receive, replace(lease, owner=uuid4()), result, producer=PRODUCER)
+            self.rejected(IntentConflict, rx.receive, lease, altered, producer=PRODUCER, message_is=CONFLICT)
+            self.rejected(IntentConflict, rx.receive, replace(lease, owner=uuid4()), result, producer=PRODUCER,
+                          message_is=LOST)
             self.rejected(IntentConflict, rx.receive, replace(lease, generation=lease.generation + 1), result,
-                          producer=PRODUCER)
+                          producer=PRODUCER, message_is=LOST)
             self.rejected(Denied, rx.receive, replace(lease, job_id=uuid4()), result, producer=PRODUCER)
         self.assertEqual(self.snap(attempt), done)
 
     # --- The interim rule: FAILED is rejected whole --------------------------------------------------------------
 
+    @LEASE
     def test_neg_failed_and_partial_result_are_rejected_whole(self):
         version, attempt, lease, source = self.ready()
         expected = self.expected(version, attempt)
@@ -168,12 +180,19 @@ class ReceiveCases(WorkerCases):
         for item in (partial, *forged, self.wire(source, version, attempt), None, "COMPLETED"):
             with self.connection_as():
                 self.rejected(extraction_result.InvalidResult, rx.receive, lease, item, producer=PRODUCER)
+        interim = "Only a validated COMPLETED result is storable until S3c-2"
+        for item in (partial, replace(good, processing_status="FAILED"), self.wire(source, version, attempt), None,
+                     "COMPLETED"):
+            with self.connection_as():
+                self.rejected(extraction_result.InvalidResult, rx.receive, lease, item, producer=PRODUCER,
+                              message_is=interim)
         self.assertEqual(self.snap(attempt), before)
         self.receive(lease, good)
         self.assertEqual(self.snap(attempt)["attempt"][0], "COMPLETED")
 
     # --- Identity, environment and echo --------------------------------------------------------------------------
 
+    @LEASE
     def test_neg_identity_in_the_body_and_unlisted_producers(self):
         version, attempt, lease, source = self.ready()
         message = self.wire(source, version, attempt)
@@ -187,6 +206,7 @@ class ReceiveCases(WorkerCases):
         self.assertEqual(self.snap(attempt), before)
         self.receive(lease, result)
 
+    @LEASE
     def test_neg_unknown_pipeline_and_non_synthetic_environment(self):
         version, attempt, lease, source = self.ready()
         message = self.wire(source, version, attempt)
@@ -204,6 +224,7 @@ class ReceiveCases(WorkerCases):
             self.rejected(Denied, rx.receive, lease, result, producer=PRODUCER)
         self.assertEqual(self.snap(attempt), before)
 
+    @LEASE
     def test_neg_echo_mismatch_and_bad_digest(self):
         version, attempt, lease, source = self.ready()
         message = self.wire(source, version, attempt)
@@ -223,6 +244,7 @@ class ReceiveCases(WorkerCases):
                                   producer=PRODUCER)
         self.assertEqual(self.snap(attempt), before)
 
+    @LEASE
     def test_neg_unstorable_numbers_evidence_and_forged_results(self):
         version, attempt, lease, source = self.ready()
         message = self.wire(source, version, attempt)
@@ -259,6 +281,7 @@ class ReceiveCases(WorkerCases):
                 self.rejected(extraction_result.InvalidResult, rx.receive, lease, item, producer=PRODUCER)
         self.assertEqual(self.snap(attempt), before)
 
+    @LEASE
     def test_neg_the_mock_source_copy_check_still_guards_a_valid_looking_result(self):
         version, attempt, lease, source = self.ready()
         message = self.wire(source, version, attempt)
@@ -271,6 +294,7 @@ class ReceiveCases(WorkerCases):
 
     # --- Authority, tenancy, lease and custody -------------------------------------------------------------------
 
+    @LEASE
     def test_neg_revoked_authority_writes_nothing(self):
         for target in ("human-revoked", "worker-revoked"):
             version, attempt, lease, source = self.ready()
@@ -284,6 +308,7 @@ class ReceiveCases(WorkerCases):
                 self.rejected(Denied, rx.receive, lease, result, producer=PRODUCER)
             self.assertEqual(self.snap(attempt), before, target)
 
+    @LEASE
     def test_neg_another_organizations_job_is_denied(self):
         domestic, attempt = self.pending()
         self.source.intake.allow(case=self.source.foreign, actor="foreign")
@@ -324,22 +349,24 @@ class ReceiveCases(WorkerCases):
         result = self.validated(version, attempt, self.wire(source, version, attempt))
         sleep(2.1)
         with self.connection_as():
-            self.rejected(IntentConflict, rx.receive, first, result, producer=PRODUCER)
+            self.rejected(IntentConflict, rx.receive, first, result, producer=PRODUCER, message_is=LOST)
             second = self.claim()
             self.assertEqual(second.generation, first.generation + 1)
-            self.rejected(IntentConflict, rx.receive, first, result, producer=PRODUCER)
-            self.rejected(IntentConflict, rx.receive, replace(second, owner=uuid4()), result, producer=PRODUCER)
+            self.rejected(IntentConflict, rx.receive, first, result, producer=PRODUCER, message_is=LOST)
+            self.rejected(IntentConflict, rx.receive, replace(second, owner=uuid4()), result, producer=PRODUCER,
+                          message_is=LOST)
         sleep(2.1)
         with self.connection_as():
             self.assertIsNone(self.claim())
             self.assertEqual(jobs.reconcile(attempt), "QUARANTINED")
-            self.rejected(IntentConflict, rx.receive, second, result, producer=PRODUCER)
+            self.rejected(IntentConflict, rx.receive, second, result, producer=PRODUCER, message_is=LOST)
         snapshot = self.snap(attempt)
         self.assertEqual(snapshot["attempt"], ("REQUESTED", 1, "UNCHECKED", "", "", None))
         self.assertEqual((snapshot["candidates"], snapshot["intents"], snapshot["audits"], snapshot["evidence"]),
                          (0, 1, 1, 0))
         self.assertEqual(snapshot["job"][0], "QUARANTINED")
 
+    @LEASE
     def test_neg_custody_check_failing_writes_nothing(self):
         for mode in ("missing", "byte-identical replacement"):
             version, attempt, lease, source = self.ready()
@@ -355,6 +382,7 @@ class ReceiveCases(WorkerCases):
                 self.rejected(CustodyUnavailable, rx.receive, lease, result, producer=PRODUCER)
             self.assertEqual(self.snap(attempt), before, mode)
 
+    @LEASE
     def test_neg_storage_failure_rolls_back_fully_and_names_the_constraint(self):
         version, attempt, lease, source = self.ready()
         result = self.validated(version, attempt, self.wire(source, version, attempt))
@@ -373,9 +401,47 @@ class ReceiveCases(WorkerCases):
         self.receive(lease, result)
         self.assertEqual(self.snap(attempt)["attempt"][:3], ("COMPLETED", 2, "VERIFIED"))
 
+    @LEASE
+    def test_neg_accept_then_receive_is_a_replay_and_different_content_conflicts(self):
+        version, attempt, lease, source = self.ready()
+        message = self.wire(source, version, attempt)
+        result = self.validated(version, attempt, message)
+        with self.connection_as():
+            jobs.accept(lease, source, self.candidates(source))
+        done = self.snap(attempt)
+        self.assertEqual(done["attempt"][:3], ("COMPLETED", 2, "VERIFIED"))
+        self.receive(lease, result)
+        self.assertEqual(self.snap(attempt), done)
+        message["field_candidates"][0]["raw_value"] = "Conflicting synthetic result"
+        altered = self.validated(version, attempt, message)
+        with self.connection_as():
+            self.rejected(IntentConflict, rx.receive, lease, altered, producer=PRODUCER, message_is=CONFLICT)
+        self.assertEqual(self.snap(attempt), done)
+
+    @LEASE
+    def test_two_connections_deliver_the_same_result_and_one_effect_is_stored(self):
+        version, attempt, lease, source = self.ready()
+        result = self.validated(version, attempt, self.wire(source, version, attempt))
+        start = Barrier(2)
+
+        def deliver():
+            with self.connection_as() as db:
+                start.wait(timeout=5)
+                rx.receive(lease, result, producer=PRODUCER)
+                return self.source.pid(db)
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            one, two = pool.submit(deliver), pool.submit(deliver)
+            self.assertNotEqual(one.result(15), two.result(15))
+        snapshot = self.snap(attempt)
+        self.assertEqual((snapshot["candidates"], snapshot["intents"], snapshot["audits"], snapshot["evidence"]),
+                         (12, 2, 2, 1))
+        self.assertEqual(snapshot["attempt"][:3], ("COMPLETED", 2, "VERIFIED"))
+
     # --- Pins and surface ----------------------------------------------------------------------------------------
 
-    def test_producer_pins_surface_and_unchanged_reconcile(self):
+    @LEASE
+    def test_producer_pins_and_no_ingress_route(self):
         self.assertEqual(extraction_result.PRODUCER, extraction_models.PRODUCER)
         self.assertEqual(extraction_result.ALLOWED_PRODUCERS, {extraction_models.PRODUCER: mock_extractor.PIPELINE})
         self.assertEqual(extraction_result.FAMILY_FIELDS["COMMERCIAL_INVOICE"], mock_extractor.FIELD_KEYS)
