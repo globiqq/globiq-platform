@@ -40,6 +40,7 @@ IDENTITY = "test_neg_identity_in_the_body_and_unlisted_producers"
 ECHO = "test_neg_echo_mismatch_and_bad_digest"
 CUSTODY = "test_neg_custody_check_failing_writes_nothing"
 COPY = "test_neg_the_mock_source_copy_check_still_guards_a_valid_looking_result"
+STALE = "test_neg_stale_generation_expired_lease_and_quarantined_job"
 REPLAY = "test_neg_replay_duplicate_and_conflicting_delivery_have_no_second_effect"
 
 # (name, edits as (exact old text, new text) pairs, the one test that must fail). Source-text patches, in memory only.
@@ -63,9 +64,14 @@ MUTANTS = (
      (("type(result) is not extraction_result.ValidatedResult or ", ""),), RESULT),
     ("owner_and_generation_check_removed",
      (("if (job.lease_owner, job.generation) != (lease.owner, lease.generation):", "if False:"),), REPLAY),
+    ("fences_removed",
+     (('        if job.state != "COMPLETED":\n            jobs._assert_fence(job, lease, jobs._now())\n',
+       "        if False:\n            pass\n"),
+      ("        jobs._assert_fence(job, lease, jobs._now())\n        extraction.persist_result",
+       "        extraction.persist_result")), STALE),
 )
 # Guards the suite cannot reach deterministically, so they have no mutant here (stated in the evidence file):
-# the second lease fence and second requalification just before the write (a race between two statements), the
+# the second requalification just before the write (a race between two statements), the
 # pipeline equality with the attempt record (pinned by extract_attempt_profile), the attempt-state gate (a LEASED job
 # with a non-REQUESTED attempt needs a privileged bypass), and the CI-synthetic flag (service.principal() enforces it too).
 

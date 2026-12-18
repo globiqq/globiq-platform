@@ -33,10 +33,12 @@ The suite reuses the WP-M5-02 worker setup (roles, signed grants, leases, manage
 | `test_neg_stale_generation_expired_lease_and_quarantined_job` | an expired lease, a superseded generation, a wrong owner and a quarantined job: `IntentConflict`, no write |
 | `test_neg_custody_check_failing_writes_nothing` | missing custody file and a byte-identical replacement: `CustodyUnavailable`, nothing written, job not quarantined by this function |
 | `test_neg_storage_failure_rolls_back_fully_and_names_the_constraint` | an insert blocked on each of the audit, receipt and evidence tables: `IntegrityError` naming `worker_test_failure`, and the full state unchanged; the same result is then stored |
-| `test_producer_pins_surface_and_unchanged_reconcile` | `PRODUCER` and `ALLOWED_PRODUCERS` equal the values in `extraction_models` and `mock_extractor`; no worker-ingress route resolves |
+| `test_neg_accept_then_receive_is_a_replay_and_different_content_conflicts` | `accept()` first, then the same content received: no-op; different content: `IntentConflict`, state unchanged |
+| `test_two_connections_deliver_the_same_result_and_one_effect_is_stored` | two connections deliver the same result concurrently (different backend PIDs): 12 candidates, 2 intents, 2 audits, 1 evidence row |
+| `test_producer_pins_and_no_ingress_route` | `PRODUCER` and `ALLOWED_PRODUCERS` equal the values in `extraction_models` and `mock_extractor`; no worker-ingress route resolves |
 
 Each rejection asserts the exact exception class (the 0008 and 0011 triggers share SQLSTATEs) and compares the attempt, job, candidates, audit records, receipts and evidence rows before and after.
 
 ## Mutants
 
-Source-text patches of `extraction_receive.py`, applied in memory (exact, unique anchor). A mutant is killed only if its named test fails by assertion; an error does not count. Not mutated, and why: the second lease fence and second requalification before the write (a race between two statements that no single-session test can place); the pipeline equality with the attempt record (pinned by the database constraint `extract_attempt_profile`); the attempt-state gate (a `LEASED` job with a non-`REQUESTED` attempt needs a privileged bypass); the CI-synthetic flag (`service.principal()` enforces the same flag).
+Source-text patches of `extraction_receive.py`, applied in memory (exact, unique anchor). A mutant is killed only if its named test fails by assertion; an error does not count. Mutant `fences_removed` removes both fences (killed by the stale-lease case). Not mutated, and why: the second requalification before the write (a race between two statements that no single-session test can place); the pipeline equality with the attempt record (pinned by the database constraint `extract_attempt_profile`); the attempt-state gate (a `LEASED` job with a non-`REQUESTED` attempt needs a privileged bypass); the CI-synthetic flag (`service.principal()` enforces the same flag).
