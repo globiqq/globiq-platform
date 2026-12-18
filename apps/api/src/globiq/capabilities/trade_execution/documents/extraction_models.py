@@ -88,6 +88,7 @@ class ExtractionAttempt(ExactVersionScope):
                 | (models.Q(state="FAILED", revision=2, result_grant__isnull=False, result_digest="") & (
                     models.Q(source_state="UNAVAILABLE", failure_code="SOURCE_UNAVAILABLE")
                     | models.Q(source_state="VERIFIED", failure_code="INVALID_RESULT")
+                    | models.Q(source_state="VERIFIED", failure_code="PARTIAL_RESULT")
                 ))
             ), name="extract_attempt_lifecycle"),
         ]
