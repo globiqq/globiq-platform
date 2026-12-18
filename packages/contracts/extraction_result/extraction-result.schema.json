@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.globiq.invalid/proposed/extraction_result/v1/extraction-result.schema.json",
+  "title": "extraction_result v1 (PROPOSED, NOT FROZEN)",
+  "description": "Proposed Interface B result message. Awaiting written agreement of the AI owner. Grants no authority; a candidate is never reviewed, matched or checked by this contract. The candidate count, the field-key order and the not-applicable set are keyed by document_type in allOf; only COMMERCIAL_INVOICE is specified. Structural layer only: the semantic rules are in README.md and tests/harness/extraction_result_v1.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "attempt_id",
+    "document_version_id",
+    "source_digest",
+    "document_type",
+    "family_profile_revision",
+    "pipeline_version",
+    "processing_status"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "extraction_result/1"
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "document_version_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "source_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "document_type": {
+      "enum": [
+        "COMMERCIAL_INVOICE"
+      ]
+    },
+    "family_profile_revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "pipeline_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "processing_status": {
+      "enum": [
+        "COMPLETED",
+        "FAILED"
+      ]
+    },
+    "field_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field_key",
+          "value_state",
+          "raw_value",
+          "normalized_value",
+          "uom",
+          "value_reason",
+          "evidence"
+        ],
+        "properties": {
+          "field_key": {
+            "enum": [
+              "supplier_name",
+              "buyer_name",
+              "invoice_number",
+              "po_number",
+              "total_value",
+              "currency",
+              "incoterms",
+              "item_description",
+              "quantity",
+              "uom",
+              "net_weight",
+              "gross_weight"
+            ]
+          },
+          "value_state": {
+            "enum": [
+              "PRESENT",
+              "AMBIGUOUS",
+              "MISSING",
+              "NOT_APPLICABLE",
+              "UNREADABLE",
+              "UNAVAILABLE"
+            ]
+          },
+          "raw_value": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "normalized_value": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uom": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value_reason": {
+            "enum": [
+              "",
+              "FIELD_DECODER_UNREADABLE"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reason"
+            ],
+            "properties": {
+              "status": {
+                "const": "UNAVAILABLE"
+              },
+              "reason": {
+                "enum": [
+                  "FICTIONAL_FIXTURE_NO_SOURCE_PDF",
+                  "BACKEND_CANNOT_BIND_LOCATOR",
+                  "PRODUCER_HAS_NO_LOCATION"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "PARTIAL_RESULT",
+            "UNSUPPORTED_INPUT",
+            "PRODUCER_FAILURE"
+          ]
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "processing_status": {
+          "const": "COMPLETED"
+        }
+      },
+      "required": [
+        "field_candidates"
+      ],
+      "not": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "properties": {
+        "processing_status": {
+          "const": "FAILED"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "not": {
+        "required": [
+          "field_candidates"
+        ]
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "document_type": {
+            "const": "COMMERCIAL_INVOICE"
+          },
+          "processing_status": {
+            "const": "COMPLETED"
+          }
+        },
+        "required": [
+          "document_type",
+          "processing_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "field_candidates": {
+            "minItems": 12,
+            "maxItems": 12,
+            "prefixItems": [
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "supplier_name"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "buyer_name"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "invoice_number"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "po_number"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "total_value"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "currency"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "incoterms"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "item_description"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "quantity"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "uom"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "net_weight"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "gross_weight"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              }
+            ],
+            "items": false
+          }
+        }
+      }
+    }
+  ]
+}
