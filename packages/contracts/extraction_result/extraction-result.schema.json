@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.globiq.invalid/proposed/extraction_result/v1/extraction-result.schema.json",
   "title": "extraction_result v1 (PROPOSED, NOT FROZEN)",
-  "description": "Proposed Interface B result message. Awaiting written agreement of the AI owner. Grants no authority; a candidate is never reviewed, matched or checked by this contract. Structural layer only: the semantic rules are in README.md and tests/harness/extraction_result_v1.py.",
+  "description": "Proposed Interface B result message. Awaiting written agreement of the AI owner. Grants no authority; a candidate is never reviewed, matched or checked by this contract. The candidate count, the field-key order and the not-applicable set are keyed by document_type in allOf; only COMMERCIAL_INVOICE is specified. Structural layer only: the semantic rules are in README.md and tests/harness/extraction_result_v1.py.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -35,8 +35,7 @@
     },
     "document_type": {
       "enum": [
-        "COMMERCIAL_INVOICE",
-        "PACKING_LIST"
+        "COMMERCIAL_INVOICE"
       ]
     },
     "family_profile_revision": {
@@ -57,8 +56,6 @@
     },
     "field_candidates": {
       "type": "array",
-      "minItems": 12,
-      "maxItems": 12,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -209,6 +206,179 @@
         "required": [
           "field_candidates"
         ]
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "document_type": {
+            "const": "COMMERCIAL_INVOICE"
+          },
+          "processing_status": {
+            "const": "COMPLETED"
+          }
+        },
+        "required": [
+          "document_type",
+          "processing_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "field_candidates": {
+            "minItems": 12,
+            "maxItems": 12,
+            "prefixItems": [
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "supplier_name"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "buyer_name"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "invoice_number"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "po_number"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "total_value"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "currency"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "incoterms"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "item_description"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "quantity"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "uom"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "net_weight"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "field_key": {
+                    "const": "gross_weight"
+                  },
+                  "value_state": {
+                    "not": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                }
+              }
+            ],
+            "items": false
+          }
+        }
       }
     }
   ]

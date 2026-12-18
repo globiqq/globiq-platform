@@ -8,10 +8,13 @@ Any fixture projected through this module is NOT_INDEPENDENT (hand-authored, L-0
 from dataclasses import dataclass
 import re
 
-from extraction_interface_v1 import FIELDS, PACKING_EXCLUSIONS, STATES, UNREADABLE
+from extraction_interface_v1 import FIELDS, STATES, UNREADABLE
 
 CONTRACT_VERSION = "extraction_result/1"
-FAMILIES = ("COMMERCIAL_INVOICE", "PACKING_LIST")
+# The field-key list, its order and its count are keyed by document_type. Only COMMERCIAL_INVOICE is specified in v1
+# (PROPOSED, OPEN for the AI owner, D-PL / BD-7). A family that is absent is rejected, never defaulted.
+FAMILY_FIELDS = {"COMMERCIAL_INVOICE": FIELDS}
+NOT_APPLICABLE_FIELDS = {"COMMERCIAL_INVOICE": frozenset()}
 STATUSES = ("COMPLETED", "FAILED")
 # PROPOSED and OPEN for the AI owner. PARTIAL_RESULT also names the intended Backend failure code (not yet storable).
 ERROR_CODES = ("PARTIAL_RESULT", "UNSUPPORTED_INPUT", "PRODUCER_FAILURE")
@@ -67,7 +70,7 @@ def _check_candidate(candidate, key, document_type):
     if type(candidate) is not dict or candidate.keys() != CANDIDATE_KEYS or candidate["field_key"] != key:
         raise InvalidResult("Candidate keys or order differ from the closed contract")
     state = candidate["value_state"]
-    excluded = document_type == "PACKING_LIST" and key in PACKING_EXCLUSIONS
+    excluded = key in NOT_APPLICABLE_FIELDS[document_type]
     if type(state) is not str or state not in STATES or (state == "NOT_APPLICABLE") != excluded:
         raise InvalidResult("Unsupported or inapplicable value state")
     evidence = candidate["evidence"]
@@ -93,6 +96,8 @@ def validate_message(expected, message):
         raise InvalidResult("Message must be an object")
     if any(FORBIDDEN_KEY.search(key) for key in _walk_keys(message) if type(key) is str):
         raise InvalidResult("Keys that could carry a decision, match, verification or confidence are not allowed")
+    if expected.document_type not in FAMILY_FIELDS:
+        raise InvalidResult("document_type is not specified in extraction_result/1")
     status = message.get("processing_status")
     if status not in STATUSES:
         raise InvalidResult("processing_status must be COMPLETED or FAILED; UNKNOWN is never a producer claim")
@@ -108,7 +113,8 @@ def validate_message(expected, message):
             raise InvalidResult("Error must carry exactly one listed code and no payload")
         return
     candidates = message["field_candidates"]
-    if type(candidates) is not list or len(candidates) != len(FIELDS):
-        raise InvalidResult("A result must carry exactly the twelve canonical candidates; a partial is an error")
-    for key, candidate in zip(FIELDS, candidates):
+    fields = FAMILY_FIELDS[expected.document_type]
+    if type(candidates) is not list or len(candidates) != len(fields):
+        raise InvalidResult("A result must carry exactly the candidates its family defines; a partial is an error")
+    for key, candidate in zip(fields, candidates):
         _check_candidate(candidate, key, expected.document_type)

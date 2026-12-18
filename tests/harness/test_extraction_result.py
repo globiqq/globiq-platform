@@ -8,6 +8,7 @@ other use. The contract is PROPOSED and NOT FROZEN until the AI owner agrees in 
 from copy import deepcopy
 import json
 import unittest
+from unittest import mock
 from uuid import NAMESPACE_URL, uuid5
 
 import jsonschema
@@ -46,6 +47,19 @@ def projected(fixture_id):
     return expected, {**expected.echo(), "processing_status": "COMPLETED", "field_candidates": candidates}
 
 
+def projected_packing_list():
+    """NOT_INDEPENDENT: the PV-01 expectation projected, to show a family absent from v1 is rejected."""
+    scope, expected = expected_for("PV-01")
+    old = reference.fixture_result(scope, *reference.load_pair("PV-01"))
+    candidates = [{
+        "field_key": f["field_key"], "value_state": f["value_state"], "raw_value": f["raw_value"],
+        "normalized_value": None if f["normalized_value"] is None else str(f["normalized_value"]),
+        "uom": f["uom"], "value_reason": f["value_reason"],
+        "evidence": {"status": "UNAVAILABLE", "reason": REASON},
+    } for f in old["field_candidates"]]
+    return expected, {**expected.echo(), "processing_status": "COMPLETED", "field_candidates": candidates}
+
+
 def failed(expected, code="PARTIAL_RESULT"):
     return {**expected.echo(), "processing_status": "FAILED", "error": {"code": code}}
 
@@ -68,7 +82,7 @@ class ExtractionResult(unittest.TestCase):
 
     def test_positive_control_all_qualified_pairs_and_schema(self):
         jsonschema.Draft202012Validator.check_schema(self.schema)
-        for fixture_id in ("IV-01", "IV-02", "PV-01"):
+        for fixture_id in ("IV-01", "IV-02"):
             expected, message = projected(fixture_id)
             contract.validate_message(expected, message)
             self.assertTrue(self.validator.is_valid(message))
@@ -204,6 +218,7 @@ class ExtractionResult(unittest.TestCase):
         for changes in ({"raw_value": None}, {"normalized_value": None}, {"value_state": "MISSING"},
                         {"value_state": "GUESSED"}, {"value_state": "UNAVAILABLE"},
                         {"value_state": "UNREADABLE", "raw_value": None, "normalized_value": None, "uom": None},
+                        {"value_state": "GUESSED", "raw_value": None, "normalized_value": None, "uom": None},
                         {"value_reason": "FREE_TEXT"}):
             target.update(original | changes)
             self.rejected()
@@ -223,15 +238,70 @@ class ExtractionResult(unittest.TestCase):
         self.schema_rejects(self.message | {"field_candidates": [{**fields[0], "field_key": "other"}] + fields[1:]})
 
     @p0
-    def test_neg_wrong_packing_list_applicability(self):
-        self.expected, self.message = projected("PV-01")
-        excluded = self.candidate("total_value")
-        for state in ("MISSING", "UNAVAILABLE"):
-            excluded["value_state"] = state
-            self.rejected()
-        excluded["value_state"] = "NOT_APPLICABLE"
-        self.candidate().update(value_state="NOT_APPLICABLE", raw_value=None, normalized_value=None, uom=None)
+    def test_neg_family_not_specified_in_v1_is_rejected_not_defaulted(self):
+        expected, message = projected_packing_list()
+        with self.assertRaises(contract.InvalidResult):
+            contract.validate_message(expected, message)
+        self.assertFalse(self.validator.is_valid(message))
+        self.message["document_type"] = "PACKING_LIST"
         self.rejected()
+        self.schema_rejects()
+
+    @p0
+    def test_neg_count_and_keys_are_keyed_by_document_type(self):
+        self.assertEqual(set(contract.FAMILY_FIELDS), {"COMMERCIAL_INVOICE"})
+        self.assertEqual(len(self.schema["allOf"]), len(contract.FAMILY_FIELDS))
+        branch = self.schema["allOf"][0]
+        self.assertEqual(branch["if"]["properties"]["document_type"], {"const": "COMMERCIAL_INVOICE"})
+        positions = branch["then"]["properties"]["field_candidates"]["prefixItems"]
+        self.assertEqual(tuple(p["properties"]["field_key"]["const"] for p in positions),
+                         contract.FAMILY_FIELDS["COMMERCIAL_INVOICE"])
+
+    def test_a_synthetic_second_family_has_its_own_count_keys_and_not_applicable_set(self):
+        """Shows the oracle is keyed, not global. The family X exists only inside this test and is NOT a real family."""
+        fields = contract.FIELDS[:3]
+        with mock.patch.dict(contract.FAMILY_FIELDS, {"X": fields}), \
+                mock.patch.dict(contract.NOT_APPLICABLE_FIELDS, {"X": frozenset({"buyer_name"})}):
+            expected = contract.Expected(**{**self.expected.__dict__, "document_type": "X"})
+            message = {**expected.echo(), "processing_status": "COMPLETED",
+                       "field_candidates": deepcopy(self.message["field_candidates"][:3])}
+            message["field_candidates"][1].update(value_state="NOT_APPLICABLE", raw_value=None,
+                                                  normalized_value=None, uom=None)
+            contract.validate_message(expected, message)
+            for wrong in (self.message["field_candidates"], message["field_candidates"][:2]):
+                with self.assertRaises(contract.InvalidResult):
+                    contract.validate_message(expected, {**message, "field_candidates": deepcopy(wrong)})
+
+    @p0
+    def test_neg_not_applicable_is_not_legal_for_an_invoice(self):
+        self.candidate("total_value").update(value_state="NOT_APPLICABLE", raw_value=None,
+                                             normalized_value=None, uom=None)
+        self.rejected()
+        self.schema_rejects()
+
+    @p0
+    def test_neg_decision_key_scan_rejects_even_if_the_key_sets_were_relaxed(self):
+        # Each layer is checked on its own: relax the closed key sets so only the stem scan can reject.
+        for key in ("approved", "matched", "verified", "confidence"):
+            with mock.patch.object(contract, "ECHO_KEYS", (*contract.ECHO_KEYS, key)):
+                self.message[key] = True
+                self.rejected()
+                del self.message[key]
+            with mock.patch.object(contract, "CANDIDATE_KEYS", contract.CANDIDATE_KEYS | {key}):
+                self.candidate()[key] = True
+                self.rejected()
+                del self.candidate()[key]
+        contract.validate_message(self.expected, self.message)
+
+    @p0
+    def test_neg_unknown_status_is_rejected_with_either_body(self):
+        error_body = failed(self.expected)
+        error_body["processing_status"] = "UNKNOWN"
+        self.rejected(error_body)
+        self.schema_rejects(error_body)
+        self.message["processing_status"] = "UNKNOWN"
+        self.rejected()
+        self.schema_rejects()
 
     @p0
     def test_neg_producer_identity_is_not_a_body_field(self):

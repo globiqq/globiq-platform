@@ -26,14 +26,14 @@ Echo of the Backend's own record (all required, all compared by the Backend to i
 | `contract_version` | exactly `extraction_result/1` |
 | `attempt_id`, `document_version_id` | the Backend's identifiers for the attempt and the exact version |
 | `source_digest` | 64 lowercase hex characters, the SHA-256 of the exact source bytes |
-| `document_type` | `COMMERCIAL_INVOICE` or `PACKING_LIST` (which one a producer serves is OPEN, 5) |
+| `document_type` | `COMMERCIAL_INVOICE`, the only family specified in v1 (PROPOSED; OPEN for the AI owner, 5). Any other value, `PACKING_LIST` included, is rejected, never defaulted |
 | `family_profile_revision` | the profile the Backend recorded |
 | `pipeline_version` | must equal the value the Backend recorded for the attempt (allow-list: OPEN, 5) |
 | `processing_status` | `COMPLETED` or `FAILED`. `UNKNOWN` is never a producer claim |
 
 There is **no producer or tenant key in the body**. Producer identity comes from the authenticated channel (OPEN, 5).
 
-**`COMPLETED`** adds `field_candidates`: exactly twelve objects, in the canonical order `supplier_name, buyer_name, invoice_number, po_number, total_value, currency, incoterms, item_description, quantity, uom, net_weight, gross_weight`. No `error` key.
+**`COMPLETED`** adds `field_candidates`. **The count, the field keys and their order are keyed by `document_type`** (schema `allOf`, one branch per family; oracle `FAMILY_FIELDS`). For `COMMERCIAL_INVOICE` that is exactly twelve objects in the order `supplier_name, buyer_name, invoice_number, po_number, total_value, currency, incoterms, item_description, quantity, uom, net_weight, gross_weight`. The number twelve is a property of the family, not a global constant. No `error` key.
 
 **`FAILED`** adds `error` with exactly one key, `code`, from the PROPOSED closed list `PARTIAL_RESULT`, `UNSUPPORTED_INPUT`, `PRODUCER_FAILURE`. No `field_candidates` key, so delivered fields cannot travel inside an error.
 
@@ -46,7 +46,7 @@ Keys: `field_key`, `value_state`, `raw_value`, `normalized_value`, `uom`, `value
 - `AMBIGUOUS`: `raw_value` may be a string or null; `normalized_value` and `uom` are null.
 - `MISSING`, `NOT_APPLICABLE`, `UNAVAILABLE`, `UNREADABLE`: all three values are null.
 - `value_reason` is `""`, except `FIELD_DECODER_UNREADABLE` exactly when the state is `UNREADABLE`.
-- `PACKING_LIST`: `total_value`, `currency` and `incoterms` are `NOT_APPLICABLE`, and only they are.
+- `NOT_APPLICABLE` is legal only for the fields the family's branch names. For `COMMERCIAL_INVOICE` that set is empty, so `NOT_APPLICABLE` is rejected.
 - **Decimals are strings.** `normalized_value` is never a JSON number. For `total_value`, `quantity`, `net_weight` and `gross_weight` a `PRESENT` value matches `-?(0|[1-9][0-9]{0,17})(\.[0-9]{1,6})?`. No exponent, no thousands separator, no float.
 
 ### Evidence stays UNAVAILABLE
@@ -63,6 +63,16 @@ A partial extraction **must never be sent as a result.** The delivered part is n
 - `INVALID_RESULT` is **not** used for a partial.
 - The mapping of the other two error codes to Backend states is likewise UNSPECIFIED.
 
+### Adding a family without breaking v1
+
+A new family (for example `PACKING_LIST`, which is OPEN under D-PL) is **additive** only if all of the following hold. Otherwise it is `extraction_result/2`.
+
+1. A new `allOf` branch and a new `document_type` value are added. The existing branch, the existing keys and every message that is valid for an existing family are left byte-for-byte as they are.
+2. The new branch carries its own count, field-key order and not-applicable set. Nothing is inherited from the invoice branch.
+3. The Backend creates attempts only for families it has enabled, and a producer sends only the `document_type` the Backend requested. A producer or consumer that knows only `COMMERCIAL_INVOICE` therefore never sees the new family.
+4. The schema is closed, so a validator that has not been updated rejects the new family. That is the intended behaviour, and it needs explicit consumer review. There is no compatible minor.
+5. A change to any key, type, state set or evidence rule of an existing branch is a new version, not an addition.
+
 ## 3. Idempotency
 
 One result per attempt is already enforced in the database. The canonical form that a digest is taken over is **OPEN** (Q-B7, Founder). `result_payload` digests the JSON without sorting keys ([extraction.py:211-214](../../../apps/api/src/globiq/capabilities/trade_execution/documents/extraction.py#L211)), so a foreign producer's byte form would change the digest for equal content. No rule is proposed here.
@@ -75,7 +85,7 @@ The oracle and tests are `EXECUTED_REFERENCE_ONLY`. Positive examples are projec
 
 | Item | Owner |
 |---|---|
-| First slice is invoice-only; `PACKING_LIST` from an AI producer (D-PL, BD-7) | AI owner |
+| Agreement that v1 specifies `COMMERCIAL_INVOICE` only, and whether and when `PACKING_LIST` from an AI producer is added (D-PL, BD-7) | AI owner |
 | Single-row rule for the first slice (BD-6, BD-11) | AI owner |
 | Which total is sent as `total_value` (G-1) | AI owner |
 | Meaning of `quantity`, `uom`, `net_weight`, `gross_weight` for multi-row documents (G-2, G-3) | AI owner |
