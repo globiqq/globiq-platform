@@ -126,6 +126,8 @@ def main(argv=None):
         run_module('extraction-result', 'test_extraction_result', needs=('jsonschema', 'referencing')),
         run_module('extraction-scorer', 'test_extraction_scorer', needs=('jsonschema', 'referencing')),
         run_module('extraction-result-backend', 'test_extraction_result_backend', needs=('jsonschema', 'referencing')),
+        run_module('extraction-result-backend-mutants', 'test_extraction_result_backend_mutants',
+                   needs=('jsonschema', 'referencing')),
         run_module('environment', 'test_environment'),
         product_suite(),
     ]
