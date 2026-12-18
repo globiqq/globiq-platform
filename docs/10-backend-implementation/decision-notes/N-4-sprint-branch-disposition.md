@@ -15,7 +15,7 @@ Do not merge as is; preserve it; extract only what is valuable through normal go
 - Backend, security-sensitive: `reviewer_reads/projections.py` (tightens the output: quantity-only rows, finite numbers) and `identity/membership/services.py` (splits out `_bootstrap_enrolled_organization`, which creates an organization **without** the `SYNTHETIC_ORG_BOOTSTRAP` check; the check stays only in the original caller).
 - A new `local_mvp` Django app and `config/local_mvp.py` (own login views, models, migration, gateway middleware, fixed port and role names). `identity_views.py` and `views.py` were **not reviewed** **[Unknown]**.
 - Frontend auth client and pages, `packages/contracts/stage09_advisory` offline verifiers, local-agent edits, seven `scripts/dev/mvp_*` scripts, an evidence file claiming "31/53".
-- No ledger, WP, register or CI changes. It merges cleanly into `main` today, so it could be merged by accident.
+- No ledger, WP, register or CI changes. Merge check against `origin/main` `016e573` on 2026-12-18 (`git merge-tree --write-tree`): **3 conflicts, all frontend** (`apps/web/src/App.jsx`, `apps/web/src/pages/dashboard/support/SettingsSecurity.jsx`, `apps/web/src/pages/dashboard/support/settingsData.js`) and **0 backend conflicts**. The branch's base is `2cd0674`, 41 commits behind `origin/main`. The result is only as current as that SHA.
 
 ## Extractable (each as its own governed WP or PR)
 | Item | Route | Why |
