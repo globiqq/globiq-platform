@@ -2,7 +2,7 @@
 
 **Status: PLANNING EVIDENCE ONLY.** Nothing in this file approves, promotes or implements anything. Labels: **[FACT]** read in code or a pinned record on the baseline; **[DOC-ONLY]** described in the plan or architecture but not in code; **[NOT-SUPPORTED]** absent; **[SYNTHETIC]** exists only as test infrastructure for fixtures, not a product capability.
 
-Baseline inspected: `main` at `a0d33c0` (PR #77 merged). Unmerged work **not** part of the baseline: Draft PR #76 (WP-M4-02 explicit recheck, head `20b4093`). Sources are cited through the [source-of-truth index](../../10-backend-implementation/source-of-truth/README.md); where the code and a record disagree the record's own wording is quoted, and the disagreement is listed in §6.
+Baseline inspected: `main` at `a0d33c0` (PR #77 merged). Unmerged work **not** part of that baseline: Draft PR #76 (WP-M4-02 explicit recheck, head `20b4093`). *Update 2026-12-18:* PR #76 has since been merged, and the HTTP surface line in §1 was re-read against the current routes; this file was **not** otherwise re-inspected, so the rest remains as of `a0d33c0`. Sources are cited through the [source-of-truth index](../../10-backend-implementation/source-of-truth/README.md); where the code and a record disagree the record's own wording is quoted, and the disagreement is listed in §6.
 
 ## 1. The governing facts
 
@@ -29,7 +29,7 @@ Baseline inspected: `main` at `a0d33c0` (PR #77 merged). Unmerged work **not** p
 | Freshness | O36 | `comparison/freshness.py` | **WP-M4-01 merged (PR #75)**, L-074/075/076 | derived `CURRENT` / `STALE` from exact committed version lineage; qualified **only** for the approved IV-01 → IV-02 lineage, any other lineage is `Unavailable` (fail closed); never rewrites history, never re-runs |
 | Transactional audit and idempotency | O41 | `platform/audit/` | WP-M2-05 accepted | every protected effect commits with its audit/receipt (`record_applied`); same key + same intent replays, changed intent conflicts; no raw documents in audit |
 
-**HTTP surface today [FACT]:** only `auth/`, `membership/`, `api/v1/trade-cases`, and the two document-upload routes. **No HTTP route exists for review, link, comparison, finding, projection or evidence**; those are service functions exercised by the PostgreSQL product tests under `tests/integration/postgres/wp_m3_*`, `wp_m4_01`.
+**HTTP surface [FACT, re-read from `config/urls.py` and the module `urls.py` files on 2026-12-18]:** `auth/` (csrf, login, session, logout), `membership/` (organizations, invitations, accept, role, status), `api/v1/trade-cases`, the two document-upload routes, and **five read-only reviewer GETs** (comparison detail, lifecycle summary, finding, version metadata, version-scope link state). **No HTTP route exists for compare, review, link or finding creation, recheck, extraction or catalogue**; those are service functions exercised by the PostgreSQL product tests under `tests/integration/postgres/wp_m3_*`, `wp_m4_01`.
 
 **Web app [FACT]:** `apps/web` calls the Backend only for authentication; the dashboard's "Human Review", "Discrepancy detected", "Compliance 92 % … UCP 600" items are **static mock data** (`dashboardData.js`). They are not backed by any Backend record and must not be mistaken for capability.
 
@@ -52,8 +52,8 @@ Real customer documents and real data (WP-G-03) · real reviewer confidentiality
 Everything in §2 passed **disposable-PostgreSQL product tests** with fixtures, signed-fixture "grants" (`signature` columns), a Founder-attested Mapping B and a mock extractor. That is *accepted internal synthetic engineering scope*. It is **not** a production-ready review system: authority sources are uncommissioned, rights are fixture grants, and the only data are fictional fixtures. Stage 09 planning must keep that distinction visible in every document it produces.
 
 ## 6. Disagreements and stale statements found (recorded, not fixed)
-1. `apps/api/README.md` "no API server" versus code and M3 acceptance (stale).
-2. `docs/README.md` still labels `10-backend-implementation` "not implemented" (stale relative to M3/M4-01).
+1. `apps/api/README.md` "no API server" versus code and M3 acceptance (stale). *Refreshed 2026-12-18.*
+2. `docs/README.md` still labels `10-backend-implementation` "not implemented" (stale relative to M3/M4-01). *Refreshed 2026-12-18.*
 3. Backend family names (`COMMERCIAL_INVOICE`, `PACKING_LIST`) versus NLP types (`invoice`, `packing_slip`); the owner decision "no automatic `packing_slip` → `PACKING_LIST` mapping" (Q8) is still in force.
 4. The pair `Invoice ↔ Packing List` of the Backend is **not** one of the five closed NLP pairs (`config/comparison_pairs.json`).
 5. PV-05 gross weight stays `UNRESOLVED_REFERENCE_DISCREPANCY` (M3 exit record).

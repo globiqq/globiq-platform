@@ -16,7 +16,7 @@ Documentation must preserve source precedence, evidence status and traceability.
 | `07-operations/` | Deployment, monitoring and operational controls |
 | [`08-mvp-implementation/`](08-mvp-implementation/README.md) | MVP Implementation Roadmap v1.0 (working plan), role handoffs and release gates |
 | [`09-backend-architecture/`](09-backend-architecture/README.md) | Backend Architecture package v0.1 (conditional; not production validated) |
-| [`10-backend-implementation/`](10-backend-implementation/README.md) | Backend Implementation Plan v1.0 (final planning candidate; founder acceptance pending; not implemented) |
+| [`10-backend-implementation/`](10-backend-implementation/README.md) | Backend Implementation Plan v1.0 (accepted as the implementation planning baseline, ledger L-023; amended by A1 and A2); implemented only as a synthetic engineering slice. Status authority: the [approval ledger](10-backend-implementation/source-of-truth/APPROVAL_LEDGER.md). The imported plan files keep their original "as imported" statuses |
 | `90-legacy-baselines/` | Historical immutable approved-to-share material |
 
 ## Source indexes
