@@ -1,0 +1,177 @@
+{
+  "catalog_visible": 888,
+  "commercially_active": 792,
+  "counts": {
+    "companies": 500,
+    "company_products": 1672,
+    "company_roles": 500,
+    "listings": 932,
+    "markets": 92,
+    "offers": 835,
+    "products": 279,
+    "rfqs": 558
+  },
+  "data_repo_files_hashed": 233,
+  "joins": {
+    "orphans_total": 0,
+    "row_multiplication_total": 0
+  },
+  "languages": {
+    "arabic_cells": {
+      "companies": 0,
+      "listings": 0,
+      "markets": 0,
+      "products": 0
+    },
+    "listing": {
+      "en": 932
+    }
+  },
+  "nulls": [
+    {
+      "field": "image",
+      "nulls": 932,
+      "table": "listings"
+    },
+    {
+      "field": "maximum_order_quantity",
+      "nulls": 932,
+      "table": "listings"
+    },
+    {
+      "field": "website",
+      "nulls": 500,
+      "table": "companies"
+    },
+    {
+      "field": "phone",
+      "nulls": 500,
+      "table": "companies"
+    },
+    {
+      "field": "street_address",
+      "nulls": 500,
+      "table": "companies"
+    },
+    {
+      "field": "tax_identifier",
+      "nulls": 500,
+      "table": "companies"
+    },
+    {
+      "field": "registration_number",
+      "nulls": 500,
+      "table": "companies"
+    }
+  ],
+  "release": {
+    "id": "sm06b-c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+    "independent_verification_passed": true,
+    "official_validator_returncode": 1
+  },
+  "source_defects": {
+    "basis_quantity_string_forms": {
+      "1": 492,
+      "1.000": 437,
+      "1.000000": 3
+    },
+    "generic_product_names": 233,
+    "market_name_mojibake": [
+      "TÃ¼rkiye"
+    ],
+    "maximum_order_quantity_null": 932
+  },
+  "source_unchanged": true,
+  "status": {
+    "active": 792,
+    "inactive": 44,
+    "out_of_stock": 96
+  },
+  "template_tokens": {
+    "company": [
+      "not",
+      "or",
+      "for",
+      "trading",
+      "diversified",
+      "other",
+      "supply",
+      "of",
+      "supplier",
+      "nes",
+      "company",
+      "including",
+      "in",
+      "and",
+      "heading",
+      "trade",
+      "with",
+      "whether",
+      "a",
+      "no",
+      "articles",
+      "distribution",
+      "importer",
+      "the",
+      "than"
+    ],
+    "listing": [
+      "kg",
+      "or",
+      "bulk",
+      "mass",
+      "item",
+      "of",
+      "material",
+      "separate",
+      "are",
+      "count",
+      "saleable",
+      "1",
+      "net",
+      "and",
+      "packaging",
+      "articles",
+      "in",
+      "nes",
+      "standalone",
+      "small",
+      "no",
+      "pcs",
+      "one",
+      "complete",
+      "is",
+      "not",
+      "other"
+    ],
+    "product": [
+      "1",
+      "and",
+      "of",
+      "not",
+      "kg",
+      "or",
+      "bulk",
+      "mass",
+      "other",
+      "item",
+      "material",
+      "separate",
+      "are",
+      "nes",
+      "count",
+      "no",
+      "in",
+      "saleable",
+      "net",
+      "packaging",
+      "articles",
+      "standalone",
+      "complete",
+      "small",
+      "pcs",
+      "one",
+      "is"
+    ]
+  }
+}

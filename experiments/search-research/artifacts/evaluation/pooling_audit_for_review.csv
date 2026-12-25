@@ -1,0 +1,240 @@
+﻿concept,label,product_code,heading,shared_tokens
+dried_fruit,dried fruit,200899,"Fruit, nuts and other edible parts of plants",fruit
+dried_fruit,dried fruit,850940,Electro-mechanical domestic appliances,fruit
+dried_fruit,dried fruit,200990,Juices,fruit
+dried_fruit,dried fruit,121190,"Plants and parts (including seeds and fruits) n.e.s. in heading no. 1211, used primarily in perfumery, pharmacy or for insecticidal, fungicidal purposes",fruit
+dried_fruit,dried fruit,080710,"Fruit, edible",fruit
+dried_fruit,dried fruit,220290,Non-alcoholic beverages,fruit
+maize,maize,190490,Food preparations,maize
+sesame,sesame seeds,121190,"Plants and parts (including seeds and fruits) n.e.s. in heading no. 1211, used primarily in perfumery, pharmacy or for insecticidal, fungicidal purposes",seed
+sesame,sesame seeds,100590,Cereals,seed
+veg_oil,vegetable oil,460210,"Basketwork, wickerwork and other articles",vegetable
+veg_oil,vegetable oil,071290,Vegetables,vegetable
+veg_oil,vegetable oil,200410,Vegetable preparations,vegetable
+veg_oil,vegetable oil,120991,Seed,vegetable
+veg_oil,vegetable oil,071320,"Vegetables, leguminous",vegetable
+veg_oil,vegetable oil,070200,Vegetables,vegetable
+veg_oil,vegetable oil,850940,Electro-mechanical domestic appliances,vegetable
+veg_oil,vegetable oil,130219,Vegetable saps and extracts,vegetable
+veg_oil,vegetable oil,460290,"Basketwork, wickerwork and other articles",vegetable
+veg_oil,vegetable oil,410422,Leather,vegetable
+veg_oil,vegetable oil,130212,Vegetable saps and extracts,vegetable
+veg_oil,vegetable oil,220290,Non-alcoholic beverages,vegetable
+veg_oil,vegetable oil,071022,"Vegetables, leguminous",vegetable
+sugar,sugar,200899,"Fruit, nuts and other edible parts of plants",sugar
+sugar,sugar,200990,Juices,sugar
+sugar,sugar,220210,Waters,sugar
+sugar,sugar,220190,Waters,sugar
+sugar,sugar,040120,Dairy produce,sugar
+juice,fruit juice,850940,Electro-mechanical domestic appliances,juice
+mineral_water,mineral water,330300,Perfumes and toilet waters,water
+mineral_water,mineral water,071022,"Vegetables, leguminous",water
+soft_drinks,soft drinks,330210,Odoriferous substances and mixtures,drink
+pet_food,pet food for cats and dogs,210690,Food preparations,food
+pet_food,pet food for cats and dogs,330210,Odoriferous substances and mixtures,food
+pet_food,pet food for cats and dogs,850940,Electro-mechanical domestic appliances,food
+pet_food,pet food for cats and dogs,180690,Chocolate and other food preparations containing cocoa,food
+pet_food,pet food for cats and dogs,190590,Food preparations,food
+pet_food,pet food for cats and dogs,210420,Homogenised composite food preparations,food
+pet_food,pet food for cats and dogs,180631,Chocolate and other food preparations containing cocoa,food
+pet_food,pet food for cats and dogs,160100,Meat preparations,food
+pet_food,pet food for cats and dogs,190490,Food preparations,food
+pet_food,pet food for cats and dogs,180632,Chocolate and other food preparations containing cocoa,food
+pet_food,pet food for cats and dogs,190230,Food preparations,food
+pet_food,pet food for cats and dogs,190530,Food preparations,food
+ore,metal ores,711590,Metal,metal
+ore,metal ores,830241,"Mountings, fittings and similar articles",metal
+ore,metal ores,830260,Automatic door closures,metal
+ore,metal ores,830150,Clasps and frames with clasps,metal
+ore,metal ores,711790,Jewellery,metal
+ore,metal ores,711319,Jewellery,metal
+ore,metal ores,830790,Tubing,metal
+ore,metal ores,640340,Footwear,metal
+ink,writing and drawing ink,970110,"Paintings, drawings and pastels",drawing
+ink,writing and drawing ink,960990,"Pastels, drawing charcoals, writing or drawing chalks, tailors' chalk",drawing
+detergent,detergent and cleaning preparations,330499,Cosmetic and toilet preparations,preparation
+detergent,detergent and cleaning preparations,210690,Food preparations,preparation
+detergent,detergent and cleaning preparations,200410,Vegetable preparations,preparation
+detergent,detergent and cleaning preparations,160250,Meat preparations,preparation
+detergent,detergent and cleaning preparations,382000,Anti-freezing preparations and prepared de-icing fluids,preparation
+detergent,detergent and cleaning preparations,210390,Sauces and preparations therefor,preparation
+detergent,detergent and cleaning preparations,330590,Hair preparations,preparation
+detergent,detergent and cleaning preparations,180690,Chocolate and other food preparations containing cocoa,preparation
+detergent,detergent and cleaning preparations,190590,Food preparations,preparation
+detergent,detergent and cleaning preparations,210420,Homogenised composite food preparations,preparation
+detergent,detergent and cleaning preparations,180631,Chocolate and other food preparations containing cocoa,preparation
+detergent,detergent and cleaning preparations,160100,Meat preparations,preparation
+detergent,detergent and cleaning preparations,271000,"Petroleum oils and oils from bituminous minerals, not crude",preparation
+detergent,detergent and cleaning preparations,190490,Food preparations,preparation
+detergent,detergent and cleaning preparations,340399,Lubricating preparations,preparation
+detergent,detergent and cleaning preparations,160239,Meat preparations,preparation
+detergent,detergent and cleaning preparations,180632,Chocolate and other food preparations containing cocoa,preparation
+detergent,detergent and cleaning preparations,330741,Perfumes and deodorizors,preparation
+detergent,detergent and cleaning preparations,190230,Food preparations,preparation
+detergent,detergent and cleaning preparations,370790,Photographic goods,preparation
+detergent,detergent and cleaning preparations,190530,Food preparations,preparation
+lubricant,lubricating preparations,340220,Washing and cleaning preparations,preparation
+lubricant,lubricating preparations,330499,Cosmetic and toilet preparations,preparation
+lubricant,lubricating preparations,210690,Food preparations,preparation
+lubricant,lubricating preparations,200410,Vegetable preparations,preparation
+lubricant,lubricating preparations,160250,Meat preparations,preparation
+lubricant,lubricating preparations,382000,Anti-freezing preparations and prepared de-icing fluids,preparation
+lubricant,lubricating preparations,210390,Sauces and preparations therefor,preparation
+lubricant,lubricating preparations,330590,Hair preparations,preparation
+lubricant,lubricating preparations,180690,Chocolate and other food preparations containing cocoa,preparation
+lubricant,lubricating preparations,190590,Food preparations,preparation
+lubricant,lubricating preparations,210420,Homogenised composite food preparations,preparation
+lubricant,lubricating preparations,180631,Chocolate and other food preparations containing cocoa,preparation
+lubricant,lubricating preparations,160100,Meat preparations,preparation
+lubricant,lubricating preparations,190490,Food preparations,preparation
+lubricant,lubricating preparations,340290,Washing and cleaning preparations,preparation
+lubricant,lubricating preparations,160239,Meat preparations,preparation
+lubricant,lubricating preparations,180632,Chocolate and other food preparations containing cocoa,preparation
+lubricant,lubricating preparations,330741,Perfumes and deodorizors,preparation
+lubricant,lubricating preparations,190230,Food preparations,preparation
+lubricant,lubricating preparations,370790,Photographic goods,preparation
+lubricant,lubricating preparations,190530,Food preparations,preparation
+adhesive,glues and adhesives,391910,Plastics,adhesive
+adhesive,glues and adhesives,590610,"Textile fabrics, rubberised",adhesive
+leather,leather,640399,Footwear,leather
+leather,leather,640319,Sports footwear,leather
+leather,leather,420221,Cases and containers,leather
+leather,leather,640340,Footwear,leather
+fur,fur articles,460210,"Basketwork, wickerwork and other articles",article
+fur,fur articles,680293,Granite,article
+fur,fur articles,481820,Paper articles,article
+fur,fur articles,392330,Plastics,article
+fur,fur articles,401699,Rubber,article
+fur,fur articles,950490,Games,article
+fur,fur articles,790790,Zinc,article
+fur,fur articles,761690,Aluminium,article
+fur,fur articles,611090,"Jerseys, pullovers, cardigans, waistcoats and similar articles",article
+fur,fur articles,442090,Wood,article
+fur,fur articles,691190,Household and toilet articles,article
+fur,fur articles,800700,Tin,article
+fur,fur articles,830241,"Mountings, fittings and similar articles",article
+fur,fur articles,560900,Yarn,article
+fur,fur articles,731829,Iron or steel,article
+fur,fur articles,680911,"Plaster, or plaster compositions",article
+fur,fur articles,460290,"Basketwork, wickerwork and other articles",article
+fur,fur articles,611030,"Jerseys, pullovers, cardigans, waistcoats and similar articles",article
+fur,fur articles,670490,"Wigs, false beards, eyebrows and eyelashes, switches and the like and other articles n.e.s.",article
+fur,fur articles,392690,Plastics,article
+fur,fur articles,481840,Paper articles,article
+fur,fur articles,761510,Aluminium,article
+fur,fur articles,732690,Iron or steel,article
+fur,fur articles,630900,Clothing,article
+fur,fur articles,901590,Surveying equipment,article
+fur,fur articles,691200,"Ceramic tableware, kitchenware, other household articles and toilet articles",article
+fur,fur articles,711620,Stones,article
+fur,fur articles,450490,Cork,article
+fur,fur articles,442190,Wood,article
+wood_articles,wooden articles,460210,"Basketwork, wickerwork and other articles",article
+wood_articles,wooden articles,680293,Granite,article
+wood_articles,wooden articles,481820,Paper articles,article
+wood_articles,wooden articles,392330,Plastics,article
+wood_articles,wooden articles,401699,Rubber,article
+wood_articles,wooden articles,950490,Games,article
+wood_articles,wooden articles,790790,Zinc,article
+wood_articles,wooden articles,761690,Aluminium,article
+wood_articles,wooden articles,611090,"Jerseys, pullovers, cardigans, waistcoats and similar articles",article
+wood_articles,wooden articles,691190,Household and toilet articles,article
+wood_articles,wooden articles,800700,Tin,article
+wood_articles,wooden articles,830241,"Mountings, fittings and similar articles",article
+wood_articles,wooden articles,560900,Yarn,article
+wood_articles,wooden articles,731829,Iron or steel,article
+wood_articles,wooden articles,680911,"Plaster, or plaster compositions",article
+wood_articles,wooden articles,460290,"Basketwork, wickerwork and other articles",article
+wood_articles,wooden articles,611030,"Jerseys, pullovers, cardigans, waistcoats and similar articles",article
+wood_articles,wooden articles,670490,"Wigs, false beards, eyebrows and eyelashes, switches and the like and other articles n.e.s.",article
+wood_articles,wooden articles,392690,Plastics,article
+wood_articles,wooden articles,481840,Paper articles,article
+wood_articles,wooden articles,761510,Aluminium,article
+wood_articles,wooden articles,732690,Iron or steel,article
+wood_articles,wooden articles,630900,Clothing,article
+wood_articles,wooden articles,430310,Furskin articles,article
+wood_articles,wooden articles,901590,Surveying equipment,article
+wood_articles,wooden articles,691200,"Ceramic tableware, kitchenware, other household articles and toilet articles",article
+wood_articles,wooden articles,711620,Stones,article
+wood_articles,wooden articles,450490,Cork,article
+wood_articles,wooden articles,430390,Furskin articles,article
+paper_scrap,waste paper,481820,Paper articles,paper
+paper_scrap,waste paper,482110,Paper and paperboard,paper
+paper_scrap,waste paper,190590,Food preparations,paper
+paper_scrap,waste paper,340119,Soap and organic surface-active products,paper
+paper_scrap,waste paper,482190,Paper and paperboard,paper
+paper_scrap,waste paper,680911,"Plaster, or plaster compositions",paper
+paper_scrap,waste paper,481840,Paper articles,paper
+wool_yarn,wool yarn,701910,Glass fibres (including glass wool),yarn
+wool_yarn,wool yarn,560900,Yarn,yarn
+wool_yarn,wool yarn,540249,Yarn,yarn
+wool_yarn,wool yarn,611592,Hosiery and footwear,yarn
+wool_yarn,wool yarn,540794,"Fabrics, woven",yarn
+wool_yarn,wool yarn,520842,"Fabrics, woven",yarn
+wool_yarn,wool yarn,530720,Yarn,yarn
+raw_cotton,raw cotton,611090,"Jerseys, pullovers, cardigans, waistcoats and similar articles",cotton
+raw_cotton,raw cotton,620462,"Trousers, bib and brace overalls, breeches and shorts",cotton
+raw_cotton,raw cotton,620630,"Blouses, shirts and shirt-blouses",cotton
+raw_cotton,raw cotton,610990,"T-shirts, singlets and other vests",cotton
+raw_cotton,raw cotton,611592,Hosiery and footwear,cotton
+raw_cotton,raw cotton,620442,Dresses,cotton
+raw_cotton,raw cotton,630231,Bed linen,cotton
+raw_cotton,raw cotton,610910,"T-shirts, singlets and other vests",cotton
+raw_cotton,raw cotton,520842,"Fabrics, woven",cotton
+raw_cotton,raw cotton,610442,Dresses,cotton
+raw_cotton,raw cotton,610729,Nightshirts and pyjamas,cotton
+jute,jute yarn and fabric,621050,Garments,fabric
+jute,jute yarn and fabric,580632,"Fabrics, narrow woven fabrics, n.e.s. in heading no. 5806, of man-made fibres (excluding goods of heading no. 5807)",fabric
+jute,jute yarn and fabric,580610,Fabrics,fabric
+jute,jute yarn and fabric,590390,Textile fabrics,fabric
+jute,jute yarn and fabric,590610,"Textile fabrics, rubberised",fabric
+jute,jute yarn and fabric,650590,Hats and other headgear,fabric
+jute,jute yarn and fabric,540794,"Fabrics, woven",fabric
+jute,jute yarn and fabric,600299,Fabrics,fabric
+jute,jute yarn and fabric,520842,"Fabrics, woven",fabric
+sewing_thread,sewing thread,540249,Yarn,thread
+terry_fabric,terry towelling fabric,621050,Garments,fabric
+terry_fabric,terry towelling fabric,531010,"Fabrics, woven",fabric
+terry_fabric,terry towelling fabric,580632,"Fabrics, narrow woven fabrics, n.e.s. in heading no. 5806, of man-made fibres (excluding goods of heading no. 5807)",fabric
+terry_fabric,terry towelling fabric,590390,Textile fabrics,fabric
+terry_fabric,terry towelling fabric,590610,"Textile fabrics, rubberised",fabric
+terry_fabric,terry towelling fabric,650590,Hats and other headgear,fabric
+terry_fabric,terry towelling fabric,540794,"Fabrics, woven",fabric
+terry_fabric,terry towelling fabric,600299,Fabrics,fabric
+terry_fabric,terry towelling fabric,520842,"Fabrics, woven",fabric
+knitted_fabric,knitted fabric,621050,Garments,fabric
+knitted_fabric,knitted fabric,531010,"Fabrics, woven",fabric
+knitted_fabric,knitted fabric,580632,"Fabrics, narrow woven fabrics, n.e.s. in heading no. 5806, of man-made fibres (excluding goods of heading no. 5807)",fabric
+knitted_fabric,knitted fabric,580610,Fabrics,fabric
+knitted_fabric,knitted fabric,590390,Textile fabrics,fabric
+knitted_fabric,knitted fabric,590610,"Textile fabrics, rubberised",fabric
+knitted_fabric,knitted fabric,650590,Hats and other headgear,fabric
+knitted_fabric,knitted fabric,540794,"Fabrics, woven",fabric
+knitted_fabric,knitted fabric,520842,"Fabrics, woven",fabric
+cotton_tshirts,cotton t-shirts,620690,"Blouses, shirts and shirt-blouses",shirt
+cotton_tshirts,cotton t-shirts,620630,"Blouses, shirts and shirt-blouses",shirt
+womens_clothing,women's clothing,630900,Clothing,clothing
+womens_clothing,women's clothing,430310,Furskin articles,clothing
+womens_clothing,women's clothing,430390,Furskin articles,clothing
+used_clothes,used clothing,430310,Furskin articles,clothing
+used_clothes,used clothing,430390,Furskin articles,clothing
+safety_shoes,safety shoes with metal toe-cap,711590,Metal,metal
+safety_shoes,safety shoes with metal toe-cap,830241,"Mountings, fittings and similar articles",metal
+safety_shoes,safety shoes with metal toe-cap,830260,Automatic door closures,metal
+safety_shoes,safety shoes with metal toe-cap,830150,Clasps and frames with clasps,metal
+safety_shoes,safety shoes with metal toe-cap,711790,Jewellery,metal
+safety_shoes,safety shoes with metal toe-cap,711319,Jewellery,metal
+safety_shoes,safety shoes with metal toe-cap,830790,Tubing,metal
+jewellery,jewellery,442090,Wood,jewellery
+ferro_alloys,ferro-alloys,730630,Iron or non-alloy steel,alloy
+ferro_alloys,ferro-alloys,741220,Copper,alloy
+ferro_alloys,ferro-alloys,760120,Aluminium,alloy
+ferro_alloys,ferro-alloys,740721,Copper,alloy
+aluminium_scrap,aluminium scrap,470710,Paper or paperboard,scrap
+steel_pipes,steel pipes and tubes,701110,Glass envelopes (including bulbs and tubes),tube
+pcb,printed circuits,853690,Electrical apparatus,circuit
+switches,electrical switches,670490,"Wigs, false beards, eyebrows and eyelashes, switches and the like and other articles n.e.s.",switch
+switches,electrical switches,670419,"False beards, eyebrows and eyelashes, switches and the like",switch
+furniture_bedroom,bedroom furniture,940360,Furniture,furniture
+furniture_bedroom,bedroom furniture,442090,Wood,furniture
+furniture_office,wooden office furniture,442090,Wood,furniture

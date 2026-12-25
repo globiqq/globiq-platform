@@ -1,0 +1,21 @@
+{
+  "dataset_fingerprint": "sha256:831647439977f2fe545b43d536c3fcd92eb9d1347f352ff72cb477642794fbe7",
+  "files": {
+    "qrels_dev.jsonl": "7ce679d06ce7731bbbfb8a9b838c3b5c370205fb4f816a2db4c87717df54a95e",
+    "qrels_test.jsonl": "ec34f15ecc8177253355f6270b84f087b8d429a1cf6a31c963b27a89e6fa7b39",
+    "queries_dev.jsonl": "6542a0f14372fe7ed86414b3ab19b7319bbc9af0ca592e8d1749d9f682656514",
+    "queries_test.jsonl": "cf26fca246156ff457b89425463f124919b4609a73a214f75e51fa503bbb341b"
+  },
+  "judgment_status": "provisional_generated",
+  "n_dev": 110,
+  "n_qrels": 908,
+  "n_qrels_dev": 611,
+  "n_qrels_test": 297,
+  "n_queries": 159,
+  "n_test": 49,
+  "owner_approved": false,
+  "release_fingerprint": "sha256:5221fdd66b240ca29aa3352f77142f6fd51fcc9c860bfd812e336128484fbeb0",
+  "release_id": "sm06b-c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+  "seed": 20260101,
+  "test_set_frozen": false
+}

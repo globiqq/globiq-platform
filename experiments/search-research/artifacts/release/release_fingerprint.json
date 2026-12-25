@@ -1,0 +1,369 @@
+{
+  "data_repo_git_head": "5e35abf4fab021c9e69042e77abea6404ba43798",
+  "data_repo_untracked_or_modified": [
+    "?? Globiq_Search_Research_Plan.md"
+  ],
+  "deterministic_content_fingerprint": "sha256:c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+  "documented_release_id": "sm06b-c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+  "independent_verification_passed": true,
+  "line_ending_note": "CRLF working tree; hashes verified after CRLF->LF folding",
+  "official_validator": {
+    "command": "python -m src.synthetic.marketplace_release validate",
+    "cwd": "D:\\منهج\\year 4\\graduation project\\MarketPlace_searchEngine\\Data_Project_graduation",
+    "returncode": 1,
+    "seconds": 0.71,
+    "stderr_tail": "{\"code\": \"SM06_EXECUTION_ERROR\", \"detail\": \"Company-stage input check failed: planning artifact hash or size mismatch\"}\n",
+    "stdout_tail": ""
+  },
+  "pointer_sha256_lf": "6f131cc6295943e70bf81a920f06fa4a7955bf1ea24c5646c82389bf93f35c86",
+  "release_id": "sm06b-c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+  "release_id_matches_documentation": true,
+  "research_release_fingerprint": "sha256:5221fdd66b240ca29aa3352f77142f6fd51fcc9c860bfd812e336128484fbeb0",
+  "verification": {
+    "all_passed": true,
+    "approval_package_fingerprint": "sha256:fc39d5644ee698af6de1b238fbfe81e7e63a5bc4345e5d4bff2f4fda47cdc80f",
+    "artifacts": [
+      {
+        "artifact": "markets.json",
+        "exists": true,
+        "expected_sha256": "0eb9de98bfa6e3d7348c33a503a3b959cf3e705113b934058489377bdece235c",
+        "expected_size": 46467,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "0eb9de98bfa6e3d7348c33a503a3b959cf3e705113b934058489377bdece235c",
+        "sha256_raw": "98ddb02e850e22a4a52a50727b683b68231576d16aa3c16a511de8dcd8a06ea1",
+        "size_lf": 46467,
+        "size_matches_lf": true
+      },
+      {
+        "artifact": "products.json",
+        "exists": true,
+        "expected_sha256": "daf2775f6f30999ed71048cae83cff14b17a7ffe4e004e937ca677f56950a554",
+        "expected_size": 533715,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "daf2775f6f30999ed71048cae83cff14b17a7ffe4e004e937ca677f56950a554",
+        "sha256_raw": "cb545c7ee7c408af03c7d67348efeab3e643094841ea65c5ff8304040a6aec45",
+        "size_lf": 533715,
+        "size_matches_lf": true
+      },
+      {
+        "artifact": "companies.json",
+        "exists": true,
+        "expected_sha256": "4316465afda73a74456d27d5be4d10e1c211e1dd69d88a9680a93675bc815e17",
+        "expected_size": 672192,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "4316465afda73a74456d27d5be4d10e1c211e1dd69d88a9680a93675bc815e17",
+        "sha256_raw": "5c1d81eefc53b0168e2da205fbaaa3e35363f96f1b4402437e7ff428276a19a3",
+        "size_lf": 672192,
+        "size_matches_lf": true
+      },
+      {
+        "artifact": "company_roles.json",
+        "exists": true,
+        "expected_sha256": "cf447c4aaca4b33ede101c8aad9146c9d1383ba5675476a35b3e01aebe401c8a",
+        "expected_size": 84161,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "cf447c4aaca4b33ede101c8aad9146c9d1383ba5675476a35b3e01aebe401c8a",
+        "sha256_raw": "fdd92b16db9364993360052d8ece0e7f9b8eb4c7327a1d9c6a361930f8027446",
+        "size_lf": 84161,
+        "size_matches_lf": true
+      },
+      {
+        "artifact": "company_products.json",
+        "exists": true,
+        "expected_sha256": "cc6932b81ff7eed9968c9a0f1ff665f570051e35a9089d746a52e1fe29bebe05",
+        "expected_size": 885121,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "cc6932b81ff7eed9968c9a0f1ff665f570051e35a9089d746a52e1fe29bebe05",
+        "sha256_raw": "b2f16682b695af8ec4487b746f1cf8c8e27568d4c39389286a8a1808548ecf38",
+        "size_lf": 885121,
+        "size_matches_lf": true
+      },
+      {
+        "artifact": "listings.json",
+        "exists": true,
+        "expected_sha256": "71a98a1c8e47e809f755a0d5d7e10d7408b4a3a5efaeb19ce3e20ad153780035",
+        "expected_size": 2012713,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "71a98a1c8e47e809f755a0d5d7e10d7408b4a3a5efaeb19ce3e20ad153780035",
+        "sha256_raw": "3f825bfb5c1a107d130420cd64a348accf9115f0d6eed2706c679aba5075bf33",
+        "size_lf": 2012713,
+        "size_matches_lf": true
+      },
+      {
+        "artifact": "rfqs.json",
+        "exists": true,
+        "expected_sha256": "b11fc967ddec18196c6cc69a5a303272c4f7bab96df8588c3be653fcff53f4cd",
+        "expected_size": 1111799,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "b11fc967ddec18196c6cc69a5a303272c4f7bab96df8588c3be653fcff53f4cd",
+        "sha256_raw": "656cfd020626536d460d9cae6c88a74f2143d856dece10cadccd13dc442b7bb7",
+        "size_lf": 1111799,
+        "size_matches_lf": true
+      },
+      {
+        "artifact": "offers.json",
+        "exists": true,
+        "expected_sha256": "13becaa8f246be1af918dbcc8802e0278f4149164897859a9dd3746b53979b42",
+        "expected_size": 1865735,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "13becaa8f246be1af918dbcc8802e0278f4149164897859a9dd3746b53979b42",
+        "sha256_raw": "80732067fac66cedc49d1f33496c798b82d23ba31d8aee0c5b84fd0442bc7896",
+        "size_lf": 1865735,
+        "size_matches_lf": true
+      },
+      {
+        "artifact": "identity_registries.json",
+        "exists": true,
+        "expected_sha256": "fc546363aac1f001341b3f3b54c759556dbf815d2ad40e3f4da182b910575411",
+        "expected_size": 1646160,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "fc546363aac1f001341b3f3b54c759556dbf815d2ad40e3f4da182b910575411",
+        "sha256_raw": "a08d0f8023e340c6dbf650dc2e940d8bf158499cdfce75f4557ad2ffa28e510b",
+        "size_lf": 1646160,
+        "size_matches_lf": true
+      },
+      {
+        "artifact": "planning_mappings.json",
+        "exists": true,
+        "expected_sha256": "9ec5242957142b0d7f507600c80be7a7894848a04252559d64c2101699d1db69",
+        "expected_size": 665154,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "9ec5242957142b0d7f507600c80be7a7894848a04252559d64c2101699d1db69",
+        "sha256_raw": "f076bc168147f1160d19bb2359dd3b6b8149a57f51a63c11440ef80a90ed77a1",
+        "size_lf": 665154,
+        "size_matches_lf": true
+      },
+      {
+        "artifact": "validation_report.json",
+        "exists": true,
+        "expected_sha256": "9756dfcb0d756e94e63f930e73c44705adb6d066cf516edcf17d3f5e3f65cc66",
+        "expected_size": 2689,
+        "lf_hash_matches": true,
+        "raw_hash_matches": false,
+        "sha256_lf": "9756dfcb0d756e94e63f930e73c44705adb6d066cf516edcf17d3f5e3f65cc66",
+        "sha256_raw": "eda7bdfb1a58d8287ec672627a4afdb0ac462e52e84f2163171826267251ce61",
+        "size_lf": 2689,
+        "size_matches_lf": true
+      }
+    ],
+    "checks": [
+      {
+        "check": "pointer_release_id_matches_documented",
+        "detail": "sm06b-c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+        "passed": true
+      },
+      {
+        "check": "artifact_directory_is_release_id",
+        "detail": "sm06b-c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+        "passed": true
+      },
+      {
+        "check": "fingerprint_suffix_matches_release_id",
+        "detail": "sha256:c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+        "passed": true
+      },
+      {
+        "check": "release_flags",
+        "detail": "synthetic, validated, not fixture, not backend-importable, not public",
+        "passed": true
+      },
+      {
+        "check": "pointer_sha256_lf_matches_documented",
+        "detail": "6f131cc6295943e70bf81a920f06fa4a7955bf1ea24c5646c82389bf93f35c86",
+        "passed": true
+      },
+      {
+        "check": "pointer_equals_immutable_manifest_lf",
+        "detail": "6f131cc6295943e70bf81a920f06fa4a7955bf1ea24c5646c82389bf93f35c86 vs 6f131cc6295943e70bf81a920f06fa4a7955bf1ea24c5646c82389bf93f35c86",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[markets.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[products.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[companies.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[company_roles.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[company_products.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[listings.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[rfqs.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[offers.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[identity_registries.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[planning_mappings.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "artifact_hash_and_size[validation_report.json]",
+        "detail": "lf_hash=True raw_hash=False size_lf=True",
+        "passed": true
+      },
+      {
+        "check": "module_envelopes",
+        "detail": "artifact name, population_id, fixture_only=false, schema 1.0.0",
+        "passed": true
+      },
+      {
+        "check": "json_schema[markets]",
+        "detail": "0 error(s)",
+        "passed": true
+      },
+      {
+        "check": "json_schema[products]",
+        "detail": "0 error(s)",
+        "passed": true
+      },
+      {
+        "check": "json_schema[companies]",
+        "detail": "0 error(s)",
+        "passed": true
+      },
+      {
+        "check": "json_schema[company_roles]",
+        "detail": "0 error(s)",
+        "passed": true
+      },
+      {
+        "check": "json_schema[company_products]",
+        "detail": "0 error(s)",
+        "passed": true
+      },
+      {
+        "check": "json_schema[listings]",
+        "detail": "0 error(s)",
+        "passed": true
+      },
+      {
+        "check": "json_schema[rfqs]",
+        "detail": "0 error(s)",
+        "passed": true
+      },
+      {
+        "check": "json_schema[offers]",
+        "detail": "0 error(s)",
+        "passed": true
+      },
+      {
+        "check": "json_schema[identity_registries]",
+        "detail": "0 error(s)",
+        "passed": true
+      },
+      {
+        "check": "json_schema[planning_mappings]",
+        "detail": "0 error(s)",
+        "passed": true
+      },
+      {
+        "check": "count[products]",
+        "detail": "279 (expected 279)",
+        "passed": true
+      },
+      {
+        "check": "count[companies]",
+        "detail": "500 (expected 500)",
+        "passed": true
+      },
+      {
+        "check": "count[listings]",
+        "detail": "932 (expected 932)",
+        "passed": true
+      },
+      {
+        "check": "count[markets]",
+        "detail": "92 (expected 92)",
+        "passed": true
+      },
+      {
+        "check": "count[company_roles]",
+        "detail": "500 (expected 500)",
+        "passed": true
+      },
+      {
+        "check": "count[company_products]",
+        "detail": "1672 (expected 1672)",
+        "passed": true
+      },
+      {
+        "check": "count[rfqs]",
+        "detail": "558 (expected 558)",
+        "passed": true
+      },
+      {
+        "check": "count[offers]",
+        "detail": "835 (expected 835)",
+        "passed": true
+      },
+      {
+        "check": "listing_status_distribution",
+        "detail": "{\"active\": 792, \"inactive\": 44, \"out_of_stock\": 96}",
+        "passed": true
+      }
+    ],
+    "counts": {
+      "companies": 500,
+      "company_products": 1672,
+      "company_roles": 500,
+      "listings": 932,
+      "markets": 92,
+      "offers": 835,
+      "products": 279,
+      "rfqs": 558
+    },
+    "deterministic_content_fingerprint": "sha256:c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+    "failed_checks": [],
+    "listing_status": {
+      "active": 792,
+      "inactive": 44,
+      "out_of_stock": 96
+    },
+    "pointer_sha256_lf": "6f131cc6295943e70bf81a920f06fa4a7955bf1ea24c5646c82389bf93f35c86",
+    "pointer_sha256_raw": "bb876a3888cef20ef5c25ecaa9541019fc2b7739bb562ca57f3b065c52284c73",
+    "population_id": "globiq-marketplace-baseline-001",
+    "release_id": "sm06b-c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+    "research_release_fingerprint": "sha256:5221fdd66b240ca29aa3352f77142f6fd51fcc9c860bfd812e336128484fbeb0"
+  }
+}

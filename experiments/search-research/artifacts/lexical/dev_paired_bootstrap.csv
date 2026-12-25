@@ -1,0 +1,6 @@
+A,B,mean_diff(A-B),ci95_lo,ci95_hi,n_queries,n_families,CI excludes 0
+bm25,overlap,0.02218,-0.00791,0.05817,91,39,False
+word_tfidf,overlap,-0.00306,-0.03474,0.0334,91,39,False
+bm25,word_tfidf,0.02525,0.00671,0.04816,91,39,True
+char_tfidf,bm25,0.00189,-0.04184,0.04427,91,39,False
+exact_then_char_tfidf,char_tfidf,0.04598,0.01372,0.0879,91,39,True
