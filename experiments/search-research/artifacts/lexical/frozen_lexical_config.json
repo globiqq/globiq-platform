@@ -1,0 +1,126 @@
+{
+  "best_base_method": "char_tfidf",
+  "configs": {
+    "bm25": {
+      "apply_filters": true,
+      "method": "bm25",
+      "norm": "N2_stem",
+      "params": {
+        "b": 1.0,
+        "k1": 0.9
+      },
+      "representation": "C_lite",
+      "spell": true,
+      "weights": {
+        "name": 1.0
+      }
+    },
+    "char_tfidf": {
+      "apply_filters": true,
+      "method": "char_tfidf",
+      "norm": "N1_basic",
+      "params": {
+        "ngram_range": [
+          2,
+          4
+        ]
+      },
+      "representation": "B",
+      "spell": false,
+      "weights": {
+        "name": 1.0
+      }
+    },
+    "exact": {
+      "apply_filters": true,
+      "method": "exact",
+      "norm": "N1_basic",
+      "params": {},
+      "representation": "B",
+      "spell": false,
+      "weights": {}
+    },
+    "exact_then_char_tfidf": {
+      "apply_filters": true,
+      "method": "exact_then_char_tfidf",
+      "norm": "N1_basic",
+      "params": {
+        "ngram_range": [
+          2,
+          4
+        ]
+      },
+      "representation": "B",
+      "spell": false,
+      "weights": {
+        "name": 1.0
+      }
+    },
+    "overlap": {
+      "apply_filters": true,
+      "method": "overlap",
+      "norm": "N2_stem",
+      "params": {},
+      "representation": "C_lite",
+      "spell": true,
+      "weights": {
+        "name": 1.0
+      }
+    },
+    "word_tfidf": {
+      "apply_filters": true,
+      "method": "word_tfidf",
+      "norm": "N2_stem",
+      "params": {
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "representation": "C_lite",
+      "spell": true,
+      "weights": {
+        "name": 1.0
+      }
+    }
+  },
+  "cv_optimism": {
+    "bm25": {
+      "cv held-out mean": 0.66361,
+      "default config": 0.56918,
+      "dev_best (optimistic)": 0.67239,
+      "n_eligible": 91,
+      "optimism": 0.00878
+    },
+    "char_tfidf": {
+      "cv held-out mean": 0.67428,
+      "default config": 0.64603,
+      "dev_best (optimistic)": 0.67428,
+      "n_eligible": 91,
+      "optimism": 0.0
+    },
+    "overlap": {
+      "cv held-out mean": 0.62944,
+      "default config": 0.54056,
+      "dev_best (optimistic)": 0.6502,
+      "n_eligible": 91,
+      "optimism": 0.02077
+    },
+    "word_tfidf": {
+      "cv held-out mean": 0.64423,
+      "default config": 0.5387,
+      "dev_best (optimistic)": 0.64714,
+      "n_eligible": 91,
+      "optimism": 0.00291
+    }
+  },
+  "dataset_fingerprint": "sha256:831647439977f2fe545b43d536c3fcd92eb9d1347f352ff72cb477642794fbe7",
+  "held_out_status": "PENDING owner approval of qrels (not scored)",
+  "primary_composite": "exact_then_char_tfidf",
+  "qrels_approved_by_owner": false,
+  "release_fingerprint": "sha256:5221fdd66b240ca29aa3352f77142f6fd51fcc9c860bfd812e336128484fbeb0",
+  "seed": 20260101,
+  "selection_rule": "highest dev nDCG@10; ties -> smallest config label",
+  "status": "frozen_before_held_out_evaluation",
+  "tuned_on": "dev split only (provisional qrels)"
+}

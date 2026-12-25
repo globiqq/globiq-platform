@@ -1,0 +1,192 @@
+{
+  "hardware": {
+    "logical_cpus": 12,
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+    "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]"
+  },
+  "protocol": "median of 5 fresh builds; cold = first pass; warm = 4 repeat passes; sequential; CPU only; scope filters included",
+  "rows": [
+    {
+      "build_s_median": 0.00359,
+      "cold_pass_mean_ms": 0.32897,
+      "docs": 279,
+      "grain": "product",
+      "method": "exact",
+      "queries": 82,
+      "warm_p50_ms": 0.2329,
+      "warm_p95_ms": 0.36849
+    },
+    {
+      "build_s_median": 0.0102,
+      "cold_pass_mean_ms": 6.17959,
+      "docs": 888,
+      "grain": "listing",
+      "method": "exact",
+      "queries": 17,
+      "warm_p50_ms": 8.48515,
+      "warm_p95_ms": 15.05649
+    },
+    {
+      "build_s_median": 0.00564,
+      "cold_pass_mean_ms": 4.31846,
+      "docs": 500,
+      "grain": "company",
+      "method": "exact",
+      "queries": 11,
+      "warm_p50_ms": 5.4433,
+      "warm_p95_ms": 6.51645
+    },
+    {
+      "build_s_median": 0.0152,
+      "cold_pass_mean_ms": 3.77075,
+      "docs": 279,
+      "grain": "product",
+      "method": "overlap",
+      "queries": 82,
+      "warm_p50_ms": 0.23395,
+      "warm_p95_ms": 13.45006
+    },
+    {
+      "build_s_median": 0.0461,
+      "cold_pass_mean_ms": 20.24944,
+      "docs": 888,
+      "grain": "listing",
+      "method": "overlap",
+      "queries": 17,
+      "warm_p50_ms": 18.6828,
+      "warm_p95_ms": 65.71289
+    },
+    {
+      "build_s_median": 0.05139,
+      "cold_pass_mean_ms": 17.65706,
+      "docs": 500,
+      "grain": "company",
+      "method": "overlap",
+      "queries": 11,
+      "warm_p50_ms": 18.97215,
+      "warm_p95_ms": 43.69981
+    },
+    {
+      "build_s_median": 0.03637,
+      "cold_pass_mean_ms": 4.9339,
+      "docs": 279,
+      "grain": "product",
+      "method": "word_tfidf",
+      "queries": 82,
+      "warm_p50_ms": 1.3814,
+      "warm_p95_ms": 14.39816
+    },
+    {
+      "build_s_median": 0.10167,
+      "cold_pass_mean_ms": 20.61344,
+      "docs": 888,
+      "grain": "listing",
+      "method": "word_tfidf",
+      "queries": 17,
+      "warm_p50_ms": 19.4739,
+      "warm_p95_ms": 65.66997
+    },
+    {
+      "build_s_median": 0.11478,
+      "cold_pass_mean_ms": 18.55638,
+      "docs": 500,
+      "grain": "company",
+      "method": "word_tfidf",
+      "queries": 11,
+      "warm_p50_ms": 20.18875,
+      "warm_p95_ms": 45.14748
+    },
+    {
+      "build_s_median": 0.01682,
+      "cold_pass_mean_ms": 3.69803,
+      "docs": 279,
+      "grain": "product",
+      "method": "bm25",
+      "queries": 82,
+      "warm_p50_ms": 0.15065,
+      "warm_p95_ms": 13.15716
+    },
+    {
+      "build_s_median": 0.05099,
+      "cold_pass_mean_ms": 19.34276,
+      "docs": 888,
+      "grain": "listing",
+      "method": "bm25",
+      "queries": 17,
+      "warm_p50_ms": 18.1438,
+      "warm_p95_ms": 66.45828
+    },
+    {
+      "build_s_median": 0.05907,
+      "cold_pass_mean_ms": 17.21192,
+      "docs": 500,
+      "grain": "company",
+      "method": "bm25",
+      "queries": 11,
+      "warm_p50_ms": 18.8871,
+      "warm_p95_ms": 43.36957
+    },
+    {
+      "build_s_median": 0.05746,
+      "cold_pass_mean_ms": 1.25438,
+      "docs": 279,
+      "grain": "product",
+      "method": "char_tfidf",
+      "queries": 82,
+      "warm_p50_ms": 1.1973,
+      "warm_p95_ms": 1.58181
+    },
+    {
+      "build_s_median": 0.15595,
+      "cold_pass_mean_ms": 7.57529,
+      "docs": 888,
+      "grain": "listing",
+      "method": "char_tfidf",
+      "queries": 17,
+      "warm_p50_ms": 9.798,
+      "warm_p95_ms": 16.99961
+    },
+    {
+      "build_s_median": 0.21828,
+      "cold_pass_mean_ms": 5.82304,
+      "docs": 500,
+      "grain": "company",
+      "method": "char_tfidf",
+      "queries": 11,
+      "warm_p50_ms": 6.7811,
+      "warm_p95_ms": 8.47709
+    },
+    {
+      "build_s_median": 0.06184,
+      "cold_pass_mean_ms": 1.56949,
+      "docs": 279,
+      "grain": "product",
+      "method": "exact_then_char_tfidf",
+      "queries": 82,
+      "warm_p50_ms": 1.5155,
+      "warm_p95_ms": 2.03599
+    },
+    {
+      "build_s_median": 0.16676,
+      "cold_pass_mean_ms": 8.40878,
+      "docs": 888,
+      "grain": "listing",
+      "method": "exact_then_char_tfidf",
+      "queries": 17,
+      "warm_p50_ms": 10.47985,
+      "warm_p95_ms": 17.75194
+    },
+    {
+      "build_s_median": 0.2222,
+      "cold_pass_mean_ms": 6.30462,
+      "docs": 500,
+      "grain": "company",
+      "method": "exact_then_char_tfidf",
+      "queries": 11,
+      "warm_p50_ms": 7.61975,
+      "warm_p95_ms": 8.90777
+    }
+  ]
+}
