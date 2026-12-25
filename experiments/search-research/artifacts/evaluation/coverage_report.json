@@ -1,0 +1,147 @@
+{
+  "expected_behavior": {
+    "clarification": 10,
+    "no_match": 16,
+    "results": 133
+  },
+  "judgment_rows_by_grain_grade": {
+    "company": {
+      "0": 55,
+      "1": 26,
+      "2": 16,
+      "3": 67
+    },
+    "listing": {
+      "0": 186,
+      "1": 48,
+      "2": 10,
+      "3": 96
+    },
+    "product": {
+      "0": 73,
+      "1": 97,
+      "2": 69,
+      "3": 165
+    }
+  },
+  "pooling_audit_pairs": 239,
+  "queries_by_grain": {
+    "company": 15,
+    "listing": 28,
+    "product": 116
+  },
+  "queries_by_language": {
+    "ar": 23,
+    "en": 135,
+    "mixed": 1
+  },
+  "queries_by_type": {
+    "ambiguous": 10,
+    "arabic": 20,
+    "complex": 11,
+    "exact_code": 14,
+    "exact_name": 13,
+    "keyword": 30,
+    "no_match": 11,
+    "paraphrase": 18,
+    "structured": 17,
+    "typo": 15
+  },
+  "queries_with_unsupported_constraints": 5,
+  "split": {
+    "dev": 110,
+    "test": 49
+  },
+  "validation": [
+    {
+      "check": "unique_query_ids",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "grains_valid",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "splits_valid",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "no_family_split_overlap",
+      "detail": "leaking families: []",
+      "passed": true
+    },
+    {
+      "check": "no_concept_split_overlap",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "no_duplicate_query_definitions",
+      "detail": "[]",
+      "passed": true
+    },
+    {
+      "check": "qrels_reference_existing_entities",
+      "detail": "0 dangling",
+      "passed": true
+    },
+    {
+      "check": "qrels_grades_in_0_3",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "qrels_reference_existing_queries",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "qrels_grain_matches_query_grain",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "no_duplicate_qrels",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "all_qrels_provisional",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "qrels_split_matches_query_split",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "no_match_queries_have_no_relevant",
+      "detail": "[]",
+      "passed": true
+    },
+    {
+      "check": "results_queries_have_relevant",
+      "detail": "[]",
+      "passed": true
+    },
+    {
+      "check": "constraints_supported_or_declared_unsupported",
+      "detail": "[]",
+      "passed": true
+    },
+    {
+      "check": "no_unresolved_auto_constraints",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "text_has_no_unfilled_placeholders",
+      "detail": "",
+      "passed": true
+    }
+  ]
+}

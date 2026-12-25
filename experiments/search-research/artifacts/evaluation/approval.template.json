@@ -1,0 +1,8 @@
+{
+  "approved": false,
+  "approved_at": "<ISO date>",
+  "approved_by": "<owner name>",
+  "dataset_fingerprint": "sha256:831647439977f2fe545b43d536c3fcd92eb9d1347f352ff72cb477642794fbe7",
+  "instructions": "Copy to approval.json, set approved=true and approved_by after reviewing the review sheets. Any later change to a query or judgment changes the fingerprint and voids the approval.",
+  "scope": "qrels_dev + qrels_test + queries"
+}
