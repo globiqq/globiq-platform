@@ -1,0 +1,18 @@
+{
+  "config_version": "1.0.0",
+  "data_repo_relative_path": "../Data_Project_graduation",
+  "data_root_env_var": "GLOBIQ_DATA_ROOT",
+  "release_pointer": "data/synthetic/marketplace_release.json",
+  "documented_release_id": "sm06b-c2416a5cf4dae52c21fa01a1645ac5be2e91647a31c7d3f3b1ce6a9b919f21bc",
+  "documented_pointer_sha256_lf": "6f131cc6295943e70bf81a920f06fa4a7955bf1ea24c5646c82389bf93f35c86",
+  "expected_counts": {
+    "products": 279, "companies": 500, "listings": 932, "markets": 92,
+    "company_roles": 500, "company_products": 1672, "rfqs": 558, "offers": 835
+  },
+  "expected_listing_status": {"active": 792, "out_of_stock": 96, "inactive": 44},
+  "seed": 20260101,
+  "k_values": [5, 10],
+  "relevance_threshold": 2,
+  "split": {"dev_fraction": 0.7, "test_fraction": 0.3},
+  "notes": "Paths are relative to the research workspace root. Override the data root with the GLOBIQ_DATA_ROOT environment variable. The data repository is read-only for every notebook and helper."
+}
