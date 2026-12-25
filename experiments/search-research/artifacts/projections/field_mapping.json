@@ -1,0 +1,122 @@
+[
+  {
+    "grain": "product",
+    "role_in_search": "identifier",
+    "source": "products.external_id",
+    "treatment": "canonical entity_id"
+  },
+  {
+    "grain": "product",
+    "role_in_search": "identifier+exact-match key",
+    "source": "products.source_product_code",
+    "treatment": "string, leading zeros preserved; NOT embedded in text"
+  },
+  {
+    "grain": "product",
+    "role_in_search": "text: name",
+    "source": "commercial_specification.display_name",
+    "treatment": "boilerplate prefix stripped for text; raw kept as name_raw"
+  },
+  {
+    "grain": "product",
+    "role_in_search": "text: description",
+    "source": "products.reference_description",
+    "treatment": "verbatim; heading = text before first colon"
+  },
+  {
+    "grain": "product",
+    "role_in_search": "text: spec / spec_lite",
+    "source": "physical_form, unit, listing tags, saleable_unit_definition",
+    "treatment": "words only; saleable_unit_definition is templated (C only)"
+  },
+  {
+    "grain": "product",
+    "role_in_search": "structured filter",
+    "source": "unit, allowed_uoms",
+    "treatment": "kept as columns"
+  },
+  {
+    "grain": "product",
+    "role_in_search": "provenance",
+    "source": "is_synthetic, release_id",
+    "treatment": "carried on every row"
+  },
+  {
+    "grain": "listing",
+    "role_in_search": "identifier / exact-match key",
+    "source": "listings.external_id / display_code",
+    "treatment": "canonical id; LST- code exact lookup"
+  },
+  {
+    "grain": "listing",
+    "role_in_search": "text: name",
+    "source": "listings.title",
+    "treatment": "boilerplate stripped; raw kept"
+  },
+  {
+    "grain": "listing",
+    "role_in_search": "text: description",
+    "source": "product.reference_description (via product_external_id)",
+    "treatment": "inherited by canonical join, documented"
+  },
+  {
+    "grain": "listing",
+    "role_in_search": "text: spec",
+    "source": "listings.description, tags, physical_form",
+    "treatment": "templated; tags are 13 coarse groups"
+  },
+  {
+    "grain": "listing",
+    "role_in_search": "structured filter + visibility",
+    "source": "status",
+    "treatment": "catalog_visible / commercially_active flags"
+  },
+  {
+    "grain": "listing",
+    "role_in_search": "structured filter",
+    "source": "market_code, unit",
+    "treatment": "numeric market key; name only for display"
+  },
+  {
+    "grain": "listing",
+    "role_in_search": "structured filter",
+    "source": "price (amount, currency, basis_quantity, basis_unit)",
+    "treatment": "strings kept; per-unit price via Decimal"
+  },
+  {
+    "grain": "listing",
+    "role_in_search": "structured filter",
+    "source": "stock, moq, quantity_increment, maximum_order_quantity",
+    "treatment": "strings kept; nulls preserved"
+  },
+  {
+    "grain": "listing",
+    "role_in_search": "foreign keys",
+    "source": "supplier_external_id, product_external_id",
+    "treatment": "never embedded in text"
+  },
+  {
+    "grain": "company",
+    "role_in_search": "identifier / text: name",
+    "source": "companies.external_id / display_code / name",
+    "treatment": "CMP- code exact lookup"
+  },
+  {
+    "grain": "company",
+    "role_in_search": "text: description",
+    "source": "portfolio product reference descriptions (company_products)",
+    "treatment": "joined via source_product_code"
+  },
+  {
+    "grain": "company",
+    "role_in_search": "text: spec + structured filter",
+    "source": "role, business_type, industry_group, market (country name)",
+    "treatment": "role/market are also exact filters"
+  },
+  {
+    "grain": "ALL",
+    "role_in_search": "ABSENT",
+    "source": "material / category taxonomy / certifications / lead time / packaging",
+    "treatment": "not in the release; NOT fabricated"
+  }
+]
