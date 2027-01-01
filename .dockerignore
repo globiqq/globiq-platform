@@ -1,0 +1,9 @@
+.git
+.devenv
+.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.env
+**/.env.*
+**/*.pem
