@@ -1,0 +1,149 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/session.schema.ts: EmailSchema",
+  "checkedAgainst": [
+    "contracts/http/ic-ep01-session.v3.schema.json#/$defs/email"
+  ],
+  "cases": [
+    {
+      "id": "Email-001",
+      "value": "",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-002",
+      "value": "a@",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-003",
+      "value": "a@@b.com",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-004",
+      "value": "sara",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-005",
+      "value": "a b@example.com",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-006",
+      "value": "a..b@example.com",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-007",
+      "value": ".a@example.com",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-008",
+      "value": "a@-test.com",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-009",
+      "value": "a@test-.com",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-010",
+      "value": "sara@example.com\n",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-011",
+      "value": "sara@example.com\t",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-012",
+      "value": "a@local",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-013",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@a.co",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-014",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-015",
+      "value": "Δ@example.com",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-016",
+      "value": "sara@exämple.com",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-017",
+      "value": " sara@example.com",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-018",
+      "value": "sara@example.com ",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-019",
+      "value": "\"sara\"@example.com",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Email-020",
+      "value": "sara@[127.0.0.1]",
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    }
+  ]
+}

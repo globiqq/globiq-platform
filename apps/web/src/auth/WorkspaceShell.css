@@ -1,0 +1,175 @@
+/* The confirmed workspace. It keeps the colours and type of the sign-in screens
+   (the .auth variables) but is an ordinary scrolling page. */
+
+.auth.wsh {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+[data-theme='dark'] .auth.wsh {
+  background: radial-gradient(ellipse 90% 60% at 50% 0%, #172836, #050b12 75%);
+}
+
+.wsh__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px clamp(16px, 4vw, 48px);
+  border-bottom: 1px solid var(--a-line);
+}
+
+.wsh__tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wsh__signout {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--a-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--a-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wsh__signout:hover {
+  border-color: var(--a-maroon);
+  color: var(--a-maroon);
+}
+
+.wsh__main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(920px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(24px, 6vh, 64px) 0 48px;
+}
+
+.auth .wsh__alert {
+  margin: 0;
+  font-weight: 600;
+  text-align: center;
+  color: var(--a-maroon);
+}
+
+.wsh__access {
+  padding: clamp(24px, 5vw, 56px) clamp(20px, 5vw, 56px) 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #7c0819 0%, #4a0611 100%);
+  box-shadow: 0 24px 50px rgba(60, 10, 18, 0.28);
+  color: #fbf3e8;
+}
+
+[data-theme='dark'] .wsh__access {
+  border: 1px solid #4b3a3f;
+  background: linear-gradient(150deg, #3d1520 0%, #1d0d14 100%);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+
+.auth .wsh__access h1 {
+  margin: 0;
+  font-size: calc(1.15rem * var(--gq-font-scale, 1));
+  font-weight: 500;
+  color: #e9d3ae;
+}
+
+.auth .wsh__organization {
+  margin: 6px 0 0;
+  font-family: var(--a-serif);
+  font-size: calc(clamp(2.1rem, 6vw, 3.6rem) * var(--gq-font-scale, 1));
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.auth .wsh__summary {
+  max-width: 56ch;
+  margin: 14px 0 0;
+  line-height: 1.6;
+  color: #f0e0d6;
+}
+
+/* A ruled ledger: the two facts of the membership, side by side. */
+.wsh__ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 36px 0 0;
+  border-top: 1px solid rgba(233, 211, 174, 0.35);
+}
+
+.wsh__ledger > div {
+  padding: 18px 0 24px;
+}
+
+.wsh__ledger > div + div {
+  padding-inline-start: 24px;
+  border-inline-start: 1px solid rgba(233, 211, 174, 0.35);
+}
+
+.wsh__ledger dt {
+  font-size: calc(0.9rem * var(--gq-font-scale, 1));
+  color: #e9d3ae;
+}
+
+.wsh__ledger dd {
+  margin: 4px 0 0;
+  font-size: calc(1.35rem * var(--gq-font-scale, 1));
+  font-weight: 700;
+}
+
+.wsh__access--restricted .wsh__summary {
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid #e9a04a;
+}
+
+.wsh__sections {
+  padding: 28px clamp(20px, 4vw, 40px);
+  border: 1px dashed var(--a-line);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.auth .wsh__sections h2 {
+  margin: 0;
+  font-size: calc(1.1rem * var(--gq-font-scale, 1));
+}
+
+.auth .wsh__sections p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+  color: var(--a-muted);
+}
+
+.auth .wsh__sections a {
+  color: var(--a-maroon);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .wsh__bar {
+    justify-content: center;
+  }
+
+  .wsh__ledger {
+    grid-template-columns: 1fr;
+  }
+
+  .wsh__ledger > div + div {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    border-top: 1px solid rgba(233, 211, 174, 0.35);
+  }
+}

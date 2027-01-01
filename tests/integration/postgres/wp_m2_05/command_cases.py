@@ -16,6 +16,7 @@ from globiq.platform.audit.intents import Intent, IntentConflict
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
 from globiq.platform.audit.services import Unavailable, locked_receipt
 from globiq.platform.identity.services import revoke_all
+from sign_in_fixture import enrolled
 from wp_m2_01 import RUNNER
 
 import fixture_command
@@ -41,7 +42,7 @@ class CommandCases(unittest.TestCase):
         client = Client(enforce_csrf_checks=True)
         csrf = client.get("/auth/csrf/", secure=True).json()["csrfToken"]
         login = client.post(
-            "/auth/login/", {"username": f"synthetic-m205-{actor}", "password": CREDENTIAL},
+            "/auth/login/", {"email": enrolled(f"synthetic-m205-{actor}"), "password": CREDENTIAL},
             content_type="application/json", secure=True, HTTP_ORIGIN="https://testserver",
             HTTP_X_CSRFTOKEN=csrf,
         )

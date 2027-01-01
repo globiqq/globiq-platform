@@ -1,0 +1,88 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/session-logout.schema.ts: LogoutStateSchema",
+  "checkedAgainst": [
+    "contracts/mixed/session-logout.v1.schema.json#/$defs/uiState"
+  ],
+  "cases": [
+    {
+      "id": "LogoutState-001",
+      "value": {
+        "state": "REVOKED_CONFIRMED",
+        "generation": 1,
+        "originalRevocationConfirmed": false
+      },
+      "tests": [
+        "us010.test.ts"
+      ]
+    },
+    {
+      "id": "LogoutState-002",
+      "value": {
+        "state": "RETRY_REQUIRED",
+        "generation": 1,
+        "originalRevocationConfirmed": true
+      },
+      "tests": [
+        "us010.test.ts"
+      ]
+    },
+    {
+      "id": "LogoutState-003",
+      "value": {
+        "state": "SIGNED_OUT",
+        "generation": 1,
+        "originalRevocationConfirmed": false
+      },
+      "tests": [
+        "us010.test.ts"
+      ]
+    },
+    {
+      "id": "LogoutState-004",
+      "value": {
+        "state": "UNKNOWN",
+        "generation": 1,
+        "originalRevocationConfirmed": false,
+        "binding": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "tests": [
+        "us010.test.ts"
+      ]
+    },
+    {
+      "id": "LogoutState-005",
+      "value": {
+        "state": "UNKNOWN",
+        "generation": -1,
+        "originalRevocationConfirmed": false
+      },
+      "tests": [
+        "us010.test.ts"
+      ]
+    },
+    {
+      "id": "LogoutState-006",
+      "value": {
+        "state": "PENDING",
+        "generation": 1,
+        "originalRevocationConfirmed": true
+      },
+      "tests": [
+        "vs001-review.test.ts"
+      ]
+    },
+    {
+      "id": "LogoutState-007",
+      "value": {
+        "state": "PENDING",
+        "generation": 1,
+        "originalRevocationConfirmed": false,
+        "note": "x"
+      },
+      "tests": [
+        "vs001-review.test.ts"
+      ]
+    }
+  ]
+}

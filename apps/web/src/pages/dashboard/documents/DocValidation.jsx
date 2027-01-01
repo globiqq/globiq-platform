@@ -8,6 +8,7 @@ import { PageHead, Panel } from '../parts.jsx'
 import { CASE, CASE_DOCS, CHECKS, COMPARISON, CONFIDENCE, EXTRACTED, FINDINGS, SUMMARY } from './docData.js'
 
 import './documents.css'
+import './review/review.css'
 
 const DECISIONS = {
   approve: { label: 'Approved', tone: 'green', text: 'Documents approved. The trade case can move to the next stage.' },
@@ -30,6 +31,11 @@ export default function DocValidation() {
   return (
     <>
       <PageHead titleA="Validation" titleB="Results" text="AI validation and cross-document comparison results." />
+
+      <div className="rv-banner" role="note">
+        <strong>Sample data.</strong> The values and the decision buttons on this page are a design sample. They are not read from the Backend and
+        nothing you click here is recorded. For real Backend review data, open the <Link to="/dashboard/documents/review">Review Workspace</Link>.
+      </div>
 
       <div className="db-card dc-case" style={{ '--d': '0.1s' }}>
         <Link to="/dashboard/documents/processing" className="dc-case__back" aria-label="Back to processing">

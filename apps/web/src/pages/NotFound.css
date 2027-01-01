@@ -30,7 +30,7 @@
 }
 
 [data-theme='dark'] .nf-404 span {
-  background: linear-gradient(180deg, #e2506d 0%, #b32648 55%, #710f27 100%);
+  background: linear-gradient(180deg, #cc667a 0%, #9e3b53 55%, #621e2e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.55));

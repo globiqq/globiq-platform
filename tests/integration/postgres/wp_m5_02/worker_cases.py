@@ -219,7 +219,7 @@ class WorkerCases(unittest.TestCase):
 
     def test_origin_revocation_expiry_suspension_and_account_lock_quarantine(self):
         owner = self.source.actors["owner"]
-        for mode in ("suspended", "locked", "expired", "revoked"):
+        for mode in ("suspended", "locked", "expired", "revoked", "unbound"):
             with self.subTest(mode=mode):
                 _, attempt = self.pending()
                 member = Membership.objects.using("custody").filter(pk=owner.pk)
@@ -229,6 +229,8 @@ class WorkerCases(unittest.TestCase):
                     member.update(status="SUSPENDED")
                 elif mode == "locked":
                     account.update(locked=True)
+                elif mode == "unbound":
+                    SessionGrant.objects.using("custody").filter(pk=session.pk).update(binding=None)
                 elif mode == "expired":
                     SessionGrant.objects.using("custody").filter(pk=session.pk).update(expires_at=timezone.now())
                 else:
@@ -241,7 +243,7 @@ class WorkerCases(unittest.TestCase):
                 self.assertFalse(FieldCandidate.objects.filter(attempt_id=attempt).exists())
                 member.update(status="ACTIVE")
                 account.update(locked=False)
-                if mode in ("expired", "revoked"):
+                if mode in ("expired", "revoked", "unbound"):
                     self.source.intake.client = self.source.intake.login("owner")
                     self.storage.request = self.request = self.source.request()
                     self.assertNotEqual(session_digest(self.request), session.pk)
@@ -267,6 +269,10 @@ class WorkerCases(unittest.TestCase):
 
     def test_service_identity_and_tenant_access_are_connection_bound(self):
         domestic, attempt = self.pending()
+        with self.source.intake.custodian(CUSTODIAN), connections["custody"].cursor() as cursor:
+            cursor.execute("SELECT attname FROM pg_attribute WHERE attrelid='proof.identity_membership'::regclass "
+                           "AND attnum > 0 AND NOT attisdropped AND has_column_privilege(attrelid, attnum, 'SELECT')")
+            self.assertEqual(cursor.fetchall(), [("organization_id",)])
         for call in (jobs.claim, lambda: jobs.reconcile(attempt), lambda: jobs.read_input(self.request)):
             with self.assertRaises(Denied):
                 call()
@@ -546,7 +552,9 @@ class WorkerCases(unittest.TestCase):
         if dispatch:
             config.update(supervisor=os.getpid(), hold=kill)
         else:
-            config["settings"].update({name: getattr(settings, name) for name in names})
+            # The trusted executor verifies its existing service principal inside RLS.
+            # Never send this material to the unprivileged dispatch process.
+            config["settings"].update({name: getattr(settings, name) for name in (*names, "TENANT_PROOF_KEY")})
         if lease:
             config["lease"] = {name: lease[name] for name in ("owner", "generation")}
         env = {"PATH": os.environ.get("PATH", ""), "GLOBIQ_ENV": "ci-synthetic"}

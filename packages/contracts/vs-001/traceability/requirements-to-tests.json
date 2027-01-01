@@ -1,0 +1,3821 @@
+{
+  "note": "One row for each criterion of each story. scenarios and importedQa are the links of the source. endpointsDerived is a derived reading of the criterion text and is empty where a criterion is about internal behaviour. contracts are linked at story level, because the source links them there. The source has no link from a criterion to a rule, so rules are listed by story in requirements.json. productStatus: no evidence about the real product exists.",
+  "commit": "6e2c073ff24d57ede8c8aa345e40d26eeadd9642",
+  "totals": {
+    "stories": 11,
+    "criteria": 188,
+    "uniqueCriteria": 188,
+    "inVs001Acceptance": 187,
+    "transferredUnfulfilled": 1,
+    "byStory": {
+      "US-001": 18,
+      "US-047": 17,
+      "US-061": 5,
+      "US-062": 14,
+      "US-063": 20,
+      "US-065": 25,
+      "US-071": 12,
+      "US-072": 17,
+      "US-073": 23,
+      "US-011": 17,
+      "US-010": 20
+    }
+  },
+  "rows": [
+    {
+      "story": "US-001",
+      "criterion": "AC-001-01",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-01",
+      "scenarios": [
+        "QA-EP01-001-25",
+        "QA-EP01-001-26",
+        "QA-EP01-001-27",
+        "QA-EP01-001-29",
+        "QA-EP01-001-31"
+      ],
+      "importedQa": [
+        "QA-001"
+      ],
+      "endpointsDerived": [
+        "GET /auth/csrf/",
+        "POST /auth/login/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-02",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-02",
+      "scenarios": [
+        "QA-EP01-001-13",
+        "QA-EP01-001-14",
+        "QA-EP01-001-33"
+      ],
+      "importedQa": [
+        "QA-002"
+      ],
+      "endpointsDerived": [
+        "POST /auth/login/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-03",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-03",
+      "scenarios": [
+        "QA-EP01-001-49",
+        "QA-EP01-001-50",
+        "QA-EP01-001-51",
+        "QA-EP01-001-52",
+        "QA-EP01-001-54"
+      ],
+      "importedQa": [
+        "QA-003"
+      ],
+      "endpointsDerived": [
+        "GET /auth/csrf/",
+        "POST /auth/login/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-04",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-04",
+      "scenarios": [],
+      "importedQa": [
+        "QA-004"
+      ],
+      "endpointsDerived": [
+        "POST /auth/login/",
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-047",
+        "US-065"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-05",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-05",
+      "scenarios": [
+        "QA-EP01-001-22",
+        "QA-EP01-001-24",
+        "QA-EP01-001-56",
+        "QA-EP01-001-58"
+      ],
+      "importedQa": [
+        "QA-005"
+      ],
+      "endpointsDerived": [
+        "POST /auth/login/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-06",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-06",
+      "scenarios": [
+        "QA-EP01-001-06",
+        "QA-EP01-001-07",
+        "QA-EP01-001-08",
+        "QA-EP01-001-28",
+        "QA-EP01-001-34",
+        "QA-EP01-001-35",
+        "QA-EP01-001-36",
+        "QA-EP01-001-55"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-07",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-07",
+      "scenarios": [
+        "QA-EP01-001-10",
+        "QA-EP01-001-15",
+        "QA-EP01-001-16",
+        "QA-EP01-001-23",
+        "QA-EP01-001-47"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-08",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-08",
+      "scenarios": [
+        "QA-EP01-001-11"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-047",
+        "US-061"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-09",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-09",
+      "scenarios": [
+        "QA-EP01-001-17",
+        "QA-EP01-001-30"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-010",
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-10",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-10",
+      "scenarios": [
+        "QA-EP01-001-09"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-11",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-11",
+      "scenarios": [
+        "QA-EP01-001-12",
+        "QA-EP01-001-18",
+        "QA-EP01-001-19"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-061",
+        "US-071",
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-12",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-12",
+      "scenarios": [
+        "QA-EP01-001-20",
+        "QA-EP01-001-37",
+        "QA-EP01-001-57",
+        "QA-EP01-001-59",
+        "QA-EP01-001-60",
+        "QA-EP01-001-61"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-13",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-13",
+      "scenarios": [
+        "QA-EP01-001-21",
+        "QA-EP01-001-53",
+        "QA-EP01-001-62"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-010",
+        "US-011"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-14",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-14",
+      "scenarios": [
+        "QA-EP01-001-38",
+        "QA-EP01-001-39"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-002",
+        "US-003"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-15",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-15",
+      "scenarios": [
+        "QA-EP01-001-32",
+        "QA-EP01-001-40"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-16",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-16",
+      "scenarios": [
+        "QA-EP01-001-41",
+        "QA-EP01-001-42",
+        "QA-EP01-001-43"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-003",
+        "US-009",
+        "US-010"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-17",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-17",
+      "scenarios": [
+        "QA-EP01-001-44",
+        "QA-EP01-001-45",
+        "QA-EP01-001-46"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-001",
+      "criterion": "AC-001-18",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-001-18",
+      "scenarios": [
+        "QA-EP01-001-48"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/",
+        "GET /auth/session/",
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION",
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-010",
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-01",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP03-047-01",
+      "scenarios": [
+        "QA-EP03-047-11",
+        "QA-EP03-047-12",
+        "QA-EP03-047-13",
+        "QA-EP03-047-15",
+        "QA-EP03-047-18",
+        "QA-EP03-047-29"
+      ],
+      "importedQa": [
+        "QA-EP03-047-01"
+      ],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-02",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-02",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP03-047-02"
+      ],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-03",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-03",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP03-047-03"
+      ],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-04",
+      "wording": "SYNQ_WRITTEN",
+      "acceptanceCheck": "CHECK-AC-EP03-047-04",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP03-047-04"
+      ],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-001",
+        "US-011"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-05",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-05",
+      "scenarios": [
+        "QA-EP03-047-05",
+        "QA-EP03-047-16"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-06",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-06",
+      "scenarios": [
+        "QA-EP03-047-06",
+        "QA-EP03-047-28"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-07",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-07",
+      "scenarios": [
+        "QA-EP03-047-07"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-08",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-08",
+      "scenarios": [
+        "QA-EP03-047-08",
+        "QA-EP03-047-17"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-09",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-09",
+      "scenarios": [
+        "QA-EP03-047-09",
+        "QA-EP03-047-14"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-10",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-10",
+      "scenarios": [
+        "QA-EP03-047-10"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-11",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-11",
+      "scenarios": [
+        "QA-EP03-047-20",
+        "QA-EP03-047-21",
+        "QA-EP03-047-30"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-12",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-12",
+      "scenarios": [
+        "QA-EP03-047-24",
+        "QA-EP03-047-25"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-052",
+        "US-057",
+        "US-061"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-13",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-13",
+      "scenarios": [
+        "QA-EP03-047-26"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-010",
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-14",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-14",
+      "scenarios": [
+        "QA-EP03-047-23"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-15",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-15",
+      "scenarios": [
+        "QA-EP03-047-22"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-071"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-16",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP03-047-16",
+      "scenarios": [
+        "QA-EP03-047-19"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-047",
+      "criterion": "AC-EP03-047-17",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP03-047-17",
+      "scenarios": [
+        "QA-EP03-047-27"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP03-CONTEXT"
+      ],
+      "relatedStories": [
+        "US-010",
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-061",
+      "criterion": "AC-EP04-061-01",
+      "wording": "IMPORTED",
+      "acceptanceCheck": "CHECK-AC-EP04-061-01",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP04-061-01"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-061"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-061",
+      "criterion": "AC-EP04-061-02",
+      "wording": "IMPORTED",
+      "acceptanceCheck": "CHECK-AC-EP04-061-02",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP04-061-02"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-061"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-061",
+      "criterion": "AC-EP04-061-03",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-061-03",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP04-061-03"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-061"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-061",
+      "criterion": "AC-EP04-061-04",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-061-04",
+      "scenarios": [
+        "DERIVED-QA-EP04-061-04"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-061"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-061",
+      "criterion": "AC-EP04-061-05",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-061-05",
+      "scenarios": [
+        "DERIVED-QA-EP04-061-05"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-061"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-01",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-062-01",
+      "scenarios": [
+        "QA-EP04-062-04",
+        "QA-EP04-062-20"
+      ],
+      "importedQa": [
+        "QA-EP04-062-01"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-02",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-02",
+      "scenarios": [
+        "QA-EP04-062-18"
+      ],
+      "importedQa": [
+        "QA-EP04-062-02"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-03",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-03",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP04-062-03"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-04",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-04",
+      "scenarios": [
+        "QA-EP04-062-07",
+        "QA-EP04-062-08"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [
+        "US-067"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-05",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-05",
+      "scenarios": [
+        "QA-EP04-062-05"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-06",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-06",
+      "scenarios": [
+        "QA-EP04-062-06"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [
+        "US-063"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-07",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-07",
+      "scenarios": [
+        "QA-EP04-062-09",
+        "QA-EP04-062-21"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-08",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-08",
+      "scenarios": [
+        "QA-EP04-062-10"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-09",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-09",
+      "scenarios": [
+        "QA-EP04-062-11",
+        "QA-EP04-062-19"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [
+        "US-061"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-10",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-10",
+      "scenarios": [
+        "QA-EP04-062-14"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [
+        "US-052",
+        "US-069"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-11",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-11",
+      "scenarios": [
+        "QA-EP04-062-13"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [
+        "US-064",
+        "US-065",
+        "US-066"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-12",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-12",
+      "scenarios": [
+        "QA-EP04-062-15",
+        "QA-EP04-062-16"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [
+        "US-068"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-13",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-13",
+      "scenarios": [
+        "QA-EP04-062-12"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-062",
+      "criterion": "AC-EP04-062-14",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-062-14",
+      "scenarios": [
+        "QA-EP04-062-17"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-062"
+      ],
+      "relatedStories": [
+        "US-140"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-01",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-063-01",
+      "scenarios": [
+        "QA-EP04-063-04",
+        "QA-EP04-063-28"
+      ],
+      "importedQa": [
+        "QA-EP04-063-01"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-02",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-02",
+      "scenarios": [
+        "QA-EP04-063-06"
+      ],
+      "importedQa": [
+        "QA-EP04-063-02"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-03",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-03",
+      "scenarios": [
+        "QA-EP04-063-19"
+      ],
+      "importedQa": [
+        "QA-EP04-063-03"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-068"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-04",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-04",
+      "scenarios": [
+        "QA-EP04-063-07"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-050"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-05",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-05",
+      "scenarios": [
+        "QA-EP04-063-08"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-06",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-06",
+      "scenarios": [
+        "QA-EP04-063-05",
+        "QA-EP04-063-09"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-057"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-07",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-07",
+      "scenarios": [
+        "QA-EP04-063-10"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-052"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-08",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-08",
+      "scenarios": [
+        "QA-EP04-063-11"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-061"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-09",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-09",
+      "scenarios": [
+        "QA-EP04-063-12",
+        "QA-EP04-063-13"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-061",
+        "US-053"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-10",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-10",
+      "scenarios": [
+        "QA-EP04-063-16"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-052"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-11",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-11",
+      "scenarios": [
+        "QA-EP04-063-17",
+        "QA-EP04-063-18"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-052",
+        "US-053",
+        "US-055"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-12",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-12",
+      "scenarios": [
+        "QA-EP04-063-20"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-057"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-13",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-13",
+      "scenarios": [
+        "QA-EP04-063-21"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-059",
+        "US-060"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-14",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-14",
+      "scenarios": [
+        "QA-EP04-063-22"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-005"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-15",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-15",
+      "scenarios": [
+        "QA-EP04-063-23",
+        "QA-EP04-063-27"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-16",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-16",
+      "scenarios": [
+        "QA-EP04-063-25",
+        "QA-EP04-063-26"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-049",
+        "US-051",
+        "US-058"
+      ],
+      "acceptanceScope": "TRANSFERRED_UNFULFILLED",
+      "transferredTo": [
+        "US-049",
+        "US-051",
+        "US-058"
+      ],
+      "transferDecision": "RD-VS001-06",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-17",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-063-17",
+      "scenarios": [
+        "QA-EP04-063-14"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-069"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-18",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-18",
+      "scenarios": [
+        "QA-EP04-063-15"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-069"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-19",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-063-19",
+      "scenarios": [
+        "QA-EP04-063-24"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-066"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-063",
+      "criterion": "AC-EP04-063-20",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-063-20",
+      "scenarios": [
+        "QA-EP04-063-29"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-063"
+      ],
+      "relatedStories": [
+        "US-069",
+        "US-072"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-01",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-065-01",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP04-065-01"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-02",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-02",
+      "scenarios": [
+        "QA-EP04-065-12",
+        "QA-EP04-065-39"
+      ],
+      "importedQa": [
+        "QA-EP04-065-02"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-03",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-03",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP04-065-03"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-04",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-04",
+      "scenarios": [
+        "QA-EP04-065-04",
+        "QA-EP04-065-05",
+        "QA-EP04-065-10"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-05",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-05",
+      "scenarios": [
+        "QA-EP04-065-06"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-06",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-065-06",
+      "scenarios": [
+        "QA-EP04-065-07"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-07",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-065-07",
+      "scenarios": [
+        "QA-EP04-065-08"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-08",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-08",
+      "scenarios": [
+        "QA-EP04-065-11"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [
+        "US-064",
+        "US-066"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-09",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-09",
+      "scenarios": [
+        "QA-EP04-065-17"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [
+        "US-047",
+        "US-061"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-10",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-10",
+      "scenarios": [
+        "QA-EP04-065-09"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [
+        "US-061"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-11",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-11",
+      "scenarios": [
+        "QA-EP04-065-13",
+        "QA-EP04-065-14"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-12",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-12",
+      "scenarios": [
+        "QA-EP04-065-16"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-13",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-13",
+      "scenarios": [
+        "QA-EP04-065-15"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-14",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-14",
+      "scenarios": [
+        "QA-EP04-065-20",
+        "QA-EP04-065-33"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-15",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-15",
+      "scenarios": [
+        "QA-EP04-065-18",
+        "QA-EP04-065-35"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-16",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-16",
+      "scenarios": [
+        "QA-EP04-065-19",
+        "QA-EP04-065-32",
+        "QA-EP04-065-34"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-17",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-17",
+      "scenarios": [
+        "QA-EP04-065-36",
+        "QA-EP04-065-38"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-18",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-18",
+      "scenarios": [
+        "QA-EP04-065-21",
+        "QA-EP04-065-37",
+        "QA-EP04-065-40"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-19",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-19",
+      "scenarios": [
+        "QA-EP04-065-22"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [
+        "US-069"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-20",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-065-20",
+      "scenarios": [
+        "QA-EP04-065-23",
+        "QA-EP04-065-24",
+        "DERIVED-QA-EP04-065-20-1",
+        "DERIVED-QA-EP04-065-20-2"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [
+        "US-111"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-21",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-065-21",
+      "scenarios": [
+        "QA-EP04-065-25",
+        "QA-EP04-065-26",
+        "DERIVED-QA-EP04-065-21-1",
+        "DERIVED-QA-EP04-065-21-2"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [
+        "US-095",
+        "US-115"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-22",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-065-22",
+      "scenarios": [
+        "QA-EP04-065-27",
+        "QA-EP04-065-28",
+        "DERIVED-QA-EP04-065-22-1",
+        "DERIVED-QA-EP04-065-22-2"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [
+        "US-070"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-23",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-23",
+      "scenarios": [
+        "QA-EP04-065-29"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [
+        "US-072"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-24",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-24",
+      "scenarios": [
+        "QA-EP04-065-30"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [
+        "US-023"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-065",
+      "criterion": "AC-EP04-065-25",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-065-25",
+      "scenarios": [
+        "QA-EP04-065-31"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-065"
+      ],
+      "relatedStories": [
+        "US-071"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-01",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-071-01",
+      "scenarios": [
+        "QA-EP04-071-28"
+      ],
+      "importedQa": [
+        "QA-EP04-071-01"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-02",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-071-02",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP04-071-02"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-03",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-071-03",
+      "scenarios": [
+        "QA-EP04-071-24"
+      ],
+      "importedQa": [
+        "QA-EP04-071-03"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-04",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-071-04",
+      "scenarios": [
+        "QA-EP04-071-04",
+        "QA-EP04-071-05",
+        "QA-EP04-071-12",
+        "QA-EP04-071-26",
+        "QA-EP04-071-29"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [
+        "US-065"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-05",
+      "wording": "SYNQ_WRITTEN",
+      "acceptanceCheck": "CHECK-AC-EP04-071-05",
+      "scenarios": [
+        "QA-EP04-071-18"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [
+        "US-011"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-06",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-071-06",
+      "scenarios": [
+        "QA-EP04-071-09",
+        "QA-EP04-071-10",
+        "QA-EP04-071-11",
+        "QA-EP04-071-20"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [
+        "US-069",
+        "US-010"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-07",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-071-07",
+      "scenarios": [
+        "QA-EP04-071-07"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [
+        "US-061"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-08",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-071-08",
+      "scenarios": [
+        "QA-EP04-071-15",
+        "QA-EP04-071-16",
+        "QA-EP04-071-17",
+        "QA-EP04-071-22",
+        "QA-EP04-071-23"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [
+        "US-010",
+        "US-011"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-09",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-071-09",
+      "scenarios": [
+        "QA-EP04-071-19",
+        "QA-EP04-071-27"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-10",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-071-10",
+      "scenarios": [
+        "QA-EP04-071-08"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [
+        "US-047"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-11",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-071-11",
+      "scenarios": [
+        "QA-EP04-071-25"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-071",
+      "criterion": "AC-EP04-071-12",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-071-12",
+      "scenarios": [
+        "QA-EP04-071-06",
+        "QA-EP04-071-13",
+        "QA-EP04-071-14",
+        "QA-EP04-071-21"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-071"
+      ],
+      "relatedStories": [
+        "US-001"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-01",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-01",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP04-072-01"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-02",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-02",
+      "scenarios": [
+        "QA-EP04-072-29"
+      ],
+      "importedQa": [
+        "QA-EP04-072-02"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-03",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-03",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP04-072-03"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-04",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-04",
+      "scenarios": [
+        "QA-EP04-072-08",
+        "QA-EP04-072-09",
+        "QA-EP04-072-20"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [
+        "US-069"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-05",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-05",
+      "scenarios": [
+        "QA-EP04-072-10",
+        "QA-EP04-072-21"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-06",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-06",
+      "scenarios": [
+        "QA-EP04-072-11"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [
+        "US-071"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-07",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-07",
+      "scenarios": [
+        "QA-EP04-072-18"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-08",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-08",
+      "scenarios": [
+        "QA-EP04-072-19"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-09",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-EP04-072-09",
+      "scenarios": [
+        "QA-EP04-072-17",
+        "QA-EP04-072-27"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [
+        "US-065"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-10",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-10",
+      "scenarios": [
+        "QA-EP04-072-16"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-11",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-11",
+      "scenarios": [
+        "QA-EP04-072-06",
+        "QA-EP04-072-28"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-12",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-12",
+      "scenarios": [
+        "QA-EP04-072-15"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [
+        "US-063"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-13",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-13",
+      "scenarios": [
+        "QA-EP04-072-12",
+        "QA-EP04-072-22"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-14",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-14",
+      "scenarios": [
+        "QA-EP04-072-23",
+        "QA-EP04-072-24"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [
+        "US-065"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-15",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-15",
+      "scenarios": [
+        "QA-EP04-072-04",
+        "QA-EP04-072-05",
+        "QA-EP04-072-26",
+        "QA-EP04-072-30",
+        "QA-EP04-072-31"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-16",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-16",
+      "scenarios": [
+        "QA-EP04-072-13",
+        "QA-EP04-072-14",
+        "QA-EP04-072-25"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-072",
+      "criterion": "AC-EP04-072-17",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP04-072-17",
+      "scenarios": [
+        "QA-EP04-072-07"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP04-072"
+      ],
+      "relatedStories": [
+        "US-070"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-01",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-01",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP05-073-01"
+      ],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-02",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-02",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP05-073-02"
+      ],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-03",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-03",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP05-073-03"
+      ],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [
+        "US-047"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-04",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-04",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP05-073-04"
+      ],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [
+        "US-010",
+        "US-011"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-05",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-05",
+      "scenarios": [],
+      "importedQa": [
+        "QA-EP05-073-05"
+      ],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [
+        "US-047"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "SAC-EP05-01",
+      "wording": "IMPORTED",
+      "acceptanceCheck": "CHECK-SAC-EP05-01",
+      "scenarios": [],
+      "importedQa": [
+        "SQA-EP05-01"
+      ],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "SAC-EP05-02",
+      "wording": "IMPORTED",
+      "acceptanceCheck": "CHECK-SAC-EP05-02",
+      "scenarios": [],
+      "importedQa": [
+        "SQA-EP05-02"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "SAC-EP05-03",
+      "wording": "IMPORTED",
+      "acceptanceCheck": "CHECK-SAC-EP05-03",
+      "scenarios": [],
+      "importedQa": [
+        "SQA-EP05-03"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "SAC-EP05-04",
+      "wording": "IMPORTED",
+      "acceptanceCheck": "CHECK-SAC-EP05-04",
+      "scenarios": [],
+      "importedQa": [
+        "SQA-EP05-04"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "SAC-EP05-05",
+      "wording": "IMPORTED",
+      "acceptanceCheck": "CHECK-SAC-EP05-05",
+      "scenarios": [],
+      "importedQa": [
+        "SQA-EP05-05"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "SAC-EP05-06",
+      "wording": "IMPORTED",
+      "acceptanceCheck": "CHECK-SAC-EP05-06",
+      "scenarios": [],
+      "importedQa": [
+        "SQA-EP05-06"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "SAC-EP05-07",
+      "wording": "IMPORTED",
+      "acceptanceCheck": "CHECK-SAC-EP05-07",
+      "scenarios": [],
+      "importedQa": [
+        "SQA-EP05-07"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-06",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-06",
+      "scenarios": [
+        "QA-EP05-073-06"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-07",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-07",
+      "scenarios": [
+        "QA-EP05-073-07"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-08",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-08",
+      "scenarios": [
+        "QA-EP05-073-08"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [
+        "US-010"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-09",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-09",
+      "scenarios": [
+        "QA-EP05-073-09"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [
+        "US-001",
+        "US-047"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-10",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-10",
+      "scenarios": [
+        "QA-EP05-073-10"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [
+        "US-071"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-11",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-11",
+      "scenarios": [
+        "QA-EP05-073-11"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-12",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-12",
+      "scenarios": [
+        "QA-EP05-073-12"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [
+        "US-061"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-13",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-13",
+      "scenarios": [
+        "QA-EP05-073-13"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [
+        "US-011"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-14",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-14",
+      "scenarios": [
+        "QA-EP05-073-14"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/",
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [
+        "US-001",
+        "US-047"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-15",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-15",
+      "scenarios": [
+        "QA-EP05-073-15"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-073",
+      "criterion": "AC-EP05-073-16",
+      "wording": "STORY_REVIEW",
+      "acceptanceCheck": "CHECK-AC-EP05-073-16",
+      "scenarios": [
+        "QA-EP05-073-16"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/",
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP05-073"
+      ],
+      "relatedStories": [
+        "US-010",
+        "US-071"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-01",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-01",
+      "scenarios": [],
+      "importedQa": [
+        "QA-051"
+      ],
+      "endpointsDerived": [
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-02",
+      "wording": "REVIEW_KEPT_EARLIER_WORDING",
+      "acceptanceCheck": "CHECK-AC-011-02",
+      "scenarios": [],
+      "importedQa": [
+        "QA-052"
+      ],
+      "endpointsDerived": [
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-03",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-03",
+      "scenarios": [],
+      "importedQa": [
+        "QA-053"
+      ],
+      "endpointsDerived": [
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-04",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-04",
+      "scenarios": [],
+      "importedQa": [
+        "QA-054"
+      ],
+      "endpointsDerived": [
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-05",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-05",
+      "scenarios": [],
+      "importedQa": [
+        "QA-055"
+      ],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-06",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-06",
+      "scenarios": [
+        "QA-EP01-011-06"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-010"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-07",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-07",
+      "scenarios": [
+        "QA-EP01-011-07"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-08",
+      "wording": "REVIEW_KEPT_EARLIER_WORDING",
+      "acceptanceCheck": "CHECK-AC-011-08",
+      "scenarios": [
+        "QA-EP01-011-08"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-09",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-09",
+      "scenarios": [
+        "QA-EP01-011-09"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-10",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-10",
+      "scenarios": [
+        "QA-EP01-011-10"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-11",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-11",
+      "scenarios": [
+        "QA-EP01-011-11"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-072"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-12",
+      "wording": "REVIEW_KEPT_EARLIER_WORDING",
+      "acceptanceCheck": "CHECK-AC-011-12",
+      "scenarios": [
+        "QA-EP01-011-12"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-047",
+        "US-071"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-13",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-13",
+      "scenarios": [
+        "QA-EP01-011-13"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-001",
+        "US-047"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-14",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-14",
+      "scenarios": [
+        "QA-EP01-011-14"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-15",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-15",
+      "scenarios": [
+        "QA-EP01-011-15"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-070"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-16",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-16",
+      "scenarios": [
+        "QA-EP01-011-16"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "GET /auth/session/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-011",
+      "criterion": "AC-011-17",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-011-17",
+      "scenarios": [
+        "QA-EP01-011-17"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/",
+        "GET /auth/session/",
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-010",
+        "US-001"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-01",
+      "wording": "REVIEW_KEPT_EARLIER_WORDING",
+      "acceptanceCheck": "CHECK-AC-010-01",
+      "scenarios": [],
+      "importedQa": [
+        "QA-046"
+      ],
+      "endpointsDerived": [
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-02",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-02",
+      "scenarios": [],
+      "importedQa": [
+        "QA-047"
+      ],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-011"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-03",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-03",
+      "scenarios": [
+        "QA-EP01-010-21"
+      ],
+      "importedQa": [
+        "QA-048"
+      ],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-04",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-04",
+      "scenarios": [],
+      "importedQa": [
+        "QA-049"
+      ],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-05",
+      "wording": "REVIEW_KEPT_EARLIER_WORDING",
+      "acceptanceCheck": "CHECK-AC-010-05",
+      "scenarios": [],
+      "importedQa": [
+        "QA-050"
+      ],
+      "endpointsDerived": [
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-06",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-06",
+      "scenarios": [
+        "QA-EP01-010-06"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-011"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-07",
+      "wording": "REVIEW_KEPT_EARLIER_WORDING",
+      "acceptanceCheck": "CHECK-AC-010-07",
+      "scenarios": [
+        "QA-EP01-010-07"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/context/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-047"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-08",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-08",
+      "scenarios": [
+        "QA-EP01-010-08"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-09",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-09",
+      "scenarios": [
+        "QA-EP01-010-09"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-011"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-10",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-10",
+      "scenarios": [
+        "QA-EP01-010-10"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-072"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-11",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-11",
+      "scenarios": [
+        "QA-EP01-010-11",
+        "QA-EP01-010-22"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-001",
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-12",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-12",
+      "scenarios": [
+        "QA-EP01-010-12"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-13",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-13",
+      "scenarios": [
+        "QA-EP01-010-13"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-071"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-14",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-14",
+      "scenarios": [
+        "QA-EP01-010-14"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-15",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-15",
+      "scenarios": [
+        "QA-EP01-010-15"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-073"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-16",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-16",
+      "scenarios": [
+        "QA-EP01-010-16"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-17",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-17",
+      "scenarios": [
+        "QA-EP01-010-17"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-18",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-18",
+      "scenarios": [
+        "QA-EP01-010-18"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/",
+        "GET /auth/session/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-071"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-19",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-19",
+      "scenarios": [
+        "QA-EP01-010-19"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/login/",
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [
+        "US-001"
+      ],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    },
+    {
+      "story": "US-010",
+      "criterion": "AC-010-20",
+      "wording": "REVIEWED",
+      "acceptanceCheck": "CHECK-AC-010-20",
+      "scenarios": [
+        "QA-EP01-010-20"
+      ],
+      "importedQa": [],
+      "endpointsDerived": [
+        "POST /auth/logout/"
+      ],
+      "contracts": [
+        "IC-EP01-SESSION"
+      ],
+      "relatedStories": [],
+      "acceptanceScope": "VS-001",
+      "productStatus": "NOT_RUN"
+    }
+  ]
+}

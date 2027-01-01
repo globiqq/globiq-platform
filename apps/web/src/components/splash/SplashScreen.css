@@ -284,13 +284,13 @@
    Only colours and still backdrops change here; all motion stays as it was. */
 
 [data-theme='dark'] .splash {
-  --splash-bg: #001426;
-  --splash-maroon-top: #fcf9ef;
-  --splash-maroon-bottom: #f3ead2;
+  --splash-bg: #061420;
+  --splash-maroon-top: #faf8f1;
+  --splash-maroon-bottom: #eee8d7;
   background:
-    radial-gradient(ellipse 42% 52% at 50% 36%, rgba(14, 92, 118, 0.62) 0%, rgba(8, 62, 90, 0.28) 48%, transparent 76%),
-    radial-gradient(ellipse 100% 70% at 50% 100%, rgba(0, 10, 27, 0.85) 0%, transparent 70%),
-    linear-gradient(180deg, #011f2f 0%, #00192a 45%, #000f20 100%);
+    radial-gradient(ellipse 42% 52% at 50% 36%, rgba(30, 84, 102, 0.62) 0%, rgba(20, 58, 78, 0.28) 48%, transparent 76%),
+    radial-gradient(ellipse 100% 70% at 50% 100%, rgba(4, 11, 23, 0.85) 0%, transparent 70%),
+    linear-gradient(180deg, #081d28 0%, #061824 45%, #050f1b 100%);
 }
 
 /* faint world map */
@@ -315,52 +315,52 @@
 }
 
 [data-theme='dark'] .splash__light {
-  background: radial-gradient(ellipse 34% 30% at 50% 40%, rgba(120, 210, 220, 0.14) 0%, transparent 74%);
+  background: radial-gradient(ellipse 34% 30% at 50% 40%, rgba(135, 198, 205, 0.14) 0%, transparent 74%);
 }
 
 [data-theme='dark'] .splash__vignette {
-  background: radial-gradient(ellipse at 50% 44%, transparent 55%, rgba(0, 6, 16, 0.55) 100%);
+  background: radial-gradient(ellipse at 50% 44%, transparent 55%, rgba(2, 7, 14, 0.55) 100%);
 }
 
 /* the glow that stays behind the finished logo */
 [data-theme='dark'] .emblem::before {
   width: 100%;
   aspect-ratio: 1.12;
-  background: radial-gradient(ellipse, rgba(60, 170, 185, 0.2) 0%, rgba(60, 170, 185, 0.07) 48%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(79, 156, 166, 0.2) 0%, rgba(79, 156, 166, 0.07) 48%, transparent 70%);
 }
 
 [data-theme='dark'] .splash__kicker {
-  color: #fcda80;
+  color: #e9d293;
 }
 
 [data-theme='dark'] .splash__kicker::before {
-  background: linear-gradient(90deg, rgba(232, 192, 106, 0), #e8c06a);
+  background: linear-gradient(90deg, rgba(213, 185, 125, 0), #d5b97d);
 }
 
 [data-theme='dark'] .splash__kicker::after {
-  background: linear-gradient(90deg, #e8c06a, rgba(232, 192, 106, 0));
+  background: linear-gradient(90deg, #d5b97d, rgba(213, 185, 125, 0));
 }
 
 /* "Globiq" in warm cream; the one-time glint keeps its timing, in soft gold */
 [data-theme='dark'] .splash__char {
   background-image: linear-gradient(
     100deg,
-    #fcf9ef 0%,
-    #fcf9ef 40%,
-    #ffe7a0 50%,
-    #fcf9ef 60%,
-    #fcf9ef 100%
+    #faf8f1 0%,
+    #faf8f1 40%,
+    #f1e0ae 50%,
+    #faf8f1 60%,
+    #faf8f1 100%
   );
 }
 
 [data-theme='dark'] .splash__skip {
-  background: rgba(0, 20, 38, 0.55);
-  border: 1.5px solid #e8c06a;
+  background: rgba(6, 20, 32, 0.55);
+  border: 1.5px solid #d5b97d;
   color: #fff;
 }
 
 [data-theme='dark'] .splash__skip:hover {
-  background: rgba(232, 192, 106, 0.14);
+  background: rgba(213, 185, 125, 0.14);
   color: #fff;
-  border-color: #fcda80;
+  border-color: #e9d293;
 }

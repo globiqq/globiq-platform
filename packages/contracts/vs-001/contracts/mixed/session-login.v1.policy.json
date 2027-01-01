@@ -1,0 +1,144 @@
+{
+  "contract": {
+    "id": "IC-EP01-SESSION",
+    "version": "3.1.0"
+  },
+  "slice": "VS-001",
+  "decisions": [
+    "RD-US001-03",
+    "RD-US001-04",
+    "RD-US001-05"
+  ],
+  "method": "POST",
+  "path": "/auth/login/",
+  "csrf": {
+    "bootstrap": {
+      "route": "GET /auth/csrf/",
+      "status": 200,
+      "token": "The JSON body",
+      "cookie": "The same answer establishes it",
+      "when": "Before sign-in, and again after a successful one"
+    },
+    "requiredOn": [
+      "POST /auth/login/",
+      "POST /auth/logout/"
+    ],
+    "cookie": "__Host-globiq-csrf",
+    "header": "X-CSRFToken",
+    "validation": "Django-compatible. The underlying secret of the token is compared with the one of the cookie. The masked token and the cookie are never compared as raw strings",
+    "origin": "The Origin or Referer checks of the same validation apply",
+    "refusal": {
+      "status": 403,
+      "code": "CSRF_REJECTED"
+    },
+    "rotation": "The secret changes with every successful sign-in, so an earlier token is refused after it",
+    "client": "Reads a fresh token after sign-in, and keeps a token in memory only"
+  },
+  "cookies": {
+    "attributes": [
+      "Secure",
+      "HttpOnly",
+      "SameSite=Lax",
+      "Path=/"
+    ],
+    "domain": null,
+    "persistent": false,
+    "rememberMe": false,
+    "writtenBy": {
+      "__Host-globiq-session": [
+        "POST /auth/login/ 204"
+      ],
+      "__Host-globiq-csrf": [
+        "GET /auth/csrf/ 200",
+        "POST /auth/login/ 204"
+      ]
+    },
+    "grantLifetimeSecondsAtMost": 3600
+  },
+  "order": [
+    {
+      "check": "CSRF",
+      "refusal": {
+        "status": 403,
+        "code": "CSRF_REJECTED"
+      }
+    },
+    {
+      "check": "REQUEST_SHAPE",
+      "refusal": {
+        "status": 400,
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "check": "ATTEMPT_STATE",
+      "refusal": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE"
+      }
+    },
+    {
+      "check": "ATTEMPT_LIMITS",
+      "refusal": {
+        "status": 429,
+        "code": "RATE_LIMITED"
+      }
+    },
+    {
+      "check": "IDENTITY_SERVICE",
+      "refusal": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE"
+      }
+    },
+    {
+      "check": "CREDENTIALS_AND_ELIGIBILITY",
+      "refusal": {
+        "status": 401,
+        "code": "AUTHENTICATION_FAILED"
+      }
+    },
+    {
+      "check": "GRANT_COMMIT",
+      "refusal": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE"
+      }
+    }
+  ],
+  "success": {
+    "status": 204,
+    "body": null,
+    "onlyAfterCommit": true
+  },
+  "unexpected": {
+    "status": 500,
+    "code": "INTERNAL_ERROR"
+  },
+  "refusal": {
+    "grant": false,
+    "sessionCookie": false,
+    "sameAnswerForUnknownAccounts": true
+  },
+  "limits": {
+    "perEmail": 10,
+    "perSource": 50,
+    "windowMinutes": 15
+  },
+  "counting": {
+    "failure": "401 AUTHENTICATION_FAILED",
+    "increments": "Both canonical email and trusted source, including unknown accounts",
+    "refused429AddsFailure": false,
+    "successClearsCounters": false,
+    "expiry": "Failures age out naturally after 15 minutes"
+  },
+  "retryAfter": {
+    "requiredOn": 429,
+    "format": "Decimal integer seconds, never an HTTP date",
+    "value": "Until both limits permit another attempt, rounded up",
+    "saysWhichLimit": false
+  },
+  "client": {
+    "automaticRetry": false
+  }
+}

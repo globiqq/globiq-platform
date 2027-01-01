@@ -167,6 +167,7 @@ def exercise(cluster, root, inputs, review_inputs):
     from globiq.platform.authorization import extraction_authority, provenance_authority
     from scope_review_cases import bind_people
     from source_cases import seed
+    from wp_m4_03.expiry_boundary import killed_post_audit_mutant
     from wp_m4_03.late_provenance_cases import LateProvenanceCases as suite
 
     fixture_dir = identity_runner.ROOT / FIXTURE_DIR
@@ -241,6 +242,9 @@ def exercise(cluster, root, inputs, review_inputs):
             outcome = (result.testsRun == 1 and bool(result.failures) and not result.errors
                        and not result.skipped)
             first = result.failures[0][1].strip().splitlines()[-1][:300] if result.failures else None
+            if name == "removed_post_audit_requalification":
+                # An early timeout, fixture failure or unrelated denial must never kill this mutant.
+                outcome = outcome and killed_post_audit_mutant(result)
             error = result.errors[0][1].strip().splitlines()[-1][:300] if result.errors else None
             print(json.dumps({"mutant": name, "test": test, "killed": outcome, "failures": len(result.failures),
                               "errors": len(result.errors), "assertion": first, "error": error}), flush=True)

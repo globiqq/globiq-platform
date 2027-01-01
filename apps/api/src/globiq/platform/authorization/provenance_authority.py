@@ -12,6 +12,7 @@ from django.utils.crypto import constant_time_compare
 from ...capabilities.trade_execution.documents.models import DocumentVersion
 from ...capabilities.trade_execution.documents.provenance_models import ProvenanceGrant
 from ...capabilities.trade_execution.documents.staging import FIXTURES
+from ..identity import tenancy
 from ..identity.membership.models import Membership, MembershipStatus, Role
 from ..identity.membership.services import Denied, locked_org
 from .case_authority import ISSUER
@@ -91,6 +92,7 @@ def provision(*, organization_id, case_id, document_id, version_id, membership_i
             cursor.execute("SELECT current_user")
             if cursor.fetchone()[0] != CUSTODIAN:
                 raise Denied
+        tenancy.enter(organization_id, tenancy.Basis.CUSTODIAN, using=using)
         locked_org(organization_id, using=using)
         now = timezone.now()
         if timezone.is_naive(expires_at) or expires_at <= now:

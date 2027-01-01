@@ -1,0 +1,60 @@
+name: Frontend CI
+
+# Installs apps/web from its lockfile, runs every Frontend test and builds the
+# site. A green run says those commands passed on synthetic data; it is not
+# browser, accessibility or Backend evidence. See apps/web/README.md.
+#
+# No path filter, like Docs integrity and Backend harness: the tests also read
+# packages/contracts/, and a filtered required check stays pending on other PRs.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-ci:
+    name: frontend-ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - name: Check out repository
+        # actions/checkout v4.2.2, pinned to the full commit SHA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        # actions/setup-node v4.4.0, pinned to the full commit SHA
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: apps/web/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install dependencies from the lockfile
+        id: install
+        run: |
+          node --version
+          npm --version
+          npm ci --no-audit --no-fund
+
+      - name: Run all Frontend tests
+        run: npm test
+
+      # Runs even when a test failed, so one run reports both results.
+      - name: Production build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build

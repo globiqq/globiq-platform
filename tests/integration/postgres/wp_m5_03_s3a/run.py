@@ -215,6 +215,7 @@ def exercise(cluster, root):
              "The proof grant does not match the proof attempt")
 
         switch(migrator, MIGRATOR, endpoint)
+        identity_runner.sign_in_fixture.clear()  # Every step below reverses past migration 0018.
         cases.STATE.update(attempt=attempt_id, grant=grant.pk, before_def=before_def, after_def=after_def)
         names = unittest.defaultTestLoader.getTestCaseNames(cases.PartialResultCases)
         result = unittest.TextTestRunner(verbosity=2).run(

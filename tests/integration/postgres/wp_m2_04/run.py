@@ -24,7 +24,7 @@ def proof(cluster):
     import django
     from django.conf import settings
     from django.core.management import call_command
-    from django.db import connection
+    from django.db import connection, connections
 
     cluster.provision()
     database, endpoint = identity_runner.database_for(cluster, MIGRATOR)
@@ -33,7 +33,7 @@ def proof(cluster):
     config = importlib.import_module("globiq.config.settings")
     settings.configure(**{
         **{key: getattr(config, key) for key in vars(config) if key.isupper()},
-        "DATABASES": {"default": database},
+        "DATABASES": {"default": dict(database), "custody": dict(database)},
     })
     django.setup()
     try:
@@ -73,18 +73,18 @@ def proof(cluster):
         identity_runner.verify_connection(connection, cluster, RUNNER, endpoint)
         suite = unittest.defaultTestLoader.loadTestsFromTestCase(AuthorizationCases)
         outcome = unittest.TextTestRunner(verbosity=2).run(suite)
-        need(outcome.wasSuccessful() and not outcome.skipped and outcome.testsRun == 11,
+        need(outcome.wasSuccessful() and not outcome.skipped and outcome.testsRun == 12,
              "A mandatory authorization-port test failed, skipped or did not run")
         print(json.dumps({
             "wp": "WP-M2-04", "evidence_class": "EXECUTED_PRODUCT",
-            "scope": "BE-M02 port and product identity/membership; synthetic owner and audit adapters",
+            "scope": "BE-M02 port, VS-001 trusted context resolver and product identity/membership; synthetic owner and audit adapters",
             "passed": outcome.testsRun,
             "end_to_end_document_authorization_and_worker_effects": "NOT_RUN",
             "production_rls_and_generalized_audit": "NOT_RUN",
             "full_stage11_suite": "NOT_RUN",
         }), flush=True)
     finally:
-        connection.close()
+        connections.close_all()
         os.environ.pop("GLOBIQ_SECRET_KEY", None)
 
 

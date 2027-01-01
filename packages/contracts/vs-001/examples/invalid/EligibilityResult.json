@@ -1,0 +1,69 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/role-eligibility.schema.ts: EligibilityResultSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep04-062.v1.schema.json#/$defs/result"
+  ],
+  "cases": [
+    {
+      "id": "EligibilityResult-001",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MATCH"
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "EligibilityResult-002",
+      "value": {
+        "outcome": "ELIGIBLE"
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "EligibilityResult-003",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MISMATCH"
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "EligibilityResult-004",
+      "value": {
+        "outcome": "DENY",
+        "reason": "POLICY_UNAVAILABLE"
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "EligibilityResult-005",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "UNREGISTERED"
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "EligibilityResult-006",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MATCH",
+        "actor": {}
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    }
+  ]
+}

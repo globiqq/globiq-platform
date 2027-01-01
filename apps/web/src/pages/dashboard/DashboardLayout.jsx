@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 
+import { authSession } from '../../auth/authSession.js'
 import Icon from '../../components/common/Icon.jsx'
 import DashboardThemeToggle from './DashboardThemeToggle.jsx'
 
@@ -29,11 +30,9 @@ import './documents/documents-night.css'
 import './team/team-layout.css'
 import './team/team-night.css'
 import './notifications/notifications-layout.css'
-import './notifications/notifications-night.css'
 import './workspace/workspace-layout.css'
 import './support/settings-layout.css'
 import './support/help-layout.css'
-import './sentinel/sentinel-night.css'
 import './shared-sidebar.css'
 
 // Keep the visible sidebar width identical while each page retains its own canvas.
@@ -257,7 +256,15 @@ function UserMenu() {
             </Link>
           </li>
           <li>
-            <Link to="/sign-in">
+            <Link
+              to="/sign-in"
+              onClick={(event) => {
+                // Ends the session on the server; the gate moves on when that is confirmed.
+                event.preventDefault()
+                setOpen(false)
+                authSession.signOut()
+              }}
+            >
               <Icon name="logout" size={18} /> Sign Out
             </Link>
           </li>

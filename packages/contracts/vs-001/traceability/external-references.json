@@ -1,0 +1,253 @@
+{
+  "note": "IDs that a text of this package mentions and that are defined in SynQ outside the eleven stories, or that are historical. The package does not contain them.",
+  "references": [
+    {
+      "id": "BR-EP01-016",
+      "kind": "rule"
+    },
+    {
+      "id": "BR-EP02-01",
+      "kind": "rule"
+    },
+    {
+      "id": "BR-EP02-06",
+      "kind": "rule"
+    },
+    {
+      "id": "D-EP04-068",
+      "kind": "decision"
+    },
+    {
+      "id": "DEC-02",
+      "kind": "earlier project decision, named only"
+    },
+    {
+      "id": "DEC-31",
+      "kind": "earlier project decision, named only"
+    },
+    {
+      "id": "DRAFT-EP01-CONTEXT",
+      "kind": "contract",
+      "historical": true,
+      "replacedBy": "IC-EP03-CONTEXT"
+    },
+    {
+      "id": "DRAFT-EP01-SESSION",
+      "kind": "contract",
+      "historical": true,
+      "replacedBy": "IC-EP01-SESSION"
+    },
+    {
+      "id": "E-02",
+      "kind": "review recommendation, named only"
+    },
+    {
+      "id": "EP-01",
+      "kind": "epic"
+    },
+    {
+      "id": "EP-03",
+      "kind": "epic"
+    },
+    {
+      "id": "EP-04",
+      "kind": "epic"
+    },
+    {
+      "id": "EP-05",
+      "kind": "epic"
+    },
+    {
+      "id": "EP-07",
+      "kind": "epic"
+    },
+    {
+      "id": "EP-09",
+      "kind": "epic"
+    },
+    {
+      "id": "EP-10",
+      "kind": "epic"
+    },
+    {
+      "id": "EP-11",
+      "kind": "epic"
+    },
+    {
+      "id": "EP-12",
+      "kind": "epic"
+    },
+    {
+      "id": "EP-13",
+      "kind": "epic"
+    },
+    {
+      "id": "QA-EP04-061-04",
+      "kind": "scenario row in section 11 of US-061"
+    },
+    {
+      "id": "QA-EP04-061-05",
+      "kind": "scenario row in section 11 of US-061"
+    },
+    {
+      "id": "TH-EP04-067-01",
+      "kind": "threat"
+    },
+    {
+      "id": "TH-EP04-068-01",
+      "kind": "threat"
+    },
+    {
+      "id": "TH-EP04-069-01",
+      "kind": "threat"
+    },
+    {
+      "id": "TH-EP04-070-01",
+      "kind": "threat"
+    },
+    {
+      "id": "TM-EP01-08",
+      "kind": "threat"
+    },
+    {
+      "id": "US-002",
+      "kind": "story"
+    },
+    {
+      "id": "US-003",
+      "kind": "story"
+    },
+    {
+      "id": "US-005",
+      "kind": "story"
+    },
+    {
+      "id": "US-006",
+      "kind": "story"
+    },
+    {
+      "id": "US-009",
+      "kind": "story"
+    },
+    {
+      "id": "US-012",
+      "kind": "story"
+    },
+    {
+      "id": "US-023",
+      "kind": "story"
+    },
+    {
+      "id": "US-048",
+      "kind": "story"
+    },
+    {
+      "id": "US-049",
+      "kind": "story"
+    },
+    {
+      "id": "US-050",
+      "kind": "story"
+    },
+    {
+      "id": "US-051",
+      "kind": "story"
+    },
+    {
+      "id": "US-052",
+      "kind": "story"
+    },
+    {
+      "id": "US-053",
+      "kind": "story"
+    },
+    {
+      "id": "US-054",
+      "kind": "story"
+    },
+    {
+      "id": "US-055",
+      "kind": "story"
+    },
+    {
+      "id": "US-056",
+      "kind": "story"
+    },
+    {
+      "id": "US-057",
+      "kind": "story"
+    },
+    {
+      "id": "US-058",
+      "kind": "story"
+    },
+    {
+      "id": "US-059",
+      "kind": "story"
+    },
+    {
+      "id": "US-060",
+      "kind": "story"
+    },
+    {
+      "id": "US-064",
+      "kind": "story"
+    },
+    {
+      "id": "US-066",
+      "kind": "story"
+    },
+    {
+      "id": "US-067",
+      "kind": "story"
+    },
+    {
+      "id": "US-068",
+      "kind": "story"
+    },
+    {
+      "id": "US-069",
+      "kind": "story"
+    },
+    {
+      "id": "US-070",
+      "kind": "story"
+    },
+    {
+      "id": "US-074",
+      "kind": "story"
+    },
+    {
+      "id": "US-075",
+      "kind": "story"
+    },
+    {
+      "id": "US-076",
+      "kind": "story"
+    },
+    {
+      "id": "US-077",
+      "kind": "story"
+    },
+    {
+      "id": "US-078",
+      "kind": "story"
+    },
+    {
+      "id": "US-095",
+      "kind": "story"
+    },
+    {
+      "id": "US-111",
+      "kind": "story"
+    },
+    {
+      "id": "US-115",
+      "kind": "story"
+    },
+    {
+      "id": "US-140",
+      "kind": "story"
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 // Auth pages (Sign In, Sign Up, Forgot / Reset password)
 // ------------------------------------------------------------
 
-// Base URL of the Backend auth API, for example 'http://localhost:8000/api/auth'.
+// Sign-in and sign-out do NOT use this: they call the same-origin /auth/ routes
+// (services/sessionApi.js). This URL is only for sign up, reset and onboarding.
+// Base URL of that auth API, for example 'http://localhost:8000/api/auth'.
 // While it is null the forms are fully working on the screen (validation,
 // messages, page-to-page animation) but nothing is sent anywhere.
 // See src/services/authApi.js for the endpoints the forms will call.

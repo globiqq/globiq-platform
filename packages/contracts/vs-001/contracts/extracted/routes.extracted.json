@@ -1,0 +1,287 @@
+{
+  "note": "Extracted by script from the TypeScript route tables, because SynQ does not export them as JSON. Values are unchanged. The canonical source stays the TypeScript.",
+  "sources": [
+    "src/content/contracts/session.ts",
+    "src/content/contracts/organization-context.ts",
+    "src/content/authored/ep01/us-001.review.ts (facts)"
+  ],
+  "routes": [
+    {
+      "contract": {
+        "id": "IC-EP01-SESSION",
+        "version": "3.1.0"
+      },
+      "method": "GET",
+      "path": "/auth/csrf/",
+      "requestBody": null,
+      "requestHeadersInRouteTable": [],
+      "csrfCookie": null,
+      "cookiesWrittenOnSuccess": [
+        "__Host-globiq-csrf"
+      ],
+      "errorHeaders": {},
+      "success": {
+        "status": 200,
+        "body": "csrf"
+      },
+      "errors": [
+        {
+          "status": 500,
+          "code": "INTERNAL_ERROR",
+          "message": "An unexpected error occurred."
+        },
+        {
+          "status": 503,
+          "code": "IDENTITY_UNAVAILABLE",
+          "message": "The identity service is temporarily unavailable."
+        }
+      ],
+      "forbiddenResponseHeaders": []
+    },
+    {
+      "contract": {
+        "id": "IC-EP01-SESSION",
+        "version": "3.1.0"
+      },
+      "method": "POST",
+      "path": "/auth/login/",
+      "requestBody": "login",
+      "requestHeadersInRouteTable": [
+        "X-CSRFToken"
+      ],
+      "csrfCookie": "__Host-globiq-csrf",
+      "cookiesWrittenOnSuccess": [
+        "__Host-globiq-session",
+        "__Host-globiq-csrf"
+      ],
+      "errorHeaders": {
+        "429": [
+          "Retry-After"
+        ]
+      },
+      "success": {
+        "status": 204,
+        "body": null
+      },
+      "errors": [
+        {
+          "status": 400,
+          "code": "INVALID_REQUEST",
+          "message": "The request is not valid."
+        },
+        {
+          "status": 401,
+          "code": "AUTHENTICATION_FAILED",
+          "message": "Email or password is not correct."
+        },
+        {
+          "status": 403,
+          "code": "CSRF_REJECTED",
+          "message": "The request could not be verified. Refresh the page and try again."
+        },
+        {
+          "status": 429,
+          "code": "RATE_LIMITED",
+          "message": "Too many attempts. Try again later."
+        },
+        {
+          "status": 500,
+          "code": "INTERNAL_ERROR",
+          "message": "An unexpected error occurred."
+        },
+        {
+          "status": 503,
+          "code": "IDENTITY_UNAVAILABLE",
+          "message": "The identity service is temporarily unavailable."
+        }
+      ],
+      "forbiddenResponseHeaders": []
+    },
+    {
+      "contract": {
+        "id": "IC-EP01-SESSION",
+        "version": "3.1.0"
+      },
+      "method": "GET",
+      "path": "/auth/session/",
+      "requestBody": null,
+      "requestHeadersInRouteTable": [],
+      "csrfCookie": null,
+      "cookiesWrittenOnSuccess": [],
+      "errorHeaders": {},
+      "success": {
+        "status": 200,
+        "body": "session"
+      },
+      "errors": [
+        {
+          "status": 401,
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "A valid authenticated session is required."
+        },
+        {
+          "status": 500,
+          "code": "INTERNAL_ERROR",
+          "message": "An unexpected error occurred."
+        },
+        {
+          "status": 503,
+          "code": "IDENTITY_UNAVAILABLE",
+          "message": "The identity service is temporarily unavailable."
+        }
+      ],
+      "forbiddenResponseHeaders": []
+    },
+    {
+      "contract": {
+        "id": "IC-EP01-SESSION",
+        "version": "3.1.0"
+      },
+      "method": "POST",
+      "path": "/auth/logout/",
+      "requestBody": null,
+      "requestHeadersInRouteTable": [
+        "X-Globiq-Expected-Session-Binding",
+        "X-CSRFToken"
+      ],
+      "csrfCookie": "__Host-globiq-csrf",
+      "cookiesWrittenOnSuccess": [],
+      "errorHeaders": {},
+      "success": {
+        "status": 204,
+        "body": null
+      },
+      "errors": [
+        {
+          "status": 400,
+          "code": "INVALID_REQUEST",
+          "message": "The request is not valid."
+        },
+        {
+          "status": 401,
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "A valid authenticated session is required."
+        },
+        {
+          "status": 403,
+          "code": "CSRF_REJECTED",
+          "message": "The request could not be verified. Refresh the page and try again."
+        },
+        {
+          "status": 412,
+          "code": "SESSION_BINDING_MISMATCH",
+          "message": "The session has changed. Please try again."
+        },
+        {
+          "status": 500,
+          "code": "INTERNAL_ERROR",
+          "message": "An unexpected error occurred."
+        },
+        {
+          "status": 503,
+          "code": "IDENTITY_UNAVAILABLE",
+          "message": "The identity service is temporarily unavailable."
+        }
+      ],
+      "forbiddenResponseHeaders": [
+        "Set-Cookie"
+      ]
+    },
+    {
+      "contract": {
+        "id": "IC-EP03-CONTEXT",
+        "version": "1.1.0"
+      },
+      "operationId": "getCurrentOrganizationContext",
+      "method": "GET",
+      "path": "/auth/context/",
+      "requestBody": null,
+      "requestHeadersInRouteTable": [],
+      "success": {
+        "status": 200,
+        "body": "currentContext"
+      },
+      "errors": [
+        {
+          "status": 401,
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "A valid authenticated session is required."
+        },
+        {
+          "status": 403,
+          "code": "CONTEXT_ACCESS_DENIED",
+          "message": "Access to the requested context is denied."
+        },
+        {
+          "status": 503,
+          "code": "CONTEXT_UNAVAILABLE",
+          "message": "Organization context is temporarily unavailable."
+        },
+        {
+          "status": 503,
+          "code": "CONTEXT_INCONSISTENT",
+          "message": "The current workspace context cannot be safely resolved."
+        },
+        {
+          "status": 500,
+          "code": "INTERNAL_ERROR",
+          "message": "An unexpected error occurred."
+        }
+      ],
+      "forbiddenResponseHeaders": []
+    }
+  ],
+  "contextResponseHeaders": {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    "Vary": "Cookie"
+  },
+  "bindingResponses": [
+    {
+      "route": "GET /auth/session/",
+      "status": 200,
+      "when": "The grant is verified"
+    },
+    {
+      "route": "GET /auth/context/",
+      "status": 200,
+      "when": "ACTIVE and NO_ACTIVE_MEMBERSHIP"
+    },
+    {
+      "route": "GET /auth/context/",
+      "status": 403,
+      "when": "Only when the user of the grant was resolved"
+    }
+  ],
+  "sessionLimits": {
+    "lifetimeSeconds": 3600,
+    "perEmail": 10,
+    "perSource": 50,
+    "windowMinutes": 15,
+    "status": "Target values. They still need load and abuse tests and the approval of their owners before release"
+  },
+  "sessionMessages": "The codes are the contract. The session messages are examples, except the message of 412 SESSION_BINDING_MISMATCH. The context messages are fixed.",
+  "contractFacts": {
+    "Transport": "Same-origin HTTPS, JSON application responses, credentials same-origin",
+    "Request": "Exactly email and password. No username, remember flag or other field",
+    "Success": "204 with no body, then GET /auth/session/ confirms the numeric userId",
+    "Cookies": "__Host-globiq-session and __Host-globiq-csrf: Secure, HttpOnly, SameSite=Lax, Path=/, no Domain, no Expires or Max-Age. Only the 204 of sign-in writes the session cookie",
+    "CSRF": "Read a token before sign-in, keep it in memory, send X-CSRFToken on writes, read a new one after sign-in",
+    "CSRF validation, stated in 3.1.0": "Sign-in and sign-out need the CSRF cookie and the header. Their underlying secret is compared, Django-compatible, with the applicable Origin and Referer checks. The two raw values are never compared",
+    "Order of the sign-in refusals, stated in 3.1.0": "403 CSRF, 400 shape, 503 when the attempt counters cannot be read, 429 limit, then the identity service: 503, 401 or 204",
+    "Retry-After, stated in 3.1.0": "Required on 429. Whole seconds until both limits permit another attempt, rounded up. Never an HTTP date",
+    "Caching": "Cache-Control: no-store and Vary: Cookie",
+    "Session binding, since 2.1.0": "X-Globiq-Session-Binding on the 200 of GET /auth/session/ only: one random value of the verified grant. It authorizes nothing, and this header is never accepted from a request",
+    "Sign-out, new in 3.0.0": "X-Globiq-Expected-Session-Binding is required exactly once on POST /auth/logout/. Missing, malformed or repeated is 400. Another binding is 412 SESSION_BINDING_MISMATCH. No sign-out answer carries Set-Cookie",
+    "Lifetime": "3600 seconds, absolute. No sliding, refresh or longer persistence in this version",
+    "Limits": "10 actual 401 AUTHENTICATION_FAILED evaluations per canonical email or 50 per source in a rolling 15 minutes, then 429 with Retry-After. A 429 adds none; success clears neither; failures age out naturally.",
+    "Before release": "Load and abuse tests, real PostgreSQL races, a migration rehearsal and end-to-end tests",
+    "Attempt counting, owner closure": {
+      "failure": "401 AUTHENTICATION_FAILED",
+      "increments": "Both canonical email and trusted source, including unknown accounts",
+      "refused429AddsFailure": false,
+      "successClearsCounters": false,
+      "expiry": "Failures age out naturally after 15 minutes"
+    }
+  }
+}

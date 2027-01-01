@@ -14,6 +14,7 @@ from ...capabilities.trade_execution.documents.models import DocumentVersion
 from ...capabilities.trade_execution.documents.provenance_models import ProvenanceClaim
 from ..audit.intents import positive_revision
 from ..authorization import case_authority
+from ..authorization.enforcement import InternalOperation
 from ..identity.membership.models import Role
 from ..identity.membership.services import Denied, actor_now
 from . import authority
@@ -68,7 +69,7 @@ def _locked_scope(request, case_id, document_id, version_id):
             raise Denied
     # This initial scope is for an eligible Reviewer. Future owning commands
     # must separately establish their operation-specific rights and independence.
-    member = locked_member(request, (Role.REVIEWER,))
+    member = locked_member(request, (Role.REVIEWER,), InternalOperation.RELIANCE_QUALIFICATION)
     version = _lock_version(member.organization_id, case_id, document_id, version_id)
     actor_now(request, member.user_id)
     if case_id not in case_authority.read_grants(member, timezone.now(), case_id=case_id):

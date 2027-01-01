@@ -1,0 +1,43 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/authorization-evidence.schema.ts: EvidenceVerifyInputSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep04-072.v1.schema.json#/$defs/verifyInput"
+  ],
+  "cases": [
+    {
+      "id": "EvidenceVerifyInput-001",
+      "value": {
+        "evidenceId": "11111111-1111-4111-8111-111111111111",
+        "readerOrganizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+        "purpose": "AUTHORIZATION_EVIDENCE_VERIFICATION",
+        "adminGrant": true
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "EvidenceVerifyInput-002",
+      "value": {
+        "evidenceId": "11111111-1111-4111-8111-111111111111",
+        "readerOrganizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+        "purpose": "CURIOSITY"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "EvidenceVerifyInput-003",
+      "value": {
+        "evidenceId": "*",
+        "readerOrganizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+        "purpose": "AUTHORIZATION_EVIDENCE_VERIFICATION"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    }
+  ]
+}

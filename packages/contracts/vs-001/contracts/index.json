@@ -1,0 +1,514 @@
+{
+  "note": "Classification of each canonical file. The files are byte copies of the source. The class and the short meaning are derived. HTTP: visible on the wire. INTERNAL: a rule inside the server or the browser client, which must not become a field, header or endpoint.",
+  "files": [
+    {
+      "path": "contracts/http/ic-ep01-session.v3.schema.json",
+      "source": "src/content/contracts/ic-ep01-session.v3.schema.json",
+      "contract": "IC-EP01-SESSION",
+      "version": "3.1.0",
+      "parts": [
+        {
+          "pointer": "#/$defs/email",
+          "class": "HTTP",
+          "meaning": "Address profile of the sign-in body"
+        },
+        {
+          "pointer": "#/$defs/login",
+          "class": "HTTP",
+          "meaning": "Request body of POST /auth/login/"
+        },
+        {
+          "pointer": "#/$defs/csrf",
+          "class": "HTTP",
+          "meaning": "200 body of GET /auth/csrf/"
+        },
+        {
+          "pointer": "#/$defs/session",
+          "class": "HTTP",
+          "meaning": "200 body of GET /auth/session/"
+        },
+        {
+          "pointer": "#/$defs/error",
+          "class": "HTTP",
+          "meaning": "Shared error envelope. It accepts every session and context code, so it does not say which code belongs to which route"
+        }
+      ]
+    },
+    {
+      "path": "contracts/http/ic-ep03-context.v1.schema.json",
+      "source": "src/content/contracts/ic-ep03-context.v1.schema.json",
+      "contract": "IC-EP03-CONTEXT",
+      "version": "1.1.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "HTTP",
+          "meaning": "All bodies of GET /auth/context/. Headers and the pairing of status and code are not in this file"
+        }
+      ]
+    },
+    {
+      "path": "contracts/http/session-binding.v1.schema.json",
+      "source": "src/content/contracts/session-binding.v1.schema.json",
+      "contract": "session-binding (helper of IC-EP01-SESSION and IC-EP03-CONTEXT)",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "HTTP",
+          "meaning": "Value of X-Globiq-Session-Binding"
+        }
+      ]
+    },
+    {
+      "path": "contracts/http/session-binding.v1.responses.json",
+      "source": "src/content/contracts/session-binding.v1.responses.json",
+      "contract": "IC-EP01-SESSION and IC-EP03-CONTEXT",
+      "version": "3.1.0 and 1.1.0",
+      "parts": [
+        {
+          "pointer": "#/responses",
+          "class": "HTTP",
+          "meaning": "The answers that carry the binding"
+        },
+        {
+          "pointer": "#/expectation",
+          "class": "HTTP",
+          "meaning": "The request header of sign-out"
+        },
+        {
+          "pointer": "#/neverOn",
+          "class": "HTTP and INTERNAL",
+          "meaning": "Where the binding must not appear, storage and logs included"
+        }
+      ]
+    },
+    {
+      "path": "contracts/http/session-login.v1.schema.json",
+      "source": "src/content/contracts/session-login.v1.schema.json",
+      "contract": "IC-EP01-SESSION",
+      "version": "3.1.0",
+      "parts": [
+        {
+          "pointer": "#/$defs/retryAfter",
+          "class": "HTTP",
+          "meaning": "Value of Retry-After on 429"
+        }
+      ]
+    },
+    {
+      "path": "contracts/mixed/session-login.v1.policy.json",
+      "source": "src/content/contracts/session-login.v1.policy.json",
+      "contract": "IC-EP01-SESSION",
+      "version": "3.1.0",
+      "parts": [
+        {
+          "pointer": "#/csrf/bootstrap",
+          "class": "HTTP",
+          "meaning": "Where the token and the CSRF cookie come from"
+        },
+        {
+          "pointer": "#/csrf/requiredOn",
+          "class": "HTTP",
+          "meaning": "The routes that need the CSRF pair"
+        },
+        {
+          "pointer": "#/csrf/cookie",
+          "class": "HTTP",
+          "meaning": "Name of the cookie"
+        },
+        {
+          "pointer": "#/csrf/header",
+          "class": "HTTP",
+          "meaning": "Name of the header"
+        },
+        {
+          "pointer": "#/csrf/refusal",
+          "class": "HTTP",
+          "meaning": "403"
+        },
+        {
+          "pointer": "#/csrf/validation",
+          "class": "INTERNAL",
+          "meaning": "How the server compares"
+        },
+        {
+          "pointer": "#/csrf/origin",
+          "class": "INTERNAL",
+          "meaning": "Origin and Referer checks"
+        },
+        {
+          "pointer": "#/csrf/rotation",
+          "class": "HTTP",
+          "meaning": "An earlier token is refused after a sign-in"
+        },
+        {
+          "pointer": "#/csrf/client",
+          "class": "INTERNAL",
+          "meaning": "Behaviour of the browser client"
+        },
+        {
+          "pointer": "#/cookies",
+          "class": "HTTP",
+          "meaning": "Attributes, and which answer writes which cookie. The lifetime of the grant in it is INTERNAL"
+        },
+        {
+          "pointer": "#/order",
+          "class": "HTTP",
+          "meaning": "Which answer wins when a request has several faults. The names of the checks are INTERNAL"
+        },
+        {
+          "pointer": "#/success",
+          "class": "HTTP",
+          "meaning": "204 after the commit"
+        },
+        {
+          "pointer": "#/unexpected",
+          "class": "HTTP",
+          "meaning": "Unexpected failure"
+        },
+        {
+          "pointer": "#/refusal",
+          "class": "HTTP and INTERNAL",
+          "meaning": "No grant and no session cookie, and the same answer for unknown accounts"
+        },
+        {
+          "pointer": "#/limits",
+          "class": "INTERNAL",
+          "meaning": "Target limits"
+        },
+        {
+          "pointer": "#/retryAfter",
+          "class": "HTTP",
+          "meaning": "Format and meaning"
+        },
+        {
+          "pointer": "#/client",
+          "class": "INTERNAL",
+          "meaning": "No automatic retry"
+        },
+        {
+          "pointer": "#/counting",
+          "class": "INTERNAL",
+          "meaning": "Only actual credential or eligibility failures count. Refused 429 and success do not reset or increment. Rolling expiry."
+        }
+      ]
+    },
+    {
+      "path": "contracts/mixed/session-logout.v1.schema.json",
+      "source": "src/content/contracts/session-logout.v1.schema.json",
+      "contract": "IC-EP01-SESSION",
+      "version": "3.1.0",
+      "parts": [
+        {
+          "pointer": "#/$defs/expectedBinding",
+          "class": "HTTP",
+          "meaning": "Value of X-Globiq-Expected-Session-Binding"
+        },
+        {
+          "pointer": "#/$defs/mismatch",
+          "class": "HTTP",
+          "meaning": "412 body of POST /auth/logout/"
+        },
+        {
+          "pointer": "#/$defs/uiState",
+          "class": "INTERNAL",
+          "meaning": "State of one browser tab. It is never sent"
+        }
+      ]
+    },
+    {
+      "path": "contracts/mixed/session-logout.v1.policy.json",
+      "source": "src/content/contracts/session-logout.v1.policy.json",
+      "contract": "IC-EP01-SESSION",
+      "version": "3.1.0",
+      "parts": [
+        {
+          "pointer": "#/requestHeaders",
+          "class": "HTTP",
+          "meaning": "Required headers"
+        },
+        {
+          "pointer": "#/csrfCookie",
+          "class": "HTTP",
+          "meaning": "Required CSRF cookie"
+        },
+        {
+          "pointer": "#/requestBody",
+          "class": "HTTP",
+          "meaning": "No body"
+        },
+        {
+          "pointer": "#/success",
+          "class": "HTTP",
+          "meaning": "204 after the commit"
+        },
+        {
+          "pointer": "#/errors",
+          "class": "HTTP",
+          "meaning": "Status and code"
+        },
+        {
+          "pointer": "#/everyResponse",
+          "class": "HTTP",
+          "meaning": "Required and forbidden headers"
+        },
+        {
+          "pointer": "#/precondition",
+          "class": "INTERNAL",
+          "meaning": "How the server compares. The statuses 400 and 412 in it are HTTP"
+        },
+        {
+          "pointer": "#/transaction",
+          "class": "INTERNAL",
+          "meaning": "Locks, clock, security event and commit"
+        },
+        {
+          "pointer": "#/client",
+          "class": "INTERNAL",
+          "meaning": "Behaviour of the browser client"
+        },
+        {
+          "pointer": "#/scope",
+          "class": "INTERNAL",
+          "meaning": "What is revoked"
+        },
+        {
+          "pointer": "#/membershipRequired",
+          "class": "INTERNAL",
+          "meaning": "No membership is needed"
+        }
+      ]
+    },
+    {
+      "path": "contracts/mixed/session-lifecycle.v1.policy.json",
+      "source": "src/content/contracts/session-lifecycle.v1.policy.json",
+      "contract": "IC-EP01-SESSION",
+      "version": "3.1.0",
+      "parts": [
+        {
+          "pointer": "#/publicMapping",
+          "class": "HTTP",
+          "meaning": "Outcome of a session check to status, code and binding"
+        },
+        {
+          "pointer": "#/unexpected",
+          "class": "HTTP",
+          "meaning": "Unexpected failure"
+        },
+        {
+          "pointer": "#/absoluteLifetimeSeconds",
+          "class": "INTERNAL",
+          "meaning": "Server rule"
+        },
+        {
+          "pointer": "#/validWhile",
+          "class": "INTERNAL",
+          "meaning": "Server rule"
+        },
+        {
+          "pointer": "#/client",
+          "class": "INTERNAL",
+          "meaning": "Behaviour of the browser client"
+        },
+        {
+          "pointer": "#/effectTime",
+          "class": "INTERNAL",
+          "meaning": "Check at the time of a protected effect"
+        },
+        {
+          "pointer": "#/workers",
+          "class": "INTERNAL",
+          "meaning": "Workers are not covered"
+        }
+      ]
+    },
+    {
+      "path": "contracts/mixed/ic-ep04-071.v1.schema.json",
+      "source": "src/content/contracts/ic-ep04-071.v1.schema.json",
+      "contract": "IC-EP04-071",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#/$defs/input",
+          "class": "INTERNAL",
+          "meaning": "Input of the denial mapping"
+        },
+        {
+          "pointer": "#/$defs/error",
+          "class": "HTTP, other routes",
+          "meaning": "Public error body of owning protected surfaces. NOT for the five routes of this package"
+        }
+      ]
+    },
+    {
+      "path": "contracts/mixed/ic-ep04-071.v1.map.json",
+      "source": "src/content/contracts/ic-ep04-071.v1.map.json",
+      "contract": "IC-EP04-071",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#/mapping",
+          "class": "HTTP, other routes, with INTERNAL ui steps",
+          "meaning": "Safe replies of owning protected surfaces. NOT for the five routes of this package"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/session-lifecycle.v1.schema.json",
+      "source": "src/content/contracts/session-lifecycle.v1.schema.json",
+      "contract": "session-check-result (helper of IC-EP01-SESSION)",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Result of the server session check"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep04-061.v1.schema.json",
+      "source": "src/content/contracts/ic-ep04-061.v1.schema.json",
+      "contract": "IC-EP04-061",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Trusted authorization context, in process only"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep04-062.v1.schema.json",
+      "source": "src/content/contracts/ic-ep04-062.v1.schema.json",
+      "contract": "IC-EP04-062",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Role eligibility input and result"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep04-062.v1.registry.json",
+      "source": "src/content/contracts/ic-ep04-062.v1.registry.json",
+      "contract": "IC-EP04-062",
+      "version": "1.0.0 (registry data 1.0.0)",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Earlier registry of 36 actions, kept as history. Use 1.1.0"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep04-062.v1.1.registry.json",
+      "source": "src/content/contracts/ic-ep04-062.v1.1.registry.json",
+      "contract": "IC-EP04-062",
+      "version": "1.0.0 (registry data 1.1.0)",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Current registry of 59 actions"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep04-063.v1.schema.json",
+      "source": "src/content/contracts/ic-ep04-063.v1.schema.json",
+      "contract": "IC-EP04-063",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Administrative and operational authority"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep04-065.v1.schema.json",
+      "source": "src/content/contracts/ic-ep04-065.v1.schema.json",
+      "contract": "IC-EP04-065",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Tenant scope input and result"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep04-065.v1.paths.json",
+      "source": "src/content/contracts/ic-ep04-065.v1.paths.json",
+      "contract": "IC-EP04-065",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Data paths and the paths of each action"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep04-072.v1.schema.json",
+      "source": "src/content/contracts/ic-ep04-072.v1.schema.json",
+      "contract": "IC-EP04-072",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Authorization evidence, denial event and verification"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep04-072.v1.audit-policy.json",
+      "source": "src/content/contracts/ic-ep04-072.v1.audit-policy.json",
+      "contract": "IC-EP04-072",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Audit obligation for each action"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep04-072.v1.fixtures.json",
+      "source": "src/content/contracts/ic-ep04-072.v1.fixtures.json",
+      "contract": "IC-EP04-072",
+      "version": "1.0.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "Synthetic examples of the four shapes"
+        }
+      ]
+    },
+    {
+      "path": "contracts/internal/ic-ep05-073.v1.schema.json",
+      "source": "src/content/contracts/ic-ep05-073.v1.schema.json",
+      "contract": "IC-EP05-073",
+      "version": "1.1.0",
+      "parts": [
+        {
+          "pointer": "#",
+          "class": "INTERNAL",
+          "meaning": "State of one tab and the message between tabs. This contract has no endpoint"
+        }
+      ]
+    }
+  ]
+}

@@ -107,6 +107,7 @@ def proof(cluster):
         CaseCases.fixtures = seed()
         CaseCases.cluster = cluster
         preserved = snapshot(Organization, Membership, AuditDecisionRecord, CommittedIntent)
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", "0003_transactional_audit", interactive=False, verbosity=0)
         need(not TABLES & set(connection.introspection.table_names()), "Empty reversal left case tables")
         call_command("migrate", interactive=False, verbosity=0)
@@ -124,6 +125,7 @@ def proof(cluster):
         switch(migrator, MIGRATOR, migrator_endpoint)
         before = snapshot(TradeCase, CaseGrant, AuditDecisionRecord, CommittedIntent)
         need(all(before), "No committed data for populated reversal proof")
+        identity_runner.sign_in_fixture.clear()
         try:
             call_command("migrate", "identity", "0003_transactional_audit", interactive=False, verbosity=0)
         except RuntimeError as exc:

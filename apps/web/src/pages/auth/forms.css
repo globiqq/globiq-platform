@@ -410,19 +410,19 @@
 [data-theme='dark'] .auth {
   color-scheme: dark;
 
-  --a-green: #a0b88a;
-  --a-green-deep: #a2cc72;
-  --a-maroon: #e497a6;
-  --a-maroon-btn: #b32648;
-  --a-maroon-hover: #c83a59;
-  --a-ink: #f7f1ea;
+  --a-green: #b8a58a;
+  --a-green-deep: #bea480;
+  --a-maroon: #d8a3ad;
+  --a-maroon-btn: #9e3b53;
+  --a-maroon-hover: #b34f65;
+  --a-ink: #f5f1ec;
   --a-muted: #c8c5c0;
   --a-placeholder: #9a969a;
   --a-panel: #1c1d20;
   --a-field: #26272b;
   --a-line: #45434a;
   --a-tint: #25291f;
-  --a-tint-line: #2b3d33;
+  --a-tint-line: #3d362b;
 
   background:
     radial-gradient(ellipse 70% 60% at 50% 45%, #2a1a20 0%, rgba(42, 26, 32, 0) 70%),
@@ -451,14 +451,14 @@
 }
 
 [data-theme='dark'] .au-brand__logo img {
-  filter: brightness(2.1) saturate(1.15) drop-shadow(0 0 14dp rgba(220, 230, 255, 0.3));
+  filter: brightness(2.1) saturate(1.15) drop-shadow(0 0 14dp rgba(225, 232, 250, 0.3));
 }
 
 [data-theme='dark'] .au-shell {
   box-shadow:
-    0 2dp 6dp rgba(0, 0, 0, 0.4),
-    0 24dp 60dp rgba(0, 0, 0, 0.55),
-    0 60dp 120dp rgba(0, 0, 0, 0.45);
+    0 2dp 6dp rgba(0, 0, 0, 0.2),
+    0 24dp 60dp rgba(0, 0, 0, 0.275),
+    0 60dp 120dp rgba(0, 0, 0, 0.225);
 }
 
 [data-theme='dark'] .au-topbar__divider {
@@ -470,21 +470,21 @@
 [data-theme='dark'] .au-btn-social {
   background: #2a2b2f;
   box-shadow:
-    0 3dp 14dp rgba(0, 0, 0, 0.4),
-    0 0 0 1dp rgba(170, 155, 140, 0.16);
+    0 3dp 14dp rgba(0, 0, 0, 0.2),
+    0 0 0 1dp rgba(170, 155, 140, 0.08);
 }
 
 [data-theme='dark'] .au-btn-social:hover {
   box-shadow:
-    0 8dp 20dp rgba(0, 0, 0, 0.5),
-    0 0 0 1dp rgba(170, 155, 140, 0.26);
+    0 8dp 20dp rgba(0, 0, 0, 0.25),
+    0 0 0 1dp rgba(170, 155, 140, 0.13);
 }
 
 [data-theme='dark'] .au-lang__menu {
   background: #2a2b2f;
   box-shadow:
-    0 14dp 34dp rgba(0, 0, 0, 0.55),
-    0 0 0 1dp rgba(170, 155, 140, 0.18);
+    0 14dp 34dp rgba(0, 0, 0, 0.275),
+    0 0 0 1dp rgba(170, 155, 140, 0.09);
 }
 
 [data-theme='dark'] .au-lang__menu button:hover,
@@ -505,15 +505,15 @@
 }
 
 [data-theme='dark'] .au-field__box:focus-within {
-  box-shadow: 0 0 0 4dp rgba(160, 184, 138, 0.16);
+  box-shadow: 0 0 0 4dp rgba(184, 165, 138, 0.08);
 }
 
 [data-theme='dark'] .au-field--error .au-field__box {
-  box-shadow: 0 0 0 4dp rgba(228, 151, 166, 0.14);
+  box-shadow: 0 0 0 4dp rgba(216, 163, 173, 0.07);
 }
 
 [data-theme='dark'] .au-field__toggle:hover {
-  background: rgba(160, 184, 138, 0.12);
+  background: rgba(184, 165, 138, 0.12);
 }
 
 [data-theme='dark'] .au-note--success {
@@ -521,8 +521,8 @@
 }
 
 [data-theme='dark'] .au-note--error {
-  background: #3a1a26;
-  color: #ffd9e0;
+  background: #351f27;
+  color: #f9dfe4;
 }
 
 [data-theme='dark'] .au-check__box {
@@ -556,10 +556,10 @@
 [data-theme='dark'] .onb {
   color-scheme: dark;
 
-  --a-green: #a0b88a;
-  --a-maroon: #e497a6;
-  --a-maroon-hover: #c83a59;
-  --a-ink: #f7f1ea;
+  --a-green: #b8a58a;
+  --a-maroon: #d8a3ad;
+  --a-maroon-hover: #b34f65;
+  --a-ink: #f5f1ec;
   --a-muted: #c8c5c0;
 
   background:
@@ -577,7 +577,7 @@
 }
 
 [data-theme='dark'] .onb-brand__line {
-  background: #c94a63;
+  background: #b65d6f;
 }
 
 [data-theme='dark'] .onb-bg img {
@@ -585,7 +585,7 @@
 }
 
 [data-theme='dark'] .onb-signin:hover {
-  background: #b32648;
+  background: #9e3b53;
   color: #fff;
 }
 
@@ -593,8 +593,8 @@
   border-color: rgba(170, 155, 140, 0.16);
   background: rgba(35, 37, 40, 0.97);
   box-shadow:
-    0 2dp 6dp rgba(0, 0, 0, 0.4),
-    0 18dp 50dp rgba(0, 0, 0, 0.55);
+    0 2dp 6dp rgba(0, 0, 0, 0.2),
+    0 18dp 50dp rgba(0, 0, 0, 0.275);
 }
 
 [data-theme='dark'] .onb-step__dot {
@@ -605,13 +605,13 @@
 
 [data-theme='dark'] .onb-step.is-active .onb-step__dot,
 [data-theme='dark'] .onb-step.is-done .onb-step__dot {
-  border-color: #c8334f;
-  background: #c8334f;
+  border-color: #b2495d;
+  background: #b2495d;
   color: #fff;
 }
 
 [data-theme='dark'] .onb-step.is-active .onb-step__dot {
-  box-shadow: 0 0 0 6dp rgba(228, 151, 166, 0.16);
+  box-shadow: 0 0 0 6dp rgba(216, 163, 173, 0.08);
 }
 
 [data-theme='dark'] .onb-step__line {
@@ -619,7 +619,7 @@
 }
 
 [data-theme='dark'] .onb-step__line::after {
-  background: #c8334f;
+  background: #b2495d;
 }
 
 [data-theme='dark'] .onb-field__box {
@@ -633,12 +633,12 @@
 
 [data-theme='dark'] .onb-field__box:focus-within {
   border-color: var(--a-green);
-  box-shadow: 0 0 0 3.5dp rgba(160, 184, 138, 0.16);
+  box-shadow: 0 0 0 3.5dp rgba(184, 165, 138, 0.08);
 }
 
 [data-theme='dark'] .onb-field.is-error .onb-field__box {
   border-color: var(--a-maroon);
-  box-shadow: 0 0 0 3.5dp rgba(228, 151, 166, 0.14);
+  box-shadow: 0 0 0 3.5dp rgba(216, 163, 173, 0.07);
 }
 
 [data-theme='dark'] .onb-field__icon,
@@ -653,7 +653,7 @@
 
 [data-theme='dark'] select.onb-field__input option {
   background: #26272b;
-  color: #f7f1ea;
+  color: #f5f1ec;
 }
 
 [data-theme='dark'] .onb-choice {
@@ -662,11 +662,11 @@
 }
 
 [data-theme='dark'] .onb-choice:hover {
-  box-shadow: 0 8dp 20dp rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8dp 20dp rgba(0, 0, 0, 0.2);
 }
 
 [data-theme='dark'] .onb-choice.is-selected {
-  border-color: #7d9666;
+  border-color: #968266;
   background: #262b22;
 }
 
@@ -676,15 +676,15 @@
 }
 
 [data-theme='dark'] .onb-choice.is-selected .onb-choice__radio {
-  border-color: #7d9666;
+  border-color: #968266;
 }
 
 [data-theme='dark'] .onb-btn {
-  background: #b32648;
+  background: #9e3b53;
 }
 
 [data-theme='dark'] .onb-btn:hover {
-  background: #c83a59;
+  background: #b34f65;
 }
 
 [data-theme='dark'] .onb-back {
@@ -702,11 +702,11 @@
 }
 
 [data-theme='dark'] .onb-otp__box:focus {
-  box-shadow: 0 0 0 4dp rgba(160, 184, 138, 0.16);
+  box-shadow: 0 0 0 4dp rgba(184, 165, 138, 0.08);
 }
 
 [data-theme='dark'] .onb-otp__box.is-filled {
-  border-color: #6d8459;
+  border-color: #847259;
   background: #25291f;
 }
 
@@ -715,13 +715,13 @@
 }
 
 [data-theme='dark'] .onb-otp.is-wrong .onb-otp__box {
-  border-color: #e497a6;
-  background: #3a1a26;
-  color: #e497a6;
+  border-color: #d8a3ad;
+  background: #351f27;
+  color: #d8a3ad;
 }
 
 [data-theme='dark'] .onb-otp__track {
-  stroke: rgba(160, 184, 138, 0.2);
+  stroke: rgba(184, 165, 138, 0.2);
 }
 
 [data-theme='dark'] .onb-otp__ok {
@@ -738,7 +738,7 @@
 }
 
 [data-theme='dark'] .onb-upload:hover {
-  border-color: #e497a6;
+  border-color: #d8a3ad;
   background: #2c2a2e;
 }
 
@@ -761,12 +761,12 @@
 }
 
 [data-theme='dark'] .onb-feature:hover {
-  box-shadow: 0 10dp 24dp rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10dp 24dp rgba(0, 0, 0, 0.2);
 }
 
 [data-theme='dark'] .au-field__box::after,
 [data-theme='dark'] .onb .onb-field__box::after {
-  background: linear-gradient(100deg, transparent 32%, rgba(160, 184, 138, 0.2) 50%, transparent 68%);
+  background: linear-gradient(100deg, transparent 32%, rgba(184, 165, 138, 0.2) 50%, transparent 68%);
 }
 
 
@@ -778,38 +778,38 @@
 [data-theme='dark'] .au-form__title-a,
 [data-theme='dark'] .onb-title__a,
 [data-theme='dark'] .au-brand__title-a {
-  color: #f7f1ea;
+  color: #f5f1ec;
 }
 
 [data-theme='dark'] .au-form__title-b,
 [data-theme='dark'] .onb-title__b,
 [data-theme='dark'] .au-brand__title-b {
-  color: #e7c9a2;
+  color: #ddc8ac;
 }
 
 [data-theme='dark'] .au-form__eyebrow,
 [data-theme='dark'] .au-form__eyebrow span {
-  color: #e7c9a2;
+  color: #ddc8ac;
 }
 
 [data-theme='dark'] .au-brand__feature strong {
-  color: #e7c9a2;
+  color: #ddc8ac;
 }
 
 [data-theme='dark'] .au-brand__lead,
 [data-theme='dark'] .au-brand__feature small {
-  color: #e6e8f2;
+  color: #e8e9f0;
 }
 
 /* the white icon tiles of the picture become soft glass */
 [data-theme='dark'] .au-brand__feature-icon {
   background: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 0 0 1dp rgba(255, 255, 255, 0.2);
-  color: #f7f1ea;
+  box-shadow: inset 0 0 0 1dp rgba(255, 255, 255, 0.1);
+  color: #f5f1ec;
 }
 
 [data-theme='dark'] .au-brand__feature-icon svg {
-  color: #f7f1ea;
+  color: #f5f1ec;
 }
 
 /* onboarding picture (illustration) sits on a calm plate */
@@ -822,14 +822,14 @@
 }
 
 [data-theme='dark'] .onb-signin {
-  border-color: #e497a6;
+  border-color: #d8a3ad;
 }
 
 /* onboarding header: the logo sits on a soft cream chip, so its dark colours stay readable */
 [data-theme='dark'] .onb-brand img {
   padding: 6dp 14dp;
   border-radius: 14dp;
-  background: #f7f1ea;
+  background: #f5f1ec;
   filter: none;
   height: 62dp;
 }
@@ -841,4 +841,21 @@
 /* Obsidian Harbor: the night picture loses its blue cast and gets the warm harbour tone */
 [data-theme='dark'] .au-brand__bg {
   filter: saturate(0.8) sepia(0.28) hue-rotate(-14deg) brightness(0.9) contrast(1.06);
+}
+
+/* "Check again" inside a message */
+.au-note__action {
+  margin-inline-start: 0.5em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.au-check input:disabled ~ * {
+  opacity: 0.55;
 }

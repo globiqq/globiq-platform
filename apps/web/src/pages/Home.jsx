@@ -12,6 +12,7 @@ import Hero, {
   HeroText,
   HeroTitle,
 } from '../components/illustrations/Hero.jsx'
+import HeroVoyage from '../components/voyage/HeroVoyage.jsx'
 import PageShell from '../components/layout/PageShell.jsx'
 import { FEATURES } from '../config/features.js'
 import { SITE_STATS } from '../data/siteStats.js'
@@ -71,6 +72,7 @@ export default function Home() {
   return (
     <PageShell>
       {/* ---------------- Hero ---------------- */}
+      <HeroVoyage>
       <Hero image="/img/hero-home.jpg" tall={FEATURES.askBar}>
         <HeroTag icon={<Icon name="sparkle" size={16} />}>
           AI-Powered Global Trade Platform
@@ -109,6 +111,7 @@ export default function Home() {
           <WatchButton />
         </HeroActions>
       </Hero>
+      </HeroVoyage>
 
       {/* ---------------- Why Globiq ---------------- */}
       <section className="section">

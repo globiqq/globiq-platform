@@ -23,6 +23,7 @@ from globiq.platform.audit.services import Unavailable
 from globiq.platform.authorization import comparison_authority as authority, link_authority
 from globiq.platform.identity.membership.services import Denied
 from scope_review_cases import snapshot
+from sign_in_fixture import answer_lost, evidence_count
 
 
 class ComparisonS2Cases(LinkS2Cases):
@@ -41,7 +42,8 @@ class ComparisonS2Cases(LinkS2Cases):
             self.link()
         else:
             # Simulate a persisted link with missing O22 commit evidence.
-            with patch.object(link_services, "record_applied", return_value=None):
+            with patch.object(link_services, "record_applied", return_value=None), \
+                    patch.object(link_services, "record_receipt"):
                 self.link()
         link = VersionScopeLink.objects.get(organization_id=self.scope[0])
         binding = self.grants["LINK_READ"].actor
@@ -68,6 +70,9 @@ class ComparisonS2Cases(LinkS2Cases):
         # Include complete predecessor history and every persisted comparison.
         return snapshot(), list(ComparisonRun.objects.order_by("pk").values())
 
+    def comparison_evidence(self):
+        return evidence_count(self.scope[0], "comparison.request")
+
     def denied_comparison(self, link, **kwargs):
         before = self.evidence()
         with self.assertRaises(Denied) as exc:
@@ -90,7 +95,9 @@ class ComparisonS2Cases(LinkS2Cases):
         link = self.linked_pair()
         self.control(link)
         key = str(uuid4())
-        self.compare(link, key=key)  # Discard the initial response.
+        with answer_lost(services), self.assertRaises(Unavailable):
+            self.compare(link, key=key)  # PostgreSQL has committed.
+        self.assertEqual((self.totals(), self.comparison_evidence()), ((1, 1, 1), 1))
         result = self.compare(link, key=key, reconcile_only=True)
         self.assertEqual(self.compare(link, key=key), result)
         self.assertEqual(set(result), authority.RESULT_FIELDS)
@@ -102,6 +109,8 @@ class ComparisonS2Cases(LinkS2Cases):
         self.assertEqual(result["differences"][0]["packing_list_value"] - result["differences"][0]["invoice_value"], 10)
         self.assertEqual(result["scope"], {"lot_ref": "LOT-SYN-A"})
         run = ComparisonRun.objects.get(pk=UUID(result["comparison_id"].removeprefix("cmp-syn-")))
+        from sign_in_fixture import assert_trade_evidence
+        assert_trade_evidence(self, run.pk, "comparison.request", "O23", "request_demo_comparison")
         self.assertEqual((run.link_id, run.invoice_version_id, run.packing_version_id, run.link_revision),
                          (link.pk, self.pair.invoice_version, self.pair.packing_version, 1))
         self.assertEqual((run.invoice_digest, run.packing_digest), (link.invoice_digest, link.packing_digest))
@@ -181,6 +190,8 @@ class ComparisonS2Cases(LinkS2Cases):
         # The same owning transaction derives CURRENT before the custody seed, so
         # the later failure is caused by the unqualified lineage, not the transaction.
         with transaction.atomic():
+            from sign_in_fixture import enter
+            enter(link.organization_id)
             self.assertEqual(services.project(ComparisonRun.objects.get(link=link))["freshness"], "CURRENT")
         version = self.context["invoice"].version
         with transaction.atomic(using="custody"):
@@ -203,6 +214,8 @@ class ComparisonS2Cases(LinkS2Cases):
         # O13 receipt and no approved S2 successor exists, so O36 reports the
         # lineage as unavailable instead of STALE. History is unchanged.
         with self.assertRaises(Unavailable) as unavailable, transaction.atomic():
+            from sign_in_fixture import enter
+            enter(stored.organization_id)
             services.project(stored)
         self.assertEqual(str(unavailable.exception), "Comparison dependency lineage unavailable")
         self.assertEqual(stored.comparison_outcome, "POTENTIAL_DISCREPANCY")
@@ -291,17 +304,18 @@ class ComparisonS2Cases(LinkS2Cases):
     def test_effect_audit_receipt_and_postwrite_disclosure_rollback(self):
         link = self.linked_pair()
         self.control(link)
-        for table in ("identity_comparisonrun", "identity_auditdecisionrecord", "identity_committedintent"):
+        for table, person in (("identity_comparisonrun", "actor_id"), ("identity_auditdecisionrecord", "actor_id"),
+                              ("identity_committedintent", "actor_id"), ("identity_authorizationevidence", "user_id")):
             before = self.evidence()
             with connections["custody"].cursor() as cursor:
                 cursor.execute(f"ALTER TABLE {table} ADD CONSTRAINT o23_s2_failure "
-                               f"CHECK (actor_id <> {int(link.actor_id)}) NOT VALID")
+                               f"CHECK ({person} <> {int(link.actor_id)}) NOT VALID")
             try:
                 with self.assertRaises(Unavailable) as error:
                     self.compare(link)
                 sql_error = error.exception.__context__.__cause__
                 self.assertEqual((sql_error.sqlstate, sql_error.diag.constraint_name), ("23514", "o23_s2_failure"))
-                self.assertEqual(self.evidence(), before)
+                self.assertEqual((self.evidence(), self.comparison_evidence()), (before, 0))
             finally:
                 with connections["custody"].cursor() as cursor:
                     cursor.execute(f"ALTER TABLE {table} DROP CONSTRAINT o23_s2_failure")

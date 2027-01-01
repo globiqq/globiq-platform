@@ -17,6 +17,7 @@ from django.db import DatabaseError, connection, connections, transaction
 from django.utils import timezone
 
 from extraction_cases import ExtractionCases
+from sign_in_fixture import answer_lost, rejected_insert, evidence_count, twice_at_once
 from globiq.capabilities.trade_execution.cases.models import TradeCase
 from globiq.capabilities.trade_execution.cases.services import UnresolvedIntent
 from globiq.capabilities.trade_execution.documents import review
@@ -40,7 +41,9 @@ def snapshot(*, include_review=True):
               FieldCandidate, AuditDecisionRecord, CommittedIntent)
     if include_review:
         models += CorrectionProposal, ReviewEvent
-    return tuple(list(model.objects.order_by("pk").values()) for model in models)
+    # RUNNER sees no company outside a proven transaction, so an empty answer would prove nothing.
+    return tuple(list(model.objects.using("custody" if model in (Organization, Membership) else "default")
+                      .order_by("pk").values()) for model in models)
 
 
 def bind_people(data):
@@ -159,8 +162,8 @@ class ReviewCases(unittest.TestCase):
         return review.propose(request or self.request, target or self.target,
                               **({"key": str(uuid4()), **self.options} | kwargs))
 
-    def confirm(self, proposal, **kwargs):
-        return review.confirm(self.request, self.target, proposal_id=UUID(proposal["reference"]),
+    def confirm(self, proposal, request=None, **kwargs):
+        return review.confirm(request or self.request, self.target, proposal_id=UUID(proposal["reference"]),
                               **({"key": str(uuid4()), **self.options, "review_revision": 2} | kwargs))
 
     def denied(self, **options):
@@ -192,6 +195,9 @@ class ReviewCases(unittest.TestCase):
         self.assertEqual(review.read(self.request, self.target, expected=self.expected, attempt_revision=2,
                                      reference=UUID(confirmation["reference"])), confirmation)
         event = ReviewEvent.objects.get(pk=confirmation["reference"])
+        from sign_in_fixture import assert_trade_evidence
+        assert_trade_evidence(self, event.proposal_id, "correction.propose", "O20", "propose_field_correction")
+        assert_trade_evidence(self, event.pk, "review.field.decide", "O21", "confirm_field_review")
         self.assertEqual((event.proposal_id, event.quantity, event.evidence_digest),
                          (UUID(proposal["reference"]), 101, self.ev.digest))
         self.assertEqual(snapshot()[:7], before)
@@ -290,22 +296,60 @@ class ReviewCases(unittest.TestCase):
         self.assertEqual(self.review_counts(), (1, 0, 1, 1))
 
     def test_database_effect_audit_and_receipt_failures_roll_back(self):
+        self.refused_writes("identity_correctionproposal", self.propose)
         proposal = self.propose()
-        for table in ("identity_reviewevent", "identity_auditdecisionrecord", "identity_committedintent"):
+        self.refused_writes("identity_reviewevent", lambda: self.confirm(proposal))
+        self.assertEqual(self.confirm(proposal)["disposition"], "CONFIRMED")
+
+    def refused_writes(self, effect, command):
+        """O20 or O21: the database refuses the effect, the audit, the receipt and the evidence, once each."""
+        for table, person in ((effect, "actor_id"), ("identity_auditdecisionrecord", "actor_id"),
+                              ("identity_committedintent", "actor_id"), ("identity_authorizationevidence", "user_id")):
             self.cluster.verify_receipt(self.cluster.receipt)
-            with self.subTest(table=table):
-                before = snapshot()
+            with self.subTest(effect=effect, table=table):
+                before, kept = snapshot(), self.review_evidence()
                 with connections["custody"].cursor() as cursor:
                     cursor.execute(f"ALTER TABLE {table} ADD CONSTRAINT review_test_failure "
-                                   f"CHECK (actor_id <> {int(self.member.user_id)}) NOT VALID")
+                                   f"CHECK ({person} <> {int(self.member.user_id)}) NOT VALID")
                 try:
-                    with self.assertRaises(Unavailable):
-                        self.confirm(proposal)
-                    self.assertEqual(snapshot(), before)
+                    with rejected_insert(table, "review_test_failure"), self.assertRaises(Unavailable):
+                        command()
+                    self.assertEqual((snapshot(), self.review_evidence()), (before, kept))
                 finally:
                     with connections["custody"].cursor() as cursor:
                         cursor.execute(f"ALTER TABLE {table} DROP CONSTRAINT review_test_failure")
-        self.assertEqual(self.confirm(proposal)["disposition"], "CONFIRMED")
+
+    def review_evidence(self):
+        return tuple(evidence_count(self.version.organization_id, action)
+                     for action in ("correction.propose", "review.field.decide"))
+
+    def test_lost_answers_are_reconciled(self):
+        key = str(uuid4())
+        with answer_lost(review), self.assertRaises(Unavailable):
+            self.propose(key=key)
+        self.assertEqual((self.review_counts(), self.review_evidence()), ((1, 0, 1, 1), (1, 0)))
+        proposal = self.propose(key=key, reconcile_only=True)
+        self.assertEqual(self.propose(key=key), proposal)
+        key = str(uuid4())
+        with answer_lost(review), self.assertRaises(Unavailable):
+            self.confirm(proposal, key=key)
+        self.assertEqual((self.review_counts(), self.review_evidence()), ((1, 1, 2, 2), (1, 1)))
+        confirmation = self.confirm(proposal, key=key, reconcile_only=True)
+        self.assertEqual(confirmation["disposition"], "CONFIRMED")
+        self.assertEqual(self.confirm(proposal, key=key), confirmation)
+        self.assertEqual((self.review_counts(), self.review_evidence()), ((1, 1, 2, 2), (1, 1)))
+
+    def test_concurrent_identical_commands_have_one_effect(self):
+        requests, key = (self.request, self.ex.source.request("reviewer")), str(uuid4())
+        proposal, second = twice_at_once(self, review, *(
+            lambda request=request: self.propose(request=request, key=key) for request in requests))
+        self.assertEqual(second, proposal)
+        self.assertEqual((self.review_counts(), self.review_evidence()), ((1, 0, 1, 1), (1, 0)))
+        key = str(uuid4())
+        first, second = twice_at_once(self, review, *(
+            lambda request=request: self.confirm(proposal, request, key=key) for request in requests))
+        self.assertEqual(second, first)
+        self.assertEqual((self.review_counts(), self.review_evidence()), ((1, 1, 2, 2), (1, 1)))
 
     def test_postgresql_privileges_and_composite_scope(self):
         proposal = self.propose()

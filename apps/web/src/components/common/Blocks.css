@@ -571,8 +571,8 @@
 }
 
 [data-theme='dark'] .thumb-card__tag {
-  background: rgba(20, 28, 44, 0.85);
-  color: #cfdcc0;
+  background: rgba(24, 29, 40, 0.85);
+  color: #dcd0c0;
   backdrop-filter: blur(6px);
 }
 

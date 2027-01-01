@@ -3,23 +3,26 @@ from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.hashers import check_password
 from rest_framework.authentication import SessionAuthentication
 
+from .models import EmailCredential
 from .services import resolve
 
 
 class ReadOnlyPasswordBackend(ModelBackend):
-    """Verify Django password hashes without a credential write on login."""
+    """Verify Django password hashes without a credential write on login.
 
-    def authenticate(self, request, username=None, password=None, **kwargs):
-        users = get_user_model()
-        if username is None:
-            username = kwargs.get(users.USERNAME_FIELD)
-        if username is None or password is None:
+    Only a verified canonical email names an account. A username never does.
+    """
+
+    def authenticate(self, request, email_key=None, password=None):
+        if email_key is None or password is None:
             return None
-        try:
-            user = users._default_manager.get_by_natural_key(username)
-        except users.DoesNotExist:
-            users().set_password(password)  # Keep Django's unknown-user hashing path.
+        credential = EmailCredential.objects.select_related("user").filter(
+            email_key=email_key, state=EmailCredential.State.VERIFIED,
+        ).first()
+        if credential is None:
+            get_user_model()().set_password(password)  # Keep Django's unknown-user hashing path.
             return None
+        user = credential.user
         # The default model setter would rehash stale credentials on login.
         # Credential maintenance is separate from the runtime identity role.
         if check_password(password, user.password) and self.user_can_authenticate(user):

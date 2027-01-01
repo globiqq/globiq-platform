@@ -1,0 +1,394 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:synq:contract:IC-EP04-072:1.0.0",
+  "title": "IC-EP04-072 v1.0.0, internal evidence, denial event and verification",
+  "$defs": {
+    "appliedEvidence": {
+      "type": "object",
+      "properties": {
+        "evidenceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        },
+        "correlationId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "HUMAN"
+            },
+            "userId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "membershipId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "membershipRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "operationalRole": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "VIEWER",
+                    "CONTRIBUTOR",
+                    "REVIEWER"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "authorityBasis": {
+              "type": "string",
+              "enum": [
+                "ADMIN_GRANT",
+                "OPERATIONAL_ROLE"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "userId",
+            "organizationId",
+            "membershipId",
+            "membershipRevision",
+            "operationalRole",
+            "authorityBasis"
+          ],
+          "additionalProperties": false
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "case.create",
+            "document.upload",
+            "document.version.commit",
+            "document.version.replace",
+            "provenance.amendment.submit",
+            "extraction.request",
+            "correction.propose",
+            "comparison.request",
+            "comparison.recheck",
+            "review.field.decide",
+            "review.version.qualify",
+            "review.link.confirm",
+            "finding.disposition.record",
+            "provenance.amendment.qualify",
+            "review.hold.resolve",
+            "review.requalify",
+            "membership.invite",
+            "organization.profile.update",
+            "membership.invitation.revoke",
+            "membership.role.change",
+            "membership.suspend",
+            "membership.reactivate",
+            "membership.remove",
+            "membership.reenroll.invite"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "MEMBERSHIP_ADMINISTRATION",
+            "ORGANIZATION_ADMINISTRATION",
+            "TRADE_OPERATION",
+            "DOCUMENT_PROCESSING",
+            "INDEPENDENT_REVIEW"
+          ]
+        },
+        "subject": {
+          "type": "object",
+          "properties": {
+            "resourceId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "resourceRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "beforeRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "afterRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "effectId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            }
+          },
+          "required": [
+            "resourceId",
+            "resourceRevision",
+            "beforeRevision",
+            "afterRevision",
+            "effectId"
+          ],
+          "additionalProperties": false
+        },
+        "policySnapshotId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        },
+        "policyRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "membershipSnapshotId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        },
+        "rightsEvidence": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "type": "string",
+                  "const": "NOT_APPLICABLE"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "type": "string",
+                  "const": "QUALIFIED"
+                },
+                "referenceId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "state",
+                "referenceId",
+                "revision"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "authorizationOutcome": {
+          "type": "string",
+          "const": "ALLOW"
+        },
+        "effectOutcome": {
+          "type": "string",
+          "const": "APPLIED"
+        },
+        "authorizedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        }
+      },
+      "required": [
+        "evidenceId",
+        "correlationId",
+        "actor",
+        "action",
+        "purpose",
+        "subject",
+        "policySnapshotId",
+        "policyRevision",
+        "membershipSnapshotId",
+        "rightsEvidence",
+        "authorizationOutcome",
+        "effectOutcome",
+        "authorizedAt",
+        "recordedAt"
+      ],
+      "additionalProperties": false
+    },
+    "denialEvent": {
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        },
+        "correlationId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "AUTHENTICATION",
+            "AUTHORIZATION",
+            "TENANT_SCOPE",
+            "POLICY_UNAVAILABLE"
+          ]
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "DENY",
+            "UNKNOWN"
+          ]
+        },
+        "actor": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "userId": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "organizationId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                },
+                "membershipId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                }
+              },
+              "required": [
+                "userId",
+                "organizationId",
+                "membershipId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "eventId",
+        "correlationId",
+        "recordedAt",
+        "category",
+        "outcome",
+        "actor"
+      ],
+      "additionalProperties": false
+    },
+    "verifyInput": {
+      "type": "object",
+      "properties": {
+        "evidenceId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        },
+        "readerOrganizationId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        },
+        "purpose": {
+          "type": "string",
+          "const": "AUTHORIZATION_EVIDENCE_VERIFICATION"
+        }
+      },
+      "required": [
+        "evidenceId",
+        "readerOrganizationId",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "verifyResult": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "const": "VERIFIED"
+            },
+            "evidenceId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            }
+          },
+          "required": [
+            "outcome",
+            "evidenceId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "DENY",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "required": [
+            "outcome"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

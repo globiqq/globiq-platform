@@ -11,6 +11,7 @@ import { buildCssVars, getExitStart, getPrepareAt } from './splashTimeline.js'
 
 import './LogoEmblem.css'
 import './SplashScreen.css'
+import './SplashCinema.css'
 
 // If the pictures are slow, the intro starts anyway after this time (ms).
 const PRELOAD_TIMEOUT_MS = 3500

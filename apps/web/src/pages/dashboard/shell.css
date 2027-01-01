@@ -531,3 +531,12 @@
     display: none;
   }
 }
+
+/* Section entrance on every dashboard page */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .db-page > * > * { animation: db-rise .6s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .db-page > * > :nth-child(2) { animation-delay: .08s; }
+  .db-page > * > :nth-child(3) { animation-delay: .16s; }
+  .db-page > * > :nth-child(n + 4) { animation-delay: .24s; }
+}
+@keyframes db-rise { from { opacity: 0; translate: 0 18px; } }

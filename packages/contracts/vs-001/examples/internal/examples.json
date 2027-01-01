@@ -1,0 +1,407 @@
+{
+  "note": "Synthetic examples of INTERNAL shapes. None of them is an HTTP message, except denial-*-body, which belongs to other routes. A result comes from running the reference function of SynQ on the example.",
+  "examples": [
+    {
+      "id": "resolver-input",
+      "schema": "contracts/internal/ic-ep04-061.v1.schema.json#/$defs/input",
+      "value": {
+        "phase": "UNDER_LOCK",
+        "requiresQualifiedPerson": true
+      },
+      "source": "trusted-context.ts: exampleResolverInput"
+    },
+    {
+      "id": "resolver-result",
+      "schema": "contracts/internal/ic-ep04-061.v1.schema.json#/$defs/result",
+      "value": {
+        "outcome": "RESOLVED",
+        "actor": {
+          "userId": 1042,
+          "person": {
+            "evidence": "QUALIFIED",
+            "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+          },
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "membershipRevision": 7,
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "checkedAt": "2026-12-24T08:00:00Z"
+        }
+      },
+      "source": "role-eligibility.ts: exampleInput.context"
+    },
+    {
+      "id": "eligibility-input",
+      "schema": "contracts/internal/ic-ep04-062.v1.schema.json#/$defs/input",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "source": "role-eligibility.ts: exampleInput"
+    },
+    {
+      "id": "eligibility-result",
+      "schema": "contracts/internal/ic-ep04-062.v1.schema.json#/$defs/result",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MATCH"
+      },
+      "source": "role-eligibility.ts: evaluateEligibility(exampleInput)"
+    },
+    {
+      "id": "authority-exampleInvite",
+      "schema": "contracts/internal/ic-ep04-063.v1.schema.json#/$defs/input",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "source": "authority-separation.ts: exampleInvite"
+    },
+    {
+      "id": "authority-exampleInvite-result",
+      "schema": "contracts/internal/ic-ep04-063.v1.schema.json#/$defs/result",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "source": "authority-separation.ts: evaluateAuthority(exampleInvite)"
+    },
+    {
+      "id": "authority-exampleAdminDetail",
+      "schema": "contracts/internal/ic-ep04-063.v1.schema.json#/$defs/input",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "source": "authority-separation.ts: exampleAdminDetail"
+    },
+    {
+      "id": "authority-exampleAdminDetail-result",
+      "schema": "contracts/internal/ic-ep04-063.v1.schema.json#/$defs/result",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": null
+      },
+      "source": "authority-separation.ts: evaluateAuthority(exampleAdminDetail)"
+    },
+    {
+      "id": "authority-exampleBothDetail",
+      "schema": "contracts/internal/ic-ep04-063.v1.schema.json#/$defs/input",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "source": "authority-separation.ts: exampleBothDetail"
+    },
+    {
+      "id": "authority-exampleBothDetail-result",
+      "schema": "contracts/internal/ic-ep04-063.v1.schema.json#/$defs/result",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "source": "authority-separation.ts: evaluateAuthority(exampleBothDetail)"
+    },
+    {
+      "id": "scope-input",
+      "schema": "contracts/internal/ic-ep04-065.v1.schema.json#/$defs/input",
+      "value": {
+        "path": "DATABASE_READ",
+        "action": "case.open",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "UNKNOWN",
+              "personId": null
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-25T08:00:00Z"
+          }
+        }
+      },
+      "source": "tenant-isolation.ts: exampleScopeInput"
+    },
+    {
+      "id": "scope-result",
+      "schema": "contracts/internal/ic-ep04-065.v1.schema.json#/$defs/result",
+      "value": {
+        "outcome": "SCOPED",
+        "scope": {
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "path": "DATABASE_READ",
+          "action": "case.open"
+        }
+      },
+      "source": "tenant-isolation.ts: resolveTenantScope(exampleScopeInput)"
+    },
+    {
+      "id": "denial-exampleDenial",
+      "schema": "contracts/mixed/ic-ep04-071.v1.schema.json#/$defs/input",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "session": "VALID",
+        "decision": "DENY",
+        "failure": "NONE",
+        "independentOutage": false,
+        "allOwnerGuardsPassed": false
+      },
+      "source": "safe-denial.ts: exampleDenial"
+    },
+    {
+      "id": "denial-exampleDenial-body",
+      "schema": "contracts/mixed/ic-ep04-071.v1.schema.json#/$defs/error",
+      "value": {
+        "error": {
+          "code": "RESOURCE_NOT_AVAILABLE",
+          "message": "This item is not available."
+        }
+      },
+      "source": "safe-denial.ts: mapFailure(exampleDenial).body"
+    },
+    {
+      "id": "denial-exampleStale",
+      "schema": "contracts/mixed/ic-ep04-071.v1.schema.json#/$defs/input",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "session": "VALID",
+        "decision": "ALLOW",
+        "failure": "STALE",
+        "independentOutage": false,
+        "allOwnerGuardsPassed": true
+      },
+      "source": "safe-denial.ts: exampleStale"
+    },
+    {
+      "id": "denial-exampleStale-body",
+      "schema": "contracts/mixed/ic-ep04-071.v1.schema.json#/$defs/error",
+      "value": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "Something went wrong."
+        }
+      },
+      "source": "safe-denial.ts: mapFailure(exampleStale).body"
+    },
+    {
+      "id": "applied-evidence",
+      "schema": "contracts/internal/ic-ep04-072.v1.schema.json#/$defs/appliedEvidence",
+      "value": {
+        "evidenceId": "11111111-1111-4111-8111-111111111111",
+        "correlationId": "22222222-2222-4222-8222-222222222222",
+        "actor": {
+          "kind": "HUMAN",
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "membershipRevision": 7,
+          "operationalRole": "CONTRIBUTOR",
+          "authorityBasis": "ADMIN_GRANT"
+        },
+        "action": "membership.role.change",
+        "purpose": "MEMBERSHIP_ADMINISTRATION",
+        "subject": {
+          "resourceId": "33333333-3333-4333-8333-333333333333",
+          "resourceRevision": 4,
+          "beforeRevision": 4,
+          "afterRevision": 5,
+          "effectId": "44444444-4444-4444-8444-444444444444"
+        },
+        "policySnapshotId": "55555555-5555-4555-8555-555555555555",
+        "policyRevision": 12,
+        "membershipSnapshotId": "66666666-6666-4666-8666-666666666666",
+        "rightsEvidence": {
+          "state": "NOT_APPLICABLE"
+        },
+        "authorizationOutcome": "ALLOW",
+        "effectOutcome": "APPLIED",
+        "authorizedAt": "2026-12-25T09:59:59Z",
+        "recordedAt": "2026-12-25T10:00:00Z"
+      },
+      "source": "authorization-evidence.ts: exampleEvidence"
+    },
+    {
+      "id": "denial-event",
+      "schema": "contracts/internal/ic-ep04-072.v1.schema.json#/$defs/denialEvent",
+      "value": {
+        "eventId": "77777777-7777-4777-8777-777777777777",
+        "correlationId": "88888888-8888-4888-8888-888888888888",
+        "recordedAt": "2026-12-25T10:00:00Z",
+        "category": "TENANT_SCOPE",
+        "outcome": "DENY",
+        "actor": {
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001"
+        }
+      },
+      "source": "authorization-evidence.ts: exampleDenialEvent"
+    },
+    {
+      "id": "verify-input",
+      "schema": "contracts/internal/ic-ep04-072.v1.schema.json#/$defs/verifyInput",
+      "value": {
+        "evidenceId": "11111111-1111-4111-8111-111111111111",
+        "readerOrganizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+        "purpose": "AUTHORIZATION_EVIDENCE_VERIFICATION"
+      },
+      "source": "authorization-evidence.ts: exampleVerify"
+    },
+    {
+      "id": "verify-result",
+      "schema": "contracts/internal/ic-ep04-072.v1.schema.json#/$defs/verifyResult",
+      "value": {
+        "outcome": "VERIFIED",
+        "evidenceId": "11111111-1111-4111-8111-111111111111"
+      },
+      "source": "ic-ep04-072.v1.fixtures.json: verifyResult"
+    },
+    {
+      "id": "dashboard-ready",
+      "schema": "contracts/internal/ic-ep05-073.v1.schema.json#/$defs/dashboardState",
+      "value": {
+        "state": "READY",
+        "generation": 1,
+        "userId": 1042,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        },
+        "sessionBinding": "synthetic-binding-A1-0000000000000000000000"
+      },
+      "source": "dashboard-entry.ts: exampleReady"
+    },
+    {
+      "id": "invalidation-message",
+      "schema": "contracts/internal/ic-ep05-073.v1.schema.json#/$defs/invalidationMessage",
+      "value": {
+        "type": "INVALIDATE_AUTH_CONTEXT"
+      },
+      "source": "dashboard-entry.ts: invalidationMessage"
+    },
+    {
+      "id": "logout-state-unknown",
+      "schema": "contracts/mixed/session-logout.v1.schema.json#/$defs/uiState",
+      "value": {
+        "state": "UNKNOWN",
+        "generation": 1,
+        "originalRevocationConfirmed": false
+      },
+      "source": "session-logout.ts: logoutState('UNKNOWN', 1)"
+    },
+    {
+      "id": "logout-state-revoked",
+      "schema": "contracts/mixed/session-logout.v1.schema.json#/$defs/uiState",
+      "value": {
+        "state": "REVOKED_CONFIRMED",
+        "generation": 1,
+        "originalRevocationConfirmed": true
+      },
+      "source": "session-logout.ts: logoutState('REVOKED_CONFIRMED', 1, true)"
+    },
+    {
+      "id": "session-check-VALID",
+      "schema": "contracts/internal/session-lifecycle.v1.schema.json#",
+      "value": {
+        "outcome": "VALID"
+      },
+      "source": "us011.test.ts"
+    },
+    {
+      "id": "session-check-INVALID",
+      "schema": "contracts/internal/session-lifecycle.v1.schema.json#",
+      "value": {
+        "outcome": "INVALID"
+      },
+      "source": "us011.test.ts"
+    },
+    {
+      "id": "session-check-UNKNOWN",
+      "schema": "contracts/internal/session-lifecycle.v1.schema.json#",
+      "value": {
+        "outcome": "UNKNOWN"
+      },
+      "source": "us011.test.ts"
+    }
+  ]
+}

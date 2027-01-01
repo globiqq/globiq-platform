@@ -12,7 +12,7 @@ export function isPublicPath(pathname) {
 export function isThemedPath() { return true }
 
 export function readAppearancePreference() {
-  let stored = {}, legacy = 'light'
+  let stored = {}, legacy = 'dark'
   try {
     const value = JSON.parse(localStorage.getItem(APPEARANCE_KEY))
     if (value && typeof value === 'object' && !Array.isArray(value)) stored = value
@@ -20,7 +20,7 @@ export function readAppearancePreference() {
   } catch { /* Use defaults when storage is unavailable or invalid. */ }
   return {
     ...stored,
-    theme: ['light', 'dark', 'system'].includes(stored.theme) ? stored.theme : ['light', 'dark', 'system'].includes(legacy) ? legacy : 'light',
+    theme: ['light', 'dark', 'system'].includes(stored.theme) ? stored.theme : ['light', 'dark', 'system'].includes(legacy) ? legacy : 'dark',
     fontSize: Object.hasOwn(FONT_SCALES, stored.fontSize) ? stored.fontSize : 'A',
   }
 }

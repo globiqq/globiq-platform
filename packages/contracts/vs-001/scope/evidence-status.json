@@ -1,0 +1,53 @@
+{
+  "note": "Five kinds of evidence. One never stands in for another.",
+  "productRevision": "ae6b63d2479bd6c79662910e292f7d730fbb4d08",
+  "evidence": [
+    {
+      "kind": "HOSTED_CI",
+      "status": "PASSED",
+      "detail": "37 of 37 check runs succeeded at this revision of the product repository on 2026-12-30. The pull request was a draft and was not merged.",
+      "proves": "The automated checks of the repository passed on hosted runners.",
+      "doesNotProve": "Any gate, scenario or acceptance check of this package.",
+      "note": "The closure record in the product repository was written before these runs and says that hosted CI had not run on its own commits. Both statements are true for their time. Independent audit confirmed successful workflow conclusions for Backend harness and Docs integrity; connector job listing is paginated. The 37/37 total is reported."
+    },
+    {
+      "kind": "INTEGRATED_PRODUCT_QA",
+      "status": "NOT_RUN",
+      "detail": "211 product gates, 315 scenarios and QA entries, and 188 acceptance checks."
+    },
+    {
+      "kind": "DEVOPS_QUALIFICATION",
+      "status": "NOT_RUN",
+      "detail": "The connection pool and its capacity, configuration, transaction time and dependency review (RD-VS001-08), proxies, clocks and monitoring."
+    },
+    {
+      "kind": "FOUNDER_VERIFICATION",
+      "status": "NOT_RUN",
+      "detail": "The approval of the seven scope decisions is a design approval. It is not a verification of the product."
+    },
+    {
+      "kind": "FOUNDER_RISK_ACCEPTANCE",
+      "status": "NOT_RECORDED",
+      "detail": "No acceptance of a remaining risk is recorded in this package."
+    }
+  ],
+  "subsequentProductRevision": {
+    "sha": "52253221c357bdde6f6f310f27e9d5c4df126b32",
+    "reportedChecks": "38/38",
+    "independentlyVerifiedWorkflows": [
+      {
+        "run": 52858108904,
+        "conclusion": "success"
+      },
+      {
+        "run": 52858109010,
+        "conclusion": "success"
+      },
+      {
+        "run": 52858108967,
+        "conclusion": "success"
+      }
+    ],
+    "comparison": "7 commits ahead of pinned Backend; 11 files changed, none in Backend or contract files. Frontend now rejects responses missing no-store or Vary: Cookie. No product QA claim."
+  }
+}

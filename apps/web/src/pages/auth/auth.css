@@ -1486,6 +1486,12 @@ a.topbar__text:hover {
   line-height: 1.55;
 }
 
+/* On these two screens the taller Arabic headline would run into the text under it */
+[dir='rtl'] :is(.au-brand--forgot, .au-brand--reset) .au-brand__title span {
+  font-size: calc(var(--title-fs) * 0.68 * var(--gq-font-scale, 1));
+  line-height: 1.3;
+}
+
 /* Arrows point the other way in right-to-left languages */
 [dir='rtl'] .au-arrow {
   scale: -1 1;

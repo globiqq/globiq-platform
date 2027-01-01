@@ -1,0 +1,81 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/authority-separation.schema.ts: RoleChangeGuardInputSchema",
+  "checkedAgainst": [],
+  "noJsonSchema": "SynQ exports no JSON Schema for this shape. The cases are listed for completeness.",
+  "cases": [
+    {
+      "id": "RoleChangeGuardInput-001",
+      "value": {
+        "action": "membership.role.change",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        },
+        "target": {
+          "membershipId": "0838d0e9-d6a2-4f42-aed1-4b392cd41712",
+          "userId": 2042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "person": {
+            "evidence": "QUALIFIED",
+            "personId": "a2129a83-0d05-4db7-bc20-d2512d9b2550"
+          },
+          "status": "ACTIVE",
+          "adminGrant": false
+        },
+        "actorId": 2042
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "RoleChangeGuardInput-002",
+      "value": {
+        "action": "membership.role.selfChange",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        },
+        "target": {
+          "membershipId": "0838d0e9-d6a2-4f42-aed1-4b392cd41712",
+          "userId": 2042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "person": {
+            "evidence": "QUALIFIED",
+            "personId": "a2129a83-0d05-4db7-bc20-d2512d9b2550"
+          },
+          "status": "ACTIVE",
+          "adminGrant": false
+        }
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    }
+  ]
+}

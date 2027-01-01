@@ -1,0 +1,37 @@
+{
+  "header": "X-Globiq-Session-Binding",
+  "contracts": [
+    {
+      "id": "IC-EP01-SESSION",
+      "version": "3.1.0"
+    },
+    {
+      "id": "IC-EP03-CONTEXT",
+      "version": "1.1.0"
+    }
+  ],
+  "rule": "Exactly one value, taken from the same verified grant as the body. It authorizes nothing, and it is never accepted from a request.",
+  "expectation": {
+    "header": "X-Globiq-Expected-Session-Binding",
+    "route": "POST /auth/logout/",
+    "rule": "Exactly one value of the same form, required. It is compared with the grant of the cookie, and it never authenticates or selects."
+  },
+  "responses": [
+    {
+      "route": "GET /auth/session/",
+      "status": 200,
+      "when": "The grant is verified"
+    },
+    {
+      "route": "GET /auth/context/",
+      "status": 200,
+      "when": "ACTIVE and NO_ACTIVE_MEMBERSHIP"
+    },
+    {
+      "route": "GET /auth/context/",
+      "status": 403,
+      "when": "Only when the user of the grant was resolved"
+    }
+  ],
+  "neverOn": "An answer without a verified grant, any other route, a URL, a log, storage or a message between tabs."
+}

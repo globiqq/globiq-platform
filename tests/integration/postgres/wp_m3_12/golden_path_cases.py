@@ -313,6 +313,8 @@ class QualifiedSupersessionCases(CaseCreation, ComparisonCases):
             self.run_comparison(link, key)
         # O36 derives freshness inside an owning PostgreSQL transaction (WP-M4-01).
         with transaction.atomic():
+            from sign_in_fixture import enter
+            enter(link.organization_id)
             self.assertEqual(comparison.project(historical.get())["freshness"], "STALE")
         self.assertEqual(list(historical.values()), before)
         self.assertEqual(list(original.values()), original_snapshot)

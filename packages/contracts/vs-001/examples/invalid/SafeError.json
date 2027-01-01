@@ -1,0 +1,352 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/safe-denial.schema.ts: SafeErrorSchema",
+  "checkedAgainst": [
+    "contracts/mixed/ic-ep04-071.v1.schema.json#/$defs/error"
+  ],
+  "cases": [
+    {
+      "id": "SafeError-001",
+      "value": {
+        "error": {
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "Please sign in again."
+        },
+        "traceId": "x"
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-002",
+      "value": {
+        "error": {
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "Please sign in again.",
+          "reason": "x"
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-003",
+      "value": {
+        "error": {
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "Another sentence."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-004",
+      "value": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Please sign in again."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-005",
+      "value": {},
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-006",
+      "value": {
+        "error": {
+          "code": "CONTEXT_ACCESS_DENIED",
+          "message": "This action is not available."
+        },
+        "traceId": "x"
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-007",
+      "value": {
+        "error": {
+          "code": "CONTEXT_ACCESS_DENIED",
+          "message": "This action is not available.",
+          "reason": "x"
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-008",
+      "value": {
+        "error": {
+          "code": "CONTEXT_ACCESS_DENIED",
+          "message": "Another sentence."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-009",
+      "value": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "This action is not available."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-010",
+      "value": {
+        "error": {
+          "code": "RESOURCE_NOT_AVAILABLE",
+          "message": "This item is not available."
+        },
+        "traceId": "x"
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-011",
+      "value": {
+        "error": {
+          "code": "RESOURCE_NOT_AVAILABLE",
+          "message": "This item is not available.",
+          "reason": "x"
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-012",
+      "value": {
+        "error": {
+          "code": "RESOURCE_NOT_AVAILABLE",
+          "message": "Another sentence."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-013",
+      "value": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "This item is not available."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-014",
+      "value": {
+        "error": {
+          "code": "STALE_STATE",
+          "message": "This page is out of date."
+        },
+        "traceId": "x"
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-015",
+      "value": {
+        "error": {
+          "code": "STALE_STATE",
+          "message": "This page is out of date.",
+          "reason": "x"
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-016",
+      "value": {
+        "error": {
+          "code": "STALE_STATE",
+          "message": "Another sentence."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-017",
+      "value": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "This page is out of date."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-018",
+      "value": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "Something went wrong."
+        },
+        "traceId": "x"
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-019",
+      "value": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "Something went wrong.",
+          "reason": "x"
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-020",
+      "value": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "Another sentence."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-021",
+      "value": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Something went wrong."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-022",
+      "value": {
+        "error": {
+          "code": "AUTHORIZATION_UNAVAILABLE",
+          "message": "Service unavailable."
+        },
+        "traceId": "x"
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-023",
+      "value": {
+        "error": {
+          "code": "AUTHORIZATION_UNAVAILABLE",
+          "message": "Service unavailable.",
+          "reason": "x"
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-024",
+      "value": {
+        "error": {
+          "code": "AUTHORIZATION_UNAVAILABLE",
+          "message": "Another sentence."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-025",
+      "value": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Service unavailable."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-026",
+      "value": {
+        "error": {
+          "code": "PRECONDITION_FAILED",
+          "message": "Precondition failed."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-027",
+      "value": {
+        "error": {
+          "code": "VERSION_CONFLICT",
+          "message": "Version conflict."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "SafeError-028",
+      "value": {
+        "error": {
+          "code": "REVIEW_REQUIRED",
+          "message": "Review required."
+        }
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    }
+  ]
+}

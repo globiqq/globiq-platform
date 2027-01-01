@@ -40,7 +40,7 @@ function LoaderLogo() {
 export default function RouteLoader() {
   const { pathname } = useLocation()
   const { isDark } = useTheme()
-  usePublicReveals(pathname, isDark && isPublicPath(pathname))
+  usePublicReveals(pathname, isPublicPath(pathname))
 
   const [lastPath, setLastPath] = useState(pathname)
   const [run, setRun] = useState(0)

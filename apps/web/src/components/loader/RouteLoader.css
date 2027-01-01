@@ -95,7 +95,7 @@
 }
 
 html[data-public-site][data-theme='dark'] .route-loader--night {
-  background: radial-gradient(ellipse at 48% 45%, #28151e, #0c1016 53%, #05080d);
+  background: radial-gradient(ellipse at 48% 45%, #25181e, #0c1016 53%, #06080c);
   animation: public-night-overlay var(--rl-ms) ease-out both;
 }
 
@@ -117,17 +117,17 @@ html[data-public-site][data-theme='dark'] .page .hero__content > * {
 }
 
 /* Fall back to visible content until the scroll observer registers a unit. */
-html[data-public-site][data-theme='dark'] .page .reveal {
+html[data-public-site] .page .reveal {
   opacity: 1;
   transform: none;
   transition: none;
 }
 
-html[data-public-site][data-theme='dark'] .page [data-public-reveal='wait'] {
+html[data-public-site] .page [data-public-reveal='wait'] {
   opacity: 0;
 }
 
-html[data-public-site][data-theme='dark'] .page [data-public-reveal='in'] {
+html[data-public-site] .page [data-public-reveal='in'] {
   animation: public-night-rise 700ms ease-out var(--public-reveal-delay, 0ms) backwards;
 }
 
@@ -154,14 +154,14 @@ html[data-public-site][data-theme='dark'] .page [data-public-reveal='in'] {
 
 @media (prefers-reduced-motion: reduce) {
   html[data-public-site][data-theme='dark'] .route-loader--night { display: none; }
-  html[data-public-site][data-theme='dark'] .page :is(.page-enter, .hero__content > *, [data-public-reveal]) {
+  html[data-public-site] .page :is(.page-enter, .hero__content > *, [data-public-reveal]) {
     animation: none;
     opacity: 1;
   }
 }
 
 @media print {
-  html[data-public-site][data-theme='dark'] .page [data-public-reveal] {
+  html[data-public-site] .page [data-public-reveal] {
     animation: none;
     opacity: 1;
   }

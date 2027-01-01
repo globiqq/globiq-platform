@@ -15,6 +15,7 @@ from uuid import UUID, uuid4
 from django.db import DatabaseError, connection, connections, transaction
 
 from scope_review_cases import snapshot
+from sign_in_fixture import enter
 from wp_m2_01 import RUNNER
 from wp_m3_08.comparison_cases import ComparisonCases
 from wp_m3_08.s2_cases import ComparisonS2Cases
@@ -57,6 +58,7 @@ class FreshnessMixin:
         args = dict(organization_id=run.organization_id, case_id=run.case_id, run_id=run.pk,
                     expected_revision=run.revision) | overrides
         with transaction.atomic():
+            enter(run.organization_id)
             return freshness.assess_freshness(**args)
 
     def unavailable(self, run):
@@ -108,7 +110,11 @@ class FreshnessCases(FreshnessMixin, ComparisonCases):
         _, run = self.current_run()
         before = self.history()
         self.assertEqual(self.assess(run), "CURRENT")
+        # A persisted selector cannot itself grant scope in the next transaction.
+        with self.assertRaises(Denied), transaction.atomic():
+            services.project(run)
         with transaction.atomic():
+            enter(run.organization_id)
             projected = services.project(run)
         self.assertEqual((projected["comparison_outcome"], projected["freshness"], projected["current_reliance"]),
                          ("MATCHED", "CURRENT", "UNKNOWN"))
@@ -158,6 +164,7 @@ class FreshnessCases(FreshnessMixin, ComparisonCases):
         for stored in (run, replay_run):
             self.assertEqual(self.assess(stored), "STALE")
         with transaction.atomic():
+            enter(run.organization_id)
             stale = services.project(run)
         oracle = json.loads((self.fixture_dir / "scenarios.json").read_text(encoding="utf-8"))
         s3 = next(row for row in oracle["scenarios"] if row["id"] == "S3")

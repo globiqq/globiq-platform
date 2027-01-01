@@ -21,6 +21,7 @@ from globiq.platform.audit.services import AppliedDecision, locked_receipt, reco
 from globiq.platform.identity.membership.models import Membership, MembershipStatus, Organization, Role
 from globiq.platform.identity.membership.services import Denied, locked_org, usable, users_locked
 from globiq.platform.identity.models import AccountSecurity
+from sign_in_fixture import enter_company_of
 from wp_m2_01 import MIGRATOR, RUNNER, docker, need
 
 A = "wp-m5-06-fixture-a"
@@ -98,6 +99,7 @@ def lock_scope(actor, scope):
     user = users_locked(actor)[actor]
     if not usable(user):
         raise Rejected("identity")
+    enter_company_of(actor)
     member = Membership.objects.filter(user_id=actor, status=MembershipStatus.ACTIVE, role=Role.CONTRIBUTOR).first()
     if member is None:
         raise Rejected("membership")

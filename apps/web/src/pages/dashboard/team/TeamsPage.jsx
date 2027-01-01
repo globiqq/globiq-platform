@@ -77,7 +77,7 @@ export default function TeamsPage() {
 
   return (
     <>
-      <TeamHead height={139} titleSize={42} subSize={18.5} titleA={<>Team<em>s</em></>} text="Organize your organization's members into work groups and departments." />
+      <TeamHead height={139} titleSize={42} subSize={18.5} titleA="Teams" text="Organize your organization's members into work groups and departments." />
 
       <div className="ws-body tm-body">
         <div className="tm-grid tm-grid--teams">

@@ -1,0 +1,1591 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/organization-context.schema.ts: CurrentContextSchema",
+  "checkedAgainst": [
+    "contracts/http/ic-ep03-context.v1.schema.json#/anyOf/0"
+  ],
+  "cases": [
+    {
+      "id": "CurrentContext-001",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": 42,
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-002",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "nile-trade",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-003",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-004",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": null,
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-005",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "mem_102",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-006",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-007",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-008",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": null,
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-009",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 0
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-010",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": -1
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-011",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 1.5
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-012",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": "7"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-013",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-014",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "ADMIN",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts",
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-015",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "reviewer",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-016",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts",
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-017",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts",
+        "us073.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "CurrentContext-018",
+      "value": {
+        "status": "ACTIVE",
+        "organization": null,
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-019",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": null
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-020",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "SUSPENDED",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-021",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": ""
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-022",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "  "
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-023",
+      "value": {
+        "status": "NO_ACTIVE_MEMBERSHIP",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": null
+      },
+      "tests": [
+        "us047.test.ts",
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-024",
+      "value": {
+        "status": "NO_ACTIVE_MEMBERSHIP",
+        "organization": null,
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-025",
+      "value": {
+        "status": "NO_ACTIVE_MEMBERSHIP"
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-026",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": "true",
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-027",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": 1,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-028",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": null,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-029",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        },
+        "userId": "x"
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-030",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade",
+          "userId": "x"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-031",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7,
+          "userId": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-032",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        },
+        "email": "x"
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-033",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade",
+          "email": "x"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-034",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7,
+          "email": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-035",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        },
+        "displayName": "x"
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-036",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade",
+          "displayName": "x"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-037",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7,
+          "displayName": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-038",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        },
+        "permissions": "x"
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-039",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade",
+          "permissions": "x"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-040",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7,
+          "permissions": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-041",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        },
+        "members": "x"
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-042",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade",
+          "members": "x"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-043",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7,
+          "members": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-044",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        },
+        "documents": "x"
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-045",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade",
+          "documents": "x"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-046",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7,
+          "documents": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-047",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        },
+        "session": "x"
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-048",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade",
+          "session": "x"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-049",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7,
+          "session": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-050",
+      "value": null,
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-051",
+      "value": [],
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-052",
+      "value": "x",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-053",
+      "value": {},
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-054",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        },
+        "userId": 1
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-055",
+      "value": {
+        "status": "ACTIVE",
+        "organization": null,
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-056",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-057",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": ""
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-058",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": " "
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-059",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": 7
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-060",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": null
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-061",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "short",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-062",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "short",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-063",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-0a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-064",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "a43d5e27-8489-0a11-b78c-c45578b30001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-065",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-c78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-066",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "a43d5e27-8489-4a11-c78c-c45578b30001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-067",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-068",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-069",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": null,
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-070",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": null,
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-071",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 0
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-072",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": -1
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-073",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 1.5
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-074",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": "7"
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-075",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": null
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-076",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 9007199254740992
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-077",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "viewer",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-078",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": "true",
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-079",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": 1,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-080",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": null,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-081",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "SUSPENDED",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "CurrentContext-082",
+      "value": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 7,
+          "email": "x"
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    }
+  ]
+}

@@ -185,6 +185,7 @@ def exercise(cluster, root):
         switch(migrator, MIGRATOR, endpoint)
         historical = snapshot(*predecessors)
         need(all(historical), "Predecessor preservation proof requires actual populated data")
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         need(TABLE not in connection.introspection.table_names()
              and snapshot(*predecessors) == historical, "Empty reversal changed predecessor evidence")
@@ -210,6 +211,7 @@ def exercise(cluster, root):
         models = (*predecessors, RelianceFact)
         historical = snapshot(*models)
         need(bool(historical[-1]), "Populated reversal proof requires technical facts")
+        identity_runner.sign_in_fixture.clear()
         try:
             call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         except RuntimeError as exc:

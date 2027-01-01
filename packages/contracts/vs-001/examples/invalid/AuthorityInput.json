@@ -1,0 +1,893 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/authority-separation.schema.ts: AuthorityInputSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep04-062.v1.schema.json#/$defs/input",
+    "contracts/internal/ic-ep04-063.v1.schema.json#/$defs/input"
+  ],
+  "cases": [
+    {
+      "id": "AuthorityInput-001",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        },
+        "role": "REVIEWER"
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-002",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        },
+        "organizationId": "x"
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-003",
+      "value": {
+        "action": "",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-004",
+      "value": {
+        "action": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-005",
+      "value": {
+        "action": "comparison.detail.read"
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-006",
+      "value": {
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-007",
+      "value": null,
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-008",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "ADMIN",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-009",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "reviewer",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-010",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityInput-011",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": "true",
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-012",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 0,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-013",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": "1042",
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-014",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "nile",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-015",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 0,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-016",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-017",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00+02:00"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-018",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z",
+            "email": "a@example.com"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-019",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityInput-020",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": null,
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-021",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": null
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-022",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "UNKNOWN",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-023",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          },
+          "reason": "SESSION_INVALID"
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-024",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "DENY",
+          "reason": "AUTHORITY_UNAVAILABLE"
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-025",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "DENY",
+          "reason": "SESSION_INVALID",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-026",
+      "value": {
+        "action": "comparison.detail.read",
+        "context": {
+          "outcome": "ALLOW",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us062.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-027",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": null,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-028",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": "UNKNOWN",
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-029",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityInput-030",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": 1,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-031",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "ADMIN",
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-032",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z",
+            "isFounder": true
+          }
+        }
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-033",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z",
+            "isStaff": true
+          }
+        }
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-034",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z",
+            "superuser": true
+          }
+        }
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-035",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        },
+        "isFounder": true
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-036",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        },
+        "isStaff": true
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityInput-037",
+      "value": {
+        "action": "membership.invite",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "QUALIFIED",
+              "personId": "34d4497f-f86e-461c-b691-0ed65137b71b"
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": null,
+            "adminGrant": true,
+            "checkedAt": "2026-12-24T08:00:00Z"
+          }
+        },
+        "target": "self"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    }
+  ]
+}

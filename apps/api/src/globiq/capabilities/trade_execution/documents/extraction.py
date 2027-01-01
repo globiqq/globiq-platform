@@ -13,8 +13,10 @@ from django.utils import timezone
 
 from ....platform.audit.intents import Intent, IntentConflict, positive_revision
 from ....platform.audit.models import AuditDecisionRecord
+from ....platform.audit.evidence import Right, record_receipt
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_create_receipt, locked_receipt, record_applied
 from ....platform.authorization import case_authority, extraction_authority as rights
+from ....platform.authorization.enforcement import LINKED_CHANGE, READ, InternalOperation
 from ....platform.identity.membership.services import Denied, actor_now
 from ....platform.identity.services import session_digest
 from ..cases.services import UnresolvedIntent, locked_member
@@ -27,7 +29,7 @@ from .staging import CustodyUnavailable, extraction_enabled, read_extraction_sou
 
 
 @contextmanager
-def _scope(request, case_id, document_id, version_id):
+def _scope(request, case_id, document_id, version_id, action, paths=()):
     if (not extraction_enabled() or not isinstance(request, HttpRequest)
             or any(type(ref) is not UUID for ref in (case_id, document_id, version_id))):
         raise Denied
@@ -39,7 +41,7 @@ def _scope(request, case_id, document_id, version_id):
                 cursor.execute("SHOW transaction_isolation")
                 if cursor.fetchone()[0] != "read committed":
                     raise Unavailable("Read committed extraction transaction required")
-            member = locked_member(request, rights.ROLES)
+            member = locked_member(request, rights.ROLES, action, paths)
             version = rights.exact_version(organization_id=member.organization_id, case_id=case_id,
                                            document_id=document_id, version_id=version_id)
             yield member, version
@@ -108,7 +110,7 @@ def _status(attempt):
 
 def request_extraction(request, *, case_id, document_id, version_id, key, reconcile_only=False, queued=False):
     """Create an internal attempt. Its status is disclosed only with separate rights."""
-    with _scope(request, case_id, document_id, version_id) as (member, version):
+    with _scope(request, case_id, document_id, version_id, "extraction.request", LINKED_CHANGE) as (member, version):
         request_grant, source_grant = _request_grants(request, member, version)
         reference = session_digest(request) if queued else None
         if queued:
@@ -135,7 +137,9 @@ def request_extraction(request, *, case_id, document_id, version_id, key, reconc
             )
             if queued:
                 ExtractionJob.objects.create(attempt=attempt, session_ref=reference, **rights.version_scope(version))
-            record_applied(intent, AppliedDecision(uuid4(), member.revision, request_grant.revision, 1, attempt.pk))
+            applied = record_applied(
+                intent, AppliedDecision(uuid4(), member.revision, request_grant.revision, 1, attempt.pk))
+            record_receipt(request, "extraction.request", "O16", applied, Right.signed(request_grant))
         else:
             attempt = _attempt(version, receipt.effect_id, member=member)
             if queued and not ExtractionJob.objects.filter(pk=attempt.pk, **rights.version_scope(version)).exists():
@@ -172,7 +176,8 @@ def process(request, *, case_id, document_id, version_id, attempt_id, expected_r
     """Execute and accept only the fixed in-process producer. No result ingress."""
     if not positive_revision(expected_revision):
         raise Denied
-    with _scope(request, case_id, document_id, version_id) as (member, version):
+    with _scope(request, case_id, document_id, version_id,
+                InternalOperation.EXTRACTION_PROCESS) as (member, version):
         attempt = _attempt(version, attempt_id, member=member, lock=True)
         if AuditDecisionRecord.objects.filter(
             actor_id=member.user_id, organization_id=member.organization_id,
@@ -229,7 +234,7 @@ def persist_result(version, attempt, payload, digest, source_state, failure, pro
 
 
 def attempt_status(request, *, case_id, document_id, version_id, attempt_id):
-    with _scope(request, case_id, document_id, version_id) as (member, version):
+    with _scope(request, case_id, document_id, version_id, "extraction.status.read", READ) as (member, version):
         rights.qualified(member, version, STATUS, _current_case(request, member, version))
         attempt = _attempt(version, attempt_id)
         rights.qualified(member, version, STATUS, _current_case(request, member, version))
@@ -237,7 +242,7 @@ def attempt_status(request, *, case_id, document_id, version_id, attempt_id):
 
 
 def field_candidates(request, *, case_id, document_id, version_id, attempt_id):
-    with _scope(request, case_id, document_id, version_id) as (member, version):
+    with _scope(request, case_id, document_id, version_id, "extraction.candidate.read", READ) as (member, version):
         grant = rights.qualified(member, version, CANDIDATES, _current_case(request, member, version))
         attempt = _attempt(version, attempt_id)
         fields = list(FieldCandidate.objects.filter(

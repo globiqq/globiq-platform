@@ -187,11 +187,11 @@
 
 /* ---------- Night ---------- */
 [data-theme='dark'] .emblem__glow {
-  background: radial-gradient(circle, rgba(231, 201, 162, 0.5) 0%, rgba(231, 201, 162, 0.16) 38%, transparent 68%);
+  background: radial-gradient(circle, rgba(221, 200, 172, 0.5) 0%, rgba(221, 200, 172, 0.16) 38%, transparent 68%);
 }
 
 [data-theme='dark'] .emblem__ring {
-  border-color: rgba(231, 201, 162, 0.55);
+  border-color: rgba(221, 200, 172, 0.55);
 }
 
 /* a soft moonlit plate stays behind the finished logo, so its dark colours read on the night sky */
@@ -203,7 +203,7 @@
   width: 118%;
   aspect-ratio: 1.35;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(231, 201, 162, 0.16) 0%, rgba(179, 38, 72, 0.08) 45%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(221, 200, 172, 0.16) 0%, rgba(158, 59, 83, 0.08) 45%, transparent 70%);
   transform: translate(-50%, -50%);
   pointer-events: none;
   animation: emblem-moonlight 2.4s ease var(--t-globe-start) both;

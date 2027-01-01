@@ -18,10 +18,12 @@ from rest_framework.renderers import JSONRenderer
 from globiq.platform.authorization.policy import Action
 from globiq.platform.authorization.ports import Decision, Result, Revisions, RightUse, Unavailable
 from globiq.platform.authorization.services import AuthorizationPort
+from globiq.platform.authorization.trusted_context import Outcome, Phase, Reason, TrustedContext
 from globiq.platform.identity.membership.models import AdminGrant, Membership, Organization, Role
 from globiq.platform.identity.membership.services import change_member, users_locked
 from globiq.platform.identity.models import AccountSecurity
 from globiq.platform.identity.services import revoke_all
+from sign_in_fixture import enrolled
 from wp_m2_01 import RUNNER
 
 from fixture_adapter import CASE, COMPARISON, DATA, FOREIGN_CASE, FOREIGN_ORG, ORG
@@ -55,17 +57,17 @@ def provision_identities():
 
 class AuthorizationCases(unittest.TestCase):
     def setUp(self):
-        Membership.objects.filter(organization_id=ORG).update(status="ACTIVE", revision=1)
-        Membership.objects.filter(user_id=self.actors["reviewer"]).update(role=Role.REVIEWER)
+        Membership.objects.using("custody").filter(organization_id=ORG).update(status="ACTIVE", revision=1)
+        Membership.objects.using("custody").filter(user_id=self.actors["reviewer"]).update(role=Role.REVIEWER)
         reset_resource(self.actors)
-        self.members = {m.user_id: m.pk for m in Membership.objects.all()}
+        self.members = {m.user_id: m.pk for m in Membership.objects.using("custody").all()}
         self.port = AuthorizationPort(FixtureOwner())
 
     def authenticated_request(self, name, **headers):
         client = Client(enforce_csrf_checks=True)
         csrf = client.get("/auth/csrf/", secure=True).json()["csrfToken"]
         response = client.post(
-            "/auth/login/", {"username": f"synthetic-m204-{name}", "password": CREDENTIAL},
+            "/auth/login/", {"email": enrolled(f"synthetic-m204-{name}"), "password": CREDENTIAL},
             secure=True, content_type="application/json", HTTP_ORIGIN="https://testserver",
             HTTP_X_CSRFTOKEN=csrf,
         )
@@ -183,7 +185,7 @@ class AuthorizationCases(unittest.TestCase):
             HTTP_X_TENANT_ID=str(ORG), HTTP_X_RESOURCE_ID=str(COMPARISON),
             HTTP_X_ACTION="read_detail", HTTP_X_PURPOSE="internal_case_work", HTTP_X_RIGHTS_CHECKED="true",
         )
-        self.assertTrue(AdminGrant.objects.filter(membership_id=self.members[self.actors["admin"]]).exists())
+        self.assertTrue(AdminGrant.objects.using("custody").filter(membership_id=self.members[self.actors["admin"]]).exists())
         self.assert_blocked(self.detail(admin, "admin"))
         self.assertEqual(self.detail(admin, "admin", action=Action.REVIEW_VERSION).reason, "operational_role_required")
         reviewer = self.authenticated_request("reviewer")
@@ -300,6 +302,39 @@ class AuthorizationCases(unittest.TestCase):
                                            lambda: revoke_all(actor_id)))
         with transaction.atomic():
             self.assert_blocked(self.detail(request), Decision.UNKNOWN)
+        self.assertEqual(self.effects(), before)
+
+    def test_trusted_context_is_resolved_again_for_the_original_actor_after_a_lock_wait(self):
+        """US-061: a resolved context is no permission, and a changed one stops the waiting operation."""
+        actor_id = self.actors["reviewer"]
+        admin = self.authenticated_request("admin")
+
+        def begun():
+            context = TrustedContext(self.authenticated_request("reviewer", HTTP_X_TENANT_ID=str(FOREIGN_ORG),
+                                                                HTTP_X_ROLE="ADMIN", HTTP_X_ADMIN_GRANT="true"))
+            result = context.resolve(Phase.INITIAL, requires_qualified_person=False)
+            self.assertEqual(result.outcome, Outcome.RESOLVED)
+            self.assertEqual(
+                (result.actor.user_id, result.actor.organization_id, result.actor.operational_role,
+                 result.actor.admin_grant), (actor_id, ORG, Role.REVIEWER, False))
+
+            def under_lock():
+                with transaction.atomic():
+                    users_locked(actor_id)
+                    return context.resolve(Phase.UNDER_LOCK, requires_qualified_person=False)
+            return under_lock
+
+        def suspend():
+            users_locked(self.actors["admin"], actor_id)
+            change_member(admin, self.actors["admin"], ORG, self.members[actor_id], revision=1, status="SUSPENDED")
+
+        before = self.effects()
+        self.assertEqual(begun()().outcome, Outcome.RESOLVED)
+        for writer, reason in ((lambda: revoke_all(actor_id), Reason.SESSION_INVALID),
+                               (suspend, Reason.NO_ACTIVE_MEMBERSHIP)):
+            with self.subTest(reason=reason):
+                result = self.held_read(begun(), writer)
+                self.assertEqual((result.outcome, result.reason, result.actor), (Outcome.DENY, reason, None))
         self.assertEqual(self.effects(), before)
 
     def test_unavailable_adapter_database_and_audit_fail_closed(self):

@@ -13,10 +13,12 @@ from django.utils import timezone
 
 from ....platform.audit.intents import Intent, canonical_digest
 from ....platform.audit.models import AuditDecisionRecord, CommittedIntent
+from ....platform.audit.evidence import Right, record_receipt
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
 from ....platform.authorization import case_authority, comparison_authority as authority
 from ....platform.authorization import comparison_projection_authority
 from ....platform.authorization import link_authority, recheck_authority, scope_review_authority
+from ....platform.authorization.enforcement import LINKED_CHANGE, InternalOperation, OwnerOperation
 from ....platform.authorization.review_authority import PersonBinding, Validity
 from ....platform.identity.membership.services import Denied
 from ....platform.identity.services import resolve
@@ -33,6 +35,7 @@ from .freshness import CURRENT, _assess as _assess_freshness
 from .models import ComparisonRun, RULE_ID, RULE_STATUS, RULE_VERSION
 
 OPERATION = "request_demo_comparison"
+ACTION = "comparison.request"
 # Every command that creates a ComparisonRun, for the exact-link history guard.
 COMMAND_OPERATIONS = ("request_demo_comparison", "request_explicit_recheck")
 PURPOSE = "demo_quantity_lot"
@@ -360,8 +363,9 @@ def _m402_authorities(member, link, link_grant, profile):
     return execute, disclose
 
 
-def _qualified_context(request, pair, link_id, expected_link_revision, profile):
-    member, coverage, grant = link_services._qualified(request, pair, "LINK_READ", profile=profile)
+def _qualified_context(request, pair, link_id, expected_link_revision, profile, registered=None):
+    member, coverage, grant = link_services._qualified(request, pair, "LINK_READ", profile=profile,
+                                                       registered=registered)
     link = link_services._lookup(member, pair, coverage, profile=profile).filter(pk=link_id).first()
     if link is None or str(link.revision) != expected_link_revision:
         raise Denied
@@ -408,7 +412,11 @@ def qualify_finding_run(request, run_id, revision):
     """Qualify the exact committed S2 run inside the Findings transaction."""
     if connection.vendor != "postgresql" or not connection.in_atomic_block:
         raise Unavailable("Owning PostgreSQL transaction required")
-    run = ComparisonRun.objects.select_related("link").filter(pk=run_id, revision=revision).first()
+    run = ComparisonRun.objects.select_related("link").filter(
+        pk=run_id, revision=revision, organization_id=OwnerOperation(
+            request, InternalOperation.COMPARISON_RUN_QUALIFICATION,
+        ).qualify().organization_id,
+    ).first()
     if run is None:
         raise Denied
     pair = link_services.Pair(run.case_id, run.invoice_document_id, run.invoice_version_id,
@@ -877,23 +885,27 @@ def _request_comparison(request, *, link_id, key, expected_link_revision,
     # can never run a comparison through this command.
     if profile is None or not profile.permits(authority.EXECUTE):
         raise Denied
-    candidate_link = VersionScopeLink.objects.filter(pk=link_id).first()
-    if candidate_link is None:
-        raise Denied
-    pair = link_services.Pair(
-        candidate_link.case_id, candidate_link.invoice_document_id, candidate_link.invoice_version_id,
-        candidate_link.packing_document_id, candidate_link.packing_version_id,
-    )
     try:
         with transaction.atomic(durable=True):
+            # Resolving the actor uses a transaction-local proof. Keep that read inside
+            # O23 so the first COMMIT is the command outcome, including during recovery.
+            candidate_link = VersionScopeLink.objects.filter(
+                pk=link_id, organization_id=OwnerOperation(request, ACTION, LINKED_CHANGE).qualify().organization_id,
+            ).first()
+            if candidate_link is None:
+                raise Denied
+            pair = link_services.Pair(
+                candidate_link.case_id, candidate_link.invoice_document_id, candidate_link.invoice_version_id,
+                candidate_link.packing_document_id, candidate_link.packing_version_id,
+            )
             member, coverage, grant, link, rights = _qualified_context(
-                request, pair, link_id, expected_link_revision, profile,
+                request, pair, link_id, expected_link_revision, profile, ACTION,
             )
             m402 = profile.pair_ref is not None
 
             def requalify():
                 current_member, current_coverage, current_grant, current_link, current = _qualified_context(
-                    request, pair, link_id, expected_link_revision, profile,
+                    request, pair, link_id, expected_link_revision, profile, ACTION,
                 )
                 if (current_member.pk != member.pk or current_member.revision != member.revision
                         or current_coverage != coverage or current_grant != grant
@@ -902,6 +914,7 @@ def _request_comparison(request, *, link_id, key, expected_link_revision,
 
             def disclose(run, command_receipt):
                 if not rights:
+                    requalify()  # Include any wait for the effect or its audit.
                     return project(run)
                 requalify()
                 if not m402:
@@ -958,8 +971,7 @@ def _request_comparison(request, *, link_id, key, expected_link_revision,
                                (f"globiq.comparison.sequence:{link.pk}",))
             if m402:
                 assert_link_history_consistent(link, operation=OPERATION, purpose=PURPOSE)
-            if rights:
-                requalify()
+            requalify()  # S1 also waits for the sequence lock.
             invoice_version = _exact_version(link, side="invoice")
             packing_version = _exact_version(link, side="packing")
             invoice_candidate = _quantity_candidate(link, side="invoice")
@@ -985,6 +997,10 @@ def _request_comparison(request, *, link_id, key, expected_link_revision,
                 revision=revision, recorded_at=timezone.now(),
             )
             committed = record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, run.revision, run.pk))
+            # The oldest profile has no comparison right of its own: its link right authorizes the command.
+            used = rights[0] if rights else grant
+            record_receipt(request, ACTION, "O23", committed,
+                           Right.fact("comparison_authority" if rights else "link_authority", used.reference, used.validity))
             return disclose(run, committed)
     except DatabaseError:
         raise Unavailable("Comparison transaction unavailable") from None

@@ -27,6 +27,7 @@ from globiq.platform.identity.membership.models import AdminGrant, Membership, O
 from globiq.platform.identity.membership.services import Denied
 from globiq.platform.identity.models import AccountSecurity
 from globiq.platform.identity.services import revoke_all
+from sign_in_fixture import enrolled
 from wp_m2_01 import RUNNER
 
 BASE = "/api/v1/"
@@ -71,7 +72,7 @@ class IntakeCases(unittest.TestCase):
     def login(self, actor):
         client = Client(enforce_csrf_checks=True)
         response = client.post(
-            "/auth/login/", {"username": self.actors[actor].user.username, "password": LOGIN_VALUE},
+            "/auth/login/", {"email": enrolled(self.actors[actor].user.username), "password": LOGIN_VALUE},
             secure=True, content_type="application/json", HTTP_ORIGIN="https://testserver",
             HTTP_X_CSRFTOKEN=self.csrf(client),
         )
@@ -156,6 +157,9 @@ class IntakeCases(unittest.TestCase):
             self.assertEqual((version.maker_actor_id, version.maker_membership_id),
                              (self.actors["owner"].user_id, self.actors["owner"].pk))
             receipt = CommittedIntent.objects.select_related("audit").get(effect_id=version.pk)
+            from sign_in_fixture import assert_trade_evidence
+            assert_trade_evidence(self, upload, "document.upload", "O12", "initiate_document_upload")
+            assert_trade_evidence(self, version.pk, "document.version.commit", "O13", "commit_document_version")
             self.assertEqual((receipt.audit.decision, receipt.audit.resource_id), ("APPLIED", version.pk))
             grant = DocumentGrant.objects.get(organization_id=version.organization_id, revision=version.commit_revision)
             self.assertEqual((grant.fixture_id, grant.action), (fixture, rights.COMMIT))

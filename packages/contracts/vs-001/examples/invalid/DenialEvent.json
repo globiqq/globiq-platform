@@ -1,0 +1,178 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/authorization-evidence.schema.ts: DenialEventSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep04-072.v1.schema.json#/$defs/denialEvent"
+  ],
+  "cases": [
+    {
+      "id": "DenialEvent-001",
+      "value": {
+        "eventId": "77777777-7777-4777-8777-777777777777",
+        "correlationId": "88888888-8888-4888-8888-888888888888",
+        "recordedAt": "2026-12-25T10:00:00Z",
+        "category": "TENANT_SCOPE",
+        "outcome": "DENY",
+        "actor": {
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001"
+        },
+        "token": "x"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "DenialEvent-002",
+      "value": {
+        "eventId": "77777777-7777-4777-8777-777777777777",
+        "correlationId": "88888888-8888-4888-8888-888888888888",
+        "recordedAt": "2026-12-25T10:00:00Z",
+        "category": "TENANT_SCOPE",
+        "outcome": "DENY",
+        "actor": {
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001"
+        },
+        "resourceId": "99999999-9999-4999-8999-999999999999"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "DenialEvent-003",
+      "value": {
+        "eventId": "77777777-7777-4777-8777-777777777777",
+        "correlationId": "88888888-8888-4888-8888-888888888888",
+        "recordedAt": "2026-12-25T10:00:00Z",
+        "category": "TENANT_SCOPE",
+        "outcome": "DENY",
+        "actor": {
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001"
+        },
+        "email": "x"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "DenialEvent-004",
+      "value": {
+        "eventId": "77777777-7777-4777-8777-777777777777",
+        "correlationId": "88888888-8888-4888-8888-888888888888",
+        "recordedAt": "2026-12-25T10:00:00Z",
+        "category": "TENANT_SCOPE",
+        "outcome": "DENY",
+        "actor": {
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001"
+        },
+        "requestedOrganizationId": "99999999-9999-4999-8999-999999999999"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "DenialEvent-005",
+      "value": {
+        "eventId": "77777777-7777-4777-8777-777777777777",
+        "correlationId": "88888888-8888-4888-8888-888888888888",
+        "recordedAt": "2026-12-25T10:00:00Z",
+        "category": "TENANT_SCOPE",
+        "outcome": "DENY",
+        "actor": {
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001"
+        },
+        "rawPayload": {}
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "DenialEvent-006",
+      "value": {
+        "eventId": "77777777-7777-4777-8777-777777777777",
+        "correlationId": "88888888-8888-4888-8888-888888888888",
+        "recordedAt": "2026-12-25T10:00:00Z",
+        "category": "TENANT_SCOPE",
+        "outcome": "DENY",
+        "actor": {
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001"
+        },
+        "reason": "x"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "DenialEvent-007",
+      "value": {
+        "eventId": "77777777-7777-4777-8777-777777777777",
+        "correlationId": "88888888-8888-4888-8888-888888888888",
+        "recordedAt": "2026-12-25T10:00:00Z",
+        "category": "TENANT_SCOPE",
+        "outcome": "ALLOW",
+        "actor": {
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001"
+        }
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "DenialEvent-008",
+      "value": {
+        "eventId": "77777777-7777-4777-8777-777777777777",
+        "correlationId": "88888888-8888-4888-8888-888888888888",
+        "recordedAt": "2026-12-25T10:00:00Z",
+        "category": "OTHER",
+        "outcome": "DENY",
+        "actor": {
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001"
+        }
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "DenialEvent-009",
+      "value": {
+        "eventId": "77777777-7777-4777-8777-777777777777",
+        "correlationId": "88888888-8888-4888-8888-888888888888",
+        "recordedAt": "2026-12-25T10:00:00Z",
+        "category": "TENANT_SCOPE",
+        "outcome": "DENY",
+        "actor": {
+          "userId": 1042,
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "email": "x"
+        }
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    }
+  ]
+}

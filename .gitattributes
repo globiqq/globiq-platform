@@ -27,6 +27,9 @@
 # matched explicitly so a relocation keeps protection.
 **/source_baselines/** -text
 
+# --- Imported VS-001 contract package: CHECKSUMS.sha256 covers the raw bytes ---
+/packages/contracts/vs-001/** -text
+
 # --- WP-M4-02 governance records: GQ-02 qualifies raw file bytes ---
 # The disposable WP-M4-02 runner hashes these records from the working tree, so
 # their checked-out bytes must equal the committed blob on every platform.

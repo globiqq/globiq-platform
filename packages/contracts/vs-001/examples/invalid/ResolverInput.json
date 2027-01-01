@@ -1,0 +1,84 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/trusted-context.schema.ts: ResolverInputSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep04-061.v1.schema.json#/$defs/input"
+  ],
+  "cases": [
+    {
+      "id": "ResolverInput-001",
+      "value": {
+        "phase": "INITIAL",
+        "requiresQualifiedPerson": false,
+        "userId": 4
+      },
+      "tests": [
+        "us061.test.ts"
+      ]
+    },
+    {
+      "id": "ResolverInput-002",
+      "value": {
+        "phase": "INITIAL",
+        "requiresQualifiedPerson": false,
+        "adminGrant": true
+      },
+      "tests": [
+        "us061.test.ts"
+      ]
+    },
+    {
+      "id": "ResolverInput-003",
+      "value": {
+        "phase": "INITIAL",
+        "requiresQualifiedPerson": false,
+        "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001"
+      },
+      "tests": [
+        "us061.test.ts"
+      ]
+    },
+    {
+      "id": "ResolverInput-004",
+      "value": {
+        "phase": "INITIAL",
+        "requiresQualifiedPerson": false,
+        "role": "REVIEWER"
+      },
+      "tests": [
+        "us061.test.ts"
+      ]
+    },
+    {
+      "id": "ResolverInput-005",
+      "value": {
+        "phase": "INITIAL",
+        "requiresQualifiedPerson": false,
+        "expectedBinding": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "tests": [
+        "us061.test.ts"
+      ]
+    },
+    {
+      "id": "ResolverInput-006",
+      "value": {
+        "phase": "LATER",
+        "requiresQualifiedPerson": false
+      },
+      "tests": [
+        "us061.test.ts"
+      ]
+    },
+    {
+      "id": "ResolverInput-007",
+      "value": {
+        "phase": "INITIAL"
+      },
+      "tests": [
+        "us061.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    }
+  ]
+}

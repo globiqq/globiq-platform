@@ -1,0 +1,2111 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/authority-separation.schema.ts: AuthorityResultSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep04-063.v1.schema.json#/$defs/result"
+  ],
+  "cases": [
+    {
+      "id": "AuthorityResult-001",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-002",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-003",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-004",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-005",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-006",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-007",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-008",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ADMIN_GRANT_MATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-009",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-010",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-011",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-012",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-013",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "CONTEXT_DENIED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-014",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "UNREGISTERED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-015",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-016",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-017",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-018",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "UNREGISTERED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-019",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-020",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-021",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-022",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-023",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "ROLE_MISMATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-024",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-025",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-026",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-027",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-028",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "GRANT_REQUIRED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-029",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "DISABLED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-030",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "DISABLED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-031",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "DISABLED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-032",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "DISABLED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-033",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "DISABLED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-034",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-035",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-036",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-037",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-038",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "CONTEXT_UNKNOWN"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-039",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-040",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-041",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-042",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-043",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "OWNER_PATH_REQUIRED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-044",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-045",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-046",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-047",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-048",
+      "value": {
+        "outcome": "ELIGIBLE",
+        "reason": "POLICY_UNAVAILABLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-049",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-050",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-051",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-052",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-053",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ROLE_MATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-054",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-055",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-056",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-057",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-058",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ADMIN_GRANT_MATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-059",
+      "value": {
+        "outcome": "DENY",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-060",
+      "value": {
+        "outcome": "DENY",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-061",
+      "value": {
+        "outcome": "DENY",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-062",
+      "value": {
+        "outcome": "DENY",
+        "reason": "CONTEXT_DENIED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-063",
+      "value": {
+        "outcome": "DENY",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-064",
+      "value": {
+        "outcome": "DENY",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-065",
+      "value": {
+        "outcome": "DENY",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-066",
+      "value": {
+        "outcome": "DENY",
+        "reason": "UNREGISTERED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-067",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-068",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-069",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-070",
+      "value": {
+        "outcome": "DENY",
+        "reason": "ROLE_MISMATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-071",
+      "value": {
+        "outcome": "DENY",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-072",
+      "value": {
+        "outcome": "DENY",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-073",
+      "value": {
+        "outcome": "DENY",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-074",
+      "value": {
+        "outcome": "DENY",
+        "reason": "GRANT_REQUIRED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-075",
+      "value": {
+        "outcome": "DENY",
+        "reason": "DISABLED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-076",
+      "value": {
+        "outcome": "DENY",
+        "reason": "DISABLED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-077",
+      "value": {
+        "outcome": "DENY",
+        "reason": "DISABLED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-078",
+      "value": {
+        "outcome": "DENY",
+        "reason": "DISABLED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-079",
+      "value": {
+        "outcome": "DENY",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-080",
+      "value": {
+        "outcome": "DENY",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-081",
+      "value": {
+        "outcome": "DENY",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-082",
+      "value": {
+        "outcome": "DENY",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-083",
+      "value": {
+        "outcome": "DENY",
+        "reason": "CONTEXT_UNKNOWN"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-084",
+      "value": {
+        "outcome": "DENY",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-085",
+      "value": {
+        "outcome": "DENY",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-086",
+      "value": {
+        "outcome": "DENY",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-087",
+      "value": {
+        "outcome": "DENY",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-088",
+      "value": {
+        "outcome": "DENY",
+        "reason": "OWNER_PATH_REQUIRED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-089",
+      "value": {
+        "outcome": "DENY",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-090",
+      "value": {
+        "outcome": "DENY",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-091",
+      "value": {
+        "outcome": "DENY",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-092",
+      "value": {
+        "outcome": "DENY",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-093",
+      "value": {
+        "outcome": "DENY",
+        "reason": "POLICY_UNAVAILABLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-094",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-095",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-096",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-097",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-098",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ROLE_MATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-099",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-100",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-101",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-102",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-103",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ADMIN_GRANT_MATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-104",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-105",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-106",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-107",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-108",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "CONTEXT_DENIED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-109",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "UNREGISTERED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-110",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-111",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-112",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-113",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "UNREGISTERED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-114",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-115",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-116",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-117",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-118",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "ROLE_MISMATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-119",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-120",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-121",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-122",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-123",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "GRANT_REQUIRED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-124",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "DISABLED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-125",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "DISABLED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-126",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "DISABLED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-127",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "DISABLED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-128",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "DISABLED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-129",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-130",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-131",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-132",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "CONTEXT_UNKNOWN"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-133",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-134",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-135",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-136",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "OWNER_PATH_REQUIRED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-137",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-138",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-139",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-140",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "POLICY_UNAVAILABLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-141",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-142",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-143",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-144",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-145",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-146",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-147",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-148",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-149",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ADMIN_GRANT_MATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-150",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ADMIN_GRANT_MATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-151",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-152",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-153",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-154",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "CONTEXT_DENIED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-155",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "CONTEXT_DENIED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-156",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "UNREGISTERED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-157",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-158",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-159",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "UNREGISTERED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-160",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "UNREGISTERED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-161",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-162",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-163",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-164",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MISMATCH",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-165",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "ROLE_MISMATCH"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-166",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-167",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-168",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-169",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "GRANT_REQUIRED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-170",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "GRANT_REQUIRED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-171",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "DISABLED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-172",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "DISABLED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-173",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "DISABLED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-174",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "DISABLED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-175",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "DISABLED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-176",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-177",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-178",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-179",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "CONTEXT_UNKNOWN",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-180",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "CONTEXT_UNKNOWN"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-181",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-182",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-183",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-184",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "OWNER_PATH_REQUIRED",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-185",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "OWNER_PATH_REQUIRED"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-186",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": null
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-187",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "ADMIN_GRANT"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-188",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "OPERATIONAL_ROLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-189",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "POLICY_UNAVAILABLE",
+        "authorityBasis": "FOUNDER"
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    },
+    {
+      "id": "AuthorityResult-190",
+      "value": {
+        "outcome": "ALLOW",
+        "reason": "POLICY_UNAVAILABLE"
+      },
+      "tests": [
+        "us063.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "AuthorityResult-191",
+      "value": {
+        "outcome": "DENY",
+        "reason": "DISABLED",
+        "authorityBasis": null,
+        "actor": {}
+      },
+      "tests": [
+        "us063.test.ts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/session-binding.schema.ts: BindingSchema",
+  "checkedAgainst": [
+    "contracts/http/session-binding.v1.schema.json#",
+    "contracts/mixed/session-logout.v1.schema.json#/$defs/expectedBinding"
+  ],
+  "cases": [
+    {
+      "id": "Binding-001",
+      "value": "",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-002",
+      "value": "abc",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-003",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-004",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-005",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-006",
+      "value": " AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-007",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-008",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA, AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-009",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-010",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+",
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-011",
+      "value": null,
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-012",
+      "value": 42,
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Binding-013",
+      "value": [
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ],
+      "tests": [
+        "us073.test.ts"
+      ]
+    }
+  ]
+}

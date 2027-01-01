@@ -49,6 +49,8 @@ META_URL = f"/api/v1/trade-cases/{CASE}/documents/{DOC}/versions/{VER}/metadata"
 LINK_URL = (f"/api/v1/trade-cases/{CASE}/version-scope-links?invoice_document={INV_DOC}&invoice_version={INV_VER}"
             f"&packing_document={PK_DOC}&packing_version={PK_VER}")
 ALL_URLS = (DETAIL_URL, SUMMARY_URL, FINDING_URL, META_URL, LINK_URL)
+OPEN = (("detail", DETAIL_URL), ("summary", SUMMARY_URL), ("finding", FINDING_URL))
+NEUTRAL = {"error": {"code": "RESOURCE_NOT_AVAILABLE", "message": "This item is not available."}}
 
 # Exact shapes the existing services return (taken from the accepted O25/O26/O28 oracles and the O22/O31 code).
 DETAIL = {
@@ -148,7 +150,7 @@ class SelectorValidation(RouteTestCase):
     def test_query_parameters_are_rejected_on_routes_without_a_query(self):
         self.authenticated()
         started = self.use()
-        for url in (DETAIL_URL, SUMMARY_URL, FINDING_URL, META_URL):
+        for url in (DETAIL_URL, SUMMARY_URL, FINDING_URL):
             for query in ("?x=1", "?cursor=a", "?path=/etc/passwd", "?limit=1"):
                 self.assertEqual(self.get(url + query).status_code, 400, url + query)
         for mocked in started.values():
@@ -163,31 +165,32 @@ class SelectorValidation(RouteTestCase):
         for mocked in started.values():
             mocked.assert_not_called()
 
-    def test_link_route_requires_exactly_four_valid_distinct_identifiers(self):
-        self.authenticated()
-        started = self.use()
-        base = {"invoice_document": INV_DOC, "invoice_version": INV_VER, "packing_document": PK_DOC, "packing_version": PK_VER}
-        bad_queries = [
-            "", "?invoice_document=" + INV_DOC,
-            "?" + "&".join(f"{k}={v}" for k, v in {**base, "extra": "1"}.items()),
-            "?" + "&".join(f"{k}={v}" for k, v in {**base, "invoice_version": "not-a-uuid"}.items()),
-            "?" + "&".join(f"{k}={v}" for k, v in {**base, "invoice_version": "../../etc/passwd"}.items()),
-            "?" + "&".join(f"{k}={v}" for k, v in base.items()) + "&invoice_version=" + INV_VER,
-            "?" + "&".join(f"{k}={v}" for k, v in {**base, "packing_document": INV_DOC.upper() + "x"}.items()),
-        ]
-        for query in bad_queries:
-            self.assertEqual(self.get(f"/api/v1/trade-cases/{CASE}/version-scope-links{query}").status_code, 400, query)
-        started["link"].assert_not_called()
 
-    def test_link_route_passes_exact_typed_selectors_to_the_existing_service(self):
+class UnapprovedRoutes(RouteTestCase):
+    """The link state has no approved action and the version metadata no owner mapping. Their public paths stay closed."""
+
+    def test_a_signed_in_caller_gets_the_answer_of_a_missing_item_whatever_the_selectors_are(self):
         self.authenticated()
-        started = self.use(link=LINK)
-        self.assertEqual(self.get(LINK_URL).status_code, 200)
-        (request, pair), kwargs = started["link"].call_args
-        self.assertEqual(kwargs, {})
-        self.assertEqual(pair, link_services.Pair(UUID(CASE), UUID(INV_DOC), UUID(INV_VER), UUID(PK_DOC), UUID(PK_VER)))
-        self.assertTrue(all(type(v) is UUID for v in vars(pair).values()))
-        self.assertFalse(hasattr(request, "data"), "the original Django request, not the DRF wrapper, must be passed")
+        # The services would answer. A route that calls one of them would show it.
+        started = self.use(link=LINK, meta=META, finding=Denied())
+        missing = self.get(FINDING_URL)
+        self.assertEqual((missing.status_code, missing.json()), (404, NEUTRAL))
+        path = LINK_URL.split("?")[0]
+        for url in (META_URL, META_URL + "?x=1", META_URL.replace(VER, str(uuid4())), LINK_URL, path, path + "?invoice_document=x",
+                    LINK_URL + "&extra=1", LINK_URL + "&invoice_version=" + INV_VER, path.replace(CASE, str(uuid4()))):
+            with self.subTest(url=url):
+                reply = self.get(url)
+                self.assertEqual((reply.status_code, reply.content), (404, missing.content))
+                self.assertEqual({name: value for name, value in reply.items() if name != "Expires"},
+                                 {name: value for name, value in missing.items() if name != "Expires"})
+        started["link"].assert_not_called()
+        started["meta"].assert_not_called()
+
+    def test_the_routes_cannot_reach_the_internal_reads(self):
+        for name in ("link_services", "provenance"):
+            self.assertFalse(hasattr(views, name), name)
+        for view in (views.LinkStateView, views.VersionMetadataView):
+            self.assertIs(view.get, views.UnapprovedReadView.get)
 
 
 class DenialAndFailureMapping(RouteTestCase):
@@ -195,7 +198,7 @@ class DenialAndFailureMapping(RouteTestCase):
         """Wrong organization, wrong case, wrong role, wrong version, stale lineage and a missing grant all surface as one Denied."""
         self.authenticated()
         bodies = set()
-        for key, url in (("detail", DETAIL_URL), ("summary", SUMMARY_URL), ("finding", FINDING_URL), ("meta", META_URL), ("link", LINK_URL)):
+        for key, url in OPEN:
             for cause in ("wrong tenant", "wrong case", "wrong role", "stale or unknown version", "missing grant"):
                 self.use(**{key: Denied(cause)})
                 response = self.get(url)
@@ -207,7 +210,7 @@ class DenialAndFailureMapping(RouteTestCase):
     def test_unavailable_dependencies_are_a_neutral_503(self):
         self.authenticated()
         for exc in (Unavailable("Top-level PostgreSQL transaction required"), DatabaseError("connection refused: host=10.0.0.5")):
-            for key, url in (("detail", DETAIL_URL), ("finding", FINDING_URL), ("meta", META_URL), ("link", LINK_URL)):
+            for key, url in (("detail", DETAIL_URL), ("finding", FINDING_URL)):
                 self.use(**{key: exc})
                 response = self.get(url)
                 self.assertEqual(response.status_code, 503, (key, exc))
@@ -228,8 +231,7 @@ class ExactOutput(RouteTestCase):
     def test_successful_reads_return_exactly_the_allowlisted_fields(self):
         self.authenticated()
         cases = ((DETAIL_URL, "detail", DETAIL, projections.COMPARISON_DETAIL_KEYS), (SUMMARY_URL, "summary", SUMMARY, projections.SUMMARY_KEYS),
-                 (FINDING_URL, "finding", FINDING, projections.FINDING_KEYS), (META_URL, "meta", META, projections.METADATA_KEYS),
-                 (LINK_URL, "link", LINK, projections.LINK_KEYS))
+                 (FINDING_URL, "finding", FINDING, projections.FINDING_KEYS))
         for url, key, data, keys in cases:
             self.use(**{key: data})
             response = self.get(url)
@@ -246,22 +248,28 @@ class ExactOutput(RouteTestCase):
     def test_an_unexpected_extra_field_is_never_serialized(self):
         self.authenticated()
         leaks = {"detail": {**DETAIL, "audit_payload": {"actor": "x"}}, "summary": {**SUMMARY, "internal_note": "private"},
-                 "finding": {**FINDING, "reviewer_notes": "private"}, "meta": {**META, "storage_path": "/srv/private/doc.pdf"},
-                 "link": {**LINK, "attestation_digest": "x"}}
-        for (key, url) in (("detail", DETAIL_URL), ("summary", SUMMARY_URL), ("finding", FINDING_URL), ("meta", META_URL), ("link", LINK_URL)):
+                 "finding": {**FINDING, "reviewer_notes": "private"}}
+        for key, url in OPEN:
             self.use(**{key: leaks[key]})
             response = self.get(url)
             self.assertEqual(response.status_code, 503, key)
-            for secret in (b"audit_payload", b"internal_note", b"reviewer_notes", b"storage_path", b"/srv/private", b"attestation_digest", b"private"):
+            for secret in (b"audit_payload", b"internal_note", b"reviewer_notes", b"private"):
                 self.assertNotIn(secret, response.content)
+        for project, leak in ((projections.version_metadata, {**META, "storage_path": "/srv/private/doc.pdf"}),
+                              (projections.link_state, {**LINK, "attestation_digest": "x"})):
+            with self.assertRaises(Unavailable) as refused:
+                project(leak)
+            self.assertNotIn("private", str(refused.exception))
 
     def test_a_missing_field_is_rejected_not_filled_in(self):
         self.authenticated()
-        for key, url, data in (("detail", DETAIL_URL, DETAIL), ("finding", FINDING_URL, FINDING), ("meta", META_URL, META)):
+        for key, url, data in (("detail", DETAIL_URL, DETAIL), ("finding", FINDING_URL, FINDING)):
             partial = dict(data)
             partial.pop(next(iter(partial)))
             self.use(**{key: partial})
             self.assertEqual(self.get(url).status_code, 503, key)
+        with self.assertRaises(Unavailable):
+            projections.version_metadata({key: value for key, value in META.items() if key != "version_id"})
 
     def test_freshness_reliance_and_outcome_are_never_upgraded(self):
         """A historical outcome is not proof of current safety: anything but CURRENT freshness / UNKNOWN reliance is refused, not relabelled."""
@@ -283,15 +291,14 @@ class ExactOutput(RouteTestCase):
             self.assertEqual(self.get(FINDING_URL).status_code, 503, patch_)
 
     def test_a_link_is_only_ever_qualified(self):
-        self.authenticated()
+        self.assertEqual(projections.link_state(LINK), {**LINK, "reference": str(LINK["reference"])})
         for disposition in ("APPROVED", "VERIFIED", "PENDING", None):
-            self.use(link={**LINK, "disposition": disposition})
-            self.assertEqual(self.get(LINK_URL).status_code, 503, disposition)
+            with self.subTest(disposition=disposition), self.assertRaises(Unavailable):
+                projections.link_state({**LINK, "disposition": disposition})
 
     def test_metadata_exposes_no_path_bytes_or_locator(self):
-        self.authenticated()
-        self.use(meta=META)
-        body = self.get(META_URL).json()
+        body = projections.version_metadata(META)
+        self.assertEqual(body, META)
         for forbidden in ("path", "bytes", "locator", "storage", "digest", "content", "source"):
             self.assertFalse([k for k in body if forbidden in k.lower()], forbidden)
 
@@ -300,8 +307,7 @@ class ReadOnlyBehaviour(RouteTestCase):
     def test_reads_use_no_database_and_call_each_service_exactly_once_with_the_django_request(self):
         """SimpleTestCase forbids queries, so success here also proves the routes themselves never touch the database."""
         self.authenticated()
-        for key, url, data in (("detail", DETAIL_URL, DETAIL), ("summary", SUMMARY_URL, SUMMARY), ("finding", FINDING_URL, FINDING),
-                               ("meta", META_URL, META), ("link", LINK_URL, LINK)):
+        for key, url, data in (("detail", DETAIL_URL, DETAIL), ("summary", SUMMARY_URL, SUMMARY), ("finding", FINDING_URL, FINDING)):
             started = self.use(**{key: data})
             self.assertEqual(self.get(url).status_code, 200)
             started[key].assert_called_once()

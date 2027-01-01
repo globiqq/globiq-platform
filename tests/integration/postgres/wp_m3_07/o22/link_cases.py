@@ -9,6 +9,7 @@ from uuid import uuid4
 from django.db import DatabaseError, connection, connections, transaction
 
 from scope_review_cases import ScopeReviewCases
+from sign_in_fixture import answer_lost, enter, evidence_count, twice_at_once
 from globiq.capabilities.trade_execution.cases.services import UnresolvedIntent
 from globiq.capabilities.trade_execution.documents.scope_review_models import ScopeReviewCoverage
 from globiq.capabilities.trade_execution.links import services
@@ -72,6 +73,26 @@ class LinkCases(ScopeReviewCases):
         return (VersionScopeLink.objects.filter(organization_id=self.scope[0]).count(), audit.count(),
                 CommittedIntent.objects.filter(audit__in=audit).count())
 
+    def kept_evidence(self):
+        return evidence_count(self.scope[0], "review.link.confirm")
+
+    def test_lost_answer_is_reconciled(self):
+        self.prepare_pair()
+        key = str(uuid4())
+        with answer_lost(services), self.assertRaises(Unavailable):
+            self.link(key=key)
+        self.assertEqual((self.totals(), self.kept_evidence()), ((1, 1, 1), 1))
+        self.assertIsNone(self.link(key=key, reconcile_only=True))
+        self.assertIsNone(self.link(key=key))
+        self.assertEqual((self.totals(), self.kept_evidence()), ((1, 1, 1), 1))
+
+    def test_concurrent_identical_confirmations_have_one_effect(self):
+        self.prepare_pair()
+        requests, key = (self.request, self.ex.source.request("reviewer")), str(uuid4())
+        self.assertEqual(twice_at_once(self, services, *(
+            lambda request=request: self.link(request=request, key=key) for request in requests)), (None, None))
+        self.assertEqual((self.totals(), self.kept_evidence()), ((1, 1, 1), 1))
+
     def rejected(self, **args):
         before = self.totals()
         with self.assertRaises(Denied):
@@ -87,6 +108,8 @@ class LinkCases(ScopeReviewCases):
         self.assertIsNone(self.link(key=key, reconcile_only=True))
         self.assertEqual(self.totals(), (1, 1, 1))
         response = services.read(self.request, self.pair)
+        from sign_in_fixture import assert_trade_evidence
+        assert_trade_evidence(self, response["reference"], "review.link.confirm", "O22", "confirm_version_scope_link")
         self.assertEqual(response, {"reference": VersionScopeLink.objects.get(organization_id=self.scope[0]).pk,
                                    "revision": 1, "disposition": "QUALIFIED"})
         original = self.grants["LINK_READ"]
@@ -205,15 +228,16 @@ class LinkCases(ScopeReviewCases):
         self.prepare_pair()
         actor = self.grants["O22"].actor.actor_id
         table = VersionScopeLink._meta.db_table
-        for t in (table, "identity_auditdecisionrecord", "identity_committedintent"):
+        for t, person in ((table, "actor_id"), ("identity_auditdecisionrecord", "actor_id"),
+                          ("identity_committedintent", "actor_id"), ("identity_authorizationevidence", "user_id")):
             with connections["custody"].cursor() as cur:
-                cur.execute(f"ALTER TABLE {t} ADD CONSTRAINT link_test_failure CHECK (actor_id <> {int(actor)}) NOT VALID")
+                cur.execute(f"ALTER TABLE {t} ADD CONSTRAINT link_test_failure CHECK ({person} <> {int(actor)}) NOT VALID")
             try:
                 with self.assertRaises(Unavailable) as err:
                     self.link()
                 db_error = err.exception.__context__.__cause__
                 self.assertEqual((db_error.sqlstate, db_error.diag.constraint_name), ("23514", "link_test_failure"))
-                self.assertEqual(self.totals(), (0, 0, 0))
+                self.assertEqual((self.totals(), self.kept_evidence()), ((0, 0, 0), 0))
             finally:
                 with connections["custody"].cursor() as cur:
                     cur.execute(f"ALTER TABLE {t} DROP CONSTRAINT link_test_failure")
@@ -327,6 +351,7 @@ class LinkCases(ScopeReviewCases):
             with ThreadPoolExecutor(max_workers=1) as pool:
                 with transaction.atomic():
                     users_locked(*actors)
+                    enter(self.scope[0])
                     locked_org(self.scope[0])
                     with connection.cursor() as cur:
                         cur.execute("SELECT pg_backend_pid()")

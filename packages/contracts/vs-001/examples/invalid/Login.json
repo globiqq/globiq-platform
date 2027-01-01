@@ -1,0 +1,360 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/session.schema.ts: LoginSchema",
+  "checkedAgainst": [
+    "contracts/http/ic-ep01-session.v3.schema.json#/$defs/login"
+  ],
+  "cases": [
+    {
+      "id": "Login-001",
+      "value": {
+        "email": "",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-002",
+      "value": {
+        "email": "a@",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-003",
+      "value": {
+        "email": "a@@b.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-004",
+      "value": {
+        "email": "sara",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-005",
+      "value": {
+        "email": "a b@example.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-006",
+      "value": {
+        "email": "a..b@example.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-007",
+      "value": {
+        "email": ".a@example.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-008",
+      "value": {
+        "email": "a@-test.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-009",
+      "value": {
+        "email": "a@test-.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-010",
+      "value": {
+        "email": "sara@example.com\n",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-011",
+      "value": {
+        "email": "sara@example.com\t",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-012",
+      "value": {
+        "email": "a@local",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-013",
+      "value": {
+        "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@a.co",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-014",
+      "value": {
+        "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-015",
+      "value": {
+        "email": "Δ@example.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-016",
+      "value": {
+        "email": "sara@exämple.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-017",
+      "value": {
+        "email": " sara@example.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-018",
+      "value": {
+        "email": "sara@example.com ",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-019",
+      "value": {
+        "email": "\"sara\"@example.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-020",
+      "value": {
+        "email": "sara@[127.0.0.1]",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-021",
+      "value": {},
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-022",
+      "value": {
+        "username": "sara",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts",
+        "us001.test.ts"
+      ]
+    },
+    {
+      "id": "Login-023",
+      "value": {
+        "email": "sara@example.com",
+        "password": "fixture-only",
+        "username": "sara@example.com"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-024",
+      "value": {
+        "identifier": "sara@example.com",
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-025",
+      "value": {
+        "email": "sara@example.com",
+        "password": "fixture-only",
+        "remember": true
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-026",
+      "value": {
+        "email": "sara@example.com",
+        "password": "fixture-only",
+        "emailKey": "sara@example.com"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-027",
+      "value": {
+        "email": "sara@example.com"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-028",
+      "value": {
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-029",
+      "value": {
+        "email": null,
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-030",
+      "value": {
+        "email": 5,
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-031",
+      "value": {
+        "email": [
+          "sara@example.com"
+        ],
+        "password": "fixture-only"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-032",
+      "value": {
+        "email": "sara@example.com",
+        "password": ""
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-033",
+      "value": {
+        "email": "sara@example.com",
+        "password": null
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-034",
+      "value": {
+        "email": "sara@example.com",
+        "password": 5
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Login-035",
+      "value": {
+        "email": "sara@example.com",
+        "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    }
+  ]
+}

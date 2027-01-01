@@ -1,0 +1,89 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/session.schema.ts: SessionSchema",
+  "checkedAgainst": [
+    "contracts/http/ic-ep01-session.v3.schema.json#/$defs/session"
+  ],
+  "cases": [
+    {
+      "id": "Session-001",
+      "value": {
+        "userId": 0
+      },
+      "tests": [
+        "session-contract.test.ts",
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Session-002",
+      "value": {
+        "userId": "1042"
+      },
+      "tests": [
+        "session-contract.test.ts",
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Session-003",
+      "value": {
+        "userId": 1.5
+      },
+      "tests": [
+        "session-contract.test.ts",
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Session-004",
+      "value": {
+        "userId": 1042,
+        "email": "sara@example.com"
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Session-005",
+      "value": {
+        "userId": 9007199254740992
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Session-006",
+      "value": {
+        "userId": 1042,
+        "role": "ADMIN"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Session-007",
+      "value": {},
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Session-008",
+      "value": null,
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Session-009",
+      "value": [],
+      "tests": [
+        "us073.test.ts"
+      ]
+    }
+  ]
+}

@@ -1,46 +1,41 @@
 """Read-only reviewer routes (Stage 09 Phase 03). GET only; no new authority, persistence, audit or write path.
 
-Each route validates its selectors strictly, calls ONE existing authoritative read service with the original Django request, and returns
-the result through an exact allowlist (`projections`). Authorization, organization and case scope, role, exact-version scope, recipient
+Three routes validate their selectors strictly, call ONE existing authoritative read service with the original Django request, and return
+the result through an exact allowlist (`projections`). Two more paths have no approved public contract and always refuse (`UnapprovedReadView`). Authorization, organization and case scope, role, exact-version scope, recipient
 disclosure, freshness and reliance guards are all enforced by those existing services and are not re-implemented, widened or bypassed
 here. Any denial (unauthenticated session, wrong organization, wrong case, wrong role, unknown or stale selector, missing grant) is the
 same neutral 404; an unavailable dependency is 503. A route never names, hints at or confirms the existence of a resource it does not
 disclose.
 """
 
-from uuid import UUID
-
 from django.db import DatabaseError
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
-from rest_framework.views import APIView
 
 from ....platform.audit.intents import positive_revision
 from ....platform.audit.services import Unavailable
+from ....platform.authorization.denial import HIDDEN_RESOURCE, SAFE_OUTAGE
+from ....platform.authorization.http import OwnerView, answer
 from ....platform.identity.membership.services import Denied
 from ..comparison import projection_queries
-from ..documents import provenance
 from ..findings import services as finding_services
-from ..links import services as link_services
 from . import projections
-
-LINK_QUERY = ("invoice_document", "invoice_version", "packing_document", "packing_version")
 
 
 @method_decorator(never_cache, name="dispatch")
-class ReviewerReadView(APIView):
+class ReviewerReadView(OwnerView):
     """GET only. HEAD, OPTIONS and every write method are rejected before any service is called."""
 
     http_method_names = ["get"]
 
-    def handle_exception(self, exc):
+    def declared(self, exc):
         if isinstance(exc, Denied):
-            return Response({"detail": "Review information unavailable."}, status=404)
+            return answer(HIDDEN_RESOURCE, "Review information unavailable.")
         if isinstance(exc, (Unavailable, DatabaseError)):
-            return Response({"detail": "Review information temporarily unavailable."}, status=503)
-        return super().handle_exception(exc)
+            return answer(SAFE_OUTAGE, "Review information temporarily unavailable.")
+        return super().declared(exc)
 
     @staticmethod
     def no_query(request):
@@ -84,30 +79,21 @@ class FindingView(ReviewerReadView):
         return Response(projections.finding(data))
 
 
-class VersionMetadataView(ReviewerReadView):
-    """O31 read: rights-filtered metadata of one exact document version; never document bytes, paths or evidence locators."""
+class UnapprovedReadView(ReviewerReadView):
+    """A registered path whose public read has no approved owner contract.
 
-    def get(self, request, case_id, document_id, version_id):
-        self.no_query(request)
-        data = provenance.metadata(request._request, case_id=case_id, document_id=document_id, version_id=version_id)
-        return Response(projections.version_metadata(data))
+    A signed-in caller always gets the neutral 404 of a missing item: no selector is parsed, no service is called and
+    nothing is looked up, so neither a role nor a grant opens it. The internal owner read keeps its own guards. A route
+    may call it again only after its action and data path are approved in the contract.
+    """
+
+    def get(self, request, **selectors):
+        raise Denied
 
 
-class LinkStateView(ReviewerReadView):
-    """O22 read: whether the exact invoice/packing version pair has a qualified independent link."""
+class VersionMetadataView(UnapprovedReadView):
+    """O14 metadata of one exact document version. It needs an EP-09 action mapping and a storage-path decision."""
 
-    def get(self, request, case_id):
-        query = request.query_params
-        if set(query) != set(LINK_QUERY) or any(len(v) != 1 for _, v in query.lists()):
-            raise ValidationError("Invalid review read request.")
-        ids = {}
-        for key in LINK_QUERY:
-            raw = query.get(key)
-            if len(raw) != 36:
-                raise ValidationError("Invalid review read request.")
-            try:
-                ids[key] = UUID(raw)
-            except ValueError:
-                raise ValidationError("Invalid review read request.") from None
-        pair = link_services.Pair(case_id, ids["invoice_document"], ids["invoice_version"], ids["packing_document"], ids["packing_version"])
-        return Response(projections.link_state(link_services.read(request._request, pair)))
+
+class LinkStateView(UnapprovedReadView):
+    """The state of one exact version link (internally `links.services.read`). No approved action names this read."""

@@ -1,0 +1,314 @@
+{
+  "note": "The seven scope decisions of the product owner. text is the approved wording. facts are details from SynQ and from the audited product record, and they are not approved wording. No HTTP operation, wire contract, contract version or registry row changed with them.",
+  "approvedOn": "2026-12-30",
+  "commit": "6e2c073ff24d57ede8c8aa345e40d26eeadd9642",
+  "decisions": [
+    {
+      "id": "RD-VS001-04",
+      "givenAs": "D1",
+      "title": "The public read of a link state stays denied",
+      "status": "approved",
+      "lane": "scope",
+      "text": "Public link-state read remains denied with the approved neutral 404; preserve its internal service and existing authentication checks. Any future public route requires an approved action and owner contract.",
+      "facts": {
+        "Answer": "After verified session authentication and the authenticated-caller guard, a valid GET returns 404 RESOURCE_NOT_AVAILABLE (This item is not available.). No selector is parsed or owner service called. Without a valid session: 401 AUTHENTICATION_REQUIRED (Please sign in again.), WWW-Authenticate: Session",
+        "Registry": "No action names this read. review.link.confirm is a different operation and does not cover it"
+      },
+      "until": "An approved action and an owner contract",
+      "stories": {
+        "US-062": [
+          "BR-EP04-US062-01",
+          "AC-EP04-062-07"
+        ],
+        "US-071": [
+          "AC-EP04-071-04"
+        ]
+      }
+    },
+    {
+      "id": "RD-VS001-05",
+      "givenAs": "D2",
+      "title": "The public read of version metadata stays denied",
+      "status": "approved",
+      "lane": "scope",
+      "text": "Version metadata public read remains denied. EP-09 must establish the exact owner action and storage-path requirements before enabling it. Do not invent a mapping.",
+      "facts": {
+        "Answer": "The same authenticated GET refusal: 404 RESOURCE_NOT_AVAILABLE; no selector or service lookup. Invalid or absent session: 401 AUTHENTICATION_REQUIRED with WWW-Authenticate: Session",
+        "Registry": "No mapping exists. document.history.read and document.source.preview are other actions and are not used in its place",
+        "Path": "STORAGE stays closed in VS-001. EP-09 decides whether this read needs it"
+      },
+      "until": "EP-09 names the exact action and the storage-path requirements",
+      "stories": {
+        "US-062": [
+          "EP-09",
+          "BR-EP04-US062-01",
+          "AC-EP04-062-07"
+        ],
+        "US-065": [
+          "EP-09",
+          "BR-EP04-US065-10",
+          "AC-EP04-065-05"
+        ],
+        "US-071": [
+          "EP-09",
+          "AC-EP04-071-04"
+        ]
+      }
+    },
+    {
+      "id": "RD-VS001-06",
+      "givenAs": "D3",
+      "title": "Administrative lists move to their EP-03 stories",
+      "status": "approved",
+      "lane": "scope",
+      "text": "Move the administrative member/invitation/history list requirement (AC-EP04-063-16) to the appropriate EP-03 owner stories. Preserve its original ID and traceability. Explicitly record the approved scope amendment; never mark it passed or silently delete it.",
+      "facts": {
+        "Receives it": "US-049 for the member list, US-051 for the invitations, US-058 for the history",
+        "Why these three": "The registry already names them as the owners of membership.list, membership.invitation.list and membership.audit.read. The product owner explicitly confirmed these three receiving stories in the final alignment audit on 2026-12-31. The original D3 wording remains unchanged",
+        "State": "Unfulfilled. It is neither passed nor waived",
+        "What stays in US-063": "The field allowlist of BR-EP04-US063-07 stays a constraint that the three stories inherit",
+        "Count": "188 criteria are traced: 187 in the acceptance of VS-001, and this one transferred"
+      },
+      "until": "The three EP-03 stories meet it with their own contracts",
+      "stories": {
+        "US-063": [
+          "US-049",
+          "US-051",
+          "US-058",
+          "AC-EP04-063-16",
+          "BR-EP04-US063-07"
+        ]
+      }
+    },
+    {
+      "id": "RD-VS001-07",
+      "givenAs": "D4",
+      "title": "Reactivation of a suspended member stays blocked",
+      "status": "approved",
+      "lane": "scope",
+      "text": "Reactivation of suspended membership remains blocked until an approved US-054 owner contract. Preserve the existing state machine and authority restrictions.",
+      "facts": {
+        "Registry": "membership.reactivate stays registered for an Admin Grant. ELIGIBLE is not ALLOW: its audit row says OWNER_CONTRACT_REQUIRED, so no effect can follow",
+        "Consequence": "Ordinary role change, suspension and removal require another ACTIVE non-admin target. US-054 owns the blocked reactivation; US-055 owns the unresolved direct removal of a SUSPENDED member. Neither an ordinary removal nor a re-invitation bypass is granted"
+      },
+      "until": "An approved owner contract of US-054; US-055 must separately resolve suspended-member removal",
+      "stories": {
+        "US-063": [
+          "US-054",
+          "BR-EP04-US063-04"
+        ],
+        "US-072": [
+          "US-054",
+          "AC-EP04-072-15"
+        ]
+      }
+    },
+    {
+      "id": "RD-VS001-08",
+      "givenAs": "D5",
+      "title": "Django's native psycopg pool, with its operational qualification",
+      "status": "approved",
+      "lane": "final",
+      "text": "Record the approved native Django psycopg pooling approach and its operational qualification requirements, while preserving tenant-proof and RLS guarantees.",
+      "facts": {
+        "Approach": "The native pool of Django for psycopg, inside each application process. PgBouncer is not used",
+        "Tenant guarantee": "The signed proof still belongs to one transaction on one connection. Nothing about a tenant is kept in a database session: no SET without LOCAL, and no session advisory lock",
+        "Exhausted pool": "A request that gets no connection in time is an outage, and never a refusal or a permission",
+        "Values at the audited revision": "1 to 8 connections for each process and 5 seconds to wait for one. These are settings of the implementation that still need qualification, and not limits of a contract",
+        "To qualify: capacity": "The total over all processes stays below the connection limit of the server",
+        "To qualify: configuration": "Every deployment uses the pooled settings",
+        "To qualify: time": "A protected transaction, with all its waits, ends inside the lifetime of its proof, which is 60 seconds at the audited revision",
+        "To qualify: dependency": "The maintainer reviews the pinned lock file of the pool package",
+        "To qualify: isolation": "RLS-06 on the real pool in the integrated environment"
+      },
+      "until": "The operational qualification above, which is NOT_RUN",
+      "stories": {
+        "US-065": [
+          "RD-US065-01",
+          "BR-EP04-US065-07",
+          "BR-EP04-US065-08",
+          "AC-EP04-065-18"
+        ]
+      }
+    },
+    {
+      "id": "RD-VS001-09",
+      "givenAs": "D6",
+      "title": "Ten internal operations, closed and synthetic only",
+      "status": "approved",
+      "lane": "scope",
+      "text": "Record the exact ten-operation closed synthetic-only inventory from the audited closure. Internal synthetic operations are not public capabilities or granted runtime authority. Preserve US-070 worker boundaries.",
+      "facts": {
+        "The ten": "Authorization port (authorization.port.read); Comparison run qualification (comparison.run.qualify); Extraction processing (extraction.process); Field-review read (review.field.read); Link read (link.read); Reliance qualification (O35) (reliance.qualify); Scope review (review.scope.confirm); Source read (document.source.internal.read); Storage lifecycle (document.storage.lifecycle); Version metadata (document.version.metadata.read)",
+        "Runtime provenance": "The pinned runtime guard enumeration and all ten owner call sites agree exactly. The implementation-level evidence stays in the local audit record",
+        "Limits": "The runtime guard refuses these unless the synthetic setting is exactly true. No route may start one, and a new name needs an approved action in the registry",
+        "Not conforming, on purpose": "They get the trusted context and retain owner guards: no registry eligibility, issued action-bound tenant scope or authorization evidence obligation. Transaction-local tenant proof may still be installed by the runtime guard; it is not an issued action scope. This is a bounded exception for synthetic work, and not a way to satisfy US-062, US-065 or US-072",
+        "Workers": "Extraction processing and the storage lifecycle give a worker no authority. US-070 still owns it"
+      },
+      "until": "An owner contract for each one before any wider use",
+      "stories": {
+        "US-062": [
+          "BR-EP04-US062-01",
+          "AC-EP04-062-07",
+          "US-070"
+        ],
+        "US-065": [
+          "US-070",
+          "BR-EP04-US065-10"
+        ],
+        "US-072": [
+          "US-070",
+          "AC-EP04-072-17"
+        ]
+      }
+    },
+    {
+      "id": "RD-VS001-10",
+      "givenAs": "D7",
+      "title": "Organization creation and invitation acceptance are trusted entry workflows",
+      "status": "approved",
+      "lane": "scope",
+      "text": "O01 organization creation and O03 invitation acceptance remain separate trusted-entry workflows, using their own verified identity/enrollment/invitation authority and atomic membership events. Do not fabricate membership-based authorization evidence or preapprove public onboarding.",
+      "facts": {
+        "O01, Organization creation": "Verified identity and the enrollment of the founder. Owned by US-005",
+        "O03, Invitation acceptance": "Verified identity and the invitation. Owned by US-006",
+        "Record": "One membership event commits with the effect, or neither is kept. No IC-EP04-072 record is written or claimed",
+        "Registry": "Neither workflow is authorized through the registry. Invitation acceptance has no row. The related row of organization creation, organization.founder.bootstrap, is registered only to keep it closed: DENY for everyone who calls it",
+        "Public onboarding": "Not approved here. It stays with US-002 and its epic"
+      },
+      "until": "A separate approval for any public onboarding",
+      "stories": {
+        "US-063": [
+          "US-005",
+          "US-006",
+          "BR-EP04-US063-06",
+          "AC-EP04-063-14"
+        ],
+        "US-072": [
+          "US-005",
+          "US-006",
+          "AC-EP04-072-15"
+        ]
+      }
+    }
+  ],
+  "transfers": [
+    {
+      "criterionId": "AC-EP04-063-16",
+      "from": "US-063",
+      "decisionId": "RD-VS001-06",
+      "state": "TRANSFERRED_UNFULFILLED",
+      "scenarios": [
+        "QA-EP04-063-25",
+        "QA-EP04-063-26"
+      ],
+      "to": [
+        {
+          "storyId": "US-049",
+          "action": "membership.list",
+          "part": "The member list: permitted fields, page size, scoped cursor, and no removed members in the ordinary list"
+        },
+        {
+          "storyId": "US-051",
+          "action": "membership.invitation.list",
+          "part": "The invitation list: permitted fields and page size, and never a token"
+        },
+        {
+          "storyId": "US-058",
+          "action": "membership.audit.read",
+          "part": "The membership history: permitted fields and page size, inside one organization"
+        }
+      ],
+      "receiversConfirmed": true,
+      "receiversNote": "Explicitly confirmed by the product owner on 2026-12-31: US-049, US-051, US-058. Requirement remains unfulfilled.",
+      "receiversConfirmedOn": "2026-12-31"
+    }
+  ],
+  "internalOperations": {
+    "status": "CLOSED_SYNTHETIC_ONLY",
+    "publicCapability": false,
+    "runtimeAuthorityGranted": false,
+    "workerAuthority": "Not granted. US-070 owns it",
+    "operations": [
+      {
+        "code": "authorization.port.read",
+        "name": "Authorization port"
+      },
+      {
+        "code": "comparison.run.qualify",
+        "name": "Comparison run qualification"
+      },
+      {
+        "code": "extraction.process",
+        "name": "Extraction processing"
+      },
+      {
+        "code": "review.field.read",
+        "name": "Field-review read"
+      },
+      {
+        "code": "link.read",
+        "name": "Link read"
+      },
+      {
+        "code": "reliance.qualify",
+        "name": "Reliance qualification (O35)"
+      },
+      {
+        "code": "review.scope.confirm",
+        "name": "Scope review"
+      },
+      {
+        "code": "document.source.internal.read",
+        "name": "Source read"
+      },
+      {
+        "code": "document.storage.lifecycle",
+        "name": "Storage lifecycle"
+      },
+      {
+        "code": "document.version.metadata.read",
+        "name": "Version metadata"
+      }
+    ]
+  },
+  "trustedEntryWorkflows": [
+    {
+      "operation": "O01",
+      "name": "Organization creation",
+      "story": "US-005",
+      "authority": "Verified identity and the enrollment of the founder",
+      "registryRow": "organization.founder.bootstrap, closed to everyone",
+      "authorizedThroughRegistry": false,
+      "authorizationEvidence": "NOT_CLAIMED",
+      "record": "One membership event, committed with the effect"
+    },
+    {
+      "operation": "O03",
+      "name": "Invitation acceptance",
+      "story": "US-006",
+      "authority": "Verified identity and the invitation",
+      "registryRow": null,
+      "authorizedThroughRegistry": false,
+      "authorizationEvidence": "NOT_CLAIMED",
+      "record": "One membership event, committed with the effect"
+    }
+  ],
+  "criteriaCount": {
+    "traced": 188,
+    "inVs001Acceptance": 187,
+    "transferredUnfulfilled": 1
+  },
+  "lifecycleOwnerRequirements": [
+    {
+      "story": "US-054",
+      "state": "BLOCKED",
+      "requirement": "Approved owner contract for reactivation; no implicit grant restoration"
+    },
+    {
+      "story": "US-055",
+      "state": "UNRESOLVED_NOT_RUN",
+      "requirement": "Resolve direct removal of suspended membership; ordinary removal requires another ACTIVE non-admin target; no bypass"
+    }
+  ]
+}

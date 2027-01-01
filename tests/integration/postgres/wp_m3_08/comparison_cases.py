@@ -150,6 +150,8 @@ class ComparisonCases(LinkCases):
         self.ex.version("IV-02", document=run.invoice_document_id)
         # O36 derives freshness inside an owning PostgreSQL transaction (WP-M4-01).
         with transaction.atomic():
+            from sign_in_fixture import enter
+            enter(run.organization_id)
             stale = services.project(run)
         oracle = json.loads((self.fixture_dir / "scenarios.json").read_text(encoding="utf-8"))
         s3 = next(row for row in oracle["scenarios"] if row["id"] == "S3")["expected"]
@@ -246,6 +248,22 @@ class ComparisonCases(LinkCases):
     def test_audit_failure_rolls_back_comparison(self):
         link = self.linked_pair()
         before = self.totals()
+        # Authority can expire during the sequence wait or during the audit.
+        original = services._qualified_context
+        for cutoff in (3, 4):
+            calls = 0
+
+            def expire(*args, **kwargs):
+                nonlocal calls
+                calls += 1
+                if calls == cutoff:
+                    raise Denied
+                return original(*args, **kwargs)
+
+            with patch.object(services, "_qualified_context", side_effect=expire), self.assertRaises(Denied):
+                self.run_comparison(link)
+            self.assertEqual(calls, cutoff)
+            self.assertEqual(self.totals(), before)
         with patch.object(services, "record_applied", side_effect=RuntimeError("injected audit failure")):
             with self.assertRaises(RuntimeError):
                 self.run_comparison(link)

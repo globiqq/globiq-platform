@@ -1,0 +1,451 @@
+{
+  "contract": "IC-EP04-065",
+  "version": "1.0.0",
+  "slice": "VS-001",
+  "default": "DENY",
+  "paths": [
+    {
+      "path": "DATABASE_READ",
+      "status": "DEFINED_OWNER_GUARDS_REQUIRED",
+      "owner": "Owning domain"
+    },
+    {
+      "path": "DATABASE_WRITE",
+      "status": "DEFINED_OWNER_GUARDS_REQUIRED",
+      "owner": "Owning domain"
+    },
+    {
+      "path": "RELATIONSHIP",
+      "status": "DEFINED_OWNER_GUARDS_REQUIRED",
+      "owner": "Owning domain"
+    },
+    {
+      "path": "CACHE",
+      "status": "DISABLED_IN_VS001",
+      "owner": "Platform"
+    },
+    {
+      "path": "STORAGE",
+      "status": "DISABLED_IN_VS001",
+      "owner": "EP-09"
+    },
+    {
+      "path": "SEARCH",
+      "status": "DISABLED_IN_VS001",
+      "owner": "EP-07"
+    },
+    {
+      "path": "AI_RETRIEVAL",
+      "status": "DISABLED_IN_VS001",
+      "owner": "EP-13 for the assistant, EP-10 for extraction"
+    },
+    {
+      "path": "JOB_DISPATCH",
+      "status": "DISABLED_IN_VS001",
+      "owner": "US-070 and owning domain"
+    },
+    {
+      "path": "AUDIT",
+      "status": "DEFINED_OWNER_GUARDS_REQUIRED",
+      "owner": "Owning domain"
+    },
+    {
+      "path": "NOTIFICATION",
+      "status": "DISABLED_IN_VS001",
+      "owner": "Delivery owner"
+    }
+  ],
+  "actions": [
+    {
+      "action": "comparison.lifecycle.read",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "case.list",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "case.create",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "case.open",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "document.history.read",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "document.upload",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT",
+        "STORAGE"
+      ]
+    },
+    {
+      "action": "document.version.commit",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT",
+        "STORAGE"
+      ]
+    },
+    {
+      "action": "document.version.replace",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT",
+        "STORAGE"
+      ]
+    },
+    {
+      "action": "document.source.preview",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "STORAGE"
+      ]
+    },
+    {
+      "action": "provenance.amendment.submit",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "extraction.request",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT",
+        "JOB_DISPATCH"
+      ]
+    },
+    {
+      "action": "extraction.status.read",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "extraction.candidate.read",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "extraction.evidence.read",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "correction.propose",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "comparison.request",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT",
+        "JOB_DISPATCH"
+      ]
+    },
+    {
+      "action": "comparison.recheck",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT",
+        "JOB_DISPATCH"
+      ]
+    },
+    {
+      "action": "comparison.detail.read",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "comparison.outcome.read",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "finding.detail.read",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "review.field.decide",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "review.version.qualify",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "review.link.confirm",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "finding.disposition.record",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "provenance.amendment.qualify",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "review.hold.resolve",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "review.requalify",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "review.generic",
+      "allowedPaths": []
+    },
+    {
+      "action": "membership.invite",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT",
+        "NOTIFICATION"
+      ]
+    },
+    {
+      "action": "document.source.download",
+      "allowedPaths": []
+    },
+    {
+      "action": "comparison.export",
+      "allowedPaths": []
+    },
+    {
+      "action": "finding.share",
+      "allowedPaths": []
+    },
+    {
+      "action": "shipment.certify",
+      "allowedPaths": []
+    },
+    {
+      "action": "maker.history.overwrite",
+      "allowedPaths": []
+    },
+    {
+      "action": "comparison.autoRerun",
+      "allowedPaths": []
+    },
+    {
+      "action": "pilot.realDocument.review",
+      "allowedPaths": []
+    },
+    {
+      "action": "organization.profile.update",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "membership.list",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "membership.invitation.list",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "membership.invitation.revoke",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "membership.role.change",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "membership.suspend",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "membership.reactivate",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "membership.remove",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT"
+      ]
+    },
+    {
+      "action": "membership.reenroll.invite",
+      "allowedPaths": [
+        "DATABASE_READ",
+        "DATABASE_WRITE",
+        "RELATIONSHIP",
+        "AUDIT",
+        "NOTIFICATION"
+      ]
+    },
+    {
+      "action": "membership.audit.read",
+      "allowedPaths": [
+        "DATABASE_READ"
+      ]
+    },
+    {
+      "action": "membership.role.selfChange",
+      "allowedPaths": []
+    },
+    {
+      "action": "membership.adminTarget.role.change",
+      "allowedPaths": []
+    },
+    {
+      "action": "membership.adminGrant.promote",
+      "allowedPaths": []
+    },
+    {
+      "action": "membership.adminGrant.revoke",
+      "allowedPaths": []
+    },
+    {
+      "action": "membership.adminTarget.suspend",
+      "allowedPaths": []
+    },
+    {
+      "action": "membership.adminTarget.remove",
+      "allowedPaths": []
+    },
+    {
+      "action": "membership.lastAdmin.bypass",
+      "allowedPaths": []
+    },
+    {
+      "action": "membership.adminGrant.restore",
+      "allowedPaths": []
+    },
+    {
+      "action": "organization.recovery.request",
+      "allowedPaths": []
+    },
+    {
+      "action": "organization.recovery.verify",
+      "allowedPaths": []
+    },
+    {
+      "action": "organization.recovery.execute",
+      "allowedPaths": []
+    },
+    {
+      "action": "organization.founder.bootstrap",
+      "allowedPaths": []
+    },
+    {
+      "action": "support.trade.override",
+      "allowedPaths": []
+    }
+  ]
+}

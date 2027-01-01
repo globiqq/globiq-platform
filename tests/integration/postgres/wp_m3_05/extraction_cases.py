@@ -30,6 +30,7 @@ from globiq.platform.authorization import case_authority, extraction_authority a
 from globiq.platform.identity.membership.models import Membership
 from globiq.platform.identity.membership.services import Denied, locked_org
 from globiq.platform.identity.services import revoke_all
+from sign_in_fixture import answer_lost, rejected_insert, evidence_count, twice_at_once
 from source_cases import SourceCases
 
 
@@ -344,6 +345,8 @@ class ExtractionCases(unittest.TestCase):
         status = self.start(request, version, key=start_key)
         self.assertEqual(self.start(request, version, key=start_key, reconcile_only=True), status)
         attempt = UUID(status["attempt_id"])
+        from sign_in_fixture import assert_trade_evidence
+        assert_trade_evidence(self, attempt, "extraction.request", "O16", "request_extraction")
         for action in (SOURCE, STORE, SUBMIT):
             self.grant(version, action, attempt=attempt)
         with self.assertRaisesRegex(UnresolvedIntent, "UNKNOWN"):
@@ -359,6 +362,34 @@ class ExtractionCases(unittest.TestCase):
         self.assertEqual(ExtractionAttempt.objects.filter(version_id=version.pk).count(), 1)
         self.assertEqual(self.field_rows(attempt).count(), 12)
         self.assertEqual(CommittedIntent.objects.filter(effect_id=attempt).count(), 2)
+
+    def requested(self, version):
+        """The effect, audit, receipt and evidence of O16 for this version."""
+        attempts = ExtractionAttempt.objects.filter(version_id=version.pk)
+        audits = AuditDecisionRecord.objects.filter(organization_id=version.organization_id, operation="request_extraction")
+        return (attempts.count(), audits.count(), CommittedIntent.objects.filter(audit__in=audits).count(),
+                evidence_count(version.organization_id, "extraction.request"))
+
+    def test_lost_answer_of_a_request_is_reconciled(self):
+        version = self.version()
+        self.allow_request(version)
+        request, key = self.source.request(), str(uuid4())
+        with answer_lost(extraction), self.assertRaises(Unavailable):
+            self.start(request, version, key=key)
+        self.assertEqual(self.requested(version), (1, 1, 1, 1))
+        status = self.start(request, version, key=key, reconcile_only=True)
+        self.assertEqual(status["state"], "REQUESTED")
+        self.assertEqual(self.start(request, version, key=key), status)
+        self.assertEqual(self.requested(version), (1, 1, 1, 1))
+
+    def test_concurrent_identical_requests_have_one_effect(self):
+        version = self.version()
+        self.allow_request(version)
+        requests, key = (self.source.request(), self.source.request()), str(uuid4())
+        first, second = twice_at_once(self, extraction, *(
+            lambda request=request: self.start(request, version, key=key) for request in requests))
+        self.assertEqual(first, second)
+        self.assertEqual(self.requested(version), (1, 1, 1, 1))
 
     def test_revocation_wins_over_waiting_producer(self):
         version = self.version()
@@ -468,12 +499,12 @@ class ExtractionCases(unittest.TestCase):
         self.allow_request(version)
         request = self.source.request()
         start_key, result_key = str(uuid4()), str(uuid4())
-        with self.block_write("identity_committedintent"), self.assertRaises(Unavailable):
-            self.start(request, version, key=start_key)
-        self.assertFalse(ExtractionAttempt.objects.filter(version_id=version.pk).exists())
-        self.assertFalse(AuditDecisionRecord.objects.filter(
-            organization_id=version.organization_id, operation="request_extraction",
-        ).exists())
+        for table in ("identity_extractionattempt", "identity_auditdecisionrecord", "identity_committedintent",
+                      "identity_authorizationevidence"):
+            with self.subTest(operation="O16", table=table):
+                with self.block_write(table), rejected_insert(table, "extraction_test_failure"), self.assertRaises(Unavailable):
+                    self.start(request, version, key=start_key)
+                self.assertEqual(self.requested(version), (0, 0, 0, 0))
         attempt = UUID(self.start(request, version, key=start_key)["attempt_id"])
         for action in (SOURCE, STORE, SUBMIT):
             self.grant(version, action, attempt=attempt)

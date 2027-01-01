@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:synq:contract:IC-EP04-071:1.0.0",
+  "title": "IC-EP04-071 v1.0.0, internal input and public error body",
+  "$defs": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "enum": [
+            "PRIVATE_OBJECT",
+            "WORKSPACE"
+          ]
+        },
+        "session": {
+          "type": "string",
+          "enum": [
+            "VALID",
+            "INVALID",
+            "UNVERIFIED"
+          ]
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "ALLOW",
+            "DENY",
+            "UNKNOWN"
+          ]
+        },
+        "failure": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "AUTHORITY_UNAVAILABLE",
+            "STALE",
+            "UNCLASSIFIED",
+            "OWNER_FAILURE"
+          ]
+        },
+        "independentOutage": {
+          "type": "boolean"
+        },
+        "allOwnerGuardsPassed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "surface",
+        "session",
+        "decision",
+        "failure",
+        "independentOutage",
+        "allOwnerGuardsPassed"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "AUTHENTICATION_REQUIRED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "Please sign in again."
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "RESOURCE_NOT_AVAILABLE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "This item is not available."
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "CONTEXT_ACCESS_DENIED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "This action is not available."
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "AUTHORIZATION_UNAVAILABLE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "Service unavailable."
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "STALE_STATE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "This page is out of date."
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "INTERNAL_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "Something went wrong."
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

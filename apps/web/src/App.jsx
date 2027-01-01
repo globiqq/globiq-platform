@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import { ThemeProvider } from './context/ThemeContext.jsx'
@@ -7,78 +7,7 @@ import ScrollIndicator from './components/scroll/ScrollIndicator.jsx'
 import { startSmoothScroll, stopSmoothScroll } from './components/scroll/smoothScroll.js'
 import SplashScreen from './components/splash/SplashScreen.jsx'
 import About from './pages/About.jsx'
-import AuthLayout from './pages/auth/AuthLayout.jsx'
-import ForgotPassword from './pages/auth/ForgotPassword.jsx'
-import ResetPassword from './pages/auth/ResetPassword.jsx'
-import SignIn from './pages/auth/SignIn.jsx'
-import SignUp from './pages/auth/SignUp.jsx'
-import AllSet from './pages/auth/onboarding/AllSet.jsx'
-import CompanyCreate from './pages/auth/onboarding/CompanyCreate.jsx'
-import CompanyJoin from './pages/auth/onboarding/CompanyJoin.jsx'
-import CompanySetup from './pages/auth/onboarding/CompanySetup.jsx'
-import CompleteProfile from './pages/auth/onboarding/CompleteProfile.jsx'
-import OnboardLayout from './pages/auth/onboarding/OnboardLayout.jsx'
-import VerifyEmail from './pages/auth/onboarding/VerifyEmail.jsx'
 import BusinessProfile from './pages/BusinessProfile.jsx'
-import Sentinel from './pages/dashboard/sentinel/Sentinel.jsx'
-import ComingSoon from './pages/dashboard/ComingSoon.jsx'
-import DashboardLayout from './pages/dashboard/DashboardLayout.jsx'
-import Insights from './pages/dashboard/Insights.jsx'
-import MyTasks from './pages/dashboard/MyTasks.jsx'
-import Overview from './pages/dashboard/Overview.jsx'
-import RecentActivity from './pages/dashboard/RecentActivity.jsx'
-import CompanyProfile from './pages/dashboard/search/CompanyProfile.jsx'
-import DocOverview from './pages/dashboard/documents/DocOverview.jsx'
-import DocProcessing from './pages/dashboard/documents/DocProcessing.jsx'
-import DocValidation from './pages/dashboard/documents/DocValidation.jsx'
-import MyDocuments from './pages/dashboard/documents/MyDocuments.jsx'
-import ReviewHistory from './pages/dashboard/documents/ReviewHistory.jsx'
-import ReviewWorkspace from './pages/dashboard/documents/review/ReviewWorkspace.jsx'
-import LocalAgent from './pages/dashboard/documents/local/LocalAgent.jsx'
-import ExcelAgent from './pages/dashboard/documents/excel/ExcelAgent.jsx'
-import ExcelRun from './pages/dashboard/documents/excel/ExcelRun.jsx'
-import CaseActivity from './pages/dashboard/workspace/CaseActivity.jsx'
-import CaseDocuments from './pages/dashboard/workspace/CaseDocuments.jsx'
-import CaseOverview from './pages/dashboard/workspace/CaseOverview.jsx'
-import CompanyView from './pages/dashboard/workspace/CompanyView.jsx'
-import CreateCase from './pages/dashboard/workspace/CreateCase.jsx'
-import EditCase from './pages/dashboard/workspace/EditCase.jsx'
-import EditCompany from './pages/dashboard/workspace/EditCompany.jsx'
-import TradeCases from './pages/dashboard/workspace/TradeCases.jsx'
-import History from './pages/dashboard/notifications/History.jsx'
-import Messages from './pages/dashboard/notifications/Messages.jsx'
-import NewMessage from './pages/dashboard/notifications/NewMessage.jsx'
-import NotificationCenter from './pages/dashboard/notifications/NotificationCenter.jsx'
-import NotificationDetail from './pages/dashboard/notifications/NotificationDetail.jsx'
-import Preferences from './pages/dashboard/notifications/Preferences.jsx'
-import Rules from './pages/dashboard/notifications/Rules.jsx'
-import ThreadDetails from './pages/dashboard/notifications/ThreadDetails.jsx'
-import AccessRequests from './pages/dashboard/team/AccessRequests.jsx'
-import AuditLog from './pages/dashboard/team/AuditLog.jsx'
-import EditRole from './pages/dashboard/team/EditRole.jsx'
-import InviteMember from './pages/dashboard/team/InviteMember.jsx'
-import MemberDetails from './pages/dashboard/team/MemberDetails.jsx'
-import RequestDetails from './pages/dashboard/team/RequestDetails.jsx'
-import RolesPermissions from './pages/dashboard/team/RolesPermissions.jsx'
-import TeamMembers from './pages/dashboard/team/TeamMembers.jsx'
-import TeamsPage from './pages/dashboard/team/TeamsPage.jsx'
-import ArticleDetails from './pages/dashboard/support/ArticleDetails.jsx'
-import ContactSupport from './pages/dashboard/support/ContactSupport.jsx'
-import DashHelpCenter from './pages/dashboard/support/HelpCenter.jsx'
-import HelpOverview from './pages/dashboard/support/HelpOverview.jsx'
-import DashKnowledgeBase from './pages/dashboard/support/KnowledgeBase.jsx'
-import MyTickets from './pages/dashboard/support/MyTickets.jsx'
-import SettingsGeneral from './pages/dashboard/support/SettingsGeneral.jsx'
-import SettingsIntegrations from './pages/dashboard/support/SettingsIntegrations.jsx'
-import SettingsLanguage from './pages/dashboard/support/SettingsLanguage.jsx'
-import SettingsProfile from './pages/dashboard/support/SettingsProfile.jsx'
-import SettingsSecurity from './pages/dashboard/support/SettingsSecurity.jsx'
-import SettingsTab from './pages/dashboard/support/SettingsTab.jsx'
-import SettingsWorkspace from './pages/dashboard/support/SettingsWorkspace.jsx'
-import TicketDetails from './pages/dashboard/support/TicketDetails.jsx'
-import CompareSuppliers from './pages/dashboard/search/CompareSuppliers.jsx'
-import SearchResults from './pages/dashboard/search/SearchResults.jsx'
-import SearchWorkspace from './pages/dashboard/search/SearchWorkspace.jsx'
 import Contact from './pages/Contact.jsx'
 import ExploreTrade from './pages/ExploreTrade.jsx'
 import Features from './pages/Features.jsx'
@@ -97,6 +26,78 @@ import Solutions from './pages/Solutions.jsx'
 
 import './styles/public-night.css'
 import './styles/public-responsive.css'
+
+const WorkspaceGate = lazy(() => import('./auth/WorkspaceGate.jsx'))
+const AuthLayout = lazy(() => import('./pages/auth/AuthLayout.jsx'))
+const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword.jsx'))
+const ResetPassword = lazy(() => import('./pages/auth/ResetPassword.jsx'))
+const SignIn = lazy(() => import('./pages/auth/SignIn.jsx'))
+const SignUp = lazy(() => import('./pages/auth/SignUp.jsx'))
+const AllSet = lazy(() => import('./pages/auth/onboarding/AllSet.jsx'))
+const CompanyCreate = lazy(() => import('./pages/auth/onboarding/CompanyCreate.jsx'))
+const CompanyJoin = lazy(() => import('./pages/auth/onboarding/CompanyJoin.jsx'))
+const CompanySetup = lazy(() => import('./pages/auth/onboarding/CompanySetup.jsx'))
+const CompleteProfile = lazy(() => import('./pages/auth/onboarding/CompleteProfile.jsx'))
+const OnboardLayout = lazy(() => import('./pages/auth/onboarding/OnboardLayout.jsx'))
+const VerifyEmail = lazy(() => import('./pages/auth/onboarding/VerifyEmail.jsx'))
+const Sentinel = lazy(() => import('./pages/dashboard/sentinel/Sentinel.jsx'))
+const ComingSoon = lazy(() => import('./pages/dashboard/ComingSoon.jsx'))
+const Insights = lazy(() => import('./pages/dashboard/Insights.jsx'))
+const MyTasks = lazy(() => import('./pages/dashboard/MyTasks.jsx'))
+const Overview = lazy(() => import('./pages/dashboard/Overview.jsx'))
+const RecentActivity = lazy(() => import('./pages/dashboard/RecentActivity.jsx'))
+const CompanyProfile = lazy(() => import('./pages/dashboard/search/CompanyProfile.jsx'))
+const DocOverview = lazy(() => import('./pages/dashboard/documents/DocOverview.jsx'))
+const DocProcessing = lazy(() => import('./pages/dashboard/documents/DocProcessing.jsx'))
+const DocValidation = lazy(() => import('./pages/dashboard/documents/DocValidation.jsx'))
+const MyDocuments = lazy(() => import('./pages/dashboard/documents/MyDocuments.jsx'))
+const ReviewHistory = lazy(() => import('./pages/dashboard/documents/ReviewHistory.jsx'))
+const ReviewWorkspace = lazy(() => import('./pages/dashboard/documents/review/ReviewWorkspace.jsx'))
+const LocalAgent = lazy(() => import('./pages/dashboard/documents/local/LocalAgent.jsx'))
+const ExcelAgent = lazy(() => import('./pages/dashboard/documents/excel/ExcelAgent.jsx'))
+const ExcelRun = lazy(() => import('./pages/dashboard/documents/excel/ExcelRun.jsx'))
+const CaseActivity = lazy(() => import('./pages/dashboard/workspace/CaseActivity.jsx'))
+const CaseDocuments = lazy(() => import('./pages/dashboard/workspace/CaseDocuments.jsx'))
+const CaseOverview = lazy(() => import('./pages/dashboard/workspace/CaseOverview.jsx'))
+const CompanyView = lazy(() => import('./pages/dashboard/workspace/CompanyView.jsx'))
+const CreateCase = lazy(() => import('./pages/dashboard/workspace/CreateCase.jsx'))
+const EditCase = lazy(() => import('./pages/dashboard/workspace/EditCase.jsx'))
+const EditCompany = lazy(() => import('./pages/dashboard/workspace/EditCompany.jsx'))
+const TradeCases = lazy(() => import('./pages/dashboard/workspace/TradeCases.jsx'))
+const History = lazy(() => import('./pages/dashboard/notifications/History.jsx'))
+const Messages = lazy(() => import('./pages/dashboard/notifications/Messages.jsx'))
+const NewMessage = lazy(() => import('./pages/dashboard/notifications/NewMessage.jsx'))
+const NotificationCenter = lazy(() => import('./pages/dashboard/notifications/NotificationCenter.jsx'))
+const NotificationDetail = lazy(() => import('./pages/dashboard/notifications/NotificationDetail.jsx'))
+const Preferences = lazy(() => import('./pages/dashboard/notifications/Preferences.jsx'))
+const Rules = lazy(() => import('./pages/dashboard/notifications/Rules.jsx'))
+const ThreadDetails = lazy(() => import('./pages/dashboard/notifications/ThreadDetails.jsx'))
+const AccessRequests = lazy(() => import('./pages/dashboard/team/AccessRequests.jsx'))
+const AuditLog = lazy(() => import('./pages/dashboard/team/AuditLog.jsx'))
+const EditRole = lazy(() => import('./pages/dashboard/team/EditRole.jsx'))
+const InviteMember = lazy(() => import('./pages/dashboard/team/InviteMember.jsx'))
+const MemberDetails = lazy(() => import('./pages/dashboard/team/MemberDetails.jsx'))
+const RequestDetails = lazy(() => import('./pages/dashboard/team/RequestDetails.jsx'))
+const RolesPermissions = lazy(() => import('./pages/dashboard/team/RolesPermissions.jsx'))
+const TeamMembers = lazy(() => import('./pages/dashboard/team/TeamMembers.jsx'))
+const TeamsPage = lazy(() => import('./pages/dashboard/team/TeamsPage.jsx'))
+const ArticleDetails = lazy(() => import('./pages/dashboard/support/ArticleDetails.jsx'))
+const ContactSupport = lazy(() => import('./pages/dashboard/support/ContactSupport.jsx'))
+const DashHelpCenter = lazy(() => import('./pages/dashboard/support/HelpCenter.jsx'))
+const HelpOverview = lazy(() => import('./pages/dashboard/support/HelpOverview.jsx'))
+const DashKnowledgeBase = lazy(() => import('./pages/dashboard/support/KnowledgeBase.jsx'))
+const MyTickets = lazy(() => import('./pages/dashboard/support/MyTickets.jsx'))
+const SettingsGeneral = lazy(() => import('./pages/dashboard/support/SettingsGeneral.jsx'))
+const SettingsIntegrations = lazy(() => import('./pages/dashboard/support/SettingsIntegrations.jsx'))
+const SettingsLanguage = lazy(() => import('./pages/dashboard/support/SettingsLanguage.jsx'))
+const SettingsProfile = lazy(() => import('./pages/dashboard/support/SettingsProfile.jsx'))
+const SettingsSecurity = lazy(() => import('./pages/dashboard/support/SettingsSecurity.jsx'))
+const SettingsTab = lazy(() => import('./pages/dashboard/support/SettingsTab.jsx'))
+const SettingsWorkspace = lazy(() => import('./pages/dashboard/support/SettingsWorkspace.jsx'))
+const TicketDetails = lazy(() => import('./pages/dashboard/support/TicketDetails.jsx'))
+const CompareSuppliers = lazy(() => import('./pages/dashboard/search/CompareSuppliers.jsx'))
+const SearchResults = lazy(() => import('./pages/dashboard/search/SearchResults.jsx'))
+const SearchWorkspace = lazy(() => import('./pages/dashboard/search/SearchWorkspace.jsx'))
 
 const SPLASH_KEY = 'globiq-splash-seen'
 
@@ -160,7 +161,7 @@ export default function App() {
           <>
             <RouteLoader />
 
-            <Routes>
+            <Suspense fallback={null}><Routes>
               <Route path="/" element={<Home />} />
               <Route path="/solutions" element={<Solutions />} />
               <Route path="/solutions/:slug" element={<SolutionDetail />} />
@@ -195,8 +196,9 @@ export default function App() {
                 <Route path="/all-set" element={<AllSet />} />
               </Route>
 
-              {/* Dashboard (after sign in): Overview with its four tabs, the other sections follow */}
-              <Route path="/dashboard" element={<DashboardLayout />}>
+              {/* Dashboard (after sign in). The gate renders none of these pages until the
+                  organization context can be verified (see auth/WorkspaceGate.jsx). */}
+              <Route path="/dashboard" element={<WorkspaceGate />}>
                 <Route index element={<Overview />} />
                 <Route path="activity" element={<RecentActivity />} />
                 <Route path="tasks" element={<MyTasks />} />
@@ -269,7 +271,7 @@ export default function App() {
               <Route path="/legal/terms" element={<TermsOfService />} />
               <Route path="/legal/cookies" element={<CookiePolicy />} />
               <Route path="*" element={<NotFound />} />
-            </Routes>
+            </Routes></Suspense>
           </>
         )}
 

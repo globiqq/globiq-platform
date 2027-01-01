@@ -15,6 +15,7 @@ from django.db import DatabaseError, connection, connections, transaction
 from django.utils import timezone
 
 from extraction_cases import ExtractionCases
+from sign_in_fixture import enter
 from globiq.capabilities.trade_execution.cases.models import TradeCase
 from globiq.capabilities.trade_execution.cases.services import UnresolvedIntent
 from globiq.capabilities.trade_execution.documents import scope_review
@@ -454,6 +455,7 @@ class ScopeReviewCases(unittest.TestCase):
             with ThreadPoolExecutor(max_workers=1) as pool:
                 with transaction.atomic():
                     users_locked(facts.reviewer.actor_id, *(m.actor_id for m in facts.makers))
+                    enter(ctx.scope[0])
                     locked_org(ctx.scope[0])
                     with connection.cursor() as cursor:
                         cursor.execute("SELECT pg_backend_pid()")

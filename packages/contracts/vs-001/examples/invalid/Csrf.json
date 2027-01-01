@@ -1,0 +1,34 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/session.schema.ts: CsrfSchema",
+  "checkedAgainst": [
+    "contracts/http/ic-ep01-session.v3.schema.json#/$defs/csrf"
+  ],
+  "cases": [
+    {
+      "id": "Csrf-001",
+      "value": {},
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Csrf-002",
+      "value": {
+        "csrfToken": ""
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    },
+    {
+      "id": "Csrf-003",
+      "value": {
+        "csrfToken": "  "
+      },
+      "tests": [
+        "session-contract.test.ts"
+      ]
+    }
+  ]
+}

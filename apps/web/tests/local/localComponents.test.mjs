@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 
 import { close, load } from '../helpers/loader.mjs'
+import { loadThemeProvider } from '../helpers/theme.mjs'
 
 const fixture = (name) => JSON.parse(readFileSync(fileURLToPath(new URL(`./fixtures/${name}.json`, import.meta.url)), 'utf8'))
 const h = React.createElement
@@ -15,19 +16,20 @@ const BASE = 'http://127.0.0.1:8765'
 const html = (el) => renderToStaticMarkup(el)
 const text = (markup) => markup.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, (e) => ({ '&amp;': '&', '&quot;': '"', '&#x27;': "'", '&ldquo;': '“', '&rdquo;': '”', '&gt;': '>', '&lt;': '<' })[e] || ' ').replace(/\s+/g, ' ')
 
-let P, M, Panel, W, Agent
+let P, M, Panel, W, Agent, ThemeProvider
 before(async () => {
   P = await load('/src/pages/dashboard/documents/local/LocalParts.jsx')
   M = await load('/src/pages/dashboard/documents/local/localModel.js')
   Panel = await load('/src/pages/dashboard/documents/local/LocalRunPanel.jsx')
   W = await load('/src/pages/dashboard/documents/review/ReviewWorkspace.jsx')
   Agent = await load('/src/pages/dashboard/documents/local/LocalAgent.jsx')
+  ThemeProvider = await loadThemeProvider()
 })
 after(close)
 
 const view = (name) => M.buildRunView(fixture(name))
 const runHtml = (name) => html(h(P.LocalRunView, { view: view(name), baseUrl: BASE }))
-const workspace = (url, props = {}) => html(h(MemoryRouter, { initialEntries: [url] }, h(W.default, { baseUrl: null, ...props })))
+const workspace = (url, props = {}) => html(h(MemoryRouter, { initialEntries: [url] }, h(ThemeProvider, null, h(W.default, { baseUrl: null, ...props }))))
 
 describe('Golden path in the Review Workspace UI (real local run IP03)', () => {
   let t = ''
@@ -187,7 +189,7 @@ describe('Review Workspace keeps local and Backend content separate', () => {
 })
 
 describe('Start page', () => {
-  const start = (props = {}) => html(h(MemoryRouter, { initialEntries: ['/dashboard/documents/local-agent'] }, h(Agent.default, { baseUrl: BASE, api: { getCatalog: async () => ({ state: 'unavailable' }), uploadPdf: async () => ({}), createRun: async () => ({}) }, ...props })))
+  const start = (props = {}) => html(h(MemoryRouter, { initialEntries: ['/dashboard/documents/local-agent'] }, h(ThemeProvider, null, h(Agent.default, { baseUrl: BASE, api: { getCatalog: async () => ({ state: 'unavailable' }), uploadPdf: async () => ({}), createRun: async () => ({}) }, ...props }))))
   const slots = (markup) => text(markup)
 
   test('says it is a local synthetic test and shows the loading state while the catalogue is read', () => {

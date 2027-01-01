@@ -1,0 +1,43 @@
+{
+  "package": "Globiq_VS001_Implementation_Contract_v1.1.2",
+  "commit": "6e2c073ff24d57ede8c8aa345e40d26eeadd9642",
+  "mergedCommit": "fb165ad48b73c05ebe951755f144eeb0708d5b25",
+  "tree": "60bc153e8142b30b977373f8ca5e4e0acd634f34",
+  "priorPackageSHA256": "919ae48b7f61cc60a10b22871efd57a7f8102065456ff2aed225de9367f81dae",
+  "status": "PASS_PACKAGE_ONLY",
+  "productQA": "NOT_RUN",
+  "checks": [
+    {
+      "check": "23 canonical files equal SynQ source blobs and the platform baseline",
+      "result": "PASS"
+    },
+    {
+      "check": "Five OpenAPI operations unchanged including their contract extensions",
+      "result": "PASS"
+    },
+    {
+      "check": "13 Draft 2020-12 schemas and local references",
+      "result": "PASS"
+    },
+    {
+      "check": "HTTP and internal examples against published schemas",
+      "result": "PASS"
+    },
+    {
+      "check": "929 invalid examples rejected by SynQ runtime schemas",
+      "result": "PASS"
+    },
+    {
+      "check": "11 stories, 188 criteria, 187 in scope, one transferred and unfulfilled",
+      "result": "PASS"
+    },
+    {
+      "check": "315 scenarios, 211 pending product gates and six historical design gates",
+      "result": "PASS"
+    },
+    {
+      "check": "Repository secret scan and private path indicators",
+      "result": "PASS"
+    }
+  ]
+}

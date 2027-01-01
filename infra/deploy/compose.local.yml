@@ -1,0 +1,9 @@
+# Adds building from your working copy. Use together with compose.yml.
+x-build: &build
+  build: {context: ../.., dockerfile: infra/deploy/api.Dockerfile}
+services:
+  certs: *build
+  setup: *build
+  api: *build
+  web:
+    build: {context: ../.., dockerfile: infra/deploy/web.Dockerfile}

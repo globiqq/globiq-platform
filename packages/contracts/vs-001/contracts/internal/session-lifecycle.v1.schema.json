@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:synq:contract:session-check-result:1.0.0",
+  "title": "Server-only result of one session check. It is not an API and not a credential",
+  "type": "object",
+  "properties": {
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "INVALID",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "required": [
+    "outcome"
+  ],
+  "additionalProperties": false
+}

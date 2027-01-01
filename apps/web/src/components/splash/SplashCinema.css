@@ -1,0 +1,4 @@
+/* Exit: the intro closes in a circle and uncovers the site */
+.splash.is-leaving { opacity: 1; animation: cine-iris var(--t-exit-duration) cubic-bezier(.76, 0, .24, 1) forwards; }
+@keyframes cine-iris { from { clip-path: circle(150%); } to { clip-path: circle(0%); } }
+@media (prefers-reduced-motion: reduce) { .splash.is-leaving { animation: none; opacity: 0; } }

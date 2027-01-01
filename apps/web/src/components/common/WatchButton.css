@@ -15,7 +15,7 @@ html[data-public-site][data-theme='dark'] .public-demo {
   backdrop-filter: none;
 }
 html[data-public-site][data-theme='dark'] .public-demo::backdrop {
-  background: rgba(3, 5, 10, .76);
+  background: rgba(4, 5, 9, .76);
   backdrop-filter: blur(8px);
   animation: modal-fade .35s ease-out;
 }
@@ -24,7 +24,7 @@ html[data-public-site][data-theme='dark'] .public-demo .modal__card {
   max-height: calc(100dvh - 24px);
   overflow: auto;
   background: linear-gradient(145deg, rgba(28, 32, 39, .98), rgba(13, 17, 22, .98));
-  border: 1px solid rgba(255, 116, 144, .32);
+  border: 1px solid rgba(234, 137, 156, .32);
   box-shadow: 0 28px 90px #000a, inset 0 1px 0 #ffffff12;
   padding: clamp(16px, 2.5vw, 30px);
   text-align: start;
@@ -34,7 +34,7 @@ html[data-public-site][data-theme='dark'] .public-demo .modal__card {
 html[data-public-site][data-theme='dark'] .public-demo .modal__close {
   top: 14px;
   right: 14px;
-  color: #fff4ed;
+  color: #fcf5f0;
   background: #29252c;
 }
 html[data-public-site][data-theme='dark'] .public-demo .modal__video {
@@ -50,7 +50,7 @@ html[data-public-site][data-theme='dark'] .public-demo .modal__play {
   width: clamp(50px, 6vw, 78px);
   height: auto;
   aspect-ratio: 1;
-  background: linear-gradient(135deg, #c12244, #750c2b);
+  background: linear-gradient(135deg, #a93a52, #651c31);
 }
 .public-demo__soon { padding: 4px 12px; border-radius: 20px; background: #150710ca; font-weight: 600; }
 html[data-public-site][data-theme='dark'] .public-demo .modal__card p { max-width: none; margin: 0; color: #d8cdd1; }
@@ -61,7 +61,7 @@ html[data-public-site][data-theme='dark'] .public-demo .modal__card p { max-widt
     content: '';
     position: absolute;
     inset: 0;
-    border: 1px solid #ff859c;
+    border: 1px solid #ed97a7;
     border-radius: inherit;
     animation: public-demo-ring 2.2s ease-out infinite;
   }

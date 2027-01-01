@@ -1,0 +1,2372 @@
+{
+  "note": "Combined faults of POST /auth/login/ and the waits of a 429, for contract tests. The answers come from running the reference functions of SynQ (session-login.ts). A fact that is false is a fault of the request or of the server. When limitStateAvailable is false, belowLimits is unknown to the server. Every failure in one group has the same age. The structure of this file is derived.",
+  "decisions": [
+    "RD-US001-04",
+    "RD-US001-05"
+  ],
+  "order": [
+    {
+      "id": "ORDER-000",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 204,
+        "code": null,
+        "grant": true
+      }
+    },
+    {
+      "id": "ORDER-001",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-002",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-003",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-004",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-005",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-006",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-007",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-008",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 429,
+        "code": "RATE_LIMITED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-009",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-010",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-011",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-012",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-013",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-014",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-015",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-016",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-017",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-018",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-019",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-020",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-021",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-022",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-023",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-024",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 429,
+        "code": "RATE_LIMITED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-025",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-026",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-027",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-028",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-029",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-030",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-031",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-032",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 401,
+        "code": "AUTHENTICATION_FAILED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-033",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-034",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-035",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-036",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-037",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-038",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-039",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-040",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 429,
+        "code": "RATE_LIMITED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-041",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-042",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-043",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-044",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-045",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-046",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-047",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-048",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-049",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-050",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-051",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-052",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-053",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-054",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-055",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-056",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 429,
+        "code": "RATE_LIMITED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-057",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-058",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-059",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-060",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-061",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-062",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-063",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": true
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-064",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-065",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-066",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-067",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-068",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-069",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-070",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-071",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-072",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 429,
+        "code": "RATE_LIMITED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-073",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-074",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-075",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-076",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-077",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-078",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-079",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-080",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-081",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-082",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-083",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-084",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-085",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-086",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-087",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-088",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 429,
+        "code": "RATE_LIMITED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-089",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-090",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-091",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-092",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-093",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-094",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-095",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": true,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-096",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 401,
+        "code": "AUTHENTICATION_FAILED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-097",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-098",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-099",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-100",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-101",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-102",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-103",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-104",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 429,
+        "code": "RATE_LIMITED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-105",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-106",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-107",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-108",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-109",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-110",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-111",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": true,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-112",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-113",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-114",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-115",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-116",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-117",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-118",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-119",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": true,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-120",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 429,
+        "code": "RATE_LIMITED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-121",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-122",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-123",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": true,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-124",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 503,
+        "code": "IDENTITY_UNAVAILABLE",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-125",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": true,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-126",
+      "facts": {
+        "csrfValid": true,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 400,
+        "code": "INVALID_REQUEST",
+        "grant": false
+      }
+    },
+    {
+      "id": "ORDER-127",
+      "facts": {
+        "csrfValid": false,
+        "shapeValid": false,
+        "limitStateAvailable": false,
+        "belowLimits": false,
+        "identityAvailable": false,
+        "credentialsAndEligibility": false,
+        "grantCommitted": false
+      },
+      "expected": {
+        "status": 403,
+        "code": "CSRF_REJECTED",
+        "grant": false
+      }
+    }
+  ],
+  "retryAfter": [
+    {
+      "id": "RETRY-1",
+      "title": "email only",
+      "emailFailures": {
+        "count": 10,
+        "ageSeconds": 480
+      },
+      "sourceFailures": {
+        "count": 0,
+        "ageSeconds": 0
+      },
+      "retryAfter": "420"
+    },
+    {
+      "id": "RETRY-2",
+      "title": "source only",
+      "emailFailures": {
+        "count": 0,
+        "ageSeconds": 0
+      },
+      "sourceFailures": {
+        "count": 50,
+        "ageSeconds": 600
+      },
+      "retryAfter": "300"
+    },
+    {
+      "id": "RETRY-3",
+      "title": "both, the source opens later",
+      "emailFailures": {
+        "count": 10,
+        "ageSeconds": 800
+      },
+      "sourceFailures": {
+        "count": 50,
+        "ageSeconds": 600
+      },
+      "retryAfter": "300"
+    },
+    {
+      "id": "RETRY-4",
+      "title": "both, the email opens later",
+      "emailFailures": {
+        "count": 10,
+        "ageSeconds": 100
+      },
+      "sourceFailures": {
+        "count": 50,
+        "ageSeconds": 600
+      },
+      "retryAfter": "800"
+    },
+    {
+      "id": "RETRY-5",
+      "title": "above the limit",
+      "emailFailures": {
+        "count": 12,
+        "ageSeconds": 300
+      },
+      "sourceFailures": {
+        "count": 0,
+        "ageSeconds": 0
+      },
+      "retryAfter": "600"
+    },
+    {
+      "id": "RETRY-6",
+      "title": "fraction of a second, rounded up",
+      "emailFailures": {
+        "count": 10,
+        "ageSeconds": 887.999999
+      },
+      "sourceFailures": {
+        "count": 0,
+        "ageSeconds": 0
+      },
+      "retryAfter": "13"
+    },
+    {
+      "id": "RETRY-7",
+      "title": "one microsecond before the window ends",
+      "emailFailures": {
+        "count": 10,
+        "ageSeconds": 899.999999
+      },
+      "sourceFailures": {
+        "count": 0,
+        "ageSeconds": 0
+      },
+      "retryAfter": "1"
+    },
+    {
+      "id": "RETRY-8",
+      "title": "the window has ended",
+      "emailFailures": {
+        "count": 10,
+        "ageSeconds": 900
+      },
+      "sourceFailures": {
+        "count": 0,
+        "ageSeconds": 0
+      },
+      "retryAfter": null
+    },
+    {
+      "id": "RETRY-9",
+      "title": "one below each limit",
+      "emailFailures": {
+        "count": 9,
+        "ageSeconds": 1
+      },
+      "sourceFailures": {
+        "count": 49,
+        "ageSeconds": 1
+      },
+      "retryAfter": null
+    }
+  ],
+  "rollingCounterExamples": [
+    {
+      "before": {
+        "email": 9,
+        "source": 49
+      },
+      "outcome": "401 AUTHENTICATION_FAILED",
+      "after": {
+        "email": 10,
+        "source": 50
+      },
+      "note": "Actual evaluation failed, known or unknown account alike."
+    },
+    {
+      "before": {
+        "email": 10,
+        "source": 50
+      },
+      "outcome": "429 RATE_LIMITED",
+      "after": {
+        "email": 10,
+        "source": 50
+      },
+      "note": "No additional failure."
+    },
+    {
+      "before": {
+        "email": 9,
+        "source": 49
+      },
+      "outcome": "204",
+      "after": {
+        "email": 9,
+        "source": 49
+      },
+      "note": "Success does not clear failures."
+    },
+    {
+      "before": {
+        "email": 10,
+        "source": 50
+      },
+      "elapsedMinutes": 15,
+      "after": {
+        "email": 0,
+        "source": 0
+      },
+      "note": "All prior failures age out naturally if there are no newer failures."
+    }
+  ],
+  "oldTabLogoutExamples": [
+    {
+      "csrfValid": false,
+      "expectedBindingMatches": false,
+      "status": 403,
+      "code": "CSRF_REJECTED",
+      "newerSessionRevoked": false,
+      "Set-Cookie": false
+    },
+    {
+      "csrfValid": true,
+      "expectedBindingMatches": false,
+      "status": 412,
+      "code": "SESSION_BINDING_MISMATCH",
+      "newerSessionRevoked": false,
+      "Set-Cookie": false
+    }
+  ]
+}

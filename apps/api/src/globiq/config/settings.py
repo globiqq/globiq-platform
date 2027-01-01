@@ -1,4 +1,5 @@
 """Product API defaults. Deployment and database binding are separate concerns."""
+from ipaddress import ip_network
 import os
 
 from django.core.exceptions import ImproperlyConfigured
@@ -12,6 +13,7 @@ ALLOWED_HOSTS = [host for host in os.environ.get("GLOBIQ_ALLOWED_HOSTS", "").spl
 ROOT_URLCONF = "globiq.config.urls"
 USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+# An environment that binds PostgreSQL passes its settings through `config.database.pooled`.
 DATABASES = {"default": {"ENGINE": "django.db.backends.dummy"}}
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
@@ -19,6 +21,8 @@ INSTALLED_APPS = [
 ]
 AUTHENTICATION_BACKENDS = ["globiq.platform.identity.authentication.ReadOnlyPasswordBackend"]
 MIDDLEWARE = [
+    # Outermost: the headers and cookies of every answer, also of the ones Django makes itself.
+    "globiq.platform.identity.middleware.SessionBoundary",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -33,14 +37,33 @@ SESSION_COOKIE_SECURE = True
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_AGE = 3600
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True  # No Expires or Max-Age. The grant decides the end.
 SESSION_SAVE_EVERY_REQUEST = False
 CSRF_COOKIE_NAME = "__Host-globiq-csrf"
 CSRF_COOKIE_SECURE = True
 CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_AGE = None
+CSRF_FAILURE_VIEW = "globiq.platform.identity.views.csrf_failure"
 SECURE_SSL_REDIRECT = True
+# Networks of the reverse proxies, comma-separated. Empty means that no forwarded header is
+# believed. It must be set before a deployment behind a proxy: otherwise every person shares
+# the proxy's address, and so one sign-in limit.
+try:
+    TRUSTED_PROXIES = [ip_network(item.strip()) for item in
+                       os.environ.get("GLOBIQ_TRUSTED_PROXIES", "").split(",") if item.strip()]
+except ValueError:
+    raise ImproperlyConfigured("GLOBIQ_TRUSTED_PROXIES must list IP networks") from None
+if TRUSTED_PROXIES:
+    # SessionBoundary removes this header from every other peer.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SYNTHETIC_ORG_BOOTSTRAP = os.environ.get("GLOBIQ_ENV") == "ci-synthetic"
+# Optional rule, (user id) -> bool: True lets a verified session read its organization context.
+# No approved policy excludes anyone today, so there is none. An installed rule fails closed.
+ORGANIZATION_CONTEXT_POLICY = None
+# Signs the company of each transaction for the database. Empty means that nobody can work in any company.
+TENANT_PROOF_KEY = os.environ.get("GLOBIQ_TENANT_PROOF_KEY", "")
 CASE_AUTHORITY_KEY = os.environ.get("GLOBIQ_CASE_AUTHORITY_KEY", "")
 CASE_MANIFEST_PATH = os.environ.get("GLOBIQ_CASE_MANIFEST_PATH", "")
 DOCUMENT_AUTHORITY_KEY = os.environ.get("GLOBIQ_DOCUMENT_AUTHORITY_KEY", "")

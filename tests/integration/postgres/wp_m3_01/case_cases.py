@@ -25,6 +25,7 @@ from globiq.platform.identity.membership.models import AdminGrant, Membership, O
 from globiq.platform.identity.membership.services import Denied
 from globiq.platform.identity.models import AccountSecurity
 from globiq.platform.identity.services import revoke_all
+from sign_in_fixture import enrolled
 from wp_m2_01 import RUNNER
 
 URL = "/api/v1/trade-cases"
@@ -70,7 +71,7 @@ class CaseCases(unittest.TestCase):
     def login(self, actor):
         client = Client(enforce_csrf_checks=True)
         response = client.post(
-            "/auth/login/", {"username": self.members[actor].user.username, "password": CREDENTIAL},
+            "/auth/login/", {"email": enrolled(self.members[actor].user.username), "password": CREDENTIAL},
             content_type="application/json", secure=True, HTTP_ORIGIN="https://testserver",
             HTTP_X_CSRFTOKEN=self.csrf(client),
         )
@@ -111,7 +112,7 @@ class CaseCases(unittest.TestCase):
 
     def assert_session_denied(self, response):
         self.assertEqual((response.status_code, response["WWW-Authenticate"]), (401, "Session"))
-        self.assertEqual(set(response.json()), {"detail"})
+        self.assertEqual(response.json(), {"error": {"code": "AUTHENTICATION_REQUIRED", "message": "Please sign in again."}})
 
     def new_case(self, actor="actor", title=TITLES[0]):
         client = self.user if actor == "actor" else self.login(actor)
@@ -133,6 +134,8 @@ class CaseCases(unittest.TestCase):
         self.assertEqual(self.get(case_id=case.pk).json(), projection)
         self.assertEqual(self.get().json(), {"cases": [projection], "next_cursor": None})
         receipt = CommittedIntent.objects.select_related("audit").get(effect_id=case.pk)
+        from sign_in_fixture import assert_trade_evidence
+        assert_trade_evidence(self, case.pk, "case.create", "O09", "create_trade_case")
         self.assertEqual(receipt.audit.resource_id, case.pk)
         self.assertEqual(receipt.audit.organization_id, case.organization_id)
         signed_grant = CaseGrant.objects.get(organization_id=case.organization_id, revision=receipt.audit.policy_revision)

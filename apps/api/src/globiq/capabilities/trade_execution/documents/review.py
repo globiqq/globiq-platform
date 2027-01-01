@@ -9,9 +9,11 @@ from django.http import HttpRequest
 from django.utils import timezone
 
 from ....platform.audit.intents import Intent, IntentConflict, positive_revision
+from ....platform.audit.evidence import Right, record_receipt
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
 from ....platform.authorization import extraction_authority, review_authority as authority
 from ....platform.decision_qualification import services as reliance
+from ....platform.authorization.enforcement import LINKED_CHANGE, InternalOperation, OwnerOperation
 from ....platform.identity.membership.models import Membership, Role
 from ....platform.identity.membership.services import Denied, locked_org, users_locked
 from ....platform.identity.models import AccountSecurity
@@ -59,6 +61,21 @@ class _Context:
     hold_revision: int
 
 
+# The approved names of O20 and O21. The reviewer read has none and keeps its owner guards only.
+REGISTERED = {authority.PROPOSE: ("correction.propose", LINKED_CHANGE),
+              authority.CONFIRM: ("review.field.decide", LINKED_CHANGE),
+              authority.READ: (InternalOperation.FIELD_REVIEW_READ, ())}
+OWNER_OPERATIONS = {authority.PROPOSE: "O20", authority.CONFIRM: "O21"}
+
+
+def acting_reviewer(owner_operation, actor_id):
+    """The current membership of the original actor. Repeat it after every wait."""
+    member = owner_operation.member((Role.REVIEWER,))
+    if member.user_id != actor_id:
+        raise Denied
+    return member
+
+
 @contextmanager
 def _qualified(request, target, expected, attempt_revision, operation):
     if (not isinstance(request, HttpRequest) or type(target) is not Target or type(expected) is not reliance.Revisions
@@ -74,9 +91,8 @@ def _qualified(request, target, expected, attempt_revision, operation):
             if session is None:
                 raise Denied
             actor_id = session[1].user_id
-            member = Membership.objects.filter(user_id=actor_id, status="ACTIVE", role=Role.REVIEWER).first()
-            if member is None:
-                raise Denied
+            acting = OwnerOperation(request, *REGISTERED[operation])
+            member = acting_reviewer(acting, actor_id)
             key = (member.organization_id, target.case_id, target.document_id, target.version_id)
             preview = authority.qualified_facts(key, actor_id)
             if type(preview) is not authority.Facts:
@@ -93,11 +109,9 @@ def _qualified(request, target, expected, attempt_revision, operation):
                 raise Denied
             now = timezone.now()
             current = resolve(request)
-            member = Membership.objects.filter(
-                user_id=actor_id, organization_id=key[0], status="ACTIVE", role=Role.REVIEWER,
-            ).first()
+            member = acting_reviewer(acting, actor_id)
             facts = authority.qualified_facts(key, actor_id)
-            if (current is None or current[1].user_id != actor_id or member is None or type(facts) is not authority.Facts
+            if (current is None or current[1].user_id != actor_id or type(facts) is not authority.Facts
                     or facts.scope != key or facts.issuer != authority.ISSUER or facts.complete is not True
                     or not facts.makers or not facts.maker_validity.current(now)
                     or type(facts.maker_decision_ref) is not UUID):
@@ -258,9 +272,14 @@ def _command(request, target, *, expected, attempt_revision, review_revision, ho
                 provenance_revision=expected.provenance, rights_revision=ctx.right.validity.revision,
                 hold_revision=hold_revision, revision=review_revision + 1, quantity=quantity, recorded_at=now,
             )
-            record_applied(intent, AppliedDecision(
+            applied = record_applied(intent, AppliedDecision(
                 uuid4(), ctx.member.revision, authority.POLICY, row.revision, row.pk,
             ))
+            right = ctx.right
+            record_receipt(
+                request, REGISTERED[operation][0], OWNER_OPERATIONS[operation], applied,
+                Right.fact("review_authority", f"{right.actor.person_id}:{operation}:{right.field}", right.validity),
+            )
         try:
             projection = _project(request, ctx, row)
         except Denied:

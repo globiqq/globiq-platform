@@ -1,0 +1,886 @@
+{
+  "note": "One synthetic example of every status and code of the five routes. Values come from the source. The assembly of status, headers and body for the session routes is derived. Headers are a list, because Set-Cookie can repeat.",
+  "examples": [
+    {
+      "id": "csrf-200",
+      "route": "GET /auth/csrf/",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ],
+        [
+          "Set-Cookie",
+          "__Host-globiq-csrf=<opaque value>; Secure; HttpOnly; SameSite=Lax; Path=/"
+        ]
+      ],
+      "body": {
+        "csrfToken": "synthetic-fixture"
+      },
+      "source": "session.ts: csrfResponse, setCookie()"
+    },
+    {
+      "id": "login-204",
+      "route": "POST /auth/login/",
+      "status": 204,
+      "headers": [
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ],
+        [
+          "Set-Cookie",
+          "__Host-globiq-session=<opaque credential>; Secure; HttpOnly; SameSite=Lax; Path=/"
+        ],
+        [
+          "Set-Cookie",
+          "__Host-globiq-csrf=<new value>; Secure; HttpOnly; SameSite=Lax; Path=/"
+        ]
+      ],
+      "source": "us-001.ts: section 7, sign in accepted"
+    },
+    {
+      "id": "session-200",
+      "route": "GET /auth/session/",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ],
+        [
+          "X-Globiq-Session-Binding",
+          "synthetic-binding-A1-0000000000000000000000"
+        ]
+      ],
+      "body": {
+        "userId": 1042
+      },
+      "source": "session.ts: sessionResponse; session-binding.ts: exampleBindings.a1"
+    },
+    {
+      "id": "logout-204",
+      "route": "POST /auth/logout/",
+      "status": 204,
+      "headers": [
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "source": "session-logout.ts: signedOutReply"
+    },
+    {
+      "id": "csrf-500-INTERNAL_ERROR",
+      "route": "GET /auth/csrf/",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "An unexpected error occurred."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "csrf-503-IDENTITY_UNAVAILABLE",
+      "route": "GET /auth/csrf/",
+      "status": 503,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "IDENTITY_UNAVAILABLE",
+          "message": "The identity service is temporarily unavailable."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "login-400-INVALID_REQUEST",
+      "route": "POST /auth/login/",
+      "status": 400,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "The request is not valid."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "login-401-AUTHENTICATION_FAILED",
+      "route": "POST /auth/login/",
+      "status": 401,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "AUTHENTICATION_FAILED",
+          "message": "Email or password is not correct."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "login-403-CSRF_REJECTED",
+      "route": "POST /auth/login/",
+      "status": 403,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "CSRF_REJECTED",
+          "message": "The request could not be verified. Refresh the page and try again."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "login-429-RATE_LIMITED",
+      "route": "POST /auth/login/",
+      "status": 429,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ],
+        [
+          "Retry-After",
+          "420"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Too many attempts. Try again later."
+        }
+      },
+      "source": "session.ts: sessionError(); us-001.ts: section 7, Retry-After"
+    },
+    {
+      "id": "login-500-INTERNAL_ERROR",
+      "route": "POST /auth/login/",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "An unexpected error occurred."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "login-503-IDENTITY_UNAVAILABLE",
+      "route": "POST /auth/login/",
+      "status": 503,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "IDENTITY_UNAVAILABLE",
+          "message": "The identity service is temporarily unavailable."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "session-401-AUTHENTICATION_REQUIRED",
+      "route": "GET /auth/session/",
+      "status": 401,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "A valid authenticated session is required."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "session-500-INTERNAL_ERROR",
+      "route": "GET /auth/session/",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "An unexpected error occurred."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "session-503-IDENTITY_UNAVAILABLE",
+      "route": "GET /auth/session/",
+      "status": 503,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "IDENTITY_UNAVAILABLE",
+          "message": "The identity service is temporarily unavailable."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "logout-400-INVALID_REQUEST",
+      "route": "POST /auth/logout/",
+      "status": 400,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "The request is not valid."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "logout-401-AUTHENTICATION_REQUIRED",
+      "route": "POST /auth/logout/",
+      "status": 401,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "A valid authenticated session is required."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "logout-403-CSRF_REJECTED",
+      "route": "POST /auth/logout/",
+      "status": 403,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "CSRF_REJECTED",
+          "message": "The request could not be verified. Refresh the page and try again."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "logout-412-SESSION_BINDING_MISMATCH",
+      "route": "POST /auth/logout/",
+      "status": 412,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "SESSION_BINDING_MISMATCH",
+          "message": "The session has changed. Please try again."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "logout-500-INTERNAL_ERROR",
+      "route": "POST /auth/logout/",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "An unexpected error occurred."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "logout-503-IDENTITY_UNAVAILABLE",
+      "route": "POST /auth/logout/",
+      "status": 503,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "IDENTITY_UNAVAILABLE",
+          "message": "The identity service is temporarily unavailable."
+        }
+      },
+      "source": "session.ts: sessionError()"
+    },
+    {
+      "id": "context-200-activeReviewer",
+      "route": "GET /auth/context/",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ],
+        [
+          "X-Globiq-Session-Binding",
+          "synthetic-binding-A1-0000000000000000000000"
+        ]
+      ],
+      "body": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "status": "ACTIVE",
+          "operationalRole": "REVIEWER",
+          "adminGrant": false,
+          "revision": 7
+        }
+      },
+      "source": "organization-context.ts: contextOk(activeReviewer)"
+    },
+    {
+      "id": "context-200-activeAdmin",
+      "route": "GET /auth/context/",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ],
+        [
+          "X-Globiq-Session-Binding",
+          "synthetic-binding-A1-0000000000000000000000"
+        ]
+      ],
+      "body": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "fb951fcb-4a11-4383-8157-28811d900002",
+          "status": "ACTIVE",
+          "operationalRole": null,
+          "adminGrant": true,
+          "revision": 4
+        }
+      },
+      "source": "organization-context.ts: contextOk(activeAdmin)"
+    },
+    {
+      "id": "context-200-activeAdminContributor",
+      "route": "GET /auth/context/",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ],
+        [
+          "X-Globiq-Session-Binding",
+          "synthetic-binding-A1-0000000000000000000000"
+        ]
+      ],
+      "body": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "name": "Nile Trade"
+        },
+        "membership": {
+          "id": "de8ac41a-d9ad-46b8-b9b6-c90d80ab0003",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": true,
+          "revision": 12
+        }
+      },
+      "source": "organization-context.ts: contextOk(activeAdminContributor)"
+    },
+    {
+      "id": "context-200-activeContributor",
+      "route": "GET /auth/context/",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ],
+        [
+          "X-Globiq-Session-Binding",
+          "synthetic-binding-A1-0000000000000000000000"
+        ]
+      ],
+      "body": {
+        "status": "ACTIVE",
+        "organization": {
+          "id": "c7e1b9a4-52d6-4f38-9b0e-6a1f4d720002",
+          "name": "Delta Foods"
+        },
+        "membership": {
+          "id": "3f8a6c15-7b42-4de9-a6c3-91d05e7b0004",
+          "status": "ACTIVE",
+          "operationalRole": "CONTRIBUTOR",
+          "adminGrant": false,
+          "revision": 3
+        }
+      },
+      "source": "organization-context.ts: contextOk(activeContributor)"
+    },
+    {
+      "id": "context-200-noActiveMembership",
+      "route": "GET /auth/context/",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ],
+        [
+          "X-Globiq-Session-Binding",
+          "synthetic-binding-A1-0000000000000000000000"
+        ]
+      ],
+      "body": {
+        "status": "NO_ACTIVE_MEMBERSHIP",
+        "organization": null,
+        "membership": null
+      },
+      "source": "organization-context.ts: contextOk(noActiveMembership)"
+    },
+    {
+      "id": "context-401-AUTHENTICATION_REQUIRED",
+      "route": "GET /auth/context/",
+      "status": 401,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "A valid authenticated session is required."
+        }
+      },
+      "source": "organization-context.ts: contextFailure()"
+    },
+    {
+      "id": "context-403-CONTEXT_ACCESS_DENIED",
+      "route": "GET /auth/context/",
+      "status": 403,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "CONTEXT_ACCESS_DENIED",
+          "message": "Access to the requested context is denied."
+        }
+      },
+      "source": "organization-context.ts: contextFailure()"
+    },
+    {
+      "id": "context-403-CONTEXT_ACCESS_DENIED-with-binding",
+      "route": "GET /auth/context/",
+      "status": 403,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ],
+        [
+          "X-Globiq-Session-Binding",
+          "synthetic-binding-A1-0000000000000000000000"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "CONTEXT_ACCESS_DENIED",
+          "message": "Access to the requested context is denied."
+        }
+      },
+      "source": "organization-context.ts: contextFailure()"
+    },
+    {
+      "id": "context-503-CONTEXT_UNAVAILABLE",
+      "route": "GET /auth/context/",
+      "status": 503,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "CONTEXT_UNAVAILABLE",
+          "message": "Organization context is temporarily unavailable."
+        }
+      },
+      "source": "organization-context.ts: contextFailure()"
+    },
+    {
+      "id": "context-503-CONTEXT_INCONSISTENT",
+      "route": "GET /auth/context/",
+      "status": 503,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "CONTEXT_INCONSISTENT",
+          "message": "The current workspace context cannot be safely resolved."
+        }
+      },
+      "source": "organization-context.ts: contextFailure()"
+    },
+    {
+      "id": "context-500-INTERNAL_ERROR",
+      "route": "GET /auth/context/",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "Vary",
+          "Cookie"
+        ]
+      ],
+      "body": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "An unexpected error occurred."
+        }
+      },
+      "source": "organization-context.ts: contextFailure()"
+    }
+  ]
+}

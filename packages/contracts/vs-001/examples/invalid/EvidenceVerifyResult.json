@@ -1,0 +1,47 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/authorization-evidence.schema.ts: EvidenceVerifyResultSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep04-072.v1.schema.json#/$defs/verifyResult"
+  ],
+  "cases": [
+    {
+      "id": "EvidenceVerifyResult-001",
+      "value": {
+        "outcome": "DENY",
+        "evidenceId": "11111111-1111-4111-8111-111111111111"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "EvidenceVerifyResult-002",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "x"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "EvidenceVerifyResult-003",
+      "value": {
+        "outcome": "VERIFIED"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    },
+    {
+      "id": "EvidenceVerifyResult-004",
+      "value": {
+        "outcome": "ALLOW"
+      },
+      "tests": [
+        "us072.test.ts"
+      ]
+    }
+  ]
+}

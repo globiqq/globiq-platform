@@ -1,0 +1,140 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/safe-denial.schema.ts: DenialInputSchema",
+  "checkedAgainst": [
+    "contracts/mixed/ic-ep04-071.v1.schema.json#/$defs/input"
+  ],
+  "cases": [
+    {
+      "id": "DenialInput-001",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "session": "VALID",
+        "decision": "DENY",
+        "failure": "NONE",
+        "independentOutage": false,
+        "allOwnerGuardsPassed": false,
+        "organizationId": "x"
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "DenialInput-002",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "session": "VALID",
+        "decision": "DENY",
+        "failure": "NONE",
+        "independentOutage": false,
+        "allOwnerGuardsPassed": false,
+        "reason": "x"
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "DenialInput-003",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "session": "VALID",
+        "decision": "DENY",
+        "failure": "NONE",
+        "independentOutage": false,
+        "allOwnerGuardsPassed": false,
+        "route": "sample.case.refresh"
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "DenialInput-004",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "session": "VALID",
+        "decision": "DENY",
+        "failure": "NONE",
+        "independentOutage": false,
+        "allOwnerGuardsPassed": false,
+        "genericStale": true
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "DenialInput-005",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "session": "VALID",
+        "decision": "DENY",
+        "failure": "NONE",
+        "independentOutage": false,
+        "allOwnerGuardsPassed": false,
+        "qualified": true
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "DenialInput-006",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "session": "VALID",
+        "decision": "MAYBE",
+        "failure": "NONE",
+        "independentOutage": false,
+        "allOwnerGuardsPassed": false
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "DenialInput-007",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "decision": "DENY",
+        "failure": "NONE",
+        "independentOutage": false,
+        "allOwnerGuardsPassed": false
+      },
+      "tests": [
+        "us071.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "DenialInput-008",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "session": "VALID",
+        "decision": "DENY",
+        "failure": null,
+        "independentOutage": false,
+        "allOwnerGuardsPassed": false
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    },
+    {
+      "id": "DenialInput-009",
+      "value": {
+        "surface": "PRIVATE_OBJECT",
+        "session": "VALID",
+        "decision": "DENY",
+        "failure": "NONE",
+        "independentOutage": "yes",
+        "allOwnerGuardsPassed": false
+      },
+      "tests": [
+        "us071.test.ts"
+      ]
+    }
+  ]
+}

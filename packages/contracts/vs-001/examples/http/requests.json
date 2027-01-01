@@ -1,0 +1,41 @@
+{
+  "note": "Synthetic requests. Values come from the source; the assembly is derived. The cookie values are placeholders. The CSRF cookie and the token have different texts and one underlying secret. A browser adds Origin or Referer by itself. A test client must send a same-origin value for its own host, otherwise the answer is 403.",
+  "examples": [
+    {
+      "id": "login",
+      "route": "POST /auth/login/",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "X-CSRFToken",
+          "synthetic-fixture"
+        ]
+      ],
+      "cookie": "__Host-globiq-csrf=<opaque value>",
+      "body": {
+        "email": "sara@example.com",
+        "password": "fixture-only"
+      },
+      "source": "session.ts: loginRequest, csrfResponse"
+    },
+    {
+      "id": "logout",
+      "route": "POST /auth/logout/",
+      "headers": [
+        [
+          "X-Globiq-Expected-Session-Binding",
+          "synthetic-binding-A1-0000000000000000000000"
+        ],
+        [
+          "X-CSRFToken",
+          "synthetic-fixture"
+        ]
+      ],
+      "cookie": "__Host-globiq-session=<opaque credential>; __Host-globiq-csrf=<opaque value>",
+      "source": "session-logout.ts: logoutHeaders()"
+    }
+  ]
+}

@@ -146,11 +146,15 @@ class RecoveryCases(RecheckCases):
         key = str(uuid4())
         commit = connection.commit
 
+        pids = {}
+
         def committed_without_acknowledgement():
+            self.assertIn("client", pids, "A preliminary transaction committed before the command audit")
             commit()
             raise OperationalError("Synthetic lost commit acknowledgement")
 
-        with patch.object(connection, "commit", side_effect=committed_without_acknowledgement):
+        with patch.object(scene.module, "record_applied", side_effect=self.pid_recorder(scene, pids)), \
+                patch.object(connection, "commit", side_effect=committed_without_acknowledgement):
             self.raised(Unavailable, scene.call, key=key)
         connection.close()
         # SIMULATED (F2): the server really committed one effect, one receipt.
@@ -244,6 +248,7 @@ class RecoveryCases(RecheckCases):
             return self.not_run(f"F5_{kind}", f"fault boundary not established: {events}")
         # The client only knows its commit failed; the server outcome is proved independently.
         self.assertIsInstance(caught, Unavailable, repr(caught))
+        self.assertIn("client", pids, "The relay intercepted a commit before the command audit")
         self.settle(pids["client"])
         self.assertEqual(self.effects(scene), (1, 1))
         # Reconciliation with the same key finds the committed effect and repeats nothing.
@@ -263,6 +268,7 @@ class RecoveryCases(RecheckCases):
         if "COMMIT_NOT_FORWARDED_AND_CONNECTIONS_CLOSED" not in events:
             return self.not_run(f"F6_{kind}", f"fault boundary not established: {events}")
         self.assertIsInstance(caught, Unavailable, repr(caught))
+        self.assertIn("client", pids, "The relay intercepted a commit before the command audit")
         self.settle(pids["client"])
         self.assertEqual(self.effects(scene), (0, 0))
         # The outcome stays unknown to the client until reconciliation: nothing is claimed as "not committed".

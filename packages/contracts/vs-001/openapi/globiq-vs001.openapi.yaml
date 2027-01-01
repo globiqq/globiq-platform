@@ -1,0 +1,1057 @@
+# Generated from the canonical contracts. Do not edit by hand. See README.md.
+openapi: 3.1.0
+info:
+  title: "Globiq VS-001: authentication and organization context"
+  version: 1.1.2
+  description: |-
+    Five HTTP endpoints of the VS-001 slice, derived by script from the canonical contracts IC-EP01-SESSION v3.1.0 and IC-EP03-CONTEXT v1.1.0 in SynQ at commit `6e2c073ff24d57ede8c8aa345e40d26eeadd9642`.
+
+    This is a target contract. The design is approved by the product owner. The team accepted design approval through the product owner on 2026-12-29, including the final clarifications; no individual independent review is asserted. Product QA has not been performed, and nothing here is evidence that a product implements it.
+
+    All examples are synthetic. A 404, 405, 415 or any other status that is not listed is not defined by the source.
+servers:
+  - url: /
+    description: Same-origin HTTPS. The source names no host and no base path.
+tags:
+  - name: Session
+    description: IC-EP01-SESSION v3.1.0
+  - name: Organization context
+    description: IC-EP03-CONTEXT v1.1.0
+paths:
+  /auth/csrf/:
+    get:
+      tags:
+        - Session
+      summary: Read a CSRF token
+      description: Read a token before sign-in, keep it in memory and send it as `X-CSRFToken` on writes. The same answer establishes the `__Host-globiq-csrf` cookie, which a script cannot read. Read a new token after every successful sign-in, because sign-in rotates the secret (RD-US001-03).
+      security: []
+      responses:
+        "200":
+          description: A CSRF token in the body, and the CSRF cookie.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+            Set-Cookie:
+              $ref: "#/components/headers/CsrfCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CsrfResponse"
+              examples:
+                token:
+                  value:
+                    csrfToken: synthetic-fixture
+        "500":
+          description: "`INTERNAL_ERROR`: Unexpected error."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_INTERNAL_ERROR"
+              examples:
+                INTERNAL_ERROR:
+                  value:
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected error occurred.
+        "503":
+          description: "`IDENTITY_UNAVAILABLE`: The identity service, its grant store or, on sign-in, the state of the attempt limits is unavailable. Never shown as signed out or as a wrong password."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_IDENTITY_UNAVAILABLE"
+              examples:
+                IDENTITY_UNAVAILABLE:
+                  value:
+                    error:
+                      code: IDENTITY_UNAVAILABLE
+                      message: The identity service is temporarily unavailable.
+      x-globiq-contract:
+        id: IC-EP01-SESSION
+        version: 3.1.0
+  /auth/login/:
+    post:
+      tags:
+        - Session
+      summary: Sign in with email and password
+      description: |-
+        The body is exactly `email` and `password`. A username, a remember flag or any other field is 400.
+
+        A success is 204 without a body. The client then reads `GET /auth/session/` to confirm the identity. Each success issues a new session credential, a new grant and a new session binding, and it is the only answer that writes the session cookie.
+
+        Sign-in has no idempotency header and no automatic retry (RD-VS001-03). An unknown outcome is checked with a session read (AC-001-10).
+
+        Target limits: 10 failures per canonical email or 50 per source in a rolling 15 minutes. They still need load and abuse tests.
+
+        Order of the checks (RD-US001-04): 403 `CSRF_REJECTED`, then 400 `INVALID_REQUEST`, then 503 `IDENTITY_UNAVAILABLE` when the attempt limits cannot be read, then 429 `RATE_LIMITED`, and only then the identity service and the credentials: 503 `IDENTITY_UNAVAILABLE`, 401 `AUTHENTICATION_FAILED` or 204 after the commit. The first failure decides. An unexpected failure is 500 `INTERNAL_ERROR`.
+
+        The CSRF cookie and the header are both required. The server compares their underlying secret with Django-compatible validation, the applicable Origin and Referer checks included, and never the two raw values (RD-US001-03). No refusal leaves a grant or writes the session cookie.
+      security:
+        - csrfCookie: []
+          csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+            examples:
+              synthetic:
+                value:
+                  email: sara@example.com
+                  password: fixture-only
+      responses:
+        "204":
+          description: Signed in. No body. Two `Set-Cookie` lines are sent, one for `__Host-globiq-session` and one for `__Host-globiq-csrf`.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+            Set-Cookie:
+              $ref: "#/components/headers/SignInCookies"
+        "400":
+          description: "`INVALID_REQUEST`: The request is not valid."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_INVALID_REQUEST"
+              examples:
+                INVALID_REQUEST:
+                  value:
+                    error:
+                      code: INVALID_REQUEST
+                      message: The request is not valid.
+        "401":
+          description: "`AUTHENTICATION_FAILED`: Neutral refusal. An unknown email, an unverified address, a wrong password and a locked account receive the same answer."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_AUTHENTICATION_FAILED"
+              examples:
+                AUTHENTICATION_FAILED:
+                  value:
+                    error:
+                      code: AUTHENTICATION_FAILED
+                      message: Email or password is not correct.
+        "403":
+          description: "`CSRF_REJECTED`: The CSRF cookie or the token is missing, their underlying secrets differ, or the Origin or Referer check fails. Checked before everything else. No grant changes and no session cookie is written."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_CSRF_REJECTED"
+              examples:
+                CSRF_REJECTED:
+                  value:
+                    error:
+                      code: CSRF_REJECTED
+                      message: The request could not be verified. Refresh the page and try again.
+        "429":
+          description: "`RATE_LIMITED`: Too many failed attempts for the canonical email or for the source. The same answer for known and unknown accounts, and it does not say which limit was reached."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_RATE_LIMITED"
+              examples:
+                RATE_LIMITED:
+                  value:
+                    error:
+                      code: RATE_LIMITED
+                      message: Too many attempts. Try again later.
+        "500":
+          description: "`INTERNAL_ERROR`: Unexpected error."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_INTERNAL_ERROR"
+              examples:
+                INTERNAL_ERROR:
+                  value:
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected error occurred.
+        "503":
+          description: "`IDENTITY_UNAVAILABLE`: The identity service, its grant store or, on sign-in, the state of the attempt limits is unavailable. Never shown as signed out or as a wrong password."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_IDENTITY_UNAVAILABLE"
+              examples:
+                IDENTITY_UNAVAILABLE:
+                  value:
+                    error:
+                      code: IDENTITY_UNAVAILABLE
+                      message: The identity service is temporarily unavailable.
+      x-globiq-contract:
+        id: IC-EP01-SESSION
+        version: 3.1.0
+  /auth/session/:
+    get:
+      tags:
+        - Session
+      summary: Read the current session
+      description: |-
+        Confirms who is signed in. The read never extends the session and never writes, renews or clears the session cookie.
+
+        Only a current 401 of this route confirms that the session has ended and leads to sign-in. A 401 of another protected route only starts this confirmation. An outage is never a sign-out.
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: The session is valid.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+            X-Globiq-Session-Binding:
+              $ref: "#/components/headers/SessionBinding"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionResponse"
+              examples:
+                synthetic:
+                  value:
+                    userId: 1042
+        "401":
+          description: "`AUTHENTICATION_REQUIRED`: No valid session. The answer carries no session binding and does not write or clear the session cookie."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_AUTHENTICATION_REQUIRED"
+              examples:
+                AUTHENTICATION_REQUIRED:
+                  value:
+                    error:
+                      code: AUTHENTICATION_REQUIRED
+                      message: A valid authenticated session is required.
+        "500":
+          description: "`INTERNAL_ERROR`: Unexpected error."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_INTERNAL_ERROR"
+              examples:
+                INTERNAL_ERROR:
+                  value:
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected error occurred.
+        "503":
+          description: "`IDENTITY_UNAVAILABLE`: The identity service, its grant store or, on sign-in, the state of the attempt limits is unavailable. Never shown as signed out or as a wrong password."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_IDENTITY_UNAVAILABLE"
+              examples:
+                IDENTITY_UNAVAILABLE:
+                  value:
+                    error:
+                      code: IDENTITY_UNAVAILABLE
+                      message: The identity service is temporarily unavailable.
+      x-globiq-contract:
+        id: IC-EP01-SESSION
+        version: 3.1.0
+  /auth/logout/:
+    post:
+      tags:
+        - Session
+      summary: Sign out of the session that asks
+      description: |-
+        Revokes the grant that the request was authenticated with, and no other. 204 is sent only after the commit.
+
+        The request has no body and no query parameters. A body, a query parameter or an explicit target is 400.
+
+        Order of the refusals: 403 `CSRF_REJECTED`, then 400 `INVALID_REQUEST`, then 503 `IDENTITY_UNAVAILABLE`, then 401 `AUTHENTICATION_REQUIRED`, then 412 `SESSION_BINDING_MISMATCH` (AC-010-20).
+
+        The CSRF cookie and the header are both required, with the same validation as sign-in (RD-US001-03). A token from before a newer sign-in is 403, before any binding is compared.
+
+        No answer of this route carries `Set-Cookie` or `X-Globiq-Session-Binding`, whatever its status. The old cookie stays in the browser and authorizes nothing.
+
+        Sign-out has no idempotency header and no automatic retry (RD-VS001-03).
+      security:
+        - sessionCookie: []
+          csrfCookie: []
+          csrfToken: []
+      parameters:
+        - name: X-Globiq-Expected-Session-Binding
+          in: header
+          required: true
+          description: "Exactly one canonical value: the binding of the session that the person wants to end, as an earlier read returned it. It is a condition, never a credential and never a selector. Missing, empty, malformed, padded, repeated or comma-joined is 400. Another valid value is 412."
+          schema:
+            $ref: "#/components/schemas/ExpectedSessionBinding"
+          example: synthetic-binding-A1-0000000000000000000000
+      responses:
+        "204":
+          description: The current grant is revoked. No body and no `Set-Cookie`.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+        "400":
+          description: "`INVALID_REQUEST`: The request is not valid."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_INVALID_REQUEST"
+              examples:
+                INVALID_REQUEST:
+                  value:
+                    error:
+                      code: INVALID_REQUEST
+                      message: The request is not valid.
+        "401":
+          description: "`AUTHENTICATION_REQUIRED`: No valid session. The answer carries no session binding and does not write or clear the session cookie."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_AUTHENTICATION_REQUIRED"
+              examples:
+                AUTHENTICATION_REQUIRED:
+                  value:
+                    error:
+                      code: AUTHENTICATION_REQUIRED
+                      message: A valid authenticated session is required.
+        "403":
+          description: "`CSRF_REJECTED`: The CSRF cookie or the token is missing, their underlying secrets differ, or the Origin or Referer check fails. Checked before everything else. No grant changes and no session cookie is written."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_CSRF_REJECTED"
+              examples:
+                CSRF_REJECTED:
+                  value:
+                    error:
+                      code: CSRF_REJECTED
+                      message: The request could not be verified. Refresh the page and try again.
+        "412":
+          description: "`SESSION_BINDING_MISMATCH`: The session is valid, and the expected binding belongs to another session. Nothing is revoked. This does not mean that the current session has ended."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionBindingMismatchError"
+              examples:
+                SESSION_BINDING_MISMATCH:
+                  value:
+                    error:
+                      code: SESSION_BINDING_MISMATCH
+                      message: The session has changed. Please try again.
+        "500":
+          description: "`INTERNAL_ERROR`: Unexpected error."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_INTERNAL_ERROR"
+              examples:
+                INTERNAL_ERROR:
+                  value:
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected error occurred.
+        "503":
+          description: "`IDENTITY_UNAVAILABLE`: The identity service, its grant store or, on sign-in, the state of the attempt limits is unavailable. Never shown as signed out or as a wrong password."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionError_IDENTITY_UNAVAILABLE"
+              examples:
+                IDENTITY_UNAVAILABLE:
+                  value:
+                    error:
+                      code: IDENTITY_UNAVAILABLE
+                      message: The identity service is temporarily unavailable.
+      x-globiq-contract:
+        id: IC-EP01-SESSION
+        version: 3.1.0
+  /auth/context/:
+    get:
+      operationId: getCurrentOrganizationContext
+      tags:
+        - Organization context
+      summary: Read the current organization context
+      description: |-
+        The current organization and membership of the signed-in user, resolved on the server. An organization ID in the request selects nothing and is not an error.
+
+        No ACTIVE membership is a normal 200 with `NO_ACTIVE_MEMBERSHIP`. A suspended, removed and missing membership look the same. The context alone authorizes nothing.
+
+        The client opens a workspace only when the bindings of the session and context answers match.
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: "`ACTIVE` or `NO_ACTIVE_MEMBERSHIP`."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+            X-Globiq-Session-Binding:
+              $ref: "#/components/headers/SessionBinding"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentOrganizationContext"
+              examples:
+                activeReviewer:
+                  value:
+                    status: ACTIVE
+                    organization:
+                      id: a43d5e27-8489-4a11-b78c-c45578b30001
+                      name: Nile Trade
+                    membership:
+                      id: b6309d24-fcbc-41cb-9f73-3d640b5e0001
+                      status: ACTIVE
+                      operationalRole: REVIEWER
+                      adminGrant: false
+                      revision: 7
+                activeAdmin:
+                  value:
+                    status: ACTIVE
+                    organization:
+                      id: a43d5e27-8489-4a11-b78c-c45578b30001
+                      name: Nile Trade
+                    membership:
+                      id: fb951fcb-4a11-4383-8157-28811d900002
+                      status: ACTIVE
+                      operationalRole: null
+                      adminGrant: true
+                      revision: 4
+                activeAdminContributor:
+                  value:
+                    status: ACTIVE
+                    organization:
+                      id: a43d5e27-8489-4a11-b78c-c45578b30001
+                      name: Nile Trade
+                    membership:
+                      id: de8ac41a-d9ad-46b8-b9b6-c90d80ab0003
+                      status: ACTIVE
+                      operationalRole: CONTRIBUTOR
+                      adminGrant: true
+                      revision: 12
+                activeContributor:
+                  value:
+                    status: ACTIVE
+                    organization:
+                      id: c7e1b9a4-52d6-4f38-9b0e-6a1f4d720002
+                      name: Delta Foods
+                    membership:
+                      id: 3f8a6c15-7b42-4de9-a6c3-91d05e7b0004
+                      status: ACTIVE
+                      operationalRole: CONTRIBUTOR
+                      adminGrant: false
+                      revision: 3
+                noActiveMembership:
+                  value:
+                    status: NO_ACTIVE_MEMBERSHIP
+                    organization: null
+                    membership: null
+        "401":
+          description: "`AUTHENTICATION_REQUIRED`: No valid session. The answer carries no session binding and does not write or clear the session cookie."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContextError_AUTHENTICATION_REQUIRED"
+              examples:
+                AUTHENTICATION_REQUIRED:
+                  value:
+                    error:
+                      code: AUTHENTICATION_REQUIRED
+                      message: A valid authenticated session is required.
+        "403":
+          description: "`CONTEXT_ACCESS_DENIED`: An explicit policy does not allow this session to read the context. A missing membership alone never causes it."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+            X-Globiq-Session-Binding:
+              $ref: "#/components/headers/SessionBindingOn403"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContextError_CONTEXT_ACCESS_DENIED"
+              examples:
+                CONTEXT_ACCESS_DENIED:
+                  value:
+                    error:
+                      code: CONTEXT_ACCESS_DENIED
+                      message: Access to the requested context is denied.
+        "500":
+          description: "`INTERNAL_ERROR`: Unexpected error."
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContextError_INTERNAL_ERROR"
+              examples:
+                INTERNAL_ERROR:
+                  value:
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected error occurred.
+        "503":
+          description: |-
+            `CONTEXT_UNAVAILABLE`: The membership service cannot answer.
+
+            `CONTEXT_INCONSISTENT`: The stored facts cannot give one safe answer. The body does not describe the conflict.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControlNoStore"
+            Vary:
+              $ref: "#/components/headers/VaryCookie"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ContextError_CONTEXT_UNAVAILABLE"
+                  - $ref: "#/components/schemas/ContextError_CONTEXT_INCONSISTENT"
+              examples:
+                CONTEXT_UNAVAILABLE:
+                  value:
+                    error:
+                      code: CONTEXT_UNAVAILABLE
+                      message: Organization context is temporarily unavailable.
+                CONTEXT_INCONSISTENT:
+                  value:
+                    error:
+                      code: CONTEXT_INCONSISTENT
+                      message: The current workspace context cannot be safely resolved.
+      x-globiq-contract:
+        id: IC-EP03-CONTEXT
+        version: 1.1.0
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-globiq-session
+      description: "Opaque credential of a server grant. Secure, HttpOnly, SameSite=Lax, Path=/, no Domain, no Expires or Max-Age. Absolute lifetime of the grant: 3600 seconds at most, never extended by activity."
+    csrfCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-globiq-csrf
+      description: Written by GET /auth/csrf/ and by a successful sign-in. Secure, HttpOnly, SameSite=Lax, Path=/, no Domain, no Expires or Max-Age. Required beside X-CSRFToken on sign-in and sign-out. The browser sends it.
+    csrfToken:
+      type: apiKey
+      in: header
+      name: X-CSRFToken
+      description: The masked token of GET /auth/csrf/, kept in memory only. Its underlying secret must be the one of the CSRF cookie. The two texts are normally different.
+  headers:
+    CacheControlNoStore:
+      description: Contains `no-store`. On every answer, errors included.
+      required: true
+      schema:
+        type: string
+        pattern: ^(.*,)?[ \t]*[Nn][Oo]-[Ss][Tt][Oo][Rr][Ee][ \t]*(,.*)?$
+      example: no-store
+    VaryCookie:
+      description: Names `Cookie`, beside any other value that the server needs. On every answer, errors included.
+      required: true
+      schema:
+        type: string
+        pattern: ^(.*,)?[ \t]*[Cc][Oo][Oo][Kk][Ii][Ee][ \t]*(,.*)?$
+      example: Cookie
+    SessionBinding:
+      description: Exactly one value, of the same verified grant as the body. It authorizes nothing, and this header is never accepted from a request.
+      required: true
+      schema:
+        $ref: "#/components/schemas/SessionBinding"
+      example: synthetic-binding-A1-0000000000000000000000
+    SessionBindingOn403:
+      description: Present only when the user of the grant was resolved. Without a valid value the client treats the answer as unavailable, not as a confirmed refusal.
+      required: false
+      schema:
+        $ref: "#/components/schemas/SessionBinding"
+      example: synthetic-binding-A1-0000000000000000000000
+    RetryAfter:
+      description: Whole seconds in decimal digits until both attempt limits permit another attempt, rounded up. Never an HTTP date. The page does not retry by itself (RD-US001-05).
+      required: true
+      schema:
+        $ref: "#/components/schemas/RetryAfterSeconds"
+      example: "420"
+    CsrfCookie:
+      description: "One header line for `__Host-globiq-csrf`: Secure, HttpOnly, SameSite=Lax, Path=/, no Domain, no Expires or Max-Age."
+      required: true
+      schema:
+        type: string
+        pattern: ^__Host-globiq-csrf=
+      example: __Host-globiq-csrf=<opaque value>; Secure; HttpOnly; SameSite=Lax; Path=/
+    SignInCookies:
+      description: "Sent as two separate header lines: `__Host-globiq-session` with the new opaque credential, and `__Host-globiq-csrf` with a new value. Each one: Secure, HttpOnly, SameSite=Lax, Path=/, no Domain. OpenAPI cannot describe two lines of one header, so the example shows the first. There is no Expires or Max-Age."
+      required: true
+      schema:
+        type: string
+        pattern: ^__Host-globiq-(session|csrf)=
+      example: __Host-globiq-session=<opaque credential>; Secure; HttpOnly; SameSite=Lax; Path=/
+  schemas:
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          minLength: 5
+          maxLength: 254
+          pattern: ^(?=[^@]{1,64}@)[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+(?![\s\S])
+          format: email
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+        - email
+        - password
+      additionalProperties: false
+    CsrfResponse:
+      type: object
+      properties:
+        csrfToken:
+          type: string
+          minLength: 1
+          pattern: \S
+      required:
+        - csrfToken
+      additionalProperties: false
+    SessionResponse:
+      type: object
+      properties:
+        userId:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+      required:
+        - userId
+      additionalProperties: false
+    SessionErrorEnvelope:
+      anyOf:
+        - type: object
+          properties:
+            error:
+              type: object
+              properties:
+                code:
+                  type: string
+                  enum:
+                    - INVALID_REQUEST
+                    - AUTHENTICATION_FAILED
+                    - AUTHENTICATION_REQUIRED
+                    - CSRF_REJECTED
+                    - RATE_LIMITED
+                    - INTERNAL_ERROR
+                    - IDENTITY_UNAVAILABLE
+                    - CONTEXT_ACCESS_DENIED
+                    - CONTEXT_UNAVAILABLE
+                    - CONTEXT_INCONSISTENT
+                message:
+                  type: string
+                  minLength: 1
+                  pattern: \S
+              required:
+                - code
+                - message
+              additionalProperties: false
+          required:
+            - error
+          additionalProperties: false
+        - type: object
+          properties:
+            error:
+              type: object
+              properties:
+                code:
+                  type: string
+                  const: SESSION_BINDING_MISMATCH
+                message:
+                  type: string
+                  const: The session has changed. Please try again.
+              required:
+                - code
+                - message
+              additionalProperties: false
+          required:
+            - error
+          additionalProperties: false
+    SessionBindingMismatchError:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              const: SESSION_BINDING_MISMATCH
+            message:
+              type: string
+              const: The session has changed. Please try again.
+          required:
+            - code
+            - message
+          additionalProperties: false
+      required:
+        - error
+      additionalProperties: false
+    SessionBinding:
+      type: string
+      pattern: ^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$
+    RetryAfterSeconds:
+      type: string
+      pattern: ^[1-9][0-9]*$
+    ExpectedSessionBinding:
+      type: string
+      pattern: ^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$
+    CurrentOrganizationContext:
+      oneOf:
+        - type: object
+          properties:
+            status:
+              type: string
+              const: ACTIVE
+            organization:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                name:
+                  type: string
+                  minLength: 1
+                  pattern: \S
+              required:
+                - id
+                - name
+              additionalProperties: false
+            membership:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                status:
+                  type: string
+                  const: ACTIVE
+                operationalRole:
+                  anyOf:
+                    - type: string
+                      enum:
+                        - VIEWER
+                        - CONTRIBUTOR
+                        - REVIEWER
+                    - type: "null"
+                adminGrant:
+                  type: boolean
+                revision:
+                  type: integer
+                  minimum: 1
+                  maximum: 9007199254740991
+              required:
+                - id
+                - status
+                - operationalRole
+                - adminGrant
+                - revision
+              additionalProperties: false
+          required:
+            - status
+            - organization
+            - membership
+          additionalProperties: false
+        - type: object
+          properties:
+            status:
+              type: string
+              const: NO_ACTIVE_MEMBERSHIP
+            organization:
+              type: "null"
+            membership:
+              type: "null"
+          required:
+            - status
+            - organization
+            - membership
+          additionalProperties: false
+    ContextError_AUTHENTICATION_REQUIRED:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              const: AUTHENTICATION_REQUIRED
+            message:
+              type: string
+              const: A valid authenticated session is required.
+          required:
+            - code
+            - message
+          additionalProperties: false
+      required:
+        - error
+      additionalProperties: false
+    ContextError_CONTEXT_ACCESS_DENIED:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              const: CONTEXT_ACCESS_DENIED
+            message:
+              type: string
+              const: Access to the requested context is denied.
+          required:
+            - code
+            - message
+          additionalProperties: false
+      required:
+        - error
+      additionalProperties: false
+    ContextError_CONTEXT_UNAVAILABLE:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              const: CONTEXT_UNAVAILABLE
+            message:
+              type: string
+              const: Organization context is temporarily unavailable.
+          required:
+            - code
+            - message
+          additionalProperties: false
+      required:
+        - error
+      additionalProperties: false
+    ContextError_CONTEXT_INCONSISTENT:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              const: CONTEXT_INCONSISTENT
+            message:
+              type: string
+              const: The current workspace context cannot be safely resolved.
+          required:
+            - code
+            - message
+          additionalProperties: false
+      required:
+        - error
+      additionalProperties: false
+    ContextError_INTERNAL_ERROR:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              const: INTERNAL_ERROR
+            message:
+              type: string
+              const: An unexpected error occurred.
+          required:
+            - code
+            - message
+          additionalProperties: false
+      required:
+        - error
+      additionalProperties: false
+    SessionError_INTERNAL_ERROR:
+      description: Derived narrowing of SessionErrorEnvelope to the code INTERNAL_ERROR. The message is free text in the contract.
+      allOf:
+        - $ref: "#/components/schemas/SessionErrorEnvelope"
+        - type: object
+          properties:
+            error:
+              type: object
+              properties:
+                code:
+                  const: INTERNAL_ERROR
+                message:
+                  type: string
+    SessionError_IDENTITY_UNAVAILABLE:
+      description: Derived narrowing of SessionErrorEnvelope to the code IDENTITY_UNAVAILABLE. The message is free text in the contract.
+      allOf:
+        - $ref: "#/components/schemas/SessionErrorEnvelope"
+        - type: object
+          properties:
+            error:
+              type: object
+              properties:
+                code:
+                  const: IDENTITY_UNAVAILABLE
+                message:
+                  type: string
+    SessionError_INVALID_REQUEST:
+      description: Derived narrowing of SessionErrorEnvelope to the code INVALID_REQUEST. The message is free text in the contract.
+      allOf:
+        - $ref: "#/components/schemas/SessionErrorEnvelope"
+        - type: object
+          properties:
+            error:
+              type: object
+              properties:
+                code:
+                  const: INVALID_REQUEST
+                message:
+                  type: string
+    SessionError_AUTHENTICATION_FAILED:
+      description: Derived narrowing of SessionErrorEnvelope to the code AUTHENTICATION_FAILED. The message is free text in the contract.
+      allOf:
+        - $ref: "#/components/schemas/SessionErrorEnvelope"
+        - type: object
+          properties:
+            error:
+              type: object
+              properties:
+                code:
+                  const: AUTHENTICATION_FAILED
+                message:
+                  type: string
+    SessionError_CSRF_REJECTED:
+      description: Derived narrowing of SessionErrorEnvelope to the code CSRF_REJECTED. The message is free text in the contract.
+      allOf:
+        - $ref: "#/components/schemas/SessionErrorEnvelope"
+        - type: object
+          properties:
+            error:
+              type: object
+              properties:
+                code:
+                  const: CSRF_REJECTED
+                message:
+                  type: string
+    SessionError_RATE_LIMITED:
+      description: Derived narrowing of SessionErrorEnvelope to the code RATE_LIMITED. The message is free text in the contract.
+      allOf:
+        - $ref: "#/components/schemas/SessionErrorEnvelope"
+        - type: object
+          properties:
+            error:
+              type: object
+              properties:
+                code:
+                  const: RATE_LIMITED
+                message:
+                  type: string
+    SessionError_AUTHENTICATION_REQUIRED:
+      description: Derived narrowing of SessionErrorEnvelope to the code AUTHENTICATION_REQUIRED. The message is free text in the contract.
+      allOf:
+        - $ref: "#/components/schemas/SessionErrorEnvelope"
+        - type: object
+          properties:
+            error:
+              type: object
+              properties:
+                code:
+                  const: AUTHENTICATION_REQUIRED
+                message:
+                  type: string

@@ -42,6 +42,7 @@ def proof(cluster):
     try:
         identity_runner.verify_connection(connection, cluster, MIGRATOR, endpoint)
         call_command("makemigrations", check_changes=True, dry_run=True, interactive=False)
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", "0002_organization_membership", interactive=False, verbosity=0)
         from command_cases import CommandCases
         from fixture_command import DATA, FOREIGN, FOREIGN_ORG, ORG, RESOURCE, SECOND, provision_identities
@@ -60,6 +61,7 @@ def proof(cluster):
         call_command("migrate", interactive=False, verbosity=0)
         for table in (AUDIT, INTENT):
             need(table in connection.introspection.table_names(), f"Missing applied table {table}")
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", "0002_organization_membership", interactive=False, verbosity=0)
         need(not {AUDIT, INTENT} & set(connection.introspection.table_names()) and predecessor_rows() == before,
              "Empty reversal failed or altered predecessor rows")
@@ -118,6 +120,7 @@ def proof(cluster):
             AuditDecisionRecord, CommittedIntent,
         ))
         need(all(evidence), "Populated reversal requires real committed evidence")
+        identity_runner.sign_in_fixture.clear()
         try:
             call_command("migrate", "identity", "0002_organization_membership", interactive=False, verbosity=0)
         except RuntimeError as exc:

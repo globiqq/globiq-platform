@@ -53,6 +53,7 @@ from globiq.platform.identity.membership.services import Denied, users_locked
 from globiq.platform.identity.models import AccountSecurity, Person
 from globiq.platform.identity.services import resolve, revoke_all, session_digest
 from scope_review_cases import snapshot
+from sign_in_fixture import answer_lost, rejected_insert, enter, evidence_count
 from wp_m2_01 import RUNNER
 
 # Artifact identity reference -> disposable actor label. Each label is a
@@ -323,7 +324,7 @@ class RecheckCases(unittest.TestCase):
 
     def register_disclosure(self, row, grant, link, profile, label):
         """Register the facts one approved result-grant row states, for actual disposable rows."""
-        member = Membership.objects.get(pk=self.ex.actors[label].pk)
+        member = Membership.objects.using("custody").get(pk=self.ex.actors[label].pk)
         rights = row["source_disclosure_rights"]
         endpoints = self.endpoints_of(profile)
         refs = (rights["invoice_version_ref"], rights["packing_version_ref"])
@@ -514,7 +515,7 @@ class RecheckCases(unittest.TestCase):
             return recheck._committed_coverage(link, RECHECK)
 
     def recheck_scope(self, link, prior, coverage, label):
-        member = Membership.objects.get(pk=self.ex.actors[label].pk)
+        member = Membership.objects.using("custody").get(pk=self.ex.actors[label].pk)
         return recheck_authority.Scope(
             member.user_id, self.people_ids[label], session_digest(self.requests[label]),
             member.pk, member.revision, member.role, member.organization_id, link.case_id, link.pk,
@@ -532,7 +533,7 @@ class RecheckCases(unittest.TestCase):
         rows = {row["action"]: row for row in self.inputs["link_recheck_authority"]["recheck_rights"]
                 if row["actor_ref"] == REQUESTERS[label]}
         self.assertEqual(sorted(rows), ["O24", "O24_RESULT"])
-        self.assertEqual(rows["O24"]["required_role"], Membership.objects.get(
+        self.assertEqual(rows["O24"]["required_role"], Membership.objects.using("custody").get(
             pk=self.ex.actors[label].pk).role)
         self.assertEqual((rows["O24"]["required_prior_pair_ref"], rows["O24"]["pair_ref"]),
                          (ORIGINAL.pair_ref, RECHECK.pair_ref))
@@ -606,10 +607,10 @@ class RecheckCases(unittest.TestCase):
     def coverages(self):
         return ScopeReviewCoverage.objects.filter(organization_id=self.org).count()
 
-    def audit_insert(self, verb):
+    def audit_insert(self, verb, table="identity_auditdecisionrecord"):
         self.cluster.verify_receipt(self.cluster.receipt)
         preposition = "FROM" if verb == "REVOKE" else "TO"
-        self.cluster.admin(f"{verb} INSERT ON proof.identity_auditdecisionrecord {preposition} {RUNNER}",
+        self.cluster.admin(f"{verb} INSERT ON proof.{table} {preposition} {RUNNER}",
                            database=self.cluster.name)
 
     def wait_for_blocker(self, waiter, holder, future):
@@ -633,6 +634,7 @@ class RecheckCases(unittest.TestCase):
 
     def assess(self, run):
         with transaction.atomic():
+            enter(run.organization_id)
             return freshness.assess_freshness(organization_id=run.organization_id, case_id=run.case_id,
                                               run_id=run.pk, expected_revision=run.revision)
 
@@ -803,10 +805,12 @@ class RecheckCases(unittest.TestCase):
         run = ComparisonRun.objects.get(link_id=link.pk)
         self.assertNotEqual(run.pk, prior.pk)
         self.assert_result(result, run)
+        from sign_in_fixture import assert_trade_evidence
+        assert_trade_evidence(self, run.pk, "comparison.recheck", "O24", "request_explicit_recheck")
         self.assertEqual((run.comparison_outcome, run.differences, run.freshness_at_creation,
                           run.current_reliance, run.invoice_version_number, run.packing_version_number),
                          ("MATCHED", [], "CURRENT", "UNKNOWN", 2, 1))
-        self.assertEqual(Membership.objects.get(pk=run.membership_id).role, "CONTRIBUTOR")
+        self.assertEqual(Membership.objects.using("custody").get(pk=run.membership_id).role, "CONTRIBUTOR")
         self.assertEqual(self.runs(), 2)
         self.assertEqual(ComparisonRun.objects.filter(pk=prior.pk).values().get(), before)
         self.assertEqual(self.assess(prior), freshness.STALE)
@@ -822,7 +826,7 @@ class RecheckCases(unittest.TestCase):
         result = self.recheck(link, prior, label="recipient")
         run = ComparisonRun.objects.get(link_id=link.pk)
         self.assert_result(result, run)
-        self.assertEqual(Membership.objects.get(pk=run.membership_id).role, "REVIEWER")
+        self.assertEqual(Membership.objects.using("custody").get(pk=run.membership_id).role, "REVIEWER")
         self.assertEqual(self.runs(), 2)
         self.assertEqual(self.disclosures(run, recheck.DISCLOSURE_OPERATION), (1, 1))
         evidence("reviewer_o24", run=run.pk, prior=prior.pk, role="REVIEWER")
@@ -904,6 +908,21 @@ class RecheckCases(unittest.TestCase):
         self.assertEqual(self.runs(), 2)
         self.assertEqual(CommittedIntent.objects.filter(effect_id=run.pk).count(), 1)
         self.assertEqual(self.disclosures(run, recheck.DISCLOSURE_OPERATION), (2, 2))
+
+    def test_lost_answer_is_reconciled(self):
+        _, prior, link = self.staged(disclose=False)
+        key, runs = str(uuid4()), self.runs()
+        with answer_lost(recheck), self.assertRaises(Unavailable):
+            self.recheck(link, prior, key=key)
+        from sign_in_fixture import assert_trade_evidence
+        run = ComparisonRun.objects.get(link_id=link.pk)
+        committed = self.history()
+        for options in (None, {"reconcile_only": True}, {}):
+            if options is not None:
+                self.assertEqual(self.recheck(link, prior, key=key, **options), recheck_authority.ACKNOWLEDGEMENT)
+            self.assertEqual((self.runs(), evidence_count(self.org, "comparison.recheck")), (runs + 1, 1))
+            assert_trade_evidence(self, run.pk, "comparison.recheck", "O24", recheck.OPERATION)
+            self.assert_preserved(committed, self.history())
 
     def test_reconcile_only_raises_unresolved_without_any_effect(self):
         _, prior, link = self.staged()
@@ -1150,7 +1169,8 @@ class RecheckCases(unittest.TestCase):
         def coverage(profile):
             with transaction.atomic():
                 actor = resolve(self.request)[1]
-                member = Membership.objects.get(pk=self.ex.actors["reviewer"].pk)
+                member = Membership.objects.using("custody").get(pk=self.ex.actors["reviewer"].pk)
+                enter(member.organization_id)
                 locked = users_locked(actor.user_id,
                                       *(m.actor_id for m in self.facts[invoice.scope].makers))
                 _, fixture, family, digest = profile.endpoints[0]
@@ -1184,16 +1204,20 @@ class RecheckCases(unittest.TestCase):
     # --------------------------------------------- database audit and locking
 
     def test_rejected_audit_insert_rolls_back_the_command(self):
+        """Also the effect itself, its receipt and its authorization evidence."""
         _, prior, link = self.staged(disclose=False)
         before, runs = self.history(), self.runs()
-        self.audit_insert("REVOKE")
-        try:
-            with self.assertRaises(Unavailable):
-                self.recheck(link, prior)
-        finally:
-            self.audit_insert("GRANT")
-        self.assertEqual(self.runs(), runs)
-        self.assert_preserved(before, self.history())
+        for table in ("identity_auditdecisionrecord", "identity_comparisonrun", "identity_committedintent",
+                      "identity_authorizationevidence"):
+            with self.subTest(table=table):
+                self.audit_insert("REVOKE", table)
+                try:
+                    with rejected_insert(table), self.assertRaises(Unavailable):
+                        self.recheck(link, prior)
+                finally:
+                    self.audit_insert("GRANT", table)
+                self.assertEqual((self.runs(), evidence_count(self.org, "comparison.recheck")), (runs, 0))
+                self.assert_preserved(before, self.history())
         self.assertEqual(self.recheck(link, prior), recheck_authority.ACKNOWLEDGEMENT)
         evidence("command_audit_rejected_by_postgresql", runs_after_failure=runs, runs_after_retry=self.runs())
 
@@ -1651,7 +1675,7 @@ class RecheckCases(unittest.TestCase):
             }, original_link), o23_receipt.payload_digest)
 
         # Same cardinality, different names or nesting, and changed freshness.
-        member = Membership.objects.get(pk=self.ex.actors["requester"].pk)
+        member = Membership.objects.using("custody").get(pk=self.ex.actors["requester"].pk)
 
         def digest(**changes):
             args = {"event_id": receipt.effect_id, "command_audit_id": command.audit_id, "member": member,

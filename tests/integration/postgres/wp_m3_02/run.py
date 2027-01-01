@@ -127,6 +127,7 @@ def exercise(cluster, root):
         IntakeCases.cluster = cluster
         IntakeCases.root = root
         preserved = snapshot(*predecessors)
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         need(not set(TABLES) & set(connection.introspection.table_names()), "Empty reversal left intake tables")
         call_command("migrate", interactive=False, verbosity=0)
@@ -147,6 +148,7 @@ def exercise(cluster, root):
         models = (*predecessors, Document, DocumentGrant, DocumentVersion, UploadIntent)
         historical = snapshot(*models)
         need(all(historical[-4:]), "No populated evidence for reversal proof")
+        identity_runner.sign_in_fixture.clear()
         try:
             call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         except RuntimeError as exc:

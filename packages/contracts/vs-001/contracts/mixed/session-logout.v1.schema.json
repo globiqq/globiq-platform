@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:synq:contract:IC-EP01-SESSION:3.1.0:logout",
+  "title": "IC-EP01-SESSION v3.1.0, sign-out: the X-Globiq-Expected-Session-Binding request header, the 412 body and the state of one tab",
+  "$defs": {
+    "expectedBinding": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "mismatch": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "const": "SESSION_BINDING_MISMATCH"
+            },
+            "message": {
+              "type": "string",
+              "const": "The session has changed. Please try again."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "uiState": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "PENDING"
+            },
+            "generation": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "originalRevocationConfirmed": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "state",
+            "generation",
+            "originalRevocationConfirmed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "REVOKED_CONFIRMED"
+            },
+            "generation": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "originalRevocationConfirmed": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "state",
+            "generation",
+            "originalRevocationConfirmed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "RETRY_REQUIRED"
+            },
+            "generation": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "originalRevocationConfirmed": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "state",
+            "generation",
+            "originalRevocationConfirmed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "UNKNOWN",
+                "SIGNED_OUT_BROWSER",
+                "SUPERSEDED"
+              ]
+            },
+            "generation": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "originalRevocationConfirmed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "state",
+            "generation",
+            "originalRevocationConfirmed"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

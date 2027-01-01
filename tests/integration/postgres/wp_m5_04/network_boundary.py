@@ -512,6 +512,7 @@ def invoke(cases, assets, seen, attempt, phase, *, lease=None, case="normal", se
             "SECRET_KEY": settings.SECRET_KEY, "CASE_AUTHORITY_KEY": settings.CASE_AUTHORITY_KEY,
             "EXTRACTION_AUTHORITY_KEY": settings.EXTRACTION_AUTHORITY_KEY,
             "EXTRACTION_WORKER_AUTHORITY_KEY": settings.EXTRACTION_WORKER_AUTHORITY_KEY,
+            "TENANT_PROOF_KEY": settings.TENANT_PROOF_KEY,
             "CASE_MANIFEST_PATH": "/opt/case_manifest.json", "PRIVATE_STORAGE_ROOT": "/source",
             "DOCUMENT_FIXTURE_ROOT": "/fixtures",
         })

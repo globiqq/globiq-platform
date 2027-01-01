@@ -16,6 +16,7 @@ from globiq.platform.identity.membership.models import Membership, MembershipSta
 from globiq.platform.identity.membership.services import Denied, actor_now, locked_org, users_locked
 from globiq.platform.identity.models import AccountSecurity
 from globiq.platform.identity.services import resolve
+from sign_in_fixture import enter_company_of
 
 FIXTURE = Path(__file__).with_name("fixtures") / "intent.json"
 DATA = json.loads(FIXTURE.read_bytes())
@@ -55,6 +56,7 @@ def _parse(payload):
 
 
 def _member(actor_id):
+    enter_company_of(actor_id)
     member = Membership.objects.filter(user_id=actor_id, status=MembershipStatus.ACTIVE).first()
     if member is None or member.role != Role.CONTRIBUTOR:
         raise Denied

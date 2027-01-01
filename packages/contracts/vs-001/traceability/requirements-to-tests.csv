@@ -1,0 +1,1009 @@
+"Story","Criterion","Wording","Criterion text","Acceptance check","Scenarios","Imported QA entries","Endpoints (derived)","Contracts (story level)","Related stories","Product status","Acceptance scope","Transferred to"
+"US-001","AC-001-01","STORY_REVIEW","Given an active account with a verified email, that email in any letter case, the exact password and a valid CSRF token
+When the user signs in and the client then reads the session
+Then Login valid returns 204; session returns actual userId
+And a fresh session grant is registered on the server
+And the sign-in answers 204 without a body, and the session read confirms the same numeric userId for every letter case of the email
+And signing in grants no organization, workspace or document authority","CHECK-AC-001-01","QA-EP01-001-25 QA-EP01-001-26 QA-EP01-001-27 QA-EP01-001-29 QA-EP01-001-31","QA-001","GET /auth/csrf/, POST /auth/login/, GET /auth/session/","IC-EP01-SESSION IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-001","AC-001-02","STORY_REVIEW","Given an unknown email, an unverified address, a wrong password, or an account that is locked
+When the user submits the sign-in form
+Then Invalid credentials or locked account denied without grant
+And an unknown email, an unverified address, a wrong password and a locked account receive the same 401 AUTHENTICATION_FAILED
+And no new grant or session cookie is issued","CHECK-AC-001-02","QA-EP01-001-13 QA-EP01-001-14 QA-EP01-001-33","QA-002","POST /auth/login/","IC-EP01-SESSION IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-001","AC-001-03","STORY_REVIEW","Given a sign-in request without a valid CSRF token
+When the request reaches the server
+Then Missing CSRF denied
+And an invalid CSRF token is denied in the same way as a missing one, with 403 CSRF_REJECTED
+And the credentials are not evaluated and no session is created","CHECK-AC-001-03","QA-EP01-001-49 QA-EP01-001-50 QA-EP01-001-51 QA-EP01-001-52 QA-EP01-001-54","QA-003","GET /auth/csrf/, POST /auth/login/","IC-EP01-SESSION IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-001","AC-001-04","STORY_REVIEW","Given an eligible user with correct credentials and no active membership
+When they sign in and open a protected workspace
+Then No active membership cannot enter protected workspace
+And the sign-in itself succeeds and the session stays valid
+And no protected workspace data and no data of a previous organization is shown","CHECK-AC-001-04","","QA-004","POST /auth/login/, GET /auth/session/, GET /auth/context/","IC-EP01-SESSION IC-EP03-CONTEXT","US-047 US-065","NOT_RUN","VS-001",""
+"US-001","AC-001-05","STORY_REVIEW","Given the identity service or its grant store is failing
+When the user submits the sign-in form
+Then Service failure does not show success
+And the answer is 503 IDENTITY_UNAVAILABLE, no mock user appears and no workspace opens
+And the message reports unavailability, never a wrong password","CHECK-AC-001-05","QA-EP01-001-22 QA-EP01-001-24 QA-EP01-001-56 QA-EP01-001-58","QA-005","POST /auth/login/","IC-EP01-SESSION IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-001","AC-001-06","STORY_REVIEW","Given a missing, malformed or oversized email or password, a username, or an extra field
+When the user submits the sign-in form
+Then Each problem is explained beside its labelled field and announced to assistive technology
+And focus moves to the first field that needs attention, and the form sends no request
+And the same body sent straight to the server with a valid CSRF token is answered 400 INVALID_REQUEST, without a grant
+And a username is never used in place of the email","CHECK-AC-001-06","QA-EP01-001-06 QA-EP01-001-07 QA-EP01-001-08 QA-EP01-001-28 QA-EP01-001-34 QA-EP01-001-35 QA-EP01-001-36 QA-EP01-001-55","","POST /auth/login/","IC-EP01-SESSION IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-001","AC-001-07","STORY_REVIEW","Given a sign-in that was accepted, or whose response was lost
+When the session read is rejected or gets no answer
+Then The user is not presented as signed in until a session read confirms the identity
+And a rejected session leads back to sign-in
+And an unanswered read is shown as not confirmed, with a way to check again
+And no protected data appears in either case","CHECK-AC-001-07","QA-EP01-001-10 QA-EP01-001-15 QA-EP01-001-16 QA-EP01-001-23 QA-EP01-001-47","","POST /auth/login/, GET /auth/session/","IC-EP01-SESSION IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-001","AC-001-08","STORY_REVIEW","Given a confirmed session and a trusted context service that cannot answer
+When the client asks where the user may work
+Then The user stays signed in and is told that the workspace context is unavailable
+And the outage is not shown as signed out, as a wrong password or as a missing membership
+And no cached organization is presented as current","CHECK-AC-001-08","QA-EP01-001-11","","GET /auth/session/, GET /auth/context/","IC-EP01-SESSION IC-EP03-CONTEXT","US-047 US-061","NOT_RUN","VS-001",""
+"US-001","AC-001-09","STORY_REVIEW","Given a browser where another user was signed in before
+When a different user signs in and their identity is being resolved
+Then No name, organization or document of the previous user is shown or requested
+And a late response that belongs to the previous identity or to an earlier sign-in is discarded
+And the page stays neutral until the server confirms who is signed in","CHECK-AC-001-09","QA-EP01-001-17 QA-EP01-001-30","","GET /auth/session/, GET /auth/context/","IC-EP01-SESSION IC-EP03-CONTEXT","US-010 US-073","NOT_RUN","VS-001",""
+"US-001","AC-001-10","STORY_REVIEW","Given a sign-in request that is still in progress
+When the user presses the button or Enter again
+Then One sign-in request is sent for that submission
+And the button shows progress and cannot be pressed again until the outcome is known
+And an unknown outcome is checked with a session read before another attempt","CHECK-AC-001-10","QA-EP01-001-09","","POST /auth/login/, GET /auth/session/","IC-EP01-SESSION IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-001","AC-001-11","STORY_REVIEW","Given a sign-in that started from a protected page or a return link
+When the session and the current context are confirmed
+Then The user reaches the destination only if it is an allowed internal route and is authorized now
+And an external, malformed or unknown destination is replaced by a safe default
+And a denied destination leads to safe guidance that reveals nothing about it","CHECK-AC-001-11","QA-EP01-001-12 QA-EP01-001-18 QA-EP01-001-19","","GET /auth/session/, GET /auth/context/","IC-EP01-SESSION IC-EP03-CONTEXT","US-061 US-071 US-073","NOT_RUN","VS-001",""
+"US-001","AC-001-12","STORY_REVIEW","Given repeated failed attempts for one canonical email, or from one trusted client source
+When another attempt arrives while a count is at its limit
+Then Further attempts are answered 429 RATE_LIMITED with Retry-After until both counts are below their limits
+And the target limits are 10 failures for a canonical email or 50 for a source in a rolling 15 minutes
+And the public answer is the same for known and unknown accounts, and another letter case does not start a new count
+And the account is not locked permanently","CHECK-AC-001-12","QA-EP01-001-20 QA-EP01-001-37 QA-EP01-001-57 QA-EP01-001-59 QA-EP01-001-60 QA-EP01-001-61","","POST /auth/login/","IC-EP01-SESSION IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-001","AC-001-13","STORY_REVIEW","Given a browser that already presents a session credential
+When the user signs in successfully
+Then The server issues a new session credential and registers a new grant for it
+And the credential that the browser presented before sign-in is no longer accepted
+And grants on the other devices of the same user are not affected
+And the new grant has its own session binding, also when the same user signs in again","CHECK-AC-001-13","QA-EP01-001-21 QA-EP01-001-53 QA-EP01-001-62","","POST /auth/login/","IC-EP01-SESSION IC-EP03-CONTEXT","US-010 US-011","NOT_RUN","VS-001",""
+"US-001","AC-001-14","STORY_REVIEW","Given two sign-up or provisioning attempts for the same canonical email
+When they arrive together, or one is repeated
+Then One pending identity exists for that address
+And the first password is kept, and nothing is activated
+And the public reply does not say that the address is already used
+And a retry finds the same single identity","CHECK-AC-001-14","QA-EP01-001-38 QA-EP01-001-39","","","IC-EP01-SESSION IC-EP03-CONTEXT","US-002 US-003","NOT_RUN","VS-001",""
+"US-001","AC-001-15","STORY_REVIEW","Given addresses that differ in a dot, a plus tag or outer spaces, and a password with spaces
+When the user signs in
+Then Addresses that differ in a dot or a plus tag stay different accounts
+And only outer ASCII spaces are removed from a typed address
+And the password is compared exactly, with its spaces and letter case","CHECK-AC-001-15","QA-EP01-001-32 QA-EP01-001-40","","POST /auth/login/","IC-EP01-SESSION IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-001","AC-001-16","STORY_REVIEW","Given an account whose owner asked to change its email
+When control of the new address is verified
+Then The new address signs in to the same userId, and the old one no longer signs in
+And the new key is reserved before it is verified, and the swap is one atomic step
+And earlier verification and reset intents are void, and outstanding grants are revoked
+And person evidence, memberships and audit links are kept","CHECK-AC-001-16","QA-EP01-001-41 QA-EP01-001-42 QA-EP01-001-43","","POST /auth/login/, GET /auth/session/","IC-EP01-SESSION IC-EP03-CONTEXT","US-003 US-009 US-010","NOT_RUN","VS-001",""
+"US-001","AC-001-17","STORY_REVIEW","Given an earlier account whose address is missing, malformed, unverifiable or shared with another account
+When the change to email sign-in is prepared
+Then The affected accounts do not move to email sign-in until each one is resolved
+And the first matching row is never chosen
+And accounts are never merged because their addresses match
+And a username is never taken as proof of an address","CHECK-AC-001-17","QA-EP01-001-44 QA-EP01-001-45 QA-EP01-001-46","","","IC-EP01-SESSION IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-001","AC-001-18","STORY_REVIEW","Given a browser that still holds the cookie of a revoked or expired session, and maybe a late sign-out answer
+When the session read confirms that nobody is signed in, and the user signs in successfully
+Then The cookie that was left behind is replaced by the one of the fresh grant, and the old grant is never restored
+And a late sign-out answer, 204 or 412, carries no Set-Cookie and cannot remove the new cookie
+And commands that change the session take turns through one browser lock shared with sign-out
+And the fresh identity and its binding are confirmed before anything opens","CHECK-AC-001-18","QA-EP01-001-48","","POST /auth/login/, GET /auth/session/, POST /auth/logout/","IC-EP01-SESSION IC-EP03-CONTEXT","US-010 US-073","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-01","REVIEWED","Given a verified session whose user has one ACTIVE membership
+When the client reads GET /auth/context/
+Then the current organization, membership ID, ACTIVE status, operational role, Admin Grant indicator and membership revision are resolved from the verified server actor
+And the response is HTTP 200 with a body whose status is ACTIVE and which contains only the fields defined by IC-EP03-CONTEXT v1.1.0
+And the context alone does not authorize access to any document, action or widget
+And every protected resource read and operation independently enforces current server-side authorization according to its owning contract.","CHECK-AC-EP03-047-01","QA-EP03-047-11 QA-EP03-047-12 QA-EP03-047-13 QA-EP03-047-15 QA-EP03-047-18 QA-EP03-047-29","QA-EP03-047-01","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-02","STORY_REVIEW","Given a verified session, and a request that also carries the ID of another organization
+When the client reads GET /auth/context/
+Then The untrusted organization ID selects nothing, and the answer is still the context of the user's own membership
+And the reply does not say whether the other organization exists
+And an ignored hint does not turn the read into an error","CHECK-AC-EP03-047-02","","QA-EP03-047-02","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-03","STORY_REVIEW","Given a context read whose response never arrives
+When the client has to decide what to show
+Then The context is shown as unknown, and no protected operation relies on it
+And no HTTP payload is invented for the missing response
+And the client reads the context again, which is safe because the read changes nothing","CHECK-AC-EP03-047-03","","QA-EP03-047-03","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-04","SYNQ_WRITTEN","Given a session that is missing, expired or revoked
+When the client reads GET /auth/context/
+Then the answer is 401 AUTHENTICATION_REQUIRED and discloses no organization data
+And when that answer belongs to the current generation, private state is cleared and the client starts or joins one authoritative session confirmation
+And only a current 401 AUTHENTICATION_REQUIRED from GET /auth/session/ confirms invalidation and leads to sign-in
+And a valid session read requires a fresh consistent context before private state returns, and an outage stays unavailable without signing anyone out
+And a reply of an obsolete generation is discarded before any of these effects","CHECK-AC-EP03-047-04","","QA-EP03-047-04","GET /auth/session/, GET /auth/context/","IC-EP03-CONTEXT","US-001 US-011","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-05","STORY_REVIEW","Given a verified session whose user has no membership
+When the client reads the context
+Then The answer is 200 NO_ACTIVE_MEMBERSHIP with a null organization and a null membership
+And the session stays valid
+And the answer is neither 401 nor 403","CHECK-AC-EP03-047-05","QA-EP03-047-05 QA-EP03-047-16","","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-06","STORY_REVIEW","Given a verified session whose only membership is SUSPENDED
+When the client reads the context
+Then The answer is the same NO_ACTIVE_MEMBERSHIP body, and the workspace stays closed
+And the organization, the former role and the word suspended are not in the response","CHECK-AC-EP03-047-06","QA-EP03-047-06 QA-EP03-047-28","","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-07","STORY_REVIEW","Given a verified session whose only membership is REMOVED
+When the client reads the context
+Then The answer is the same NO_ACTIVE_MEMBERSHIP body, and the workspace stays closed
+And the caller cannot tell a removed membership from a suspended or missing one","CHECK-AC-EP03-047-07","QA-EP03-047-07","","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-08","STORY_REVIEW","Given an ACTIVE member with an effective Admin Grant and no operational role
+When the client reads the context
+Then adminGrant is true and operationalRole is null
+And ADMIN never appears as an operational role
+And no operational permission is implied","CHECK-AC-EP03-047-08","QA-EP03-047-08 QA-EP03-047-17","","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-09","STORY_REVIEW","Given an ACTIVE member with an operational role and no effective Admin Grant
+When the client reads the context
+Then operationalRole is VIEWER, CONTRIBUTOR or REVIEWER, and adminGrant is false
+And a revoked grant is reported as false","CHECK-AC-EP03-047-09","QA-EP03-047-09 QA-EP03-047-14","","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-10","STORY_REVIEW","Given an ACTIVE member with both an operational role and an effective Admin Grant
+When the client reads the context
+Then Both are reported, each in its own field
+And neither value is derived from the other","CHECK-AC-EP03-047-10","QA-EP03-047-10","","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-11","STORY_REVIEW","Given a verified session and a membership service that cannot answer
+When the client reads the context
+Then The answer is 503 CONTEXT_UNAVAILABLE and never NO_ACTIVE_MEMBERSHIP
+And no cached organization is presented as current
+And a retry after recovery returns the real context","CHECK-AC-EP03-047-11","QA-EP03-047-20 QA-EP03-047-21 QA-EP03-047-30","","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-12","STORY_REVIEW","Given a context on screen and a membership that has changed on the server
+When the client reads the context again
+Then The new role, grant and higher revision replace the earlier ones
+And until then the earlier context authorizes no protected effect","CHECK-AC-EP03-047-12","QA-EP03-047-24 QA-EP03-047-25","","GET /auth/context/","IC-EP03-CONTEXT","US-052 US-057 US-061","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-13","STORY_REVIEW","Given a browser where another user was signed in
+When the signed-in identity changes
+Then Every organization detail of the previous user is cleared before anything new is shown
+And the panel stays neutral until the context of the new identity is confirmed","CHECK-AC-EP03-047-13","QA-EP03-047-26","","GET /auth/session/, GET /auth/context/","IC-EP03-CONTEXT","US-010 US-073","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-14","STORY_REVIEW","Given stored facts that cannot give one safe answer, such as two ACTIVE memberships
+When the client reads the context
+Then The answer is 503 CONTEXT_INCONSISTENT and protected workspace entry is blocked
+And the server does not choose an organization by itself
+And the response does not describe the conflict","CHECK-AC-EP03-047-14","QA-EP03-047-23","","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-15","STORY_REVIEW","Given a verified session that an explicit policy does not allow to read the context
+When the client reads the context
+Then The answer is 403 CONTEXT_ACCESS_DENIED without organization data
+And a missing membership alone never causes this answer","CHECK-AC-EP03-047-15","QA-EP03-047-22","","GET /auth/context/","IC-EP03-CONTEXT","US-071","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-16","STORY_REVIEW","Given any response of this endpoint, errors included
+When it leaves the server
+Then It carries Cache-Control: no-store and Vary: Cookie
+And other Vary values that the server needs are kept
+And every 200, and a 403 whose user was resolved, also carries exactly one X-Globiq-Session-Binding
+And an answer without a verified session never carries one","CHECK-AC-EP03-047-16","QA-EP03-047-19","","GET /auth/context/","IC-EP03-CONTEXT","","NOT_RUN","VS-001",""
+"US-047","AC-EP03-047-17","REVIEWED","Given a context read that is still in flight when the authenticated identity or its session binding changes
+When its response arrives late
+Then the response is discarded before it is rendered or affects the current application state
+And it does not replace or invalidate the current session or context
+And every context request is associated with the authenticated identity and session generation that initiated it
+And responses associated with a previous session generation are discarded regardless of whether a newer context request has been initiated
+And a different verified session binding identifies a different sign-in, even for the same user.","CHECK-AC-EP03-047-17","QA-EP03-047-27","","GET /auth/session/, GET /auth/context/","IC-EP03-CONTEXT","US-010 US-073","NOT_RUN","VS-001",""
+"US-061","AC-EP04-061-01","IMPORTED","Given Valid session and one active membership
+When the scoped operation is evaluated by its owning enforcement point
+Then context resolved, no resource access yet","CHECK-AC-EP04-061-01","","QA-EP04-061-01","","IC-EP04-061","","NOT_RUN","VS-001",""
+"US-061","AC-EP04-061-02","IMPORTED","Given Client supplies another org or admin flag
+When the scoped operation is evaluated by its owning enforcement point
+Then reject input or ignore as authority; no effect","CHECK-AC-EP04-061-02","","QA-EP04-061-02","","IC-EP04-061","","NOT_RUN","VS-001",""
+"US-061","AC-EP04-061-03","REVIEWED","Given the user's session is revoked while the operation is waiting to acquire the required lock
+When the lock is acquired and the owning enforcement point revalidates the session
+Then the operation must be denied
+And the initial Actor Snapshot must not be reused as the final authority.","CHECK-AC-EP04-061-03","","QA-EP04-061-03","","IC-EP04-061","","NOT_RUN","VS-001",""
+"US-061","AC-EP04-061-04","REVIEWED","Given the user's session has been revoked during lock wait
+When the owning enforcement point detects the revoked session
+Then the protected business operation must not be executed
+And no business-state mutation must be committed or external business effect triggered
+And any uncommitted business changes must be rolled back
+And no partial business effect must occur
+And permitted or required security logging and denial auditing must remain governed by their respective policies.","CHECK-AC-EP04-061-04","DERIVED-QA-EP04-061-04","","","IC-EP04-061","","NOT_RUN","VS-001",""
+"US-061","AC-EP04-061-05","REVIEWED","Given the user's session is revoked during lock wait
+When the operation is denied after revalidation
+Then the internal resolver result must be DENY with reason SESSION_INVALID
+And the owning enforcement point must propagate the denial through the applicable authentication and safe error-handling contracts
+And for an HTTP operation, the response must be HTTP 401 using the applicable authentication error contract
+And internal authorization reasons or sensitive context details must not be exposed to the client.","CHECK-AC-EP04-061-05","DERIVED-QA-EP04-061-05","","","IC-EP04-061","","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-01","REVIEWED","Given a Contributor with a resolved context
+When the owning service evaluates comparison.detail.read
+Then the Contributor is ELIGIBLE, and the evaluation continues to the owner's guards
+And ELIGIBLE is not the final ALLOW
+And only authorized detail fields are read after all applicable owner authorization guards pass.","CHECK-AC-EP04-062-01","QA-EP04-062-04 QA-EP04-062-20","QA-EP04-062-01","","IC-EP04-062","","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-02","STORY_REVIEW","Given a Viewer with a resolved context
+When the owning service evaluates comparison.detail.read
+Then The answer is DENY before any detail field is read
+And the read count for protected fields is zero
+And the caller sees the same neutral reply as for an item that is not there","CHECK-AC-EP04-062-02","QA-EP04-062-18","QA-EP04-062-02","","IC-EP04-062","","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-03","STORY_REVIEW","Given a Reviewer and the generic review action, which has no owner path
+When the owning service evaluates review.generic
+Then The answer is UNKNOWN, and no approval is recorded
+And no other action can be routed through review.generic
+And a Viewer, a Contributor and a member without a role are denied here","CHECK-AC-EP04-062-03","","QA-EP04-062-03","","IC-EP04-062","","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-04","STORY_REVIEW","Given a Viewer and one item that they are authorized to follow
+When the owner answers comparison.lifecycle.read
+Then The response has the lifecycle and freshness only
+And it has no outcome, count, name, identifier, raw value or evidence
+And no general case list opens for a Viewer","CHECK-AC-EP04-062-04","QA-EP04-062-07 QA-EP04-062-08","","","IC-EP04-062","US-067","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-05","STORY_REVIEW","Given an ACTIVE member whose operational role is null
+When any operational action is evaluated
+Then The answer is DENY
+And no default role is assumed
+And an Admin Grant does not change the answer","CHECK-AC-EP04-062-05","QA-EP04-062-05","","","IC-EP04-062","","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-06","STORY_REVIEW","Given one member who is a Contributor and also holds an effective Admin Grant
+When comparison.detail.read and membership.invite are evaluated
+Then Each action is decided by its own authority: the role for the detail, the grant for the invitation
+And the grant adds no operational action
+And the invitation still needs the checks of EP-03","CHECK-AC-EP04-062-06","QA-EP04-062-06","","","IC-EP04-062","US-063","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-07","STORY_REVIEW","Given an action name that is not in the readable registry
+When it is evaluated for any role
+Then The answer is DENY
+And a prefix or another letter case of a registered name is also denied
+And nothing is read or written","CHECK-AC-EP04-062-07","QA-EP04-062-09 QA-EP04-062-21","","","IC-EP04-062","","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-08","STORY_REVIEW","Given a resolved context and a registry that cannot be read
+When any action is evaluated
+Then The answer is UNKNOWN, and the operation stops
+And no earlier answer is reused
+And the user is told about unavailability, not about a missing role","CHECK-AC-EP04-062-08","QA-EP04-062-10","","","IC-EP04-062","","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-09","STORY_REVIEW","Given a trusted context that is itself DENY or UNKNOWN
+When any action is evaluated
+Then The answer keeps that outcome, and no role is compared
+And the internal reason stays on the server","CHECK-AC-EP04-062-09","QA-EP04-062-11 QA-EP04-062-19","","","IC-EP04-062","US-061","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-10","STORY_REVIEW","Given a Contributor whose role changes while a command waits for its lock
+When the owner checks again before the effect
+Then The new role decides, and a role that no longer matches is DENY
+And nothing is written
+And the command is never moved to another membership or target","CHECK-AC-EP04-062-10","QA-EP04-062-14","","","IC-EP04-062","US-052 US-069","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-11","STORY_REVIEW","Given an ELIGIBLE role and a failed guard for tenant, version, rights or purpose
+When the owning service makes the final decision
+Then The operation is refused, and ELIGIBLE does not override it
+And no protected field is returned
+And the reply does not name the guard that failed","CHECK-AC-EP04-062-11","QA-EP04-062-13","","","IC-EP04-062","US-064 US-065 US-066","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-12","STORY_REVIEW","Given a Reviewer who asks to qualify one exact version
+When the role is ELIGIBLE and the owner checks independence
+Then The review starts only with qualified person evidence and a reviewer who is not a maker
+And an unknown maker or an open hold blocks it
+And a link needs independence for both versions
+And eligibility records no approval","CHECK-AC-EP04-062-12","QA-EP04-062-15 QA-EP04-062-16","","","IC-EP04-062","US-068","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-13","STORY_REVIEW","Given any member, with any role and with or without an Admin Grant
+When comparison.export is evaluated
+Then The answer is DENY for everyone
+And no file or link is prepared
+And original download and finding share are denied in the same way
+And the screen offers no control for them","CHECK-AC-EP04-062-13","QA-EP04-062-12","","","IC-EP04-062","","NOT_RUN","VS-001",""
+"US-062","AC-EP04-062-14","STORY_REVIEW","Given an independent Reviewer and one finding
+When finding.disposition.record takes effect
+Then A reasoned event is appended, and the comparison result stays as it was
+And earlier events are kept
+And a Contributor may propose a correction and cannot record this decision","CHECK-AC-EP04-062-14","QA-EP04-062-17","","","IC-EP04-062","US-140","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-01","REVIEWED","Given a resolved trusted context for a Contributor who holds an active Admin Grant
+When the owning service evaluates comparison.detail.read
+Then the member is ELIGIBLE with reason ROLE_MATCH and authorityBasis OPERATIONAL_ROLE
+And reevaluating the action with a valid context in which the Admin Grant is absent, while all other relevant eligibility conditions remain unchanged, produces the same eligibility result
+And ELIGIBLE is not the final ALLOW
+And the owner must still enforce the applicable tenant, version, rights, purpose and other authorization guards before reading protected detail.","CHECK-AC-EP04-063-01","QA-EP04-063-04 QA-EP04-063-28","QA-EP04-063-01","","IC-EP04-063","","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-02","STORY_REVIEW","Given a member with an active Admin Grant and no operational role
+When the owning service evaluates the comparison detail or the source preview
+Then The answer is DENY, and the grant is not considered
+And no trade field is read before the refusal
+And the caller sees the same neutral reply as for an item that is not there","CHECK-AC-EP04-063-02","QA-EP04-063-06","QA-EP04-063-02","","IC-EP04-063","","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-03","STORY_REVIEW","Given a Reviewer with an active Admin Grant who made the exact version
+When they ask to qualify that version
+Then The review is still refused, and no approval is recorded
+And the internal answer is ELIGIBLE by role, and the owner refuses because of independence
+And a second account of the same person changes nothing","CHECK-AC-EP04-063-03","QA-EP04-063-19","QA-EP04-063-03","","IC-EP04-063","US-068","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-04","STORY_REVIEW","Given a member with an active Admin Grant and no operational role
+When membership.invite is evaluated
+Then The member is ELIGIBLE, and the basis is ADMIN_GRANT
+And EP-03 still checks the recipient, the proposed role and the revision
+And the invitation offers Viewer, Contributor or Reviewer, and never an Admin Grant","CHECK-AC-EP04-063-04","QA-EP04-063-07","","","IC-EP04-063","US-050","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-05","STORY_REVIEW","Given a Viewer, a Contributor or a Reviewer without an Admin Grant
+When any administrative action is evaluated
+Then The answer is DENY with the reason GRANT_REQUIRED
+And the role is not considered
+And nothing about other members is returned","CHECK-AC-EP04-063-05","QA-EP04-063-08","","","IC-EP04-063","","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-06","STORY_REVIEW","Given a Contributor whose Admin Grant is revoked
+When an operational action and an administrative action are evaluated again
+Then The operational answer stays the same, and the administrative answer becomes DENY
+And the operational role is not changed by the revocation","CHECK-AC-EP04-063-06","QA-EP04-063-05 QA-EP04-063-09","","","IC-EP04-063","US-057","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-07","STORY_REVIEW","Given an admin holder whose operational role is removed
+When an administrative action and an operational action are evaluated again
+Then The administrative answer stays the same, and the operational answer becomes DENY
+And the Admin Grant is not changed by the removal","CHECK-AC-EP04-063-07","QA-EP04-063-10","","","IC-EP04-063","US-052","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-08","STORY_REVIEW","Given an Admin Grant that cannot be read
+When the trusted context is resolved
+Then The context is UNKNOWN, and every action stops
+And the grant is recorded neither as true nor as false
+And the user is told about unavailability, not about a missing right","CHECK-AC-EP04-063-08","QA-EP04-063-11","","","IC-EP04-063","US-061","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-09","STORY_REVIEW","Given a contained account, or a person without an ACTIVE membership
+When an administrative or an operational action is evaluated
+Then The answer is DENY for both authorities
+And the records of the grant and the role are not deleted
+And containment does not wait for the last-admin guard","CHECK-AC-EP04-063-09","QA-EP04-063-12 QA-EP04-063-13","","","IC-EP04-063","US-061 US-053","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-10","STORY_REVIEW","Given an admin holder who targets their own membership
+When they ask to change their own role or status
+Then The change is refused
+And membership.role.selfChange is DENY in the registry
+And an ordinary command with their own membership as target is refused by the owner
+And a second account of the same person is refused when the evidence identifies them","CHECK-AC-EP04-063-10","QA-EP04-063-16","","","IC-EP04-063","US-052","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-11","STORY_REVIEW","Given a target member who holds an active Admin Grant
+When an ordinary command asks to change their role, suspend them or remove them
+Then The change is refused, and the target stays as it was
+And the actions named membership.adminTarget are DENY for everyone
+And the owner reads the target's grant under its lock","CHECK-AC-EP04-063-11","QA-EP04-063-17 QA-EP04-063-18","","","IC-EP04-063","US-052 US-053 US-055","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-12","STORY_REVIEW","Given any member, with any role and grant
+When they ask to promote, revoke or restore an Admin Grant, or to bypass the last-admin guard
+Then The answer is DENY with the reason DISABLED
+And existing valid grants stay as they are
+And the screen offers no control for it","CHECK-AC-EP04-063-12","QA-EP04-063-20","","","IC-EP04-063","US-057","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-13","STORY_REVIEW","Given any member, with any role and grant
+When they request, verify or execute emergency recovery in this slice
+Then The answer is DENY with the reason DISABLED
+And no page claims that a recovery team exists
+And the EP-03 design stays as it is","CHECK-AC-EP04-063-13","QA-EP04-063-21","","","IC-EP04-063","US-059 US-060","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-14","STORY_REVIEW","Given the person who created the organization
+When they call organization.founder.bootstrap, or ask for access because they are the founder
+Then The answer is DENY
+And only the trusted creation workflow issues the first grant and the Contributor role, together
+And the founder is authorized by the current grant and role only","CHECK-AC-EP04-063-14","QA-EP04-063-22","","","IC-EP04-063","US-005","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-15","STORY_REVIEW","Given a support, staff or AI caller
+When support.trade.override is evaluated
+Then The answer is DENY for everyone
+And an input that carries a staff or founder flag is rejected as malformed","CHECK-AC-EP04-063-15","QA-EP04-063-23 QA-EP04-063-27","","","IC-EP04-063","","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-16","STORY_REVIEW","Given an effective admin of one organization
+When they read the member list, the invitations or the membership history
+Then Only the allowlisted fields of the same organization are returned
+And a page has 25 rows by default and 50 at most
+And the ordinary member list has no removed members
+And there is no email, person evidence, token or trade data","CHECK-AC-EP04-063-16","QA-EP04-063-25 QA-EP04-063-26","","","IC-EP04-063","US-049 US-051 US-058","NOT_RUN","TRANSFERRED_UNFULFILLED","US-049 US-051 US-058"
+"US-063","AC-EP04-063-17","REVIEWED","Given an administrative command is waiting to acquire the required lock, and the actor's Admin Grant revocation is committed before the owning service revalidates authority at the protected effect
+When the owner acquires the lock and revalidates the current authority
+Then the command is DENIED
+And the initial eligibility result must not be reused as final authority
+And no protected business change is committed or external business effect triggered
+And no audit entry records the change as completed
+And permitted or required security logging and denial auditing remain governed by their applicable policies.","CHECK-AC-EP04-063-17","QA-EP04-063-14","","","IC-EP04-063","US-069","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-18","STORY_REVIEW","Given an administrative command whose reply is lost
+When the user returns to the screen
+Then The result is shown as not confirmed until the current state is read
+And the command is not sent again blindly
+And a late reply never overwrites a newer revision","CHECK-AC-EP04-063-18","QA-EP04-063-15","","","IC-EP04-063","US-069","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-19","STORY_REVIEW","Given a Contributor or a Reviewer with qualified rights to one exact version
+When they ask for the original document
+Then The protected preview is ELIGIBLE through the role, and the download is DENY for everyone
+And a member with only an Admin Grant gets neither","CHECK-AC-EP04-063-19","QA-EP04-063-24","","","IC-EP04-063","US-066","NOT_RUN","VS-001",""
+"US-063","AC-EP04-063-20","REVIEWED","Given an administrative command passes all required authorization and owner-specific checks and requires mandatory audit evidence
+When the owner attempts to commit the administrative change and its mandatory audit entry within the same transaction boundary
+Then a successful commit persists both the business change and its mandatory audit entry
+And failure to persist either must prevent both from being committed
+And no partial business effect or misleading completion audit must remain.","CHECK-AC-EP04-063-20","QA-EP04-063-29","","","IC-EP04-063","US-069 US-072","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-01","REVIEWED","Given an active member of Nile Trade with a resolved trusted context who is eligible for case.open
+When the owning service evaluates case.open on DATABASE_READ
+Then the result is SCOPED for that action, path and tenant
+And the tenant is derived from the verified membership, not from the request
+And the evaluation continues to the owner's guards
+And SCOPED is not the final authorization decision
+And the case is opened only after the owner's required checks pass","CHECK-AC-EP04-065-01","","QA-EP04-065-01","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-02","STORY_REVIEW","Given the ID of a case of Delta Trading, and an ID that does not exist
+When the same member opens each of them
+Then Both give the same safe denial, with the same status and the same body
+And no header, redirect, log line for the caller or count tells them apart
+And neither ID is repeated in the reply","CHECK-AC-EP04-065-02","QA-EP04-065-12 QA-EP04-065-39","QA-EP04-065-02","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-03","STORY_REVIEW","Given a pooled connection whose last transaction, for Delta Trading, was rolled back
+When a request of Nile Trade takes that connection
+Then It starts with no previous tenant context
+And the new transaction sets its own verified proof before any private query
+And a connection in doubt is discarded and not reused","CHECK-AC-EP04-065-03","","QA-EP04-065-03","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-04","STORY_REVIEW","Given a Contributor who is eligible for case.open
+When the action is asked on DATABASE_WRITE, RELATIONSHIP or AUDIT
+Then The answer is DENY with the reason PATH_NOT_ENABLED
+And the path is open for other actions
+And the answer carries no scope","CHECK-AC-EP04-065-04","QA-EP04-065-04 QA-EP04-065-05 QA-EP04-065-10","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-05","STORY_REVIEW","Given an action that lists a path which VS-001 closes, such as document.source.preview on STORAGE
+When the pair is evaluated
+Then The answer is DENY with the reason PATH_NOT_ENABLED
+And the listed pair is an upper bound and activates nothing
+And the capability stays in the product with its owner","CHECK-AC-EP04-065-05","QA-EP04-065-06","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-06","REVIEWED","Given a resolved trusted context and an eligible actor, and a registered action whose action-path policy row is missing or cannot be read
+When an open data path is evaluated for that action
+Then the result is UNKNOWN with reason POLICY_UNAVAILABLE
+And no scope is issued
+And no default path is assumed
+And no previous policy result or previously issued scope is reused as a fallback","CHECK-AC-EP04-065-06","QA-EP04-065-07","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-07","REVIEWED","Given a well-formed scope whose tenant, membership, action or data path differs from the current operation, or a scope issued for another operation, even when all four values are identical
+When the owner validates the scope against its current operation
+Then the scope is refused
+And the validation includes the tenant, membership, action, data path and originating operation
+And the owner uses only a scope issued for its current operation
+And a scope is never accepted from a client request, a queue or a saved copy","CHECK-AC-EP04-065-07","QA-EP04-065-08","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-08","STORY_REVIEW","Given a SCOPED answer and a member whose right or exact version does not match
+When the owner runs its own checks
+Then The resource is refused
+And SCOPED is not reported as an authorization
+And no protected field is returned","CHECK-AC-EP04-065-08","QA-EP04-065-11","","","IC-EP04-065","US-064 US-066","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-09","STORY_REVIEW","Given a signed-in person without an active membership
+When they open a private case or a private list
+Then No tenant scope exists, and no private data is read
+And the session is kept
+And the context read of US-047 still answers that there is no active membership","CHECK-AC-EP04-065-09","QA-EP04-065-17","","","IC-EP04-065","US-047 US-061","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-10","STORY_REVIEW","Given a request that names another organization in its address, header or body
+When the context and the scope are resolved
+Then The tenant is still the one of the membership
+And an organization field in the contract input is rejected as malformed","CHECK-AC-EP04-065-10","QA-EP04-065-09","","","IC-EP04-065","US-061","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-11","STORY_REVIEW","Given Nile Trade and Delta Trading each have a case named C-204, with different UUIDs
+When Karim searches by that name or links a document through it
+Then Only the case of Nile Trade is found
+And the UUID of the other C-204 gives the ordinary denial
+And inserting an existing UUID under another tenant is refused","CHECK-AC-EP04-065-11","QA-EP04-065-13 QA-EP04-065-14","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-12","STORY_REVIEW","Given two tenants with rows in the same tables
+When a member lists, counts, sorts or joins records
+Then Only rows of the own tenant take part, in the count too
+And the filter is applied before counting and ranking
+And an empty result does not say that other rows exist","CHECK-AC-EP04-065-12","QA-EP04-065-16","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-13","STORY_REVIEW","Given a document of one tenant and a case of another
+When an insert or an update tries to join them
+Then The database refuses the relationship
+And the child refers to the tenant and the case together
+And the owner of a row does not change","CHECK-AC-EP04-065-13","QA-EP04-065-15","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-14","STORY_REVIEW","Given a transaction without a verified tenant context
+When a private table is read or written
+Then Zero private rows are returned, and nothing is written
+And an empty value is treated as missing
+And there is no default tenant","CHECK-AC-EP04-065-14","QA-EP04-065-20 QA-EP04-065-33","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-15","STORY_REVIEW","Given a plain tenant setting, or a proof that was changed, has expired, or belongs to another transaction or connection
+When the database verifies it
+Then No tenant is returned, and no private row is visible
+And the reason is not sent to the caller
+And neither the proof nor the key is logged","CHECK-AC-EP04-065-15","QA-EP04-065-18 QA-EP04-065-35","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-16","STORY_REVIEW","Given a broad permissive policy that was added by mistake
+When the runtime reads a foreign row, writes one, or moves a row to another tenant
+Then The restrictive tenant policy still refuses it
+And the check covers the old row and the new row
+And all five models have the same protection","CHECK-AC-EP04-065-16","QA-EP04-065-19 QA-EP04-065-32 QA-EP04-065-34","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-17","STORY_REVIEW","Given the runtime role
+When it tries to turn off Row-Level Security, empty a table, switch to a stronger role or read the signing key
+Then The database refuses each attempt
+And views, definer functions and triggers give no way around it
+And the role that finds the actor returns the actor's own facts only","CHECK-AC-EP04-065-17","QA-EP04-065-36 QA-EP04-065-38","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-18","STORY_REVIEW","Given transactions of two tenants that commit, are cancelled, or run at the same time
+When the next statement of either tenant runs
+Then It sees its own tenant only, or none
+And savepoints, timeouts and reconnects are covered too
+And no lock is held across an external call","CHECK-AC-EP04-065-18","QA-EP04-065-21 QA-EP04-065-37 QA-EP04-065-40","","","IC-EP04-065","","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-19","STORY_REVIEW","Given a scope that was made before the membership was changed
+When the owner checks again under its lock
+Then The effect is refused, and nothing is written
+And the scope is discarded and not refreshed in place
+And the screen of the old tenant is cleared","CHECK-AC-EP04-065-19","QA-EP04-065-22","","","IC-EP04-065","US-069","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-20","REVIEWED","Given a resolved trusted context and an eligible registered action involving a private resource
+When CACHE or STORAGE is evaluated in VS-001
+Then the result is DENY with reason PATH_NOT_ENABLED
+And no scope is issued
+And no private copy or direct storage address is returned
+And no private data is accessed or disclosed through these paths","CHECK-AC-EP04-065-20","QA-EP04-065-23 QA-EP04-065-24 DERIVED-QA-EP04-065-20-1 DERIVED-QA-EP04-065-20-2","","","IC-EP04-065","US-111","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-21","REVIEWED","Given a resolved trusted context and an eligible registered action requiring private search or AI context
+When SEARCH or AI_RETRIEVAL is evaluated in VS-001
+Then the result is DENY with reason PATH_NOT_ENABLED
+And no scope is issued
+And no private data is retrieved, ranked, counted or disclosed through these paths","CHECK-AC-EP04-065-21","QA-EP04-065-25 QA-EP04-065-26 DERIVED-QA-EP04-065-21-1 DERIVED-QA-EP04-065-21-2","","","IC-EP04-065","US-095 US-115","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-22","REVIEWED","Given a resolved trusted context and an eligible registered action that could start a job or send a notification
+When JOB_DISPATCH or NOTIFICATION is evaluated in VS-001
+Then the result is DENY with reason PATH_NOT_ENABLED
+And no scope is issued
+And no job is enqueued or dispatched through these paths
+And no notification is queued or sent through these paths
+And no user session or user tenant scope is passed to a worker","CHECK-AC-EP04-065-22","QA-EP04-065-27 QA-EP04-065-28 DERIVED-QA-EP04-065-22-1 DERIVED-QA-EP04-065-22-2","","","IC-EP04-065","US-070","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-23","STORY_REVIEW","Given a listed change such as case.create
+When its required audit entry is written on the AUDIT path
+Then The entry belongs to the same tenant and commits with the change, or neither is kept
+And a read action has no AUDIT path in this list
+And the entry has no token, document content or foreign ID","CHECK-AC-EP04-065-23","QA-EP04-065-29","","","IC-EP04-065","US-072","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-24","STORY_REVIEW","Given a visitor or a member who opens the public catalog
+When the public projection is read
+Then Only fields released as public are returned, without a tenant scope
+And the public read has no route to private rows
+And it is qualified separately from this contract","CHECK-AC-EP04-065-24","QA-EP04-065-30","","","IC-EP04-065","US-023","NOT_RUN","VS-001",""
+"US-065","AC-EP04-065-25","STORY_REVIEW","Given a person who is not signed in, or a membership that cannot be read
+When a private route is opened
+Then The first gets 401 and the second gets 503, before any resource is looked up
+And a failure during the lookup never confirms that a resource exists
+And database messages are never shown","CHECK-AC-EP04-065-25","QA-EP04-065-31","","","IC-EP04-065","US-071","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-01","STORY_REVIEW","Given a member who is allowed to open a case
+When the owning service confirms the request
+Then The authorized projection is rendered, and only after the confirmed reply
+And private content does not flash while the answer is pending
+And a wrong hint neither opens nor closes the action","CHECK-AC-EP04-071-01","QA-EP04-071-28","QA-EP04-071-01","","IC-EP04-071","","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-02","STORY_REVIEW","Given a button that is hidden, and a request that is sent without the screen
+When the owning service evaluates it
+Then The reply is the same server denial as from the button
+And the status, body and headers are the same
+And the internal reason is in neither of them","CHECK-AC-EP04-071-02","","QA-EP04-071-02","","IC-EP04-071","","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-03","STORY_REVIEW","Given an authorization service that is unavailable, and an older private copy in the page
+When the member opens the case
+Then No private copy is shown, and the screen offers to try the read again
+And the outage was known before the case was looked up
+And the read is repeated only when the member asks","CHECK-AC-EP04-071-03","QA-EP04-071-24","QA-EP04-071-03","","IC-EP04-071","","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-04","STORY_REVIEW","Given an item that is foreign, missing, not permitted, or not confirmed because of the item itself
+When a member opens it or tries to change it
+Then Each case gives the same 404, with the same body and equivalent metadata
+And a failed precondition or an old version on such an item gives the same 404
+And the time to answer is measured, and no promise is made that it is equal","CHECK-AC-EP04-071-04","QA-EP04-071-04 QA-EP04-071-05 QA-EP04-071-12 QA-EP04-071-26 QA-EP04-071-29","","","IC-EP04-071","US-065","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-05","SYNQ_WRITTEN","Given a protected route other than GET /auth/session/ that answers 401 AUTHENTICATION_REQUIRED
+When the current page receives that reply in the current session and context generation
+Then private state is cleared, and one authoritative session confirmation is started or joined
+And only a current 401 AUTHENTICATION_REQUIRED from GET /auth/session/ confirms invalidation and leads to sign-in, as US-011 defines
+And a lost or unreadable reply, or an outage, never signs anyone out","CHECK-AC-EP04-071-05","QA-EP04-071-18","","GET /auth/session/","IC-EP04-071","US-011","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-06","STORY_REVIEW","Given a member who passed every guard, and a route that answers with an error of its own
+When the reviewed contract of that route declares the error
+Then The status, body and listed headers of the owner are kept
+And a failed If-Match stays 412, and a version conflict stays the 409 of its owner
+And the 412 SESSION_BINDING_MISMATCH of sign-out passes through as US-010 declares it. It is never a 409, and it signs nobody out by itself
+And the generic 409 STALE_STATE is returned only when that contract declares it
+And a missing contract, a draft, a silent contract or a response that does not match gives the sanitized 500","CHECK-AC-EP04-071-06","QA-EP04-071-09 QA-EP04-071-10 QA-EP04-071-11 QA-EP04-071-20","","","IC-EP04-071","US-069 US-010","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-07","STORY_REVIEW","Given an outage of the authority that is known before any target is looked up
+When a private route is opened
+Then The reply is 503, and no private copy is shown
+And an outage during the lookup gives the ordinary 404
+And a refusal is never reported as an outage","CHECK-AC-EP04-071-07","QA-EP04-071-07","","","IC-EP04-071","US-061","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-08","STORY_REVIEW","Given a request that started before a sign-out, a new session, a changed context or a change in another tab
+When its result arrives, whatever it is
+Then The result is dropped before any message, state, retry, redirect or sign-out
+And the numbers are compared again after the body is read
+And a 401, 403 or 412 of the old session is dropped too
+And a private error reply sets no session cookie, because the page cannot undo one","CHECK-AC-EP04-071-08","QA-EP04-071-15 QA-EP04-071-16 QA-EP04-071-17 QA-EP04-071-22 QA-EP04-071-23","","","IC-EP04-071","US-010 US-011","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-09","REVIEWED","Given a save whose outcome remains uncertain after a lost response or an HTTP 500 or 503 response
+When the member views the result within the current session and context
+Then the client attempts to confirm the operation's outcome through the owning service's authorized recovery mechanism
+And no save is repeated automatically
+And the screen reports neither ""saved"" nor ""not saved"" until the owning service confirms the outcome
+And if the outcome cannot be confirmed, it remains unconfirmed
+And any subsequent recovery or retry follows the owning operation's reviewed contract","CHECK-AC-EP04-071-09","QA-EP04-071-19 QA-EP04-071-27","","","IC-EP04-071","","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-10","STORY_REVIEW","Given a signed-in person without an active membership
+When their own context is read
+Then The answer is still the complete 200 of US-047, and the session is kept
+And no private workspace is opened
+And the screen does not call it an error","CHECK-AC-EP04-071-10","QA-EP04-071-08","","","IC-EP04-071","US-047","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-11","STORY_REVIEW","Given a request that is sent directly, or a page that shows a wrong hint
+When any protected route evaluates it
+Then The decision is the same as from the screen
+And there is no route that answers what a person may do
+And no hint is accepted as an input","CHECK-AC-EP04-071-11","QA-EP04-071-25","","","IC-EP04-071","","NOT_RUN","VS-001",""
+"US-071","AC-EP04-071-12","STORY_REVIEW","Given any private response, from a success to an early framework error
+When it leaves the server
+Then It carries no-store and varies by cookie, and a refusal uses only a declared code and sentence
+And existing Vary values are kept, the wildcard too
+And the sign-in, CSRF and context routes keep their own codes and sentences","CHECK-AC-EP04-071-12","QA-EP04-071-06 QA-EP04-071-13 QA-EP04-071-14 QA-EP04-071-21","","","IC-EP04-071","US-001","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-01","STORY_REVIEW","Given an effect whose owner operation requires an audit
+When the owner commits it after every guard has passed
+Then The effect, its evidence and its receipt are kept together, and the record says ALLOW and APPLIED separately
+And the effect, the evidence and the receipt all point at the same effect
+And no document content is in any of them","CHECK-AC-EP04-072-01","","QA-EP04-072-01","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-02","STORY_REVIEW","Given the same effect, and an audit record that cannot be written
+When the owner tries to commit
+Then No protected effect remains, and the member gets a plain error
+And the audit is never switched off to let the effect through
+And the failure is reported to operations","CHECK-AC-EP04-072-02","QA-EP04-072-29","QA-EP04-072-02","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-03","STORY_REVIEW","Given a person who has no scope for the audit records
+When they ask for one
+Then No record, count or hint is disclosed
+And the reply is the same with a thousand records and with none
+And an operational Reviewer role does not change the answer","CHECK-AC-EP04-072-03","","QA-EP04-072-03","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-04","STORY_REVIEW","Given a required evidence row or receipt that fails
+When the owner transaction ends
+Then No effect, no evidence and no receipt is kept
+And the same holds when the effect itself fails
+And nothing is retried automatically","CHECK-AC-EP04-072-04","QA-EP04-072-08 QA-EP04-072-09 QA-EP04-072-20","","","IC-EP04-072","US-069","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-05","STORY_REVIEW","Given a request that is sent again with the same key and the same content
+When the member is authorized again
+Then The earlier reference is returned, with no second effect or evidence
+And a member who lost the right gets the ordinary refusal
+And that refusal does not say that an earlier request exists","CHECK-AC-EP04-072-05","QA-EP04-072-10 QA-EP04-072-21","","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-06","STORY_REVIEW","Given the same key with different content
+When the member is authorized
+Then The conflict of the owner is returned, and the first effect stays as it was
+And without authorization the reply is the ordinary refusal
+And the conflict appears only when the route declares it","CHECK-AC-EP04-072-06","QA-EP04-072-11","","","IC-EP04-072","US-071","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-07","STORY_REVIEW","Given a try that is refused, or that cannot be confirmed
+When the refusal is recorded
+Then A separate small security signal is written, and never an APPLIED row
+And the signal has no field for the item or company that was asked for
+And its actor is empty unless the server verified one","CHECK-AC-EP04-072-07","QA-EP04-072-18","","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-08","STORY_REVIEW","Given a signal or telemetry sink that is down
+When a request is refused
+Then The refusal stays exactly the same
+And no private copy is shown instead
+And the lost signal is counted, and is not reported as kept","CHECK-AC-EP04-072-08","QA-EP04-072-19","","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-09","REVIEWED","Given a verified reader with a current scope for one organization, record and purpose
+When the reader requests that record
+Then the owning service validates the reader's current scope before granting access
+And only the approved projection of that record is made available after all required checks pass
+And a missing scope, a foreign record and a nonexistent record produce the same bare refusal, without disclosing any record count or existence information
+And an Admin Grant or an operational Reviewer role alone is not sufficient to authorize access.","CHECK-AC-EP04-072-09","QA-EP04-072-17 QA-EP04-072-27","","","IC-EP04-072","US-065","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-10","STORY_REVIEW","Given a record whose effect or receipt is missing or different
+When it is verified
+Then The answer is UNKNOWN, and work that relies on it stops
+And no row is rewritten or completed
+And the mismatch is reported to its owner","CHECK-AC-EP04-072-10","QA-EP04-072-16","","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-11","STORY_REVIEW","Given a record that carries a token, a raw value or any field outside the list
+When the owner builds it
+Then The whole record is refused, and no effect is kept
+And the content of that field is not written to any log
+And the field is never dropped in silence","CHECK-AC-EP04-072-11","QA-EP04-072-06 QA-EP04-072-28","","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-12","STORY_REVIEW","Given a person who lost the role or the grant after the effect
+When the old record is verified
+Then It is still verified with the versions of that moment
+And the result gives that person no right today
+And the revisions are the ones that the decision really used","CHECK-AC-EP04-072-12","QA-EP04-072-15","","","IC-EP04-072","US-063","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-13","STORY_REVIEW","Given a commit whose answer was lost
+When the owner looks for the result
+Then Its own state is read first, and nothing is sent again
+And a rollback is never assumed
+And not found means not applied only after the transaction has ended","CHECK-AC-EP04-072-13","QA-EP04-072-12 QA-EP04-072-22","","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-14","STORY_REVIEW","Given the runtime role of the application
+When it tries to change, delete or empty kept evidence or receipts
+Then The database refuses it
+And a row for another company is refused too
+And the runtime cannot skip the tenant policy","CHECK-AC-EP04-072-14","QA-EP04-072-23 QA-EP04-072-24","","","IC-EP04-072","US-065","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-15","STORY_REVIEW","Given an action and the operation that its owner runs
+When the obligation to audit is looked up
+Then The exact owner contract decides, whatever the data paths allow
+And a different operation, a missing contract or a held one stops the effect
+And being on the list does not activate an action","CHECK-AC-EP04-072-15","QA-EP04-072-04 QA-EP04-072-05 QA-EP04-072-26 QA-EP04-072-30 QA-EP04-072-31","","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-16","STORY_REVIEW","Given a record that names its policy, membership and rights versions
+When they are resolved at the time of the effect
+Then Each one must exist, match and cover that time, or the answer is UNKNOWN
+And the latest state is never used instead
+And a rights version of another item, purpose or company does not match","CHECK-AC-EP04-072-16","QA-EP04-072-13 QA-EP04-072-14 QA-EP04-072-25","","","IC-EP04-072","","NOT_RUN","VS-001",""
+"US-072","AC-EP04-072-17","STORY_REVIEW","Given a worker or a service as the actor
+When it offers a record of this contract
+Then The record is refused, and no membership is invented for it
+And its own attribution stays with US-070","CHECK-AC-EP04-072-17","QA-EP04-072-07","","","IC-EP04-072","US-070","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-01","STORY_REVIEW","Given a valid session and one ACTIVE Contributor membership
+When the member opens /dashboard
+Then The shell shows the confirmed organization, role and Admin Grant indicator, with a neutral greeting
+And the greeting is ""Welcome"", because neither contract returns a name
+And no name, role or organization is written in the code or derived from an email","CHECK-AC-EP05-073-01","","QA-EP05-073-01","GET /auth/session/, GET /auth/context/","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-02","STORY_REVIEW","Given an ACTIVE member with an Admin Grant and no operational role
+When the member opens Overview
+Then The administrative context opens, and no document, comparison or count is requested
+And the grant is shown as its own indicator beside the organization
+And the grant is never turned into an operational role","CHECK-AC-EP05-073-02","","QA-EP05-073-02","GET /auth/context/","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-03","STORY_REVIEW","Given a signed-in person without an ACTIVE membership
+When the person opens a nested dashboard address
+Then A calm no-workspace screen opens, and nothing private is requested
+And the person can sign out, and is told to contact the organization administrator
+And the screen offers no way to create or switch an organization, and does not loop back to sign-in","CHECK-AC-EP05-073-03","","QA-EP05-073-03","GET /auth/context/","IC-EP05-073","US-047","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-04","STORY_REVIEW","Given a chain of reads that is still running
+When access changes and an old answer arrives afterwards
+Then Private state is cleared at once, and the old answer is dropped whatever it says
+And a late 401, 403, 503 or failed fetch signs nobody out and redirects nowhere
+And a sign-in screen follows only from a current, recognized 401","CHECK-AC-EP05-073-04","","QA-EP05-073-04","GET /auth/session/, GET /auth/context/","IC-EP05-073","US-010 US-011","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-05","STORY_REVIEW","Given a context service that times out, fails or answers with something unreadable
+When the member opens the workspace
+Then The page says that the workspace could not be loaded and offers a retry
+And a failure is never shown as no membership or as signed out
+And no earlier organization is shown in its place","CHECK-AC-EP05-073-05","","QA-EP05-073-05","GET /auth/context/","IC-EP05-073","US-047","NOT_RUN","VS-001",""
+"US-073","SAC-EP05-01","IMPORTED","Given Session/context is not yet resolved
+When a dashboard surface opens
+Then neutral loading skeleton; no prior org/name/widget data; no protected requests before verified context","CHECK-SAC-EP05-01","","SQA-EP05-01","GET /auth/session/, GET /auth/context/","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","SAC-EP05-02","IMPORTED","Given A current, qualified complete projection has no rows or count=0
+When the response renders
+Then empty or zero with as-of/scope is explicit; no fixtures, no invented recommendations","CHECK-SAC-EP05-02","","SQA-EP05-02","","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","SAC-EP05-03","IMPORTED","Given Widget is not authorized or qualified for release
+When the user opens the dashboard or direct tab
+Then safe hidden or generic restricted state with no payload, identifiers, hidden counts, or disclosing reason; owner denial enforced","CHECK-SAC-EP05-03","","SQA-EP05-03","","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","SAC-EP05-04","IMPORTED","Given Context is valid but one qualified widget provider fails or times out
+When the request settles
+Then unavailable/error localized to widget; other valid widgets remain; manual retry is read-only, bounded and never populates fake data","CHECK-SAC-EP05-04","","SQA-EP05-04","","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","SAC-EP05-05","IMPORTED","Given Session, membership, resource rights or query generation changes while request is in flight
+When response/invalidation arrives
+Then purge invalidated private data and cancel/discard mismatched responses; re-resolve before rendering; owner handles auth outcome","CHECK-SAC-EP05-05","","SQA-EP05-05","","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","SAC-EP05-06","IMPORTED","Given A mobile keyboard/screen-reader user has qualified data or an error
+When interacting with menus, filters and status
+Then focus order and labels convey the same state and actionable retry/navigation; no color-only status, charts have table/text alternative; locale formats timestamps without changing UTC query","CHECK-SAC-EP05-06","","SQA-EP05-06","","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","SAC-EP05-07","IMPORTED","Given A permitted demo fixture is shown in educational SynQ or separately approved demo mode
+When viewing cards, claims, charts or event examples
+Then clearly labelled synthetic example; no mixing with live response or implication of trade/compliance qualification","CHECK-SAC-EP05-07","","SQA-EP05-07","","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-06","STORY_REVIEW","Given a direct link, a refresh or a page that the Back button restores
+When any private dashboard address opens
+Then The page stays neutral until the current session and context are confirmed
+And nested loaders and server rendering wait behind the same guard
+And a page restored from memory is cleared before it is seen","CHECK-AC-EP05-073-06","QA-EP05-073-06","","GET /auth/session/, GET /auth/context/","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-07","STORY_REVIEW","Given an ACTIVE member with no operational role and no Admin Grant
+When the workspace opens
+Then A restricted shell opens with the organization, and it is not shown as a missing membership
+And no private domain request starts","CHECK-AC-EP05-073-07","QA-EP05-073-07","","GET /auth/context/","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-08","STORY_REVIEW","Given a session or a context that changes while the workspace is opening
+When the answers describe different users
+Then All of them are thrown away, and a fresh chain starts
+And the page never combines one user with the organization of another
+And the automatic retry happens once in a cycle","CHECK-AC-EP05-073-08","QA-EP05-073-08","","GET /auth/session/, GET /auth/context/","IC-EP05-073","US-010","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-09","STORY_REVIEW","Given any session or context answer, a failure included
+When the browser receives it
+Then The answer carries no-store, and nothing private is written outside the memory of the tab
+And local storage, session storage, IndexedDB and a service worker hold none of it","CHECK-AC-EP05-073-09","QA-EP05-073-09","","GET /auth/session/, GET /auth/context/","IC-EP05-073","US-001 US-047","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-10","STORY_REVIEW","Given a confirmed session and a context answer of 403 CONTEXT_ACCESS_DENIED
+When the binding of that answer matches the session
+Then A general restricted screen opens, different from signed out and from no membership
+And the person stays signed in
+And a 403 without a valid binding is unavailable and not a confirmed refusal","CHECK-AC-EP05-073-10","QA-EP05-073-10","","GET /auth/session/, GET /auth/context/","IC-EP05-073","US-071","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-11","STORY_REVIEW","Given a workspace that is opening
+When its requests are listed
+Then Only the session and context routes were called
+And no widget, counter, profile, metric or AI request starts from the entry
+And later stories may still enable their own reads under their own contracts","CHECK-AC-EP05-073-11","QA-EP05-073-11","","GET /auth/session/, GET /auth/context/","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-12","STORY_REVIEW","Given an address to continue to after the entry
+When it is checked
+Then Only a listed local route opens, and anything else becomes /dashboard
+And an external, protocol-relative or encoded address never redirects
+And the owner of the route still authorizes the request","CHECK-AC-EP05-073-12","QA-EP05-073-12","","","IC-EP05-073","US-061","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-13","STORY_REVIEW","Given an open workspace in a visible tab
+When thirty seconds pass, or focus, visibility, pageshow or a hint from another tab arrives
+Then The session and the context are checked again, and an invalidation clears the page first
+And a hidden tab shows and polls nothing
+And the message between tabs only says to check again, without a user or an organization
+And no promise is made that a remote change is seen at once","CHECK-AC-EP05-073-13","QA-EP05-073-13","","GET /auth/session/, GET /auth/context/","IC-EP05-073","US-011","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-14","STORY_REVIEW","Given three answers and their session bindings
+When one binding is missing, repeated, malformed or different
+Then The workspace does not open on them
+And a sign-out, another user and a new sign-in of the first user are still a mismatch
+And the binding of a revoked grant is never accepted again
+And the entry never sends, stores or logs the binding, and nothing uses it as permission. Only the sign-out command of US-010 sends one back, as a condition","CHECK-AC-EP05-073-14","QA-EP05-073-14","","GET /auth/session/, GET /auth/context/, POST /auth/logout/","IC-EP05-073","US-001 US-047","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-15","STORY_REVIEW","Given several reasons to check at the same time
+When a chain is already running
+Then Ordinary reasons join it, and a hard event allows one replacement after it ends
+And two chains never run together in one tab
+And the whole chain has ten seconds, and an answer after that has no effect
+And the next poll is counted from the end of the last chain","CHECK-AC-EP05-073-15","QA-EP05-073-15","","GET /auth/session/, GET /auth/context/","IC-EP05-073","","NOT_RUN","VS-001",""
+"US-073","AC-EP05-073-16","STORY_REVIEW","Given a sign-out that comes back with 412 SESSION_BINDING_MISMATCH while the workspace is open
+When the answer belongs to the current generation
+Then The private content is concealed at once, and one fresh chain reads the session and the context again
+And the page never sends the sign-out again by itself, and never aims it at the session it finds
+And a 412 of an earlier generation is dropped before any handler, like every other late answer
+And no late sign-out answer can change the cookie, because none carries Set-Cookie, also after its tab was closed","CHECK-AC-EP05-073-16","QA-EP05-073-16","","GET /auth/session/, GET /auth/context/, POST /auth/logout/","IC-EP05-073","US-010 US-071","NOT_RUN","VS-001",""
+"US-011","AC-011-01","REVIEWED","Given an otherwise valid session with a server-defined expiration time of 11:00
+When the server evaluates the session at exactly 11:00
+Then the session grant is rejected
+And the same grant remains valid one microsecond before expiration, provided all other session validity conditions are satisfied
+And the expiration time must not exceed 3600 seconds after issuance, with any stricter platform limit taking precedence.","CHECK-AC-011-01","","QA-051","GET /auth/session/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-011","AC-011-02","REVIEW_KEPT_EARLIER_WORDING","Given an expired session whose cookie is still in the browser
+When the browser sends it
+Then Retained cookie cannot extend authority
+And the answer is 401 AUTHENTICATION_REQUIRED, in every tab that sends the same cookie
+And the refusal neither clears nor renews the cookie","CHECK-AC-011-02","","QA-052","GET /auth/session/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-011","AC-011-03","REVIEWED","Given a user with an existing authentication session
+When the user performs reads, writes, polling, focus-triggered revalidation or refused requests
+Then none of these activities changes issued_at or expires_at
+And none of their responses writes, renews or clears the session cookie
+And the original expiration deadline remains authoritative regardless of user activity
+And the session is rejected when that deadline is reached.","CHECK-AC-011-03","","QA-053","GET /auth/session/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-011","AC-011-04","REVIEWED","Given a user with an unexpired session
+When the user's account is successfully locked and a protected request is subsequently evaluated
+Then the request is denied with the canonical 401 AUTHENTICATION_REQUIRED response
+And all session grants belonging to that user are revoked as part of the account-lock operation
+And the response does not disclose that the account is locked.","CHECK-AC-011-04","","QA-054","GET /auth/session/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-011","AC-011-05","REVIEWED","Given a protected write that initially passed session validation
+When the owning enforcement point reaches a decisive protected effect
+Then the original account and session grant are re-read after all decisive locks are acquired
+And the current database time is sampled using clock_timestamp()
+And session validity is revalidated in the same transaction as the protected effect
+And if the session is invalid or cannot be verified, the protected effect is denied
+And no completed-operation audit record or success receipt is produced.","CHECK-AC-011-05","","QA-055","","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-011","AC-011-06","REVIEWED","Given an unexpired session grant revoked by sign-out or account locking
+When the old session cookie is presented again, including after the account is unlocked if applicable
+Then the revoked grant remains invalid
+And revoked_at is never cleared or changed after it has been assigned
+And restoring account access does not restore any revoked session
+And a subsequent successful sign-in issues a new grant with a new deadline and binding.","CHECK-AC-011-06","QA-EP01-011-06","","POST /auth/login/, GET /auth/session/","IC-EP01-SESSION","US-010","NOT_RUN","VS-001",""
+"US-011","AC-011-07","REVIEWED","Given a request containing an invalid session cookie, a confirmed unknown grant, or client-supplied identity, binding or expiry data
+When the server evaluates authentication
+Then a confirmed invalid cookie or grant produces the canonical 401 AUTHENTICATION_REQUIRED response
+And the authenticated identity and session validity are derived exclusively from trusted server-side facts
+And client-supplied identity, binding and expiry values are never accepted as authentication proof
+And a binding used as an explicit precondition by an owning contract is evaluated only for that purpose
+And an unavailable identity store is handled as 503 IDENTITY_UNAVAILABLE, not as a confirmed invalid grant.","CHECK-AC-011-07","QA-EP01-011-07","","GET /auth/session/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-011","AC-011-08","REVIEW_KEPT_EARLIER_WORDING","Given an identity store or a trusted clock that cannot answer
+When the page asks for the current session
+Then The answer is 503 IDENTITY_UNAVAILABLE, and the page says that it could not check
+And a confirmed invalid session is 401 AUTHENTICATION_REQUIRED instead
+And both are the complete canonical responses, without a binding
+And the page never shows an outage as signed out, or guesses that the session expired","CHECK-AC-011-08","QA-EP01-011-08","","GET /auth/session/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-011","AC-011-09","REVIEWED","Given responses associated with an earlier authentication generation
+When they arrive after an authentication generation change
+Then all such responses are discarded, regardless of their HTTP status
+And the generation is checked before any response handler or client-side state change
+And session reads, ordinary protected responses, refusals and sign-out responses do not write, renew or clear the session cookie.","CHECK-AC-011-09","QA-EP01-011-09","","GET /auth/session/, POST /auth/logout/","IC-EP01-SESSION","US-073","NOT_RUN","VS-001",""
+"US-011","AC-011-10","REVIEWED","Given two or more browser tabs sharing the same session grant
+When that grant becomes invalid
+Then all tabs lose server-side authority under that grant at the same time
+And a cross-tab notification only signals the need for revalidation
+And each tab independently clears affected private state and revalidates through the US-073 coordinator when notified
+And a tab may detect invalidation later, but its intervening protected requests are still denied by the server.","CHECK-AC-011-10","QA-EP01-011-10","","GET /auth/session/","IC-EP01-SESSION","US-073","NOT_RUN","VS-001",""
+"US-011","AC-011-11","REVIEWED","Given a protected write with a lost or ambiguous response and an unconfirmed outcome
+When reconciliation becomes possible under a currently valid session
+Then the client does not automatically replay the original write
+And the outcome remains unknown until the owning service confirms it
+And reconciliation is independently authorized under the current session and permissions
+And if the outcome cannot be confirmed, it remains unknown
+And any subsequent write requires explicit user intention and current owner-specific authorization and preconditions.","CHECK-AC-011-11","QA-EP01-011-11","","GET /auth/session/","IC-EP01-SESSION","US-072","NOT_RUN","VS-001",""
+"US-011","AC-011-12","REVIEW_KEPT_EARLIER_WORDING","Given a valid session whose person has no active membership or is refused by an owner
+When the page receives that answer
+Then The person stays signed in
+And no active membership opens its own screen
+And a refusal of an owner stays a refusal, and never becomes an expired session","CHECK-AC-011-12","QA-EP01-011-12","","GET /auth/session/, GET /auth/context/","IC-EP01-SESSION","US-047 US-071","NOT_RUN","VS-001",""
+"US-011","AC-011-13","REVIEWED","Given any private response, including a refusal or failure
+When the server returns the response
+Then it includes Cache-Control: no-store
+And it includes Vary: Cookie
+And these requirements apply to all private response statuses, including 200, 401, 403, 500 and 503
+And the client clears private state when the session ends or the authenticated identity changes
+And no previous identity's private state is restored without fresh authorized resolution.","CHECK-AC-011-13","QA-EP01-011-13","","GET /auth/session/, GET /auth/context/","IC-EP01-SESSION","US-001 US-047","NOT_RUN","VS-001",""
+"US-011","AC-011-14","REVIEWED","Given a protected write competing with session expiration, revocation or account locking
+When all decisive locks are acquired
+Then the owning service re-reads the original account and session grant
+And samples clock_timestamp() after all decisive locks
+And if the session is invalid or unverifiable, no protected business mutation, completed-operation audit record or success receipt is committed
+And if all required checks pass, the business mutation and any audit record or receipt required by the owning contract are committed atomically
+And later session invalidation does not undo a successfully committed operation
+And the session guard is repeated before each decisive effect and after any additional wait.","CHECK-AC-011-14","QA-EP01-011-14","","","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-011","AC-011-15","REVIEWED","Given a background job initiated by a user
+When the user's interactive session ends
+Then the background job does not use the user's interactive session as execution authority
+And session expiration alone neither authorizes continuation nor requires termination of the job
+And the job's execution and cancellation conditions are governed by US-070 and its owning contract
+And background job execution remains outside the scope of US-011 and VS-001.","CHECK-AC-011-15","QA-EP01-011-15","","","IC-EP01-SESSION","US-070","NOT_RUN","VS-001",""
+"US-011","AC-011-16","REVIEWED","Given session and organization-context responses
+When the client attempts to use them together
+Then both responses must belong to the current authentication generation
+And both must satisfy their respective response contracts
+And each must carry exactly one valid session binding, and those bindings must match
+And a new sign-in by the same person constitutes a different session
+And responses from earlier generations or mismatched bindings must not be used to restore private state.","CHECK-AC-011-16","QA-EP01-011-16","","GET /auth/session/, GET /auth/context/","IC-EP01-SESSION","US-073","NOT_RUN","VS-001",""
+"US-011","AC-011-17","REVIEWED","Given an accepted sign-out and a browser that retains the revoked session cookie
+When the browser presents that cookie again
+Then the server returns the canonical 401 AUTHENTICATION_REQUIRED response
+And no sign-out or session-read response writes, renews or clears the session cookie
+And only a subsequent successful sign-in issues a new grant, a new binding and the corresponding session cookie
+And a 412 response caused by a sign-out binding mismatch does not confirm that the current session has ended
+And that rejected sign-out does not revoke the current session or modify its cookie.","CHECK-AC-011-17","QA-EP01-011-17","","POST /auth/login/, GET /auth/session/, POST /auth/logout/","IC-EP01-SESSION","US-010 US-001","NOT_RUN","VS-001",""
+"US-010","AC-010-01","REVIEW_KEPT_EARLIER_WORDING","Given a valid session, a valid CSRF token and the expected binding of that session
+When the user signs out
+Then The current grant is revoked and 204 is returned after the commit, without a body and without Set-Cookie
+And one identity security event is kept in the same transaction
+And the old cookie stays in the browser and authorizes nothing","CHECK-AC-010-01","","QA-046","POST /auth/logout/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-010","AC-010-02","REVIEWED","Given a copy of the session cookie whose grant has been successfully revoked
+When it is used to authenticate a protected request or a repeated sign-out request that passes CSRF and request validation
+Then authentication is rejected with 401 AUTHENTICATION_REQUIRED
+And the original revocation timestamp remains unchanged
+And no additional SIGN_OUT security event is created
+And every copy of the revoked credential is invalid.","CHECK-AC-010-02","","QA-047","POST /auth/logout/, GET /auth/session/","IC-EP01-SESSION","US-011","NOT_RUN","VS-001",""
+"US-010","AC-010-03","REVIEWED","Given a sign-out request without valid CSRF protection
+When the server receives the request
+Then the request is rejected with 403 CSRF_REJECTED before request validation, session resolution or binding comparison
+And no session is revoked
+And no successful SIGN_OUT security event is created
+And no session cookie is modified
+And the client revalidates the current session before offering any permitted retry.","CHECK-AC-010-03","QA-EP01-010-21","QA-048","POST /auth/logout/, GET /auth/session/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-010","AC-010-04","REVIEWED","Given a sign-out request whose response is lost
+When its transport ends
+Then the client obtains a fresh authoritative session state
+And private content remains hidden until the current session state is established
+And the lost response does not confirm either successful revocation or rollback
+And a valid session with the original binding permits only an explicit manual retry
+And an authentication-required response confirms only the absence of a valid current session
+And a different session binding is treated as a superseding session
+And an unavailable or unverifiable result remains UNKNOWN
+And the sign-out command is never replayed automatically.","CHECK-AC-010-04","","QA-049","POST /auth/logout/, GET /auth/session/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-010","AC-010-05","REVIEW_KEPT_EARLIER_WORDING","Given the same person signed in on a laptop and on a phone
+When they sign out on the laptop
+Then The grant of the phone keeps working
+And the account and its memberships do not change
+And an account lock is another command: it ends every grant of the person","CHECK-AC-010-05","","QA-050","POST /auth/logout/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-010","AC-010-06","REVIEWED","Given a sign-out request that passes CSRF and request validation, and the session is missing, expired or revoked, or its account is locked
+When the server evaluates the current session using available trusted identity data
+Then the response is 401 AUTHENTICATION_REQUIRED
+And no new revocation or successful SIGN_OUT security event is recorded
+And the client revalidates the current session
+And it does not claim that the sign-out command succeeded.","CHECK-AC-010-06","QA-EP01-010-06","","POST /auth/logout/, GET /auth/session/","IC-EP01-SESSION","US-011","NOT_RUN","VS-001",""
+"US-010","AC-010-07","REVIEW_KEPT_EARLIER_WORDING","Given a valid session of a person without an active membership, or with a restricted context
+When the user signs out
+Then Sign-out works as usual
+And no context answer is needed first
+And no company audit row and no membership is invented","CHECK-AC-010-07","QA-EP01-010-07","","POST /auth/logout/, GET /auth/context/","IC-EP01-SESSION","US-047","NOT_RUN","VS-001",""
+"US-010","AC-010-08","REVIEWED","Given two browser tabs sharing the same session grant
+When sign-out is initiated in one or both tabs
+Then the initiating tab immediately hides private content
+And the receiving tab conceals private content upon receiving the authentication-change hint
+And authentication commands are serialized through the shared authentication mutex
+And each waiting command revalidates its original intent before dispatch
+And no redundant command is dispatched after confirmed revocation
+And cross-tab messages contain no identity, session binding or authorization result
+And responses belonging to obsolete authentication generations are discarded.","CHECK-AC-010-08","QA-EP01-010-08","","POST /auth/logout/","IC-EP01-SESSION","US-073","NOT_RUN","VS-001",""
+"US-010","AC-010-09","REVIEWED","Given concurrent sign-out, account-lock and protected-write operations
+When an operation acquires the required locks
+Then the owning enforcement point re-reads the trusted state and current server time
+And all required guards are revalidated before any protected effect
+And sign-out is rejected if the session has become invalid
+And a waiting protected write is rejected if its session was revoked before revalidation
+And previously committed business effects remain unchanged.","CHECK-AC-010-09","QA-EP01-010-09","","POST /auth/logout/","IC-EP01-SESSION","US-011","NOT_RUN","VS-001",""
+"US-010","AC-010-10","REVIEWED","Given a valid sign-out requiring an atomic grant revocation and SIGN_OUT security event
+When the required transaction cannot be confirmed as successfully committed
+Then no successful sign-out response is returned
+And a confirmed rollback leaves neither the revocation nor the security event committed
+And an ambiguous commit outcome is not assumed to be a rollback or a success
+And the response follows the applicable sanitized 500 or 503 error contract, when a response can be returned
+And the client revalidates the current session without automatically replaying the command.","CHECK-AC-010-10","QA-EP01-010-10","","POST /auth/logout/, GET /auth/session/","IC-EP01-SESSION","US-072","NOT_RUN","VS-001",""
+"US-010","AC-010-11","REVIEWED","Given a sign-out intent created for an earlier authentication generation and session binding
+When a newer session has been established
+Then the client does not dispatch the obsolete intent after revalidation
+And if an obsolete request reaches the server with the newer session credential, the binding precondition prevents its revocation
+And the newer session remains unaffected
+And this also applies when both sessions belong to the same user
+And the authentication mutex remains held until the command transport ends.","CHECK-AC-010-11","QA-EP01-010-11 QA-EP01-010-22","","POST /auth/logout/, GET /auth/session/","IC-EP01-SESSION","US-001 US-073","NOT_RUN","VS-001",""
+"US-010","AC-010-12","REVIEWED","Given a sign-out attempt whose outcome is uncertain
+When the subsequent authoritative session read fails or returns 503 IDENTITY_UNAVAILABLE
+Then the current browser authentication state remains UNKNOWN
+And private content remains concealed
+And an unavailable identity service is not presented as a confirmed signed-out state
+And the only retry offered is session revalidation
+And no sign-out command is replayed automatically.","CHECK-AC-010-12","QA-EP01-010-12","","POST /auth/logout/, GET /auth/session/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-010","AC-010-13","REVIEWED","Given any response to a sign-out request
+When the response is returned to the client
+Then it includes Cache-Control: no-store
+And it includes Vary: Cookie
+And it contains neither Set-Cookie nor X-Globiq-Session-Binding
+And these requirements apply to 204, 400, 401, 403, 412, 500 and 503 responses
+And they also apply to framework, middleware and proxy-generated responses.","CHECK-AC-010-13","QA-EP01-010-13","","POST /auth/logout/","IC-EP01-SESSION","US-071","NOT_RUN","VS-001",""
+"US-010","AC-010-14","REVIEWED","Given a sign-out response and a subsequent authoritative session read
+When the client evaluates both results
+Then only a contract-compliant 204 response confirms the original revocation
+And the 204 response has no body, Set-Cookie or session-binding response header
+And a canonical 401 session-read response confirms only that no valid session is currently available in the browser
+And a non-compliant 204 does not confirm revocation
+And confirmation of the original revocation remains separate from the current browser state
+And obsolete-generation responses do not update the current authentication state.","CHECK-AC-010-14","QA-EP01-010-14","","POST /auth/logout/, GET /auth/session/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-010","AC-010-15","REVIEWED","Given a completed or uncertain sign-out attempt
+When connectivity returns, time passes, the page reloads or browser Back is used
+Then the sign-out command is not replayed automatically
+And restored pages initially display a neutral state until current authorization is established
+And a manual sign-out retry requires an explicit new user action and a fresh CSRF token
+And retry is permitted only after authoritative revalidation confirms the original session binding and a retry-eligible outcome
+And a conflicting observation after a valid 204 or a 412 remains UNKNOWN and permits session revalidation only.","CHECK-AC-010-15","QA-EP01-010-15","","POST /auth/logout/, GET /auth/session/","IC-EP01-SESSION","US-073","NOT_RUN","VS-001",""
+"US-010","AC-010-16","REVIEWED","Given a sign-out request that passes CSRF validation, and the request contains a body, query parameters or an explicit user, device or grant target
+When the server validates the request structure
+Then it returns 400 INVALID_REQUEST
+And no session grant is modified
+And no successful SIGN_OUT security event is created
+And no target existence information is disclosed
+And no remote-device or all-device sign-out operation is exposed by US-010.","CHECK-AC-010-16","QA-EP01-010-16","","POST /auth/logout/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-010","AC-010-17","REVIEWED","Given a sign-out request that passes CSRF validation, and the request does not contain exactly one canonical X-Globiq-Expected-Session-Binding value
+When the server validates the request
+Then it returns 400 INVALID_REQUEST
+And missing, empty, malformed, non-canonical, padded, repeated and comma-joined values are rejected
+And the value must match the format defined by IC-EP01-SESSION v3.1.0
+And no session grant is modified
+And no legacy fallback is permitted.","CHECK-AC-010-17","QA-EP01-010-17","","POST /auth/logout/","IC-EP01-SESSION","","NOT_RUN","VS-001",""
+"US-010","AC-010-18","REVIEWED","Given a valid current session and a structurally valid expected binding belonging to another session
+When the server revalidates the session after acquiring the required locks, and compares the bindings using a constant-time mechanism
+Then it returns 412 SESSION_BINDING_MISMATCH
+And no session is revoked
+And no successful SIGN_OUT security event is created
+And no session cookie is modified
+And the response follows the exact error contract without disclosing the current binding
+And the client performs fresh session revalidation without replaying or redirecting the original command.","CHECK-AC-010-18","QA-EP01-010-18","","POST /auth/logout/, GET /auth/session/","IC-EP01-SESSION","US-071","NOT_RUN","VS-001",""
+"US-010","AC-010-19","REVIEWED","Given a response to an earlier sign-out attempt that arrives after a newer sign-in
+When the browser receives that response
+Then the newer session cookie remains unchanged
+And any previously revoked grant remains invalid
+And the response cannot restore or revoke an unrelated session
+And the obsolete response cannot update the current client authentication state
+And cookie protection does not depend on the originating tab remaining open or its JavaScript continuing to execute.","CHECK-AC-010-19","QA-EP01-010-19","","POST /auth/login/, POST /auth/logout/","IC-EP01-SESSION","US-001","NOT_RUN","VS-001",""
+"US-010","AC-010-20","REVIEWED","Given a caller who knows a valid session binding
+When the caller submits a sign-out request
+Then the binding authenticates no identity and selects no session grant
+And invalid CSRF protection results in 403 CSRF_REJECTED
+And after CSRF validation, malformed request structure results in 400 INVALID_REQUEST
+And after request validation, unavailable identity data results in 503 IDENTITY_UNAVAILABLE
+And the absence of a valid session results in 401 AUTHENTICATION_REQUIRED when trusted identity data is available
+And a valid session with a different expected binding results in 412 SESSION_BINDING_MISMATCH
+And the binding provides no independent authority to revoke any session.","CHECK-AC-010-20","QA-EP01-010-20","","POST /auth/logout/","IC-EP01-SESSION","","NOT_RUN","VS-001",""

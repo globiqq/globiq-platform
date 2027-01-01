@@ -84,6 +84,9 @@ def transport(cluster):
             GRANT SELECT ON proof.identity_extractionjob, proof.identity_extractionworker,
                 proof.identity_extractionattempt, proof.identity_documentversion, proof.identity_document,
                 proof.identity_organization TO {CUSTODIAN};
+            -- The organization policy references this column even on the non-resolver branch.
+            -- Only the existing grant custodian needs it. Dispatch receives no membership access.
+            GRANT SELECT (organization_id) ON proof.identity_membership TO {CUSTODIAN};
             GRANT SELECT, INSERT ON proof.identity_extractionworker TO {EXECUTOR_CUSTODIAN};
             GRANT USAGE ON SEQUENCE proof.identity_extractionworker_id_seq TO {EXECUTOR_CUSTODIAN};
             GRANT SELECT, INSERT ON proof.identity_extractionworkergrant TO {CUSTODIAN};
@@ -153,6 +156,7 @@ def transport(cluster):
             need(cluster.admin(f"SELECT oid FROM pg_roles WHERE rolname='{role}'") == oid, "Worker role OID changed")
             cluster.admin(f"""
                 REVOKE ALL ON ALL TABLES IN SCHEMA proof FROM {role};
+                REVOKE SELECT (organization_id) ON proof.identity_membership FROM {role};
                 REVOKE ALL (organization_id, login_role) ON proof.identity_extractionworker FROM {role};
                 REVOKE ALL (attempt_id, organization_id, state, generation, available_at, lease_until,
                     lease_owner, failure, receipt_id) ON proof.identity_extractionjob FROM {role};

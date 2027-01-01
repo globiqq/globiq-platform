@@ -156,95 +156,95 @@
   --border-strong: #4a484e;
 
   /* Text */
-  --text: #f7f1ea;
+  --text: #f5f1ec;
   --text-muted: #c8c5c0;
-  --text-on-dark: #f7f1ea;
+  --text-on-dark: #f5f1ec;
 
   /* Brand */
-  --maroon: #c83a59;
-  --maroon-deep: #710f27;
-  --maroon-bright: #d24a68;
-  --green: #a0b88a;
-  --green-mid: #a0b88a;
-  --green-bright: #b5cba0;
-  --gold: #e7c9a2;
-  --gold-soft: #e7c9a2;
+  --maroon: #b34f65;
+  --maroon-deep: #621e2e;
+  --maroon-bright: #be5e73;
+  --green: #b8a58a;
+  --green-mid: #b8a58a;
+  --green-bright: #cbb9a0;
+  --gold: #ddc8ac;
+  --gold-soft: #ddc8ac;
 
   /* Headings */
-  --heading-maroon: #e7c9a2;
-  --heading-green: #e7c9a2;
+  --heading-maroon: #ddc8ac;
+  --heading-green: #ddc8ac;
 
   /* Buttons */
-  --btn-primary-bg: linear-gradient(135deg, #b32648 0%, #7d1430 100%);
-  --btn-primary-text: #f7f1ea;
-  --btn-green-bg: linear-gradient(135deg, #5d7445 0%, #43562f 100%);
-  --btn-outline-border: #8fa77a;
-  --btn-outline-text: #e7d6bb;
-  --btn-outline-maroon-text: #e7a4b3;
-  --btn-outline-maroon-border: #c83a59;
+  --btn-primary-bg: linear-gradient(135deg, #9e3b53 0%, #6d2437 100%);
+  --btn-primary-text: #f5f1ec;
+  --btn-green-bg: linear-gradient(135deg, #746045 0%, #56462f 100%);
+  --btn-outline-border: #a7947a;
+  --btn-outline-text: #e0d4c2;
+  --btn-outline-maroon-text: #ddaeb9;
+  --btn-outline-maroon-border: #b34f65;
   --btn-light-bg: rgba(30, 30, 32, 0.6);
 
   /* Chips */
   --chip-green-bg: #2a2e25;
-  --chip-green-text: #e7c9a2;
+  --chip-green-text: #ddc8ac;
   --chip-gold-bg: #302a22;
-  --chip-gold-text: #e7c9a2;
+  --chip-gold-text: #ddc8ac;
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.225);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.275);
 
   /* Header glass */
   --header-pill-bg: rgba(30, 28, 31, 0.86);
   --header-pill-border: rgba(110, 100, 92, 0.45);
 
   /* CTA banner */
-  --cta-bg: linear-gradient(120deg, #8d1a38 0%, #4e0b1d 100%);
-  --cta-text: #f7f1ea;
+  --cta-bg: linear-gradient(120deg, #7c2b40 0%, #441522 100%);
+  --cta-text: #f5f1ec;
 
   /* Hero sky (night) */
   --sky-top: #101214;
   --sky-mid: #21151b;
   --sky-bottom: #3a2220;
-  --sky-glow: rgba(231, 201, 162, 0.16);
+  --sky-glow: rgba(221, 200, 172, 0.08);
   --cloud: rgba(120, 100, 100, 0.2);
   --water: #1f1c22;
   --water-deep: #141316;
-  --horizon-haze: rgba(220, 150, 90, 0.28);
+  --horizon-haze: rgba(201, 152, 110, 0.28);
   --stars-opacity: 1;
   --sun-opacity: 0;
   --moon-opacity: 0;
 
   /* Illustration colors */
-  --crane: #c0394a;
-  --crane-dark: #7e1f2e;
+  --crane: #ac4d59;
+  --crane-dark: #702d38;
   --building: #2f2b31;
   --building-dark: #1e1c21;
-  --container-red: #92303a;
-  --container-green: #4a6b30;
-  --container-gold: #b99249;
-  --container-blue: #3d5a7e;
+  --container-red: #833f46;
+  --container-green: #625139;
+  --container-gold: #a88d5a;
+  --container-blue: #475b74;
   --container-cream: #8c8478;
 
   /* Illustration extras */
-  --dome-a: rgba(231, 201, 162, 0.25);
+  --dome-a: rgba(221, 200, 172, 0.25);
   --dome-b: rgba(60, 40, 40, 0.25);
-  --dome-land: rgba(231, 201, 162, 0.3);
+  --dome-land: rgba(221, 200, 172, 0.3);
   --hull: #16151d;
-  --hull-red: #7d2430;
+  --hull-red: #70313a;
   --ship-white: #b8b2a8;
-  --window: #f2c76a;
+  --window: #dec07e;
   --wall: #2a272d;
   --wall-shade: #1d1b20;
-  --desk: #6a4a2e;
+  --desk: #614b37;
   --paper: #cfc8bb;
   --screen: #232528;
   --city-lights: 1;
 
   /* Card corner wave */
-  --card-wave-a: rgba(231, 201, 162, 0.05);
-  --card-wave-b: rgba(160, 184, 138, 0.1);
+  --card-wave-a: rgba(221, 200, 172, 0.05);
+  --card-wave-b: rgba(184, 165, 138, 0.1);
 
   /* Hero bottom curve */
   --hill: #101214;

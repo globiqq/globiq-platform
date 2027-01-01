@@ -1,0 +1,548 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/dashboard-entry.schema.ts: DashboardStateSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep05-073.v1.schema.json#/$defs/dashboardState"
+  ],
+  "cases": [
+    {
+      "id": "DashboardState-001",
+      "value": {
+        "state": "LOADING",
+        "generation": 0,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-002",
+      "value": {
+        "state": "LOADING",
+        "generation": 0,
+        "sessionBinding": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-003",
+      "value": {
+        "state": "LOADING",
+        "generation": 0,
+        "userId": 1042
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-004",
+      "value": {
+        "state": "LOADING",
+        "generation": 0,
+        "name": "x"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-005",
+      "value": {
+        "state": "NO_WORKSPACE",
+        "generation": 0,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-006",
+      "value": {
+        "state": "NO_WORKSPACE",
+        "generation": 0,
+        "sessionBinding": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-007",
+      "value": {
+        "state": "NO_WORKSPACE",
+        "generation": 0,
+        "userId": 1042
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-008",
+      "value": {
+        "state": "NO_WORKSPACE",
+        "generation": 0,
+        "name": "x"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-009",
+      "value": {
+        "state": "RESTRICTED",
+        "generation": 0,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-010",
+      "value": {
+        "state": "RESTRICTED",
+        "generation": 0,
+        "sessionBinding": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-011",
+      "value": {
+        "state": "RESTRICTED",
+        "generation": 0,
+        "userId": 1042
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-012",
+      "value": {
+        "state": "RESTRICTED",
+        "generation": 0,
+        "name": "x"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-013",
+      "value": {
+        "state": "UNAVAILABLE",
+        "generation": 0,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-014",
+      "value": {
+        "state": "UNAVAILABLE",
+        "generation": 0,
+        "sessionBinding": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-015",
+      "value": {
+        "state": "UNAVAILABLE",
+        "generation": 0,
+        "userId": 1042
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-016",
+      "value": {
+        "state": "UNAVAILABLE",
+        "generation": 0,
+        "name": "x"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-017",
+      "value": {
+        "state": "SIGN_IN_REQUIRED",
+        "generation": 0,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-018",
+      "value": {
+        "state": "SIGN_IN_REQUIRED",
+        "generation": 0,
+        "sessionBinding": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-019",
+      "value": {
+        "state": "SIGN_IN_REQUIRED",
+        "generation": 0,
+        "userId": 1042
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-020",
+      "value": {
+        "state": "SIGN_IN_REQUIRED",
+        "generation": 0,
+        "name": "x"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-021",
+      "value": {
+        "state": "INVALIDATED",
+        "generation": 0,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-022",
+      "value": {
+        "state": "INVALIDATED",
+        "generation": 0,
+        "sessionBinding": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-023",
+      "value": {
+        "state": "INVALIDATED",
+        "generation": 0,
+        "userId": 1042
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-024",
+      "value": {
+        "state": "INVALIDATED",
+        "generation": 0,
+        "name": "x"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-025",
+      "value": {
+        "state": "READY",
+        "userId": 1042,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        },
+        "sessionBinding": "synthetic-binding-A1-0000000000000000000000"
+      },
+      "tests": [
+        "us073.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "DashboardState-026",
+      "value": {
+        "state": "READY",
+        "generation": 1,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        },
+        "sessionBinding": "synthetic-binding-A1-0000000000000000000000"
+      },
+      "tests": [
+        "us073.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "DashboardState-027",
+      "value": {
+        "state": "READY",
+        "generation": 1,
+        "userId": 1042,
+        "sessionBinding": "synthetic-binding-A1-0000000000000000000000"
+      },
+      "tests": [
+        "us073.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "DashboardState-028",
+      "value": {
+        "state": "READY",
+        "generation": 1,
+        "userId": 1042,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us073.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "DashboardState-029",
+      "value": {
+        "state": "READY",
+        "generation": 1,
+        "userId": 1042,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        },
+        "sessionBinding": "synthetic-binding-A1-0000000000000000000000",
+        "name": "x"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-030",
+      "value": {
+        "state": "READY",
+        "generation": 1,
+        "userId": 1042,
+        "context": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        },
+        "sessionBinding": "synthetic-binding-A1-0000000000000000000000"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-031",
+      "value": {
+        "state": "READY",
+        "generation": 1,
+        "userId": 1042,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        },
+        "sessionBinding": "x"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-032",
+      "value": {
+        "state": "READY",
+        "generation": -1,
+        "userId": 1042,
+        "context": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "revision": 7
+          }
+        },
+        "sessionBinding": "synthetic-binding-A1-0000000000000000000000"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "DashboardState-033",
+      "value": {
+        "state": "EMPTY",
+        "generation": 1
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    }
+  ]
+}

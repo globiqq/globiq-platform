@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:synq:contract:IC-EP01-SESSION:3.1.0:login",
+  "title": "IC-EP01-SESSION v3.1.0, sign-in: the Retry-After header of a 429",
+  "$defs": {
+    "retryAfter": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
+    }
+  }
+}

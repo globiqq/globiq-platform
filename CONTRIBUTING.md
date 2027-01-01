@@ -92,7 +92,7 @@ For a Backend change, the FLV-3 comment also serves as the maintainer review com
 - Mark `Not run`, `Not implemented`, or `N/A` honestly in PR descriptions. The scaffold has no runnable application or application test suite yet.
 
 ## Continuous integration
-Two workflows run on pull requests and on pushes to `main`. GitHub Free supports branch protection rules and repository-level rulesets for public repositories, including required status checks. A workflow is not a required check merely because it runs: an active rule targeting `main` must explicitly require it. Until the active `main` configuration is verified, the maintainer checks both workflows manually.
+Three workflows run on pull requests and on pushes to `main`. GitHub Free supports branch protection rules and repository-level rulesets for public repositories, including required status checks. A workflow is not a required check merely because it runs: an active rule targeting `main` must explicitly require it. Until the active `main` configuration is verified, the maintainer checks all three workflows manually.
 
 - **Backend harness** ([`.github/workflows/backend-harness.yml`](.github/workflows/backend-harness.yml), job `backend-harness`; WP-M0-03):
   - Runs [`tests/harness/run.py`](tests/harness/README.md) with hash-pinned dependencies.
@@ -111,7 +111,8 @@ Two workflows run on pull requests and on pushes to `main`. GitHub Free supports
   - on pushes to `main` only, a **main-guard** step that fails if the new `main` head is not a pull-request merge commit.
 
   Details and coverage limits are in [scripts/docs_integrity/README.md](scripts/docs_integrity/README.md).
-- Neither workflow builds, tests or validates application functionality, AI accuracy, security controls or the MVP. A green run means byte preservation, hygiene and static contract checks only. It is not evidence of implementation, test success, build approval or production readiness.
+- **Frontend CI** ([`.github/workflows/frontend-ci.yml`](.github/workflows/frontend-ci.yml), job `frontend-ci`) installs `apps/web` from its lockfile, runs its tests and builds it. Commands and failure handling are in [apps/web/README.md](apps/web/README.md#continuous-integration).
+- The Backend harness and Docs integrity workflows do not build or test the applications, and Frontend CI covers only the Frontend's own tests and build. A green run of the three is not evidence of AI accuracy, security controls, the MVP, build approval or production readiness.
 - If a change touches an original source file, the check fails unless an approved governance decision updates the file and its inventory entry together. Never edit baselines just to make the check pass.
 
 ## Privacy and security

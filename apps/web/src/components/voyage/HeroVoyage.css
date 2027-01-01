@@ -1,0 +1,6 @@
+.hero-voyage.is-live > .hero { position: sticky; min-height: 100svh; }
+.hero__ship { pointer-events: none; will-change: transform; }
+/* each page opens with the picture settling into place */
+.hero__night-art { transform-origin: 50% 100%; animation: hero-settle 2.6s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes hero-settle { from { scale: 1.08; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero__night-art { animation: none; } }

@@ -1,0 +1,110 @@
+# Shared by development and staging. Each one has its own env file and project name (-p).
+name: globiq
+
+x-app: &app
+  # images.env pins exact digests. Without it, the tag from .env is used.
+  image: ${API_IMAGE:-${IMAGE_PREFIX:-ghcr.io/globiqq}/globiq-api:${IMAGE_TAG:-local}}
+
+x-env: &env
+  ENVIRONMENT: ${ENVIRONMENT:-development}
+  GLOBIQ_ENV: ${ENVIRONMENT:-development}-synthetic
+  GLOBIQ_SECRET_KEY: ${GLOBIQ_SECRET_KEY:?run gen-env.sh}
+  GLOBIQ_TENANT_PROOF_KEY: ${GLOBIQ_TENANT_PROOF_KEY:?run gen-env.sh}
+  GLOBIQ_ALLOWED_HOSTS: ${SITE_HOST:-localhost}
+  # Only the web container's address. Forwarded headers from anyone else are ignored.
+  GLOBIQ_TRUSTED_PROXIES: ${EDGE_NET:-172.30.10}.2/32
+  GLOBIQ_DB_HOST: db
+  GLOBIQ_DB_PORT: "5432"
+  GLOBIQ_DB_SSLROOTCERT: /certs/ca.crt
+
+services:
+  certs:
+    <<: *app
+    user: root
+    command: ["sh", "infra/deploy/certs.sh"]
+    network_mode: none
+    volumes: [db-certs:/certs]
+
+  db:
+    image: postgres:17
+    command: [postgres, -c, ssl=on, -c, ssl_cert_file=/certs/server.crt, -c, ssl_key_file=/certs/server.key]
+    environment:
+      POSTGRES_USER: globiq_admin
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?run gen-env.sh}
+    volumes: [db-data:/var/lib/postgresql/data, "db-certs:/certs:ro"]
+    depends_on:
+      certs: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "globiq_admin"]
+      interval: 3s
+      retries: 30
+    networks: [data]
+    restart: unless-stopped
+
+  setup:
+    <<: *app
+    command: ["sh", "infra/deploy/prepare.sh"]
+    environment:
+      <<: *env
+      DB_ADMIN_USER: globiq_admin
+      DB_ADMIN_PASSWORD: ${DB_ADMIN_PASSWORD}
+      DB_OWNER_PASSWORD: ${DB_OWNER_PASSWORD:?run gen-env.sh}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?run gen-env.sh}
+    volumes: [seed-data:/seed, "db-certs:/certs:ro"]
+    networks: [data]
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    <<: *app
+    # Listens only on the network it shares with web, so nothing on the database network reaches it.
+    command:
+      - waitress-serve
+      - --listen=${EDGE_NET:-172.30.10}.3:8000
+      - --threads=8
+      - --no-clear-untrusted-proxy-headers
+      - globiq.config.wsgi:application
+    networks:
+      edge: {ipv4_address: "${EDGE_NET:-172.30.10}.3"}
+      data: {}
+    environment:
+      <<: *env
+      GLOBIQ_DB_USER: globiq_${ENVIRONMENT:-development}_app
+      GLOBIQ_DB_PASSWORD: ${DB_APP_PASSWORD}
+    volumes: ["db-certs:/certs:ro"]
+    depends_on:
+      setup: {condition: service_completed_successfully}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen(u.Request('http://${EDGE_NET:-172.30.10}.3:8000/health/ready', headers={'Host': '${SITE_HOST:-localhost}'}), timeout=5)"
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    image: ${WEB_IMAGE:-${IMAGE_PREFIX:-ghcr.io/globiqq}/globiq-web:${IMAGE_TAG:-local}}
+    environment:
+      SITE_HOST: ${SITE_HOST:-localhost}
+    ports: ["${HTTP_PORT:-80}:80", "${HTTPS_PORT:-443}:443"]
+    volumes: [caddy-data:/data]
+    networks:
+      edge: {ipv4_address: "${EDGE_NET:-172.30.10}.2"}
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
+
+networks:
+  edge:
+    ipam:
+      config: [{subnet: "${EDGE_NET:-172.30.10}.0/24"}]
+  data:
+    internal: true
+
+volumes:
+  db-data:
+  db-certs:
+  seed-data:
+  caddy-data:

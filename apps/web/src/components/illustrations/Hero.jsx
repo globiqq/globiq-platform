@@ -1,3 +1,4 @@
+import useHeroMotion, { BOATS } from '../voyage/useHeroMotion.js'
 import { useRef } from 'react'
 import useHeroSpacing from './useHeroSpacing.js'
 import { useLocation } from 'react-router-dom'
@@ -295,9 +296,15 @@ const NIGHT_SCENES = new Map([
 ])
 
 function HeroArtwork({ src, moon, dark }) {
+  const scene = src.split('/').pop().replace(/-(day|night)\.webp$/, '')
+  const boat = scene === 'home' ? src.replace('/home-', '/ship-')
+    : BOATS[scene] ? src.replace(/-(day|night)\.webp$/, '-boat-$1.webp') : null
   return (
     <div className="hero__night-art" aria-hidden="true">
-      <img className="hero__night-image" data-theme-img={dark ? 'dark' : 'light'} src={src} alt="" decoding="async" fetchPriority="high" />
+      <img className="hero__night-image" data-theme-img={dark ? 'dark' : 'light'} src={src} alt="" decoding="async" fetchpriority="high" />
+      {boat && (
+        <img key={boat} className="hero__night-image hero__ship" data-theme-img={dark ? 'dark' : 'light'} src={boat} alt="" />
+      )}
       {moon && (
         <div className="hero__rising-moon">
           <div className="hero__moon-x">
@@ -346,6 +353,8 @@ export default function Hero({
   ]
     .filter(Boolean)
     .join(' ')
+
+  useHeroMotion(contentRef, scene)
 
   return (
     <section className={classes} data-night-src={nightSrc} data-night-scene={scene} style={geometry ? {'--hh': geometry.h, '--hn': geometry.hn, '--yk': geometry.k, '--y0': geometry.badge ? geometry.badge - 16 : geometry.title - geometry.lh / 2, '--title-y': geometry.title, '--title-lh': geometry.lh, '--badge-y': geometry.badge, '--lede-y': geometry.lede, '--actions-y': geometry.actions, '--search-y': geometry.search, '--meta-y': geometry.meta} : undefined}>

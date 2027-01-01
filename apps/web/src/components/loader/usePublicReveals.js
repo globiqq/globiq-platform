@@ -2,7 +2,7 @@ import { useLayoutEffect } from 'react'
 
 // These are the existing site's equivalents of the reference's headings,
 // cards, proof strip and two footer rows.
-const UNITS = '.reveal:not(.stats-strip), .stats-strip__stat, .stats-strip__quote, .site-footer__top, .site-footer__bottom'
+const UNITS = '.page section:not(.hero):not(:has(.reveal, .stats-strip, .hero)), .reveal:not(.stats-strip), .stats-strip__stat, .stats-strip__quote, .site-footer__top, .site-footer__bottom'
 
 export default function usePublicReveals(pathname, enabled) {
   useLayoutEffect(() => {

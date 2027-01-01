@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 
 import { PASSWORD_MIN_LENGTH } from '../../config/auth.js'
 
@@ -78,10 +78,15 @@ export function AuthField({
   toggle = false,
   openEyeWhenHidden = false,
   inputMode,
+  autoCapitalize,
+  concealKey,
 }) {
   const { t } = useAuth()
   const [visible, setVisible] = useState(false)
   const errorId = useId()
+
+  // A shown password is hidden again when the form is sent.
+  useEffect(() => setVisible(false), [concealKey])
 
   return (
     <div className={`au-field${error ? ' au-field--error' : ''}`}>
@@ -94,6 +99,7 @@ export function AuthField({
           type={toggle && visible ? 'text' : type}
           placeholder={label}
           aria-label={label}
+          autoCapitalize={autoCapitalize}
           value={value}
           onChange={onChange}
           autoComplete={autoComplete}

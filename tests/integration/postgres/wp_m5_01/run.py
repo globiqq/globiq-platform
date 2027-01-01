@@ -39,7 +39,8 @@ def setup_role(cluster, role):
     if role == storage_lifecycle.CUSTODIAN:
         grants = f"""
             GRANT SELECT ON proof.auth_user, proof.identity_sessiongrant, proof.identity_accountsecurity,
-                proof.identity_membership, proof.identity_organization, proof.identity_casegrant, proof.identity_tradecase,
+                proof.identity_membership, proof.identity_admingrant, proof.identity_organization,
+                proof.identity_casegrant, proof.identity_tradecase,
                 proof.identity_documentgrant, proof.identity_document, proof.identity_uploadintent,
                 proof.identity_documentversion TO {role};
             GRANT UPDATE (last_login) ON proof.auth_user TO {role};
@@ -209,6 +210,7 @@ def exercise(cluster, root, staging):
         switch(migrator, MIGRATOR, endpoint)
         historical = snapshot(*predecessors)
         need(all(historical), "Predecessor preservation proof requires actual populated data")
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         need(TABLE not in connection.introspection.table_names()
              and snapshot(*predecessors) == historical, "Empty reversal changed predecessor evidence")
@@ -241,6 +243,7 @@ def exercise(cluster, root, staging):
         models = (*predecessors, EvidenceReadGrant, RelianceFact)
         historical = snapshot(*models)
         need(bool(historical[-2]), "Populated reversal proof requires evidence grants")
+        identity_runner.sign_in_fixture.clear()
         try:
             call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         except RuntimeError as exc:

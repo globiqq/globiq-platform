@@ -16,6 +16,7 @@ API = ROOT / "apps/api"
 spec = spec_from_file_location("wp_m2_02_runner", Path(__file__).resolve().parents[1] / "wp_m2_02/run.py")
 identity_runner = module_from_spec(spec)
 spec.loader.exec_module(identity_runner)
+sys.path.insert(0, str(ROOT / "tests/integration/vs001_session"))
 from wp_m2_01 import IMAGE, MIGRATOR, RUNNER, ProofError, docker, lifecycle, need, verify_environment
 
 
@@ -23,7 +24,7 @@ def proof(cluster):
     import django
     from django.conf import settings
     from django.core.management import call_command
-    from django.db import connection
+    from django.db import connection, connections
 
     cluster.provision()
     database, endpoint = identity_runner.database_for(cluster, MIGRATOR)
@@ -32,7 +33,7 @@ def proof(cluster):
     config = importlib.import_module("globiq.config.settings")
     settings.configure(**{
         **{key: getattr(config, key) for key in vars(config) if key.isupper()},
-        "DATABASES": {"default": database},
+        "DATABASES": {"default": dict(database), "custody": dict(database)},
     })
     django.setup()
     try:
@@ -41,7 +42,9 @@ def proof(cluster):
         call_command("migrate", interactive=False, verbosity=0)
         from django.contrib.auth import get_user_model
         from globiq.platform.identity.models import AccountSecurity
-        from membership_cases import ACCOUNTS, FIXTURE_CREDENTIAL, MembershipCases
+        from membership_cases import (
+            ACCOUNTS, FIXTURE_CREDENTIAL, ContextCases, EffectTimeCases, MembershipCases, PooledCases, TenantCases,
+        )
 
         users = get_user_model()
         original = {name: users.objects.create_user(username=name, password=FIXTURE_CREDENTIAL).pk
@@ -87,18 +90,19 @@ def proof(cluster):
         settings.DATABASES["default"] = connection.settings_dict
         identity_runner.verify_connection(connection, cluster, RUNNER, endpoint)
         MembershipCases.cluster = cluster
-        suite = unittest.defaultTestLoader.loadTestsFromTestCase(MembershipCases)
+        suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(case)
+                                   for case in (MembershipCases, EffectTimeCases, ContextCases, TenantCases, PooledCases))
         outcome = unittest.TextTestRunner(verbosity=2).run(suite)
-        need(outcome.wasSuccessful() and not outcome.skipped and outcome.testsRun == 9,
+        need(outcome.wasSuccessful() and not outcome.skipped and outcome.testsRun == 51,
              "A required membership test failed, skipped or did not run")
         print(json.dumps({
             "wp": "WP-M2-03", "evidence_class": "EXECUTED_PRODUCT", "passed": outcome.testsRun,
-            "scope": "O01-O05 membership paths and S4-I01/I02/I03/I04 boundaries",
+            "scope": "O01-O05 membership paths, S4-I01/I02/I03/I04 boundaries, VS-001 effect time, context, tenant isolation and pooled connections",
             "document_read_review_authorization": {"implementation": "NOT_IMPLEMENTED", "tests": "NOT_RUN"},
             "full_stage11_suite": "NOT_RUN",
         }), flush=True)
     finally:
-        connection.close()
+        connections.close_all()
         os.environ.pop("GLOBIQ_SECRET_KEY", None)
 
 
@@ -116,8 +120,11 @@ def main():
     migration = API / "src/globiq/platform/identity/migrations/0002_organization_membership.py"
     print(json.dumps({
         "python": sys.version.split()[0], "django": version("Django"),
-        "drf": version("djangorestframework"), "libpq": pq.version(), "image": IMAGE,
+        "drf": version("djangorestframework"), "psycopg_pool": version("psycopg-pool"), "libpq": pq.version(), "image": IMAGE,
         "fixture_code_sha256": hashlib.sha256(Path(__file__).with_name("membership_cases.py").read_bytes()).hexdigest(),
+        "exercise_code_sha256": {name: hashlib.sha256(
+            (ROOT / "tests/integration/vs001_session" / name).read_bytes()).hexdigest()
+            for name in ("membership_effects.py", "isolation_effects.py")},
         "migration_sha256": hashlib.sha256(migration.read_bytes()).hexdigest(),
         "lock_sha256": hashlib.sha256((API / "requirements.lock").read_bytes()).hexdigest(),
     }), flush=True)

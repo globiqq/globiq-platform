@@ -11,7 +11,7 @@ from ....platform.audit.intents import Intent, IntentConflict, positive_revision
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
 from ....platform.authorization import extraction_authority, scope_review_authority as authority
 from ....platform.decision_qualification import services as reliance
-from ....platform.identity.membership.models import Membership, Role
+from ....platform.authorization.enforcement import InternalOperation, OwnerOperation
 from ....platform.identity.membership.services import Denied, locked_org, users_locked
 from ....platform.identity.services import independent_people, resolve
 from ..cases.services import UnresolvedIntent
@@ -20,7 +20,7 @@ from .mock_extractor import PIPELINE, PROFILES
 from .models import DocumentVersion
 from .provenance import _history
 from .provenance_models import ProvenanceClaim
-from .review import _bound, _digest_parts
+from .review import _bound, _digest_parts, acting_reviewer
 from .scope_review_models import ScopeReviewCoverage, ScopeReviewFieldDecision
 
 
@@ -60,13 +60,6 @@ def _validate(request, target, expected, candidate_ids, reconcile_only, package)
         raise Denied
     if connection.vendor != "postgresql" or connection.in_atomic_block or not connection.get_autocommit():
         raise Unavailable("Top-level PostgreSQL transaction required")
-
-
-def _member(actor_id):
-    member = Membership.objects.filter(user_id=actor_id, status="ACTIVE", role=Role.REVIEWER).first()
-    if member is None:
-        raise Denied
-    return member
 
 
 def _hold(request, target, expected):
@@ -205,7 +198,8 @@ def confirm(request, target, *, expected, candidate_ids, key, reconcile_only=Fal
             if session is None:
                 raise Denied
             actor_id = session[1].user_id
-            member = _member(actor_id)
+            acting = OwnerOperation(request, InternalOperation.SCOPE_REVIEW_CONFIRM)
+            member = acting_reviewer(acting, actor_id)
             scope = {"organization_id": member.organization_id, "case_id": target.case_id,
                      "document_id": target.document_id, "version_id": target.version_id}
             scope_key = tuple(scope.values())
@@ -216,7 +210,7 @@ def confirm(request, target, *, expected, candidate_ids, key, reconcile_only=Fal
             locked_org(member.organization_id)
             _hold(request, target, expected)
             current = resolve(request)
-            member = _member(actor_id)
+            member = acting_reviewer(acting, actor_id)
             version = extraction_authority.exact_version(**scope)
             if (current is None or current[1].user_id != actor_id or member.organization_id != scope_key[0]
                     or resolved.line_for(version.fixture_id) != target.line

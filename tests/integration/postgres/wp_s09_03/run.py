@@ -20,24 +20,27 @@ from wp_m2_01 import IMAGE, MIGRATOR, RUNNER, ProofError, docker, lifecycle, nee
 
 
 S2 = (
+    "test_authorized_comparison_commit_outage_is_503",
     "test_demonstration_advisory_artifact_is_separate_from_backend_records",
     "test_http_denials_are_one_identical_neutral_404",
     "test_http_detail_and_summary_equal_the_accepted_projection_oracles",
     "test_http_finding_read_is_open_only_and_role_scoped",
+    "test_http_outage_after_the_run_was_found_is_the_neutral_404",
     "test_http_unauthenticated_get_requests_are_refused_without_data",
     "test_oracle_a_unauthenticated_non_get_is_401_without_data_or_execution",
     "test_oracle_b_authenticated_unsafe_without_valid_csrf_is_403_without_execution",
     "test_oracle_c_authenticated_valid_csrf_reaches_405_for_every_non_get_method",
 )
 S1 = (
-    "test_o22_get_exact_s1_pair_returns_committed_link",
-    "test_o22_get_wrong_scope_or_link_read_authority_is_neutral_404",
-    "test_o31_get_authorized_unavailable_custody_is_truthful",
-    "test_o31_get_exact_s1_versions_returns_metadata_allowlist",
-    "test_o31_get_wrong_scope_or_independent_grant_is_neutral_404",
+    "test_o22_exact_s1_pair_is_read_internally_and_never_by_its_route",
+    "test_o22_wrong_scope_or_link_read_authority_is_denied",
+    "test_o31_authorized_unavailable_custody_is_truthful",
+    "test_o31_exact_s1_versions_are_read_internally_and_never_by_their_route",
+    "test_o31_wrong_scope_or_independent_grant_is_denied",
+    "test_outage_after_the_lookup_is_the_refusal_of_a_missing_object",
 )
 METHODS = {"s2": S2, "s1": S1}
-EXTRA_SCENARIO = "test_o31_get_wrong_scope_or_independent_grant_is_neutral_404_metadata_absent"
+EXTRA_SCENARIO = "test_o31_wrong_scope_or_independent_grant_is_denied_metadata_absent"
 RESULT = "S09 reviewer reads result "
 SOURCE = "tests/fixtures/synthetic/invoice_pl"
 WP = "tests/integration/postgres/wp_m3_07"
@@ -265,7 +268,8 @@ def main():
         need(all(s1[key] != s2[key] for key in ("pid", "container", "network", "system_identifier",
                                                "custody", "credential_dir")),
              "Reviewer read profiles did not have independent resource identities")
-        print("SR-D11: distinct resources and sequential verified teardown; 13/13 methods passed", flush=True)
+        total = sum(map(len, METHODS.values()))
+        print(f"SR-D11: distinct resources and sequential verified teardown; {total}/{total} methods passed", flush=True)
         return 0
     except ProofError as exc:
         print(exc, flush=True)

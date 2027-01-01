@@ -1,22 +1,41 @@
 """Authoritative session and account-security operations."""
 from dataclasses import dataclass
 import hashlib
+import re
 import secrets
 from datetime import timedelta
 
 from django.conf import settings
-from django.contrib.auth import authenticate, get_user_model, login, logout
+from django.contrib.auth import authenticate, get_user_model, login
 from django.db import transaction
-from django.utils import timezone
+from django.db.models import Q
 from django.utils.crypto import constant_time_compare
 
-from .models import AccountSecurity, SecurityEvent, SessionGrant
+from .attempts import Attempt
+from .clock import ClockTimestamp, database_now
+from .models import AccountSecurity, EmailCredential, SecurityEvent, SessionGrant
 
 SESSION_NONCE = "globiq_session_nonce"
+# IC-EP01-SESSION v3.1.0: at most one hour. A stricter platform setting wins.
+MAX_SESSION = timedelta(seconds=3600)
+# 32 random bytes in canonical base64url, so the last character carries two zero bits.
+BINDING = re.compile(r"[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]")
+# What makes a grant and its account valid now, for every read that has to decide it.
+CURRENT_GRANT = Q(revoked_at__isnull=True, binding__isnull=False,
+                  issued_at__lte=ClockTimestamp(), expires_at__gt=ClockTimestamp())
+ELIGIBLE_ACCOUNT = Q(user__is_active=True, user__accountsecurity__locked=False)
 
 
-class IdentityDenied(Exception):
-    """A neutral authentication failure."""
+class AuthenticationFailed(Exception):
+    """The one neutral refusal of a sign-in, whatever its reason."""
+
+
+class AuthenticationRequired(Exception):
+    """No valid session. The reason is never told apart."""
+
+
+class BindingMismatch(Exception):
+    """The session is valid, and it is not the one that the client expected."""
 
 
 @dataclass(frozen=True)
@@ -46,22 +65,36 @@ def session_digest(request):
     return None
 
 
-def resolve(request):
-    """One current DB read of session, account and person evidence; no tenant context."""
+def _current_grant(request):
     user = request.user
     key = session_digest(request)
     if not user.is_authenticated or key is None:
         return None
     grant = SessionGrant.objects.select_related("user", "user__accountsecurity").filter(
-        pk=key, user_id=user.pk, user__is_active=True, user__accountsecurity__locked=False,
-        revoked_at__isnull=True, expires_at__gt=timezone.now(),
+        CURRENT_GRANT, ELIGIBLE_ACCOUNT, pk=key, user_id=user.pk,
     ).first()
     if grant is None or not constant_time_compare(
         grant.user.get_session_auth_hash(), user.get_session_auth_hash(),
     ):
         return None
+    return grant
+
+
+def resolve(request):
+    """One current DB read of session, account and person evidence; no tenant context."""
+    grant = _current_grant(request)
+    if grant is None:
+        return None
     state = grant.user.accountsecurity
     return grant.user, Actor(grant.user_id, state.person_id, state.evidence)
+
+
+def current_session(request):
+    """The numeric user and the binding of the presented session, from one read."""
+    grant = _current_grant(request)
+    if grant is None:
+        raise AuthenticationRequired
+    return grant.user_id, grant.binding
 
 
 def record_event(user, action, now):
@@ -72,55 +105,98 @@ def locked_user(user_id):
     return get_user_model().objects.select_for_update().get(pk=user_id)
 
 
-def issue(request, username, password):
+def _eligible(user, candidate, email_key):
+    """Read the account again under its lock. The password was checked before the wait."""
+    return (
+        user.is_active
+        and AccountSecurity.objects.filter(user=user, locked=False).exists()
+        and EmailCredential.objects.filter(
+            user=user, email_key=email_key, state=EmailCredential.State.VERIFIED,
+        ).exists()
+        and constant_time_compare(user.get_session_auth_hash(), candidate.get_session_auth_hash())
+    )
+
+
+def sign_in(request, email_key, password, source):
+    """Issue one fresh grant, or refuse. Nothing but a counted failure outlives a refusal.
+
+    Order of the contract: limits, then credentials and eligibility, then the grant. The
+    limits are read once before the password work, and again under their locks, so parallel
+    guesses cannot pass a limit together.
+    """
+    attempt = Attempt(email_key, source)
+    attempt.check()
     # Django handles credential verification, including the unknown-user hash path.
-    candidate = authenticate(request, username=username, password=password)
-    if candidate is None:
-        raise IdentityDenied
-    old_actor = resolve(request)
-    if old_actor is not None and old_actor[1].user_id != candidate.pk:
-        raise IdentityDenied
-    with transaction.atomic():
-        user = locked_user(candidate.pk)
-        state = AccountSecurity.objects.filter(user=user).first()
+    candidate = authenticate(request, email_key=email_key, password=password)
+    key = session_digest(request)
+    with transaction.atomic(durable=True):
+        user = None
+        if candidate is not None:
+            # The presented credential may belong to another person. Lock both accounts, in
+            # the order that every command uses, before the limits and before any grant.
+            holder = SessionGrant.objects.filter(pk=key).values_list("user_id", flat=True).first() if key else None
+            ids = {candidate.pk} if holder is None else {candidate.pk, holder}
+            accounts = {u.pk: u for u in get_user_model().objects.select_for_update().filter(
+                pk__in=ids).order_by("pk")}
+            user = accounts.get(candidate.pk)
+        attempt.lock()
+        attempt.check()
+        granted = user is not None and _eligible(user, candidate, email_key)
+        if granted:
+            now = database_now()
+            if key is not None:
+                SessionGrant.objects.filter(pk=key, revoked_at__isnull=True).update(revoked_at=now)
+            nonce = secrets.token_hex(32)
+            lifetime = min(MAX_SESSION, timedelta(seconds=settings.SESSION_COOKIE_AGE))
+            SessionGrant.objects.create(
+                digest=digest(nonce), user=user, issued_at=now, expires_at=now + lifetime,
+                binding=secrets.token_urlsafe(32),
+            )
+            record_event(user, SecurityEvent.Action.LOGIN, now)
+            # Nothing of the presented session survives. login() rotates CSRF and binds
+            # Django's authentication hash.
+            request.session.flush()
+            login(request, user, backend=candidate.backend)
+            request.session[SESSION_NONCE] = nonce
+        else:
+            attempt.record_failure()
+    if not granted:
+        raise AuthenticationFailed
+
+
+def sign_out(request, expected_binding):
+    """Revoke the presented grant and record it, or change nothing.
+
+    The cookie is left alone: a late answer must never remove the cookie of a newer sign-in.
+    """
+    key = session_digest(request)
+    if key is None or not request.user.is_authenticated:
+        raise AuthenticationRequired
+    with transaction.atomic(durable=True):
+        user = get_user_model().objects.select_for_update().filter(pk=request.user.pk).first()
+        grant = SessionGrant.objects.select_for_update().filter(pk=key).first()
+        if user is None or grant is None:
+            raise AuthenticationRequired
+        now = database_now()
         if (
-            not user.is_active or state is None or state.locked
-            or not constant_time_compare(user.get_session_auth_hash(), candidate.get_session_auth_hash())
+            grant.user_id != user.pk or not user.is_active or grant.binding is None
+            or grant.revoked_at is not None or not grant.issued_at <= now < grant.expires_at
+            or not AccountSecurity.objects.filter(user=user, locked=False).exists()
+            or not constant_time_compare(user.get_session_auth_hash(), request.user.get_session_auth_hash())
         ):
-            raise IdentityDenied
-        now = timezone.now()
-        key = session_digest(request)
-        if key is not None:
-            SessionGrant.objects.filter(pk=key, user=user, revoked_at__isnull=True).update(revoked_at=now)
-        nonce = secrets.token_hex(32)
-        SessionGrant.objects.create(
-            digest=digest(nonce), user=user, issued_at=now,
-            expires_at=now + timedelta(seconds=settings.SESSION_COOKIE_AGE),
-        )
-        record_event(user, SecurityEvent.Action.LOGIN, now)
-        # login() rotates CSRF and binds Django's authentication hash. The fresh
-        # nonce rotates the signed session even on a same-user re-login.
-        login(request, user, backend=candidate.backend)
-        request.session[SESSION_NONCE] = nonce
-
-
-def end(request, actor):
-    with transaction.atomic():
-        user = locked_user(actor.user_id)
-        now = timezone.now()
-        revoked = SessionGrant.objects.filter(
-            pk=session_digest(request), user=user, revoked_at__isnull=True,
-        ).update(revoked_at=now)
-        if revoked:
-            record_event(user, SecurityEvent.Action.LOGOUT, now)
-    logout(request)
+            raise AuthenticationRequired
+        if not constant_time_compare(grant.binding, expected_binding):
+            raise BindingMismatch
+        grant.revoked_at = now
+        grant.save(update_fields=["revoked_at"])
+        record_event(user, SecurityEvent.Action.SIGN_OUT, now)
 
 
 @transaction.atomic
 def revoke_all(user_id):
     """Internal account-security primitive, never published as an HTTP endpoint."""
     user = locked_user(user_id)
-    now = timezone.now()
+    now = database_now()
     SessionGrant.objects.filter(user=user, revoked_at__isnull=True).update(revoked_at=now)
     record_event(user, SecurityEvent.Action.REVOKE, now)
 
@@ -134,7 +210,7 @@ def set_account_lock(user_id, *, locked):
         return
     state.locked = locked
     state.save(update_fields=["locked"])
-    now = timezone.now()
+    now = database_now()
     if locked:
         SessionGrant.objects.filter(user=user, revoked_at__isnull=True).update(revoked_at=now)
     action = SecurityEvent.Action.LOCK if locked else SecurityEvent.Action.UNLOCK

@@ -83,6 +83,7 @@ def finding(data):
     return {"finding_id": _text(data["finding_id"]), "revision": _revision(data["revision"]), "field": "quantity", "disposition": "OPEN"}
 
 
+# The two shapes below belong to internal reads. No route returns them until their public contract is approved.
 def link_state(data):
     data = _exact(data, LINK_KEYS)
     if data["disposition"] != "QUALIFIED":

@@ -38,7 +38,8 @@ class FindingCases(ComparisonS2Cases):
         if with_receipt:
             self.compare(link)
         else:
-            with patch.object(comparison, "record_applied", return_value=None):
+            with patch.object(comparison, "record_applied", return_value=None), \
+                    patch.object(comparison, "record_receipt"):
                 self.compare(link)
         self.run_row = run = ComparisonRun.objects.get(link=link)
         receipt = CommittedIntent.objects.filter(effect_id=run.pk).first()

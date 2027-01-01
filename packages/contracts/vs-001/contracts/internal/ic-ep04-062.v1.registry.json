@@ -1,0 +1,301 @@
+{
+  "contract": "IC-EP04-062",
+  "version": "1.0.0",
+  "scope": "VS-001 target action eligibility; no route activation",
+  "default": "DENY",
+  "actions": [
+    {
+      "action": "comparison.lifecycle.read",
+      "owner": "EP-11",
+      "roles": [
+        "VIEWER",
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SUMMARY"
+    },
+    {
+      "action": "case.list",
+      "owner": "EP-09",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "case.create",
+      "owner": "EP-09",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "case.open",
+      "owner": "EP-09",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "document.history.read",
+      "owner": "EP-09",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "document.upload",
+      "owner": "EP-09",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "document.version.commit",
+      "owner": "EP-09",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "document.version.replace",
+      "owner": "EP-09",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "document.source.preview",
+      "owner": "EP-09",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "provenance.amendment.submit",
+      "owner": "EP-09",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "extraction.request",
+      "owner": "EP-10",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "extraction.status.read",
+      "owner": "EP-10",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "extraction.candidate.read",
+      "owner": "EP-10",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "extraction.evidence.read",
+      "owner": "EP-10",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "correction.propose",
+      "owner": "EP-12",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "comparison.request",
+      "owner": "EP-11",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "comparison.recheck",
+      "owner": "EP-11",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "comparison.detail.read",
+      "owner": "EP-11",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "comparison.outcome.read",
+      "owner": "EP-11",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "finding.detail.read",
+      "owner": "EP-11",
+      "roles": [
+        "CONTRIBUTOR",
+        "REVIEWER"
+      ],
+      "gate": "SCOPED"
+    },
+    {
+      "action": "review.field.decide",
+      "owner": "EP-12",
+      "roles": [
+        "REVIEWER"
+      ],
+      "gate": "INDEPENDENT"
+    },
+    {
+      "action": "review.version.qualify",
+      "owner": "EP-12",
+      "roles": [
+        "REVIEWER"
+      ],
+      "gate": "INDEPENDENT"
+    },
+    {
+      "action": "review.link.confirm",
+      "owner": "EP-12",
+      "roles": [
+        "REVIEWER"
+      ],
+      "gate": "INDEPENDENT"
+    },
+    {
+      "action": "finding.disposition.record",
+      "owner": "EP-12",
+      "roles": [
+        "REVIEWER"
+      ],
+      "gate": "INDEPENDENT"
+    },
+    {
+      "action": "provenance.amendment.qualify",
+      "owner": "EP-12",
+      "roles": [
+        "REVIEWER"
+      ],
+      "gate": "INDEPENDENT"
+    },
+    {
+      "action": "review.hold.resolve",
+      "owner": "EP-12",
+      "roles": [
+        "REVIEWER"
+      ],
+      "gate": "INDEPENDENT"
+    },
+    {
+      "action": "review.requalify",
+      "owner": "EP-12",
+      "roles": [
+        "REVIEWER"
+      ],
+      "gate": "INDEPENDENT"
+    },
+    {
+      "action": "review.generic",
+      "owner": "EP-12",
+      "roles": [
+        "REVIEWER"
+      ],
+      "gate": "MISSING_OWNER_PATH"
+    },
+    {
+      "action": "membership.invite",
+      "owner": "EP-03",
+      "roles": [],
+      "gate": "ADMIN_GRANT"
+    },
+    {
+      "action": "document.source.download",
+      "owner": "EP-04",
+      "roles": [],
+      "gate": "BLOCKED"
+    },
+    {
+      "action": "comparison.export",
+      "owner": "EP-04",
+      "roles": [],
+      "gate": "BLOCKED"
+    },
+    {
+      "action": "finding.share",
+      "owner": "EP-04",
+      "roles": [],
+      "gate": "BLOCKED"
+    },
+    {
+      "action": "shipment.certify",
+      "owner": "EP-04",
+      "roles": [],
+      "gate": "BLOCKED"
+    },
+    {
+      "action": "maker.history.overwrite",
+      "owner": "EP-04",
+      "roles": [],
+      "gate": "BLOCKED"
+    },
+    {
+      "action": "comparison.autoRerun",
+      "owner": "EP-04",
+      "roles": [],
+      "gate": "BLOCKED"
+    },
+    {
+      "action": "pilot.realDocument.review",
+      "owner": "EP-04",
+      "roles": [],
+      "gate": "BLOCKED"
+    }
+  ]
+}

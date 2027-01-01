@@ -11,11 +11,13 @@ from django.db import connection, transaction
 from django.utils import timezone
 
 from ....platform.audit.intents import Intent, IntentConflict
+from ....platform.audit.evidence import Right, record_receipt
 from ....platform.audit.services import AppliedDecision, locked_create_receipt, locked_receipt, record_applied
 from ....platform.authorization import case_authority
-from ....platform.identity.membership.models import Membership, MembershipStatus, Role
+from ....platform.authorization.enforcement import CHANGE, READ, OwnerOperation
+from ....platform.identity.membership.errors import private_lookup
+from ....platform.identity.membership.models import Role
 from ....platform.identity.membership.services import Denied, actor_now, locked_org, users_locked
-from ....platform.identity.services import resolve
 from .models import TradeCase
 
 
@@ -33,17 +35,19 @@ class Created:
     projection: dict | None
 
 
-def locked_member(request, roles):
-    resolved = resolve(request)
-    if not case_authority.enabled() or connection.vendor != "postgresql" or resolved is None:
+def locked_member(request, roles, action, paths=()):
+    """The member who acts now, under the user and company locks. The caller still owns every other guard.
+
+    `action` is the approved name of the caller's operation, with its data paths. A listed `InternalOperation`
+    has no paths: it keeps its owner guards, and gets no eligibility and no scope.
+    """
+    if not case_authority.enabled() or connection.vendor != "postgresql":
         raise Denied
-    actor_id = resolved[1].user_id
-    users_locked(actor_id)
-    member = Membership.objects.filter(user_id=actor_id, status=MembershipStatus.ACTIVE).first()
-    if member is None or member.role not in roles:
-        raise Denied
+    operation = OwnerOperation(request, action, paths)
+    users_locked(operation.qualify().user_id)
+    member = operation.member(roles)
     locked_org(member.organization_id)
-    actor_now(request, actor_id)
+    operation.qualify()  # The company lock may have waited.
     return member
 
 
@@ -67,7 +71,7 @@ def create(request, key, title, *, reconcile_only=False):
     # Intent validation. The raw title is never placed in evidence records.
     fields = unpack("!8I", hashlib.sha256(title.encode("utf-8")).digest())
     with transaction.atomic(durable=True):
-        member = locked_member(request, (Role.CONTRIBUTOR,))
+        member = locked_member(request, (Role.CONTRIBUTOR,), "case.create", CHANGE)
         case_authority.create_grant(member, timezone.now())
         prior = locked_create_receipt(member.user_id, key)
         if prior is None and reconcile_only:
@@ -89,19 +93,22 @@ def create(request, key, title, *, reconcile_only=False):
             case = TradeCase.objects.create(pk=case_id, organization_id=member.organization_id, title=title)
             # The tenant-scoped grant revision names a unique signed authority
             # record. Its manifest evidence and revocation history stay separate.
-            record_applied(intent, AppliedDecision(uuid4(), member.revision, grant.revision, case.revision, case.pk))
+            applied = record_applied(
+                intent, AppliedDecision(uuid4(), member.revision, grant.revision, case.revision, case.pk))
+            record_receipt(request, "case.create", "O09", applied, Right.signed(grant))
         actor_now(request, member.user_id)
         return Created(prior is None, _disclose(member, case))
 
 
 def detail(request, case_id):
     with transaction.atomic(durable=True):
-        member = locked_member(request, (Role.CONTRIBUTOR, Role.REVIEWER))
-        case = _cases(member).filter(pk=case_id).first()
-        if case is None:
-            raise Denied
-        actor_now(request, member.user_id)
-        projection = _disclose(member, case)
+        member = locked_member(request, (Role.CONTRIBUTOR, Role.REVIEWER), "case.open", READ)
+        with private_lookup():  # Until the case is disclosed, an outage must look like a missing case.
+            case = _cases(member).filter(pk=case_id).first()
+            if case is None:
+                raise Denied
+            actor_now(request, member.user_id)
+            projection = _disclose(member, case)
         if projection is None:
             raise Denied
         return projection
@@ -128,7 +135,7 @@ def _cursor_boundary(cursor, member, visible):
 
 def list_cases(request, *, cursor, limit):
     with transaction.atomic(durable=True):
-        member = locked_member(request, (Role.CONTRIBUTOR, Role.REVIEWER))
+        member = locked_member(request, (Role.CONTRIBUTOR, Role.REVIEWER), "case.list", READ)
         # Qualify before the page query. The org lock serializes decisions;
         # the user lock serializes membership and session changes.
         actor_now(request, member.user_id)

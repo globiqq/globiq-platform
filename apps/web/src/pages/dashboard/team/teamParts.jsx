@@ -19,7 +19,7 @@ export function TeamHead({ height = 137, ...props }) {
 export function Avatar({ name, initials, size = 40, tone }) {
   const short = initials || name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
   return (
-    <span className="tm-avatar" data-who={short} style={{ width: size, height: size, fontSize: Math.round(size * 0.36), background: tone || avatarTone(name || short) }}>
+    <span className="tm-avatar" style={{ width: size, height: size, fontSize: Math.round(size * 0.36), background: tone || avatarTone(name || short) }}>
       {short}
     </span>
   )

@@ -124,6 +124,7 @@ def exercise(cluster, root, inputs, *, scenario="s1"):
         table = ComparisonRun._meta.db_table
         need(table == "identity_comparisonrun", "Unexpected comparison table")
         history = snapshot()
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", "0014_version_scope_link", interactive=False, verbosity=0)
         need(table not in connection.introspection.table_names() and history == snapshot(),
              "Empty comparison reversal changed predecessor history")
@@ -171,6 +172,7 @@ def exercise(cluster, root, inputs, *, scenario="s1"):
         rows = list(ComparisonRun.objects.order_by("pk").values())
         need(bool(rows), "Populated reversal proof requires committed comparison history")
         before = snapshot()
+        identity_runner.sign_in_fixture.clear()
         try:
             call_command("migrate", "identity", "0014_version_scope_link", interactive=False, verbosity=0)
         except RuntimeError as exc:

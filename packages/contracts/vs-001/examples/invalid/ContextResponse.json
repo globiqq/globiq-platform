@@ -1,0 +1,2124 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/organization-context.schema.ts: ContextResponseSchema",
+  "checkedAgainst": [
+    "openapi:GET /auth/context/"
+  ],
+  "cases": [
+    {
+      "id": "ContextResponse-001",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": 42,
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-002",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "nile-trade",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-003",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-004",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": null,
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-005",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "mem_102",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-006",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-007",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-008",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": null,
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-009",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 0
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-010",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": -1
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-011",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 1.5
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-012",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": "7"
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-013",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": null
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-014",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "ADMIN",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-015",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "reviewer",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-016",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-017",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "ContextResponse-018",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": null,
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-019",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-020",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "SUSPENDED",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-021",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": ""
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-022",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "  "
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-023",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-024",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-025",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-026",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": "true",
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-027",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": 1,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-028",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": null,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-029",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          },
+          "userId": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-030",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade",
+            "userId": "x"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-031",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7,
+            "userId": "x"
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-032",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          },
+          "email": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-033",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade",
+            "email": "x"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-034",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7,
+            "email": "x"
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-035",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          },
+          "displayName": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-036",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade",
+            "displayName": "x"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-037",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7,
+            "displayName": "x"
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-038",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          },
+          "permissions": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-039",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade",
+            "permissions": "x"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-040",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7,
+            "permissions": "x"
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-041",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          },
+          "members": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-042",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade",
+            "members": "x"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-043",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7,
+            "members": "x"
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-044",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          },
+          "documents": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-045",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade",
+            "documents": "x"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-046",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7,
+            "documents": "x"
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-047",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          },
+          "session": "x"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-048",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade",
+            "session": "x"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-049",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7,
+            "session": "x"
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-050",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-051",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "private",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-052",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Accept",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-053",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/html",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-054",
+      "value": {
+        "status": 401,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie"
+        },
+        "body": {
+          "message": "Sign in again"
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-055",
+      "value": {
+        "status": 401,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie"
+        },
+        "body": {
+          "error": {
+            "code": "NOPE",
+            "message": "x"
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-056",
+      "value": {
+        "status": 401,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie"
+        },
+        "body": {
+          "error": {
+            "code": "CONTEXT_ACCESS_DENIED",
+            "message": "Access to the requested context is denied."
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-057",
+      "value": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-058",
+      "value": {
+        "status": 503,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-059",
+      "value": {
+        "status": 503,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie"
+        },
+        "body": {
+          "error": {
+            "code": "INTERNAL_ERROR",
+            "message": "An unexpected error occurred."
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-060",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "error": {
+            "code": "CONTEXT_UNAVAILABLE",
+            "message": "Organization context is temporarily unavailable."
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-061",
+      "value": {
+        "status": 404,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie"
+        },
+        "body": {
+          "error": {
+            "code": "CONTEXT_ACCESS_DENIED",
+            "message": "Access to the requested context is denied."
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-062",
+      "value": {
+        "status": 503,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie"
+        },
+        "body": {
+          "error": {
+            "code": "CONTEXT_UNAVAILABLE",
+            "message": "Organization context is temporarily unavailable.",
+            "detail": "db-1"
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-063",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-064",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": ""
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-065",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000="
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-066",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000, synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-067",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": " synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-068",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "ynthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-069",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-000000000000000000000B"
+        },
+        "body": {
+          "status": "ACTIVE",
+          "organization": {
+            "id": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "name": "Nile Trade"
+          },
+          "membership": {
+            "id": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "status": "ACTIVE",
+            "operationalRole": "REVIEWER",
+            "adminGrant": false,
+            "revision": 7
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-070",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-071",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": ""
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-072",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000="
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-073",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000, synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-074",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": " synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-075",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "ynthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-076",
+      "value": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-000000000000000000000B"
+        },
+        "body": {
+          "status": "NO_ACTIVE_MEMBERSHIP",
+          "organization": null,
+          "membership": null
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-077",
+      "value": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "short"
+        },
+        "body": {
+          "error": {
+            "code": "CONTEXT_ACCESS_DENIED",
+            "message": "Access to the requested context is denied."
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-078",
+      "value": {
+        "status": 401,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "error": {
+            "code": "AUTHENTICATION_REQUIRED",
+            "message": "A valid authenticated session is required."
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-079",
+      "value": {
+        "status": 503,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "error": {
+            "code": "CONTEXT_UNAVAILABLE",
+            "message": "Organization context is temporarily unavailable."
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-080",
+      "value": {
+        "status": 503,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "error": {
+            "code": "CONTEXT_INCONSISTENT",
+            "message": "The current workspace context cannot be safely resolved."
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    },
+    {
+      "id": "ContextResponse-081",
+      "value": {
+        "status": 500,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Vary": "Cookie",
+          "X-Globiq-Session-Binding": "synthetic-binding-A1-0000000000000000000000"
+        },
+        "body": {
+          "error": {
+            "code": "INTERNAL_ERROR",
+            "message": "An unexpected error occurred."
+          }
+        }
+      },
+      "tests": [
+        "us047.test.ts"
+      ]
+    }
+  ]
+}

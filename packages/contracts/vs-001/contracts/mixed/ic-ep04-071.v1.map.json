@@ -1,0 +1,73 @@
+{
+  "contract": "IC-EP04-071",
+  "version": "1.0.0",
+  "slice": "VS-001",
+  "appliesTo": "Owning protected surfaces. The sign-in and context routes keep their own contracts.",
+  "mapping": {
+    "SESSION_REQUIRED": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "Please sign in again."
+        }
+      },
+      "ui": "CONFIRM_SESSION"
+    },
+    "HIDDEN_RESOURCE": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "RESOURCE_NOT_AVAILABLE",
+          "message": "This item is not available."
+        }
+      },
+      "ui": "BACK_TO_SAFE_SURFACE"
+    },
+    "WORKSPACE_DENIED": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "CONTEXT_ACCESS_DENIED",
+          "message": "This action is not available."
+        }
+      },
+      "ui": "BACK_TO_SAFE_SURFACE"
+    },
+    "SAFE_OUTAGE": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "AUTHORIZATION_UNAVAILABLE",
+          "message": "Service unavailable."
+        }
+      },
+      "ui": "RETRY_READ"
+    },
+    "AUTHORIZED_STALE": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "STALE_STATE",
+          "message": "This page is out of date."
+        }
+      },
+      "ui": "RELOAD"
+    },
+    "UNCLASSIFIED_FAILURE": {
+      "status": 500,
+      "body": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "Something went wrong."
+        }
+      },
+      "ui": "RETRY_READ"
+    }
+  },
+  "everyPrivateResponse": {
+    "Cache-Control": "no-store",
+    "Vary": "Cookie, merged with the existing values"
+  },
+  "ownerPrecedence": "Session, authorization and disclosure guards first. Then a response that the qualified contract of the route declares, with its own status, body and listed headers. The generic 409 STALE_STATE only when that contract declares it. Anything else is the sanitized 500."
+}

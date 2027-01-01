@@ -1,0 +1,56 @@
+{
+  "contract": {
+    "id": "IC-EP01-SESSION",
+    "version": "3.1.0"
+  },
+  "slice": "VS-001",
+  "absoluteLifetimeSeconds": 3600,
+  "stricterApplicableLimitWins": true,
+  "validWhile": "issued_at <= server_now < expires_at",
+  "sliding": false,
+  "refresh": false,
+  "rememberMeInSlice": false,
+  "sessionCookieWrittenByReadOrDenial": false,
+  "logoutSessionCookieMutation": false,
+  "publicMapping": {
+    "VALID": {
+      "status": 200,
+      "body": "session",
+      "binding": true
+    },
+    "INVALID": {
+      "status": 401,
+      "code": "AUTHENTICATION_REQUIRED",
+      "binding": false
+    },
+    "UNKNOWN": {
+      "status": 503,
+      "code": "IDENTITY_UNAVAILABLE",
+      "binding": false
+    }
+  },
+  "unexpected": {
+    "status": 500,
+    "code": "INTERNAL_ERROR",
+    "binding": false
+  },
+  "client": {
+    "otherRoute401": "PURGE_AND_CONFIRM_CURRENT_SESSION",
+    "session401": "SIGN_IN_REQUIRED",
+    "unknown": "UNAVAILABLE",
+    "stale": "DISCARD",
+    "replaysWrites": false,
+    "decidesBy": "status and error.code"
+  },
+  "effectTime": {
+    "clock": "clock_timestamp()",
+    "sampledAfterAllDecisiveLocks": true,
+    "sameTransactionAsEffect": true,
+    "checkedAtEachDecisiveEffect": true,
+    "auditAndReceiptInSameTransaction": true,
+    "isolation": "READ COMMITTED, or a fresh transaction after a serialization failure",
+    "lockOrder": "Account, then grant, then the rows of the owner. Sign-out and account lock use the same order",
+    "remoteCallUnderLocks": false
+  },
+  "workers": "Not covered. An interactive session is never the authority of a worker, and its end says nothing about a job. US-070 owns that"
+}

@@ -18,6 +18,7 @@ import fixture_command
 from fixture_command import FOREIGN, Reply
 from globiq.platform.authorization.ports import Decision, Result
 from globiq.platform.authorization.services import AuthorizationPort
+from globiq.platform.identity import tenancy
 from globiq.platform.identity.membership.models import Membership
 from wp_m2_01 import MIGRATOR, RUNNER
 
@@ -75,7 +76,7 @@ class ProductCases(unittest.TestCase):
         proof = AuthorizationCases()
         proof.actors = self.authorization_actors
         reset_resource(proof.actors)
-        proof.members = dict(Membership.objects.values_list("user_id", "id"))
+        proof.members = dict(Membership.objects.using("custody").values_list("user_id", "id"))
         proof.port = AuthorizationPort(FixtureOwner())
         return proof
 
@@ -105,10 +106,12 @@ class ProductCases(unittest.TestCase):
                 definition, valid = actual[(table, parent)]
                 self.assertTrue(valid)
                 self.assertTrue(definition.startswith(f"FOREIGN KEY ({column})"))
-            self.assertEqual(db.execute("""
-                SELECT bool_or(relrowsecurity OR relforcerowsecurity) FROM pg_class
+            protected = {name for name, on, forced in db.execute("""
+                SELECT relname, relrowsecurity, relforcerowsecurity FROM pg_class
                 WHERE relnamespace='proof'::regnamespace AND relkind='r' AND relname LIKE 'identity_%'
-            """).fetchone(), (False,))
+            """).fetchall() if on and forced}
+            self.assertEqual(protected, {name for name, kind in tenancy.TABLES.items() if kind is tenancy.Table.TENANT})
+            self.assertEqual(db.execute("SELECT count(*) FROM proof.identity_membership").fetchone(), (0,))
             privileges = db.execute("""
                 SELECT has_schema_privilege('proof','CREATE'),
                        has_table_privilege('identity_membership','INSERT'),
@@ -119,7 +122,7 @@ class ProductCases(unittest.TestCase):
             """).fetchone()
             self.assertEqual(privileges, (False, False, True, False, True, False))
         emit("product_catalog", index=ACTIVE_INDEX, predicate=active[3],
-             foreign_keys=rows, runner_privileges=privileges, product_rls_active=False)
+             foreign_keys=rows, runner_privileges=privileges, product_rls_active=sorted(protected))
 
     def test_direct_activation_race_is_decided_by_the_product_partial_index(self):
         first, second = self.racing_memberships
@@ -139,7 +142,7 @@ class ProductCases(unittest.TestCase):
 
         (state, constraint), observed = self.locked_writer(write, read)
         self.assertEqual((state, constraint), ("23505", ACTIVE_INDEX))
-        with self.cluster.connect(RUNNER) as db:
+        with self.cluster.connect(MIGRATOR) as db:  # Of two companies, so RUNNER cannot see both.
             rows = db.execute("""
                 SELECT id, status FROM proof.identity_membership WHERE user_id=%s ORDER BY status
             """, (self.racing_user,)).fetchall()

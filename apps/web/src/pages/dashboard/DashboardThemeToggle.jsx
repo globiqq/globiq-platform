@@ -1,4 +1,4 @@
-import useThemeReveal from '../../components/theme/useThemeReveal.js'
+import { useTheme } from '../../context/ThemeContext.jsx'
 import './dashboard-theme-toggle.css'
 
 function ModeIcon({ moon = false, className }) {
@@ -8,9 +8,9 @@ function ModeIcon({ moon = false, className }) {
 }
 
 export default function DashboardThemeToggle() {
-  const { isDark, switchFrom } = useThemeReveal()
+  const { isDark, toggleTheme } = useTheme()
   return <button type="button" className="db-mode" role="switch" aria-checked={isDark}
-    aria-label="Dark mode" title={isDark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={switchFrom}>
+    aria-label="Dark mode" title={isDark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
     <ModeIcon className="db-mode__track-icon db-mode__track-icon--sun" />
     <ModeIcon moon className="db-mode__track-icon db-mode__track-icon--moon" />
     <i className="db-mode__thumb" aria-hidden="true">

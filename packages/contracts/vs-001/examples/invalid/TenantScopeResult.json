@@ -1,0 +1,91 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/tenant-isolation.schema.ts: TenantScopeResultSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep04-065.v1.schema.json#/$defs/result"
+  ],
+  "cases": [
+    {
+      "id": "TenantScopeResult-001",
+      "value": {
+        "outcome": "ALLOW",
+        "scope": {
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "path": "DATABASE_READ",
+          "action": "case.open"
+        }
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    },
+    {
+      "id": "TenantScopeResult-002",
+      "value": {
+        "outcome": "DENY",
+        "reason": "PATH_NOT_ENABLED",
+        "scope": {
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "path": "DATABASE_READ",
+          "action": "case.open"
+        }
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    },
+    {
+      "id": "TenantScopeResult-003",
+      "value": {
+        "outcome": "UNKNOWN",
+        "reason": "CONTEXT_UNKNOWN",
+        "scope": {
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "path": "DATABASE_READ",
+          "action": "case.open"
+        }
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    },
+    {
+      "id": "TenantScopeResult-004",
+      "value": {
+        "outcome": "SCOPED"
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    },
+    {
+      "id": "TenantScopeResult-005",
+      "value": {
+        "outcome": "DENY",
+        "reason": "POLICY_UNAVAILABLE"
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    },
+    {
+      "id": "TenantScopeResult-006",
+      "value": {
+        "outcome": "SCOPED",
+        "scope": {
+          "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+          "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+          "path": "DATABASE_READ",
+          "action": "case.open",
+          "allowed": true
+        }
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    }
+  ]
+}

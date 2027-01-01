@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:synq:contract:IC-EP04-063:1.0.0",
+  "title": "IC-EP04-063 v1.0.0, in-process input and result",
+  "$defs": {
+    "context": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "const": "RESOLVED"
+            },
+            "actor": {
+              "type": "object",
+              "properties": {
+                "userId": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "person": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "evidence": {
+                          "type": "string",
+                          "const": "QUALIFIED"
+                        },
+                        "personId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                        }
+                      },
+                      "required": [
+                        "evidence",
+                        "personId"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "evidence": {
+                          "type": "string",
+                          "enum": [
+                            "UNKNOWN",
+                            "CONFLICT"
+                          ]
+                        },
+                        "personId": {
+                          "type": "null"
+                        }
+                      },
+                      "required": [
+                        "evidence",
+                        "personId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "organizationId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                },
+                "membershipId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                },
+                "membershipRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "operationalRole": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "VIEWER",
+                        "CONTRIBUTOR",
+                        "REVIEWER"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "adminGrant": {
+                  "type": "boolean"
+                },
+                "checkedAt": {
+                  "type": "string",
+                  "allOf": [
+                    {
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    {
+                      "pattern": "T\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "userId",
+                "person",
+                "organizationId",
+                "membershipId",
+                "membershipRevision",
+                "operationalRole",
+                "adminGrant",
+                "checkedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "outcome",
+            "actor"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "const": "DENY"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "SESSION_INVALID",
+                "ACCOUNT_INELIGIBLE",
+                "NO_ACTIVE_MEMBERSHIP",
+                "ACTOR_CHANGED"
+              ]
+            }
+          },
+          "required": [
+            "outcome",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "const": "UNKNOWN"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "AUTHORITY_UNAVAILABLE",
+                "INCONSISTENT_CONTEXT",
+                "PERSON_UNQUALIFIED"
+              ]
+            }
+          },
+          "required": [
+            "outcome",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        }
+      },
+      "required": [
+        "action",
+        "context"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "const": "ELIGIBLE"
+            },
+            "reason": {
+              "type": "string",
+              "const": "ROLE_MATCH"
+            },
+            "authorityBasis": {
+              "type": "string",
+              "const": "OPERATIONAL_ROLE"
+            }
+          },
+          "required": [
+            "outcome",
+            "reason",
+            "authorityBasis"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "const": "ELIGIBLE"
+            },
+            "reason": {
+              "type": "string",
+              "const": "ADMIN_GRANT_MATCH"
+            },
+            "authorityBasis": {
+              "type": "string",
+              "const": "ADMIN_GRANT"
+            }
+          },
+          "required": [
+            "outcome",
+            "reason",
+            "authorityBasis"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "const": "DENY"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "CONTEXT_DENIED",
+                "UNREGISTERED",
+                "ROLE_MISMATCH",
+                "GRANT_REQUIRED",
+                "DISABLED"
+              ]
+            },
+            "authorityBasis": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "outcome",
+            "reason",
+            "authorityBasis"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "const": "UNKNOWN"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "CONTEXT_UNKNOWN",
+                "OWNER_PATH_REQUIRED",
+                "POLICY_UNAVAILABLE"
+              ]
+            },
+            "authorityBasis": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "outcome",
+            "reason",
+            "authorityBasis"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

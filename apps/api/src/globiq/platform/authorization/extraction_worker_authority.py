@@ -15,7 +15,7 @@ from ...capabilities.trade_execution.documents.extraction_job_models import (
 )
 from ...capabilities.trade_execution.documents.extraction_models import PROCESSING_ACTIONS, PRODUCER, PURPOSE
 from ...capabilities.trade_execution.documents.models import DocumentVersion
-from ..identity.membership.models import Membership
+from ..identity import tenancy
 from ..identity.membership.services import Denied, locked_org
 from ..identity.models import SessionGrant
 from .case_authority import ISSUER
@@ -67,9 +67,11 @@ def principal():
         raise Denied
     actor = worker.audit_actor_id
     if (not get_user_model().objects.filter(pk=actor, is_active=False, is_staff=False, is_superuser=False).exists()
-            or Membership.objects.filter(user_id=actor).exists()
+            or tenancy.has_membership(actor)
             or SessionGrant.objects.filter(user_id=actor).exists()):
         raise Denied
+    # Its own company only, and only what its queries already read there.
+    tenancy.enter(worker.organization_id, tenancy.Basis.WORKER)
     return worker
 
 
@@ -115,6 +117,7 @@ def provision(*, job_id, organization_id, action, expires_at, revoke=False, usin
     with transaction.atomic(using=using):
         if not enabled() or _connection_identity(using=using)[0] != CUSTODIAN:
             raise Denied
+        tenancy.enter(organization_id, tenancy.Basis.CUSTODIAN, using=using)
         locked_org(organization_id, using=using)
         now = timezone.now()
         if timezone.is_naive(expires_at) or expires_at <= now:

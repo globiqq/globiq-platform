@@ -1,0 +1,121 @@
+{
+  "note": "All values are synthetic.",
+  "valid": [
+    "examples/http/requests.json",
+    "examples/http/sign-in-order.json",
+    "examples/http/responses.json",
+    "examples/internal/examples.json",
+    "contracts/internal/ic-ep04-072.v1.fixtures.json"
+  ],
+  "invalid": [
+    {
+      "file": "examples/invalid/Email.json",
+      "cases": 20
+    },
+    {
+      "file": "examples/invalid/Login.json",
+      "cases": 35
+    },
+    {
+      "file": "examples/invalid/Csrf.json",
+      "cases": 3
+    },
+    {
+      "file": "examples/invalid/Session.json",
+      "cases": 9
+    },
+    {
+      "file": "examples/invalid/Error.json",
+      "cases": 5
+    },
+    {
+      "file": "examples/invalid/RetryAfter.json",
+      "cases": 13
+    },
+    {
+      "file": "examples/invalid/LogoutState.json",
+      "cases": 7
+    },
+    {
+      "file": "examples/invalid/CheckResult.json",
+      "cases": 7
+    },
+    {
+      "file": "examples/invalid/ContextResponse.json",
+      "cases": 81
+    },
+    {
+      "file": "examples/invalid/CurrentContext.json",
+      "cases": 82
+    },
+    {
+      "file": "examples/invalid/ResolverInput.json",
+      "cases": 7
+    },
+    {
+      "file": "examples/invalid/ResolvedContext.json",
+      "cases": 4
+    },
+    {
+      "file": "examples/invalid/AuthorityInput.json",
+      "cases": 37
+    },
+    {
+      "file": "examples/invalid/EligibilityResult.json",
+      "cases": 6
+    },
+    {
+      "file": "examples/invalid/AuthorityResult.json",
+      "cases": 191
+    },
+    {
+      "file": "examples/invalid/RoleChangeGuardInput.json",
+      "cases": 2
+    },
+    {
+      "file": "examples/invalid/TenantScopeInput.json",
+      "cases": 7
+    },
+    {
+      "file": "examples/invalid/TenantScopeResult.json",
+      "cases": 6
+    },
+    {
+      "file": "examples/invalid/DenialInput.json",
+      "cases": 9
+    },
+    {
+      "file": "examples/invalid/SafeError.json",
+      "cases": 28
+    },
+    {
+      "file": "examples/invalid/AppliedEvidence.json",
+      "cases": 303
+    },
+    {
+      "file": "examples/invalid/DenialEvent.json",
+      "cases": 9
+    },
+    {
+      "file": "examples/invalid/EvidenceVerifyInput.json",
+      "cases": 3
+    },
+    {
+      "file": "examples/invalid/EvidenceVerifyResult.json",
+      "cases": 4
+    },
+    {
+      "file": "examples/invalid/Binding.json",
+      "cases": 13
+    },
+    {
+      "file": "examples/invalid/DashboardState.json",
+      "cases": 33
+    },
+    {
+      "file": "examples/invalid/Invalidation.json",
+      "cases": 5
+    }
+  ],
+  "skippedNotJson": 1
+}

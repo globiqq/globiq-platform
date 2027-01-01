@@ -1,0 +1,179 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/tenant-isolation.schema.ts: TenantScopeInputSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep04-065.v1.schema.json#/$defs/input"
+  ],
+  "cases": [
+    {
+      "id": "TenantScopeInput-001",
+      "value": {
+        "path": "DATABASE_READ",
+        "action": "case.open",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "UNKNOWN",
+              "personId": null
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-25T08:00:00Z"
+          }
+        },
+        "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001"
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    },
+    {
+      "id": "TenantScopeInput-002",
+      "value": {
+        "path": "DATABASE_READ",
+        "action": "case.open",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "UNKNOWN",
+              "personId": null
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-25T08:00:00Z"
+          }
+        },
+        "tenantId": "x"
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    },
+    {
+      "id": "TenantScopeInput-003",
+      "value": {
+        "path": "DATABASE_READ",
+        "action": "case.open",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "UNKNOWN",
+              "personId": null
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-25T08:00:00Z"
+          }
+        },
+        "role": "REVIEWER"
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    },
+    {
+      "id": "TenantScopeInput-004",
+      "value": {
+        "path": "EXPORT",
+        "action": "case.open",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "UNKNOWN",
+              "personId": null
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-25T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    },
+    {
+      "id": "TenantScopeInput-005",
+      "value": {
+        "action": "case.open",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "UNKNOWN",
+              "personId": null
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-25T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us065.test.ts"
+      ],
+      "note": "The test sets a field to undefined. In JSON that field is missing."
+    },
+    {
+      "id": "TenantScopeInput-006",
+      "value": {
+        "path": "DATABASE_READ",
+        "action": "",
+        "context": {
+          "outcome": "RESOLVED",
+          "actor": {
+            "userId": 1042,
+            "person": {
+              "evidence": "UNKNOWN",
+              "personId": null
+            },
+            "organizationId": "a43d5e27-8489-4a11-b78c-c45578b30001",
+            "membershipId": "b6309d24-fcbc-41cb-9f73-3d640b5e0001",
+            "membershipRevision": 7,
+            "operationalRole": "CONTRIBUTOR",
+            "adminGrant": false,
+            "checkedAt": "2026-12-25T08:00:00Z"
+          }
+        }
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    },
+    {
+      "id": "TenantScopeInput-007",
+      "value": {
+        "path": "DATABASE_READ",
+        "action": "case.open",
+        "context": null
+      },
+      "tests": [
+        "us065.test.ts"
+      ]
+    }
+  ]
+}

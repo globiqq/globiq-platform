@@ -160,7 +160,7 @@
 
 [data-theme='dark'] .field__error,
 [data-theme='dark'] .newsletter__message--error {
-  color: #ff8a7a;
+  color: #eb998e;
 }
 
 .contact-form__submit {
@@ -444,14 +444,14 @@
 }
 
 [data-theme='dark'] .input {
-  border-color: rgba(160, 184, 138, 0.32);
+  border-color: rgba(184, 165, 138, 0.32);
   background: #1b1d1f;
   color: var(--green);
 }
 
 [data-theme='dark'] .input:focus-within {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(231, 201, 162, 0.16);
+  box-shadow: 0 0 0 3px rgba(221, 200, 172, 0.08);
 }
 
 [data-theme='dark'] .panel {

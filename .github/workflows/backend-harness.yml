@@ -157,6 +157,16 @@ jobs:
             --require-hashes --no-deps --only-binary :all: -r apps/api/requirements.lock
           "$RUNNER_TEMP/wp-m2-02/bin/pip" check
 
+      - name: Run VS-001 session contract tests (no database)
+        run: |
+          PYTHONPATH=apps/api/src "$RUNNER_TEMP/wp-m2-02/bin/python" -m unittest discover \
+            -s tests/integration/vs001_session -v
+
+      - name: Run reviewer read route tests (no database)
+        run: |
+          PYTHONPATH=apps/api/src "$RUNNER_TEMP/wp-m2-02/bin/python" -m unittest discover \
+            -s tests/integration/stage09_reviewer_reads -v
+
       - name: Run product identity P0 cases and migration proof
         run: |
           printf 'Checkout %s; PR head %s\n' "$GITHUB_SHA" "$IDENTITY_HEAD"
@@ -339,6 +349,11 @@ jobs:
             --run-id "${{ github.run_id }}_${{ github.run_attempt }}"
         env:
           DOCUMENT_INTAKE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Run the shared VS-001 trade, evidence and isolation exercises
+        run: |
+          "$RUNNER_TEMP/wp-m3-02/bin/python" tests/integration/postgres/wp_m3_02/shared_run.py \
+            --run-id "${{ github.run_id }}_${{ github.run_attempt }}"
 
   product-private-source:
     name: product-private-source

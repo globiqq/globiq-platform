@@ -1,0 +1,179 @@
+{
+  "contract": "IC-EP04-072",
+  "version": "1.0.0",
+  "slice": "VS-001",
+  "scope": "Effects of a person only. No listed action is activated.",
+  "unlisted": "BLOCKED",
+  "rule": "The exact pair of action and owner operation decides. A data path that allows AUDIT is never proof of an obligation.",
+  "reads": "A read or a disclosure needs its own contract for its purpose. Without one it stays closed.",
+  "actions": [
+    {
+      "action": "case.create",
+      "ownerOperation": "O09",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "TRADE_OPERATION"
+    },
+    {
+      "action": "document.upload",
+      "ownerOperation": "O12",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "DOCUMENT_PROCESSING"
+    },
+    {
+      "action": "document.version.commit",
+      "ownerOperation": "O13",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "DOCUMENT_PROCESSING"
+    },
+    {
+      "action": "document.version.replace",
+      "ownerOperation": null,
+      "auditRequirement": "OWNER_CONTRACT_REQUIRED",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "DOCUMENT_PROCESSING"
+    },
+    {
+      "action": "provenance.amendment.submit",
+      "ownerOperation": "O31",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "DOCUMENT_PROCESSING"
+    },
+    {
+      "action": "extraction.request",
+      "ownerOperation": "O16",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "DOCUMENT_PROCESSING"
+    },
+    {
+      "action": "correction.propose",
+      "ownerOperation": "O20",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "TRADE_OPERATION"
+    },
+    {
+      "action": "comparison.request",
+      "ownerOperation": "O23",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "TRADE_OPERATION"
+    },
+    {
+      "action": "comparison.recheck",
+      "ownerOperation": "O24",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "TRADE_OPERATION"
+    },
+    {
+      "action": "review.field.decide",
+      "ownerOperation": "O21",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "INDEPENDENT_REVIEW"
+    },
+    {
+      "action": "review.version.qualify",
+      "ownerOperation": null,
+      "auditRequirement": "OWNER_CONTRACT_REQUIRED",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "INDEPENDENT_REVIEW"
+    },
+    {
+      "action": "review.link.confirm",
+      "ownerOperation": "O22",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "INDEPENDENT_REVIEW"
+    },
+    {
+      "action": "finding.disposition.record",
+      "ownerOperation": "O30",
+      "auditRequirement": "MANDATORY",
+      "qualification": "BLOCKED_POLICY",
+      "purpose": "INDEPENDENT_REVIEW"
+    },
+    {
+      "action": "provenance.amendment.qualify",
+      "ownerOperation": null,
+      "auditRequirement": "OWNER_CONTRACT_REQUIRED",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "INDEPENDENT_REVIEW"
+    },
+    {
+      "action": "review.hold.resolve",
+      "ownerOperation": "O34",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "INDEPENDENT_REVIEW"
+    },
+    {
+      "action": "review.requalify",
+      "ownerOperation": null,
+      "auditRequirement": "OWNER_CONTRACT_REQUIRED",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "INDEPENDENT_REVIEW"
+    },
+    {
+      "action": "membership.invite",
+      "ownerOperation": "O02",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "MEMBERSHIP_ADMINISTRATION"
+    },
+    {
+      "action": "organization.profile.update",
+      "ownerOperation": null,
+      "auditRequirement": "OWNER_CONTRACT_REQUIRED",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "ORGANIZATION_ADMINISTRATION"
+    },
+    {
+      "action": "membership.invitation.revoke",
+      "ownerOperation": null,
+      "auditRequirement": "OWNER_CONTRACT_REQUIRED",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "MEMBERSHIP_ADMINISTRATION"
+    },
+    {
+      "action": "membership.role.change",
+      "ownerOperation": "O04",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "MEMBERSHIP_ADMINISTRATION"
+    },
+    {
+      "action": "membership.suspend",
+      "ownerOperation": "O05",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "MEMBERSHIP_ADMINISTRATION"
+    },
+    {
+      "action": "membership.reactivate",
+      "ownerOperation": null,
+      "auditRequirement": "OWNER_CONTRACT_REQUIRED",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "MEMBERSHIP_ADMINISTRATION"
+    },
+    {
+      "action": "membership.remove",
+      "ownerOperation": "O05",
+      "auditRequirement": "MANDATORY",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "MEMBERSHIP_ADMINISTRATION"
+    },
+    {
+      "action": "membership.reenroll.invite",
+      "ownerOperation": null,
+      "auditRequirement": "OWNER_CONTRACT_REQUIRED",
+      "qualification": "OUTSIDE_VS001",
+      "purpose": "MEMBERSHIP_ADMINISTRATION"
+    }
+  ]
+}

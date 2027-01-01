@@ -1,0 +1,52 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/dashboard-entry.schema.ts: InvalidationSchema",
+  "checkedAgainst": [
+    "contracts/internal/ic-ep05-073.v1.schema.json#/$defs/invalidationMessage"
+  ],
+  "cases": [
+    {
+      "id": "Invalidation-001",
+      "value": {
+        "type": "INVALIDATE_AUTH_CONTEXT",
+        "userId": 1042
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Invalidation-002",
+      "value": {
+        "type": "INVALIDATE_AUTH_CONTEXT",
+        "sessionBinding": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Invalidation-003",
+      "value": {
+        "type": "x"
+      },
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Invalidation-004",
+      "value": null,
+      "tests": [
+        "us073.test.ts"
+      ]
+    },
+    {
+      "id": "Invalidation-005",
+      "value": "INVALIDATE_AUTH_CONTEXT",
+      "tests": [
+        "us073.test.ts"
+      ]
+    }
+  ]
+}

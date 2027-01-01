@@ -9,19 +9,25 @@ from django.db import DatabaseError, connection, transaction
 from django.http import HttpRequest
 from django.utils import timezone
 
+from ....platform.identity.membership.errors import AuthorityUnavailable, private_lookup
 from ....platform.audit.intents import Intent, IntentConflict
 from ....platform.audit.models import CommittedIntent
+from ....platform.audit.evidence import Right, record_receipt
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
 from ....platform.authorization import extraction_authority, link_authority as rights, scope_review_authority as review
+from ....platform.authorization.enforcement import LINKED_CHANGE, InternalOperation, OwnerOperation
 from ....platform.decision_qualification import services as reliance
 from ....platform.identity.membership.services import Denied, locked_org, users_locked
 from ....platform.identity.services import resolve
 from ..cases.services import UnresolvedIntent
 from ..documents import scope_review
 from ..documents.models import DocumentVersion
-from ..documents.review import _digest_parts
+from ..documents.review import _digest_parts, acting_reviewer
 from ..documents.scope_review_models import ScopeReviewCoverage
 from .models import VersionScopeLink
+
+
+CONFIRM_ACTION = "review.link.confirm"
 
 
 @dataclass(frozen=True)
@@ -128,12 +134,20 @@ def _check_holds(request, ordered, profile):
             raise Denied
 
 
-def _qualified(request, pair, action, *, profile=rights.S1):
+def _acting(request, action, profile, registered=None):
+    """Who acts, before any fact of the pair is read. An outage here says nothing about a pair."""
     # The pair profile fixes which command operations may use it at all.
     if not profile.permits(action):
         raise Denied
     actor = _session(request)
-    member = scope_review._member(actor.user_id)
+    acting = (OwnerOperation(request, registered, LINKED_CHANGE) if registered
+              else OwnerOperation(request, InternalOperation.LINK_READ))
+    return actor, acting, acting_reviewer(acting, actor.user_id)
+
+
+def _qualified(request, pair, action, *, profile=rights.S1, registered=None, begun=None):
+    """`registered` is the approved action name of the owner that calls. A link read has none."""
+    actor, acting, member = begun or _acting(request, action, profile, registered)
     scope = (member.organization_id, pair.case_id, pair.invoice_document, pair.invoice_version,
              pair.packing_document, pair.packing_version)
     endpoints = (("invoice", scope[:4]), ("packing", scope[:2] + scope[4:]))
@@ -147,7 +161,7 @@ def _qualified(request, pair, action, *, profile=rights.S1):
     locked_org(scope[0])
     ordered = sorted(endpoints, key=lambda item: item[1][-1])
     _check_holds(request, ordered, profile)
-    current_member = scope_review._member(actor.user_id)
+    current_member = acting_reviewer(acting, actor.user_id)
     if _session(request) != actor or current_member.pk != member.pk:
         raise Denied
     member = current_member
@@ -204,7 +218,7 @@ def confirm(request, pair, *, key, reconcile_only=False, mapping_ref=rights.MAPP
         raise Denied
     try:
         with transaction.atomic(durable=True):
-            member, coverage, grant = _qualified(request, pair, "O22", profile=profile)
+            member, coverage, grant = _qualified(request, pair, "O22", profile=profile, registered=CONFIRM_ACTION)
             fields = (pair.case_id, pair.invoice_document, pair.invoice_version, pair.packing_document,
                       pair.packing_version, *(c.pk for c in coverage), grant.reference, grant.validity.revision,
                       grant.actor.person_id, member.revision, grant.scope_revision, grant.policy_revision)
@@ -222,7 +236,8 @@ def confirm(request, pair, *, key, reconcile_only=False, mapping_ref=rights.MAPP
                 organization_id=member.organization_id, operation=rights.OPERATION, purpose=rights.PURPOSE,
                 resource_id=pair.invoice_version, resource_revision=1, schema_version=schema_version, fields=fields)
             receipt = locked_receipt(intent)
-            current, current_coverage, current_grant = _qualified(request, pair, "O22", profile=profile)
+            current, current_coverage, current_grant = _qualified(request, pair, "O22", profile=profile,
+                                                                 registered=CONFIRM_ACTION)
             if current.revision != member.revision or current_coverage != coverage or current_grant != grant:
                 raise Denied
             rows = _lookup(member, pair, coverage, profile=profile)
@@ -244,7 +259,9 @@ def confirm(request, pair, *, key, reconcile_only=False, mapping_ref=rights.MAPP
                 revision=profile.revision, mapping_ref=profile.mapping_ref, issuer=review.ISSUER,
                 attestation_ref=profile.attestation_ref, attestation_digest=profile.attestation_digest,
                 recorded_at=timezone.now())
-            record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, 1, link.pk))
+            applied = record_applied(intent, AppliedDecision(uuid4(), member.revision, 1, 1, link.pk))
+            record_receipt(request, CONFIRM_ACTION, "O22", applied,
+                           Right.fact("link_authority", grant.reference, grant.validity))
     except DatabaseError:
         raise Unavailable("Link transaction unavailable") from None
 
@@ -256,12 +273,16 @@ def read(request, pair, *, mapping_ref=rights.MAPPING, pair_ref=None):
         raise Denied
     try:
         with transaction.atomic(durable=True):
-            member, coverage, _ = _qualified(request, pair, "LINK_READ", profile=profile)
-            link = _lookup(member, pair, coverage, profile=profile).first()
-            if link is None or not CommittedIntent.objects.filter(effect_id=link.pk,
-                    audit__operation=rights.OPERATION, audit__organization_id=member.organization_id,
-                    audit__resource_id=pair.invoice_version, audit__decision="APPLIED").exists():
-                raise Denied
+            begun = _acting(request, "LINK_READ", profile)
+            with private_lookup():
+                member, coverage, _ = _qualified(request, pair, "LINK_READ", profile=profile, begun=begun)
+                link = _lookup(member, pair, coverage, profile=profile).first()
+                if link is None or not CommittedIntent.objects.filter(effect_id=link.pk,
+                        audit__operation=rights.OPERATION, audit__organization_id=member.organization_id,
+                        audit__resource_id=pair.invoice_version, audit__decision="APPLIED").exists():
+                    raise Denied
             return {"reference": link.pk, "revision": link.revision, "disposition": "QUALIFIED"}
+    except AuthorityUnavailable:
+        raise
     except DatabaseError:
         raise Unavailable("Link read unavailable") from None

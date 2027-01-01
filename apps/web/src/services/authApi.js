@@ -1,14 +1,14 @@
 import { AUTH_API_URL, DEMO_VERIFY_CODE } from '../config/auth.js'
 
 // ------------------------------------------------------------
-// Auth requests.
+// Sign up, password reset and onboarding requests (not part of VS-001).
+// Sign-in, session and sign-out are real: see services/sessionApi.js.
 //
 // Every function returns a Promise. When AUTH_API_URL is null (no
 // Backend yet) they wait a moment and resolve with { demo: true },
 // so the screens can be built and tested without a server.
 //
 // Endpoints expected from the Backend (JSON in / JSON out):
-//   POST {AUTH_API_URL}/login/            { email, password, remember }
 //   POST {AUTH_API_URL}/register/         { full_name, email, password }
 //   POST {AUTH_API_URL}/password-reset/   { email }
 //   POST {AUTH_API_URL}/password-reset/confirm/   { token, password }
@@ -56,9 +56,6 @@ async function post(path, body) {
 
   return data || {}
 }
-
-export const signIn = ({ email, password, remember }) =>
-  post('/login/', { email, password, remember })
 
 export const signUp = ({ fullName, email, password }) =>
   post('/register/', { full_name: fullName, email, password })

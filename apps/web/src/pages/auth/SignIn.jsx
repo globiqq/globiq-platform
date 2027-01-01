@@ -1,14 +1,15 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
-import { signIn } from '../../services/authApi.js'
+import { authSession } from '../../auth/authSession.js'
+import { isSignInEmail, passwordTooLong, trimEmail } from '../../auth/credentials.js'
+import { safeDestination } from '../../auth/destination.js'
 
 import { ArrowRightIcon, LockIcon, MailIcon } from './AuthIcons.jsx'
 import { AuthLink, useAuth } from './authContext.jsx'
 import {
   AuthField,
   FormHeading,
-  isEmail,
   Note,
   SocialButtons,
   SubmitButton,
@@ -20,16 +21,33 @@ export default function SignIn() {
   const navigate = useNavigate()
   const { state } = useLocation()
 
-  const [values, setValues] = useState({ email: '', password: '', keep: false })
+  const [values, setValues] = useState({ email: '', password: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState(null)
   const [loading, setLoading] = useState(false)
+  const sending = useRef(false)
+  const [submits, setSubmits] = useState(0)
 
-  // Message passed by the page we came from (account created, password changed ...)
+  // Someone whose session is still good is not asked for the password again.
+  // Only the answer of this check counts, never what an earlier screen saw.
+  useEffect(() => {
+    let left = false
+
+    authSession.invalidate().then(() => {
+      if (left || sending.current || authSession.getSnapshot().status !== 'signed-in') return
+      navigate(safeDestination(state && state.from), { replace: true })
+    })
+
+    return () => {
+      left = true
+    }
+  }, [])
+
+  // Message passed by the page we came from (account created, session ended ...)
   const notice = state && state.notice && t.msg[state.notice] ? t.msg[state.notice] : null
 
   const update = (field) => (event) => {
-    const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value
+    const { value } = event.target
     setValues((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
     setStatus(null)
@@ -37,43 +55,88 @@ export default function SignIn() {
 
   const validate = () => {
     const next = {}
+    const email = trimEmail(values.email)
 
-    if (!values.email.trim()) next.email = t.msg.emailRequired
-    else if (!isEmail(values.email)) next.email = t.msg.emailInvalid
+    if (!email) next.email = t.msg.emailRequired
+    else if (!isSignInEmail(email)) next.email = t.msg.emailInvalid
 
     if (!values.password) next.password = t.msg.passwordRequired
+    else if (passwordTooLong(values.password)) next.password = t.msg.passwordTooLong
 
     return next
   }
 
-  const handleSubmit = async (event) => {
+  // What each outcome says. Server messages are never shown.
+  const show = (result) => {
+    if (result.kind === 'signed-in') {
+      navigate(safeDestination(state && state.from), { replace: true })
+      return
+    }
+
+    const error = (key) => setStatus({ tone: 'error', text: t.msg[key] })
+
+    switch (result.kind) {
+      case 'credentials':
+        return error('invalidCredentials')
+      case 'invalid':
+        return error('invalidRequest')
+      case 'rate-limited':
+        return setStatus({
+          tone: 'error',
+          text: result.retryAfter
+            ? t.msg.rateLimitedMinutes.replace('{minutes}', Math.ceil(result.retryAfter / 60))
+            : t.msg.rateLimited,
+        })
+      case 'unavailable':
+        return error('unavailable')
+      case 'csrf':
+        return error('csrf')
+      case 'unsupported':
+        return error('insecure')
+      case 'not-signed-in':
+        return error('notSignedIn')
+      case 'unconfirmed':
+        return setStatus({ tone: 'info', text: t.msg.unconfirmed, recheck: true })
+      case 'busy':
+        return undefined
+      default:
+        return error('failed')
+    }
+  }
+
+  // One request per submission, and never an automatic second attempt.
+  const run = async (action) => {
+    if (sending.current) return
+    sending.current = true
+    setLoading(true)
+    setStatus(null)
+
+    try {
+      show(await action())
+    } catch (error) {
+      setStatus({ tone: 'error', text: t.msg.failed })
+    } finally {
+      sending.current = false
+      setLoading(false)
+    }
+  }
+
+  const handleSubmit = (event) => {
     event.preventDefault()
+    setSubmits((count) => count + 1)
 
     const found = validate()
     setErrors(found)
     setStatus(null)
 
-    if (Object.keys(found).length) return
+    const first = found.email ? 'email' : found.password ? 'password' : null
 
-    setLoading(true)
-
-    try {
-      const result = await signIn({
-        email: values.email.trim(),
-        password: values.password,
-        remember: values.keep,
-      })
-
-      if (result.demo) {
-        setStatus({ tone: 'info', text: t.msg.demoSignIn })
-      } else {
-        navigate('/dashboard')
-      }
-    } catch (error) {
-      setStatus({ tone: 'error', text: error.hasServerMessage ? error.message : t.msg.failed })
-    } finally {
-      setLoading(false)
+    if (first) {
+      event.currentTarget.elements.namedItem(first).focus()
+      return
     }
+
+    run(() => authSession.signIn({ email: trimEmail(values.email), password: values.password }))
   }
 
   return (
@@ -96,7 +159,8 @@ export default function SignIn() {
           value={values.email}
           onChange={update('email')}
           error={errors.email}
-          autoComplete="email"
+          autoComplete="username"
+          autoCapitalize="none"
           inputMode="email"
         />
 
@@ -110,12 +174,14 @@ export default function SignIn() {
           error={errors.password}
           autoComplete="current-password"
           toggle
+          concealKey={submits}
         />
       </div>
 
       <div className="au-form__options">
         <label className="au-check">
-          <input type="checkbox" checked={values.keep} onChange={update('keep')} />
+          {/* No "remember me" in the VS-001 contract: kept in the design, not selectable. */}
+          <input type="checkbox" checked={false} disabled readOnly />
           <span className="au-check__box" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round">
               <path d="m5 12.500 4.500 4.500L19 7.500" />
@@ -129,7 +195,16 @@ export default function SignIn() {
         </AuthLink>
       </div>
 
-      {status && <Note tone={status.tone} live>{status.text}</Note>}
+      {status && (
+        <Note tone={status.tone} live>
+          {status.text}
+          {status.recheck && (
+            <button type="button" className="au-note__action" onClick={() => run(authSession.confirmSignIn)}>
+              {t.msg.checkAgain}
+            </button>
+          )}
+        </Note>
+      )}
 
       <SubmitButton loading={loading} icon={<ArrowRightIcon className="au-arrow" />}>
         {text.submit}

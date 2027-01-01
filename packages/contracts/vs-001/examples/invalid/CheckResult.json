@@ -1,0 +1,68 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/session-lifecycle.schema.ts: CheckResultSchema",
+  "checkedAgainst": [
+    "contracts/internal/session-lifecycle.v1.schema.json#"
+  ],
+  "cases": [
+    {
+      "id": "CheckResult-001",
+      "value": {
+        "outcome": "EXPIRED"
+      },
+      "tests": [
+        "us011.test.ts"
+      ]
+    },
+    {
+      "id": "CheckResult-002",
+      "value": {
+        "outcome": "valid"
+      },
+      "tests": [
+        "us011.test.ts"
+      ]
+    },
+    {
+      "id": "CheckResult-003",
+      "value": {
+        "outcome": "VALID",
+        "sessionToken": "secret"
+      },
+      "tests": [
+        "us011.test.ts"
+      ]
+    },
+    {
+      "id": "CheckResult-004",
+      "value": {
+        "outcome": "VALID",
+        "expiresAt": 1
+      },
+      "tests": [
+        "us011.test.ts"
+      ]
+    },
+    {
+      "id": "CheckResult-005",
+      "value": {},
+      "tests": [
+        "us011.test.ts"
+      ]
+    },
+    {
+      "id": "CheckResult-006",
+      "value": null,
+      "tests": [
+        "us011.test.ts"
+      ]
+    },
+    {
+      "id": "CheckResult-007",
+      "value": "VALID",
+      "tests": [
+        "us011.test.ts"
+      ]
+    }
+  ]
+}

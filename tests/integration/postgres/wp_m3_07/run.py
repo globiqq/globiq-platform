@@ -167,6 +167,7 @@ def _exercise_suite(cluster, root, inputs, suite, migrator, endpoint, runtime, r
         switch(migrator, MIGRATOR, endpoint)
         history = snapshot(include_coverage=False)
         need(bool(history["identity_fieldcandidate"]), "Migration proof needs populated predecessor data")
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         need(not set(TABLES).intersection(connection.introspection.table_names())
              and snapshot(include_coverage=False) == history, "Empty reverse changed history")
@@ -199,6 +200,7 @@ def _exercise_suite(cluster, root, inputs, suite, migrator, endpoint, runtime, r
         switch(migrator, MIGRATOR, endpoint)
         history = snapshot()
         need(all(history[table] for table in TABLES), "Populated rollback proof needs actual evidence")
+        identity_runner.sign_in_fixture.clear()
         try:
             call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         except RuntimeError as exc:

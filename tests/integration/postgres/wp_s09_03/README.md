@@ -56,3 +56,7 @@ Under SR-D11 the unchanged hosted command starts S2 and S1 in separate processes
 The new tests use registered Django URLs with secure test-client semantics. Actual network TLS, stale-lineage HTTP and live authorities remain NOT_RUN. Non-mutation assertions are scoped to the tested tenants, resource and custody evidence.
 
 The first hosted execution passed all 13 methods with verified teardown, zero failures, errors or skips, and all nine R-S09-1 pins matching. See the [dated security results](../../../../docs/05-contracts/stage-09-human-review/phase03/SECURITY_TEST_RESULTS.md#2026-12-07-first-hosted-s1-execution) for the implementation head, tested merge and exact run links.
+
+### 2026-12-30 closed routes (VS-001)
+
+The link-state and version-metadata routes have no approved public contract, so they always answer the neutral 404. The S1 cases ask twice with the same selectors and grants: the route, which must refuse without a service call, and the internal read, which keeps every earlier scope, grant and custody check. One new S1 case and one new S2 case cover an outage after the lookup. The suite now has nine S2 and six S1 methods, and requires all fifteen. They are NOT_RUN until the hosted job runs on a published head.

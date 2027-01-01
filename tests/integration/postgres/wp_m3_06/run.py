@@ -143,6 +143,7 @@ def exercise(cluster, root, inputs):
         switch(migrator, MIGRATOR, endpoint)
         history = snapshot(include_review=False)
         need(all(history), "Existing document, extraction and audit evidence must be populated")
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         need(not set(TABLES).intersection(connection.introspection.table_names())
              and snapshot(include_review=False) == history, "Empty reverse changed history")
@@ -180,6 +181,7 @@ def exercise(cluster, root, inputs):
         switch(migrator, MIGRATOR, endpoint)
         history = snapshot()
         need(all(history), "Populated reversal must exercise reviews and proposals")
+        identity_runner.sign_in_fixture.clear()
         try:
             call_command("migrate", "identity", PREDECESSOR, interactive=False, verbosity=0)
         except RuntimeError as exc:

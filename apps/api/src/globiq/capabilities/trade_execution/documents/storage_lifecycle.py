@@ -13,6 +13,7 @@ from ....platform.audit.intents import IntentConflict, canonical_digest
 from ....platform.audit.models import CommittedIntent
 from ....platform.audit.services import AppliedDecision, locked_create_receipt, locked_receipt, record_applied
 from ....platform.authorization import document_authority
+from ....platform.authorization.enforcement import InternalOperation
 from ....platform.identity.membership.models import Role
 from ....platform.identity.membership.services import Denied
 from ..cases.services import UnresolvedIntent, locked_member
@@ -148,7 +149,7 @@ def _locked_upload(request, upload_id):
     if not isinstance(request, HttpRequest) or type(upload_id) is not UUID:
         raise Denied
     _require_custodian()
-    member = locked_member(request, (Role.CONTRIBUTOR,))
+    member = locked_member(request, (Role.CONTRIBUTOR,), InternalOperation.STORAGE_LIFECYCLE)
     upload = UploadIntent.objects.filter(
         pk=upload_id, organization_id=member.organization_id, membership_id=member.pk, actor_id=member.user_id,
     ).first()

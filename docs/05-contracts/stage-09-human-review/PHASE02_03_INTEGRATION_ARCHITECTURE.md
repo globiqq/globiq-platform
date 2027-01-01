@@ -29,16 +29,14 @@ flowchart LR
     R1["/comparison-runs/.../detail"]
     R2["/comparison-runs/.../lifecycle-summary"]
     R3["/findings/..."]
-    R4["/trade-cases/.../metadata"]
-    R5["/trade-cases/.../version-scope-links"]
+    R4["/trade-cases/.../metadata<br/>closed: always 404"]
+    R5["/trade-cases/.../version-scope-links<br/>closed: always 404"]
   end
 
   S08 -- "cmp-0.1 JSON (offline file)" --> V
   R1 --> O25
   R2 --> O25
   R3 --> O28
-  R4 --> O31
-  R5 --> O22
   REV(["Authorized reviewer (session)"]) --> P03
 
   ADV -. "NO ingestion path, NO persistence,<br/>NO Backend version ids, NO link" .-x BE

@@ -1,5 +1,6 @@
 from django.urls import path
 
+from .membership.views import CurrentContextView
 from .views import CsrfView, CurrentSessionView, LoginView, LogoutView
 
 urlpatterns = [
@@ -7,4 +8,5 @@ urlpatterns = [
     path("login/", LoginView.as_view()),
     path("session/", CurrentSessionView.as_view()),
     path("logout/", LogoutView.as_view()),
+    path("context/", CurrentContextView.as_view()),
 ]

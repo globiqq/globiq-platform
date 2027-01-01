@@ -1,4 +1,8 @@
-"""Stage 09 S1 reviewer reads through registered Django routes on disposable PostgreSQL."""
+"""Stage 09 S1 link and version metadata reads on disposable PostgreSQL.
+
+Neither read has an approved public contract. So each case asks twice with the same selectors and grants: the registered
+route, which must answer the neutral 404 without a service call, and the internal owner read, which keeps every guard.
+"""
 from copy import deepcopy
 from dataclasses import replace
 from datetime import datetime, timedelta
@@ -6,6 +10,7 @@ from hashlib import sha256
 from unittest.mock import patch
 from uuid import uuid4
 
+from django.db import OperationalError
 from django.utils import timezone
 
 from o22.link_cases import LinkCases
@@ -19,12 +24,15 @@ from globiq.capabilities.trade_execution.findings.models import Finding
 from globiq.capabilities.trade_execution.links import services
 from globiq.capabilities.trade_execution.links.models import VersionScopeLink
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
+from globiq.platform.audit.services import Unavailable
 from globiq.platform.authorization import document_read_authority, link_authority, provenance_authority
+from globiq.platform.identity.membership.errors import AuthorityUnavailable
 from globiq.platform.identity.membership.models import Membership
+from globiq.platform.identity.membership.services import Denied
 from globiq.platform.identity.services import resolve, session_digest
 
 
-NEUTRAL = b'{"detail":"Review information unavailable."}'
+NEUTRAL = b'{"error":{"code":"RESOURCE_NOT_AVAILABLE","message":"This item is not available."}}'
 
 
 class S1ReaderApiCases(LinkCases):
@@ -81,18 +89,17 @@ class S1ReaderApiCases(LinkCases):
                 custody[fixture] = None
         return rows, deepcopy((self.grants, self.facts, self.histories)), custody
 
-    def get(self, path, service, *, selectors=None, denied=False):
+    def closed(self, path, service, selectors):
+        """The route answers a missing item to a qualified reviewer, before it parses or reads anything."""
         module, name = service
-        before = self.snapshot()
-        started = timezone.now()
         with patch.object(module, name, wraps=getattr(module, name)) as called, patch.object(
             provenance, "_verify_source", wraps=provenance._verify_source,
         ) as custody:
             response = self.client.get(path, data=selectors, secure=True)
-        stopped = timezone.now()
-        called.assert_called_once()
+        called.assert_not_called()
+        custody.assert_not_called()
+        self.assertEqual((response.status_code, response.content), (404, NEUTRAL))
         request = response.wsgi_request
-        self.assertIs(called.call_args.args[0], request)
         self.assertTrue(request.is_secure())
         self.assertEqual(request.method, "GET")
         self.assertTrue(request.resolver_match)
@@ -106,15 +113,27 @@ class S1ReaderApiCases(LinkCases):
             status="ACTIVE", role="REVIEWER", revision=self.reviewer.revision,
         ).exists())
         self.assertIn("no-store", response["Cache-Control"])
-        self.assertTrue(self.snapshot() == before, "GET changed scoped database, adapter or custody state")
+
+    def get(self, path, service, *args, selectors=None, denied=False, **kwargs):
+        module, name = service
+        before = self.snapshot()
+        self.closed(path, service, selectors)
+        started, result = timezone.now(), None
+        with patch.object(provenance, "_verify_source", wraps=provenance._verify_source) as custody:
+            try:
+                result = getattr(module, name)(self.request, *args, **kwargs)
+            except Denied as refusal:
+                self.assertTrue(denied, "The internal read refused a qualified reviewer")
+                self.assertEqual(str(refusal), "")
+        stopped = timezone.now()
+        self.assertTrue(self.snapshot() == before, "A read changed scoped database, adapter or custody state")
         if denied:
-            self.assertEqual((response.status_code, response.content), (404, NEUTRAL))
+            self.assertIsNone(result)
             custody.assert_not_called()
             return None
-        self.assertEqual(response.status_code, 200)
         if module is provenance:
             custody.assert_called_once()
-        return response.json(), started, stopped
+        return result, started, stopped
 
     def committed_link(self):
         self.prepare_pair()
@@ -132,14 +151,15 @@ class S1ReaderApiCases(LinkCases):
                          (link_authority.OPERATION, "APPLIED", self.reviewer.user_id, self.reviewer.pk,
                           self.case.organization_id, self.invoice.pk, 1))
         self.assertEqual(receipt.actor_id, self.reviewer.user_id)
-        return {"reference": str(link.pk), "revision": 1, "disposition": "QUALIFIED"}
+        return {"reference": link.pk, "revision": 1, "disposition": "QUALIFIED"}
 
     def read_link(self, *, case=None, denied=False, **overrides):
         selectors = {"invoice_document": self.invoice.document_id, "invoice_version": self.invoice.pk,
                      "packing_document": self.packing.document_id, "packing_version": self.packing.pk}
         selectors.update(overrides)
-        return self.get(f"/api/v1/trade-cases/{case or self.case.pk}/version-scope-links",
-                        (services, "read"), selectors=selectors, denied=denied)
+        case = case or self.case.pk
+        return self.get(f"/api/v1/trade-cases/{case}/version-scope-links", (services, "read"),
+                        services.Pair(case, *selectors.values()), selectors=selectors, denied=denied)
 
     def metadata_grant(self, version, authority, *, revoke=False):
         expires = self.epoch + timedelta(seconds=900)
@@ -153,10 +173,11 @@ class S1ReaderApiCases(LinkCases):
                 )
 
     def read_metadata(self, version, *, case=None, document=None, version_id=None, denied=False):
+        chosen = {"case_id": case or version.case_id, "document_id": document or version.document_id,
+                  "version_id": version_id or version.pk}
         return self.get(
-            f"/api/v1/trade-cases/{case or version.case_id}/documents/{document or version.document_id}"
-            f"/versions/{version_id or version.pk}/metadata",
-            (provenance, "metadata"), denied=denied,
+            "/api/v1/trade-cases/{case_id}/documents/{document_id}/versions/{version_id}/metadata".format(**chosen),
+            (provenance, "metadata"), denied=denied, **chosen,
         )
 
     def assert_metadata(self, version, availability="AVAILABLE"):
@@ -174,11 +195,11 @@ class S1ReaderApiCases(LinkCases):
                                 "provenance_revision": 1, "evidence_availability": availability})
         self.assertIs(type(body["provenance_revision"]), int)
 
-    def test_o22_get_exact_s1_pair_returns_committed_link(self):
+    def test_o22_exact_s1_pair_is_read_internally_and_never_by_its_route(self):
         expected = self.committed_link()
         self.assertEqual(self.read_link()[0], expected)
 
-    def test_o22_get_wrong_scope_or_link_read_authority_is_neutral_404(self):
+    def test_o22_wrong_scope_or_link_read_authority_is_denied(self):
         expected = self.committed_link()
         self.assertEqual(self.read_link()[0], expected)
         self.read_link(packing_version=uuid4(), denied=True)
@@ -194,14 +215,40 @@ class S1ReaderApiCases(LinkCases):
             self.grants["LINK_READ"] = original
         self.assertEqual(self.read_link()[0], expected)
 
-    def test_o31_get_exact_s1_versions_returns_metadata_allowlist(self):
+    def test_outage_after_the_lookup_is_the_refusal_of_a_missing_object(self):
+        """AC-EP04-071-07 on real, qualified objects. Before the lookup the same failure is an outage."""
+        expected = self.committed_link()
+        for authority in (document_read_authority, provenance_authority):
+            self.metadata_grant(self.invoice, authority)
+        self.assertEqual(self.read_link()[0], expected)
+        self.assert_metadata(self.invoice)
+        for failure in (OperationalError("synthetic outage"), AuthorityUnavailable()):
+            for module, name in ((services, "users_locked"), (services, "_check_holds"), (services, "_coverage"),
+                                 (services, "_grant"), (services, "_lookup")):
+                with self.subTest(link=name, failure=type(failure).__name__):
+                    with patch.object(module, name, side_effect=failure):
+                        self.read_link(denied=True)
+            for module, name in ((provenance_authority, "exact_version"), (provenance_authority, "qualified"),
+                                 (document_read_authority, "qualified"), (provenance, "actor_now")):
+                with self.subTest(metadata=name, failure=type(failure).__name__):
+                    with patch.object(module, name, side_effect=failure):
+                        self.read_metadata(self.invoice, denied=True)
+            known = (AuthorityUnavailable, Unavailable)
+            with patch.object(services, "acting_reviewer", side_effect=failure), self.assertRaises(known):
+                self.read_link()
+            with patch.object(provenance, "locked_member", side_effect=failure), self.assertRaises(known):
+                self.read_metadata(self.invoice)
+        self.assertEqual(self.read_link()[0], expected)
+        self.assert_metadata(self.invoice)
+
+    def test_o31_exact_s1_versions_are_read_internally_and_never_by_their_route(self):
         for version in (self.invoice, self.packing):
             with self.subTest(fixture=version.fixture_id):
                 self.metadata_grant(version, document_read_authority)
                 self.metadata_grant(version, provenance_authority)
                 self.assert_metadata(version)
 
-    def test_o31_get_wrong_scope_or_independent_grant_is_neutral_404(self):
+    def test_o31_wrong_scope_or_independent_grant_is_denied(self):
         source, metadata = document_read_authority, provenance_authority
         self.metadata_grant(self.invoice, metadata)
         self.metadata_grant(self.packing, source)
@@ -241,7 +288,7 @@ class S1ReaderApiCases(LinkCases):
                 self.metadata_grant(self.invoice, authority)
                 self.assert_metadata(self.invoice)
 
-    def test_o31_get_authorized_unavailable_custody_is_truthful(self):
+    def test_o31_authorized_unavailable_custody_is_truthful(self):
         self.metadata_grant(self.invoice, document_read_authority)
         self.metadata_grant(self.invoice, provenance_authority)
         self.assert_metadata(self.invoice)

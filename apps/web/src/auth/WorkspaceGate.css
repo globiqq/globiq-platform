@@ -1,0 +1,254 @@
+/* The closed workspace uses the sign-in shell (auth.css): same picture, type
+   and colours, with the way to the workspace drawn as a three-stop route. */
+
+.wg .wg__topbar {
+  justify-content: center;
+}
+
+.wg__body {
+  display: flex;
+  flex-direction: column;
+  width: min(560dp, calc(100% - 48px));
+  margin: auto;
+  padding-bottom: 48dp;
+}
+
+.wg h1 {
+  font-family: var(--a-serif);
+  font-size: calc((var(--title-size)) * var(--gq-font-scale, 1));
+  font-weight: 700;
+  line-height: var(--title-lh);
+  text-align: center;
+}
+
+.wg h1 span {
+  display: block;
+  color: var(--a-green);
+}
+
+.wg h1 span + span {
+  color: var(--a-maroon);
+}
+
+/* ---------- The route ---------- */
+
+.wg .wg__route {
+  margin: 46dp 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wg__stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56dp 1fr;
+  column-gap: 24dp;
+  padding-bottom: 34dp;
+}
+
+.wg__stop:last-child {
+  padding-bottom: 0;
+}
+
+.wg__stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 62dp;
+  bottom: 6dp;
+  inset-inline-start: 27dp;
+  border-inline-start: 2px dashed var(--a-line);
+}
+
+.wg__stop--done:not(:last-child)::after {
+  border-inline-start: 2px solid var(--a-green);
+}
+
+.wg__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56dp;
+  height: 56dp;
+  border: 2px solid var(--a-line);
+  border-radius: 50%;
+  background: var(--a-field);
+  color: var(--a-muted);
+}
+
+.wg__dot svg {
+  width: 26dp;
+  height: 26dp;
+}
+
+.wg__stop h2 {
+  padding-top: 4dp;
+  font-family: var(--a-sans);
+  font-size: calc(23dp * var(--gq-font-scale, 1));
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--a-ink);
+}
+
+.wg__stop p {
+  font-size: calc(19dp * var(--gq-font-scale, 1));
+  line-height: 1.55;
+  color: var(--a-muted);
+}
+
+.wg__stop--pending h2,
+.wg__stop--locked h2 {
+  color: var(--a-muted);
+}
+
+.wg__stop--done .wg__dot {
+  border-color: #174c0e;
+  background: #174c0e;
+  color: #fff;
+}
+
+.wg__stop--problem .wg__dot {
+  border-color: #9b1530;
+  background: #9b1530;
+  color: #fff;
+}
+
+/* The stop the account is held at glows like the cities on the picture. */
+.wg__stop--waiting .wg__dot {
+  border-color: #d98a2b;
+  color: #b96d0c;
+}
+
+.wg__stop--waiting .wg__dot::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(233, 152, 54, 0.55);
+  animation: wg-glow 2.8s ease-out infinite;
+}
+
+.wg__stop--busy .wg__dot {
+  border-top-color: #9b1530;
+  animation: wg-spin 0.8s linear infinite;
+}
+
+.wg__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Messages and actions ---------- */
+
+.wg .wg__alert {
+  margin-top: 26dp;
+  font-size: calc(16dp * var(--gq-font-scale, 1));
+  font-weight: 600;
+  text-align: center;
+  color: #9b1530;
+}
+
+[data-theme='dark'] .wg .wg__alert {
+  color: #ffd9e0;
+}
+
+.wg .wg__primary {
+  width: 100%;
+  margin-top: 40dp;
+}
+
+.wg .wg__secondary {
+  width: 100%;
+  min-height: max(44px, 58dp);
+  margin-top: 14dp;
+  border: 1.6dp solid var(--a-line);
+  border-radius: 999dp;
+  background: transparent;
+  color: var(--a-ink);
+  font: inherit;
+  font-size: calc(20dp * var(--gq-font-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.wg .wg__secondary:hover {
+  border-color: var(--a-maroon);
+  color: var(--a-maroon);
+}
+
+.wg .wg__checked {
+  min-height: 22dp;
+  margin-top: 14dp;
+  font-size: calc(15dp * var(--gq-font-scale, 1));
+  text-align: center;
+  color: var(--a-muted);
+}
+
+@keyframes wg-glow {
+  70% {
+    box-shadow: 0 0 0 16dp rgba(233, 152, 54, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(233, 152, 54, 0);
+  }
+}
+
+@keyframes wg-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 1099px) {
+  .wg .wg__topbar {
+    justify-content: center;
+    padding-top: 20dp;
+  }
+
+  .wg__body {
+    padding: 22dp 0 0;
+  }
+
+  .wg .wg__route {
+    margin-top: 30dp;
+  }
+
+  .wg .wg__primary {
+    margin-top: 30dp;
+  }
+
+  .wg__stop h2 {
+    font-size: calc(18dp * var(--gq-font-scale, 1));
+  }
+
+  .wg__stop p {
+    font-size: calc(15.500dp * var(--gq-font-scale, 1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wg__stop--busy .wg__dot,
+  .wg__stop--waiting .wg__dot::before {
+    animation: none;
+  }
+}
+
+/* Night palette: the same cream-over-gold heading as the sign-in form. */
+[data-theme='dark'] .wg h1 span {
+  color: var(--a-ink);
+}
+
+[data-theme='dark'] .wg h1 span + span {
+  color: var(--a-green);
+}
+
+[data-theme='dark'] .wg__stop--done .wg__dot {
+  border-color: var(--a-green);
+  background: var(--a-green);
+  color: var(--a-panel);
+}

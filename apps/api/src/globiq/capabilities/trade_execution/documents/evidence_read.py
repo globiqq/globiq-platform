@@ -9,6 +9,7 @@ from django.http import HttpRequest
 from django.utils import timezone
 
 from ....platform.authorization import case_authority, evidence_authority
+from ....platform.authorization.enforcement import READ
 from ....platform.identity.membership.services import Denied, actor_now
 from ..cases.services import locked_member
 from .models import DocumentVersion
@@ -36,7 +37,7 @@ def open_evidence(request, *, case_id, document_id, version_id):
                 cursor.execute("SHOW transaction_isolation")
                 if cursor.fetchone()[0] != "read committed":
                     raise CustodyUnavailable
-            member = locked_member(request, evidence_authority.ROLES)
+            member = locked_member(request, evidence_authority.ROLES, "extraction.evidence.read", READ)
             version = DocumentVersion.objects.select_related("document", "intent").filter(
                 pk=version_id, document_id=document_id, case_id=case_id, organization_id=member.organization_id,
                 document__organization_id=member.organization_id, document__case_id=case_id,

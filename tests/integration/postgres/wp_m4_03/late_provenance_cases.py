@@ -23,6 +23,7 @@ from django.utils import timezone
 
 from comparison_cases import ComparisonCases
 from scope_review_cases import snapshot
+from sign_in_fixture import answer_lost, rejected_insert, enter, evidence_count
 from globiq.capabilities.trade_execution.cases.services import UnresolvedIntent
 from globiq.capabilities.trade_execution.comparison.models import ComparisonRun
 from globiq.capabilities.trade_execution.documents import provenance, provenance_signal, review
@@ -87,6 +88,7 @@ class LateProvenanceCases(ComparisonCases):
     def derive(self, version, **overrides):
         refs = {"organization_id": version.organization_id, **self.refs(version), **overrides}
         with transaction.atomic():
+            enter(version.organization_id)
             return provenance_signal.derive(**refs)
 
     def unavailable(self, version, case):
@@ -209,6 +211,8 @@ class LateProvenanceCases(ComparisonCases):
         self.assertIsNone(self.claim(invoice, owner, preparer="packing"))
 
         claim = ProvenanceClaim.objects.get(version_id=invoice.pk)
+        from sign_in_fixture import assert_trade_evidence
+        assert_trade_evidence(self, claim.pk, "provenance.amendment.submit", "O31", "submit_provenance_claim")
         receipt = CommittedIntent.objects.get(effect_id=claim.pk)
         audit = receipt.audit
         self.assertEqual(
@@ -340,11 +344,13 @@ class LateProvenanceCases(ComparisonCases):
         self.claim_grant(invoice)
         key = str(uuid4())
         before = self.claim_evidence(invoice)
-        for table in ("identity_provenanceclaim", "identity_auditdecisionrecord", "identity_committedintent"):
+        for table in ("identity_provenanceclaim", "identity_auditdecisionrecord", "identity_committedintent",
+                      "identity_authorizationevidence"):
             with self.subTest(table=table), self.reject_insert(table):
-                with self.assertRaises(Unavailable):
+                with rejected_insert(table, "late_provenance_failure"), self.assertRaises(Unavailable):
                     self.claim(invoice, owner, key=key)
                 self.assertEqual(self.claim_evidence(invoice), before)
+                self.assertEqual(evidence_count(invoice.organization_id, "provenance.amendment.submit"), 0)
                 self.assertIsNone(self.derive(invoice))
 
         reached, release, writer = Event(), Event(), []
@@ -379,8 +385,16 @@ class LateProvenanceCases(ComparisonCases):
                 self.assertIsNone(reading.result(9))
         self.assertEqual(self.claim_evidence(invoice), before)
         report("uncommitted_claim", writer=writer[0], waiting_reader=reader, signal=None)
-        self.claim(invoice, owner, key=key)
-        self.assertEqual(self.derive(invoice).provenance_revision, 2)
+        with answer_lost(provenance), self.assertRaises(Unavailable):
+            self.claim(invoice, owner, key=key)  # PostgreSQL has committed.
+        committed = self.claim_evidence(invoice)
+        self.assertEqual([len(rows) for rows in committed], [1, 1, 1])
+        self.assertEqual(evidence_count(invoice.organization_id, "provenance.amendment.submit"), 1)
+        for options in ({"reconcile_only": True}, {}):
+            self.claim(invoice, owner, key=key, **options)
+            self.assertEqual(self.derive(invoice).provenance_revision, 2)
+            self.assertEqual(self.claim_evidence(invoice), committed)
+            self.assertEqual(evidence_count(invoice.organization_id, "provenance.amendment.submit"), 1)
 
     # Receipt, audit, revision and grant history qualification.
 
@@ -404,9 +418,12 @@ class LateProvenanceCases(ComparisonCases):
 
     def test_revision_gap_is_unavailable(self):
         invoice, _, (first, second), _ = self.committed(2)
-        receipt = CommittedIntent.objects.get(effect_id=first.pk)
-        with self.removed(receipt, receipt.audit, first):
-            self.unavailable(invoice, "revision_gap")
+        # Leave the protected audit, evidence and receipts intact. The revision
+        # check must reject the gap before consulting the now-mismatched receipt.
+        self.assertEqual(second.revision, first.revision + 1)
+        with self.altered(ProvenanceClaim, second.pk, revision=second.revision + 1):
+            with self.assertRaisesRegex(Unavailable, "^Provenance revision history is incomplete$"):
+                self.derive(invoice)
         self.assertEqual(self.derive(invoice).provenance_revision, second.revision)
 
     def test_duplicated_malformed_and_inconsistent_receipts_and_audits_deny(self):
@@ -911,23 +928,24 @@ class LateProvenanceCases(ComparisonCases):
         self.assertEqual(self.claim_evidence(invoice), committed)
         report("expiry_during_replay_wait", holder=holder, waiter=waiter, history_changed=False)
 
-    def test_expiry_after_audit_rolls_back(self):
+    def expiry_boundary(self, *, after_evidence):
+        from wp_m4_03.expiry_boundary import check_expiry
+
         invoice = self.version()
         owner = self.ex.source.request("owner")
         before = self.claim_evidence(invoice)
         expires = self.expiring_grant(invoice, 3)
-        real, inserted = provenance.record_applied, []
-
-        def delayed(*args):
-            inserted.append(real(*args).effect_id)
-            self.sleep_past(expires)
-
-        with patch.object(provenance, "record_applied", side_effect=delayed), self.assertRaises(Denied):
-            self.claim(invoice, owner)
-        self.assertEqual(len(inserted), 1, "The audit and receipt were inserted before the denial")
+        effect = check_expiry(self, invoice, expires, lambda: self.claim(invoice, owner),
+                              after_evidence=after_evidence)
         self.assertEqual(self.claim_evidence(invoice), before)
         self.assertIsNone(self.derive(invoice))
-        report("post_audit_expiry", inserted_effect=inserted[0], persisted=0)
+        report("post_audit_expiry", after_evidence=after_evidence, inserted_effect=effect, persisted=0)
+
+    def test_expiry_before_evidence_rolls_back(self):
+        self.expiry_boundary(after_evidence=False)
+
+    def test_expiry_after_audit_rolls_back(self):
+        self.expiry_boundary(after_evidence=True)
 
     # Observed serialization.
 

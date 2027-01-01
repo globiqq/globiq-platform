@@ -1,0 +1,72 @@
+{
+  "contract": {
+    "id": "IC-EP01-SESSION",
+    "version": "3.1.0"
+  },
+  "slice": "VS-001",
+  "method": "POST",
+  "path": "/auth/logout/",
+  "requestBody": null,
+  "requestHeaders": {
+    "X-Globiq-Expected-Session-Binding": "Exactly one canonical value, captured before the wait for the lock",
+    "X-CSRFToken": "The CSRF transport of US-001: a token whose secret is the one of the cookie"
+  },
+  "csrfCookie": "__Host-globiq-csrf",
+  "success": {
+    "status": 204,
+    "body": null,
+    "onlyAfterCommit": true
+  },
+  "errors": {
+    "400": "INVALID_REQUEST",
+    "401": "AUTHENTICATION_REQUIRED",
+    "403": "CSRF_REJECTED",
+    "412": "SESSION_BINDING_MISMATCH",
+    "500": "INTERNAL_ERROR",
+    "503": "IDENTITY_UNAVAILABLE"
+  },
+  "everyResponse": {
+    "headers": {
+      "Cache-Control": "no-store",
+      "Vary": "Cookie"
+    },
+    "forbidden": [
+      "Set-Cookie",
+      "X-Globiq-Session-Binding"
+    ]
+  },
+  "precondition": {
+    "comparedWith": "The grant of the cookie, read again after the locks",
+    "comparison": "Constant time, after every check of the session has passed",
+    "selectsAGrant": false,
+    "isACredential": false,
+    "invalid": 400,
+    "mismatch": 412,
+    "effectOnRejection": "None: no revocation, event or cookie"
+  },
+  "scope": "The grant that the request was authenticated with, and no other",
+  "membershipRequired": false,
+  "transaction": {
+    "lockOrder": "Account, then grant",
+    "clock": "clock_timestamp() after all decisive locks",
+    "securityEvent": "Identity-owned, in the same transaction. Without it nothing is revoked",
+    "confirmedRollback": "Neither the revocation nor the event is kept",
+    "ambiguousCommit": "Never reported as a success, and never assumed to be a rollback"
+  },
+  "client": {
+    "lock": "Web Locks in a secure context, shared by sign-in and sign-out",
+    "releasedBy": "The end of the transport, never a timeout of the screen",
+    "withoutLock": "No sign-in or sign-out is sent",
+    "sameBindingProbe": true,
+    "automaticRetry": false,
+    "confirmedBy": "A session read that started after the transport ended, in the current generation",
+    "stale": "DISCARD",
+    "afterEveryAnswer": "CONCEAL_AND_PROBE",
+    "probe": {
+      "401": "SIGNED_OUT_BROWSER",
+      "200 with the same binding": "RETRY_REQUIRED, or UNKNOWN after a 204 or a 412",
+      "200 with another binding": "SUPERSEDED",
+      "other": "UNKNOWN"
+    }
+  }
+}

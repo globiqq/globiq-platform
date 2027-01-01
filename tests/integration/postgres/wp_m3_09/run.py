@@ -82,6 +82,7 @@ def exercise(cluster, root, inputs):
                                   for model in (VersionScopeLink, ComparisonRun)))
 
         before = history()
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", "0015_comparison_run", interactive=False, verbosity=0)
         need(table not in connection.introspection.table_names() and before == history(),
              "Empty Finding reversal changed predecessor history")
@@ -128,6 +129,7 @@ def exercise(cluster, root, inputs):
         rows = list(Finding.objects.order_by("pk").values())
         need(bool(rows), "Populated reversal proof requires committed Finding history")
         before = history()
+        identity_runner.sign_in_fixture.clear()
         try:
             call_command("migrate", "identity", "0015_comparison_run", interactive=False, verbosity=0)
         except RuntimeError as exc:

@@ -10,16 +10,14 @@ Oracles, by request class:
 A. unauthenticated -> 401; B. authenticated, CSRF missing or invalid, unsafe method -> 403; C. authenticated, valid CSRF -> 405.
 Every denial: no protected data, no service execution (spied), no state change.
 
-O22 (exact-pair link state) and the O31 positive/denial cases have NO PostgreSQL HTTP case here. The reader scenario's versions
-(IV-03/PV-03, link profile S2) are not registered in the document-read authority (FIXTURES holds IV-01, PV-01, IV-02), and the O22
-route resolves the S1 profile. Both are blockers reported in the package README. O31 still receives the unauthenticated, CSRF and
-405 oracles (A, B, C) over HTTP.
-
+The link state (O22 read) and the version metadata (O31 read) have no approved public contract, so their routes always answer
+the neutral 404 (see `s1_reader_cases.py`, which also exercises the internal reads).
 STATUS: authored for CI; NOT executed in the authoring environment (no Docker/PostgreSQL there). Treat as unverified until the
 `product-reviewer-reads-s09` job passes.
 """
 
 from django.conf import settings
+from django.db import OperationalError
 from django.test import Client
 from unittest.mock import patch
 import json
@@ -33,6 +31,7 @@ from globiq.capabilities.trade_execution.findings import services as finding_ser
 from globiq.capabilities.trade_execution.findings.models import Finding
 from globiq.capabilities.trade_execution.reviewer_reads import views
 from globiq.platform.audit.models import AuditDecisionRecord, CommittedIntent
+from globiq.platform.identity.membership.errors import AuthorityUnavailable
 from globiq.platform.identity.services import session_digest
 from wp_m3_10.projection_cases import ProjectionCases
 import sys
@@ -166,6 +165,63 @@ class ReaderApiCases(ProjectionCases):
                 response = client.get(path, secure=True)
                 self.assertEqual(response.status_code, 401)
                 self.assertNotIn(b"representation", response.content)
+
+    def test_http_outage_after_the_run_was_found_is_the_neutral_404(self):
+        """AC-EP04-071-07: a known run and a missing one answer the same bytes. An earlier outage is 503 for both."""
+        before = self.everything()
+        reads = ((self.detail, "owner"), (self.summary, "viewer"))
+        missing = self.detail("owner", run_id=uuid4())
+        for failure in (OperationalError("synthetic outage"), AuthorityUnavailable()):
+            for module, name in ((projection_queries.authority, "require_grant"),
+                                 (projection_queries.reliance, "require_comparison_disclosure_clearance")):
+                for read, label in reads:
+                    with self.subTest(step=name, read=read.__name__, failure=type(failure).__name__):
+                        with patch.object(module, name, side_effect=failure):
+                            for run in (self.run_row.pk, uuid4()):
+                                response = read(label, run_id=run)
+                                self.assertEqual((response.status_code, response.content), (404, missing.content))
+            for read, label in reads:
+                with patch.object(projection_queries, "locked_member", side_effect=failure):
+                    replies = [read(label, run_id=run) for run in (self.run_row.pk, uuid4())]
+                self.assertEqual([response.status_code for response in replies], [503, 503])
+                self.assertEqual(len({response.content for response in replies}), 1)
+        self.assertEqual(self.detail("owner").status_code, 200)
+        self.assertEqual(self.everything(), before)
+
+    def test_authorized_comparison_commit_outage_is_503(self):
+        from django.db import connection
+
+        for read, label, dto in ((self.detail, "owner", "detail"), (self.summary, "viewer", "lifecycle_summary")):
+            with self.subTest(dto=dto):
+                self.assertEqual(read(label).status_code, 200)
+                with patch.object(projection_queries, "locked_member", side_effect=OperationalError()):
+                    outage = read(label)
+                self.assertEqual(
+                    (outage.status_code, outage.content),
+                    (503, b'{"error":{"code":"AUTHORIZATION_UNAVAILABLE","message":"Service unavailable."}}'),
+                )
+                self.assertIn("no-store", outage["Cache-Control"])
+                commit = connection.commit
+                built = getattr(projection_queries.recipient_dtos, dto)
+                lost = []
+
+                def lose_after_projection():
+                    commit()
+                    if projected.called and not lost:
+                        lost.append(True)
+                        raise OperationalError("lost comparison commit acknowledgement")
+
+                with patch.object(projection_queries.recipient_dtos, dto, wraps=built) as projected, \
+                        patch.object(connection, "commit", lose_after_projection):
+                    response = read(label)
+                projected.assert_called_once()
+                self.assertEqual(lost, [True])
+                # Authorization succeeded. The transaction failure uses the reviewer owner's response.
+                self.assertEqual(
+                    (response.status_code, response.content),
+                    (503, b'{"detail":"Review information temporarily unavailable."}'),
+                )
+                self.assertIn("no-store", response["Cache-Control"])
 
     # ----- non-GET: one oracle per authentication class, every method on an independent request ------------------------
 

@@ -7,10 +7,11 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
-from rest_framework.views import APIView
 
 from ....platform.audit.intents import IntentConflict, InvalidIntent, positive_revision
 from ....platform.audit.services import Unavailable
+from ....platform.authorization.denial import HIDDEN_RESOURCE, SAFE_OUTAGE
+from ....platform.authorization.http import OwnerView, answer
 from ....platform.identity.membership.services import Denied
 from ..cases.services import UnresolvedIntent
 from . import services
@@ -18,17 +19,17 @@ from .staging import CustodyUnavailable
 
 
 @method_decorator(never_cache, name="dispatch")
-class IntakeView(APIView):
-    def handle_exception(self, exc):
+class IntakeView(OwnerView):
+    def declared(self, exc):
         if isinstance(exc, Denied):
-            return Response({"detail": "Document intake unavailable."}, status=404)
+            return answer(HIDDEN_RESOURCE, "Document intake unavailable.")
         if isinstance(exc, IntentConflict):
             return Response({"detail": "Intent conflict."}, status=409)
         if isinstance(exc, (Unavailable, DatabaseError, CustodyUnavailable, UnresolvedIntent)):
-            return Response({"detail": "Document intake unavailable."}, status=503)
+            return answer(SAFE_OUTAGE, "Document intake unavailable.")
         if isinstance(exc, InvalidIntent):
             return Response({"detail": "Invalid intake request."}, status=400)
-        return super().handle_exception(exc)
+        return super().declared(exc)
 
     def options_for(self, request):
         reconcile = request.headers.get("Idempotency-Reconcile")

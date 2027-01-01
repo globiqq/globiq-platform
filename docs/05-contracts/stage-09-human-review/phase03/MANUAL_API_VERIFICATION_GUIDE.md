@@ -47,17 +47,18 @@ curl -s -b $JAR "$BASE/api/v1/trade-cases/<case>/documents/<document>/versions/<
 curl -s -b $JAR "$BASE/api/v1/trade-cases/<case>/version-scope-links?invoice_document=<u>&invoice_version=<u>&packing_document=<u>&packing_version=<u>"
 ```
 What to expect and check:
+* The last two routes (metadata and link state) are closed since 2026-12-30: a signed-in caller gets the neutral **404** for every selector, also with a complete grant.
 * **200** with exactly the fields in the specification, `Cache-Control: no-store`, `freshness: "CURRENT"`, `current_reliance: "UNKNOWN"`, `disposition: "OPEN"`.
-* **404** with `{"detail":"Review information unavailable."}` for *every* denial: another organization's id, a wrong role, an unknown id, a wrong revision, a stale run. Compare the bytes of two different denials: they must be identical.
+* **404** with `{"error":{"code":"RESOURCE_NOT_AVAILABLE","message":"This item is not available."}}` for *every* denial: another organization's id, a wrong role, an unknown id, a wrong revision, a stale run. Compare the bytes of two different denials: they must be identical.
 * **401** for `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` without a session.
 * **403** (`CSRF Failed`) for `POST`, `PUT`, `PATCH`, `DELETE` with a session but no valid CSRF token.
 * **405** for `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` with a session and a valid CSRF token.
-* **400** for an extra query parameter, revision `0`, or a malformed link query.
+* **400** for an extra query parameter, or revision `0`.
 * After any number of reads, audit events, receipts, comparison runs and findings must not have changed.
 
-## D. How an authorized reviewer uses the five routes
+## D. How an authorized reviewer uses the three open routes
 1. A **contributor or reviewer** who knows an exact run id and revision (from a prior committed O23 comparison they are entitled to) reads the **detail**: the Backend's own outcome, the lot, the differences, freshness `CURRENT`, reliance `UNKNOWN`.
 2. A **viewer** reads only the **lifecycle summary** (no outcome).
 3. The finding id from the detail's creation is read as an immutable **open finding** (field `quantity`).
-4. The exact invoice and packing-list versions are checked for a **qualified link** and for **metadata** (provenance revision, evidence availability).
+4. The **link state** and the version **metadata** cannot be read over HTTP until their public contracts are approved.
 There is no inventory to browse, no field-review screen data, no history, no comment, no decision: those are blocked or not implemented (see the specification, §9). A Stage 08 advisory is **not** returned by any route because none is persisted.

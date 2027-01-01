@@ -93,6 +93,7 @@ def exercise(cluster, root, inputs):
         history = snapshot()
         table = VersionScopeLink._meta.db_table
         need(table == "identity_versionscopelink", "Unexpected reset dependency")
+        identity_runner.sign_in_fixture.clear()
         call_command("migrate", "identity", "0013_scope_review", interactive=False, verbosity=0)
         need(table not in connection.introspection.table_names() and history == snapshot(), "Empty reversal mismatch")
         call_command("migrate", interactive=False, verbosity=0)
@@ -116,6 +117,7 @@ def exercise(cluster, root, inputs):
         history = snapshot()
         rows = list(VersionScopeLink.objects.order_by("pk").values())
         need(bool(rows), "Populated reversal proof requires a committed link")
+        identity_runner.sign_in_fixture.clear()
         try:
             call_command("migrate", "identity", "0013_scope_review", interactive=False, verbosity=0)
         except RuntimeError as exc:

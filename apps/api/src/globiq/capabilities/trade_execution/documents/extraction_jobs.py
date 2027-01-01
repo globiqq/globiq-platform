@@ -142,6 +142,7 @@ def _qualify(worker, job, version, attempt):
     ).first()
     if member is None or not SessionGrant.objects.filter(
         pk=job.session_ref, user_id=attempt.actor_id, user__is_active=True,
+        binding__isnull=False, issued_at__lte=now,
         user__accountsecurity__locked=False, revoked_at__isnull=True, expires_at__gt=now,
     ).exists() or job.case_id not in case_authority.read_grants(member, now, case_id=job.case_id):
         raise Denied

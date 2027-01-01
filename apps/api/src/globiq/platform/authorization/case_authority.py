@@ -13,6 +13,7 @@ from django.utils import timezone
 from django.utils.crypto import constant_time_compare
 
 from ...capabilities.trade_execution.cases.models import CaseGrant, TradeCase
+from ..identity import tenancy
 from ..identity.membership.models import Membership, MembershipStatus, Role
 from ..identity.membership.services import Denied, locked_org
 
@@ -107,6 +108,7 @@ def provision(*, organization_id, action, recipient_id, case_id, expires_at, rev
             if cursor.fetchone()[0] != CUSTODIAN:
                 raise Denied
 
+        tenancy.enter(organization_id, tenancy.Basis.CUSTODIAN, using=using)
         locked_org(organization_id, using=using)
         now = timezone.now()
         if timezone.is_naive(expires_at) or expires_at <= now:

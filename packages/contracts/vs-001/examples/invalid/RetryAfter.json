@@ -1,0 +1,100 @@
+{
+  "note": "Values that the tests of SynQ give to this runtime schema, and that it refuses. Captured by script while the tests ran.",
+  "runtimeSchema": "src/content/contracts/session-login.schema.ts: RetryAfterSchema",
+  "checkedAgainst": [
+    "contracts/http/session-login.v1.schema.json#/$defs/retryAfter"
+  ],
+  "cases": [
+    {
+      "id": "RetryAfter-001",
+      "value": "",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-002",
+      "value": "0",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-003",
+      "value": "-1",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-004",
+      "value": "1.5",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-005",
+      "value": "+5",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-006",
+      "value": " 5",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-007",
+      "value": "5 ",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-008",
+      "value": "05",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-009",
+      "value": "5s",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-010",
+      "value": "1e3",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-011",
+      "value": "٥",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-012",
+      "value": "Tue, 29 Dec 2026 12:00:00 GMT",
+      "tests": [
+        "session-login.test.ts"
+      ]
+    },
+    {
+      "id": "RetryAfter-013",
+      "value": 5,
+      "tests": [
+        "session-login.test.ts"
+      ]
+    }
+  ]
+}

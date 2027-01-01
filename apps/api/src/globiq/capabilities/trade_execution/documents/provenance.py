@@ -10,10 +10,13 @@ from django.http import HttpRequest
 from django.utils import timezone
 from django.utils.crypto import constant_time_compare
 
+from ....platform.identity.membership.errors import AuthorityUnavailable, private_lookup
 from ....platform.audit.intents import Intent, IntentConflict, canonical_digest, positive_revision
 from ....platform.audit.models import CommittedIntent
+from ....platform.audit.evidence import Right, record_receipt
 from ....platform.audit.services import AppliedDecision, Unavailable, locked_receipt, record_applied
 from ....platform.authorization import case_authority, document_read_authority, provenance_authority as rights
+from ....platform.authorization.enforcement import LINKED_CHANGE, InternalOperation
 from ....platform.identity.membership.models import Membership
 from ....platform.identity.membership.services import Denied, actor_now
 from ..cases.services import UnresolvedIntent, locked_member
@@ -45,7 +48,7 @@ def _history(version):
 
 
 @contextmanager
-def _scope(request, case_id, document_id, version_id):
+def _scope(request, case_id, document_id, version_id, action, paths=()):
     if (not rights.enabled() or not isinstance(request, HttpRequest)
             or any(type(ref) is not UUID for ref in (case_id, document_id, version_id))):
         raise Denied
@@ -57,10 +60,13 @@ def _scope(request, case_id, document_id, version_id):
                 cursor.execute("SHOW transaction_isolation")
                 if cursor.fetchone()[0] != "read committed":
                     raise Unavailable("Read committed provenance transaction required")
-            member = locked_member(request, rights.ROLES)
-            version = rights.exact_version(organization_id=member.organization_id, case_id=case_id,
-                                           document_id=document_id, version_id=version_id)
+            member = locked_member(request, rights.ROLES, action, paths)
+            with private_lookup():
+                version = rights.exact_version(organization_id=member.organization_id, case_id=case_id,
+                                               document_id=document_id, version_id=version_id)
             yield member, version
+    except AuthorityUnavailable:
+        raise
     except DatabaseError:
         raise Unavailable("Provenance transaction could not be verified") from None
 
@@ -172,8 +178,10 @@ def _qualify_observation(request, member, version):
 
 def metadata(request, *, case_id, document_id, version_id):
     """Return a current, rights-filtered observation without handing off source bytes."""
-    with _scope(request, case_id, document_id, version_id) as (member, version):
-        decisions = _qualify_observation(request, member, version)
+    with _scope(request, case_id, document_id, version_id,
+                InternalOperation.VERSION_METADATA) as (member, version):
+        with private_lookup():
+            decisions = _qualify_observation(request, member, version)
         # This read owns the same user/org lock boundary as M3-03. Reuse its
         # byte verifier, keeping bytes inside custody and avoiding a nested UoW.
         try:
@@ -224,9 +232,12 @@ def submit(request, *, case_id, document_id, version_id, preparer_membership_id,
     """
     if type(preparer_membership_id) is not UUID or not positive_revision(expected_revision):
         raise Denied
-    with _scope(request, case_id, document_id, version_id) as (member, version):
-        grant = _qualify(request, member, version, rights.SUBMIT, timezone.now())
-        preparer = Membership.objects.filter(pk=preparer_membership_id, organization_id=member.organization_id).first()
+    with _scope(request, case_id, document_id, version_id,
+                "provenance.amendment.submit", LINKED_CHANGE) as (member, version):
+        with private_lookup():
+            grant = _qualify(request, member, version, rights.SUBMIT, timezone.now())
+            preparer = Membership.objects.filter(
+                pk=preparer_membership_id, organization_id=member.organization_id).first()
         if preparer is None:
             raise Denied
 
@@ -269,6 +280,8 @@ def submit(request, *, case_id, document_id, version_id, preparer_membership_id,
             preparer_actor_id=preparer.user_id, preparer_membership_id=preparer.pk,
             evidence_grant=grant, revision=expected_revision + 1, recorded_at=timezone.now(),
         )
-        record_applied(intent, AppliedDecision(uuid4(), member.revision, grant.revision, claim.revision, claim.pk))
+        applied = record_applied(
+            intent, AppliedDecision(uuid4(), member.revision, grant.revision, claim.revision, claim.pk))
+        record_receipt(request, "provenance.amendment.submit", "O31", applied, Right.signed(grant))
         # A raise here rolls back the claim, its audit and its receipt together.
         _requalify_submission(request, member, version, grant, preparer)

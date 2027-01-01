@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 
 import { close, load } from '../helpers/loader.mjs'
+import { loadThemeProvider } from '../helpers/theme.mjs'
 
 const fixture = (name) => readFileSync(fileURLToPath(new URL(`./fixtures/${name}.json`, import.meta.url)), 'utf8')
 const h = React.createElement
@@ -18,15 +19,16 @@ const DIFF = { ...DETAIL, comparison_outcome: 'POTENTIAL_DISCREPANCY', differenc
 const ok = (data) => ({ state: 'ok', httpStatus: 200, data })
 const state = (s) => ({ state: s, httpStatus: null, data: null })
 
-let P, M, W
+let P, M, W, ThemeProvider
 const html = (el) => renderToStaticMarkup(el)
-const page = (props = {}, url = '/dashboard/documents/review') => html(h(MemoryRouter, { initialEntries: [url] }, h(W.default, { baseUrl: null, ...props })))
+const page = (props = {}, url = '/dashboard/documents/review') => html(h(MemoryRouter, { initialEntries: [url] }, h(ThemeProvider, null, h(W.default, { baseUrl: null, ...props }))))
 const text = (markup) => markup.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, (e) => ({ '&amp;': '&', '&quot;': '"', '&#x27;': "'", '&ldquo;': '“', '&rdquo;': '”' })[e] || ' ').replace(/\s+/g, ' ')
 
 before(async () => {
   P = await load('/src/pages/dashboard/documents/review/ReviewParts.jsx')
   M = await load('/src/pages/dashboard/documents/review/reviewModel.js')
   W = await load('/src/pages/dashboard/documents/review/ReviewWorkspace.jsx')
+  ThemeProvider = await loadThemeProvider()
 })
 after(close)
 

@@ -6,19 +6,12 @@ from django.db import DatabaseError, connection, transaction
 from django.http import HttpRequest
 from django.utils import timezone
 
-from ..identity.membership.models import Membership, MembershipStatus, Role
+from ..identity.membership.models import Role
 from ..identity.membership.services import Denied, locked_org, users_locked
-from ..identity.services import resolve
+from .enforcement import InternalOperation, OwnerOperation
 from .policy import Action, PROJECTIONS, Purpose
 from .ports import Decision, Qualification, ResourceOwner, Result, Revisions, RightUse, Unavailable
 from .projections import project
-
-
-def _active_membership(user_id):
-    try:
-        return Membership.objects.get(user_id=user_id, status=MembershipStatus.ACTIVE)
-    except (Membership.DoesNotExist, Membership.MultipleObjectsReturned):
-        raise Denied from None
 
 
 def _rights_decision(scope, actor_id, action, fields):
@@ -76,12 +69,10 @@ class AuthorizationPort:
             return Result(Decision.UNKNOWN, "dependency_unavailable")
 
     def _read(self, request, action, case_id, resource_id, expected):
-        resolved = resolve(request)
-        if resolved is None:
-            raise Denied
-        actor_id = resolved[1].user_id
+        operation = OwnerOperation(request, InternalOperation.AUTHORIZATION_PORT)
+        actor_id = operation.qualify().user_id
         users_locked(actor_id)
-        membership = _active_membership(actor_id)
+        membership = operation.member((None, *Role.values))
         org_id = locked_org(membership.organization_id).pk
         if action is Action.REVIEW_VERSION:
             # D1.21 role eligibility is necessary, but maker/checker and
@@ -103,10 +94,8 @@ class AuthorizationPort:
         if scope.eligible is not True or not scope.source_ids:
             return Result(Decision.UNKNOWN, "resource_unqualified")
         # Re-read after acquiring the owner lock, which may have waited.
-        current = resolve(request)
-        membership = _active_membership(actor_id)
-        if (current is None or current[1].user_id != actor_id
-                or membership.organization_id != org_id or membership.role not in roles):
+        membership = operation.member(roles)
+        if membership.organization_id != org_id:
             raise Denied
         actual = Revisions(membership.pk, membership.revision, scope.resource_revision,
                            scope.rights_revision, scope.policy_revision)
